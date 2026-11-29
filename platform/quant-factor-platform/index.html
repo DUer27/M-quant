@@ -734,9 +734,32 @@
               <h2 id="db-title">数据回测</h2>
               <p>用历史数据检验策略，比较收益、风险与基准表现。</p>
             </div>
-            <span class="db-status"><span></span>项目策略池已接入 · 交易执行待接入</span>
+            <span class="db-status"><span></span>短区间验证可运行 · 原策略逐项准入</span>
           </section>
 
+          <section id="short-backtest-panel" class="panel sb-panel" aria-labelledby="sb-title">
+            <div class="panel-head"><div><h3 id="sb-title">短区间完整回测 · 独立引擎验证</h3><p class="db-help">固定名单：浦发银行、招商银行、平安银行。10日原价动量择一、每5交易日调仓、目标90%仓位；收盘后产生信号，次交易日开盘撮合。</p></div><span class="tag neutral">真实行情 · 日线</span></div>
+            <p class="db-notice">本流程验证策略执行、成交和账户账本。固定名单具有事后选样偏差，结果不代表项目原策略或全A选股业绩；含公司行动、ST或数据缺失的区间会阻断。</p>
+            <form data-sb="form" class="sb-form"><label>开始日期<input data-sb="start" type="date" min="2026-11-02" max="2026-11-27" value="2026-11-02" required></label><label>结束日期<input data-sb="end" type="date" min="2026-11-02" max="2026-11-27" value="2026-11-27" required></label><label>初始资金（元）<input data-sb="capital" type="number" min="10000" max="100000000" step="0.01" value="1000000" required></label><button data-sb="run" class="db-button db-button-primary" type="submit" disabled>运行短区间回测</button><button data-sb="cancel" class="db-button" type="button" disabled>取消任务</button></form>
+            <p data-sb="message" class="db-message" role="status" aria-live="polite">正在读取短区间执行器…</p>
+            <p class="db-help">佣金万分之2.5、最低5元、滑点5bp为模拟假设；卖出印花税万分之5、过户费双向十万分之1。流动性限额使用信号日已知成交量的1%，期末持仓按市值保留。</p>
+            <label class="sb-history">保存的运行<select data-sb="history"><option value="">尚无记录</option></select></label>
+            <div data-sb="results" hidden>
+              <p data-sb="meta" class="db-help"></p>
+              <div class="db-primary-metrics"><article class="db-primary-card"><span>扣费后策略收益</span><strong data-sb="strategy_return">--</strong></article><article class="db-primary-card"><span>沪深300收益</span><strong data-sb="benchmark_return">--</strong></article><article class="db-primary-card"><span>相对净值超额收益</span><strong data-sb="excess_return">--</strong></article><article class="db-primary-card"><span>日终最大回撤</span><strong data-sb="max_drawdown">--</strong></article></div>
+              <p data-sb="account" class="db-help"></p><p data-sb="checks" class="db-help"></p>
+              <div class="market-data-actions"><button type="button" class="db-button" data-sb="return">收益曲线</button><button type="button" class="db-button" data-sb="drawdown">回撤曲线</button><button type="button" class="db-button" data-sb="json" disabled>导出完整JSON</button><button type="button" class="db-button" data-sb="csv" disabled>导出成交CSV</button><button type="button" class="db-button" data-sb="svg" disabled>导出图表SVG</button></div>
+              <div data-sb="chart" class="sb-chart"></div>
+              <details open><summary>本次成交及逐项费用</summary><div data-sb="trades" class="sb-table"></div></details>
+              <details><summary>委托、剩余数量和未成交原因</summary><div data-sb="orders" class="sb-table"></div></details>
+              <details><summary>逐日净值与账户对账</summary><div data-sb="daily" class="sb-table"></div></details>
+              <details><summary>期末未平仓持仓</summary><div data-sb="positions" class="sb-table"></div></details>
+              <details><summary>全部21项指标及不可用原因</summary><div data-sb="metrics" class="sb-table"></div></details>
+              <details><summary>本次交易日志</summary><div data-sb="logs" class="sb-logs"></div></details>
+              <p data-sb="evidence" class="db-help"></p>
+            </div>
+          </section>
+          <h3>项目原策略配置与数据检查</h3>
           <div class="db-notice" role="status">
             <span class="db-notice-icon" aria-hidden="true">i</span>
             <span>可直接选择项目已有策略，定位策略来源并检查历史档案。实际交易回测须通过数据准入并接通执行引擎，检查结果不产生收益。</span>
@@ -755,7 +778,7 @@
               <p class="db-help" id="db-config-help">正在读取项目真实策略池。</p>
               <form id="db-form">
                 <fieldset id="db-fields" disabled>
-                  <label>项目已有策略<select id="db-strategy" name="strategy"><option value="core_volume_price_trend_v1">核心量价趋势策略 v1</option></select><small id="db-strategy-source">读取策略来源后显示</small></label>
+                  <label>项目已有策略<select id="db-strategy" name="strategy"><option value="core_volume_price_trend_v1">核心量价趋势策略 v1</option></select><small id="db-strategy-source">读取策略来源后显示</small><small id="db-strategy-adaptation" aria-live="polite">正在读取策略适配状态</small></label>
                   <div class="db-config-actions"><button type="button" id="db-open-pool" class="db-button">打开研究与策略中的策略池</button><button type="button" id="db-check-data" class="db-button">检查历史档案是否可回测</button></div>
                   <div id="db-preflight" class="db-help" role="status" aria-live="polite" hidden></div>
                   <div class="db-field-pair">
@@ -1476,6 +1499,6 @@
         console.error('Return mapping interface failed to load', error);
       });
     </script>
-    <script type="module" src="/assets/data-backtest.js?v=20261129-project-strategies"></script>
+    <script type="module" src="/assets/data-backtest.js?v=20261129-strategy-adapter"></script>
   </body>
 </html>

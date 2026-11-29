@@ -1,4 +1,6 @@
+import {mountShortBacktest} from './short-backtest.js';
 const root = document.querySelector('#data-backtest-view');
+mountShortBacktest();
 const field = (id) => root.querySelector(`#db-${id}`);
 const state = { spec: null, catalog: [], loading: false, approved: null, revision: 0, preflightRevision: 0 };
 const primaryIds = ['strategy_return', 'strategy_annual_return', 'excess_return', 'benchmark_return'];
@@ -32,6 +34,8 @@ function updateBenchmarkCaption() {
 function updateStrategyState(){
   const strategy=state.catalog.find(row=>row.id===field('strategy').value);
   field('strategy-source').textContent=strategy?`策略ID：${strategy.id}；来源：${strategy.sources.join('；')}；${strategy.implementation}`:'项目策略池未找到所选策略';
+  const adaptation=strategy?.adaptation;
+  field('strategy-adaptation').textContent=adaptation?`类型：${adaptation.familyLabel}；${adaptation.statusLabel}。${adaptation.requiresFinancials?'财报策略定义已保留；首版不读取财报，后续经独立财报接口接入。':adaptation.localAdapterReady?'当前只生成候选排序与调仓信号；尚未连接本策略的历史因子提供者和账户撮合，不产生收益。':'本路线仍需独立实现策略规则和数据提供者。'}`:'正在读取策略适配状态';
   field('validate').disabled=!strategy?.canConfigure;
   field('config-help').textContent=strategy?.canConfigure?'已连接项目策略定义。可检查历史档案并校验配置；实际交易运行仍未开放。':'该策略的执行接口和专属参数尚未适配；下方账户参数为模板，可先检查数据，不能据此生成回测结果。';
   field('preflight').hidden=true;state.preflightRevision++;
@@ -99,13 +103,13 @@ async function load() {
     state.spec = spec;
     state.catalog=catalog.strategies||[];
     if(!state.catalog.length)throw Error('项目策略池未返回策略，请检查策略来源');
-    field('strategy').replaceChildren(...state.catalog.map(row=>{const option=document.createElement('option');option.value=row.id;option.textContent=row.name;return option;}));
+    field('strategy').replaceChildren(...state.catalog.map(row=>{const option=document.createElement('option');option.value=row.id;option.textContent=`${row.name}${row.adaptation?.requiresFinancials?'（财报型，后续接入）':''}`;return option;}));
     setForm(spec.defaultConfig);
     updateStrategyState();
     field('secondary-metrics').innerHTML = spec.metrics.filter((m) => !primaryIds.includes(m.id)).map((m) => `<article class="db-secondary-metric" data-db-metric="${esc(m.id)}" title="${esc(m.formula)}"><span>${esc(m.label)}</span><strong>--</strong></article>`).join('');
     field('formulas').innerHTML = spec.metrics.map((m) => `<div><dt>${esc(m.label)}</dt><dd>${esc(m.formula)}</dd></div>`).join('');
     field('fields').disabled = false;
-    message(`已读取项目内 ${state.catalog.length} 条策略/模块路线。可直接选择并检查历史数据；运行回测尚未开放。`);
+    message(`已读取项目内 ${state.catalog.length} 条策略/模块路线。先适配日线量价，财报接口已预留；策略池正式回测仍待接通。`);
   } catch (error) {
     state.spec = null;
     state.catalog = [];

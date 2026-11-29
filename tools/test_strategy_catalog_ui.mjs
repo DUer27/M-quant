@@ -22,6 +22,7 @@ try{
   assert.equal(await page.locator('#db-strategy option').count(),registry.strategies.length);
   assert.ok(registry.strategies.length>1);
   assert.equal(await page.locator('#db-strategy').inputValue(),'core_volume_price_trend_v1');
+  assert.match(await page.locator('#db-strategy-adaptation').innerText(),/信号适配已实现/);
   checks.push('真实项目策略池数量与界面一致，默认策略ID保持不变');
   await page.locator('#db-check-data').click();
   await page.locator('#db-preflight').getByText(/未运行策略交易/).waitFor();
@@ -30,6 +31,13 @@ try{
   assert.equal(await page.getByRole('button',{name:'运行回测 · 待开放',exact:true}).isEnabled(),false);
   assert.ok((await page.locator('.db-primary-card strong').allTextContents()).every(value=>value.trim()==='--'));
   checks.push('历史档案门禁保持关闭，未生成收益或假成交，时序仍为次日开盘');
+  await page.locator('#db-strategy').selectOption('jq_quality_profit_liquidity_v1');
+  assert.match(await page.locator('#db-strategy-adaptation').innerText(),/财报接口已预留/);
+  assert.match(await page.locator('#db-strategy').locator('option:checked').innerText(),/财报型，后续接入/);
+  assert.equal(await page.locator('#db-validate').isEnabled(),false);
+  await page.locator('#db-check-data').click();
+  await page.locator('#db-preflight').getByText(/当时已公告的财务数据/).waitFor();
+  checks.push('财报型策略保留并标注后续接入，不套用量价适配器');
   await page.locator('#db-strategy').selectOption('capital_follow_v0');
   assert.equal(await page.locator('#db-validate').isEnabled(),false);
   await page.locator('#db-check-data').click();

@@ -17,11 +17,11 @@ export function feeFor(side,priceCents,quantity){
 export function runShortBacktest(snapshot,input={},identity={},onProgress=()=>{}){
   const config=validateShortConfig(input),data=validateShortData(snapshot,config);
   const runId=identity.runId||'standalone',symbols=STRATEGY.symbols;
-  const initialCash=fen(config.initialCash);let cash=initialCash,orderSeq=0,eventSeq=0,fillSeq=0,cycleSeq=0;
+  const initialCash=fen(config.initialCash);let cash=initialCash,orderSeq=0,eventSeq=0,fillSeq=0,cycleSeq=0,realizedTotal=0;
   const positions=Object.fromEntries(symbols.map(code=>[code,{code,lots:[],cycle:null}]));
   const orders=[],fills=[],events=[],signals=[],daily=[],closedPositions=[];
   const fees={commission:0,stampDuty:0,transferFee:0,slippageImpact:0};
-  const log=(date,type,message,extra={})=>events.push({id:++eventSeq,date,type,message,...extra});
+  const log=(date,type,message,extra={})=>events.push({...extra,id:++eventSeq,date,type,message});
   const quantity=code=>positions[code].lots.reduce((n,l)=>n+l.quantity,0);
   const valueAt=day=>symbols.reduce((n,c)=>n+quantity(c)*fen(data.bars[c][day].close),0);
   const pending=()=>orders.filter(o=>['submitted','partial'].includes(o.status));
@@ -38,10 +38,15 @@ export function runShortBacktest(snapshot,input={},identity={},onProgress=()=>{}
     for(const code of symbols){
       const target=code===selected?lots(equity*STRATEGY.targetWeight/fen(data.bars[code][day].close)):0;
       const delta=target-quantity(code);if(!delta)continue;
-      const order={id:`${runId}-order-${++orderSeq}`,signalId:sig.id,code,side:delta>0?'buy':'sell',quantity:Math.abs(delta),remaining:Math.abs(delta),filledQuantity:0,
+      let unsubmitted=Math.abs(delta);
+      while(unsubmitted){
+      const orderQuantity=Math.min(unsubmitted,1_000_000);
+      const order={id:`${runId}-order-${++orderSeq}`,signalId:sig.id,code,side:delta>0?'buy':'sell',quantity:orderQuantity,remaining:orderQuantity,filledQuantity:0,
         submittedAt:sig.availableAt,signalDate:day,status:'submitted',liquidityReferenceDate:day,
         dailyQuantityCap:lots(data.bars[code][day].volume*.01),reason:null};
       orders.push(order);log(day,'order','提交次交易日开盘委托',{orderId:order.id,code,side:order.side,quantity:order.quantity});
+      unsubmitted-=orderQuantity;
+      }
     }
   }
   signal(data.baseDate);
@@ -69,10 +74,10 @@ export function runShortBacktest(snapshot,input={},identity={},onProgress=()=>{}
         p.lots.push({date:day,quantity:amount,cost:charge.gross+charge.total});
         p.cycle.buyCost+=charge.gross+charge.total;cash-=charge.gross+charge.total;
       }else{
-        let left=amount;
-        for(const lot of p.lots){if(!left||lot.date>=day)continue;const take=Math.min(left,lot.quantity),cost=take===lot.quantity?lot.cost:Math.round(lot.cost*take/lot.quantity);lot.quantity-=take;lot.cost-=cost;left-=take;}
+        let left=amount,allocatedCost=0;
+        for(const lot of p.lots){if(!left||lot.date>=day)continue;const take=Math.min(left,lot.quantity),cost=take===lot.quantity?lot.cost:Math.round(lot.cost*take/lot.quantity);lot.quantity-=take;lot.cost-=cost;left-=take;allocatedCost+=cost;}
         invariant(left===0,'卖出数量超过T+1可卖数量');p.lots=p.lots.filter(l=>l.quantity);
-        cash+=charge.gross-charge.total;p.cycle.sellNet+=charge.gross-charge.total;
+        cash+=charge.gross-charge.total;p.cycle.sellNet+=charge.gross-charge.total;realizedTotal+=charge.gross-charge.total-allocatedCost;
         if(!quantity(order.code)){closedPositions.push({...p.cycle,exitDate:day,netPnl:yuan(p.cycle.sellNet-p.cycle.buyCost)});p.cycle=null;}
       }
       used.set(usedKey,(used.get(usedKey)||0)+amount);
@@ -104,10 +109,12 @@ export function runShortBacktest(snapshot,input={},identity={},onProgress=()=>{}
   const last=daily.at(-1),openPositions=last.holdings;
   const realized=closedPositions.reduce((n,p)=>n+fen(p.netPnl),0);
   const openPnl=symbols.reduce((n,c)=>{const p=positions[c];return n+(p.cycle?(quantity(c)*fen(data.bars[c][config.end].close)+p.cycle.sellNet-p.cycle.buyCost):0);},0);
+  const unrealized=symbols.reduce((n,c)=>n+quantity(c)*fen(data.bars[c][config.end].close)-positions[c].lots.reduce((m,l)=>m+l.cost,0),0);
   invariant(initialCash+realized+openPnl===fen(last.equity),'已实现/未实现盈亏与账户资产不平');
+  invariant(initialCash+realizedTotal+unrealized===fen(last.equity),'部分平仓损益与剩余持仓成本不平');
   const configHash=createHash('sha256').update(JSON.stringify(config)).digest('hex');
   return {...metrics,status:'succeeded',runId,config,configHash,strategy:STRATEGY,actualRange:{...metrics.actualRange,requestedStart:config.start,requestedEnd:config.end},
-    orders,fills,events,signals,daily,initial,closedPositions,openPositions,finalAccount:{cash:last.cash,marketValue:last.marketValue,equity:last.equity,realizedPnl:yuan(realized),openCyclePnl:yuan(openPnl)},
+    orders,fills,events,signals,daily,initial,closedPositions,openPositions,finalAccount:{cash:last.cash,marketValue:last.marketValue,equity:last.equity,realizedPnl:yuan(realizedTotal),unrealizedPnl:yuan(unrealized),closedCyclePnl:yuan(realized),openCyclePnl:yuan(openPnl)},
     dataAudit:data.audit,feeRules:FEE_RULES,engineVersion:SHORT_ENGINE_VERSION,
     checks:{cashLedger:true,portfolioValuation:true,realizedAndOpenPnl:true,nonnegativeCash:true,quantitySettlement:'T+1',allSignalsBeforeFills:fills.every(f=>f.signalDate<f.date)},
     provenance:{...metrics.provenance,source:'strategy_execution',snapshotId:identity.snapshotId||null,strategyId:STRATEGY.id,engineVersion:SHORT_ENGINE_VERSION,

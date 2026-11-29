@@ -8,9 +8,10 @@ export const VALIDATION_STRATEGY = Object.freeze({id:'validation_bank_momentum_1
 export const FEE_RULES = Object.freeze({id:'cn-main-short-202611.v1',validFrom:'2026-11-02',validThrough:'2026-11-27',
   commissionRate:.00025,minimumCommission:5,stampDutySellRate:.0005,transferRate:.00001,slippageBps:5,
   assumptions:'佣金万分之2.5、最低5元和滑点5bp为沿用项目默认的模拟假设；佣金视为包含经手费及监管费，不重复收取。仅覆盖本验证窗口。',
-  sources:[{label:'财政部、税务总局：2023-08-28起证券交易印花税减半',url:'https://www.gov.cn/zhengce/zhengceku/202308/content_6900588.htm'},
-    {label:'深交所现行收费说明：A股过户费为成交金额0.001%，由中国结算收取',url:'https://www.szse.cn/www/investor/knowledge/basics/cost/t20090925_529141.html'},
-    {label:'上交所交易规则：主板竞价交易及交易单位',url:'https://www.sse.com.cn/lawandrules/sselawsrules2025/stocks/trading/c/c_20260424_10895818.shtml'}]});
+  sources:[{label:'上交所：2023-08-28起证券交易印花税减半',url:'https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20230827_5725662.shtml'},
+    {label:'cnht.com.cn 2026-04-29费用公示：卖出印花税0.5‰、双向过户费0.01‰',url:'https://www.cnht.com.cn/ueditor/jsp/upload/file/20260429/1777451680723035407.pdf'},
+    {label:'上交所2026年交易规则（7月6日生效）：主板、T+1及交易单位',url:'https://www.sse.com.cn/lawandrules/sselawsrules2025/stocks/exchange/c/c_20260424_10816482.shtml'},
+    {label:'深交所2026年交易规则',url:'https://docs.static.szse.cn/www/lawrules/rule/trade/W020260424690713155663.pdf'}]});
 const fail=message=>{throw Object.assign(Error(message),{status:400});};
 const validDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
 export function validateShortConfig(input={}){

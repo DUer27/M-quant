@@ -1,0 +1,32 @@
+{
+  "runId": "ff7beb96-bee4-4f0b-a17e-60e71a178ab8",
+  "status": "succeeded",
+  "createdAt": "2026-11-29T09:52:30.859Z",
+  "config": {
+    "strategyId": "validation_bank_momentum_10d_v1",
+    "start": "2026-11-02",
+    "end": "2026-11-27",
+    "initialCash": 1000000
+  },
+  "snapshotId": "e071cd956307f88bafe57e9bbdda7b71ba88f5876d746bf9c40fe1af377bb861",
+  "progress": {
+    "processed": 20,
+    "total": 20
+  },
+  "codeHashes": {
+    "short-data.mjs": "4f46b544d5e8adfa22f6c999e5aff77d893a3acd6ba1df13aa65d6867aaefec4",
+    "short-engine.mjs": "f6874df6e6372081e6236412b088a1857bfe94093bf4f27539b3bd35e7cbe182",
+    "short-worker.mjs": "ea3476fd07a5e2b5605e1afa71a5f59de1c221f79403e1d0fec23aadcbad582e",
+    "metrics.mjs": "40ef804e66751808fbe5663b26fe55a8e25d483f2d82e4ee605e54eafbb6023d"
+  },
+  "startedAt": "2026-11-29T09:52:30.862Z",
+  "checks": {
+    "cashLedger": true,
+    "portfolioValuation": true,
+    "realizedAndOpenPnl": true,
+    "nonnegativeCash": true,
+    "quantitySettlement": "T+1",
+    "allSignalsBeforeFills": true
+  },
+  "finishedAt": "2026-11-29T09:52:30.935Z"
+}

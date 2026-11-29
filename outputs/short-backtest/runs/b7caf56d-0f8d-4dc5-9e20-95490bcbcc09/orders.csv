@@ -1,0 +1,7 @@
+﻿orderId,signalDate,code,side,quantity,filledQuantity,remaining,status,reason
+b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-order-1,2026-10-30,sh.600000,buy,85300,85300,0,filled,已成交
+b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-order-2,2026-11-06,sh.600000,sell,85300,85300,0,filled,已成交
+b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-order-3,2026-11-06,sz.000001,buy,72700,72700,0,filled,已成交
+b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-order-4,2026-11-13,sh.600000,buy,83500,83500,0,filled,已成交
+b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-order-5,2026-11-13,sz.000001,sell,72700,72700,0,filled,已成交
+b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-order-6,2026-11-20,sh.600000,sell,900,900,0,filled,已成交
