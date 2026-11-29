@@ -1,0 +1,27 @@
+{
+  "records": 134,
+  "checks": {
+    "grossMinusCost": {
+      "checked": 4682,
+      "failures": []
+    },
+    "turnoverCost": {
+      "checked": 6558,
+      "failures": []
+    }
+  },
+  "currentPressureSellFees": {
+    "checked": 655,
+    "failures": []
+  },
+  "legacyJqPressureGrossReturns": {
+    "checked": 50,
+    "failures": []
+  },
+  "localSwitchPreview": {
+    "checked": 20,
+    "deductedCostValues": [
+      "0.001000"
+    ]
+  }
+}

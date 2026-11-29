@@ -1,0 +1,5739 @@
+{
+  "provider": "baostock",
+  "clientVersion": "00.9.40",
+  "testedAt": "2026-11-26T18:53:44+08:00",
+  "status": "verified_sample",
+  "probes": [
+    {
+      "id": "old_stock",
+      "capability": "historical_daily",
+      "parameters": {
+        "code": "sh.600000",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "start_date": "2009-01-01",
+        "end_date": "2009-01-20",
+        "frequency": "d",
+        "adjustflag": "3"
+      },
+      "status": "verified_sample",
+      "errorCode": "0",
+      "message": "success",
+      "fields": [
+        "date",
+        "code",
+        "open",
+        "high",
+        "low",
+        "close",
+        "preclose",
+        "volume",
+        "amount",
+        "adjustflag",
+        "turn",
+        "tradestatus",
+        "pctChg",
+        "isST"
+      ],
+      "rowCount": 12,
+      "rows": [
+        {
+          "date": "2009-01-05",
+          "code": "sh.600000",
+          "open": "13.5100",
+          "high": "13.7700",
+          "low": "13.3500",
+          "close": "13.7200",
+          "preclose": "13.2500",
+          "volume": "50314256",
+          "amount": "681487649.0000",
+          "adjustflag": "3",
+          "turn": "1.003841",
+          "tradestatus": "1",
+          "pctChg": "3.547200",
+          "isST": "0"
+        },
+        {
+          "date": "2009-01-06",
+          "code": "sh.600000",
+          "open": "13.9200",
+          "high": "14.6000",
+          "low": "13.9200",
+          "close": "14.4800",
+          "preclose": "13.7200",
+          "volume": "95849600",
+          "amount": "1370233893.0000",
+          "adjustflag": "3",
+          "turn": "1.912336",
+          "tradestatus": "1",
+          "pctChg": "5.539400",
+          "isST": "0"
+        },
+        {
+          "date": "2009-01-07",
+          "code": "sh.600000",
+          "open": "14.4800",
+          "high": "14.5800",
+          "low": "14.2200",
+          "close": "14.2900",
+          "preclose": "14.4800",
+          "volume": "61893877",
+          "amount": "890268123.0000",
+          "adjustflag": "3",
+          "turn": "1.234871",
+          "tradestatus": "1",
+          "pctChg": "-1.312200",
+          "isST": "0"
+        },
+        {
+          "date": "2009-01-08",
+          "code": "sh.600000",
+          "open": "13.8800",
+          "high": "13.9500",
+          "low": "13.5600",
+          "close": "13.6500",
+          "preclose": "14.2900",
+          "volume": "60122006",
+          "amount": "828613070.0000",
+          "adjustflag": "3",
+          "turn": "1.199519",
+          "tradestatus": "1",
+          "pctChg": "-4.478700",
+          "isST": "0"
+        },
+        {
+          "date": "2009-01-09",
+          "code": "sh.600000",
+          "open": "13.6800",
+          "high": "14.1600",
+          "low": "13.6800",
+          "close": "14.0900",
+          "preclose": "13.6500",
+          "volume": "56730533",
+          "amount": "794171625.0000",
+          "adjustflag": "3",
+          "turn": "1.131855",
+          "tradestatus": "1",
+          "pctChg": "3.223400",
+          "isST": "0"
+        },
+        {
+          "date": "2009-01-12",
+          "code": "sh.600000",
+          "open": "14.0900",
+          "high": "14.6400",
+          "low": "14.0700",
+          "close": "14.3000",
+          "preclose": "14.0900",
+          "volume": "75404646",
+          "amount": "1083342342.0000",
+          "adjustflag": "3",
+          "turn": "1.504430",
+          "tradestatus": "1",
+          "pctChg": "1.490400",
+          "isST": "0"
+        },
+        {
+          "date": "2009-01-13",
+          "code": "sh.600000",
+          "open": "13.9200",
+          "high": "14.2000",
+          "low": "13.8000",
+          "close": "13.9900",
+          "preclose": "14.3000",
+          "volume": "52456034",
+          "amount": "733991898.0000",
+          "adjustflag": "3",
+          "turn": "1.046572",
+          "tradestatus": "1",
+          "pctChg": "-2.167800",
+          "isST": "0"
+        },
+        {
+          "date": "2009-01-14",
+          "code": "sh.600000",
+          "open": "13.9600",
+          "high": "15.2400",
+          "low": "13.8800",
+          "close": "15.1200",
+          "preclose": "13.9900",
+          "volume": "113027754",
+          "amount": "1661788515.0000",
+          "adjustflag": "3",
+          "turn": "2.255064",
+          "tradestatus": "1",
+          "pctChg": "8.077200",
+          "isST": "0"
+        },
+        {
+          "date": "2009-01-15",
+          "code": "sh.600000",
+          "open": "14.8000",
+          "high": "15.4400",
+          "low": "14.7000",
+          "close": "15.1100",
+          "preclose": "15.1200",
+          "volume": "119811756",
+          "amount": "1814321140.0000",
+          "adjustflag": "3",
+          "turn": "2.390415",
+          "tradestatus": "1",
+          "pctChg": "-0.066100",
+          "isST": "0"
+        },
+        {
+          "date": "2009-01-16",
+          "code": "sh.600000",
+          "open": "15.2000",
+          "high": "16.1000",
+          "low": "15.2000",
+          "close": "15.6200",
+          "preclose": "15.1100",
+          "volume": "112442014",
+          "amount": "1772421172.0000",
+          "adjustflag": "3",
+          "turn": "2.243378",
+          "tradestatus": "1",
+          "pctChg": "3.375200",
+          "isST": "0"
+        },
+        {
+          "date": "2009-01-19",
+          "code": "sh.600000",
+          "open": "15.8500",
+          "high": "16.8300",
+          "low": "15.8300",
+          "close": "15.9600",
+          "preclose": "15.6200",
+          "volume": "108471237",
+          "amount": "1768812602.0000",
+          "adjustflag": "3",
+          "turn": "2.164155",
+          "tradestatus": "1",
+          "pctChg": "2.176700",
+          "isST": "0"
+        },
+        {
+          "date": "2009-01-20",
+          "code": "sh.600000",
+          "open": "15.9200",
+          "high": "16.2800",
+          "low": "15.8100",
+          "close": "16.2000",
+          "preclose": "15.9600",
+          "volume": "49824604",
+          "amount": "803139790.0000",
+          "adjustflag": "3",
+          "turn": "0.994072",
+          "tradestatus": "1",
+          "pctChg": "1.503800",
+          "isST": "0"
+        }
+      ]
+    },
+    {
+      "id": "recent_stock",
+      "capability": "recent_daily",
+      "parameters": {
+        "code": "sh.600000",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "start_date": "2026-11-08",
+        "end_date": "2026-11-25",
+        "frequency": "d",
+        "adjustflag": "3"
+      },
+      "status": "verified_sample",
+      "errorCode": "0",
+      "message": "success",
+      "fields": [
+        "date",
+        "code",
+        "open",
+        "high",
+        "low",
+        "close",
+        "preclose",
+        "volume",
+        "amount",
+        "adjustflag",
+        "turn",
+        "tradestatus",
+        "pctChg",
+        "isST"
+      ],
+      "rowCount": 13,
+      "rows": [
+        {
+          "date": "2026-11-09",
+          "code": "sh.600000",
+          "open": "9.9400",
+          "high": "10.1500",
+          "low": "9.9400",
+          "close": "10.1000",
+          "preclose": "10.0300",
+          "volume": "52173928",
+          "amount": "524028072.4600",
+          "adjustflag": "3",
+          "turn": "0.156700",
+          "tradestatus": "1",
+          "pctChg": "0.697900",
+          "isST": "0"
+        },
+        {
+          "date": "2026-11-10",
+          "code": "sh.600000",
+          "open": "10.0600",
+          "high": "10.2400",
+          "low": "10.0000",
+          "close": "10.2000",
+          "preclose": "10.1000",
+          "volume": "47782652",
+          "amount": "485074221.1600",
+          "adjustflag": "3",
+          "turn": "0.143500",
+          "tradestatus": "1",
+          "pctChg": "0.990100",
+          "isST": "0"
+        },
+        {
+          "date": "2026-11-11",
+          "code": "sh.600000",
+          "open": "10.2200",
+          "high": "10.3100",
+          "low": "10.1500",
+          "close": "10.1700",
+          "preclose": "10.2000",
+          "volume": "48504583",
+          "amount": "496375447.9900",
+          "adjustflag": "3",
+          "turn": "0.145600",
+          "tradestatus": "1",
+          "pctChg": "-0.294100",
+          "isST": "0"
+        },
+        {
+          "date": "2026-11-12",
+          "code": "sh.600000",
+          "open": "10.1400",
+          "high": "10.2400",
+          "low": "10.0300",
+          "close": "10.2100",
+          "preclose": "10.1700",
+          "volume": "50081746",
+          "amount": "508447360.7600",
+          "adjustflag": "3",
+          "turn": "0.150400",
+          "tradestatus": "1",
+          "pctChg": "0.393300",
+          "isST": "0"
+        },
+        {
+          "date": "2026-11-13",
+          "code": "sh.600000",
+          "open": "10.1900",
+          "high": "10.4400",
+          "low": "10.1200",
+          "close": "10.4000",
+          "preclose": "10.2100",
+          "volume": "76157313",
+          "amount": "786507840.9000",
+          "adjustflag": "3",
+          "turn": "0.228700",
+          "tradestatus": "1",
+          "pctChg": "1.860900",
+          "isST": "0"
+        },
+        {
+          "date": "2026-11-16",
+          "code": "sh.600000",
+          "open": "10.4500",
+          "high": "10.7800",
+          "low": "10.3900",
+          "close": "10.7800",
+          "preclose": "10.4000",
+          "volume": "96415701",
+          "amount": "1027916511.9500",
+          "adjustflag": "3",
+          "turn": "0.289500",
+          "tradestatus": "1",
+          "pctChg": "3.653800",
+          "isST": "0"
+        },
+        {
+          "date": "2026-11-17",
+          "code": "sh.600000",
+          "open": "10.7800",
+          "high": "10.8800",
+          "low": "10.7300",
+          "close": "10.8600",
+          "preclose": "10.7800",
+          "volume": "92524741",
+          "amount": "1001244168.6400",
+          "adjustflag": "3",
+          "turn": "0.277800",
+          "tradestatus": "1",
+          "pctChg": "0.742100",
+          "isST": "0"
+        },
+        {
+          "date": "2026-11-18",
+          "code": "sh.600000",
+          "open": "10.7600",
+          "high": "10.8900",
+          "low": "10.6800",
+          "close": "10.7200",
+          "preclose": "10.8600",
+          "volume": "65527092",
+          "amount": "705135656.4100",
+          "adjustflag": "3",
+          "turn": "0.196700",
+          "tradestatus": "1",
+          "pctChg": "-1.289100",
+          "isST": "0"
+        },
+        {
+          "date": "2026-11-19",
+          "code": "sh.600000",
+          "open": "10.7200",
+          "high": "10.8200",
+          "low": "10.6100",
+          "close": "10.7000",
+          "preclose": "10.7200",
+          "volume": "67763411",
+          "amount": "724764776.9300",
+          "adjustflag": "3",
+          "turn": "0.203500",
+          "tradestatus": "1",
+          "pctChg": "-0.186600",
+          "isST": "0"
+        },
+        {
+          "date": "2026-11-20",
+          "code": "sh.600000",
+          "open": "10.6800",
+          "high": "10.8800",
+          "low": "10.6000",
+          "close": "10.8700",
+          "preclose": "10.7000",
+          "volume": "100866741",
+          "amount": "1080161853.7200",
+          "adjustflag": "3",
+          "turn": "0.302900",
+          "tradestatus": "1",
+          "pctChg": "1.588800",
+          "isST": "0"
+        },
+        {
+          "date": "2026-11-23",
+          "code": "sh.600000",
+          "open": "10.8000",
+          "high": "10.8600",
+          "low": "10.6400",
+          "close": "10.7500",
+          "preclose": "10.8700",
+          "volume": "78526337",
+          "amount": "843322103.5300",
+          "adjustflag": "3",
+          "turn": "0.235800",
+          "tradestatus": "1",
+          "pctChg": "-1.104000",
+          "isST": "0"
+        },
+        {
+          "date": "2026-11-24",
+          "code": "sh.600000",
+          "open": "10.6200",
+          "high": "10.7500",
+          "low": "10.4500",
+          "close": "10.6900",
+          "preclose": "10.7500",
+          "volume": "72450363",
+          "amount": "771751340.5400",
+          "adjustflag": "3",
+          "turn": "0.217500",
+          "tradestatus": "1",
+          "pctChg": "-0.558100",
+          "isST": "0"
+        },
+        {
+          "date": "2026-11-25",
+          "code": "sh.600000",
+          "open": "10.7400",
+          "high": "10.7900",
+          "low": "10.5200",
+          "close": "10.6700",
+          "preclose": "10.6900",
+          "volume": "71758061",
+          "amount": "761740929.5100",
+          "adjustflag": "3",
+          "turn": "0.215500",
+          "tradestatus": "1",
+          "pctChg": "-0.187100",
+          "isST": "0"
+        }
+      ]
+    },
+    {
+      "id": "old_membership",
+      "capability": "historical_constituents",
+      "parameters": {
+        "date": "2009-01-05"
+      },
+      "status": "verified_sample",
+      "errorCode": "0",
+      "message": "success",
+      "fields": [
+        "updateDate",
+        "code",
+        "code_name"
+      ],
+      "rowCount": 300,
+      "rows": [
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600000",
+          "code_name": "浦发银行"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600001",
+          "code_name": "邯郸钢铁"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600004",
+          "code_name": "白云机场"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600005",
+          "code_name": "武钢股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600006",
+          "code_name": "东风汽车"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600007",
+          "code_name": "中国国贸"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600008",
+          "code_name": "首创股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600009",
+          "code_name": "上海机场"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600010",
+          "code_name": "包钢股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600011",
+          "code_name": "华能国际"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600015",
+          "code_name": "华夏银行"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600016",
+          "code_name": "民生银行"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600017",
+          "code_name": "日照港"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600018",
+          "code_name": "上港集团"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600019",
+          "code_name": "宝钢股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600020",
+          "code_name": "中原高速"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600021",
+          "code_name": "上海电力"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600022",
+          "code_name": "山东钢铁"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600026",
+          "code_name": "中远海能"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600027",
+          "code_name": "华电国际"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600028",
+          "code_name": "中国石化"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600029",
+          "code_name": "南方航空"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600030",
+          "code_name": "中信证券"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600031",
+          "code_name": "三一重工"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600033",
+          "code_name": "福建高速"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600036",
+          "code_name": "招商银行"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600037",
+          "code_name": "歌华有线"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600048",
+          "code_name": "保利地产"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600050",
+          "code_name": "中国联通"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600058",
+          "code_name": "五矿发展"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600062",
+          "code_name": "华润双鹤"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600066",
+          "code_name": "宇通客车"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600068",
+          "code_name": "葛洲坝"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600085",
+          "code_name": "同仁堂"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600087",
+          "code_name": "退市长油"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600089",
+          "code_name": "特变电工"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600096",
+          "code_name": "云天化"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600098",
+          "code_name": "广州发展"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600100",
+          "code_name": "同方股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600102",
+          "code_name": "莱钢股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600104",
+          "code_name": "上汽集团"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600108",
+          "code_name": "亚盛集团"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600109",
+          "code_name": "国金证券"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600110",
+          "code_name": "诺德股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600111",
+          "code_name": "北方稀土"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600115",
+          "code_name": "东方航空"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600117",
+          "code_name": "西宁特钢"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600118",
+          "code_name": "中国卫星"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600123",
+          "code_name": "兰花科创"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600125",
+          "code_name": "铁龙物流"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600132",
+          "code_name": "重庆啤酒"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600143",
+          "code_name": "金发科技"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600150",
+          "code_name": "*ST船舶"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600151",
+          "code_name": "航天机电"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600153",
+          "code_name": "建发股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600158",
+          "code_name": "中体产业"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600170",
+          "code_name": "上海建工"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600177",
+          "code_name": "雅戈尔"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600183",
+          "code_name": "生益科技"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600188",
+          "code_name": "兖州煤业"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600196",
+          "code_name": "复星医药"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600208",
+          "code_name": "新湖中宝"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600210",
+          "code_name": "紫江企业"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600219",
+          "code_name": "南山铝业"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600220",
+          "code_name": "江苏阳光"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600221",
+          "code_name": "海航控股"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600236",
+          "code_name": "桂冠电力"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600251",
+          "code_name": "冠农股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600256",
+          "code_name": "广汇能源"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600266",
+          "code_name": "北京城建"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600269",
+          "code_name": "赣粤高速"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600270",
+          "code_name": "外运发展"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600271",
+          "code_name": "航天信息"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600282",
+          "code_name": "南钢股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600299",
+          "code_name": "安迪苏"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600307",
+          "code_name": "酒钢宏兴"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600308",
+          "code_name": "华泰股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600309",
+          "code_name": "万华化学"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600316",
+          "code_name": "洪都航空"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600320",
+          "code_name": "振华重工"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600325",
+          "code_name": "华发股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600331",
+          "code_name": "宏达股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600348",
+          "code_name": "阳泉煤业"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600350",
+          "code_name": "山东高速"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600357",
+          "code_name": "承德钒钛"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600362",
+          "code_name": "江西铜业"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600376",
+          "code_name": "首开股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600380",
+          "code_name": "健康元"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600383",
+          "code_name": "金地集团"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600415",
+          "code_name": "小商品城"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600418",
+          "code_name": "江淮汽车"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600426",
+          "code_name": "华鲁恒升"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600428",
+          "code_name": "中远海特"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600432",
+          "code_name": "退市吉恩"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600456",
+          "code_name": "宝钛股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600489",
+          "code_name": "中金黄金"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600497",
+          "code_name": "驰宏锌锗"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600500",
+          "code_name": "中化国际"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600508",
+          "code_name": "上海能源"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600519",
+          "code_name": "贵州茅台"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600528",
+          "code_name": "中铁工业"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600547",
+          "code_name": "山东黄金"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600548",
+          "code_name": "深高速"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600549",
+          "code_name": "厦门钨业"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600550",
+          "code_name": "保变电气"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600569",
+          "code_name": "安阳钢铁"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600583",
+          "code_name": "海油工程"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600585",
+          "code_name": "海螺水泥"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600588",
+          "code_name": "用友网络"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600591",
+          "code_name": "*ST上航"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600595",
+          "code_name": "中孚实业"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600596",
+          "code_name": "新安股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600597",
+          "code_name": "光明乳业"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600598",
+          "code_name": "北大荒"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600600",
+          "code_name": "青岛啤酒"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600601",
+          "code_name": "方正科技"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600611",
+          "code_name": "大众交通"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600616",
+          "code_name": "金枫酒业"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600631",
+          "code_name": "百联股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600635",
+          "code_name": "大众公用"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600638",
+          "code_name": "新黄浦"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600639",
+          "code_name": "浦东金桥"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600642",
+          "code_name": "申能股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600643",
+          "code_name": "爱建集团"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600649",
+          "code_name": "城投控股"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600653",
+          "code_name": "申华控股"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600655",
+          "code_name": "豫园股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600660",
+          "code_name": "福耀玻璃"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600663",
+          "code_name": "陆家嘴"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600664",
+          "code_name": "哈药股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600674",
+          "code_name": "川投能源"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600675",
+          "code_name": "中华企业"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600685",
+          "code_name": "中船防务"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600688",
+          "code_name": "上海石化"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600690",
+          "code_name": "青岛海尔"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600694",
+          "code_name": "大商股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600717",
+          "code_name": "天津港"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600737",
+          "code_name": "中粮糖业"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600739",
+          "code_name": "辽宁成大"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600741",
+          "code_name": "华域汽车"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600747",
+          "code_name": "ST大控"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600748",
+          "code_name": "上实发展"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600761",
+          "code_name": "安徽合力"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600770",
+          "code_name": "综艺股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600779",
+          "code_name": "水井坊"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600780",
+          "code_name": "通宝能源"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600795",
+          "code_name": "国电电力"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600804",
+          "code_name": "鹏博士"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600808",
+          "code_name": "马钢股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600809",
+          "code_name": "山西汾酒"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600811",
+          "code_name": "东方集团"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600812",
+          "code_name": "华北制药"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600820",
+          "code_name": "隧道股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600832",
+          "code_name": "东方明珠"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600835",
+          "code_name": "上海机电"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600837",
+          "code_name": "海通证券"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600839",
+          "code_name": "四川长虹"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600859",
+          "code_name": "王府井"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600863",
+          "code_name": "内蒙华电"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600874",
+          "code_name": "创业环保"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600875",
+          "code_name": "东方电气"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600879",
+          "code_name": "航天电子"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600881",
+          "code_name": "亚泰集团"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600886",
+          "code_name": "国投电力"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600887",
+          "code_name": "伊利股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600895",
+          "code_name": "张江高科"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600900",
+          "code_name": "长江电力"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600961",
+          "code_name": "株冶集团"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600978",
+          "code_name": "宜华生活"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.600997",
+          "code_name": "开滦股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.601001",
+          "code_name": "大同煤业"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.601003",
+          "code_name": "柳钢股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.601005",
+          "code_name": "重庆钢铁"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.601006",
+          "code_name": "大秦铁路"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.601009",
+          "code_name": "南京银行"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.601088",
+          "code_name": "中国神华"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.601111",
+          "code_name": "中国国航"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.601166",
+          "code_name": "兴业银行"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.601168",
+          "code_name": "西部矿业"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.601169",
+          "code_name": "北京银行"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.601186",
+          "code_name": "中国铁建"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.601318",
+          "code_name": "中国平安"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.601328",
+          "code_name": "交通银行"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.601333",
+          "code_name": "广深铁路"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.601390",
+          "code_name": "中国中铁"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.601398",
+          "code_name": "工商银行"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.601588",
+          "code_name": "北辰实业"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.601600",
+          "code_name": "中国铝业"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.601601",
+          "code_name": "中国太保"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.601628",
+          "code_name": "中国人寿"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.601666",
+          "code_name": "平煤股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.601699",
+          "code_name": "潞安环能"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.601808",
+          "code_name": "中海油服"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.601857",
+          "code_name": "中国石油"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.601866",
+          "code_name": "中远海发"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.601872",
+          "code_name": "招商轮船"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.601898",
+          "code_name": "中煤能源"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.601899",
+          "code_name": "紫金矿业"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.601918",
+          "code_name": "新集能源"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.601919",
+          "code_name": "中远海控"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.601939",
+          "code_name": "建设银行"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.601958",
+          "code_name": "金钼股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.601988",
+          "code_name": "中国银行"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.601991",
+          "code_name": "大唐发电"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sh.601998",
+          "code_name": "中信银行"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000001",
+          "code_name": "平安银行"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000002",
+          "code_name": "万科A"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000009",
+          "code_name": "中国宝安"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000012",
+          "code_name": "南玻A"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000021",
+          "code_name": "深科技"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000024",
+          "code_name": "招商地产"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000027",
+          "code_name": "深圳能源"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000031",
+          "code_name": "中粮地产"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000039",
+          "code_name": "中集集团"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000046",
+          "code_name": "泛海控股"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000059",
+          "code_name": "华锦股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000060",
+          "code_name": "中金岭南"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000061",
+          "code_name": "农产品"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000063",
+          "code_name": "中兴通讯"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000069",
+          "code_name": "华侨城A"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000088",
+          "code_name": "盐田港"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000089",
+          "code_name": "深圳机场"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000100",
+          "code_name": "TCL集团"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000157",
+          "code_name": "中联重科"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000301",
+          "code_name": "东方盛虹"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000338",
+          "code_name": "潍柴动力"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000401",
+          "code_name": "冀东水泥"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000402",
+          "code_name": "金融街"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000422",
+          "code_name": "*ST宜化"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000423",
+          "code_name": "东阿阿胶"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000425",
+          "code_name": "徐工机械"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000488",
+          "code_name": "晨鸣纸业"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000503",
+          "code_name": "国新健康"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000527",
+          "code_name": "美的电器"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000528",
+          "code_name": "柳工"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000538",
+          "code_name": "云南白药"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000539",
+          "code_name": "粤电力A"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000543",
+          "code_name": "皖能电力"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000559",
+          "code_name": "万向钱潮"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000562",
+          "code_name": "宏源证券"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000568",
+          "code_name": "泸州老窖"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000612",
+          "code_name": "焦作万方"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000623",
+          "code_name": "吉林敖东"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000625",
+          "code_name": "长安汽车"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000629",
+          "code_name": "攀钢钒钛"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000630",
+          "code_name": "铜陵有色"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000651",
+          "code_name": "格力电器"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000652",
+          "code_name": "泰达股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000667",
+          "code_name": "美好置业"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000680",
+          "code_name": "山推股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000686",
+          "code_name": "东北证券"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000690",
+          "code_name": "宝新能源"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000709",
+          "code_name": "河钢股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000717",
+          "code_name": "韶钢松山"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000718",
+          "code_name": "苏宁环球"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000725",
+          "code_name": "京东方A"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000728",
+          "code_name": "国元证券"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000729",
+          "code_name": "燕京啤酒"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000755",
+          "code_name": "*ST三维"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000758",
+          "code_name": "中色股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000767",
+          "code_name": "漳泽电力"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000768",
+          "code_name": "中航飞机"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000778",
+          "code_name": "新兴铸管"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000783",
+          "code_name": "长江证券"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000792",
+          "code_name": "盐湖股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000793",
+          "code_name": "华闻传媒"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000800",
+          "code_name": "一汽轿车"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000807",
+          "code_name": "云铝股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000822",
+          "code_name": "山东海化"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000825",
+          "code_name": "太钢不锈"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000829",
+          "code_name": "天音控股"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000839",
+          "code_name": "中信国安"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000858",
+          "code_name": "五粮液"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000876",
+          "code_name": "新希望"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000878",
+          "code_name": "云南铜业"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000895",
+          "code_name": "双汇发展"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000897",
+          "code_name": "津滨发展"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000898",
+          "code_name": "鞍钢股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000900",
+          "code_name": "现代投资"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000912",
+          "code_name": "*ST天化"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000917",
+          "code_name": "电广传媒"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000927",
+          "code_name": "一汽夏利"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000932",
+          "code_name": "华菱钢铁"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000933",
+          "code_name": "神火股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000937",
+          "code_name": "冀中能源"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000951",
+          "code_name": "中国重汽"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000959",
+          "code_name": "首钢股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000960",
+          "code_name": "锡业股份"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000968",
+          "code_name": "蓝焰控股"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000969",
+          "code_name": "安泰科技"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.000983",
+          "code_name": "西山煤电"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.002001",
+          "code_name": "新和成"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.002024",
+          "code_name": "苏宁易购"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.002097",
+          "code_name": "山河智能"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.002128",
+          "code_name": "露天煤业"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.002142",
+          "code_name": "宁波银行"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.002146",
+          "code_name": "荣盛发展"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.002152",
+          "code_name": "广电运通"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.002155",
+          "code_name": "湖南黄金"
+        },
+        {
+          "updateDate": "2009-01-05",
+          "code": "sz.002202",
+          "code_name": "金风科技"
+        }
+      ],
+      "observedDates": [
+        "2009-01-05"
+      ]
+    },
+    {
+      "id": "middle_membership",
+      "capability": "historical_constituents",
+      "parameters": {
+        "date": "2024-01-02"
+      },
+      "status": "partial",
+      "errorCode": "0",
+      "message": "success",
+      "fields": [
+        "updateDate",
+        "code",
+        "code_name"
+      ],
+      "rowCount": 300,
+      "rows": [
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600000",
+          "code_name": "浦发银行"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600009",
+          "code_name": "上海机场"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600010",
+          "code_name": "包钢股份"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600011",
+          "code_name": "华能国际"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600015",
+          "code_name": "华夏银行"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600016",
+          "code_name": "民生银行"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600018",
+          "code_name": "上港集团"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600019",
+          "code_name": "宝钢股份"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600023",
+          "code_name": "浙能电力"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600025",
+          "code_name": "华能水电"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600028",
+          "code_name": "中国石化"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600029",
+          "code_name": "南方航空"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600030",
+          "code_name": "中信证券"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600031",
+          "code_name": "三一重工"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600036",
+          "code_name": "招商银行"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600039",
+          "code_name": "四川路桥"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600048",
+          "code_name": "保利发展"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600050",
+          "code_name": "中国联通"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600061",
+          "code_name": "国投资本"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600085",
+          "code_name": "同仁堂"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600089",
+          "code_name": "特变电工"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600104",
+          "code_name": "上汽集团"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600111",
+          "code_name": "北方稀土"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600115",
+          "code_name": "中国东航"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600132",
+          "code_name": "重庆啤酒"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600150",
+          "code_name": "中国船舶"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600176",
+          "code_name": "中国巨石"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600183",
+          "code_name": "生益科技"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600188",
+          "code_name": "兖矿能源"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600196",
+          "code_name": "复星医药"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600219",
+          "code_name": "南山铝业"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600233",
+          "code_name": "圆通速递"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600276",
+          "code_name": "恒瑞医药"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600309",
+          "code_name": "万华化学"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600332",
+          "code_name": "白云山"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600346",
+          "code_name": "恒力石化"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600362",
+          "code_name": "江西铜业"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600372",
+          "code_name": "中航机载"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600406",
+          "code_name": "国电南瑞"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600426",
+          "code_name": "华鲁恒升"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600436",
+          "code_name": "片仔癀"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600438",
+          "code_name": "通威股份"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600460",
+          "code_name": "士兰微"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600489",
+          "code_name": "中金黄金"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600515",
+          "code_name": "海南机场"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600519",
+          "code_name": "贵州茅台"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600547",
+          "code_name": "山东黄金"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600570",
+          "code_name": "恒生电子"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600584",
+          "code_name": "长电科技"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600585",
+          "code_name": "海螺水泥"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600588",
+          "code_name": "用友网络"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600600",
+          "code_name": "青岛啤酒"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600606",
+          "code_name": "绿地控股"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600660",
+          "code_name": "福耀玻璃"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600674",
+          "code_name": "川投能源"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600690",
+          "code_name": "海尔智家"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600732",
+          "code_name": "爱旭股份"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600741",
+          "code_name": "华域汽车"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600745",
+          "code_name": "闻泰科技"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600754",
+          "code_name": "锦江酒店"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600760",
+          "code_name": "中航沈飞"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600795",
+          "code_name": "国电电力"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600803",
+          "code_name": "新奥股份"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600809",
+          "code_name": "山西汾酒"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600837",
+          "code_name": "海通证券"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600845",
+          "code_name": "宝信软件"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600875",
+          "code_name": "东方电气"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600886",
+          "code_name": "国投电力"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600887",
+          "code_name": "伊利股份"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600893",
+          "code_name": "航发动力"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600900",
+          "code_name": "长江电力"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600905",
+          "code_name": "三峡能源"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600918",
+          "code_name": "中泰证券"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600919",
+          "code_name": "江苏银行"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600926",
+          "code_name": "杭州银行"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600938",
+          "code_name": "中国海油"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600941",
+          "code_name": "中国移动"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600958",
+          "code_name": "东方证券"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600989",
+          "code_name": "宝丰能源"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.600999",
+          "code_name": "招商证券"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601006",
+          "code_name": "大秦铁路"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601009",
+          "code_name": "南京银行"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601012",
+          "code_name": "隆基绿能"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601021",
+          "code_name": "春秋航空"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601059",
+          "code_name": "信达证券"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601066",
+          "code_name": "中信建投"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601088",
+          "code_name": "中国神华"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601100",
+          "code_name": "恒立液压"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601111",
+          "code_name": "中国国航"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601117",
+          "code_name": "中国化学"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601138",
+          "code_name": "工业富联"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601155",
+          "code_name": "新城控股"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601166",
+          "code_name": "兴业银行"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601169",
+          "code_name": "北京银行"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601186",
+          "code_name": "中国铁建"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601211",
+          "code_name": "国泰君安"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601225",
+          "code_name": "陕西煤业"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601229",
+          "code_name": "上海银行"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601236",
+          "code_name": "红塔证券"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601238",
+          "code_name": "广汽集团"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601288",
+          "code_name": "农业银行"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601318",
+          "code_name": "中国平安"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601319",
+          "code_name": "中国人保"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601328",
+          "code_name": "交通银行"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601336",
+          "code_name": "新华保险"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601360",
+          "code_name": "三六零"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601377",
+          "code_name": "兴业证券"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601390",
+          "code_name": "中国中铁"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601398",
+          "code_name": "工商银行"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601600",
+          "code_name": "中国铝业"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601601",
+          "code_name": "中国太保"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601607",
+          "code_name": "上海医药"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601615",
+          "code_name": "明阳智能"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601618",
+          "code_name": "中国中冶"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601628",
+          "code_name": "中国人寿"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601633",
+          "code_name": "长城汽车"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601658",
+          "code_name": "邮储银行"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601668",
+          "code_name": "中国建筑"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601669",
+          "code_name": "中国电建"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601688",
+          "code_name": "华泰证券"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601689",
+          "code_name": "拓普集团"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601698",
+          "code_name": "中国卫通"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601699",
+          "code_name": "潞安环能"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601728",
+          "code_name": "中国电信"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601766",
+          "code_name": "中国中车"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601788",
+          "code_name": "光大证券"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601799",
+          "code_name": "星宇股份"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601800",
+          "code_name": "中国交建"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601808",
+          "code_name": "中海油服"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601816",
+          "code_name": "京沪高铁"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601818",
+          "code_name": "光大银行"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601838",
+          "code_name": "成都银行"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601857",
+          "code_name": "中国石油"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601865",
+          "code_name": "福莱特"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601868",
+          "code_name": "中国能建"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601872",
+          "code_name": "招商轮船"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601877",
+          "code_name": "正泰电器"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601878",
+          "code_name": "浙商证券"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601881",
+          "code_name": "中国银河"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601888",
+          "code_name": "中国中免"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601898",
+          "code_name": "中煤能源"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601899",
+          "code_name": "紫金矿业"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601901",
+          "code_name": "方正证券"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601916",
+          "code_name": "浙商银行"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601919",
+          "code_name": "中远海控"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601939",
+          "code_name": "建设银行"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601985",
+          "code_name": "中国核电"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601988",
+          "code_name": "中国银行"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601989",
+          "code_name": "中国重工"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601995",
+          "code_name": "中金公司"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.601998",
+          "code_name": "中信银行"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.603019",
+          "code_name": "中科曙光"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.603195",
+          "code_name": "公牛集团"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.603259",
+          "code_name": "药明康德"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.603260",
+          "code_name": "合盛硅业"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.603288",
+          "code_name": "海天味业"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.603290",
+          "code_name": "斯达半导"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.603369",
+          "code_name": "今世缘"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.603392",
+          "code_name": "万泰生物"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.603486",
+          "code_name": "科沃斯"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.603501",
+          "code_name": "韦尔股份"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.603659",
+          "code_name": "璞泰来"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.603799",
+          "code_name": "华友钴业"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.603806",
+          "code_name": "福斯特"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.603833",
+          "code_name": "欧派家居"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.603899",
+          "code_name": "晨光股份"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.603986",
+          "code_name": "兆易创新"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.603993",
+          "code_name": "洛阳钼业"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.605117",
+          "code_name": "德业股份"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.605499",
+          "code_name": "东鹏饮料"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.688008",
+          "code_name": "澜起科技"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.688012",
+          "code_name": "中微公司"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.688036",
+          "code_name": "传音控股"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.688041",
+          "code_name": "海光信息"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.688065",
+          "code_name": "凯赛生物"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.688111",
+          "code_name": "金山办公"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.688126",
+          "code_name": "沪硅产业"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.688187",
+          "code_name": "时代电气"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.688223",
+          "code_name": "晶科能源"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.688256",
+          "code_name": "寒武纪"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.688271",
+          "code_name": "联影医疗"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.688303",
+          "code_name": "大全能源"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.688363",
+          "code_name": "华熙生物"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.688396",
+          "code_name": "华润微"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.688561",
+          "code_name": "奇安信"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.688599",
+          "code_name": "天合光能"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sh.688981",
+          "code_name": "中芯国际"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.000001",
+          "code_name": "平安银行"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.000002",
+          "code_name": "万科A"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.000063",
+          "code_name": "中兴通讯"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.000069",
+          "code_name": "华侨城A"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.000100",
+          "code_name": "TCL科技"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.000157",
+          "code_name": "中联重科"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.000166",
+          "code_name": "申万宏源"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.000301",
+          "code_name": "东方盛虹"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.000333",
+          "code_name": "美的集团"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.000338",
+          "code_name": "潍柴动力"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.000408",
+          "code_name": "藏格矿业"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.000425",
+          "code_name": "徐工机械"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.000538",
+          "code_name": "云南白药"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.000568",
+          "code_name": "泸州老窖"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.000596",
+          "code_name": "古井贡酒"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.000617",
+          "code_name": "中油资本"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.000625",
+          "code_name": "长安汽车"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.000651",
+          "code_name": "格力电器"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.000661",
+          "code_name": "长春高新"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.000708",
+          "code_name": "中信特钢"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.000725",
+          "code_name": "京东方A"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.000733",
+          "code_name": "振华科技"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.000768",
+          "code_name": "中航西飞"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.000776",
+          "code_name": "广发证券"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.000786",
+          "code_name": "北新建材"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.000792",
+          "code_name": "盐湖股份"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.000800",
+          "code_name": "一汽解放"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.000858",
+          "code_name": "五粮液"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.000876",
+          "code_name": "新希望"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.000877",
+          "code_name": "天山股份"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.000895",
+          "code_name": "双汇发展"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.000938",
+          "code_name": "紫光股份"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.000963",
+          "code_name": "华东医药"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.000977",
+          "code_name": "浪潮信息"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.000983",
+          "code_name": "山西焦煤"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.000999",
+          "code_name": "华润三九"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.001289",
+          "code_name": "龙源电力"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.001979",
+          "code_name": "招商蛇口"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002001",
+          "code_name": "新和成"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002007",
+          "code_name": "华兰生物"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002027",
+          "code_name": "分众传媒"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002049",
+          "code_name": "紫光国微"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002050",
+          "code_name": "三花智控"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002074",
+          "code_name": "国轩高科"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002129",
+          "code_name": "TCL中环"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002142",
+          "code_name": "宁波银行"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002179",
+          "code_name": "中航光电"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002180",
+          "code_name": "纳思达"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002202",
+          "code_name": "金风科技"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002230",
+          "code_name": "科大讯飞"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002236",
+          "code_name": "大华股份"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002241",
+          "code_name": "歌尔股份"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002252",
+          "code_name": "上海莱士"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002271",
+          "code_name": "东方雨虹"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002304",
+          "code_name": "洋河股份"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002311",
+          "code_name": "海大集团"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002352",
+          "code_name": "顺丰控股"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002371",
+          "code_name": "北方华创"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002410",
+          "code_name": "广联达"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002415",
+          "code_name": "海康威视"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002459",
+          "code_name": "晶澳科技"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002460",
+          "code_name": "赣锋锂业"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002466",
+          "code_name": "天齐锂业"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002475",
+          "code_name": "立讯精密"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002493",
+          "code_name": "荣盛石化"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002555",
+          "code_name": "三七互娱"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002594",
+          "code_name": "比亚迪"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002601",
+          "code_name": "龙佰集团"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002603",
+          "code_name": "以岭药业"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002648",
+          "code_name": "卫星化学"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002709",
+          "code_name": "天赐材料"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002714",
+          "code_name": "牧原股份"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002736",
+          "code_name": "国信证券"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002812",
+          "code_name": "恩捷股份"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002821",
+          "code_name": "凯莱英"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002841",
+          "code_name": "视源股份"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002916",
+          "code_name": "深南电路"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002920",
+          "code_name": "德赛西威"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.002938",
+          "code_name": "鹏鼎控股"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.003816",
+          "code_name": "中国广核"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.300014",
+          "code_name": "亿纬锂能"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.300015",
+          "code_name": "爱尔眼科"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.300033",
+          "code_name": "同花顺"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.300059",
+          "code_name": "东方财富"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.300122",
+          "code_name": "智飞生物"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.300124",
+          "code_name": "汇川技术"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.300142",
+          "code_name": "沃森生物"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.300223",
+          "code_name": "北京君正"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.300274",
+          "code_name": "阳光电源"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.300308",
+          "code_name": "中际旭创"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.300316",
+          "code_name": "晶盛机电"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.300347",
+          "code_name": "泰格医药"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.300408",
+          "code_name": "三环集团"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.300413",
+          "code_name": "芒果超媒"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.300433",
+          "code_name": "蓝思科技"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.300450",
+          "code_name": "先导智能"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.300454",
+          "code_name": "深信服"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.300496",
+          "code_name": "中科创达"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.300498",
+          "code_name": "温氏股份"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.300628",
+          "code_name": "亿联网络"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.300661",
+          "code_name": "圣邦股份"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.300750",
+          "code_name": "宁德时代"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.300751",
+          "code_name": "迈为股份"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.300759",
+          "code_name": "康龙化成"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.300760",
+          "code_name": "迈瑞医疗"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.300763",
+          "code_name": "锦浪科技"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.300782",
+          "code_name": "卓胜微"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.300896",
+          "code_name": "爱美客"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.300919",
+          "code_name": "中伟股份"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.300957",
+          "code_name": "贝泰妮"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.300979",
+          "code_name": "华利集团"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.300999",
+          "code_name": "金龙鱼"
+        },
+        {
+          "updateDate": "2024-01-01",
+          "code": "sz.301269",
+          "code_name": "华大九天"
+        }
+      ],
+      "observedDates": [
+        "2024-01-01"
+      ],
+      "boundary": "成分返回日期与请求日不同，需核实快照生效语义，不自动认定时点成分可用"
+    },
+    {
+      "id": "recent_membership",
+      "capability": "historical_constituents",
+      "parameters": {
+        "date": "2026-11-25"
+      },
+      "status": "partial",
+      "errorCode": "0",
+      "message": "success",
+      "fields": [
+        "updateDate",
+        "code",
+        "code_name"
+      ],
+      "rowCount": 300,
+      "rows": [
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600000",
+          "code_name": "浦发银行"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600009",
+          "code_name": "上海机场"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600010",
+          "code_name": "包钢股份"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600011",
+          "code_name": "华能国际"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600015",
+          "code_name": "华夏银行"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600016",
+          "code_name": "民生银行"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600018",
+          "code_name": "上港集团"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600019",
+          "code_name": "宝钢股份"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600023",
+          "code_name": "浙能电力"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600025",
+          "code_name": "华能水电"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600026",
+          "code_name": "中远海能"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600027",
+          "code_name": "华电国际"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600028",
+          "code_name": "中国石化"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600029",
+          "code_name": "南方航空"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600030",
+          "code_name": "中信证券"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600031",
+          "code_name": "三一重工"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600036",
+          "code_name": "招商银行"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600039",
+          "code_name": "四川路桥"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600048",
+          "code_name": "保利发展"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600050",
+          "code_name": "中国联通"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600061",
+          "code_name": "国投资本"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600066",
+          "code_name": "宇通客车"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600085",
+          "code_name": "同仁堂"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600089",
+          "code_name": "特变电工"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600104",
+          "code_name": "上汽集团"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600111",
+          "code_name": "北方稀土"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600115",
+          "code_name": "中国东航"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600118",
+          "code_name": "中国卫星"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600150",
+          "code_name": "中国船舶"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600160",
+          "code_name": "巨化股份"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600176",
+          "code_name": "中国巨石"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600183",
+          "code_name": "生益科技"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600188",
+          "code_name": "兖矿能源"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600196",
+          "code_name": "复星医药"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600219",
+          "code_name": "南山铝业"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600221",
+          "code_name": "海航控股"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600233",
+          "code_name": "圆通速递"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600276",
+          "code_name": "恒瑞医药"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600309",
+          "code_name": "万华化学"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600346",
+          "code_name": "恒力石化"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600362",
+          "code_name": "江西铜业"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600372",
+          "code_name": "中航机载"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600406",
+          "code_name": "国电南瑞"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600415",
+          "code_name": "小商品城"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600426",
+          "code_name": "华鲁恒升"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600436",
+          "code_name": "片仔癀"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600438",
+          "code_name": "通威股份"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600460",
+          "code_name": "士兰微"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600482",
+          "code_name": "中国动力"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600489",
+          "code_name": "中金黄金"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600515",
+          "code_name": "海南机场"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600519",
+          "code_name": "贵州茅台"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600522",
+          "code_name": "中天科技"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600547",
+          "code_name": "山东黄金"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600549",
+          "code_name": "厦门钨业"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600570",
+          "code_name": "恒生电子"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600584",
+          "code_name": "长电科技"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600585",
+          "code_name": "海螺水泥"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600588",
+          "code_name": "用友网络"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600600",
+          "code_name": "青岛啤酒"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600660",
+          "code_name": "福耀玻璃"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600674",
+          "code_name": "川投能源"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600690",
+          "code_name": "海尔智家"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600741",
+          "code_name": "华域汽车"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600760",
+          "code_name": "中航沈飞"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600795",
+          "code_name": "国电电力"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600803",
+          "code_name": "新奥股份"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600809",
+          "code_name": "山西汾酒"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600845",
+          "code_name": "宝信软件"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600875",
+          "code_name": "东方电气"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600886",
+          "code_name": "国投电力"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600887",
+          "code_name": "伊利股份"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600893",
+          "code_name": "航发动力"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600900",
+          "code_name": "长江电力"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600905",
+          "code_name": "三峡能源"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600918",
+          "code_name": "中泰证券"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600919",
+          "code_name": "江苏银行"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600926",
+          "code_name": "杭州银行"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600930",
+          "code_name": "华电新能"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600938",
+          "code_name": "中国海油"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600941",
+          "code_name": "中国移动"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600958",
+          "code_name": "东方证券"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600989",
+          "code_name": "宝丰能源"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.600999",
+          "code_name": "招商证券"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601006",
+          "code_name": "大秦铁路"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601009",
+          "code_name": "南京银行"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601012",
+          "code_name": "隆基绿能"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601018",
+          "code_name": "宁波港"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601021",
+          "code_name": "春秋航空"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601058",
+          "code_name": "赛轮轮胎"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601066",
+          "code_name": "中信建投"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601077",
+          "code_name": "渝农商行"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601088",
+          "code_name": "中国神华"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601100",
+          "code_name": "恒立液压"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601111",
+          "code_name": "中国国航"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601117",
+          "code_name": "中国化学"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601127",
+          "code_name": "赛力斯"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601136",
+          "code_name": "首创证券"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601138",
+          "code_name": "工业富联"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601166",
+          "code_name": "兴业银行"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601169",
+          "code_name": "北京银行"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601186",
+          "code_name": "中国铁建"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601211",
+          "code_name": "国泰海通"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601225",
+          "code_name": "陕西煤业"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601229",
+          "code_name": "上海银行"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601238",
+          "code_name": "广汽集团"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601288",
+          "code_name": "农业银行"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601318",
+          "code_name": "中国平安"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601319",
+          "code_name": "中国人保"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601328",
+          "code_name": "交通银行"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601336",
+          "code_name": "新华保险"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601360",
+          "code_name": "三六零"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601377",
+          "code_name": "兴业证券"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601390",
+          "code_name": "中国中铁"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601398",
+          "code_name": "工商银行"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601456",
+          "code_name": "国联民生"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601600",
+          "code_name": "中国铝业"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601601",
+          "code_name": "中国太保"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601607",
+          "code_name": "上海医药"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601618",
+          "code_name": "中国中冶"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601628",
+          "code_name": "中国人寿"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601633",
+          "code_name": "长城汽车"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601658",
+          "code_name": "邮储银行"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601668",
+          "code_name": "中国建筑"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601669",
+          "code_name": "中国电建"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601688",
+          "code_name": "华泰证券"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601689",
+          "code_name": "拓普集团"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601698",
+          "code_name": "中国卫通"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601727",
+          "code_name": "上海电气"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601728",
+          "code_name": "中国电信"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601766",
+          "code_name": "中国中车"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601788",
+          "code_name": "光大证券"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601800",
+          "code_name": "中国交建"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601816",
+          "code_name": "京沪高铁"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601818",
+          "code_name": "光大银行"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601825",
+          "code_name": "沪农商行"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601838",
+          "code_name": "成都银行"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601857",
+          "code_name": "中国石油"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601868",
+          "code_name": "中国能建"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601872",
+          "code_name": "招商轮船"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601877",
+          "code_name": "正泰电器"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601878",
+          "code_name": "浙商证券"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601881",
+          "code_name": "中国银河"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601888",
+          "code_name": "中国中免"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601898",
+          "code_name": "中煤能源"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601899",
+          "code_name": "紫金矿业"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601901",
+          "code_name": "方正证券"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601916",
+          "code_name": "浙商银行"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601919",
+          "code_name": "中远海控"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601939",
+          "code_name": "建设银行"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601985",
+          "code_name": "中国核电"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601988",
+          "code_name": "中国银行"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601995",
+          "code_name": "中金公司"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.601998",
+          "code_name": "中信银行"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.603019",
+          "code_name": "中科曙光"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.603259",
+          "code_name": "药明康德"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.603260",
+          "code_name": "合盛硅业"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.603288",
+          "code_name": "海天味业"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.603296",
+          "code_name": "华勤技术"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.603369",
+          "code_name": "今世缘"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.603392",
+          "code_name": "万泰生物"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.603501",
+          "code_name": "豪威集团"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.603799",
+          "code_name": "华友钴业"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.603893",
+          "code_name": "瑞芯微"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.603986",
+          "code_name": "兆易创新"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.603993",
+          "code_name": "洛阳钼业"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.605117",
+          "code_name": "德业股份"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.605499",
+          "code_name": "东鹏饮料"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.688008",
+          "code_name": "澜起科技"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.688009",
+          "code_name": "中国通号"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.688012",
+          "code_name": "中微公司"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.688036",
+          "code_name": "传音控股"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.688041",
+          "code_name": "海光信息"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.688047",
+          "code_name": "龙芯中科"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.688072",
+          "code_name": "拓荆科技"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.688082",
+          "code_name": "盛美上海"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.688111",
+          "code_name": "金山办公"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.688126",
+          "code_name": "沪硅产业"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.688183",
+          "code_name": "生益电子"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.688223",
+          "code_name": "晶科能源"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.688256",
+          "code_name": "寒武纪"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.688271",
+          "code_name": "联影医疗"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.688303",
+          "code_name": "大全能源"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.688396",
+          "code_name": "华润微"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.688472",
+          "code_name": "阿特斯"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.688506",
+          "code_name": "百利天恒"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.688521",
+          "code_name": "芯原股份"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sh.688981",
+          "code_name": "中芯国际"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.000001",
+          "code_name": "平安银行"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.000002",
+          "code_name": "万科A"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.000063",
+          "code_name": "中兴通讯"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.000100",
+          "code_name": "TCL科技"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.000157",
+          "code_name": "中联重科"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.000166",
+          "code_name": "申万宏源"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.000301",
+          "code_name": "东方盛虹"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.000333",
+          "code_name": "美的集团"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.000338",
+          "code_name": "潍柴动力"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.000408",
+          "code_name": "藏格矿业"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.000425",
+          "code_name": "徐工机械"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.000538",
+          "code_name": "云南白药"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.000568",
+          "code_name": "泸州老窖"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.000596",
+          "code_name": "古井贡酒"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.000617",
+          "code_name": "中油资本"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.000625",
+          "code_name": "长安汽车"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.000630",
+          "code_name": "铜陵有色"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.000651",
+          "code_name": "格力电器"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.000657",
+          "code_name": "中钨高新"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.000708",
+          "code_name": "中信特钢"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.000725",
+          "code_name": "京东方A"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.000768",
+          "code_name": "中航西飞"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.000776",
+          "code_name": "广发证券"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.000792",
+          "code_name": "盐湖股份"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.000807",
+          "code_name": "云铝股份"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.000858",
+          "code_name": "五粮液"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.000895",
+          "code_name": "双汇发展"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.000938",
+          "code_name": "紫光股份"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.000963",
+          "code_name": "华东医药"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.000975",
+          "code_name": "山金国际"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.000977",
+          "code_name": "浪潮信息"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.000988",
+          "code_name": "华工科技"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.000999",
+          "code_name": "华润三九"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.001280",
+          "code_name": "中国铀业"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.001391",
+          "code_name": "国货航"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.001965",
+          "code_name": "招商公路"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.001979",
+          "code_name": "招商蛇口"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002001",
+          "code_name": "新和成"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002027",
+          "code_name": "分众传媒"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002028",
+          "code_name": "思源电气"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002049",
+          "code_name": "紫光国微"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002050",
+          "code_name": "三花智控"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002074",
+          "code_name": "国轩高科"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002142",
+          "code_name": "宁波银行"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002179",
+          "code_name": "中航光电"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002202",
+          "code_name": "金风科技"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002230",
+          "code_name": "科大讯飞"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002236",
+          "code_name": "大华股份"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002241",
+          "code_name": "歌尔股份"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002294",
+          "code_name": "信立泰"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002304",
+          "code_name": "洋河股份"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002311",
+          "code_name": "海大集团"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002352",
+          "code_name": "顺丰控股"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002353",
+          "code_name": "杰瑞股份"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002371",
+          "code_name": "北方华创"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002384",
+          "code_name": "东山精密"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002415",
+          "code_name": "海康威视"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002422",
+          "code_name": "科伦药业"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002460",
+          "code_name": "赣锋锂业"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002463",
+          "code_name": "沪电股份"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002466",
+          "code_name": "天齐锂业"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002475",
+          "code_name": "立讯精密"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002493",
+          "code_name": "荣盛石化"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002532",
+          "code_name": "天山铝业"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002558",
+          "code_name": "巨人网络"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002594",
+          "code_name": "比亚迪"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002600",
+          "code_name": "领益智造"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002602",
+          "code_name": "世纪华通"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002625",
+          "code_name": "光启技术"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002648",
+          "code_name": "卫星化学"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002709",
+          "code_name": "天赐材料"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002714",
+          "code_name": "牧原股份"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002736",
+          "code_name": "国信证券"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002837",
+          "code_name": "英维克"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002916",
+          "code_name": "深南电路"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002920",
+          "code_name": "德赛西威"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.002938",
+          "code_name": "鹏鼎控股"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.003816",
+          "code_name": "中国广核"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.300014",
+          "code_name": "亿纬锂能"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.300015",
+          "code_name": "爱尔眼科"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.300033",
+          "code_name": "同花顺"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.300059",
+          "code_name": "东方财富"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.300122",
+          "code_name": "智飞生物"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.300124",
+          "code_name": "汇川技术"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.300251",
+          "code_name": "光线传媒"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.300274",
+          "code_name": "阳光电源"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.300308",
+          "code_name": "中际旭创"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.300316",
+          "code_name": "晶盛机电"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.300394",
+          "code_name": "天孚通信"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.300408",
+          "code_name": "三环集团"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.300413",
+          "code_name": "芒果超媒"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.300418",
+          "code_name": "昆仑万维"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.300433",
+          "code_name": "蓝思科技"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.300442",
+          "code_name": "润泽科技"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.300450",
+          "code_name": "先导智能"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.300476",
+          "code_name": "胜宏科技"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.300498",
+          "code_name": "温氏股份"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.300502",
+          "code_name": "新易盛"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.300628",
+          "code_name": "亿联网络"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.300661",
+          "code_name": "圣邦股份"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.300750",
+          "code_name": "宁德时代"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.300760",
+          "code_name": "迈瑞医疗"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.300803",
+          "code_name": "指南针"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.300832",
+          "code_name": "新产业"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.300866",
+          "code_name": "安克创新"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.300896",
+          "code_name": "爱美客"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.300999",
+          "code_name": "金龙鱼"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.301165",
+          "code_name": "锐捷网络"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.301236",
+          "code_name": "软通动力"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.301269",
+          "code_name": "华大九天"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.301308",
+          "code_name": "江波龙"
+        },
+        {
+          "updateDate": "2026-11-23",
+          "code": "sz.302132",
+          "code_name": "中航成飞"
+        }
+      ],
+      "observedDates": [
+        "2026-11-23"
+      ],
+      "boundary": "成分返回日期与请求日不同，需核实快照生效语义，不自动认定时点成分可用"
+    },
+    {
+      "id": "suspended_stock",
+      "capability": "trading_status",
+      "parameters": {
+        "code": "sz.000002",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "start_date": "2015-12-21",
+        "end_date": "2015-12-31",
+        "frequency": "d",
+        "adjustflag": "3"
+      },
+      "status": "verified_sample",
+      "errorCode": "0",
+      "message": "success",
+      "fields": [
+        "date",
+        "code",
+        "open",
+        "high",
+        "low",
+        "close",
+        "preclose",
+        "volume",
+        "amount",
+        "adjustflag",
+        "turn",
+        "tradestatus",
+        "pctChg",
+        "isST"
+      ],
+      "rowCount": 9,
+      "rows": [
+        {
+          "date": "2015-12-21",
+          "code": "sz.000002",
+          "open": "24.4300",
+          "high": "24.4300",
+          "low": "24.4300",
+          "close": "24.4300",
+          "preclose": "24.4300",
+          "volume": "0",
+          "amount": "0.0000",
+          "adjustflag": "3",
+          "turn": "",
+          "tradestatus": "0",
+          "pctChg": "0.000000",
+          "isST": "0"
+        },
+        {
+          "date": "2015-12-22",
+          "code": "sz.000002",
+          "open": "24.4300",
+          "high": "24.4300",
+          "low": "24.4300",
+          "close": "24.4300",
+          "preclose": "24.4300",
+          "volume": "0",
+          "amount": "0.0000",
+          "adjustflag": "3",
+          "turn": "",
+          "tradestatus": "0",
+          "pctChg": "0.000000",
+          "isST": "0"
+        },
+        {
+          "date": "2015-12-23",
+          "code": "sz.000002",
+          "open": "24.4300",
+          "high": "24.4300",
+          "low": "24.4300",
+          "close": "24.4300",
+          "preclose": "24.4300",
+          "volume": "0",
+          "amount": "0.0000",
+          "adjustflag": "3",
+          "turn": "",
+          "tradestatus": "0",
+          "pctChg": "0.000000",
+          "isST": "0"
+        },
+        {
+          "date": "2015-12-24",
+          "code": "sz.000002",
+          "open": "24.4300",
+          "high": "24.4300",
+          "low": "24.4300",
+          "close": "24.4300",
+          "preclose": "24.4300",
+          "volume": "0",
+          "amount": "0.0000",
+          "adjustflag": "3",
+          "turn": "",
+          "tradestatus": "0",
+          "pctChg": "0.000000",
+          "isST": "0"
+        },
+        {
+          "date": "2015-12-25",
+          "code": "sz.000002",
+          "open": "24.4300",
+          "high": "24.4300",
+          "low": "24.4300",
+          "close": "24.4300",
+          "preclose": "24.4300",
+          "volume": "0",
+          "amount": "0.0000",
+          "adjustflag": "3",
+          "turn": "",
+          "tradestatus": "0",
+          "pctChg": "0.000000",
+          "isST": "0"
+        },
+        {
+          "date": "2015-12-28",
+          "code": "sz.000002",
+          "open": "24.4300",
+          "high": "24.4300",
+          "low": "24.4300",
+          "close": "24.4300",
+          "preclose": "24.4300",
+          "volume": "0",
+          "amount": "0.0000",
+          "adjustflag": "3",
+          "turn": "",
+          "tradestatus": "0",
+          "pctChg": "0.000000",
+          "isST": "0"
+        },
+        {
+          "date": "2015-12-29",
+          "code": "sz.000002",
+          "open": "24.4300",
+          "high": "24.4300",
+          "low": "24.4300",
+          "close": "24.4300",
+          "preclose": "24.4300",
+          "volume": "0",
+          "amount": "0.0000",
+          "adjustflag": "3",
+          "turn": "",
+          "tradestatus": "0",
+          "pctChg": "0.000000",
+          "isST": "0"
+        },
+        {
+          "date": "2015-12-30",
+          "code": "sz.000002",
+          "open": "24.4300",
+          "high": "24.4300",
+          "low": "24.4300",
+          "close": "24.4300",
+          "preclose": "24.4300",
+          "volume": "0",
+          "amount": "0.0000",
+          "adjustflag": "3",
+          "turn": "",
+          "tradestatus": "0",
+          "pctChg": "0.000000",
+          "isST": "0"
+        },
+        {
+          "date": "2015-12-31",
+          "code": "sz.000002",
+          "open": "24.4300",
+          "high": "24.4300",
+          "low": "24.4300",
+          "close": "24.4300",
+          "preclose": "24.4300",
+          "volume": "0",
+          "amount": "0.0000",
+          "adjustflag": "3",
+          "turn": "",
+          "tradestatus": "0",
+          "pctChg": "0.000000",
+          "isST": "0"
+        }
+      ]
+    },
+    {
+      "id": "delisted_master",
+      "capability": "delisted_history",
+      "parameters": {
+        "code": "sh.600001"
+      },
+      "status": "verified_sample",
+      "errorCode": "0",
+      "message": "success",
+      "fields": [
+        "code",
+        "code_name",
+        "ipoDate",
+        "outDate",
+        "type",
+        "status"
+      ],
+      "rowCount": 1,
+      "rows": [
+        {
+          "code": "sh.600001",
+          "code_name": "邯郸钢铁",
+          "ipoDate": "1998-01-22",
+          "outDate": "2009-12-29",
+          "type": "1",
+          "status": "0"
+        }
+      ]
+    },
+    {
+      "id": "delisted_old",
+      "capability": "delisted_history",
+      "parameters": {
+        "code": "sh.600001",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "start_date": "2009-01-01",
+        "end_date": "2009-01-20",
+        "frequency": "d",
+        "adjustflag": "3"
+      },
+      "status": "verified_sample",
+      "errorCode": "0",
+      "message": "success",
+      "fields": [
+        "date",
+        "code",
+        "open",
+        "high",
+        "low",
+        "close",
+        "preclose",
+        "volume",
+        "amount",
+        "adjustflag",
+        "turn",
+        "tradestatus",
+        "pctChg",
+        "isST"
+      ],
+      "rowCount": 12,
+      "rows": [
+        {
+          "date": "2009-01-05",
+          "code": "sh.600001",
+          "open": "3.2600",
+          "high": "3.4100",
+          "low": "3.2500",
+          "close": "3.3900",
+          "preclose": "3.2500",
+          "volume": "54938352",
+          "amount": "184324730.0000",
+          "adjustflag": "3",
+          "turn": "2.105918",
+          "tradestatus": "1",
+          "pctChg": "4.307700",
+          "isST": "0"
+        },
+        {
+          "date": "2009-01-06",
+          "code": "sh.600001",
+          "open": "3.3200",
+          "high": "3.7300",
+          "low": "3.2900",
+          "close": "3.6700",
+          "preclose": "3.3900",
+          "volume": "102481712",
+          "amount": "362563876.0000",
+          "adjustflag": "3",
+          "turn": "3.928368",
+          "tradestatus": "1",
+          "pctChg": "8.259600",
+          "isST": "0"
+        },
+        {
+          "date": "2009-01-07",
+          "code": "sh.600001",
+          "open": "3.5800",
+          "high": "3.6700",
+          "low": "3.5600",
+          "close": "3.5900",
+          "preclose": "3.6700",
+          "volume": "63576399",
+          "amount": "229581799.0000",
+          "adjustflag": "3",
+          "turn": "2.437035",
+          "tradestatus": "1",
+          "pctChg": "-2.179800",
+          "isST": "0"
+        },
+        {
+          "date": "2009-01-08",
+          "code": "sh.600001",
+          "open": "3.5100",
+          "high": "3.5500",
+          "low": "3.3900",
+          "close": "3.4400",
+          "preclose": "3.5900",
+          "volume": "50718647",
+          "amount": "176042386.0000",
+          "adjustflag": "3",
+          "turn": "1.944167",
+          "tradestatus": "1",
+          "pctChg": "-4.178300",
+          "isST": "0"
+        },
+        {
+          "date": "2009-01-09",
+          "code": "sh.600001",
+          "open": "3.4400",
+          "high": "3.5900",
+          "low": "3.4100",
+          "close": "3.5400",
+          "preclose": "3.4400",
+          "volume": "43640797",
+          "amount": "153859793.0000",
+          "adjustflag": "3",
+          "turn": "1.672856",
+          "tradestatus": "1",
+          "pctChg": "2.907000",
+          "isST": "0"
+        },
+        {
+          "date": "2009-01-12",
+          "code": "sh.600001",
+          "open": "3.5200",
+          "high": "3.6400",
+          "low": "3.5000",
+          "close": "3.5900",
+          "preclose": "3.5400",
+          "volume": "41802996",
+          "amount": "150081117.0000",
+          "adjustflag": "3",
+          "turn": "1.602408",
+          "tradestatus": "1",
+          "pctChg": "1.412400",
+          "isST": "0"
+        },
+        {
+          "date": "2009-01-13",
+          "code": "sh.600001",
+          "open": "3.5900",
+          "high": "3.7200",
+          "low": "3.5300",
+          "close": "3.6300",
+          "preclose": "3.5900",
+          "volume": "61719420",
+          "amount": "226789700.0000",
+          "adjustflag": "3",
+          "turn": "2.365852",
+          "tradestatus": "1",
+          "pctChg": "1.114200",
+          "isST": "0"
+        },
+        {
+          "date": "2009-01-14",
+          "code": "sh.600001",
+          "open": "3.6400",
+          "high": "3.7500",
+          "low": "3.6400",
+          "close": "3.7400",
+          "preclose": "3.6300",
+          "volume": "52927180",
+          "amount": "196110618.0000",
+          "adjustflag": "3",
+          "turn": "2.028825",
+          "tradestatus": "1",
+          "pctChg": "3.030300",
+          "isST": "0"
+        },
+        {
+          "date": "2009-01-15",
+          "code": "sh.600001",
+          "open": "3.7400",
+          "high": "3.7800",
+          "low": "3.6800",
+          "close": "3.7000",
+          "preclose": "3.7400",
+          "volume": "36011834",
+          "amount": "134111209.0000",
+          "adjustflag": "3",
+          "turn": "1.380419",
+          "tradestatus": "1",
+          "pctChg": "-1.069500",
+          "isST": "0"
+        },
+        {
+          "date": "2009-01-16",
+          "code": "sh.600001",
+          "open": "3.7200",
+          "high": "3.7500",
+          "low": "3.6500",
+          "close": "3.6800",
+          "preclose": "3.7000",
+          "volume": "58273013",
+          "amount": "215316004.0000",
+          "adjustflag": "3",
+          "turn": "2.233743",
+          "tradestatus": "1",
+          "pctChg": "-0.540500",
+          "isST": "0"
+        },
+        {
+          "date": "2009-01-19",
+          "code": "sh.600001",
+          "open": "3.6900",
+          "high": "3.7300",
+          "low": "3.6500",
+          "close": "3.7100",
+          "preclose": "3.6800",
+          "volume": "41380018",
+          "amount": "153212784.0000",
+          "adjustflag": "3",
+          "turn": "1.586195",
+          "tradestatus": "1",
+          "pctChg": "0.815200",
+          "isST": "0"
+        },
+        {
+          "date": "2009-01-20",
+          "code": "sh.600001",
+          "open": "3.7200",
+          "high": "3.8200",
+          "low": "3.7000",
+          "close": "3.7500",
+          "preclose": "3.7100",
+          "volume": "30971491",
+          "amount": "116037822.0000",
+          "adjustflag": "3",
+          "turn": "1.187211",
+          "tradestatus": "1",
+          "pctChg": "1.078200",
+          "isST": "0"
+        }
+      ]
+    },
+    {
+      "id": "adjustments",
+      "capability": "corporate_actions",
+      "parameters": {
+        "code": "sh.600000",
+        "start_date": "2023-01-01",
+        "end_date": "2023-12-31"
+      },
+      "status": "verified_sample",
+      "errorCode": "0",
+      "message": "success",
+      "fields": [
+        "code",
+        "dividOperateDate",
+        "foreAdjustFactor",
+        "backAdjustFactor",
+        "adjustFactor"
+      ],
+      "rowCount": 1,
+      "rows": [
+        {
+          "code": "sh.600000",
+          "dividOperateDate": "2023-07-21",
+          "foreAdjustFactor": "0.893976",
+          "backAdjustFactor": "11.949786",
+          "adjustFactor": "11.949786"
+        }
+      ]
+    },
+    {
+      "id": "dividends",
+      "capability": "corporate_actions",
+      "parameters": {
+        "code": "sh.600000",
+        "year": "2023",
+        "yearType": "operate"
+      },
+      "status": "verified_sample",
+      "errorCode": "0",
+      "message": "success",
+      "fields": [
+        "code",
+        "dividPreNoticeDate",
+        "dividAgmPumDate",
+        "dividPlanAnnounceDate",
+        "dividPlanDate",
+        "dividRegistDate",
+        "dividOperateDate",
+        "dividPayDate",
+        "dividStockMarketDate",
+        "dividCashPsBeforeTax",
+        "dividCashPsAfterTax",
+        "dividStocksPs",
+        "dividCashStock",
+        "dividReserveToStockPs"
+      ],
+      "rowCount": 1,
+      "rows": [
+        {
+          "code": "sh.600000",
+          "dividPreNoticeDate": "",
+          "dividAgmPumDate": "2023-06-29",
+          "dividPlanAnnounceDate": "2023-04-19",
+          "dividPlanDate": "2023-07-13",
+          "dividRegistDate": "2023-07-20",
+          "dividOperateDate": "2023-07-21",
+          "dividPayDate": "2023-07-21",
+          "dividStockMarketDate": "",
+          "dividCashPsBeforeTax": "0.32",
+          "dividCashPsAfterTax": "0.288或0.32",
+          "dividStocksPs": "0.000000",
+          "dividCashStock": "10派3.2元（含税，扣税后2.88或3.2元）",
+          "dividReserveToStockPs": ""
+        }
+      ]
+    },
+    {
+      "id": "calendar_old",
+      "capability": "calendar",
+      "parameters": {
+        "start_date": "2009-01-01",
+        "end_date": "2009-01-20"
+      },
+      "status": "verified_sample",
+      "errorCode": "0",
+      "message": "success",
+      "fields": [
+        "calendar_date",
+        "is_trading_day"
+      ],
+      "rowCount": 20,
+      "rows": [
+        {
+          "calendar_date": "2009-01-01",
+          "is_trading_day": "0"
+        },
+        {
+          "calendar_date": "2009-01-02",
+          "is_trading_day": "0"
+        },
+        {
+          "calendar_date": "2009-01-03",
+          "is_trading_day": "0"
+        },
+        {
+          "calendar_date": "2009-01-04",
+          "is_trading_day": "0"
+        },
+        {
+          "calendar_date": "2009-01-05",
+          "is_trading_day": "1"
+        },
+        {
+          "calendar_date": "2009-01-06",
+          "is_trading_day": "1"
+        },
+        {
+          "calendar_date": "2009-01-07",
+          "is_trading_day": "1"
+        },
+        {
+          "calendar_date": "2009-01-08",
+          "is_trading_day": "1"
+        },
+        {
+          "calendar_date": "2009-01-09",
+          "is_trading_day": "1"
+        },
+        {
+          "calendar_date": "2009-01-10",
+          "is_trading_day": "0"
+        },
+        {
+          "calendar_date": "2009-01-11",
+          "is_trading_day": "0"
+        },
+        {
+          "calendar_date": "2009-01-12",
+          "is_trading_day": "1"
+        },
+        {
+          "calendar_date": "2009-01-13",
+          "is_trading_day": "1"
+        },
+        {
+          "calendar_date": "2009-01-14",
+          "is_trading_day": "1"
+        },
+        {
+          "calendar_date": "2009-01-15",
+          "is_trading_day": "1"
+        },
+        {
+          "calendar_date": "2009-01-16",
+          "is_trading_day": "1"
+        },
+        {
+          "calendar_date": "2009-01-17",
+          "is_trading_day": "0"
+        },
+        {
+          "calendar_date": "2009-01-18",
+          "is_trading_day": "0"
+        },
+        {
+          "calendar_date": "2009-01-19",
+          "is_trading_day": "1"
+        },
+        {
+          "calendar_date": "2009-01-20",
+          "is_trading_day": "1"
+        }
+      ]
+    },
+    {
+      "id": "calendar_recent",
+      "capability": "calendar",
+      "parameters": {
+        "start_date": "2026-11-08",
+        "end_date": "2026-11-25"
+      },
+      "status": "verified_sample",
+      "errorCode": "0",
+      "message": "success",
+      "fields": [
+        "calendar_date",
+        "is_trading_day"
+      ],
+      "rowCount": 18,
+      "rows": [
+        {
+          "calendar_date": "2026-11-08",
+          "is_trading_day": "0"
+        },
+        {
+          "calendar_date": "2026-11-09",
+          "is_trading_day": "1"
+        },
+        {
+          "calendar_date": "2026-11-10",
+          "is_trading_day": "1"
+        },
+        {
+          "calendar_date": "2026-11-11",
+          "is_trading_day": "1"
+        },
+        {
+          "calendar_date": "2026-11-12",
+          "is_trading_day": "1"
+        },
+        {
+          "calendar_date": "2026-11-13",
+          "is_trading_day": "1"
+        },
+        {
+          "calendar_date": "2026-11-14",
+          "is_trading_day": "0"
+        },
+        {
+          "calendar_date": "2026-11-15",
+          "is_trading_day": "0"
+        },
+        {
+          "calendar_date": "2026-11-16",
+          "is_trading_day": "1"
+        },
+        {
+          "calendar_date": "2026-11-17",
+          "is_trading_day": "1"
+        },
+        {
+          "calendar_date": "2026-11-18",
+          "is_trading_day": "1"
+        },
+        {
+          "calendar_date": "2026-11-19",
+          "is_trading_day": "1"
+        },
+        {
+          "calendar_date": "2026-11-20",
+          "is_trading_day": "1"
+        },
+        {
+          "calendar_date": "2026-11-21",
+          "is_trading_day": "0"
+        },
+        {
+          "calendar_date": "2026-11-22",
+          "is_trading_day": "0"
+        },
+        {
+          "calendar_date": "2026-11-23",
+          "is_trading_day": "1"
+        },
+        {
+          "calendar_date": "2026-11-24",
+          "is_trading_day": "1"
+        },
+        {
+          "calendar_date": "2026-11-25",
+          "is_trading_day": "1"
+        }
+      ]
+    }
+  ],
+  "boundary": "仅匿名只读样本；不保存凭证，不将接口声明当作实测结果"
+}

@@ -45,7 +45,7 @@
 
 ## 运行平台
 
-每日行情更新现已提供独立后台任务，默认更新核心50股票池，并生成仅记录的观察信号。配置、数据边界、Windows定时运行和后续分钟/秒级路线见 [日线自动更新说明](docs/market-data-updates.md)。
+每日行情更新已开启[沪深北全部A股日线自动更新](docs/all-market-daily-updates.md)，自动刷新上市名单、晚间更新历史档案并记录逐股覆盖与失败重试；原有核心50股票池继续生成仅记录的观察信号。配置、数据边界、Windows定时运行和后续分钟/秒级路线见 [日线自动更新说明](docs/market-data-updates.md)。
 
 ```bash
 cd platform/quant-factor-platform

@@ -4595,6 +4595,7 @@ async function refreshDashboard() {
   const strategiesTask = request('/strategy-api/definitions');
   track('操作台策略', request('/strategy-api/live-signals'), renderOperationsStrategies);
   const pipelineTask = request('/research-api/pipeline');
+  track('因子统计', request('/api/summary'), renderSummary);
   track('真实因子排名', request('/factor-api/real-factor-results?limit=100'), renderFactors);
   track('原型演示净值', request('/backtest-api/equity'), drawChart);
   track('组合风险', request('/api/risk'), renderRisk);
@@ -5223,7 +5224,7 @@ function renderResearchAgentContext() {
   if (elements.researchAgentCurrentStrategyId) elements.researchAgentCurrentStrategyId.textContent = strategy.id || current.strategyId || '-';
   if (elements.researchAgentLatestStatus) elements.researchAgentLatestStatus.textContent = status;
   if (elements.researchAgentLatestStatusDetail) elements.researchAgentLatestStatusDetail.textContent = current.runnableReason || strategy.validationState || '上下文来自当前真实 API。';
-  if (elements.researchAgentDataDate) elements.researchAgentDataDate.textContent = dateOnly(date) || '-';
+  if (elements.researchAgentDataDate) elements.researchAgentDataDate.textContent = String(date).slice(0, 10) || '-';
   if (elements.researchAgentEvidenceStatus) elements.researchAgentEvidenceStatus.textContent = signalPack.formalStrategies?.length ? '有策略证据' : '证据待补齐';
   if (elements.researchAgentEvidenceDetail) elements.researchAgentEvidenceDetail.textContent = '回答只使用研究流水线、复测状态、因子活性、策略信号和压力测试目录。';
 }

@@ -1,0 +1,834 @@
+{
+  "status": "partial",
+  "cacheFiles": 5581,
+  "sampleCount": 24,
+  "samples": [
+    {
+      "file": "outputs/sources/akshare/raw/a_share_daily/000001.csv",
+      "rows": 654,
+      "firstDate": "2024-01-02",
+      "lastDate": "2026-09-11",
+      "fields": [
+        "date",
+        "code",
+        "open",
+        "close",
+        "high",
+        "low",
+        "volume",
+        "amount",
+        "amplitude",
+        "change_pct",
+        "change_amount",
+        "turnover",
+        "security",
+        "source",
+        "adjust",
+        "name"
+      ],
+      "sources": {
+        "akshare.stock_zh_a_hist": 485,
+        "eastmoney.push2his.kline": 122,
+        "tencent.ifzq.fqkline": 47
+      },
+      "adjustments": {
+        "qfq": 654
+      },
+      "amountPresentRows": 607,
+      "hasExplicitTradingStatus": false,
+      "sha256": "f2722dca2b1ef12c1e50c2a8c2c5d37c506a87e87f9daa17dd949a036f1b817b"
+    },
+    {
+      "file": "outputs/sources/akshare/raw/a_share_daily/000002.csv",
+      "rows": 654,
+      "firstDate": "2024-01-02",
+      "lastDate": "2026-09-11",
+      "fields": [
+        "date",
+        "code",
+        "open",
+        "close",
+        "high",
+        "low",
+        "volume",
+        "amount",
+        "amplitude",
+        "change_pct",
+        "change_amount",
+        "turnover",
+        "security",
+        "source",
+        "adjust",
+        "name"
+      ],
+      "sources": {
+        "akshare.stock_zh_a_hist": 602,
+        "tencent.ifzq.fqkline": 47,
+        "eastmoney.push2his.kline": 5
+      },
+      "adjustments": {
+        "qfq": 654
+      },
+      "amountPresentRows": 607,
+      "hasExplicitTradingStatus": false,
+      "sha256": "69d6842e37a7533c36892fb193411d6c026f6ed8979f01a98dc656204c9b2b24"
+    },
+    {
+      "file": "outputs/sources/akshare/raw/a_share_daily/300750.csv",
+      "rows": 654,
+      "firstDate": "2024-01-02",
+      "lastDate": "2026-09-11",
+      "fields": [
+        "date",
+        "open",
+        "close",
+        "high",
+        "low",
+        "volume",
+        "code",
+        "security",
+        "amount",
+        "amplitude",
+        "change_pct",
+        "change_amount",
+        "turnover",
+        "source",
+        "adjust",
+        "name"
+      ],
+      "sources": {
+        "akshare.stock_zh_a_hist_tx": 242,
+        "tencent.ifzq.fqkline": 412
+      },
+      "adjustments": {
+        "qfq": 654
+      },
+      "amountPresentRows": 0,
+      "hasExplicitTradingStatus": false,
+      "sha256": "48fac6bf326e1fbdd07fc0b5baa81d48289caf4c768e30f93f2e88960d91b585"
+    },
+    {
+      "file": "outputs/sources/akshare/raw/a_share_daily/600000.csv",
+      "rows": 654,
+      "firstDate": "2024-01-02",
+      "lastDate": "2026-09-11",
+      "fields": [
+        "date",
+        "code",
+        "open",
+        "close",
+        "high",
+        "low",
+        "volume",
+        "amount",
+        "amplitude",
+        "change_pct",
+        "change_amount",
+        "turnover",
+        "security",
+        "source",
+        "adjust",
+        "name"
+      ],
+      "sources": {
+        "akshare.stock_zh_a_hist": 602,
+        "tencent.ifzq.fqkline": 10,
+        "eastmoney.push2his.kline": 5,
+        "sina.stock_zh_a_daily_qfq": 37
+      },
+      "adjustments": {
+        "qfq": 654
+      },
+      "amountPresentRows": 607,
+      "hasExplicitTradingStatus": false,
+      "sha256": "c1b884e07f3663d1c17673664ec5882561d74c66aad204e57c362ca56e97fde5"
+    },
+    {
+      "file": "outputs/sources/akshare/raw/a_share_daily/600519.csv",
+      "rows": 654,
+      "firstDate": "2024-01-02",
+      "lastDate": "2026-09-11",
+      "fields": [
+        "date",
+        "code",
+        "open",
+        "close",
+        "high",
+        "low",
+        "volume",
+        "amount",
+        "amplitude",
+        "change_pct",
+        "change_amount",
+        "turnover",
+        "security",
+        "source",
+        "adjust",
+        "name"
+      ],
+      "sources": {
+        "akshare.stock_zh_a_hist": 602,
+        "tencent.ifzq.fqkline": 10,
+        "eastmoney.push2his.kline": 5,
+        "sina.stock_zh_a_daily_qfq": 37
+      },
+      "adjustments": {
+        "qfq": 654
+      },
+      "amountPresentRows": 607,
+      "hasExplicitTradingStatus": false,
+      "sha256": "33640b53d409266f08b1102628e232aea18061448a29ce1bc49f94e060628b4c"
+    },
+    {
+      "file": "outputs/sources/akshare/raw/a_share_daily/688981.csv",
+      "rows": 648,
+      "firstDate": "2024-01-02",
+      "lastDate": "2026-09-11",
+      "fields": [
+        "date",
+        "open",
+        "close",
+        "high",
+        "low",
+        "volume",
+        "code",
+        "security",
+        "amount",
+        "amplitude",
+        "change_pct",
+        "change_amount",
+        "turnover",
+        "source",
+        "adjust",
+        "name"
+      ],
+      "sources": {
+        "akshare.stock_zh_a_hist_tx": 242,
+        "eastmoney.push2his.kline": 369,
+        "sina.stock_zh_a_daily_qfq": 37
+      },
+      "adjustments": {
+        "qfq": 648
+      },
+      "amountPresentRows": 369,
+      "hasExplicitTradingStatus": false,
+      "sha256": "cd348bae16bc678b80c652df09e58432bc5b338a95888f18e5824f573d6d0685"
+    },
+    {
+      "file": "outputs/sources/akshare/raw/a_share_daily/000004.csv",
+      "rows": 331,
+      "firstDate": "2025-01-02",
+      "lastDate": "2026-07-13",
+      "fields": [
+        "date",
+        "code",
+        "open",
+        "close",
+        "high",
+        "low",
+        "volume",
+        "amount",
+        "amplitude",
+        "change_pct",
+        "change_amount",
+        "turnover",
+        "security",
+        "source",
+        "adjust",
+        "name"
+      ],
+      "sources": {
+        "eastmoney.push2his.kline": 331
+      },
+      "adjustments": {
+        "qfq": 331
+      },
+      "amountPresentRows": 331,
+      "hasExplicitTradingStatus": false,
+      "sha256": "1062b8f10bffaded72598f7d32b25e16f6358f6c2b5786a47866b92cb9b02c43"
+    },
+    {
+      "file": "outputs/sources/akshare/raw/a_share_daily/000006.csv",
+      "rows": 412,
+      "firstDate": "2025-01-02",
+      "lastDate": "2026-09-11",
+      "fields": [
+        "date",
+        "code",
+        "open",
+        "close",
+        "high",
+        "low",
+        "volume",
+        "amount",
+        "amplitude",
+        "change_pct",
+        "change_amount",
+        "turnover",
+        "security",
+        "source",
+        "adjust",
+        "name"
+      ],
+      "sources": {
+        "akshare.stock_zh_a_hist": 370,
+        "eastmoney.push2his.kline": 5,
+        "tencent.ifzq.fqkline": 37
+      },
+      "adjustments": {
+        "qfq": 412
+      },
+      "amountPresentRows": 375,
+      "hasExplicitTradingStatus": false,
+      "sha256": "df68c430a91d3ac669b77ba0568a37075c7b83a18276205c7f1602a4cc3dac00"
+    },
+    {
+      "file": "outputs/sources/akshare/raw/a_share_daily/000007.csv",
+      "rows": 412,
+      "firstDate": "2025-01-02",
+      "lastDate": "2026-09-11",
+      "fields": [
+        "date",
+        "code",
+        "open",
+        "close",
+        "high",
+        "low",
+        "volume",
+        "amount",
+        "amplitude",
+        "change_pct",
+        "change_amount",
+        "turnover",
+        "security",
+        "source",
+        "adjust",
+        "name"
+      ],
+      "sources": {
+        "eastmoney.push2his.kline": 375,
+        "tencent.ifzq.fqkline": 37
+      },
+      "adjustments": {
+        "qfq": 412
+      },
+      "amountPresentRows": 375,
+      "hasExplicitTradingStatus": false,
+      "sha256": "d696fe39ae3acbdac8deee156d06ffeaa7a7008aafe4836fa73f26ea72c929d1"
+    },
+    {
+      "file": "outputs/sources/akshare/raw/a_share_daily/000008.csv",
+      "rows": 407,
+      "firstDate": "2025-01-02",
+      "lastDate": "2026-09-11",
+      "fields": [
+        "date",
+        "code",
+        "open",
+        "close",
+        "high",
+        "low",
+        "volume",
+        "amount",
+        "amplitude",
+        "change_pct",
+        "change_amount",
+        "turnover",
+        "security",
+        "source",
+        "adjust",
+        "name"
+      ],
+      "sources": {
+        "eastmoney.push2his.kline": 370,
+        "tencent.ifzq.fqkline": 37
+      },
+      "adjustments": {
+        "qfq": 407
+      },
+      "amountPresentRows": 370,
+      "hasExplicitTradingStatus": false,
+      "sha256": "3b1ce965457c3d3aec531dbdb4fa8f225e1597a34e0f174385f3349070fb0fdb"
+    },
+    {
+      "file": "outputs/sources/akshare/raw/a_share_daily/000009.csv",
+      "rows": 412,
+      "firstDate": "2025-01-02",
+      "lastDate": "2026-09-11",
+      "fields": [
+        "date",
+        "code",
+        "open",
+        "close",
+        "high",
+        "low",
+        "volume",
+        "amount",
+        "amplitude",
+        "change_pct",
+        "change_amount",
+        "turnover",
+        "security",
+        "source",
+        "adjust",
+        "name"
+      ],
+      "sources": {
+        "tencent.ifzq.fqkline": 412
+      },
+      "adjustments": {
+        "qfq": 412
+      },
+      "amountPresentRows": 0,
+      "hasExplicitTradingStatus": false,
+      "sha256": "76209f1ea7486f9273fb65d812fa098e3cda900ad0f19a51e76eb2331e9205e1"
+    },
+    {
+      "file": "outputs/sources/akshare/raw/a_share_daily/000010.csv",
+      "rows": 411,
+      "firstDate": "2025-01-02",
+      "lastDate": "2026-09-11",
+      "fields": [
+        "date",
+        "code",
+        "open",
+        "close",
+        "high",
+        "low",
+        "volume",
+        "amount",
+        "amplitude",
+        "change_pct",
+        "change_amount",
+        "turnover",
+        "security",
+        "source",
+        "adjust",
+        "name"
+      ],
+      "sources": {
+        "eastmoney.push2his.kline": 374,
+        "tencent.ifzq.fqkline": 37
+      },
+      "adjustments": {
+        "qfq": 411
+      },
+      "amountPresentRows": 374,
+      "hasExplicitTradingStatus": false,
+      "sha256": "4ec657146b7f4cd54104068ae17938a8f72420bed1db525beb105383cdd08364"
+    },
+    {
+      "file": "outputs/sources/akshare/raw/a_share_daily/000011.csv",
+      "rows": 412,
+      "firstDate": "2025-01-02",
+      "lastDate": "2026-09-11",
+      "fields": [
+        "date",
+        "code",
+        "open",
+        "close",
+        "high",
+        "low",
+        "volume",
+        "amount",
+        "amplitude",
+        "change_pct",
+        "change_amount",
+        "turnover",
+        "security",
+        "source",
+        "adjust",
+        "name"
+      ],
+      "sources": {
+        "eastmoney.push2his.kline": 375,
+        "tencent.ifzq.fqkline": 37
+      },
+      "adjustments": {
+        "qfq": 412
+      },
+      "amountPresentRows": 375,
+      "hasExplicitTradingStatus": false,
+      "sha256": "b557e14a9d160bc390f4711b04ca99bec144fc240e3f34a4fd8f507728721522"
+    },
+    {
+      "file": "outputs/sources/akshare/raw/a_share_daily/000012.csv",
+      "rows": 654,
+      "firstDate": "2024-01-02",
+      "lastDate": "2026-09-11",
+      "fields": [
+        "date",
+        "open",
+        "close",
+        "high",
+        "low",
+        "volume",
+        "code",
+        "security",
+        "amount",
+        "amplitude",
+        "change_pct",
+        "change_amount",
+        "turnover",
+        "source",
+        "adjust",
+        "name"
+      ],
+      "sources": {
+        "akshare.stock_zh_a_hist_tx": 613,
+        "eastmoney.push2his.kline": 4,
+        "tencent.ifzq.fqkline": 37
+      },
+      "adjustments": {
+        "qfq": 654
+      },
+      "amountPresentRows": 4,
+      "hasExplicitTradingStatus": false,
+      "sha256": "9a31eb235a9d51691bcbb7c4c0d7283f3a058220d76a8f1dfba6df4f7cd89fc0"
+    },
+    {
+      "file": "outputs/sources/akshare/raw/a_share_daily/000014.csv",
+      "rows": 412,
+      "firstDate": "2025-01-02",
+      "lastDate": "2026-09-11",
+      "fields": [
+        "date",
+        "open",
+        "close",
+        "high",
+        "low",
+        "volume",
+        "code",
+        "security",
+        "amount",
+        "amplitude",
+        "change_pct",
+        "change_amount",
+        "turnover",
+        "source",
+        "adjust",
+        "name"
+      ],
+      "sources": {
+        "akshare.stock_zh_a_hist_tx": 370,
+        "eastmoney.push2his.kline": 5,
+        "tencent.ifzq.fqkline": 37
+      },
+      "adjustments": {
+        "qfq": 412
+      },
+      "amountPresentRows": 5,
+      "hasExplicitTradingStatus": false,
+      "sha256": "7d16b80fc8ce1e6c4c1981f7608bb98cea5a03cb70ac005f8b171e956198f4e0"
+    },
+    {
+      "file": "outputs/sources/akshare/raw/a_share_daily/000016.csv",
+      "rows": 393,
+      "firstDate": "2025-01-14",
+      "lastDate": "2026-09-03",
+      "fields": [
+        "date",
+        "code",
+        "open",
+        "close",
+        "high",
+        "low",
+        "volume",
+        "amount",
+        "amplitude",
+        "change_pct",
+        "change_amount",
+        "turnover",
+        "security",
+        "source",
+        "adjust",
+        "name"
+      ],
+      "sources": {
+        "eastmoney.push2his.kline": 366,
+        "tencent.ifzq.fqkline": 27
+      },
+      "adjustments": {
+        "qfq": 393
+      },
+      "amountPresentRows": 366,
+      "hasExplicitTradingStatus": false,
+      "sha256": "f35f5d36ad3cf2925ebd31ed543621e2cb8350006ddef4e84346e3f630fa3abb"
+    },
+    {
+      "file": "outputs/sources/akshare/raw/a_share_daily/000017.csv",
+      "rows": 412,
+      "firstDate": "2025-01-02",
+      "lastDate": "2026-09-11",
+      "fields": [
+        "date",
+        "code",
+        "open",
+        "close",
+        "high",
+        "low",
+        "volume",
+        "amount",
+        "amplitude",
+        "change_pct",
+        "change_amount",
+        "turnover",
+        "security",
+        "source",
+        "adjust",
+        "name"
+      ],
+      "sources": {
+        "eastmoney.push2his.kline": 375,
+        "tencent.ifzq.fqkline": 37
+      },
+      "adjustments": {
+        "qfq": 412
+      },
+      "amountPresentRows": 375,
+      "hasExplicitTradingStatus": false,
+      "sha256": "3b80df37d2db7d9b608d6ce28a2972f5250d3975b195e0412ab0dad303b2fd43"
+    },
+    {
+      "file": "outputs/sources/akshare/raw/a_share_daily/000019.csv",
+      "rows": 412,
+      "firstDate": "2025-01-02",
+      "lastDate": "2026-09-11",
+      "fields": [
+        "date",
+        "code",
+        "open",
+        "close",
+        "high",
+        "low",
+        "volume",
+        "amount",
+        "amplitude",
+        "change_pct",
+        "change_amount",
+        "turnover",
+        "security",
+        "source",
+        "adjust",
+        "name"
+      ],
+      "sources": {
+        "eastmoney.push2his.kline": 375,
+        "tencent.ifzq.fqkline": 37
+      },
+      "adjustments": {
+        "qfq": 412
+      },
+      "amountPresentRows": 375,
+      "hasExplicitTradingStatus": false,
+      "sha256": "31cfbdc93eb1ddfd0775c55a15a124e8d5cde06cc26fe0f33c3a62d01ad2a2e9"
+    },
+    {
+      "file": "outputs/sources/akshare/raw/a_share_daily/000020.csv",
+      "rows": 412,
+      "firstDate": "2025-01-02",
+      "lastDate": "2026-09-11",
+      "fields": [
+        "date",
+        "code",
+        "open",
+        "close",
+        "high",
+        "low",
+        "volume",
+        "amount",
+        "amplitude",
+        "change_pct",
+        "change_amount",
+        "turnover",
+        "security",
+        "source",
+        "adjust",
+        "name"
+      ],
+      "sources": {
+        "eastmoney.push2his.kline": 375,
+        "tencent.ifzq.fqkline": 37
+      },
+      "adjustments": {
+        "qfq": 412
+      },
+      "amountPresentRows": 375,
+      "hasExplicitTradingStatus": false,
+      "sha256": "a64f97c7bd94258803e35092e6aa93357c15cd02affbda445afb06f301fddffc"
+    },
+    {
+      "file": "outputs/sources/akshare/raw/a_share_daily/000021.csv",
+      "rows": 412,
+      "firstDate": "2025-01-02",
+      "lastDate": "2026-09-11",
+      "fields": [
+        "date",
+        "code",
+        "open",
+        "close",
+        "high",
+        "low",
+        "volume",
+        "amount",
+        "amplitude",
+        "change_pct",
+        "change_amount",
+        "turnover",
+        "security",
+        "source",
+        "adjust",
+        "name"
+      ],
+      "sources": {
+        "akshare.stock_zh_a_hist": 370,
+        "eastmoney.push2his.kline": 5,
+        "tencent.ifzq.fqkline": 37
+      },
+      "adjustments": {
+        "qfq": 412
+      },
+      "amountPresentRows": 375,
+      "hasExplicitTradingStatus": false,
+      "sha256": "f4c21a1be2c431f00a2b47acbe163fa6d250ee3f9d96ec3b3fe7d866f3d1f4a1"
+    },
+    {
+      "file": "outputs/sources/akshare/raw/a_share_daily/000025.csv",
+      "rows": 412,
+      "firstDate": "2025-01-02",
+      "lastDate": "2026-09-11",
+      "fields": [
+        "date",
+        "open",
+        "close",
+        "high",
+        "low",
+        "volume",
+        "code",
+        "security",
+        "amount",
+        "amplitude",
+        "change_pct",
+        "change_amount",
+        "turnover",
+        "source",
+        "adjust",
+        "name"
+      ],
+      "sources": {
+        "tencent.ifzq.fqkline": 412
+      },
+      "adjustments": {
+        "qfq": 412
+      },
+      "amountPresentRows": 0,
+      "hasExplicitTradingStatus": false,
+      "sha256": "24dddc3781c97cf3f38c97dad3b96f637df31324ba3eb5c301c334a9aad7b362"
+    },
+    {
+      "file": "outputs/sources/akshare/raw/a_share_daily/000026.csv",
+      "rows": 412,
+      "firstDate": "2025-01-02",
+      "lastDate": "2026-09-11",
+      "fields": [
+        "date",
+        "code",
+        "open",
+        "close",
+        "high",
+        "low",
+        "volume",
+        "amount",
+        "amplitude",
+        "change_pct",
+        "change_amount",
+        "turnover",
+        "security",
+        "source",
+        "adjust",
+        "name"
+      ],
+      "sources": {
+        "eastmoney.push2his.kline": 375,
+        "tencent.ifzq.fqkline": 37
+      },
+      "adjustments": {
+        "qfq": 412
+      },
+      "amountPresentRows": 375,
+      "hasExplicitTradingStatus": false,
+      "sha256": "7705ab81b9ad07edd158e1b1dc886195684f363e86047c0ff72a1f3655dff9c0"
+    },
+    {
+      "file": "outputs/sources/akshare/raw/a_share_daily/000027.csv",
+      "rows": 412,
+      "firstDate": "2025-01-02",
+      "lastDate": "2026-09-11",
+      "fields": [
+        "date",
+        "code",
+        "open",
+        "close",
+        "high",
+        "low",
+        "volume",
+        "amount",
+        "amplitude",
+        "change_pct",
+        "change_amount",
+        "turnover",
+        "security",
+        "source",
+        "adjust",
+        "name"
+      ],
+      "sources": {
+        "akshare.stock_zh_a_hist": 370,
+        "eastmoney.push2his.kline": 5,
+        "tencent.ifzq.fqkline": 37
+      },
+      "adjustments": {
+        "qfq": 412
+      },
+      "amountPresentRows": 375,
+      "hasExplicitTradingStatus": false,
+      "sha256": "752c5a11f4c090b5342f9fb6188c370fb2ea6d4ba8dde17aba797a433229101a"
+    },
+    {
+      "file": "outputs/sources/akshare/raw/a_share_daily/000028.csv",
+      "rows": 654,
+      "firstDate": "2024-01-02",
+      "lastDate": "2026-09-11",
+      "fields": [
+        "date",
+        "open",
+        "close",
+        "high",
+        "low",
+        "volume",
+        "code",
+        "security",
+        "amount",
+        "amplitude",
+        "change_pct",
+        "change_amount",
+        "turnover",
+        "source",
+        "adjust",
+        "name"
+      ],
+      "sources": {
+        "akshare.stock_zh_a_hist_tx": 613,
+        "eastmoney.push2his.kline": 4,
+        "tencent.ifzq.fqkline": 37
+      },
+      "adjustments": {
+        "qfq": 654
+      },
+      "amountPresentRows": 4,
+      "hasExplicitTradingStatus": false,
+      "sha256": "b7c93f5fbdc53ca6ef1d84eb8b69a0fb722c6bbeb5f7f64dda0673e6a20adb09"
+    }
+  ],
+  "boundary": "只读样本审计，不把旧汇总文件或24只样本等同全库重审；不修改缓存。"
+}

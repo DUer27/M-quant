@@ -1,0 +1,17 @@
+{
+  "snapshotId": "e071cd956307f88bafe57e9bbdda7b71ba88f5876d746bf9c40fe1af377bb861",
+  "sha256": "e071cd956307f88bafe57e9bbdda7b71ba88f5876d746bf9c40fe1af377bb861",
+  "relativeFile": "outputs\\short-backtest\\snapshots\\e071cd956307f88bafe57e9bbdda7b71ba88f5876d746bf9c40fe1af377bb861\\data.json",
+  "period": {
+    "start": "2026-11-02",
+    "end": "2026-11-27",
+    "warmupStart": "2026-10-01"
+  },
+  "source": "baostock",
+  "stocks": [
+    "sz.000001",
+    "sh.600000",
+    "sh.600036"
+  ],
+  "createdAt": "2026-11-29T09:42:18.153444+00:00"
+}
