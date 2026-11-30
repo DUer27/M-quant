@@ -1,4 +1,17 @@
 import { preferences as fallbackPreferences } from '../preferences.js';
+import { explainImportedMath, renderMathExplanation } from './factor-math-explanation.js?v=20261130-math-v1';
+
+let importedMathResults = [];
+document.addEventListener('toggle', (event) => {
+  const details = event.target;
+  if (!details?.matches?.('details[data-factor-math-index]') || !details.open || !details.isConnected) return;
+  const target = details.querySelector('[data-factor-math-body]');
+  const result = importedMathResults[Number(details.dataset.factorMathIndex)];
+  if (target && result && !target.dataset.loaded) {
+    target.innerHTML = renderMathExplanation(explainImportedMath(result));
+    target.dataset.loaded = 'true';
+  }
+}, true);
 
 const appConfig = window.__QUANT_APP_CONFIG__ || {};
 
@@ -2022,6 +2035,7 @@ function renderValidatedFactorDirectory(results) {
 }
 
 function renderBacktestResultSummary(results) {
+  importedMathResults = [];
   if (!results.length) {
     activeValidatedFactor = 'all';
     elements.validatedResultCount.textContent = '0';
@@ -2108,6 +2122,7 @@ function renderBacktestResultSummary(results) {
     .map((result) => {
       const [label, tone] = resultTone(result);
       const factor = resultFactorId(result);
+      const mathIndex = importedMathResults.push(result) - 1;
       return `
         <tr>
           <td><strong>${escapeHtml(factorDisplayName(factor))}</strong><br><small>${explainable(result.factor_variant || factor, result.factor_variant ? 'factor_variant' : 'factor_id')}</small></td>
@@ -2115,11 +2130,11 @@ function renderBacktestResultSummary(results) {
           <td>${result.direction === 'negative' ? '风险越高越差' : '分数越高越好'}</td>
           <td>${escapeHtml(result.sample_dates ?? '-')} / ${formatNumber(result.coverage_mean, 0)}</td>
           <td>${formatNumber(result.rank_ic_mean ?? result.rankIc)}<br><small>排序有效度</small></td>
-          <td>${formatNumber(result.rank_ic_t ?? result.rankIcT)}<br><small>稳定性参考</small></td>
+          <td>${formatNumber(result.rank_ic_t ?? result.rankIcT)}<br><small>来源 t 值</small></td>
           <td>${formatPercent(result.long_short_mean ?? result.longShort)}<br><small>好组减差组</small></td>
-          <td>${formatPercent(result.long_short_positive_ratio ?? result.positiveRatio)}<br><small>赚钱次数占比</small></td>
+          <td>${formatPercent(result.long_short_positive_ratio ?? result.positiveRatio)}<br><small>好坏组差为正占比</small></td>
           <td>${explainable(plainSource(result.source || 'joinquant'), 'source')}</td>
-          <td><span class="tag ${tone}">${escapeHtml(label)}</span></td>
+          <td><span class="tag ${tone}">${escapeHtml(label)}</span><details class="fa-imported-math" data-factor-math-index="${mathIndex}"><summary>查看数学判据</summary><div class="fa-math" data-factor-math-body></div></details></td>
         </tr>
       `;
     })
@@ -2153,7 +2168,7 @@ function renderFactorActivity(report) {
   elements.activitySummary.innerHTML = `
     <div class="result-card result-card-wide">
       <span>直接结论</span>
-      <strong>${escapeHtml(summary.headline || '等待因子活性检查')}</strong>
+      <strong>${escapeHtml(String(summary.headline || '等待历史因子研究结果').replaceAll('活性良好', '历史研究达标').replaceAll('因子活跃', '历史候选').replaceAll('活性', '历史表现'))}</strong>
       <small>${escapeHtml(summary.nextAction || '暂无下一步')}</small>
     </div>
     <div class="result-card">
@@ -2167,7 +2182,7 @@ function renderFactorActivity(report) {
       <small>样本不少于 20 截面</small>
     </div>
     <div class="result-card">
-      <span>最佳活性</span>
+      <span>最高历史评分</span>
       <strong>${escapeHtml(summary.bestFactor?.activityScore ?? '-')}</strong>
       <small>${escapeHtml(summary.bestFactor?.name || '-')}</small>
     </div>
@@ -2182,7 +2197,7 @@ function renderFactorActivity(report) {
       return `
         <tr>
           <td><strong>${escapeHtml(entry.name)}</strong><br><small>${explainable(entry.factorId, 'factor_id')}</small></td>
-          <td><span class="tag ${escapeHtml(entry.activityTone || 'pending')}">${escapeHtml(entry.activityLabel || '-')}</span><br><small>${escapeHtml(entry.decision || '-')}</small></td>
+          <td><span class="tag ${escapeHtml(entry.activityTone || 'pending')}">${escapeHtml(({ active: '历史候选', watch: '历史观察', dormant: '待测', blocked: '历史阻塞' })[entry.activityStatus] || entry.activityLabel || '-')}</span><br><small>${escapeHtml(entry.decision || '-')}</small></td>
           <td><strong>${escapeHtml(entry.activityScore ?? '-')}</strong></td>
           <td>${entry.bestHorizon ? `${escapeHtml(entry.bestHorizon)}日` : '-'}</td>
           <td>${formatNumber(entry.bestRankIc)}</td>
@@ -2198,7 +2213,7 @@ function renderFactorActivity(report) {
 
   elements.activityNotes.innerHTML = `
     <strong>怎么看：</strong>
-    活跃表示已有足够真实历史结果，且排序有效度、稳定性和好坏组差距同步达标；观察表示方向可跟踪但显著性不足；休眠表示有信号但还缺真实回测；阻塞表示字段或样本不足。
+    此表为历史结果与数据准备度的规则评分；历史候选表示已有历史结果达到原有门槛，不代表近期仍然有效。近期活性请查看上方滚动证据。待测表示仍缺真实回测；阻塞表示字段或样本不足。
     <br><strong>边界：</strong>
     ${escapeHtml(report?.dataPolicy || '只使用真实证据，不生成估算收益。')}
     当前因子截面 ${escapeHtml(source.uniqueDates ?? 0)} 日 / ${escapeHtml(source.uniqueStocks ?? 0)} 股，可导出 ${escapeHtml(source.exportableRows ?? 0)} 行。
@@ -4480,9 +4495,9 @@ function showView(viewName) {
     button.classList.toggle('active', isActive);
     button.setAttribute('aria-selected', String(isActive));
   });
-  if (resolvedView === 'data-collection' && window.location.hash !== '#data-collection') {
-    window.history.replaceState(null, '', '#data-collection');
-  } else if (resolvedView !== 'data-collection' && window.location.hash === '#data-collection') {
+  if (['data-collection', 'factor-activity'].includes(resolvedView) && window.location.hash !== `#${resolvedView}`) {
+    window.history.replaceState(null, '', `#${resolvedView}`);
+  } else if (!['data-collection', 'factor-activity'].includes(resolvedView) && ['#data-collection', '#factor-activity'].includes(window.location.hash)) {
     window.history.replaceState(null, '', window.location.pathname + window.location.search);
   }
   window.dispatchEvent(new CustomEvent('platform:viewchange', { detail: { view: resolvedView } }));
@@ -4602,7 +4617,10 @@ async function refreshDashboard() {
   track('因子动态', request('/factor-api/activity'), renderFactorActivity);
   track('策略池', strategiesTask, renderStrategyLibrary);
   track('研究流水线', pipelineTask, renderResearchPipeline);
-  track('回测中心', request('/backtest-api/research-status'), renderBacktestCenter);
+  track('回测中心', request('/backtest-api/research-status'), (status) => {
+    renderBacktestCenter(status);
+    renderBacktestResultSummary(Array.isArray(status.importedFactorResults) ? status.importedFactorResults : []);
+  });
 
   const catalogTask = request('/position-stress-api/strategies').then((catalog) => {
     currentPositionStressCatalog = catalog;
@@ -5295,8 +5313,11 @@ window.addEventListener('resize', () => {
 
 import { mountDataCollectionCenter } from './data-collection.js';
 mountDataCollectionCenter();
-window.addEventListener('hashchange', () => {
-  if (window.location.hash === '#data-collection') showView('data-collection');
-});
-if (window.location.hash === '#data-collection') showView('data-collection');
+import { parseDeepLinkHash } from './view-route.js';
+const openDeepLinkView = () => {
+  const view = parseDeepLinkHash(window.location.hash);
+  if (view) showView(view);
+};
+window.addEventListener('hashchange', openDeepLinkView);
+openDeepLinkView();
 boot();

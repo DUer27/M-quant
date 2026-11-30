@@ -3,10 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script data-local-entry-redirect>
+      // The app needs its local HTTP API; file:// cannot load root-relative modules.
+      if (window.location.protocol === 'file:') {
+        window.location.replace('http://127.0.0.1:5555/' + window.location.hash);
+      }
+    </script>
     <title>量化因子策略平台</title>
     <link rel="stylesheet" href="/assets/styles.css?v=20261127-merged-data-model" />
     <script src="/config/app-config.js"></script>
-    <link rel="stylesheet" href="/assets/return-mapping.css?v=20261125-explanation-v2" />
+    <link rel="stylesheet" href="/assets/return-mapping.css?v=20261130-collapsible-notes-v1" />
+    <link rel="stylesheet" href="/assets/factor-activity-lab.css?v=20261130-summary-v1" />
   </head>
   <body>
     <div class="app-shell">
@@ -1218,14 +1225,15 @@
         </div>
 
         <div id="factor-activity-view" class="view">
+          <div id="factor-activity-lab"></div>
           <section class="metrics-grid" aria-label="因子活性摘要">
             <article class="metric">
-              <span>活跃因子</span>
+              <span>历史候选因子</span>
               <strong id="activity-active-count">-</strong>
-              <small>已通过历史活性门槛</small>
+              <small>已通过原有历史研究门槛</small>
             </article>
             <article class="metric">
-              <span>观察因子</span>
+              <span>历史观察因子</span>
               <strong id="activity-watch-count">-</strong>
               <small>方向可跟踪，强度待确认</small>
             </article>
@@ -1245,7 +1253,7 @@
             <div class="panel-head">
               <div>
                 <p class="eyebrow">Factor Activity</p>
-                <h2>因子活性检查</h2>
+                <h2>历史研究评分</h2>
               </div>
               <div id="activity-source-file" class="library-source">等待加载</div>
             </div>
@@ -1255,7 +1263,7 @@
                 <thead>
                   <tr>
                     <th>因子</th>
-                    <th>活性</th>
+                    <th>历史状态</th>
                     <th>分数</th>
                     <th>最佳周期</th>
                     <th>RankIC</th>
@@ -1334,9 +1342,19 @@
       </main>
     </div>
 
-    <script type="module" src="/assets/app.js?v=20261127-merged-data-model"></script>
+    <script type="module" src="/assets/app.js?v=20261130-direct-formula-v1"></script>
     <script type="module">
-      import('/assets/return-mapping.js?v=20261125-explanation-v3').catch((error) => {
+      import('/assets/factor-activity-lab.js?v=20261130-summary-v1')
+        .then(({ mountFactorActivityLab }) => mountFactorActivityLab({
+          isVisible: () => document.getElementById('factor-activity-view')?.classList.contains('active'),
+        }))
+        .catch((error) => {
+          const panel = document.getElementById('factor-activity-lab');
+          if (panel) panel.textContent = `近期因子评价未能载入，请刷新重试：${error.message}`;
+        });
+    </script>
+    <script type="module">
+      import('/assets/return-mapping.js?v=20261130-collapsible-notes-v1').catch((error) => {
         document.querySelectorAll('[data-rm-explanation-content], [data-rm-config-content]').forEach((element) => {
           element.textContent = `模型界面未能载入，请刷新页面重试。原因：${error.message}`;
         });

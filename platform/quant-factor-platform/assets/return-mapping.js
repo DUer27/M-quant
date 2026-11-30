@@ -1,4 +1,5 @@
 import { renderModelExplanation } from './return-mapping-explanation.js';
+import { renderEstimationModel, replaceMathContent } from './return-mapping-math.js';
 
 const API = '/return-mapping-api';
 const roots = {
@@ -84,6 +85,12 @@ function renderVersions() {
     element.title = state.report?.modelId || state.configHash || '';
   });
   renderExplanationView();
+  renderDirectModelFormula();
+}
+
+function renderDirectModelFormula() {
+  const root = roots.config?.querySelector('#rm-direct-model-formula');
+  if (root && state.config) replaceMathContent(root, renderEstimationModel(state.config, { dirty: state.dirty, estimated: activeReport() }));
 }
 
 function status(message, tone = '') {
@@ -122,6 +129,7 @@ function renderConfig() {
   const sourceSummary = data.policy || data.message || data.description || data.note;
   roots.config.innerHTML = `
     ${keyValues([['本地行情范围（示例文件）', [data.sampleStart, data.sampleEnd].filter(Boolean).join(' 至 ')], ['本地日线文件数', data.cachedAssetFiles], ['数据来源', data.source]])}
+    <div id="rm-direct-model-formula"></div>
     <form id="rm-mapping-form">
       <div class="rm-form-grid">
         <label class="rm-field rm-wide" for="rm-method">映射路径
