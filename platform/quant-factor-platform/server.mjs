@@ -13,6 +13,19 @@ import { spawnSync } from 'node:child_process';
 import { createServer, request as httpRequest } from 'node:http';
 import { basename, extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createStrategyBacktestService } from "./backtest/service.mjs";
+import { createReturnMappingService } from './return-mapping-service.mjs';
+import { createMarketDataController } from './market-data.mjs';
+import { createAllMarketData } from './all-market-data.mjs';
+import { createIntradayTrial } from './intraday-trial.mjs';
+import { createStockLibrary } from './stock-library.mjs';
+import { createHistoryPreparation } from './history-preparation.mjs';
+import { createMinuteReadiness } from './minute-readiness.mjs';
+import { createMinuteSourceVerification } from './minute-source-verification.mjs';
+import { createServiceHealth } from './service-health.mjs';
+import { createCandleHistory } from './candle-history.mjs';
+import { createHistoryCatalog } from './history-catalog.mjs';
+import { createHistoryBackfill } from './history-backfill.mjs';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 const host = process.env.HOST || '127.0.0.1';
@@ -28,6 +41,25 @@ const projectRoot = projectRootCandidates.find((path) => existsSync(join(path, '
 const outputPath = (...parts) => join(projectRoot, 'outputs', ...parts);
 const bundledPythonPath = '/Users/Admin/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3';
 const pythonExecutable = existsSync(bundledPythonPath) ? bundledPythonPath : (process.env.PYTHON || 'python3');
+const handleStrategyBacktestApi = createStrategyBacktestService({ sendJson, readJsonBody,projectRoot,
+  getLiveStrategies:()=>buildLiveStrategySignals().strategies,
+  getDefinitions:()=>readJsonFile(strategyDefinitionsPath,[]) });
+const handleReturnMappingApi = createReturnMappingService({ root, projectRoot, pythonExecutable, sendJson });
+const stockLibrary = createStockLibrary({projectRoot,platformRoot:root});
+stockLibrary.initialize();
+const marketData = createMarketDataController({ projectRoot, platformRoot: root, python: pythonExecutable });
+const allMarketData = createAllMarketData({ projectRoot, platformRoot: root, python: pythonExecutable });
+const intradayTrial = createIntradayTrial({ projectRoot, platformRoot: root, python: pythonExecutable });
+const minuteReadiness = createMinuteReadiness({projectRoot});
+const minuteSourceVerification=createMinuteSourceVerification({projectRoot});
+const serviceHealth=createServiceHealth({projectRoot,collector:()=>intradayTrial.health()});
+const candleHistory=createCandleHistory({projectRoot,parseCsv:parseDelimitedCsv});
+const historyCatalog=createHistoryCatalog({projectRoot,platformRoot:root});
+const historyBackfill=createHistoryBackfill({projectRoot});
+const historyBackfillSync=setInterval(()=>{try{historyBackfill.syncCatalog(historyCatalog);allMarketData.syncCatalog(historyCatalog);}catch(error){console.error('历史补采库存更新失败：',error.message);}},30000);
+historyBackfillSync.unref();
+const historyPreparation = createHistoryPreparation({projectRoot,platformRoot:root,python:pythonExecutable,
+  busy:()=>marketData.isRunning()||intradayTrial.backgroundBusy()});
 const realFactorResultsPath = outputPath('real-factors', 'yiwan-real-factor-results.json');
 const realFactorSummaryPath = outputPath('real-factors', 'yiwan-real-factor-summary.json');
 const researchFactorResultsPath = outputPath('research-factor-pipeline', 'yiwan-research-factor-results.json');
@@ -7681,60 +7713,6 @@ function buildLiveStrategySignals() {
           : '路线已生成；等待 JoinQuant 策略级实测',
       },
       {
-        id: 'akshare_ohlcv_candidate_review_pack',
-        name: 'AkShare强分层候选复核包',
-        pool: 'draft',
-        status: akshareJqReviewPassed
-          ? 'real_strategy_backtested'
-          : akshareJqReviewImported
-            ? 'joinquant_review_not_passed'
-            : 'ready_for_joinquant_strategy_backtest',
-        validationState: akshareJqReviewImported
-          ? `已导入 JoinQuant AkShare候选复核 ${akshareJqReviewSummary.importedRecordCount} 条；目标路线交易净值 ${akshareJqReviewSummary.targetRouteCount} 条，其中 ${akshareJqReviewSummary.passedTargetRouteCount} 条通过受控观察硬门槛。`
-          : akshareReviewCandidateCount
-            ? `本地 AkShare 300股/608日 OHLCV 稳定性验证筛出 ${akshareReviewCandidateCount} 条待复核候选；尚未导入 JoinQuant 真实复核结果。`
-            : '等待 AkShare 本地候选稳定性验证结果。',
-        role: '待聚宽复核的候选策略包',
-        objective: '把本地强分层路线迁移到 JoinQuant，用真实 OHLCV、沪深300波动、市值、成交额和换手率复核目标路线与波动×市值交叉层。',
-        dataBasis: akshareJqReviewImported
-          ? `JoinQuant 真实复核已回填 ${akshareJqReviewSummary.importedRecordCount} 条，覆盖 ${akshareJqReviewSummary.candidateCount} 条候选；本地来源 ${akshareCandidateValidation.unique_stocks || 0} 股 / ${akshareCandidateValidation.unique_dates || 0} 日`
-          : akshareReviewCandidateCount
-            ? `AkShare 本地验证 ${akshareCandidateValidation.unique_stocks || 0} 股 / ${akshareCandidateValidation.unique_dates || 0} 日；候选 ${akshareReviewCandidateCount} 条`
-            : '等待 AkShare 候选验证文件',
-        factorState: akshareReviewFactors,
-        rankingFormula: '按每条本地候选路线分别复核：高波动均值回归、低波动防守确认、低波动量价趋势、高波动反拥挤、低波动收缩突破、低波动趋势回踩；不合并展示未实测收益。',
-        entryRules: [
-          '只复核本地已通过年度/样本外/回撤/Sharpe 门槛的候选',
-          '目标路线保留本地高/低波动与中流动性约束',
-          '额外输出高/中/低波动 × 大/中/小市值交叉层',
-          '每期 Top20，5日等权调仓',
-        ],
-        riskFilters: [
-          akshareJqReviewPassed
-            ? '已有目标路线通过 JoinQuant 复核硬门槛，但仍需独立性、行业暴露、最新可交易性和模拟观察账本跟踪'
-            : '未导入或未通过 JoinQuant 结果前，不进入正式策略池',
-          '腾讯源缺成交额的本地流动性兜底会被 JoinQuant money_ma20 替换',
-          '使用 valuation.market_cap 做市值层，使用 valuation.turnover_ratio 做拥挤风险复核',
-        ],
-        portfolioRules: [
-          '脚本输出事件回测 5/10/20 日结果',
-          '脚本输出 5日调仓交易净值、成本、滑点、换手和最大回撤',
-          '默认包含目标路线、市值层、波动×市值交叉层',
-        ],
-        nextAction: akshareJqReviewPassed
-          ? `优先审查已通过目标路线：${akshareJqReviewSummary.passedTargetRoutes.map((route) => route.strategy_name || route.strategy_id).join('、')}；再做独立性和最新交易可行性复核。`
-          : akshareJqReviewImported
-            ? 'JoinQuant 目标路线暂未过硬门槛；先查看交叉层结果，判断是否只保留特定市值/波动层或重做因子权重。'
-            : '下载聚宽复核脚本，在 JoinQuant Python3 研究环境运行，回填 JSON 后再筛选是否升级为正式候选。',
-        candidateCount: akshareJqReviewImported ? akshareJqReviewSummary.candidateCount : akshareReviewCandidateCount,
-        computedSignalCount: akshareJqReviewImported ? akshareJqReviewSummary.importedRecordCount : akshareCandidateValidation.rows || 0,
-        exportable: false,
-        specialBacktestScriptEndpoint: '/strategy-api/joinquant-akshare-candidate-review-script.py',
-        exportStatus: akshareJqReviewImported
-          ? `已识别真实 JoinQuant 复核结果；目标路线通过 ${akshareJqReviewSummary.passedTargetRouteCount}/${akshareJqReviewSummary.targetRouteCount}`
-          : '已生成 JoinQuant 复核脚本；等待真实结果回填',
-      },
-      {
         id: 'money_flow_kline_confirmation_v0',
         name: '主力资金广度K线确认策略 v0',
         pool: 'draft',
@@ -7968,6 +7946,34 @@ function stableJson(value) {
   return JSON.stringify(value);
 }
 
+let executionCatalogCache = { expiresAt: 0, value: null };
+function buildPaperSignalFromContext(strategyId, context) {
+  const { signalPack, strategy, operations, sleeve, rawSleeve, stressStrategy } = context;
+  if (!strategy) return null;
+  const latestSignal = rawSleeve?.latest_signal || sleeve?.latestSignal || {};
+  const latestLedger = rawSleeve?.latest_ledger || sleeve?.latestLedger || {};
+  const selectedCodes = selectedCodesList(latestSignal.selected_codes || latestLedger.selected_codes || sleeve?.selectedCodes || stressStrategy?.selectedCodes || [])
+    .map(normalizePaperSignalCode).filter((code, index, values) => code && values.indexOf(code) === index);
+  const signalDate = dateOnly(latestSignal.signal_date || latestLedger.date || sleeve?.signalDate || signalPack.generatedAt);
+  const canTrade = Boolean(sleeve?.canStartObservation && ['open_allowed', 'paper_watch_open_allowed'].includes(sleeve.latestAction || latestSignal.action || '') && selectedCodes.length);
+  const action = canTrade ? 'TARGET_PORTFOLIO' : 'RECORD_ONLY';
+  const gateStatus = sleeve?.gateStatus || rawSleeve?.operational_status || strategy.status || 'unknown';
+  const plannedWeightValue = Number(rawSleeve?.planned_weight ?? latestSignal.planned_weight ?? (canTrade ? 1 : 0));
+  const plannedWeight = Number.isFinite(plannedWeightValue) && plannedWeightValue >= 0 ? Math.min(1, plannedWeightValue) : 0;
+  const plannedUnits = Math.max(0, Math.round(plannedWeight * 1_000_000_000_000));
+  const baseUnits = selectedCodes.length ? Math.floor(plannedUnits / selectedCodes.length) : 0;
+  const portfolio = selectedCodes.map((symbol, index) => ({
+    symbol,
+    asset_type: symbol.startsWith('5') || symbol.startsWith('1') ? 'etf' : 'stock',
+    target_weight: (index === selectedCodes.length - 1 ? plannedUnits - baseUnits * (selectedCodes.length - 1) : baseUnits) / 1_000_000_000_000,
+    target_quantity: null,
+    rank: index + 1,
+  })).map((item) => ({ ...item, target_weight: Number(item.target_weight).toFixed(12) }));
+  const identity = { strategy_id: strategyId, strategy_version: 'm-quant-route-v1', sleeve_id: rawSleeve?.sleeve_id || sleeve?.sleeveId || strategyId, signal_date: signalDate, action, gate_status: gateStatus, planned_weight: plannedWeight.toFixed(12), cash_target_weight: (1 - plannedWeight).toFixed(12), portfolio };
+  const signalId = createHash('sha256').update(stableJson(identity)).digest('hex');
+  return { schema_version: 'signal.v1', signal_id: signalId, strategy_id: strategyId, strategy_version: 'm-quant-route-v1', sleeve_id: identity.sleeve_id, generated_at: new Date().toISOString(), signal_date: signalDate, effective_at: paperSignalTimestamp(signalDate, '09:30:00'), expires_at: canTrade ? paperSignalTimestamp(signalDate, '15:00:00') : null, action, gate_status: gateStatus, planned_weight: identity.planned_weight, cash_target_weight: identity.cash_target_weight, portfolio, provenance: { source: 'M-quant', data_policy: signalPack.dataPolicy || operations?.dataPolicy || '本地研究平台生成的策略信号；不包含未来收益或实盘保证。', source_date: signalDate, run_id: signalPack.generatedAt || new Date().toISOString() }, metadata: { strategy_name: strategy.name || strategyId, strategy_status: strategy.status || '', selected_count: selectedCodes.length, export_warning: canTrade ? '' : '当前策略没有通过准模拟盘开仓门禁；该信号只能记录，不会创建订单。' } };
+}
+
 function paperSignalContext(strategyId) {
   const signalPack = buildLiveStrategySignals();
   const strategies = [...(signalPack.formalStrategies || []), ...(signalPack.strategies || [])];
@@ -8090,34 +8096,62 @@ function paperSignalDownload(strategyId) {
 }
 
 function buildExecutionCatalog() {
-  const catalog = buildPositionStressStrategyCatalog();
-  const strategies = (catalog.strategies || []).map((item) => {
-    const signal = buildPaperSignal(item.strategyId);
+  const now = Date.now();
+  if (executionCatalogCache.value && executionCatalogCache.expiresAt > now) return executionCatalogCache.value;
+  const livePack = buildLiveStrategySignals();
+  const operations = buildPaperWatchRoutes();
+  const stressCatalog = buildPositionStressStrategyCatalog();
+  const all = new Map();
+  [...(livePack.formalStrategies || []), ...(livePack.strategies || [])].forEach((item) => {
+    if (item?.id && !all.has(item.id)) all.set(item.id, item);
+  });
+  const sleeves = operations.paperWatchConsole?.sleeves || [];
+  const rawSleeves = operations.operationsPack?.capital_sleeves || [];
+  const stressItems = stressCatalog.strategies || [];
+  const strategies = [...all.values()].map((item) => {
+    const context = {
+      signalPack: livePack,
+      strategy: item,
+      operations,
+      sleeve: sleeves.find((value) => value.strategyId === item.id) || null,
+      rawSleeve: rawSleeves.find((value) => value.strategy_id === item.id) || null,
+      stressStrategy: stressItems.find((value) => value.strategyId === item.id) || null,
+    };
+    const signal = buildPaperSignalFromContext(item.id, context);
+    const portfolioCount = signal?.portfolio?.length || 0;
+    const runnable = Boolean(signal);
     return {
-      strategy_id: item.strategyId,
-      strategy_name: item.name,
+      strategy_id: item.id,
+      strategy_name: item.name || item.id,
       strategy_version: 'm-quant-route-v1',
-      runnable: Boolean(item.runnable),
-      gate_status: item.gateStatus || '',
-      runnable_reason: item.runnableReason || '',
-      selected_count: Array.isArray(item.selectedCodes) ? item.selectedCodes.length : 0,
+      runnable,
+      gate_status: signal?.gate_status || item.status || '',
+      runnable_reason: !runnable
+        ? '策略未能生成内部 signal.v1，暂不能进入 PAPER。'
+        : signal.action === 'TARGET_PORTFOLIO'
+          ? `内部信号可运行，目标组合 ${portfolioCount} 个标的。`
+          : '内部信号可生成，但当前为 RECORD_ONLY，只记录不产生订单。',
+      selected_count: portfolioCount,
       signal_date: signal?.signal_date || '',
       action: signal?.action || 'RECORD_ONLY',
-      portfolio_count: signal?.portfolio?.length || 0,
-      data_policy: signal?.provenance?.data_policy || '',
+      portfolio_count: portfolioCount,
+      data_policy: signal?.provenance?.data_policy || livePack.dataPolicy || '',
     };
   });
-  return {
-    schema_version: 'execution-catalog.v1',
-    generated_at: new Date().toISOString(),
-    mode: 'PAPER',
-    source: 'M-quant',
-    data_policy: '只返回当前策略准入、信号和目标组合状态；不自动修改策略、不执行 LIVE 交易。',
-    current_strategy_id: catalog.current?.strategyId || '',
-    strategies,
+  executionCatalogCache = {
+    expiresAt: now + 30_000,
+    value: {
+      schema_version: 'execution-catalog.v1',
+      generated_at: new Date().toISOString(),
+      mode: 'PAPER',
+      source: 'M-quant',
+      data_policy: '只返回操作台当前内部策略、信号和目标组合状态；不执行 LIVE 交易。',
+      current_strategy_id: '',
+      strategies,
+    },
   };
+  return executionCatalogCache.value;
 }
-
 function buildExecutionHealth() {
   const catalog = buildExecutionCatalog();
   return {
@@ -8133,8 +8167,169 @@ function buildExecutionHealth() {
 }
 
 async function handleApi(req, res, pathname) {
+  if (await handleStrategyBacktestApi(req, res, pathname)) return true;
+  if (await handleReturnMappingApi(req, res, pathname)) return true;
+  if(req.method==='GET'&&pathname==='/market-data-api/service/health'){sendJson(res,serviceHealth.probe());return true;}
   const state = readState();
   const url = new URL(req.url || '/', `http://localhost:${port}`);
+  if(req.method==='GET'&&pathname==='/market-data-api/intraday/candles'){
+    const version=url.searchParams.get('pool_version'),result=candleHistory.get(url.searchParams.get('code')||'',url.searchParams.get('period')||'',version===null?null:Number(version));
+    if(result.error){sendError(res,result.error,result.status);return true;}sendJson(res,result);return true;
+  }
+
+  if (req.method === 'GET' && pathname === '/market-data-api/intraday/status') {
+    const status=intradayTrial.status();sendJson(res,{...status,service_health:serviceHealth.summary(),minute_readiness:minuteReadiness.summary(status),minute_source_verification:minuteSourceVerification.summary(status)});
+    return true;
+  }
+  if (req.method === 'GET' && pathname === '/market-data-api/intraday/summary') {
+    const status=intradayTrial.status({light:true});sendJson(res,{...status,service_health:serviceHealth.summary(),minute_readiness:minuteReadiness.summary(status),minute_source_verification:minuteSourceVerification.summary(status)});
+    return true;
+  }
+  if(req.method==='GET'&&pathname==='/market-data-api/intraday/minute-source-verification'){
+    const status=intradayTrial.status({light:true}),code=url.searchParams.get('code');
+    const result=code?minuteSourceVerification.detail(code,status):minuteSourceVerification.summary(status);
+    if(!result){sendError(res,'股票不在当前3只分钟核查样本中',400);return true;}
+    sendJson(res,result);return true;
+  }
+  if(req.method==='GET'&&['/market-data-api/intraday/minute-readiness','/market-data-api/intraday/strategy-minutes'].includes(pathname)){
+    const status=intradayTrial.status({light:true}),code=url.searchParams.get('code')||'';
+    if(pathname.endsWith('/minute-readiness')&&!code){sendJson(res,minuteReadiness.summary(status));return true;}
+    const strategy=pathname.endsWith('/strategy-minutes'),result=strategy?minuteReadiness.strategy(code,status):minuteReadiness.detail(code,status);
+    if(!result){sendError(res,'股票不在当前分钟采集范围',400);return true;}
+    sendJson(res,result,strategy&&!result.available?409:200);return true;
+  }
+  if (req.method === 'GET' && pathname === '/market-data-api/intraday/minute') {
+    const entry = intradayTrial.minute(url.searchParams.get('code') || '');
+    if (!entry) { sendError(res, '股票不在当前采集范围', 400); return true; }
+    sendJson(res, entry);
+    return true;
+  }
+  if (req.method === 'GET' && pathname === '/market-data-api/intraday/validation') {
+    const day = url.searchParams.get('date') || undefined;
+    if (day && !/^\d{4}-\d{2}-\d{2}$/.test(day)) { sendError(res, '日期格式应为YYYY-MM-DD', 400); return true; }
+    const report = url.searchParams.get('session') === '1' ? intradayTrial.validationSession() : intradayTrial.validation(day);
+    if (!report) { sendError(res, '尚未开始独立验收窗口', 404); return true; }
+    if (url.searchParams.get('download') === '1') res.setHeader('Content-Disposition', `attachment; filename="intraday-validation-${report.day}.json"`);
+    sendJson(res, report);
+    return true;
+  }
+  if (req.method === 'POST' && pathname === '/market-data-api/intraday/probe') {
+    if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) {
+      sendError(res, '只允许从本平台发起接入试验。', 403);
+      return true;
+    }
+    const body=await readJsonBody(req);
+    if(body.lane&&!['quote','minute','both'].includes(body.lane)){sendError(res,'采集类型无效',400);return true;}
+    sendJson(res, intradayTrial.start('manual',body.lane||'both'), 202);
+    return true;
+  }
+  if (req.method === 'POST' && pathname === '/market-data-api/intraday/validation-session') {
+    if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) {
+      sendError(res, '只允许从本平台开始验收。', 403); return true;
+    }
+    await readJsonBody(req);
+    sendJson(res, intradayTrial.beginValidation(), 202); return true;
+  }
+  if (req.method === 'POST' && pathname === '/market-data-api/intraday/automatic') {
+    if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) {
+      sendError(res, '只允许从本平台修改自动更新。', 403);
+      return true;
+    }
+    const body = await readJsonBody(req);
+    if (typeof body?.enabled !== 'boolean') { sendError(res, 'enabled必须为布尔值', 400); return true; }
+    sendJson(res, intradayTrial.setAutomatic(body.enabled));
+    return true;
+  }
+  if (req.method === 'POST' && pathname === '/market-data-api/intraday/backfill') {
+    if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) {
+      sendError(res, '只允许从本平台操作补采。', 403); return true;
+    }
+    const body = await readJsonBody(req);
+    if (body.action === 'run-one') sendJson(res, intradayTrial.startBackfill(), 202);
+    else if (typeof body.enabled === 'boolean') sendJson(res, intradayTrial.setBackfillEnabled(body.enabled));
+    else sendError(res, '请选择执行一项或修改补采开关', 400);
+    return true;
+  }
+
+  if (req.method === 'GET' && pathname === '/market-data-api/status') {
+    sendJson(res, marketData.status());
+    return true;
+  }
+  if (pathname === '/market-data-api/all-market') {
+    try {
+      if (req.method === 'GET') { sendJson(res, allMarketData.status()); return true; }
+      if (req.method === 'POST') {
+        if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) { sendError(res, '只允许从本平台操作全A更新', 403); return true; }
+        const body = await readJsonBody(req);
+        const result = body.action === 'refresh' ? allMarketData.start() : body.action === 'pause' ? allMarketData.pause() : typeof body.enabled === 'boolean' ? allMarketData.setEnabled(body.enabled) : null;
+        if (!result) { sendError(res, '请选择更新、暂停或修改自动更新开关', 400); return true; }
+        sendJson(res, result, result.accepted ? 202 : 200); return true;
+      }
+      sendError(res, '全A更新接口不支持此方法', 405); return true;
+    } catch (error) { sendError(res, error.message, 400); return true; }
+  }
+  if (pathname === '/market-data-api/history-backfill' || pathname === '/market-data-api/history-backfill/report') {
+    try {
+      if(req.method==='GET'&&pathname==='/market-data-api/history-backfill/report'){sendJson(res,historyBackfill.report());return true;}
+      if(pathname!=='/market-data-api/history-backfill'){sendError(res,'历史补采接口不存在',404);return true;}
+      if(req.method==='GET'){historyBackfill.syncCatalog(historyCatalog);sendJson(res,historyBackfill.status());return true;}
+      if(req.method==='POST'){
+        if(req.headers.origin&&new URL(req.headers.origin).host!==req.headers.host){sendError(res,'只允许从本平台操作历史补采',403);return true;}
+        const body=await readJsonBody(req);
+        const result=body.action==='pause'?historyBackfill.pause():body.action==='resume'?historyBackfill.resume():null;
+        if(!result){sendError(res,'历史补采操作无效',400);return true;}sendJson(res,result,result.accepted?202:200);return true;
+      }
+      sendError(res,'历史补采接口不存在',404);return true;
+    }catch(error){sendError(res,error.message,error.status||500);return true;}
+  }
+  if (pathname === '/market-data-api/history-catalog' || pathname.startsWith('/market-data-api/history-catalog/')) {
+    try {
+      const params=new URL(req.url,`http://localhost:${port}`).searchParams;
+      if(req.method==='GET'&&pathname==='/market-data-api/history-catalog'){sendJson(res,historyCatalog.status(params));return true;}
+      if(req.method==='GET'&&pathname==='/market-data-api/history-catalog/preview'){sendJson(res,await historyCatalog.preview(params));return true;}
+      if(req.method==='GET'&&pathname==='/market-data-api/history-catalog/export'){sendJson(res,historyCatalog.exportData(params));return true;}
+      if(req.method==='POST'&&pathname==='/market-data-api/history-catalog'){
+        if(req.headers.origin&&new URL(req.headers.origin).host!==req.headers.host){sendError(res,'只允许从本平台管理历史目录',403);return true;}
+        const body=await readJsonBody(req);
+        const result=body.action==='configure'?historyCatalog.configure(body):body.action==='audit'?historyCatalog.start(body):body.action==='cancel'?await historyCatalog.cancel():null;
+        if(!result){sendError(res,'历史目录操作无效',400);return true;}sendJson(res,result,result.accepted?202:200);return true;
+      }
+      sendError(res,'历史目录接口不存在',404);return true;
+    }catch(error){sendError(res,error.message,error.status||400);return true;}
+  }
+  if (pathname === '/market-data-api/stock-library') {
+    try {
+      if(req.method==='GET'){
+        const library=stockLibrary.status(),preparation=historyPreparation.status(),byCode=new Map(preparation.stocks.map(s=>[s.code,s]));
+        sendJson(res,{...library,history_preparation:preparation,stocks:library.stocks.map(stock=>({...stock,availability:{...stock.availability,daily_history:byCode.get(stock.code)||null}}))});return true;
+      }
+      if(req.method==='POST'){
+        if(req.headers.origin && new URL(req.headers.origin).host!==req.headers.host){sendError(res,'只允许从本平台修改股票池',403);return true;}
+        const body=await readJsonBody(req);
+        if(body.action==='prepare-history'){sendJson(res,historyPreparation.start({expectedVersion:body.expected_version}),202);return true;}
+        if(body.action==='review-daily-gaps'){sendJson(res,historyPreparation.start({expectedVersion:body.expected_version,reviewGaps:true}),202);return true;}
+        if(body.action==='history-automatic'){sendJson(res,historyPreparation.setEnabled(body.enabled));return true;}
+        const result=body.action==='preview'?stockLibrary.preview(body.stocks,body.expected_version)
+          :body.action==='save'?stockLibrary.save(body.stocks,body.expected_version)
+            :body.action==='restore'?stockLibrary.restore(body.version,body.expected_version):null;
+        if(!result){sendError(res,'操作无效',400);return true;}
+        sendJson(res,result);return true;
+      }
+    }catch(error){sendError(res,error.message,400);return true;}
+  }
+  if (req.method === 'GET' && pathname === '/market-data-api/signals') {
+    sendJson(res, marketData.signals());
+    return true;
+  }
+  if (req.method === 'POST' && pathname === '/market-data-api/refresh') {
+    if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) {
+      sendError(res, '只允许从本平台发起行情更新。', 403);
+      return true;
+    }
+    await readJsonBody(req);
+    sendJson(res, marketData.start(), 202);
+    return true;
+  }
 
   if (req.method === 'GET' && pathname === '/strategy-api/execution-health') {
     sendJson(res, buildExecutionHealth());
@@ -8954,9 +9149,12 @@ createServer(async (req, res) => {
   const { pathname } = new URL(req.url || '/', `http://localhost:${port}`);
   if (handlePaperRequest(req, res, pathname)) return;
   const isApiRequest = pathname.startsWith('/api/')
+    || pathname.startsWith('/strategy-backtest-api/')
+    || pathname.startsWith('/return-mapping-api/')
     || pathname.startsWith('/factor-api/')
     || pathname.startsWith('/backtest-api/')
     || pathname.startsWith('/market-api/')
+    || pathname.startsWith('/market-data-api/')
     || pathname.startsWith('/research-api/')
     || pathname.startsWith('/strategy-api/')
     || pathname.startsWith('/paper-watch-api/')
@@ -8994,4 +9192,8 @@ createServer(async (req, res) => {
   createReadStream(fullPath).pipe(res);
 }).listen(port, host, () => {
   console.log(`Quant factor platform is running at http://${host}:${port}`);
+  marketData.schedule();
+  allMarketData.schedule();
+  intradayTrial.schedule();
+  historyPreparation.schedule();
 });

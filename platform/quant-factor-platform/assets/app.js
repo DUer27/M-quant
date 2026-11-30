@@ -138,7 +138,7 @@ const elements = {
   operationsStrategyCount: document.querySelector('#operations-strategy-count'),
   operationsStrategyList: document.querySelector('#operations-strategy-list'),
   operationsStrategySearch: document.querySelector('#operations-strategy-search'),
-  positionStressSource: document.querySelector('#position-stress-source'),
+  operationsPaperSelectedIds: new Set(),
   positionStressStart: document.querySelector('#position-stress-start'),
   positionStressStrategySelect: document.querySelector('#position-stress-strategy-select'),
   positionStressImportedStrategyList: document.querySelector('#position-stress-imported-strategy-list'),
@@ -2261,11 +2261,7 @@ function renderResearchDetail(entry) {
     </div>
     <div class="research-section">
       <strong>研究假设</strong>
-      <p>${escapeHtml(entry.usage || entry.formula || '当前只登记为研究对象。')}</p>
-    </div>
-    <div class="research-section">
-      <strong>因子公式/口径</strong>
-      <p>${escapeHtml(entry.formula || '-')}</p>
+      <p>${escapeHtml(entry.usage || '当前登记为研究对象；构造方式与适用边界可在模型解释中查看。')}</p>
     </div>
     <div class="research-section">
       <strong>实测证据</strong>
@@ -2295,6 +2291,8 @@ function renderResearchDetail(entry) {
       <p>${escapeHtml(entry.nextAction)}</p>
     </div>
   `;
+  window.mquantReturnMappingFactor = entry;
+  window.dispatchEvent(new CustomEvent('mquant:research-factor', { detail: entry }));
 }
 
 function renderResearchPipeline(pipeline) {
@@ -3340,33 +3338,34 @@ function renderLiveStrategies(signalPack) {
     `)
     .join('');
 }
+async function refreshOperationsPaperState() {
+  const response = await request('/paper/api/v1/strategies/selected');
+  elements.operationsPaperSelectedIds = new Set(response.strategy_ids || []);
+}
+
+async function changeOperationsPaperStrategy(strategyId, selected) {
+  const endpoint = selected ? '/paper/api/v1/strategies/paper-select' : '/paper/api/v1/strategies/paper-remove';
+  const response = await request(endpoint, { body: JSON.stringify({ strategy_id: strategyId, strategy_version: 'm-quant-route-v1' }), headers: { 'Content-Type': 'application/json' }, method: 'POST' });
+  elements.operationsPaperSelectedIds[selected ? 'add' : 'delete'](strategyId);
+  renderOperationsStrategies({ strategies: currentOperationsStrategies });
+  return response;
+}
+
 function renderOperationsStrategies(signalPack) {
   const strategies = buildUnifiedStrategies(signalPack || {});
   currentOperationsStrategies = strategies;
   if (!elements.operationsStrategyList || !elements.operationsStrategyCount) return;
-
   const query = String(elements.operationsStrategySearch?.value || '').trim().toLowerCase();
   const filtered = strategies.filter((strategy) => !query || strategySearchText(strategy).includes(query));
-  elements.operationsStrategyCount.textContent = query
-    ? `${filtered.length} / ${strategies.length}`
-    : `${strategies.length} 条`;
-  elements.operationsStrategyList.innerHTML = filtered.length
-    ? filtered.map((strategy) => {
-      const [statusLabel, statusTone] = labelForStatus(strategy.status);
-      const summary = strategy.objective || strategy.dataBasis || strategy.role || '暂无策略目标说明';
-      return `
-        <article class="operations-strategy-item" role="listitem">
-          <div class="operations-strategy-item-main">
-            <strong>${escapeHtml(strategy.name || strategy.id || '未命名策略')}</strong>
-            <small>${escapeHtml(strategy.id || '-')}</small>
-          </div>
-          <span class="tag ${statusTone}">${escapeHtml(statusLabel)}</span>
-          <p>${escapeHtml(summary)}</p>
-        </article>
-      `;
-    }).join('')
-    : '<div class="operations-strategy-empty">没有匹配的策略</div>';
+  elements.operationsStrategyCount.textContent = query ? `${filtered.length} / ${strategies.length}` : `${strategies.length} 条`;
+  elements.operationsStrategyList.innerHTML = filtered.length ? filtered.map((strategy) => {
+    const [statusLabel, statusTone] = labelForStatus(strategy.status);
+    const selected = elements.operationsPaperSelectedIds.has(strategy.id);
+    const summary = strategy.objective || strategy.dataBasis || strategy.role || '暂无策略目标说明';
+    return `<article class="operations-strategy-item ${selected ? 'is-paper-selected' : ''}" role="listitem"><div class="operations-strategy-item-main"><strong>${escapeHtml(strategy.name || strategy.id || '未命名策略')}</strong><small>${escapeHtml(strategy.id || '-')}</small></div><span class="tag ${selected ? 'good' : statusTone}">${selected ? '已同步到模拟盘' : escapeHtml(statusLabel)}</span><p>${escapeHtml(summary)}</p><div class="operations-strategy-action"><button type="button" data-paper-select="${escapeHtml(strategy.id)}">${selected ? '移除模拟盘' : '同步到模拟盘'}</button></div></article>`;
+  }).join('') : '<div class="operations-strategy-empty">没有匹配的策略</div>';
 }
+
 
 function renderBacktestCenter(status) {
   const metrics = status.metrics || {};
@@ -4433,9 +4432,9 @@ function updatePositionStressKlineTooltip(event) {
 
 const viewGroups = {
   'research-strategy': {
-    defaultView: 'factor-library',
+    defaultView: 'research-agent',
     subnav: 'research-strategy',
-    views: ['factor-library', 'strategy-library', 'research-pipeline'],
+    views: ['research-agent', 'factor-library', 'strategy-library', 'research-pipeline'],
   },
   'evidence-retest': {
     defaultView: 'backtest-center',
@@ -4445,7 +4444,7 @@ const viewGroups = {
 };
 
 const activeGroupViews = {
-  'research-strategy': 'factor-library',
+  'research-strategy': 'research-agent',
   'evidence-retest': 'backtest-center',
 };
 
@@ -4482,6 +4481,12 @@ function showView(viewName) {
     button.classList.toggle('active', isActive);
     button.setAttribute('aria-selected', String(isActive));
   });
+  if (resolvedView === 'data-collection' && window.location.hash !== '#data-collection') {
+    window.history.replaceState(null, '', '#data-collection');
+  } else if (resolvedView !== 'data-collection' && window.location.hash === '#data-collection') {
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+  window.dispatchEvent(new CustomEvent('platform:viewchange', { detail: { view: resolvedView } }));
 }
 
 function drawChart(equity) {
@@ -4588,11 +4593,13 @@ async function refreshDashboard() {
   track('模拟盘策略清单', importedStrategiesTask, (state) => {
     renderPaperStrategyManagement(currentStrategyDefinitions);
   });
+  track('Paper同步状态', refreshOperationsPaperState(), () => {});
   const strategiesTask = request('/strategy-api/definitions');
   track('操作台策略', request('/strategy-api/live-signals'), renderOperationsStrategies);
   const pipelineTask = request('/research-api/pipeline');
+  track('因子统计', request('/api/summary'), renderSummary);
   track('真实因子排名', request('/factor-api/real-factor-results?limit=100'), renderFactors);
-  track('策略净值曲线', request('/backtest-api/equity'), drawChart);
+  track('原型演示净值', request('/backtest-api/equity'), drawChart);
   track('组合风险', request('/api/risk'), renderRisk);
   track('准模拟盘路线', request('/strategy-api/paper-watch-routes'), renderPaperWatchRoutes);
   track('因子动态', request('/factor-api/activity'), renderFactorActivity);
@@ -4675,19 +4682,12 @@ elements.savePreferences?.addEventListener('click', async () => {
   }
 });
 
-elements.runBacktest?.addEventListener('click', async () => {
-  try {
-    const result = await request('/backtest-api/run', {
-      body: JSON.stringify(getPreferencePayload()),
-      method: 'POST',
-    });
-
-    renderSummary(result.summary);
-    drawChart(result.equity);
-    setFormMessage(result.message, 'success');
-  } catch (error) {
-    setFormMessage(`回测失败：${error.message}`, 'error');
-  }
+elements.runBacktest?.addEventListener('click', () => {
+  showView('backtest-center');
+  document.querySelector('#return-mapping-config')?.scrollIntoView({
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    block: 'start',
+  });
 });
 
 elements.draftStrategySearch?.addEventListener('input', () => {
@@ -5211,6 +5211,10 @@ elements.askResearchAssistant?.addEventListener('click', async () => {
     elements.askResearchAssistant.disabled = false;
   }
 });
+function dateOnly(value) {
+  return String(value || '').slice(0, 10);
+}
+
 function renderResearchAgentContext() {
   const signalPack = currentStrategySignalPack || {};
   const catalog = currentPositionStressCatalog || {};
@@ -5222,7 +5226,7 @@ function renderResearchAgentContext() {
   if (elements.researchAgentCurrentStrategyId) elements.researchAgentCurrentStrategyId.textContent = strategy.id || current.strategyId || '-';
   if (elements.researchAgentLatestStatus) elements.researchAgentLatestStatus.textContent = status;
   if (elements.researchAgentLatestStatusDetail) elements.researchAgentLatestStatusDetail.textContent = current.runnableReason || strategy.validationState || '上下文来自当前真实 API。';
-  if (elements.researchAgentDataDate) elements.researchAgentDataDate.textContent = dateOnly(date) || '-';
+  if (elements.researchAgentDataDate) elements.researchAgentDataDate.textContent = String(date).slice(0, 10) || '-';
   if (elements.researchAgentEvidenceStatus) elements.researchAgentEvidenceStatus.textContent = signalPack.formalStrategies?.length ? '有策略证据' : '证据待补齐';
   if (elements.researchAgentEvidenceDetail) elements.researchAgentEvidenceDetail.textContent = '回答只使用研究流水线、复测状态、因子活性、策略信号和压力测试目录。';
 }
@@ -5273,6 +5277,16 @@ refreshDashboard = async function refreshDashboardWithAgent() {
 elements.operationsStrategySearch?.addEventListener('input', () => {
   renderOperationsStrategies({ strategies: currentOperationsStrategies });
 });
+elements.operationsStrategyList?.addEventListener('click', async (event) => {
+  const button = event.target.closest('[data-paper-select]');
+  if (!button) return;
+  const strategyId = button.dataset.paperSelect;
+  const selected = elements.operationsPaperSelectedIds.has(strategyId);
+  button.disabled = true;
+  try { await changeOperationsPaperStrategy(strategyId, !selected); }
+  catch (error) { button.disabled = false; window.alert(`策略${selected ? '移除' : '同步'}失败：${error.message}`); }
+});
+
 
 elements.navButtons.forEach((button) => {
   button.addEventListener('click', () => {
@@ -5292,4 +5306,10 @@ window.addEventListener('resize', () => {
   requestAnimationFrame(syncCollapsibleData);
 });
 
+import { mountDataCollectionCenter } from './data-collection.js';
+mountDataCollectionCenter();
+window.addEventListener('hashchange', () => {
+  if (window.location.hash === '#data-collection') showView('data-collection');
+});
+if (window.location.hash === '#data-collection') showView('data-collection');
 boot();

@@ -1,0 +1,676 @@
+[
+  {
+    "signalId": "signal-1",
+    "scores": [
+      {
+        "code": "sh.600000",
+        "score": 0.029804727646454143
+      },
+      {
+        "code": "sh.600036",
+        "score": 0.025912838633686652
+      },
+      {
+        "code": "sz.000001",
+        "score": 0.012173913043478368
+      }
+    ],
+    "id": 1,
+    "date": "2026-10-30",
+    "type": "signal",
+    "message": "10日动量最高且为正，目标配置90%：sh.600000"
+  },
+  {
+    "orderId": "9d8efc01-b07a-4b7e-8641-acb30373bb75-order-1",
+    "code": "sh.600000",
+    "side": "buy",
+    "quantity": 85300,
+    "id": 2,
+    "date": "2026-10-30",
+    "type": "order",
+    "message": "提交次交易日开盘委托"
+  },
+  {
+    "orderId": "9d8efc01-b07a-4b7e-8641-acb30373bb75-order-1",
+    "fillId": "9d8efc01-b07a-4b7e-8641-acb30373bb75-fill-1",
+    "id": 3,
+    "signalId": "signal-1",
+    "signalDate": "2026-10-30",
+    "date": "2026-11-02",
+    "time": "2026-11-02T09:30:00+08:00",
+    "code": "sh.600000",
+    "name": "浦发银行",
+    "side": "buy",
+    "quantity": 85300,
+    "open": 9.98,
+    "price": 9.98,
+    "gross": 851294,
+    "commission": 212.82,
+    "stampDuty": 0,
+    "transferFee": 8.51,
+    "accountingFees": 221.33,
+    "slippageImpact": 0,
+    "cashAfter": 98484.67,
+    "cashDelta": -851515.33,
+    "type": "fill",
+    "message": "浦发银行买入85300股，价格9.98，现金费用221.33"
+  },
+  {
+    "equity": 956602.67,
+    "cash": 98484.67,
+    "holdings": [
+      {
+        "code": "sh.600000",
+        "name": "浦发银行",
+        "quantity": 85300,
+        "price": 10.06,
+        "marketValue": 858118,
+        "cost": 851515.33,
+        "sellable": 0
+      }
+    ],
+    "id": 4,
+    "date": "2026-11-02",
+    "type": "valuation",
+    "message": "日终资产956602.67，现金98484.67，持仓市值858118"
+  },
+  {
+    "equity": 959161.67,
+    "cash": 98484.67,
+    "holdings": [
+      {
+        "code": "sh.600000",
+        "name": "浦发银行",
+        "quantity": 85300,
+        "price": 10.09,
+        "marketValue": 860677,
+        "cost": 851515.33,
+        "sellable": 85300
+      }
+    ],
+    "id": 5,
+    "date": "2026-11-03",
+    "type": "valuation",
+    "message": "日终资产959161.67，现金98484.67，持仓市值860677"
+  },
+  {
+    "equity": 959161.67,
+    "cash": 98484.67,
+    "holdings": [
+      {
+        "code": "sh.600000",
+        "name": "浦发银行",
+        "quantity": 85300,
+        "price": 10.09,
+        "marketValue": 860677,
+        "cost": 851515.33,
+        "sellable": 85300
+      }
+    ],
+    "id": 6,
+    "date": "2026-11-04",
+    "type": "valuation",
+    "message": "日终资产959161.67，现金98484.67，持仓市值860677"
+  },
+  {
+    "equity": 940395.67,
+    "cash": 98484.67,
+    "holdings": [
+      {
+        "code": "sh.600000",
+        "name": "浦发银行",
+        "quantity": 85300,
+        "price": 9.87,
+        "marketValue": 841911,
+        "cost": 851515.33,
+        "sellable": 85300
+      }
+    ],
+    "id": 7,
+    "date": "2026-11-05",
+    "type": "valuation",
+    "message": "日终资产940395.67，现金98484.67，持仓市值841911"
+  },
+  {
+    "equity": 954043.67,
+    "cash": 98484.67,
+    "holdings": [
+      {
+        "code": "sh.600000",
+        "name": "浦发银行",
+        "quantity": 85300,
+        "price": 10.03,
+        "marketValue": 855559,
+        "cost": 851515.33,
+        "sellable": 85300
+      }
+    ],
+    "id": 8,
+    "date": "2026-11-06",
+    "type": "valuation",
+    "message": "日终资产954043.67，现金98484.67，持仓市值855559"
+  },
+  {
+    "signalId": "signal-2",
+    "scores": [
+      {
+        "code": "sz.000001",
+        "score": 0.054464285714285854
+      },
+      {
+        "code": "sh.600000",
+        "score": 0.05246589716684147
+      },
+      {
+        "code": "sh.600036",
+        "score": 0.026574096241321454
+      }
+    ],
+    "id": 9,
+    "date": "2026-11-06",
+    "type": "signal",
+    "message": "10日动量最高且为正，目标配置90%：sz.000001"
+  },
+  {
+    "orderId": "9d8efc01-b07a-4b7e-8641-acb30373bb75-order-2",
+    "code": "sh.600000",
+    "side": "sell",
+    "quantity": 85300,
+    "id": 10,
+    "date": "2026-11-06",
+    "type": "order",
+    "message": "提交次交易日开盘委托"
+  },
+  {
+    "orderId": "9d8efc01-b07a-4b7e-8641-acb30373bb75-order-3",
+    "code": "sz.000001",
+    "side": "buy",
+    "quantity": 72700,
+    "id": 11,
+    "date": "2026-11-06",
+    "type": "order",
+    "message": "提交次交易日开盘委托"
+  },
+  {
+    "orderId": "9d8efc01-b07a-4b7e-8641-acb30373bb75-order-2",
+    "fillId": "9d8efc01-b07a-4b7e-8641-acb30373bb75-fill-2",
+    "id": 12,
+    "signalId": "signal-2",
+    "signalDate": "2026-11-06",
+    "date": "2026-11-09",
+    "time": "2026-11-09T09:30:00+08:00",
+    "code": "sh.600000",
+    "name": "浦发银行",
+    "side": "sell",
+    "quantity": 85300,
+    "open": 9.94,
+    "price": 9.94,
+    "gross": 847882,
+    "commission": 211.97,
+    "stampDuty": 423.94,
+    "transferFee": 8.48,
+    "accountingFees": 644.39,
+    "slippageImpact": 0,
+    "cashAfter": 945722.28,
+    "cashDelta": 847237.61,
+    "type": "fill",
+    "message": "浦发银行卖出85300股，价格9.94，现金费用644.39"
+  },
+  {
+    "orderId": "9d8efc01-b07a-4b7e-8641-acb30373bb75-order-3",
+    "fillId": "9d8efc01-b07a-4b7e-8641-acb30373bb75-fill-3",
+    "id": 13,
+    "signalId": "signal-2",
+    "signalDate": "2026-11-06",
+    "date": "2026-11-09",
+    "time": "2026-11-09T09:30:00+08:00",
+    "code": "sz.000001",
+    "name": "平安银行",
+    "side": "buy",
+    "quantity": 72700,
+    "open": 11.78,
+    "price": 11.79,
+    "gross": 857133,
+    "commission": 214.28,
+    "stampDuty": 0,
+    "transferFee": 8.57,
+    "accountingFees": 222.85,
+    "slippageImpact": 727,
+    "cashAfter": 88366.43,
+    "cashDelta": -857355.85,
+    "type": "fill",
+    "message": "平安银行买入72700股，价格11.79，现金费用222.85"
+  },
+  {
+    "equity": 952769.43,
+    "cash": 88366.43,
+    "holdings": [
+      {
+        "code": "sz.000001",
+        "name": "平安银行",
+        "quantity": 72700,
+        "price": 11.89,
+        "marketValue": 864403,
+        "cost": 857355.85,
+        "sellable": 0
+      }
+    ],
+    "id": 14,
+    "date": "2026-11-09",
+    "type": "valuation",
+    "message": "日终资产952769.43，现金88366.43，持仓市值864403"
+  },
+  {
+    "equity": 950588.43,
+    "cash": 88366.43,
+    "holdings": [
+      {
+        "code": "sz.000001",
+        "name": "平安银行",
+        "quantity": 72700,
+        "price": 11.86,
+        "marketValue": 862222,
+        "cost": 857355.85,
+        "sellable": 72700
+      }
+    ],
+    "id": 15,
+    "date": "2026-11-10",
+    "type": "valuation",
+    "message": "日终资产950588.43，现金88366.43，持仓市值862222"
+  },
+  {
+    "equity": 939683.43,
+    "cash": 88366.43,
+    "holdings": [
+      {
+        "code": "sz.000001",
+        "name": "平安银行",
+        "quantity": 72700,
+        "price": 11.71,
+        "marketValue": 851317,
+        "cost": 857355.85,
+        "sellable": 72700
+      }
+    ],
+    "id": 16,
+    "date": "2026-11-11",
+    "type": "valuation",
+    "message": "日终资产939683.43，现金88366.43，持仓市值851317"
+  },
+  {
+    "equity": 945499.43,
+    "cash": 88366.43,
+    "holdings": [
+      {
+        "code": "sz.000001",
+        "name": "平安银行",
+        "quantity": 72700,
+        "price": 11.79,
+        "marketValue": 857133,
+        "cost": 857355.85,
+        "sellable": 72700
+      }
+    ],
+    "id": 17,
+    "date": "2026-11-12",
+    "type": "valuation",
+    "message": "日终资产945499.43，现金88366.43，持仓市值857133"
+  },
+  {
+    "equity": 965855.43,
+    "cash": 88366.43,
+    "holdings": [
+      {
+        "code": "sz.000001",
+        "name": "平安银行",
+        "quantity": 72700,
+        "price": 12.07,
+        "marketValue": 877489,
+        "cost": 857355.85,
+        "sellable": 72700
+      }
+    ],
+    "id": 18,
+    "date": "2026-11-13",
+    "type": "valuation",
+    "message": "日终资产965855.43，现金88366.43，持仓市值877489"
+  },
+  {
+    "signalId": "signal-3",
+    "scores": [
+      {
+        "code": "sh.600000",
+        "score": 0.0379241516966069
+      },
+      {
+        "code": "sz.000001",
+        "score": 0.036941580756013614
+      },
+      {
+        "code": "sh.600036",
+        "score": -0.014236509758897786
+      }
+    ],
+    "id": 19,
+    "date": "2026-11-13",
+    "type": "signal",
+    "message": "10日动量最高且为正，目标配置90%：sh.600000"
+  },
+  {
+    "orderId": "9d8efc01-b07a-4b7e-8641-acb30373bb75-order-4",
+    "code": "sh.600000",
+    "side": "buy",
+    "quantity": 83500,
+    "id": 20,
+    "date": "2026-11-13",
+    "type": "order",
+    "message": "提交次交易日开盘委托"
+  },
+  {
+    "orderId": "9d8efc01-b07a-4b7e-8641-acb30373bb75-order-5",
+    "code": "sz.000001",
+    "side": "sell",
+    "quantity": 72700,
+    "id": 21,
+    "date": "2026-11-13",
+    "type": "order",
+    "message": "提交次交易日开盘委托"
+  },
+  {
+    "orderId": "9d8efc01-b07a-4b7e-8641-acb30373bb75-order-5",
+    "fillId": "9d8efc01-b07a-4b7e-8641-acb30373bb75-fill-4",
+    "id": 22,
+    "signalId": "signal-3",
+    "signalDate": "2026-11-13",
+    "date": "2026-11-16",
+    "time": "2026-11-16T09:30:00+08:00",
+    "code": "sz.000001",
+    "name": "平安银行",
+    "side": "sell",
+    "quantity": 72700,
+    "open": 12.06,
+    "price": 12.05,
+    "gross": 876035,
+    "commission": 219.01,
+    "stampDuty": 438.02,
+    "transferFee": 8.76,
+    "accountingFees": 665.79,
+    "slippageImpact": 727,
+    "cashAfter": 963735.64,
+    "cashDelta": 875369.21,
+    "type": "fill",
+    "message": "平安银行卖出72700股，价格12.05，现金费用665.79"
+  },
+  {
+    "orderId": "9d8efc01-b07a-4b7e-8641-acb30373bb75-order-4",
+    "fillId": "9d8efc01-b07a-4b7e-8641-acb30373bb75-fill-5",
+    "id": 23,
+    "signalId": "signal-3",
+    "signalDate": "2026-11-13",
+    "date": "2026-11-16",
+    "time": "2026-11-16T09:30:00+08:00",
+    "code": "sh.600000",
+    "name": "浦发银行",
+    "side": "buy",
+    "quantity": 83500,
+    "open": 10.45,
+    "price": 10.46,
+    "gross": 873410,
+    "commission": 218.35,
+    "stampDuty": 0,
+    "transferFee": 8.73,
+    "accountingFees": 227.08,
+    "slippageImpact": 835,
+    "cashAfter": 90098.56,
+    "cashDelta": -873637.08,
+    "type": "fill",
+    "message": "浦发银行买入83500股，价格10.46，现金费用227.08"
+  },
+  {
+    "equity": 990228.56,
+    "cash": 90098.56,
+    "holdings": [
+      {
+        "code": "sh.600000",
+        "name": "浦发银行",
+        "quantity": 83500,
+        "price": 10.78,
+        "marketValue": 900130,
+        "cost": 873637.08,
+        "sellable": 0
+      }
+    ],
+    "id": 24,
+    "date": "2026-11-16",
+    "type": "valuation",
+    "message": "日终资产990228.56，现金90098.56，持仓市值900130"
+  },
+  {
+    "equity": 996908.56,
+    "cash": 90098.56,
+    "holdings": [
+      {
+        "code": "sh.600000",
+        "name": "浦发银行",
+        "quantity": 83500,
+        "price": 10.86,
+        "marketValue": 906810,
+        "cost": 873637.08,
+        "sellable": 83500
+      }
+    ],
+    "id": 25,
+    "date": "2026-11-17",
+    "type": "valuation",
+    "message": "日终资产996908.56，现金90098.56，持仓市值906810"
+  },
+  {
+    "equity": 985218.56,
+    "cash": 90098.56,
+    "holdings": [
+      {
+        "code": "sh.600000",
+        "name": "浦发银行",
+        "quantity": 83500,
+        "price": 10.72,
+        "marketValue": 895120,
+        "cost": 873637.08,
+        "sellable": 83500
+      }
+    ],
+    "id": 26,
+    "date": "2026-11-18",
+    "type": "valuation",
+    "message": "日终资产985218.56，现金90098.56，持仓市值895120"
+  },
+  {
+    "equity": 983548.56,
+    "cash": 90098.56,
+    "holdings": [
+      {
+        "code": "sh.600000",
+        "name": "浦发银行",
+        "quantity": 83500,
+        "price": 10.7,
+        "marketValue": 893450,
+        "cost": 873637.08,
+        "sellable": 83500
+      }
+    ],
+    "id": 27,
+    "date": "2026-11-19",
+    "type": "valuation",
+    "message": "日终资产983548.56，现金90098.56，持仓市值893450"
+  },
+  {
+    "equity": 997743.56,
+    "cash": 90098.56,
+    "holdings": [
+      {
+        "code": "sh.600000",
+        "name": "浦发银行",
+        "quantity": 83500,
+        "price": 10.87,
+        "marketValue": 907645,
+        "cost": 873637.08,
+        "sellable": 83500
+      }
+    ],
+    "id": 28,
+    "date": "2026-11-20",
+    "type": "valuation",
+    "message": "日终资产997743.56，现金90098.56，持仓市值907645"
+  },
+  {
+    "signalId": "signal-4",
+    "scores": [
+      {
+        "code": "sh.600000",
+        "score": 0.08374875373878354
+      },
+      {
+        "code": "sz.000001",
+        "score": 0.03471634208298058
+      },
+      {
+        "code": "sh.600036",
+        "score": 0.026119402985074647
+      }
+    ],
+    "id": 29,
+    "date": "2026-11-20",
+    "type": "signal",
+    "message": "10日动量最高且为正，目标配置90%：sh.600000"
+  },
+  {
+    "orderId": "9d8efc01-b07a-4b7e-8641-acb30373bb75-order-6",
+    "code": "sh.600000",
+    "side": "sell",
+    "quantity": 900,
+    "id": 30,
+    "date": "2026-11-20",
+    "type": "order",
+    "message": "提交次交易日开盘委托"
+  },
+  {
+    "orderId": "9d8efc01-b07a-4b7e-8641-acb30373bb75-order-6",
+    "fillId": "9d8efc01-b07a-4b7e-8641-acb30373bb75-fill-6",
+    "id": 31,
+    "signalId": "signal-4",
+    "signalDate": "2026-11-20",
+    "date": "2026-11-23",
+    "time": "2026-11-23T09:30:00+08:00",
+    "code": "sh.600000",
+    "name": "浦发银行",
+    "side": "sell",
+    "quantity": 900,
+    "open": 10.8,
+    "price": 10.79,
+    "gross": 9711,
+    "commission": 5,
+    "stampDuty": 4.86,
+    "transferFee": 0.1,
+    "accountingFees": 9.96,
+    "slippageImpact": 9,
+    "cashAfter": 99799.6,
+    "cashDelta": 9701.04,
+    "type": "fill",
+    "message": "浦发银行卖出900股，价格10.79，现金费用9.96"
+  },
+  {
+    "equity": 987749.6,
+    "cash": 99799.6,
+    "holdings": [
+      {
+        "code": "sh.600000",
+        "name": "浦发银行",
+        "quantity": 82600,
+        "price": 10.75,
+        "marketValue": 887950,
+        "cost": 864220.63,
+        "sellable": 82600
+      }
+    ],
+    "id": 32,
+    "date": "2026-11-23",
+    "type": "valuation",
+    "message": "日终资产987749.6，现金99799.6，持仓市值887950"
+  },
+  {
+    "equity": 982793.6,
+    "cash": 99799.6,
+    "holdings": [
+      {
+        "code": "sh.600000",
+        "name": "浦发银行",
+        "quantity": 82600,
+        "price": 10.69,
+        "marketValue": 882994,
+        "cost": 864220.63,
+        "sellable": 82600
+      }
+    ],
+    "id": 33,
+    "date": "2026-11-24",
+    "type": "valuation",
+    "message": "日终资产982793.6，现金99799.6，持仓市值882994"
+  },
+  {
+    "equity": 981141.6,
+    "cash": 99799.6,
+    "holdings": [
+      {
+        "code": "sh.600000",
+        "name": "浦发银行",
+        "quantity": 82600,
+        "price": 10.67,
+        "marketValue": 881342,
+        "cost": 864220.63,
+        "sellable": 82600
+      }
+    ],
+    "id": 34,
+    "date": "2026-11-25",
+    "type": "valuation",
+    "message": "日终资产981141.6，现金99799.6，持仓市值881342"
+  },
+  {
+    "equity": 985271.6,
+    "cash": 99799.6,
+    "holdings": [
+      {
+        "code": "sh.600000",
+        "name": "浦发银行",
+        "quantity": 82600,
+        "price": 10.72,
+        "marketValue": 885472,
+        "cost": 864220.63,
+        "sellable": 82600
+      }
+    ],
+    "id": 35,
+    "date": "2026-11-26",
+    "type": "valuation",
+    "message": "日终资产985271.6，现金99799.6，持仓市值885472"
+  },
+  {
+    "equity": 971229.6,
+    "cash": 99799.6,
+    "holdings": [
+      {
+        "code": "sh.600000",
+        "name": "浦发银行",
+        "quantity": 82600,
+        "price": 10.55,
+        "marketValue": 871430,
+        "cost": 864220.63,
+        "sellable": 82600
+      }
+    ],
+    "id": 36,
+    "date": "2026-11-27",
+    "type": "valuation",
+    "message": "日终资产971229.6，现金99799.6，持仓市值871430"
+  }
+]
