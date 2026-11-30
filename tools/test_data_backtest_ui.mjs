@@ -47,10 +47,13 @@ try {
   assert.ok(await page.locator('#data-backtest-view').evaluate((element) => element.classList.contains('active')));
   assert.ok(await menu.evaluate((element) => element.classList.contains('active')));
   assert.equal(await page.locator('[data-db-metric]').count(), 17);
-  assert.equal(await page.locator('.db-primary-card').count(), 4);
+  // The independent short-run panel reuses the card class; the strategy-pool
+  // template must still contain its own four, initially unavailable metrics.
+  assert.equal(await page.locator('#db-primary-metrics .db-primary-card').count(), 4);
+  assert.equal(await page.locator('#short-backtest-panel .db-primary-card').count(), 4);
   assert.equal(await page.locator('#db-formulas dt').count(), 21);
   assert.ok(await page.getByRole('button', { name: '运行回测 · 待开放' }).isDisabled());
-  checks.push('菜单位置、页面切换、21指标和未运行状态');
+  checks.push('菜单位置、页面切换、策略池模板21指标及独立短区间模块边界');
 
   await page.locator('#db-validate').click();
   await page.locator('#db-message[data-tone="success"]').waitFor();
@@ -119,7 +122,7 @@ try {
 
   assert.equal(await page.locator("#db-local-result, #db-load-local, #db-import-file, #db-recalculate").count(), 0);
   assert.equal(await page.locator("#data-backtest-view input[type=file]").count(), 0);
-  const metricTexts = await page.locator(".db-primary-card strong, [data-db-metric] strong").allTextContents();
+  const metricTexts = await page.locator("#db-primary-metrics .db-primary-card strong, #db-secondary-metrics [data-db-metric] strong").allTextContents();
   assert.equal(metricTexts.length, 21);
   assert.ok(metricTexts.every((text) => text === "--"));
   for (const id of ["export-svg", "export-png", "export-metrics", "export-report"]) assert.ok(await page.locator("#db-" + id).isDisabled());
