@@ -151,7 +151,7 @@ const elements = {
   operationsStrategyCount: document.querySelector('#operations-strategy-count'),
   operationsStrategyList: document.querySelector('#operations-strategy-list'),
   operationsStrategySearch: document.querySelector('#operations-strategy-search'),
-  positionStressSource: document.querySelector('#position-stress-source'),
+  operationsPaperSelectedIds: new Set(),
   positionStressStart: document.querySelector('#position-stress-start'),
   positionStressStrategySelect: document.querySelector('#position-stress-strategy-select'),
   positionStressImportedStrategyList: document.querySelector('#position-stress-imported-strategy-list'),
@@ -3353,33 +3353,34 @@ function renderLiveStrategies(signalPack) {
     `)
     .join('');
 }
+async function refreshOperationsPaperState() {
+  const response = await request('/paper/api/v1/strategies/selected');
+  elements.operationsPaperSelectedIds = new Set(response.strategy_ids || []);
+}
+
+async function changeOperationsPaperStrategy(strategyId, selected) {
+  const endpoint = selected ? '/paper/api/v1/strategies/paper-select' : '/paper/api/v1/strategies/paper-remove';
+  const response = await request(endpoint, { body: JSON.stringify({ strategy_id: strategyId, strategy_version: 'm-quant-route-v1' }), headers: { 'Content-Type': 'application/json' }, method: 'POST' });
+  elements.operationsPaperSelectedIds[selected ? 'add' : 'delete'](strategyId);
+  renderOperationsStrategies({ strategies: currentOperationsStrategies });
+  return response;
+}
+
 function renderOperationsStrategies(signalPack) {
   const strategies = buildUnifiedStrategies(signalPack || {});
   currentOperationsStrategies = strategies;
   if (!elements.operationsStrategyList || !elements.operationsStrategyCount) return;
-
   const query = String(elements.operationsStrategySearch?.value || '').trim().toLowerCase();
   const filtered = strategies.filter((strategy) => !query || strategySearchText(strategy).includes(query));
-  elements.operationsStrategyCount.textContent = query
-    ? `${filtered.length} / ${strategies.length}`
-    : `${strategies.length} 条`;
-  elements.operationsStrategyList.innerHTML = filtered.length
-    ? filtered.map((strategy) => {
-      const [statusLabel, statusTone] = labelForStatus(strategy.status);
-      const summary = strategy.objective || strategy.dataBasis || strategy.role || '暂无策略目标说明';
-      return `
-        <article class="operations-strategy-item" role="listitem">
-          <div class="operations-strategy-item-main">
-            <strong>${escapeHtml(strategy.name || strategy.id || '未命名策略')}</strong>
-            <small>${escapeHtml(strategy.id || '-')}</small>
-          </div>
-          <span class="tag ${statusTone}">${escapeHtml(statusLabel)}</span>
-          <p>${escapeHtml(summary)}</p>
-        </article>
-      `;
-    }).join('')
-    : '<div class="operations-strategy-empty">没有匹配的策略</div>';
+  elements.operationsStrategyCount.textContent = query ? `${filtered.length} / ${strategies.length}` : `${strategies.length} 条`;
+  elements.operationsStrategyList.innerHTML = filtered.length ? filtered.map((strategy) => {
+    const [statusLabel, statusTone] = labelForStatus(strategy.status);
+    const selected = elements.operationsPaperSelectedIds.has(strategy.id);
+    const summary = strategy.objective || strategy.dataBasis || strategy.role || '暂无策略目标说明';
+    return `<article class="operations-strategy-item ${selected ? 'is-paper-selected' : ''}" role="listitem"><div class="operations-strategy-item-main"><strong>${escapeHtml(strategy.name || strategy.id || '未命名策略')}</strong><small>${escapeHtml(strategy.id || '-')}</small></div><span class="tag ${selected ? 'good' : statusTone}">${selected ? '已同步到模拟盘' : escapeHtml(statusLabel)}</span><p>${escapeHtml(summary)}</p><div class="operations-strategy-action"><button type="button" data-paper-select="${escapeHtml(strategy.id)}">${selected ? '移除模拟盘' : '同步到模拟盘'}</button></div></article>`;
+  }).join('') : '<div class="operations-strategy-empty">没有匹配的策略</div>';
 }
+
 
 function renderBacktestCenter(status) {
   const metrics = status.metrics || {};
@@ -4607,9 +4608,11 @@ async function refreshDashboard() {
   track('模拟盘策略清单', importedStrategiesTask, (state) => {
     renderPaperStrategyManagement(currentStrategyDefinitions);
   });
+  track('Paper同步状态', refreshOperationsPaperState(), () => {});
   const strategiesTask = request('/strategy-api/definitions');
   track('操作台策略', request('/strategy-api/live-signals'), renderOperationsStrategies);
   const pipelineTask = request('/research-api/pipeline');
+  track('因子统计', request('/api/summary'), renderSummary);
   track('真实因子排名', request('/factor-api/real-factor-results?limit=100'), renderFactors);
   track('原型演示净值', request('/backtest-api/equity'), drawChart);
   track('组合风险', request('/api/risk'), renderRisk);
@@ -5241,7 +5244,7 @@ function renderResearchAgentContext() {
   if (elements.researchAgentCurrentStrategyId) elements.researchAgentCurrentStrategyId.textContent = strategy.id || current.strategyId || '-';
   if (elements.researchAgentLatestStatus) elements.researchAgentLatestStatus.textContent = status;
   if (elements.researchAgentLatestStatusDetail) elements.researchAgentLatestStatusDetail.textContent = current.runnableReason || strategy.validationState || '上下文来自当前真实 API。';
-  if (elements.researchAgentDataDate) elements.researchAgentDataDate.textContent = dateOnly(date) || '-';
+  if (elements.researchAgentDataDate) elements.researchAgentDataDate.textContent = String(date).slice(0, 10) || '-';
   if (elements.researchAgentEvidenceStatus) elements.researchAgentEvidenceStatus.textContent = signalPack.formalStrategies?.length ? '有策略证据' : '证据待补齐';
   if (elements.researchAgentEvidenceDetail) elements.researchAgentEvidenceDetail.textContent = '回答只使用研究流水线、复测状态、因子活性、策略信号和压力测试目录。';
 }
@@ -5292,6 +5295,16 @@ refreshDashboard = async function refreshDashboardWithAgent() {
 elements.operationsStrategySearch?.addEventListener('input', () => {
   renderOperationsStrategies({ strategies: currentOperationsStrategies });
 });
+elements.operationsStrategyList?.addEventListener('click', async (event) => {
+  const button = event.target.closest('[data-paper-select]');
+  if (!button) return;
+  const strategyId = button.dataset.paperSelect;
+  const selected = elements.operationsPaperSelectedIds.has(strategyId);
+  button.disabled = true;
+  try { await changeOperationsPaperStrategy(strategyId, !selected); }
+  catch (error) { button.disabled = false; window.alert(`策略${selected ? '移除' : '同步'}失败：${error.message}`); }
+});
+
 
 elements.navButtons.forEach((button) => {
   button.addEventListener('click', () => {

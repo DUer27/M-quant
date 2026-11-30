@@ -1,0 +1,83 @@
+{
+  "checked_at": "2026-11-29T17:14:43.2481229+08:00",
+  "enabled": true,
+  "schedule_time": "18:30",
+  "expected_date": "2026-11-27",
+  "coverage": {
+    "total": 5581,
+    "processed": 5581,
+    "fresh": 5576,
+    "stale": 5,
+    "failed": 0
+  },
+  "exchange_counts": {
+    "sh": 2319,
+    "sz": 2905,
+    "bj": 357
+  },
+  "universe_complete": true,
+  "pending": [
+    {
+      "code": "002717",
+      "name": "*ST岭南",
+      "exchange": "sz",
+      "state": "stale",
+      "data_date": "2026-10-12",
+      "rows": 2906,
+      "source": "sina.history.raw",
+      "reused": false,
+      "reason": "最新交易日无有效K线；可能停牌或来源缺失，尚未确认"
+    },
+    {
+      "code": "600381",
+      "name": "*ST春天",
+      "exchange": "sh",
+      "state": "stale",
+      "data_date": "2026-11-26",
+      "rows": 3893,
+      "source": "sina.history.raw",
+      "reused": false,
+      "reason": "最新交易日无有效K线；可能停牌或来源缺失，尚未确认"
+    },
+    {
+      "code": "603398",
+      "name": "*ST沐邦",
+      "exchange": "sh",
+      "state": "stale",
+      "data_date": "2026-11-26",
+      "rows": 2542,
+      "source": "sina.history.raw",
+      "reused": false,
+      "reason": "最新交易日无有效K线；可能停牌或来源缺失，尚未确认"
+    },
+    {
+      "code": "688121",
+      "name": "*ST卓然",
+      "exchange": "sh",
+      "state": "stale",
+      "data_date": "2026-10-28",
+      "rows": 1200,
+      "source": "sina.history.raw",
+      "reused": false,
+      "reason": "最新交易日无有效K线；可能停牌或来源缺失，尚未确认"
+    },
+    {
+      "code": "688496",
+      "name": "*ST清越",
+      "exchange": "sh",
+      "state": "stale",
+      "data_date": "2026-09-10",
+      "rows": 896,
+      "source": "sina.history.raw",
+      "reused": false,
+      "reason": "最新交易日无有效K线；可能停牌或来源缺失，尚未确认"
+    }
+  ],
+  "node_tests_passed": 216,
+  "python_tests_passed": 34,
+  "browser_js_errors": 0,
+  "mobile_overflow": false,
+  "archive_sample_hashes": "first_middle_last_passed",
+  "supervisor_state": "healthy",
+  "inventory_job": "running"
+}

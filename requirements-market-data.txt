@@ -4,3 +4,5 @@ akshare==1.20.39
 pandas==3.0.1
 requests==2.34.2
 tzdata==2026.6
+# 短区间真实日线、交易状态及公司行动查询。
+baostock==0.9.3

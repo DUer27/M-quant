@@ -13,9 +13,11 @@ import { spawnSync } from 'node:child_process';
 import { createServer, request as httpRequest } from 'node:http';
 import { basename, extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createStrategyBacktestService } from "./backtest/service.mjs";
 import { createReturnMappingService } from './return-mapping-service.mjs';
 import { createFactorActivityService } from './factor-activity-service.mjs';
 import { createMarketDataController } from './market-data.mjs';
+import { createAllMarketData } from './all-market-data.mjs';
 import { createIntradayTrial } from './intraday-trial.mjs';
 import { createStockLibrary } from './stock-library.mjs';
 import { createHistoryPreparation } from './history-preparation.mjs';
@@ -23,6 +25,8 @@ import { createMinuteReadiness } from './minute-readiness.mjs';
 import { createMinuteSourceVerification } from './minute-source-verification.mjs';
 import { createServiceHealth } from './service-health.mjs';
 import { createCandleHistory } from './candle-history.mjs';
+import { createHistoryCatalog } from './history-catalog.mjs';
+import { createHistoryBackfill } from './history-backfill.mjs';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 const host = process.env.HOST || '127.0.0.1';
@@ -38,16 +42,24 @@ const projectRoot = projectRootCandidates.find((path) => existsSync(join(path, '
 const outputPath = (...parts) => join(projectRoot, 'outputs', ...parts);
 const bundledPythonPath = '/Users/Admin/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3';
 const pythonExecutable = existsSync(bundledPythonPath) ? bundledPythonPath : (process.env.PYTHON || 'python3');
+const handleStrategyBacktestApi = createStrategyBacktestService({ sendJson, readJsonBody,projectRoot,
+  getLiveStrategies:()=>buildLiveStrategySignals().strategies,
+  getDefinitions:()=>readJsonFile(strategyDefinitionsPath,[]) });
 const handleReturnMappingApi = createReturnMappingService({ root, projectRoot, pythonExecutable, sendJson });
 const handleFactorActivityApi = createFactorActivityService({ projectRoot, pythonExecutable, sendJson });
 const stockLibrary = createStockLibrary({projectRoot,platformRoot:root});
 stockLibrary.initialize();
 const marketData = createMarketDataController({ projectRoot, platformRoot: root, python: pythonExecutable });
+const allMarketData = createAllMarketData({ projectRoot, platformRoot: root, python: pythonExecutable });
 const intradayTrial = createIntradayTrial({ projectRoot, platformRoot: root, python: pythonExecutable });
 const minuteReadiness = createMinuteReadiness({projectRoot});
 const minuteSourceVerification=createMinuteSourceVerification({projectRoot});
 const serviceHealth=createServiceHealth({projectRoot,collector:()=>intradayTrial.health()});
 const candleHistory=createCandleHistory({projectRoot,parseCsv:parseDelimitedCsv});
+const historyCatalog=createHistoryCatalog({projectRoot,platformRoot:root});
+const historyBackfill=createHistoryBackfill({projectRoot});
+const historyBackfillSync=setInterval(()=>{try{historyBackfill.syncCatalog(historyCatalog);allMarketData.syncCatalog(historyCatalog);}catch(error){console.error('历史补采库存更新失败：',error.message);}},30000);
+historyBackfillSync.unref();
 const historyPreparation = createHistoryPreparation({projectRoot,platformRoot:root,python:pythonExecutable,
   busy:()=>marketData.isRunning()||intradayTrial.backgroundBusy()});
 const realFactorResultsPath = outputPath('real-factors', 'yiwan-real-factor-results.json');
@@ -7937,6 +7949,34 @@ function stableJson(value) {
   return JSON.stringify(value);
 }
 
+let executionCatalogCache = { expiresAt: 0, value: null };
+function buildPaperSignalFromContext(strategyId, context) {
+  const { signalPack, strategy, operations, sleeve, rawSleeve, stressStrategy } = context;
+  if (!strategy) return null;
+  const latestSignal = rawSleeve?.latest_signal || sleeve?.latestSignal || {};
+  const latestLedger = rawSleeve?.latest_ledger || sleeve?.latestLedger || {};
+  const selectedCodes = selectedCodesList(latestSignal.selected_codes || latestLedger.selected_codes || sleeve?.selectedCodes || stressStrategy?.selectedCodes || [])
+    .map(normalizePaperSignalCode).filter((code, index, values) => code && values.indexOf(code) === index);
+  const signalDate = dateOnly(latestSignal.signal_date || latestLedger.date || sleeve?.signalDate || signalPack.generatedAt);
+  const canTrade = Boolean(sleeve?.canStartObservation && ['open_allowed', 'paper_watch_open_allowed'].includes(sleeve.latestAction || latestSignal.action || '') && selectedCodes.length);
+  const action = canTrade ? 'TARGET_PORTFOLIO' : 'RECORD_ONLY';
+  const gateStatus = sleeve?.gateStatus || rawSleeve?.operational_status || strategy.status || 'unknown';
+  const plannedWeightValue = Number(rawSleeve?.planned_weight ?? latestSignal.planned_weight ?? (canTrade ? 1 : 0));
+  const plannedWeight = Number.isFinite(plannedWeightValue) && plannedWeightValue >= 0 ? Math.min(1, plannedWeightValue) : 0;
+  const plannedUnits = Math.max(0, Math.round(plannedWeight * 1_000_000_000_000));
+  const baseUnits = selectedCodes.length ? Math.floor(plannedUnits / selectedCodes.length) : 0;
+  const portfolio = selectedCodes.map((symbol, index) => ({
+    symbol,
+    asset_type: symbol.startsWith('5') || symbol.startsWith('1') ? 'etf' : 'stock',
+    target_weight: (index === selectedCodes.length - 1 ? plannedUnits - baseUnits * (selectedCodes.length - 1) : baseUnits) / 1_000_000_000_000,
+    target_quantity: null,
+    rank: index + 1,
+  })).map((item) => ({ ...item, target_weight: Number(item.target_weight).toFixed(12) }));
+  const identity = { strategy_id: strategyId, strategy_version: 'm-quant-route-v1', sleeve_id: rawSleeve?.sleeve_id || sleeve?.sleeveId || strategyId, signal_date: signalDate, action, gate_status: gateStatus, planned_weight: plannedWeight.toFixed(12), cash_target_weight: (1 - plannedWeight).toFixed(12), portfolio };
+  const signalId = createHash('sha256').update(stableJson(identity)).digest('hex');
+  return { schema_version: 'signal.v1', signal_id: signalId, strategy_id: strategyId, strategy_version: 'm-quant-route-v1', sleeve_id: identity.sleeve_id, generated_at: new Date().toISOString(), signal_date: signalDate, effective_at: paperSignalTimestamp(signalDate, '09:30:00'), expires_at: canTrade ? paperSignalTimestamp(signalDate, '15:00:00') : null, action, gate_status: gateStatus, planned_weight: identity.planned_weight, cash_target_weight: identity.cash_target_weight, portfolio, provenance: { source: 'M-quant', data_policy: signalPack.dataPolicy || operations?.dataPolicy || '本地研究平台生成的策略信号；不包含未来收益或实盘保证。', source_date: signalDate, run_id: signalPack.generatedAt || new Date().toISOString() }, metadata: { strategy_name: strategy.name || strategyId, strategy_status: strategy.status || '', selected_count: selectedCodes.length, export_warning: canTrade ? '' : '当前策略没有通过准模拟盘开仓门禁；该信号只能记录，不会创建订单。' } };
+}
+
 function paperSignalContext(strategyId) {
   const signalPack = buildLiveStrategySignals();
   const strategies = [...(signalPack.formalStrategies || []), ...(signalPack.strategies || [])];
@@ -8059,13 +8099,28 @@ function paperSignalDownload(strategyId) {
 }
 
 function buildExecutionCatalog() {
+  const now = Date.now();
+  if (executionCatalogCache.value && executionCatalogCache.expiresAt > now) return executionCatalogCache.value;
   const livePack = buildLiveStrategySignals();
+  const operations = buildPaperWatchRoutes();
+  const stressCatalog = buildPositionStressStrategyCatalog();
   const all = new Map();
   [...(livePack.formalStrategies || []), ...(livePack.strategies || [])].forEach((item) => {
     if (item?.id && !all.has(item.id)) all.set(item.id, item);
   });
+  const sleeves = operations.paperWatchConsole?.sleeves || [];
+  const rawSleeves = operations.operationsPack?.capital_sleeves || [];
+  const stressItems = stressCatalog.strategies || [];
   const strategies = [...all.values()].map((item) => {
-    const signal = buildPaperSignal(item.id);
+    const context = {
+      signalPack: livePack,
+      strategy: item,
+      operations,
+      sleeve: sleeves.find((value) => value.strategyId === item.id) || null,
+      rawSleeve: rawSleeves.find((value) => value.strategy_id === item.id) || null,
+      stressStrategy: stressItems.find((value) => value.strategyId === item.id) || null,
+    };
+    const signal = buildPaperSignalFromContext(item.id, context);
     const portfolioCount = signal?.portfolio?.length || 0;
     const runnable = Boolean(signal);
     return {
@@ -8086,17 +8141,20 @@ function buildExecutionCatalog() {
       data_policy: signal?.provenance?.data_policy || livePack.dataPolicy || '',
     };
   });
-  return {
-    schema_version: 'execution-catalog.v1',
-    generated_at: new Date().toISOString(),
-    mode: 'PAPER',
-    source: 'M-quant',
-    data_policy: '只返回操作台当前内部策略、信号和目标组合状态；不执行 LIVE 交易。',
-    current_strategy_id: '',
-    strategies,
+  executionCatalogCache = {
+    expiresAt: now + 30_000,
+    value: {
+      schema_version: 'execution-catalog.v1',
+      generated_at: new Date().toISOString(),
+      mode: 'PAPER',
+      source: 'M-quant',
+      data_policy: '只返回操作台当前内部策略、信号和目标组合状态；不执行 LIVE 交易。',
+      current_strategy_id: '',
+      strategies,
+    },
   };
+  return executionCatalogCache.value;
 }
-
 function buildExecutionHealth() {
   const catalog = buildExecutionCatalog();
   return {
@@ -8113,6 +8171,7 @@ function buildExecutionHealth() {
 
 async function handleApi(req, res, pathname) {
   if (await handleFactorActivityApi(req, res, pathname)) return true;
+  if (await handleStrategyBacktestApi(req, res, pathname)) return true;
   if (await handleReturnMappingApi(req, res, pathname)) return true;
   if(req.method==='GET'&&pathname==='/market-data-api/service/health'){sendJson(res,serviceHealth.probe());return true;}
   const state = readState();
@@ -8199,6 +8258,48 @@ async function handleApi(req, res, pathname) {
   if (req.method === 'GET' && pathname === '/market-data-api/status') {
     sendJson(res, marketData.status());
     return true;
+  }
+  if (pathname === '/market-data-api/all-market') {
+    try {
+      if (req.method === 'GET') { sendJson(res, allMarketData.status()); return true; }
+      if (req.method === 'POST') {
+        if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) { sendError(res, '只允许从本平台操作全A更新', 403); return true; }
+        const body = await readJsonBody(req);
+        const result = body.action === 'refresh' ? allMarketData.start() : body.action === 'pause' ? allMarketData.pause() : typeof body.enabled === 'boolean' ? allMarketData.setEnabled(body.enabled) : null;
+        if (!result) { sendError(res, '请选择更新、暂停或修改自动更新开关', 400); return true; }
+        sendJson(res, result, result.accepted ? 202 : 200); return true;
+      }
+      sendError(res, '全A更新接口不支持此方法', 405); return true;
+    } catch (error) { sendError(res, error.message, 400); return true; }
+  }
+  if (pathname === '/market-data-api/history-backfill' || pathname === '/market-data-api/history-backfill/report') {
+    try {
+      if(req.method==='GET'&&pathname==='/market-data-api/history-backfill/report'){sendJson(res,historyBackfill.report());return true;}
+      if(pathname!=='/market-data-api/history-backfill'){sendError(res,'历史补采接口不存在',404);return true;}
+      if(req.method==='GET'){historyBackfill.syncCatalog(historyCatalog);sendJson(res,historyBackfill.status());return true;}
+      if(req.method==='POST'){
+        if(req.headers.origin&&new URL(req.headers.origin).host!==req.headers.host){sendError(res,'只允许从本平台操作历史补采',403);return true;}
+        const body=await readJsonBody(req);
+        const result=body.action==='pause'?historyBackfill.pause():body.action==='resume'?historyBackfill.resume():null;
+        if(!result){sendError(res,'历史补采操作无效',400);return true;}sendJson(res,result,result.accepted?202:200);return true;
+      }
+      sendError(res,'历史补采接口不存在',404);return true;
+    }catch(error){sendError(res,error.message,error.status||500);return true;}
+  }
+  if (pathname === '/market-data-api/history-catalog' || pathname.startsWith('/market-data-api/history-catalog/')) {
+    try {
+      const params=new URL(req.url,`http://localhost:${port}`).searchParams;
+      if(req.method==='GET'&&pathname==='/market-data-api/history-catalog'){sendJson(res,historyCatalog.status(params));return true;}
+      if(req.method==='GET'&&pathname==='/market-data-api/history-catalog/preview'){sendJson(res,await historyCatalog.preview(params));return true;}
+      if(req.method==='GET'&&pathname==='/market-data-api/history-catalog/export'){sendJson(res,historyCatalog.exportData(params));return true;}
+      if(req.method==='POST'&&pathname==='/market-data-api/history-catalog'){
+        if(req.headers.origin&&new URL(req.headers.origin).host!==req.headers.host){sendError(res,'只允许从本平台管理历史目录',403);return true;}
+        const body=await readJsonBody(req);
+        const result=body.action==='configure'?historyCatalog.configure(body):body.action==='audit'?historyCatalog.start(body):body.action==='cancel'?await historyCatalog.cancel():null;
+        if(!result){sendError(res,'历史目录操作无效',400);return true;}sendJson(res,result,result.accepted?202:200);return true;
+      }
+      sendError(res,'历史目录接口不存在',404);return true;
+    }catch(error){sendError(res,error.message,error.status||400);return true;}
   }
   if (pathname === '/market-data-api/stock-library') {
     try {
@@ -9053,6 +9154,7 @@ createServer(async (req, res) => {
   if (handlePaperRequest(req, res, pathname)) return;
   const isApiRequest = pathname.startsWith('/api/')
     || pathname.startsWith('/factor-activity-api/')
+    || pathname.startsWith('/strategy-backtest-api/')
     || pathname.startsWith('/return-mapping-api/')
     || pathname.startsWith('/factor-api/')
     || pathname.startsWith('/backtest-api/')
@@ -9096,6 +9198,7 @@ createServer(async (req, res) => {
 }).listen(port, host, () => {
   console.log(`Quant factor platform is running at http://${host}:${port}`);
   marketData.schedule();
+  allMarketData.schedule();
   intradayTrial.schedule();
   historyPreparation.schedule();
 });

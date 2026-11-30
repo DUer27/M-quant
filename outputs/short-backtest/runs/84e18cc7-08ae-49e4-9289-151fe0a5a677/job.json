@@ -1,0 +1,25 @@
+{
+  "runId": "84e18cc7-08ae-49e4-9289-151fe0a5a677",
+  "status": "failed",
+  "createdAt": "2026-11-29T09:49:07.852Z",
+  "config": {
+    "strategyId": "validation_bank_momentum_10d_v1",
+    "start": "2026-11-02",
+    "end": "2026-11-27",
+    "initialCash": 1000000
+  },
+  "snapshotId": "e071cd956307f88bafe57e9bbdda7b71ba88f5876d746bf9c40fe1af377bb861",
+  "progress": {
+    "processed": 0,
+    "total": 20
+  },
+  "codeHashes": {
+    "short-data.mjs": "b74cb10af7fd4877230949b70006cc70b6409c009dcd67687d68cd19b1b1455f",
+    "short-engine.mjs": "26720acb59a62ff5da78efa9e957dc15651554705f15984736283f0206fc93d6",
+    "short-worker.mjs": "568f937dc75da336fc29fbc47f16301fdce0188f597f1f23e32d32d7553b74cb",
+    "metrics.mjs": "40ef804e66751808fbe5663b26fe55a8e25d483f2d82e4ee605e54eafbb6023d"
+  },
+  "startedAt": "2026-11-29T09:49:07.856Z",
+  "error": "短区间任务仅接受start、end、initialCash；策略、名单、时序和规则不可覆盖",
+  "finishedAt": "2026-11-29T09:49:07.889Z"
+}
