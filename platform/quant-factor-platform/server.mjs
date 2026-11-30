@@ -7946,6 +7946,34 @@ function stableJson(value) {
   return JSON.stringify(value);
 }
 
+let executionCatalogCache = { expiresAt: 0, value: null };
+function buildPaperSignalFromContext(strategyId, context) {
+  const { signalPack, strategy, operations, sleeve, rawSleeve, stressStrategy } = context;
+  if (!strategy) return null;
+  const latestSignal = rawSleeve?.latest_signal || sleeve?.latestSignal || {};
+  const latestLedger = rawSleeve?.latest_ledger || sleeve?.latestLedger || {};
+  const selectedCodes = selectedCodesList(latestSignal.selected_codes || latestLedger.selected_codes || sleeve?.selectedCodes || stressStrategy?.selectedCodes || [])
+    .map(normalizePaperSignalCode).filter((code, index, values) => code && values.indexOf(code) === index);
+  const signalDate = dateOnly(latestSignal.signal_date || latestLedger.date || sleeve?.signalDate || signalPack.generatedAt);
+  const canTrade = Boolean(sleeve?.canStartObservation && ['open_allowed', 'paper_watch_open_allowed'].includes(sleeve.latestAction || latestSignal.action || '') && selectedCodes.length);
+  const action = canTrade ? 'TARGET_PORTFOLIO' : 'RECORD_ONLY';
+  const gateStatus = sleeve?.gateStatus || rawSleeve?.operational_status || strategy.status || 'unknown';
+  const plannedWeightValue = Number(rawSleeve?.planned_weight ?? latestSignal.planned_weight ?? (canTrade ? 1 : 0));
+  const plannedWeight = Number.isFinite(plannedWeightValue) && plannedWeightValue >= 0 ? Math.min(1, plannedWeightValue) : 0;
+  const plannedUnits = Math.max(0, Math.round(plannedWeight * 1_000_000_000_000));
+  const baseUnits = selectedCodes.length ? Math.floor(plannedUnits / selectedCodes.length) : 0;
+  const portfolio = selectedCodes.map((symbol, index) => ({
+    symbol,
+    asset_type: symbol.startsWith('5') || symbol.startsWith('1') ? 'etf' : 'stock',
+    target_weight: (index === selectedCodes.length - 1 ? plannedUnits - baseUnits * (selectedCodes.length - 1) : baseUnits) / 1_000_000_000_000,
+    target_quantity: null,
+    rank: index + 1,
+  })).map((item) => ({ ...item, target_weight: Number(item.target_weight).toFixed(12) }));
+  const identity = { strategy_id: strategyId, strategy_version: 'm-quant-route-v1', sleeve_id: rawSleeve?.sleeve_id || sleeve?.sleeveId || strategyId, signal_date: signalDate, action, gate_status: gateStatus, planned_weight: plannedWeight.toFixed(12), cash_target_weight: (1 - plannedWeight).toFixed(12), portfolio };
+  const signalId = createHash('sha256').update(stableJson(identity)).digest('hex');
+  return { schema_version: 'signal.v1', signal_id: signalId, strategy_id: strategyId, strategy_version: 'm-quant-route-v1', sleeve_id: identity.sleeve_id, generated_at: new Date().toISOString(), signal_date: signalDate, effective_at: paperSignalTimestamp(signalDate, '09:30:00'), expires_at: canTrade ? paperSignalTimestamp(signalDate, '15:00:00') : null, action, gate_status: gateStatus, planned_weight: identity.planned_weight, cash_target_weight: identity.cash_target_weight, portfolio, provenance: { source: 'M-quant', data_policy: signalPack.dataPolicy || operations?.dataPolicy || '本地研究平台生成的策略信号；不包含未来收益或实盘保证。', source_date: signalDate, run_id: signalPack.generatedAt || new Date().toISOString() }, metadata: { strategy_name: strategy.name || strategyId, strategy_status: strategy.status || '', selected_count: selectedCodes.length, export_warning: canTrade ? '' : '当前策略没有通过准模拟盘开仓门禁；该信号只能记录，不会创建订单。' } };
+}
+
 function paperSignalContext(strategyId) {
   const signalPack = buildLiveStrategySignals();
   const strategies = [...(signalPack.formalStrategies || []), ...(signalPack.strategies || [])];
@@ -8068,13 +8096,28 @@ function paperSignalDownload(strategyId) {
 }
 
 function buildExecutionCatalog() {
+  const now = Date.now();
+  if (executionCatalogCache.value && executionCatalogCache.expiresAt > now) return executionCatalogCache.value;
   const livePack = buildLiveStrategySignals();
+  const operations = buildPaperWatchRoutes();
+  const stressCatalog = buildPositionStressStrategyCatalog();
   const all = new Map();
   [...(livePack.formalStrategies || []), ...(livePack.strategies || [])].forEach((item) => {
     if (item?.id && !all.has(item.id)) all.set(item.id, item);
   });
+  const sleeves = operations.paperWatchConsole?.sleeves || [];
+  const rawSleeves = operations.operationsPack?.capital_sleeves || [];
+  const stressItems = stressCatalog.strategies || [];
   const strategies = [...all.values()].map((item) => {
-    const signal = buildPaperSignal(item.id);
+    const context = {
+      signalPack: livePack,
+      strategy: item,
+      operations,
+      sleeve: sleeves.find((value) => value.strategyId === item.id) || null,
+      rawSleeve: rawSleeves.find((value) => value.strategy_id === item.id) || null,
+      stressStrategy: stressItems.find((value) => value.strategyId === item.id) || null,
+    };
+    const signal = buildPaperSignalFromContext(item.id, context);
     const portfolioCount = signal?.portfolio?.length || 0;
     const runnable = Boolean(signal);
     return {
@@ -8095,17 +8138,20 @@ function buildExecutionCatalog() {
       data_policy: signal?.provenance?.data_policy || livePack.dataPolicy || '',
     };
   });
-  return {
-    schema_version: 'execution-catalog.v1',
-    generated_at: new Date().toISOString(),
-    mode: 'PAPER',
-    source: 'M-quant',
-    data_policy: '只返回操作台当前内部策略、信号和目标组合状态；不执行 LIVE 交易。',
-    current_strategy_id: '',
-    strategies,
+  executionCatalogCache = {
+    expiresAt: now + 30_000,
+    value: {
+      schema_version: 'execution-catalog.v1',
+      generated_at: new Date().toISOString(),
+      mode: 'PAPER',
+      source: 'M-quant',
+      data_policy: '只返回操作台当前内部策略、信号和目标组合状态；不执行 LIVE 交易。',
+      current_strategy_id: '',
+      strategies,
+    },
   };
+  return executionCatalogCache.value;
 }
-
 function buildExecutionHealth() {
   const catalog = buildExecutionCatalog();
   return {
