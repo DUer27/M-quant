@@ -261,6 +261,36 @@
   text-align: left;
 }
 
+.rm-equation-notes {
+  margin: 0;
+  min-width: 0;
+}
+
+.rm-equation-caption > .rm-equation-notes > summary {
+  align-items: center;
+  background: var(--primary-soft, #f1f6fc);
+  border: 1px solid var(--border, #d7e0ea);
+  border-radius: 5px;
+  color: var(--primary, #146eb4);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 13px;
+  font-weight: 500;
+  gap: 7px;
+  line-height: 1.6;
+  list-style: none;
+  padding: 7px 11px;
+}
+
+.rm-equation-notes > summary::-webkit-details-marker { display: none; }
+.rm-equation-notes > summary::before { content: '▸'; }
+.rm-equation-notes[open] > summary::before { content: '▾'; }
+.rm-equation-notes > summary .rm-notes-open-label { display: none; }
+.rm-equation-notes[open] > summary .rm-notes-open-label { display: inline; }
+.rm-equation-notes[open] > summary .rm-notes-closed-label { display: none; }
+.rm-equation-notes > summary:focus-visible { outline: 2px solid var(--primary, #146eb4); outline-offset: 3px; }
+.rm-equation-notes-content { padding-top: 14px; }
+
 .rm-equation-lead {
   font-size: 14px;
   margin: 0 0 7px;

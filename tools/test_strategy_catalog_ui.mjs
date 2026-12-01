@@ -23,33 +23,53 @@ try{
   assert.ok(registry.strategies.length>1);
   assert.equal(await page.locator('#db-strategy').inputValue(),'core_volume_price_trend_v1');
   assert.match(await page.locator('#db-strategy-adaptation').innerText(),/信号适配已实现/);
+  assert.equal(registry.canRunBacktest,false);
   checks.push('真实项目策略池数量与界面一致，默认策略ID保持不变');
-  await page.locator('#db-check-data').click();
-  await page.locator('#db-preflight').getByText(/未运行策略交易/).waitFor();
+  // The optional full archive is ignored by Git. Explicit dates let a clean
+  // checkout exercise the real missing-data gates without assuming its audit
+  // summary exists to resolve a previous-trading-day end date.
+  await page.locator('#db-end-policy').selectOption('explicit');
+  await page.locator('#db-end').fill('2026-09-11');
+  async function checkPreflight(strategyId, blockerCode, message){
+    const response=page.waitForResponse(row=>new URL(row.url()).pathname==='/strategy-backtest-api/preflight'&&row.request().method()==='POST');
+    await page.locator('#db-check-data').click();
+    const returned=await response,result=await returned.json();
+    assert.equal(returned.status(),200,JSON.stringify(result));
+    assert.equal(result.strategy.id,strategyId);
+    assert.equal(result.canRunBacktest,false);
+    assert.equal(result.decision,'blocked');
+    assert.equal(result.signalTiming,'after_close');
+    assert.equal(result.executionTiming,'next_open');
+    for(const name of ['metrics','trades','dailyNav'])assert.equal(result[name],null,name);
+    assert.ok(result.blockers.some(blocker=>blocker.code===blockerCode),blockerCode);
+    await page.locator('#db-preflight').getByText(/未运行策略交易/).waitFor();
+    assert.match(await page.locator('#db-preflight').innerText(),message);
+    assert.match(await page.locator('#db-preflight').locator('strong').innerText(),/实际回测未放行/);
+    return result;
+  }
+  await checkPreflight('core_volume_price_trend_v1','adjustment_factors',/不复权日线/);
   assert.match(await page.locator('#db-preflight').innerText(),/不复权日线/);
   assert.match(await page.locator('#db-preflight').innerText(),/下一交易日开盘/);
   assert.equal(await page.getByRole('button',{name:'运行回测 · 待开放',exact:true}).isEnabled(),false);
-  assert.ok((await page.locator('.db-primary-card strong').allTextContents()).every(value=>value.trim()==='--'));
+  const templateMetrics=await page.locator('#db-primary-metrics .db-primary-card strong').allTextContents();
+  assert.equal(templateMetrics.length,4);
+  assert.ok(templateMetrics.every(value=>value.trim()==='--'));
   checks.push('历史档案门禁保持关闭，未生成收益或假成交，时序仍为次日开盘');
   await page.locator('#db-strategy').selectOption('jq_quality_profit_liquidity_v1');
   assert.match(await page.locator('#db-strategy-adaptation').innerText(),/财报接口已预留/);
   assert.match(await page.locator('#db-strategy').locator('option:checked').innerText(),/财报型，后续接入/);
   assert.equal(await page.locator('#db-validate').isEnabled(),false);
-  await page.locator('#db-check-data').click();
-  await page.locator('#db-preflight').getByText(/当时已公告的财务数据/).waitFor();
+  await checkPreflight('jq_quality_profit_liquidity_v1','point_in_time_financials',/当时已公告的财务数据/);
   checks.push('财报型策略保留并标注后续接入，不套用量价适配器');
   await page.locator('#db-strategy').selectOption('capital_follow_v0');
   assert.equal(await page.locator('#db-validate').isEnabled(),false);
-  await page.locator('#db-check-data').click();
-  await page.locator('#db-preflight').getByText(/历史资金流字段/).waitFor();
+  await checkPreflight('capital_follow_v0','historical_capital_flow',/历史资金流字段/);
   checks.push('资金策略明确缺少历史资金字段，不使用价格代理替代');
   await page.locator('#db-strategy').selectOption('structured_reversal_csi500_v1');
-  await page.locator('#db-check-data').click();
-  await page.locator('#db-preflight').getByText(/真实历史10分钟行情/).waitFor();
+  await checkPreflight('structured_reversal_csi500_v1','historical_10m_bars',/真实历史10分钟行情/);
   checks.push('高频策略明确缺少分钟历史，不把日线作为分钟数据');
   await page.locator('#db-strategy').selectOption('core_volume_price_trend_v1');
-  await page.locator('#db-check-data').click();
-  await page.locator('#db-preflight').getByText(/未运行策略交易/).waitFor();
+  await checkPreflight('core_volume_price_trend_v1','execution_engine',/下一交易日开盘/);
   await page.screenshot({path:join(output,'data-backtest-strategies-desktop.png')});
   await page.setViewportSize({width:390,height:844});
   const overflow=await page.evaluate(()=>({width:innerWidth,content:document.documentElement.scrollWidth}));
