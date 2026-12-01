@@ -22,6 +22,7 @@
         </div>
         <nav class="nav" aria-label="主导航">
           <button data-view-target="dashboard">操作台</button>
+          <button data-view-target="quant-engineer" aria-controls="quant-engineer-view">量化工程开发师</button>
           <button data-view-target="data-collection" aria-controls="data-collection-view">数据采集中心</button>
           <button class="group-nav active" data-view-target="research-strategy" aria-controls="research-strategy-subnav">研究与策略</button>
           <button class="group-nav" data-view-target="evidence-retest" aria-controls="evidence-retest-subnav">证据与复测</button>
@@ -337,6 +338,172 @@
             <canvas id="equity-chart" width="920" height="360"></canvas>
             <button id="save-preferences" type="button"></button>
             <button id="run-backtest" type="button"></button>
+          </div>
+        </div>
+
+        <div id="quant-engineer-view" class="view quant-engineer-page" aria-labelledby="quant-engineer-title">
+          <section class="panel quant-engineer-hero">
+            <div class="quant-engineer-hero-copy">
+              <p class="eyebrow">AI Quant Engineering</p>
+              <h2 id="quant-engineer-title">量化工程开发师</h2>
+              <p>把策略资料、研报或财报交给智能体，自动拆解研究假设，生成可落地的因子候选与策略草案。</p>
+              <div class="quant-engineer-hero-tags" aria-label="功能特点">
+                <span class="tag good">文本理解</span>
+                <span class="tag neutral">因子生成</span>
+                <span class="tag pending">策略编排</span>
+              </div>
+            </div>
+            <div class="quant-engineer-mode-card">
+              <span class="quant-engineer-live-dot"></span>
+              <div>
+                <strong id="quant-engineer-mode-title">本地演示模式</strong>
+                <small id="quant-engineer-mode-detail">API 接口预留，接入后可替换分析引擎</small>
+              </div>
+              <button id="quant-engineer-api-settings" type="button" class="button-lite">接口说明</button>
+            </div>
+          </section>
+
+          <section class="quant-engineer-status-lights" aria-label="量化工程服务状态">
+            <article class="quant-engineer-status-light"><span id="quant-engineer-signal-database" class="quant-signal-dot is-connecting"></span><div><strong>数据库</strong><small id="quant-engineer-signal-database-text">连接中</small></div></article>
+            <article class="quant-engineer-status-light"><span id="quant-engineer-signal-storage" class="quant-signal-dot is-connecting"></span><div><strong>自动保存</strong><small id="quant-engineer-signal-storage-text">等待资料</small></div></article>
+            <article class="quant-engineer-status-light"><span id="quant-engineer-signal-engine" class="quant-signal-dot is-local"></span><div><strong>分析引擎</strong><small id="quant-engineer-signal-engine-text">本地演示模式</small></div></article>
+            <article class="quant-engineer-status-light"><span id="quant-engineer-signal-api" class="quant-signal-dot is-waiting"></span><div><strong>外部 API</strong><small id="quant-engineer-signal-api-text">等待接入</small></div></article>
+          </section>
+
+          <section class="metrics-grid quant-engineer-metrics" aria-label="量化工程开发师摘要">
+            <article class="metric"><span>已载入资料</span><strong id="quant-engineer-source-count">0</strong><small>策略资料、财报或研报</small></article>
+            <article class="metric"><span>识别研究要点</span><strong id="quant-engineer-insight-count">0</strong><small>从文本中提炼的信号线索</small></article>
+            <article class="metric"><span>候选因子</span><strong id="quant-engineer-factor-count">0</strong><small>等待分析后生成</small></article>
+            <article class="metric"><span>策略草案</span><strong id="quant-engineer-strategy-count">0</strong><small>可继续回测和验证</small></article>
+          </section>
+
+          <section class="content-grid quant-engineer-workspace">
+            <section class="panel quant-engineer-input-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">01 · Input Materials</p>
+                  <h2>输入策略资料或财报</h2>
+                </div>
+                <button id="quant-engineer-fill-example" type="button" class="button-lite">填入示例</button>
+              </div>
+              <div class="quant-engineer-input-tabs" role="tablist" aria-label="资料输入方式">
+                <button type="button" class="active" data-quant-input-tab="text" role="tab" aria-selected="true">粘贴文本</button>
+                <button type="button" data-quant-input-tab="file" role="tab" aria-selected="false">上传文件</button>
+              </div>
+              <div class="quant-engineer-input-pane" data-quant-input-pane="text">
+                <label class="agent-field">
+                  资料内容
+                  <textarea id="quant-engineer-material" rows="11" placeholder="粘贴策略说明、研究笔记、财报摘要或研报正文…
+
+智能体会从文本中识别：投资逻辑、可观测变量、方向、频率、适用市场与风险约束。"></textarea>
+                </label>
+                <div class="quant-engineer-input-meta"><span id="quant-engineer-char-count">0 字符</span><span>建议输入 300 字以上</span></div>
+              </div>
+              <div class="quant-engineer-input-pane" data-quant-input-pane="file" hidden>
+                <label class="quant-engineer-dropzone" for="quant-engineer-file">
+                  <span class="quant-engineer-upload-icon">↑</span>
+                  <strong>拖拽或选择资料文件</strong>
+                  <small>支持 TXT、MD、CSV、JSON；PDF/DOCX 可先上传，后续由 API 负责解析</small>
+                  <input id="quant-engineer-file" type="file" accept=".txt,.md,.csv,.json,.pdf,.doc,.docx" />
+                </label>
+                <div id="quant-engineer-file-list" class="quant-engineer-file-list"><span class="agent-empty-state">尚未选择文件</span></div>
+              </div>
+
+              <div class="quant-engineer-config-grid">
+                <label class="agent-field">分析目标<select id="quant-engineer-goal"><option value="factor_then_strategy">先生成候选因子，再组合策略</option><option value="factor_only">只生成因子候选</option><option value="financial_signal">提炼财报信号</option><option value="research_review">复核研究假设</option></select></label>
+                <div class="agent-field quant-engineer-fixed-field"><span>目标市场</span><strong>中国 A 股</strong><small>系统固定约束，不允许切换其他市场</small></div>
+                <div class="agent-field quant-engineer-fixed-field"><span>默认股票池</span><strong>全部 A 股（沪深北）</strong><small>排除 ST、退市风险股、上市不足一年</small></div>
+                <label class="agent-field">持有周期<select id="quant-engineer-horizon"><option>日频</option><option>周频</option><option>月频</option><option>事件驱动</option></select></label>
+                <div class="agent-field quant-engineer-fixed-field"><span>风险偏好</span><strong>暂不约束</strong><small>风险上限和组合规则稍后由你确认</small></div>
+              </div>
+              <div class="quant-engineer-constraint-card" aria-label="量化工程师固定约束">
+                <div><strong>工程师固定约束</strong><small>这些规则会随每次分析发送给 API，并写入分析记录。</small></div>
+                <ul>
+                  <li>只研究中国 A 股；默认覆盖沪市、深市、北交所，排除 ST、退市风险股、上市不足一年。</li>
+                  <li>不编造收益、回测、实盘或未提供的数据。</li>
+                  <li>财报和公告必须按可得时间使用，禁止未来函数。</li>
+                  <li>先生成候选因子，再组合策略；默认分析基本面、技术、资金流、估值、情绪/拥挤度，所有因子未验证前不得视为有效。</li>
+                  <li>默认使用日频研究，不自动下单、不自动修改正式策略。</li>
+                </ul>
+              </div>
+              <div class="assistant-actions quant-engineer-actions">
+                <span id="quant-engineer-input-status" class="agent-readonly-hint">资料会自动保存到量化工程数据库，不会自动修改策略或下单。</span>
+                <button id="quant-engineer-clear" type="button" class="button-lite">清空</button>
+                <button id="quant-engineer-analyze" type="button" class="primary">开始分析</button>
+              </div>
+            </section>
+
+            <section class="panel quant-engineer-pipeline-panel">
+              <div class="panel-head"><div><p class="eyebrow">02 · Agent Pipeline</p><h2>智能体工作流</h2></div><span id="quant-engineer-run-status" class="tag neutral">等待输入</span></div>
+              <div class="quant-engineer-pipeline" aria-live="polite">
+                <article class="quant-engineer-step is-ready" data-quant-step="parse"><span>1</span><div><strong>解析资料</strong><small>识别主题、变量和证据</small></div></article>
+                <article class="quant-engineer-step" data-quant-step="factor"><span>2</span><div><strong>提炼因子</strong><small>转成可计算的字段与方向</small></div></article>
+                <article class="quant-engineer-step" data-quant-step="strategy"><span>3</span><div><strong>编排策略</strong><small>组合选股、过滤与调仓规则</small></div></article>
+                <article class="quant-engineer-step" data-quant-step="validate"><span>4</span><div><strong>给出验证建议</strong><small>提示数据需求、风险和回测路径</small></div></article>
+              </div>
+              <div class="quant-engineer-contract">
+                <span class="eyebrow">API Contract</span>
+                <p>后续 API 只需接收资料与分析参数，返回 <code>insights</code>、<code>factors</code>、<code>strategy</code>、<code>validation</code> 四个字段即可接入当前界面。</p>
+              </div>
+            </section>
+          </section>
+
+          <section class="panel quant-engineer-results-panel" aria-labelledby="quant-engineer-results-title">
+            <div class="panel-head">
+              <div><p class="eyebrow">03 · Generated Blueprint</p><h2 id="quant-engineer-results-title">生成结果</h2><p id="quant-engineer-result-summary" class="quant-engineer-result-summary">输入资料后，因子候选和策略草案会显示在这里。</p></div>
+              <div class="quant-engineer-result-actions"><button id="quant-engineer-save" type="button" class="button-lite" disabled>保存草案</button><button id="quant-engineer-export" type="button" class="button-lite" disabled>导出 JSON</button></div>
+            </div>
+            <div class="quant-engineer-result-tabs" role="tablist" aria-label="生成结果分类">
+              <button type="button" class="active" data-quant-result-tab="factors" role="tab" aria-selected="true">因子候选 <span id="quant-engineer-factor-badge">0</span></button>
+              <button type="button" data-quant-result-tab="strategy" role="tab" aria-selected="false">策略草案</button>
+              <button type="button" data-quant-result-tab="validation" role="tab" aria-selected="false">验证建议</button>
+            </div>
+            <div id="quant-engineer-result-factors" class="quant-engineer-result-pane" data-quant-result-pane="factors"><div class="agent-empty-state">尚未生成结果。先输入资料并点击“开始分析”。</div></div>
+            <div id="quant-engineer-result-strategy" class="quant-engineer-result-pane" data-quant-result-pane="strategy" hidden><div class="agent-empty-state">策略草案将在分析完成后生成。</div></div>
+            <div id="quant-engineer-result-validation" class="quant-engineer-result-pane" data-quant-result-pane="validation" hidden><div class="agent-empty-state">验证建议将在分析完成后生成。</div></div>
+          </section>
+
+          <section id="quant-engineer-api-note" class="panel quant-engineer-api-note" hidden>
+            <div><p class="eyebrow">Integration Note</p><h2>预留 API 接口</h2><p>当前已支持 OpenAI 兼容协议；把非官方服务的 Base URL、模型和协议写入本地配置后，界面会自动切换到 API。API 不可用时保留本地兜底，不留空白。</p></div>
+            <code>POST /quant-engineer-api/analyze</code>
+          </section>
+          <section class="panel quant-engineer-database-panel" aria-labelledby="quant-engineer-database-title">
+            <div class="panel-head">
+              <div><p class="eyebrow">04 · Persistent Workspace</p><h2 id="quant-engineer-database-title">量化工程数据库</h2><p id="quant-engineer-database-detail" class="quant-engineer-result-summary">正在连接本地 SQLite 数据库…</p></div>
+              <div class="quant-engineer-result-actions"><span id="quant-engineer-database-status" class="tag pending">连接中</span><button id="quant-engineer-database-refresh" type="button" class="button-lite">刷新数据库</button></div>
+            </div>
+            <div class="quant-engineer-db-metrics" aria-label="量化工程数据库表统计">
+              <article><span>资料库</span><strong id="quant-engineer-db-documents">0</strong><small>原始文件和文本资料</small></article>
+              <article><span>分析记录</span><strong id="quant-engineer-db-analyses">0</strong><small>每次智能体运行的结果</small></article>
+              <article><span>因子库</span><strong id="quant-engineer-db-factors">0</strong><small>候选和待验证因子</small></article>
+              <article><span>策略库</span><strong id="quant-engineer-db-strategies">0</strong><small>策略草案与回测入口</small></article>
+            </div>
+            <div class="quant-engineer-db-grid">
+              <section><div class="quant-engineer-db-section-head"><h3>最近资料</h3><span>documents</span></div><div id="quant-engineer-db-document-list" class="quant-engineer-db-list"><span class="agent-empty-state">暂无资料</span></div></section>
+              <section><div class="quant-engineer-db-section-head"><h3>最近因子</h3><span>factors</span></div><div id="quant-engineer-db-factor-list" class="quant-engineer-db-list"><span class="agent-empty-state">暂无因子</span></div></section>
+              <section><div class="quant-engineer-db-section-head"><h3>最近策略</h3><span>strategies</span></div><div id="quant-engineer-db-strategy-list" class="quant-engineer-db-list"><span class="agent-empty-state">暂无策略</span></div></section>
+            </div>
+          </section>
+          <section class="panel quant-engineer-library-panel" aria-labelledby="quant-engineer-library-title">
+            <div class="panel-head">
+              <div><p class="eyebrow">05 · Persistent Libraries</p><h2 id="quant-engineer-library-title">因子库与策略库</h2><p class="quant-engineer-result-summary">这里展示已经保存到数据库的完整因子卡片和策略草案，呈现方式与上方生成结果保持一致。</p></div>
+              <span class="tag neutral">可点击查看详情</span>
+            </div>
+            <section class="quant-engineer-library-section" aria-labelledby="quant-engineer-factor-library-title">
+              <div class="quant-engineer-library-heading"><div><h3 id="quant-engineer-factor-library-title">因子库</h3><span id="quant-engineer-factor-library-count">0 个因子</span></div><input id="quant-engineer-factor-library-search" class="quant-engineer-library-search" type="search" placeholder="搜索因子名称、公式或来源" aria-label="搜索因子库" /></div>
+              <div id="quant-engineer-factor-library-grid" class="quant-engineer-factor-grid quant-engineer-library-scroll"><div class="agent-empty-state">暂无已保存因子</div></div>
+            </section>
+            <section class="quant-engineer-library-section" aria-labelledby="quant-engineer-strategy-library-title">
+              <div class="quant-engineer-library-heading"><div><h3 id="quant-engineer-strategy-library-title">策略库</h3><span id="quant-engineer-strategy-library-count">0 个策略</span></div><input id="quant-engineer-strategy-library-search" class="quant-engineer-library-search" type="search" placeholder="搜索策略名称、股票范围或逻辑" aria-label="搜索策略库" /></div>
+              <div id="quant-engineer-strategy-library-grid" class="quant-engineer-strategy-library-grid quant-engineer-library-scroll"><div class="agent-empty-state">暂无已保存策略</div></div>
+            </section>
+          </section>
+          <div id="quant-engineer-detail-modal" class="quant-engineer-detail-modal" hidden role="dialog" aria-modal="true" aria-labelledby="quant-engineer-detail-title">
+            <div class="quant-engineer-detail-backdrop" data-quant-close-detail></div>
+            <section class="quant-engineer-detail-dialog">
+              <div class="panel-head"><div><p class="eyebrow" id="quant-engineer-detail-kind">Database Detail</p><h2 id="quant-engineer-detail-title">详细内容</h2></div><button id="quant-engineer-detail-close" type="button" class="button-lite" data-quant-close-detail>关闭</button></div>
+              <div id="quant-engineer-detail-body" class="quant-engineer-detail-body"></div>
+            </section>
           </div>
         </div>
 
@@ -1500,5 +1667,6 @@
       });
     </script>
     <script type="module" src="/assets/data-backtest.js?v=20261129-strategy-adapter"></script>
+    <script type="module" src="/assets/quant-engineer.js?v=20261201"></script>
   </body>
 </html>

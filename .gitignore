@@ -21,3 +21,6 @@ outputs/sources/akshare/index_enhancement/results/*_trades.csv
 !outputs/sources/akshare/index_enhancement/results/csi300_z_f_volume_confirmation_top40_core85_buf200_risk0_trades.csv
 !outputs/sources/akshare/index_enhancement/results/csi500_z_f_volume_confirmation_top80_core75_buf200_risk0_trades.csv
 !outputs/sources/akshare/index_enhancement/results/csi500_z_f_volume_confirmation_top100_core85_buf200_risk0_trades.csv
+
+# Local persistence for the quant engineering workspace.
+platform/quant-factor-platform/data/quant-engineer/

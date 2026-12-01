@@ -26,8 +26,27 @@ import { createServiceHealth } from './service-health.mjs';
 import { createCandleHistory } from './candle-history.mjs';
 import { createHistoryCatalog } from './history-catalog.mjs';
 import { createHistoryBackfill } from './history-backfill.mjs';
+import { createQuantEngineerDb } from './quant-engineer-db.mjs';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
+
+function loadLocalEnv(filePath) {
+  if (!existsSync(filePath)) return;
+  const lines = readFileSync(filePath, 'utf8').split(/\r?\n/);
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    const separator = trimmed.indexOf('=');
+    if (separator < 1) continue;
+    const key = trimmed.slice(0, separator).trim();
+    const value = trimmed.slice(separator + 1).trim().replace(/^['"]|['"]$/g, '');
+    if (process.env[key] == null) process.env[key] = value;
+  }
+}
+
+loadLocalEnv(join(root, '.env.local'));
+loadLocalEnv(join(root, '.env'));
+
 const host = process.env.HOST || '127.0.0.1';
 const port = Number(process.env.PORT || 5555);
 const dataDir = join(root, 'data');
@@ -66,6 +85,22 @@ const researchFactorResultsPath = outputPath('research-factor-pipeline', 'yiwan-
 const researchFactorSummaryPath = outputPath('research-factor-pipeline', 'yiwan-research-factor-summary.json');
 const paperExecutionRoot = normalize(process.env.MQUANT_EXECUTION_ROOT || join(root, '..', '..', '..', 'mquant-execution'));
 const paperExecutionIndexPath = join(paperExecutionRoot, 'mquant_execution', 'web_static', 'index.html');
+const quantEngineerDb = createQuantEngineerDb({ platformRoot: root });
+const quantEngineerApiKey = process.env.QUANT_ENGINEER_API_KEY || process.env.OPENAI_API_KEY || '';
+const quantEngineerApiBaseUrl = (process.env.QUANT_ENGINEER_API_BASE_URL || process.env.OPENAI_BASE_URL || '').replace(/\/$/, '');
+const quantEngineerApiConfigured = Boolean(quantEngineerApiKey && quantEngineerApiBaseUrl);
+const quantEngineerModel = process.env.QUANT_ENGINEER_MODEL || process.env.OPENAI_MODEL || 'gpt-4o-mini';
+const quantEngineerApiProtocol = (process.env.QUANT_ENGINEER_API_PROTOCOL || 'auto').toLowerCase();
+const quantEngineerApiTimeoutMs = Number(process.env.QUANT_ENGINEER_API_TIMEOUT_MS || 180000);
+const quantEngineerMarket = '中国 A 股';
+const quantEngineerUniverse = '全部 A 股（沪市、深市、北交所）；排除 ST、退市风险股、上市不足一年';
+const quantEngineerConstraints = [
+  '只研究中国 A 股；默认覆盖沪市、深市、北交所，排除 ST、退市风险股、上市不足一年。',
+  '不编造收益、回测、实盘或未提供的数据。',
+  '财报和公告按可得时间使用，禁止未来函数。',
+  '先生成候选因子，再组合策略；默认分析基本面、技术、资金流、估值、情绪/拥挤度，所有因子未验证前不得视为有效。',
+  '默认使用日频研究；不自动下单、不自动修改正式策略。',
+];
 const capitalFactorResultsPath = outputPath('capital-flow-factors', 'yiwan-capital-factor-results.json');
 const capitalFactorSummaryPath = outputPath('capital-flow-factors', 'yiwan-capital-factor-summary.json');
 const strategyDefinitionsPath = join(dataDir, 'strategy-definitions.json');
@@ -8166,7 +8201,220 @@ function buildExecutionHealth() {
   };
 }
 
+function normalizeQuantEngineerResult(raw, payload) {
+  const result = raw && typeof raw === 'object' ? raw : {};
+  const options = payload.options || {};
+  const material = String(payload.material || '');
+  const rawFactors = result.factors || result.factor_candidates || result.candidate_factors || [];
+  const rawStrategy = result.strategy || result.strategy_plan || result.strategy_draft || {};
+  const rawValidation = result.validation || result.validations || result.next_steps || result.recommendations || [];
+  const rawInsights = result.insights || result.key_insights || result.highlights || [];
+  return {
+    meta: {
+      chars: Number(result.meta?.chars || material.length),
+      words: Number(result.meta?.words || material.trim().split(/\s+/).filter(Boolean).length),
+      sourceCount: Number(result.meta?.sourceCount || payload.files?.length || 1),
+      market: result.meta?.market || options.market || '中国 A 股',
+      universe: result.meta?.universe || options.universe || quantEngineerUniverse,
+      goal: result.meta?.goal || options.goal || 'factor_strategy',
+      horizon: result.meta?.horizon || options.horizon || '日频',
+    },
+    insights: (Array.isArray(rawInsights) ? rawInsights : [rawInsights]).filter(Boolean).map(String).slice(0, 12),
+    factors: (Array.isArray(rawFactors) ? rawFactors : []).map((factor, index) => ({
+      id: String(factor.id || factor.key || factor.factor_id || `API_${String(index + 1).padStart(2, '0')}`),
+      name: String(factor.name || factor.title || `候选因子 ${index + 1}`),
+      formula: String(factor.formula || factor.expression || factor.definition || '待补充计算表达式'),
+      direction: String(factor.direction || factor.sign || '待确认'),
+      source: String(factor.source || factor.evidence || 'API 返回'),
+      confidence: factor.confidence == null ? '待评估' : String(factor.confidence),
+    })),
+    strategy: {
+      name: String(rawStrategy.name || rawStrategy.title || 'API 策略草案'),
+      universe: `${quantEngineerUniverse}${rawStrategy.universe || rawStrategy.stock_scope ? `；API补充：${String(rawStrategy.universe || rawStrategy.stock_scope)}` : ''}`,
+      ranking: String(rawStrategy.ranking || rawStrategy.selection || rawStrategy.logic || '待补充排序逻辑'),
+      rebalance: String(rawStrategy.rebalance || rawStrategy.frequency || options.horizon || '待确定调仓周期'),
+      risk: String(rawStrategy.risk || rawStrategy.risk_constraints || rawStrategy.constraints || '待补充风险约束'),
+    },
+    validation: (Array.isArray(rawValidation) ? rawValidation : [rawValidation]).filter(Boolean).map(String).slice(0, 12),
+  };
+}
+
+function extractQuantEngineerText(body) {
+  if (typeof body.output_text === 'string' && body.output_text.trim()) return body.output_text;
+  const responseText = (body.output || [])
+    .flatMap((item) => item.content || [])
+    .map((item) => item.text || item.value || '')
+    .filter(Boolean)
+    .join('');
+  if (responseText) return responseText;
+  const message = body.choices?.[0]?.message?.content;
+  if (typeof message === 'string') return message;
+  if (Array.isArray(message)) return message.map((item) => item.text || item.content || '').join('');
+  return '';
+}
+
+function parseQuantEngineerJson(text) {
+  const cleaned = String(text || '').replace(/^```(?:json)?\s*|\s*```$/gi, '').trim();
+  try { return JSON.parse(cleaned); } catch {
+    const start = cleaned.indexOf('{');
+    const end = cleaned.lastIndexOf('}');
+    if (start >= 0 && end > start) return JSON.parse(cleaned.slice(start, end + 1));
+    throw new Error('量化工程 API 返回的内容不是有效 JSON');
+  }
+}
+
+async function callQuantEngineerEndpoint(endpoint, payload, systemPrompt, userPrompt) {
+  const isChat = endpoint.endsWith('/chat/completions');
+  const requestBody = isChat ? {
+    model: quantEngineerModel,
+    messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: userPrompt }],
+    response_format: { type: 'json_object' },
+  } : {
+    model: quantEngineerModel,
+    store: false,
+    input: [
+      { role: 'system', content: [{ type: 'input_text', text: systemPrompt }] },
+      { role: 'user', content: [{ type: 'input_text', text: userPrompt }] },
+    ],
+    text: { format: { type: 'json_object' } },
+  };
+  const response = await fetch(endpoint, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${quantEngineerApiKey}`, 'Content-Type': 'application/json' },
+    signal: AbortSignal.timeout(quantEngineerApiTimeoutMs),
+    body: JSON.stringify(requestBody),
+  });
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const error = new Error(body.error?.message || `量化工程 API 请求失败（${response.status}）`);
+    error.status = response.status >= 500 ? 502 : response.status;
+    throw error;
+  }
+  const text = extractQuantEngineerText(body);
+  if (!text) {
+    const error = new Error('量化工程 API 没有返回可解析内容');
+    error.status = 502;
+    throw error;
+  }
+  return parseQuantEngineerJson(text);
+}
+
+async function analyzeWithQuantEngineerApi(payload) {
+  if (!quantEngineerApiConfigured) {
+    const error = new Error(quantEngineerApiKey ? '已配置 API 密钥，但缺少非官方 API Base URL' : '尚未配置量化工程 API 密钥');
+    error.status = 503;
+    throw error;
+  }
+  const constrainedPayload = {
+    ...payload,
+    options: { ...(payload.options || {}), market: quantEngineerMarket, universe: quantEngineerUniverse },
+    constraints: quantEngineerConstraints,
+  };
+  const systemPrompt = `你是量化工程开发师。请把用户提供的策略资料、财报或研报转换成可验证的量化研究蓝图。只输出严格 JSON，不要 Markdown，不要额外解释。JSON 必须包含：meta（chars、words、sourceCount、market、universe、goal、horizon）、insights（字符串数组）、factors（对象数组，每项包含 id、name、formula、direction、source、confidence）、strategy（包含 name、universe、ranking、rebalance、risk）、validation（字符串数组）。必须严格遵守以下系统约束：${quantEngineerConstraints.join('；')} 严禁编造历史收益、回测结果或实盘结论；无法确认的数据请明确写入 validation。`;
+  const userPrompt = JSON.stringify({ material: String(constrainedPayload.material || '').slice(0, 120000), files: constrainedPayload.files || [], options: constrainedPayload.options || {}, constraints: constrainedPayload.constraints });
+  const endpoints = quantEngineerApiProtocol === 'responses'
+    ? [`${quantEngineerApiBaseUrl}/responses`]
+    : quantEngineerApiProtocol === 'chat-completions'
+      ? [`${quantEngineerApiBaseUrl}/chat/completions`]
+      : [`${quantEngineerApiBaseUrl}/chat/completions`, `${quantEngineerApiBaseUrl}/responses`];
+  let lastError = null;
+  for (const endpoint of endpoints) {
+    try {
+      return normalizeQuantEngineerResult(await callQuantEngineerEndpoint(endpoint, constrainedPayload, systemPrompt, userPrompt), constrainedPayload);
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw lastError || new Error('量化工程 API 调用失败');
+}
+
 async function handleApi(req, res, pathname) {
+  if (pathname.startsWith('/quant-engineer-api/')) {
+    const url = new URL(req.url || '/', `http://localhost:${port}`);
+    if (req.method === 'GET' && pathname === '/quant-engineer-api/status') {
+      sendJson(res, { configured: quantEngineerApiConfigured, provider: 'openai-compatible', protocol: quantEngineerApiProtocol, model: quantEngineerModel, baseUrl: quantEngineerApiBaseUrl || null, reason: quantEngineerApiConfigured ? null : (quantEngineerApiKey ? 'missing_base_url' : 'missing_api_key') });
+      return true;
+    }
+    if (req.method === 'POST' && pathname === '/quant-engineer-api/analyze') {
+      if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) {
+        sendError(res, '只允许从本平台调用量化工程 API', 403);
+        return true;
+      }
+      const body = await readJsonBody(req);
+      sendJson(res, await analyzeWithQuantEngineerApi(body));
+      return true;
+    }
+    if (req.method === 'GET' && pathname.startsWith('/quant-engineer-api/factors/')) {
+      const factor = quantEngineerDb.getFactor(pathname.split('/').pop());
+      if (!factor) { sendError(res, '因子记录不存在', 404); return true; }
+      sendJson(res, factor);
+      return true;
+    }
+    if (req.method === 'GET' && pathname.startsWith('/quant-engineer-api/strategies/')) {
+      const strategy = quantEngineerDb.getStrategy(pathname.split('/').pop());
+      if (!strategy) { sendError(res, '策略记录不存在', 404); return true; }
+      sendJson(res, strategy);
+      return true;
+    }
+    if (req.method === 'DELETE' && pathname.startsWith('/quant-engineer-api/documents/')) {
+      if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) {
+        sendError(res, '只允许从本平台删除量化工程资料', 403);
+        return true;
+      }
+      const deleted = quantEngineerDb.deleteDocument(pathname.split('/').pop());
+      if (!deleted) { sendError(res, '资料记录不存在', 404); return true; }
+      sendJson(res, { deleted: true, document: deleted });
+      return true;
+    }
+    if (req.method === 'GET' && pathname === '/quant-engineer-api/overview') {
+      sendJson(res, quantEngineerDb.overview());
+      return true;
+    }
+    if (req.method === 'GET' && pathname === '/quant-engineer-api/documents') {
+      sendJson(res, quantEngineerDb.list('documents', url.searchParams.get('limit')));
+      return true;
+    }
+    if (req.method === 'GET' && pathname === '/quant-engineer-api/factors') {
+      sendJson(res, quantEngineerDb.list('factors', url.searchParams.get('limit')));
+      return true;
+    }
+    if (req.method === 'GET' && pathname === '/quant-engineer-api/strategies') {
+      sendJson(res, quantEngineerDb.list('strategies', url.searchParams.get('limit')));
+      return true;
+    }
+    if (req.method === 'GET' && pathname === '/quant-engineer-api/analyses') {
+      sendJson(res, quantEngineerDb.list('analyses', url.searchParams.get('limit')));
+      return true;
+    }
+    if (req.method === 'GET' && pathname.startsWith('/quant-engineer-api/analyses/')) {
+      const analysis = quantEngineerDb.getAnalysis(pathname.split('/').pop());
+      if (!analysis) { sendError(res, '分析记录不存在', 404); return true; }
+      sendJson(res, analysis);
+      return true;
+    }
+    if (req.method === 'POST' && pathname === '/quant-engineer-api/documents') {
+      if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) {
+        sendError(res, '只允许从本平台保存量化工程资料', 403);
+        return true;
+      }
+      const body = await readJsonBody(req);
+      if (!body.originalName && !body.name) { sendError(res, '缺少资料文件名', 400); return true; }
+      sendJson(res, quantEngineerDb.saveDocument(body), 201);
+      return true;
+    }
+    if (req.method === 'POST' && pathname === '/quant-engineer-api/analyses') {
+      if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) {
+        sendError(res, '只允许从本平台保存量化工程分析', 403);
+        return true;
+      }
+      const body = await readJsonBody(req);
+      if (!body.result) { sendError(res, '缺少分析结果', 400); return true; }
+      sendJson(res, quantEngineerDb.saveAnalysis(body), 201);
+      return true;
+    }
+    sendError(res, '量化工程数据库接口不存在', 404);
+    return true;
+  }
   if (await handleStrategyBacktestApi(req, res, pathname)) return true;
   if (await handleReturnMappingApi(req, res, pathname)) return true;
   if(req.method==='GET'&&pathname==='/market-data-api/service/health'){sendJson(res,serviceHealth.probe());return true;}
@@ -9158,7 +9406,8 @@ createServer(async (req, res) => {
     || pathname.startsWith('/research-api/')
     || pathname.startsWith('/strategy-api/')
     || pathname.startsWith('/paper-watch-api/')
-    || pathname.startsWith('/position-stress-api/');
+    || pathname.startsWith('/position-stress-api/')
+    || pathname.startsWith('/quant-engineer-api/');
 
   if (isApiRequest) {
     try {
