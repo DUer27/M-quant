@@ -1,0 +1,11 @@
+{
+  "schema": "annual-source-access-policy.v1",
+  "disabled": {
+    "baostock": {
+      "reason": "10001011 access denied",
+      "retryAllowed": false
+    }
+  },
+  "minimumRequestIntervalSeconds": 1,
+  "consecutiveFailureCircuitBreaker": 3
+}

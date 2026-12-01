@@ -1,0 +1,154 @@
+{
+  "url": "https://www.bse.cn/disclosureInfoController/companyAnnouncement.do",
+  "parameters": {
+    "siteId": "6",
+    "flag": "0",
+    "disclosureType[]": "5",
+    "page": "0",
+    "isNewThree": "1",
+    "xxfcbj[]": "2",
+    "needFields[]": [
+      "companyCd",
+      "xxfcbj",
+      "companyName",
+      "disclosureTitle",
+      "disclosurePostTitle",
+      "destFilePath",
+      "publishDate",
+      "fileExt"
+    ],
+    "companyCd": "920305",
+    "keyword": "终止上市",
+    "startTime": "2025-01-01",
+    "endTime": "2026-12-01"
+  },
+  "status": 200,
+  "text": "null([{\"listInfo\":{\"content\":[{\"companyCd\":\"920305\",\"companyName\":\"云创退\",\"destFilePath\":\"/disclosure/2026/2026-07-29/8a64d7d9ca1641609307b4f2aa5fecaf.pdf\",\"disclosurePostTitle\":\"\",\"disclosureTitle\":\"[临时公告]云创退:关于公司股票终止上市暨摘牌的公告\",\"fileExt\":\"pdf\",\"publishDate\":\"2026-07-29\",\"xxfcbj\":\"2\"},{\"companyCd\":\"920305\",\"companyName\":\"*ST云创\",\"destFilePath\":\"/disclosure/2026/2026-06-25/f8dbc7d49f67471dad2880bab18dfde2.pdf\",\"disclosurePostTitle\":\"\",\"disclosureTitle\":\"[临时公告]*ST云创:关于公司股票将被终止上市的风险提示公告\",\"fileExt\":\"pdf\",\"publishDate\":\"2026-06-25\",\"xxfcbj\":\"2\"},{\"companyCd\":\"920305\",\"companyName\":\"*ST云创\",\"destFilePath\":\"/disclosure/2026/2026-06-16/f4a23936fa0349fba3507308a45a1315.pdf\",\"disclosurePostTitle\":\"\",\"disclosureTitle\":\"[临时公告]*ST云创:关于公司股票将被终止上市的风险提示公告\",\"fileExt\":\"pdf\",\"publishDate\":\"2026-06-16\",\"xxfcbj\":\"2\"},{\"companyCd\":\"920305\",\"companyName\":\"*ST云创\",\"destFilePath\":\"/disclosure/2026/2026-06-09/b8fc092330da4a28b51b459b6cfe23c7.pdf\",\"disclosurePostTitle\":\"\",\"disclosureTitle\":\"[临时公告]*ST云创:关于公司收到股票终止上市决定的公告\",\"fileExt\":\"pdf\",\"publishDate\":\"2026-06-09\",\"xxfcbj\":\"2\"},{\"companyCd\":\"920305\",\"companyName\":\"*ST云创\",\"destFilePath\":\"/disclosure/2026/2026-04-29/6bd38f760af6403b96de3ef18143ddc1.pdf\",\"disclosurePostTitle\":\"\",\"disclosureTitle\":\"[临时公告]*ST云创:关于公司股票将被终止上市及股票被叠加实施退市风险警示的风险提示公告\",\"fileExt\":\"pdf\",\"publishDate\":\"2026-04-29\",\"xxfcbj\":\"2\"},{\"companyCd\":\"920305\",\"companyName\":\"*ST云创\",\"destFilePath\":\"/disclosure/2026/2026-04-17/9ed7bc8c7daf4e9289a4287be97483ff.pdf\",\"disclosurePostTitle\":\"\",\"disclosureTitle\":\"[临时公告]*ST云创:关于公司股票可能被终止上市暨立案调查进展的第六次风险提示公告\",\"fileExt\":\"pdf\",\"publishDate\":\"2026-04-17\",\"xxfcbj\":\"2\"},{\"companyCd\":\"920305\",\"companyName\":\"*ST云创\",\"destFilePath\":\"/disclosure/2026/2026-04-02/55fb17babf1344949530fd0ddafa5bd8.pdf\",\"disclosurePostTitle\":\"\",\"disclosureTitle\":\"[临时公告]*ST云创:关于公司股票可能被终止上市暨立案调查进展的第五次风险提示公告\",\"fileExt\":\"pdf\",\"publishDate\":\"2026-04-02\",\"xxfcbj\":\"2\"},{\"companyCd\":\"920305\",\"companyName\":\"*ST云创\",\"destFilePath\":\"/disclosure/2026/2026-03-19/5bca7c176c824d5bba7a2bc544b72a6f.pdf\",\"disclosurePostTitle\":\"\",\"disclosureTitle\":\"[临时公告]*ST云创:关于公司股票可能被终止上市暨立案调查进展的第四次风险提示公告\",\"fileExt\":\"pdf\",\"publishDate\":\"2026-03-19\",\"xxfcbj\":\"2\"},{\"companyCd\":\"920305\",\"companyName\":\"*ST云创\",\"destFilePath\":\"/disclosure/2026/2026-03-05/871bc1eddb2e42e9a7bde596c655968f.pdf\",\"disclosurePostTitle\":\"\",\"disclosureTitle\":\"[临时公告]*ST云创:关于公司股票可能被终止上市暨立案调查进展的第三次风险提示公告\",\"fileExt\":\"pdf\",\"publishDate\":\"2026-03-05\",\"xxfcbj\":\"2\"},{\"companyCd\":\"920305\",\"companyName\":\"*ST云创\",\"destFilePath\":\"/disclosure/2026/2026-02-11/bba10f3861d644058f63daebe5ac34d3.pdf\",\"disclosurePostTitle\":\"\",\"disclosureTitle\":\"[临时公告]*ST云创:关于公司股票可能被终止上市暨立案调查进展的第二次风险提示公告\",\"fileExt\":\"pdf\",\"publishDate\":\"2026-02-11\",\"xxfcbj\":\"2\"},{\"companyCd\":\"920305\",\"companyName\":\"*ST云创\",\"destFilePath\":\"/disclosure/2026/2026-01-29/216ba991bfd945ef9f1d346b3d6d0b8c.pdf\",\"disclosurePostTitle\":\"\",\"disclosureTitle\":\"[临时公告]*ST云创:关于公司股票可能被终止上市暨立案调查进展的风险提示公告\",\"fileExt\":\"pdf\",\"publishDate\":\"2026-01-29\",\"xxfcbj\":\"2\"}],\"firstPage\":true,\"lastPage\":true,\"number\":0,\"numberOfElements\":11,\"size\":20,\"sort\":null,\"totalElements\":11,\"totalPages\":1},\"status\":0}])",
+  "data": [
+    {
+      "listInfo": {
+        "content": [
+          {
+            "companyCd": "920305",
+            "companyName": "云创退",
+            "destFilePath": "/disclosure/2026/2026-07-29/8a64d7d9ca1641609307b4f2aa5fecaf.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]云创退:关于公司股票终止上市暨摘牌的公告",
+            "fileExt": "pdf",
+            "publishDate": "2026-07-29",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920305",
+            "companyName": "*ST云创",
+            "destFilePath": "/disclosure/2026/2026-06-25/f8dbc7d49f67471dad2880bab18dfde2.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]*ST云创:关于公司股票将被终止上市的风险提示公告",
+            "fileExt": "pdf",
+            "publishDate": "2026-06-25",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920305",
+            "companyName": "*ST云创",
+            "destFilePath": "/disclosure/2026/2026-06-16/f4a23936fa0349fba3507308a45a1315.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]*ST云创:关于公司股票将被终止上市的风险提示公告",
+            "fileExt": "pdf",
+            "publishDate": "2026-06-16",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920305",
+            "companyName": "*ST云创",
+            "destFilePath": "/disclosure/2026/2026-06-09/b8fc092330da4a28b51b459b6cfe23c7.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]*ST云创:关于公司收到股票终止上市决定的公告",
+            "fileExt": "pdf",
+            "publishDate": "2026-06-09",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920305",
+            "companyName": "*ST云创",
+            "destFilePath": "/disclosure/2026/2026-04-29/6bd38f760af6403b96de3ef18143ddc1.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]*ST云创:关于公司股票将被终止上市及股票被叠加实施退市风险警示的风险提示公告",
+            "fileExt": "pdf",
+            "publishDate": "2026-04-29",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920305",
+            "companyName": "*ST云创",
+            "destFilePath": "/disclosure/2026/2026-04-17/9ed7bc8c7daf4e9289a4287be97483ff.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]*ST云创:关于公司股票可能被终止上市暨立案调查进展的第六次风险提示公告",
+            "fileExt": "pdf",
+            "publishDate": "2026-04-17",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920305",
+            "companyName": "*ST云创",
+            "destFilePath": "/disclosure/2026/2026-04-02/55fb17babf1344949530fd0ddafa5bd8.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]*ST云创:关于公司股票可能被终止上市暨立案调查进展的第五次风险提示公告",
+            "fileExt": "pdf",
+            "publishDate": "2026-04-02",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920305",
+            "companyName": "*ST云创",
+            "destFilePath": "/disclosure/2026/2026-03-19/5bca7c176c824d5bba7a2bc544b72a6f.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]*ST云创:关于公司股票可能被终止上市暨立案调查进展的第四次风险提示公告",
+            "fileExt": "pdf",
+            "publishDate": "2026-03-19",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920305",
+            "companyName": "*ST云创",
+            "destFilePath": "/disclosure/2026/2026-03-05/871bc1eddb2e42e9a7bde596c655968f.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]*ST云创:关于公司股票可能被终止上市暨立案调查进展的第三次风险提示公告",
+            "fileExt": "pdf",
+            "publishDate": "2026-03-05",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920305",
+            "companyName": "*ST云创",
+            "destFilePath": "/disclosure/2026/2026-02-11/bba10f3861d644058f63daebe5ac34d3.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]*ST云创:关于公司股票可能被终止上市暨立案调查进展的第二次风险提示公告",
+            "fileExt": "pdf",
+            "publishDate": "2026-02-11",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920305",
+            "companyName": "*ST云创",
+            "destFilePath": "/disclosure/2026/2026-01-29/216ba991bfd945ef9f1d346b3d6d0b8c.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]*ST云创:关于公司股票可能被终止上市暨立案调查进展的风险提示公告",
+            "fileExt": "pdf",
+            "publishDate": "2026-01-29",
+            "xxfcbj": "2"
+          }
+        ],
+        "firstPage": true,
+        "lastPage": true,
+        "number": 0,
+        "numberOfElements": 11,
+        "size": 20,
+        "sort": null,
+        "totalElements": 11,
+        "totalPages": 1
+      },
+      "status": 0
+    }
+  ]
+}

@@ -1,0 +1,647 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2024-02-01",
+    "END_DATE": "2024-02-29",
+    "SECURITY_CODE": "",
+    "TITLE": "风险警示",
+    "BULLETIN_TYPE": "",
+    "stockType": "1"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T09:58:31.110265+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2024-02-29\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2024-02-01\",\"TITLE\":\"风险警示\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451128349763894\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600070\",\"SECURITY_NAME\":\"ST富润\",\"SSEDATE\":\"2024-02-29\",\"TITLE\":\"浙江富润关于公司股票被实施其他风险警示涉及事项的解决措施及进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-29\\/600070_20240229_TB7G.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8251128343772004\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600112\",\"SECURITY_NAME\":\"ST天成\",\"SSEDATE\":\"2024-02-29\",\"TITLE\":\"关于公司股票触及其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-29\\/600112_20240229_HVFT.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8251128343772488\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600112\",\"SECURITY_NAME\":\"ST天成\",\"SSEDATE\":\"2024-02-29\",\"TITLE\":\"关于可能被实施退市风险警示的提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-29\\/600112_20240229_6UYJ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8251128343810630\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600289\",\"SECURITY_NAME\":\"ST信通\",\"SSEDATE\":\"2024-02-29\",\"TITLE\":\"亿阳信通关于公司股票可能被实施退市风险警示的第二次提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-29\\/600289_20240229_5JF9.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他重大事项\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451128349753557\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600289\",\"SECURITY_NAME\":\"ST信通\",\"SSEDATE\":\"2024-02-29\",\"TITLE\":\"亿阳信通关于公司股票交易继续被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-29\\/600289_20240229_ZXRO.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451128349694189\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600303\",\"SECURITY_NAME\":\"ST 曙光\",\"SSEDATE\":\"2024-02-29\",\"TITLE\":\"ST曙光关于公司股票被继续实施其他风险警示的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-29\\/600303_20240229_TPQF.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8251128343717857\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600365\",\"SECURITY_NAME\":\"ST通葡\",\"SSEDATE\":\"2024-02-29\",\"TITLE\":\"通化葡萄酒股份有限公司关于股票被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-29\\/600365_20240229_CU8J.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451128349760420\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600387\",\"SECURITY_NAME\":\"ST海越\",\"SSEDATE\":\"2024-02-29\",\"TITLE\":\"海越能源关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-29\\/600387_20240229_H5SG.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8251128343760692\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600589\",\"SECURITY_NAME\":\"*ST榕泰\",\"SSEDATE\":\"2024-02-29\",\"TITLE\":\"关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-29\\/600589_20240229_I73G.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451128349759168\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600804\",\"SECURITY_NAME\":\"ST鹏博士\",\"SSEDATE\":\"2024-02-29\",\"TITLE\":\"鹏博士关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-29\\/600804_20240229_YOLK.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451128349748891\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603007\",\"SECURITY_NAME\":\"ST花王\",\"SSEDATE\":\"2024-02-29\",\"TITLE\":\"关于公司股票实施其他风险警示相关事项进展情况的提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-29\\/603007_20240229_W775.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8251128343759716\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603557\",\"SECURITY_NAME\":\"ST起步\",\"SSEDATE\":\"2024-02-29\",\"TITLE\":\"ST起步：关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-29\\/603557_20240229_82R7.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451128349623886\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600375\",\"SECURITY_NAME\":\"汉马科技\",\"SSEDATE\":\"2024-02-28\",\"TITLE\":\"汉马科技关于公司股票可能被实施退市风险警示的第二次提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-28\\/600375_20240228_IGBZ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451128349522258\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603001\",\"SECURITY_NAME\":\"ST奥康\",\"SSEDATE\":\"2024-02-28\",\"TITLE\":\"关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-28\\/603001_20240228_O7KB.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451128349579462\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603363\",\"SECURITY_NAME\":\"傲农生物\",\"SSEDATE\":\"2024-02-28\",\"TITLE\":\"福建傲农生物科技集团股份有限公司关于公司股票可能被实施退市风险警示的第二次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-28\\/603363_20240228_OK6H.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8251128343579831\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603880\",\"SECURITY_NAME\":\"ST南卫\",\"SSEDATE\":\"2024-02-28\",\"TITLE\":\"南卫股份关于股票被实施其他风险警示相关事项的进展公告 \",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-28\\/603880_20240228_V012.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他重大事项\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451067264602015\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600804\",\"SECURITY_NAME\":\"ST鹏博士\",\"SSEDATE\":\"2024-02-20\",\"TITLE\":\"鹏博士关于公司及实际控制人立案调查进展暨风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-20\\/600804_20240220_CCMA.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8251067258443856\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603117\",\"SECURITY_NAME\":\"ST万林\",\"SSEDATE\":\"2024-02-19\",\"TITLE\":\"江苏万林现代物流股份有限公司关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-19\\/603117_20240219_UZA0.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8250945089045278\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600530\",\"SECURITY_NAME\":\"ST交昂\",\"SSEDATE\":\"2024-02-06\",\"TITLE\":\"关于公司股票实施其他风险警示相关事项进展情况的提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-06\\/600530_20240206_01OF.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8250884005028101\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603555\",\"SECURITY_NAME\":\"ST贵人\",\"SSEDATE\":\"2024-02-02\",\"TITLE\":\"贵人鸟股份有限公司关于股票被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-02\\/603555_20240202_NKZS.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8450884010806165\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600387\",\"SECURITY_NAME\":\"ST海越\",\"SSEDATE\":\"2024-02-01\",\"TITLE\":\"海越能源关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-01\\/600387_20240201_HH2B.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":21},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451128349763894\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600070\",\"SECURITY_NAME\":\"ST富润\",\"SSEDATE\":\"2024-02-29\",\"TITLE\":\"浙江富润关于公司股票被实施其他风险警示涉及事项的解决措施及进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-29\\/600070_20240229_TB7G.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8251128343772004\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600112\",\"SECURITY_NAME\":\"ST天成\",\"SSEDATE\":\"2024-02-29\",\"TITLE\":\"关于公司股票触及其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-29\\/600112_20240229_HVFT.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8251128343772488\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600112\",\"SECURITY_NAME\":\"ST天成\",\"SSEDATE\":\"2024-02-29\",\"TITLE\":\"关于可能被实施退市风险警示的提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-29\\/600112_20240229_6UYJ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8251128343810630\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600289\",\"SECURITY_NAME\":\"ST信通\",\"SSEDATE\":\"2024-02-29\",\"TITLE\":\"亿阳信通关于公司股票可能被实施退市风险警示的第二次提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-29\\/600289_20240229_5JF9.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他重大事项\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451128349753557\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600289\",\"SECURITY_NAME\":\"ST信通\",\"SSEDATE\":\"2024-02-29\",\"TITLE\":\"亿阳信通关于公司股票交易继续被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-29\\/600289_20240229_ZXRO.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451128349694189\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600303\",\"SECURITY_NAME\":\"ST 曙光\",\"SSEDATE\":\"2024-02-29\",\"TITLE\":\"ST曙光关于公司股票被继续实施其他风险警示的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-29\\/600303_20240229_TPQF.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8251128343717857\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600365\",\"SECURITY_NAME\":\"ST通葡\",\"SSEDATE\":\"2024-02-29\",\"TITLE\":\"通化葡萄酒股份有限公司关于股票被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-29\\/600365_20240229_CU8J.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451128349760420\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600387\",\"SECURITY_NAME\":\"ST海越\",\"SSEDATE\":\"2024-02-29\",\"TITLE\":\"海越能源关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-29\\/600387_20240229_H5SG.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8251128343760692\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600589\",\"SECURITY_NAME\":\"*ST榕泰\",\"SSEDATE\":\"2024-02-29\",\"TITLE\":\"关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-29\\/600589_20240229_I73G.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451128349759168\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600804\",\"SECURITY_NAME\":\"ST鹏博士\",\"SSEDATE\":\"2024-02-29\",\"TITLE\":\"鹏博士关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-29\\/600804_20240229_YOLK.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451128349748891\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603007\",\"SECURITY_NAME\":\"ST花王\",\"SSEDATE\":\"2024-02-29\",\"TITLE\":\"关于公司股票实施其他风险警示相关事项进展情况的提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-29\\/603007_20240229_W775.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8251128343759716\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603557\",\"SECURITY_NAME\":\"ST起步\",\"SSEDATE\":\"2024-02-29\",\"TITLE\":\"ST起步：关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-29\\/603557_20240229_82R7.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451128349623886\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600375\",\"SECURITY_NAME\":\"汉马科技\",\"SSEDATE\":\"2024-02-28\",\"TITLE\":\"汉马科技关于公司股票可能被实施退市风险警示的第二次提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-28\\/600375_20240228_IGBZ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451128349522258\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603001\",\"SECURITY_NAME\":\"ST奥康\",\"SSEDATE\":\"2024-02-28\",\"TITLE\":\"关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-28\\/603001_20240228_O7KB.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451128349579462\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603363\",\"SECURITY_NAME\":\"傲农生物\",\"SSEDATE\":\"2024-02-28\",\"TITLE\":\"福建傲农生物科技集团股份有限公司关于公司股票可能被实施退市风险警示的第二次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-28\\/603363_20240228_OK6H.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8251128343579831\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603880\",\"SECURITY_NAME\":\"ST南卫\",\"SSEDATE\":\"2024-02-28\",\"TITLE\":\"南卫股份关于股票被实施其他风险警示相关事项的进展公告 \",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-28\\/603880_20240228_V012.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他重大事项\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451067264602015\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600804\",\"SECURITY_NAME\":\"ST鹏博士\",\"SSEDATE\":\"2024-02-20\",\"TITLE\":\"鹏博士关于公司及实际控制人立案调查进展暨风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-20\\/600804_20240220_CCMA.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8251067258443856\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603117\",\"SECURITY_NAME\":\"ST万林\",\"SSEDATE\":\"2024-02-19\",\"TITLE\":\"江苏万林现代物流股份有限公司关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-19\\/603117_20240219_UZA0.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8250945089045278\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600530\",\"SECURITY_NAME\":\"ST交昂\",\"SSEDATE\":\"2024-02-06\",\"TITLE\":\"关于公司股票实施其他风险警示相关事项进展情况的提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-06\\/600530_20240206_01OF.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8250884005028101\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603555\",\"SECURITY_NAME\":\"ST贵人\",\"SSEDATE\":\"2024-02-02\",\"TITLE\":\"贵人鸟股份有限公司关于股票被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-02\\/603555_20240202_NKZS.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8450884010806165\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600387\",\"SECURITY_NAME\":\"ST海越\",\"SSEDATE\":\"2024-02-01\",\"TITLE\":\"海越能源关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-02-01\\/600387_20240201_HH2B.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"1\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2024-02-29",
+    "SECURITY_CODE": "",
+    "START_DATE": "2024-02-01",
+    "TITLE": "风险警示",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8451128349763894",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600070",
+            "SECURITY_NAME": "ST富润",
+            "SSEDATE": "2024-02-29",
+            "TITLE": "浙江富润关于公司股票被实施其他风险警示涉及事项的解决措施及进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-29/600070_20240229_TB7G.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8251128343772004",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600112",
+            "SECURITY_NAME": "ST天成",
+            "SSEDATE": "2024-02-29",
+            "TITLE": "关于公司股票触及其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-29/600112_20240229_HVFT.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8251128343772488",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600112",
+            "SECURITY_NAME": "ST天成",
+            "SSEDATE": "2024-02-29",
+            "TITLE": "关于可能被实施退市风险警示的提示性公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-29/600112_20240229_6UYJ.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8251128343810630",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600289",
+            "SECURITY_NAME": "ST信通",
+            "SSEDATE": "2024-02-29",
+            "TITLE": "亿阳信通关于公司股票可能被实施退市风险警示的第二次提示性公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-29/600289_20240229_5JF9.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "其他重大事项",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8451128349753557",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600289",
+            "SECURITY_NAME": "ST信通",
+            "SSEDATE": "2024-02-29",
+            "TITLE": "亿阳信通关于公司股票交易继续被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-29/600289_20240229_ZXRO.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8451128349694189",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600303",
+            "SECURITY_NAME": "ST 曙光",
+            "SSEDATE": "2024-02-29",
+            "TITLE": "ST曙光关于公司股票被继续实施其他风险警示的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-29/600303_20240229_TPQF.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8251128343717857",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600365",
+            "SECURITY_NAME": "ST通葡",
+            "SSEDATE": "2024-02-29",
+            "TITLE": "通化葡萄酒股份有限公司关于股票被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-29/600365_20240229_CU8J.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8451128349760420",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600387",
+            "SECURITY_NAME": "ST海越",
+            "SSEDATE": "2024-02-29",
+            "TITLE": "海越能源关于股票交易被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-29/600387_20240229_H5SG.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8251128343760692",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600589",
+            "SECURITY_NAME": "*ST榕泰",
+            "SSEDATE": "2024-02-29",
+            "TITLE": "关于股票交易被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-29/600589_20240229_I73G.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8451128349759168",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600804",
+            "SECURITY_NAME": "ST鹏博士",
+            "SSEDATE": "2024-02-29",
+            "TITLE": "鹏博士关于股票交易被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-29/600804_20240229_YOLK.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8451128349748891",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603007",
+            "SECURITY_NAME": "ST花王",
+            "SSEDATE": "2024-02-29",
+            "TITLE": "关于公司股票实施其他风险警示相关事项进展情况的提示性公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-29/603007_20240229_W775.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8251128343759716",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603557",
+            "SECURITY_NAME": "ST起步",
+            "SSEDATE": "2024-02-29",
+            "TITLE": "ST起步：关于股票交易被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-29/603557_20240229_82R7.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8451128349623886",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600375",
+            "SECURITY_NAME": "汉马科技",
+            "SSEDATE": "2024-02-28",
+            "TITLE": "汉马科技关于公司股票可能被实施退市风险警示的第二次提示性公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-28/600375_20240228_IGBZ.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8451128349522258",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603001",
+            "SECURITY_NAME": "ST奥康",
+            "SSEDATE": "2024-02-28",
+            "TITLE": "关于股票交易被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-28/603001_20240228_O7KB.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8451128349579462",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603363",
+            "SECURITY_NAME": "傲农生物",
+            "SSEDATE": "2024-02-28",
+            "TITLE": "福建傲农生物科技集团股份有限公司关于公司股票可能被实施退市风险警示的第二次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-28/603363_20240228_OK6H.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8251128343579831",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603880",
+            "SECURITY_NAME": "ST南卫",
+            "SSEDATE": "2024-02-28",
+            "TITLE": "南卫股份关于股票被实施其他风险警示相关事项的进展公告 ",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-28/603880_20240228_V012.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "其他重大事项",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8451067264602015",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600804",
+            "SECURITY_NAME": "ST鹏博士",
+            "SSEDATE": "2024-02-20",
+            "TITLE": "鹏博士关于公司及实际控制人立案调查进展暨风险警示的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-20/600804_20240220_CCMA.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8251067258443856",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603117",
+            "SECURITY_NAME": "ST万林",
+            "SSEDATE": "2024-02-19",
+            "TITLE": "江苏万林现代物流股份有限公司关于股票交易被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-19/603117_20240219_UZA0.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8250945089045278",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600530",
+            "SECURITY_NAME": "ST交昂",
+            "SSEDATE": "2024-02-06",
+            "TITLE": "关于公司股票实施其他风险警示相关事项进展情况的提示性公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-06/600530_20240206_01OF.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8250884005028101",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603555",
+            "SECURITY_NAME": "ST贵人",
+            "SSEDATE": "2024-02-02",
+            "TITLE": "贵人鸟股份有限公司关于股票被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-02/603555_20240202_NKZS.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8450884010806165",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600387",
+            "SECURITY_NAME": "ST海越",
+            "SSEDATE": "2024-02-01",
+            "TITLE": "海越能源关于股票交易被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-01/600387_20240201_HH2B.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 21
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8451128349763894",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600070",
+          "SECURITY_NAME": "ST富润",
+          "SSEDATE": "2024-02-29",
+          "TITLE": "浙江富润关于公司股票被实施其他风险警示涉及事项的解决措施及进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-29/600070_20240229_TB7G.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8251128343772004",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600112",
+          "SECURITY_NAME": "ST天成",
+          "SSEDATE": "2024-02-29",
+          "TITLE": "关于公司股票触及其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-29/600112_20240229_HVFT.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8251128343772488",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600112",
+          "SECURITY_NAME": "ST天成",
+          "SSEDATE": "2024-02-29",
+          "TITLE": "关于可能被实施退市风险警示的提示性公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-29/600112_20240229_6UYJ.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8251128343810630",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600289",
+          "SECURITY_NAME": "ST信通",
+          "SSEDATE": "2024-02-29",
+          "TITLE": "亿阳信通关于公司股票可能被实施退市风险警示的第二次提示性公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-29/600289_20240229_5JF9.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "其他重大事项",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8451128349753557",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600289",
+          "SECURITY_NAME": "ST信通",
+          "SSEDATE": "2024-02-29",
+          "TITLE": "亿阳信通关于公司股票交易继续被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-29/600289_20240229_ZXRO.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8451128349694189",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600303",
+          "SECURITY_NAME": "ST 曙光",
+          "SSEDATE": "2024-02-29",
+          "TITLE": "ST曙光关于公司股票被继续实施其他风险警示的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-29/600303_20240229_TPQF.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8251128343717857",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600365",
+          "SECURITY_NAME": "ST通葡",
+          "SSEDATE": "2024-02-29",
+          "TITLE": "通化葡萄酒股份有限公司关于股票被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-29/600365_20240229_CU8J.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8451128349760420",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600387",
+          "SECURITY_NAME": "ST海越",
+          "SSEDATE": "2024-02-29",
+          "TITLE": "海越能源关于股票交易被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-29/600387_20240229_H5SG.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8251128343760692",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600589",
+          "SECURITY_NAME": "*ST榕泰",
+          "SSEDATE": "2024-02-29",
+          "TITLE": "关于股票交易被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-29/600589_20240229_I73G.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8451128349759168",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600804",
+          "SECURITY_NAME": "ST鹏博士",
+          "SSEDATE": "2024-02-29",
+          "TITLE": "鹏博士关于股票交易被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-29/600804_20240229_YOLK.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8451128349748891",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603007",
+          "SECURITY_NAME": "ST花王",
+          "SSEDATE": "2024-02-29",
+          "TITLE": "关于公司股票实施其他风险警示相关事项进展情况的提示性公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-29/603007_20240229_W775.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8251128343759716",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603557",
+          "SECURITY_NAME": "ST起步",
+          "SSEDATE": "2024-02-29",
+          "TITLE": "ST起步：关于股票交易被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-29/603557_20240229_82R7.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8451128349623886",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600375",
+          "SECURITY_NAME": "汉马科技",
+          "SSEDATE": "2024-02-28",
+          "TITLE": "汉马科技关于公司股票可能被实施退市风险警示的第二次提示性公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-28/600375_20240228_IGBZ.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8451128349522258",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603001",
+          "SECURITY_NAME": "ST奥康",
+          "SSEDATE": "2024-02-28",
+          "TITLE": "关于股票交易被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-28/603001_20240228_O7KB.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8451128349579462",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603363",
+          "SECURITY_NAME": "傲农生物",
+          "SSEDATE": "2024-02-28",
+          "TITLE": "福建傲农生物科技集团股份有限公司关于公司股票可能被实施退市风险警示的第二次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-28/603363_20240228_OK6H.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8251128343579831",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603880",
+          "SECURITY_NAME": "ST南卫",
+          "SSEDATE": "2024-02-28",
+          "TITLE": "南卫股份关于股票被实施其他风险警示相关事项的进展公告 ",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-28/603880_20240228_V012.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "其他重大事项",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8451067264602015",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600804",
+          "SECURITY_NAME": "ST鹏博士",
+          "SSEDATE": "2024-02-20",
+          "TITLE": "鹏博士关于公司及实际控制人立案调查进展暨风险警示的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-20/600804_20240220_CCMA.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8251067258443856",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603117",
+          "SECURITY_NAME": "ST万林",
+          "SSEDATE": "2024-02-19",
+          "TITLE": "江苏万林现代物流股份有限公司关于股票交易被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-19/603117_20240219_UZA0.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8250945089045278",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600530",
+          "SECURITY_NAME": "ST交昂",
+          "SSEDATE": "2024-02-06",
+          "TITLE": "关于公司股票实施其他风险警示相关事项进展情况的提示性公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-06/600530_20240206_01OF.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8250884005028101",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603555",
+          "SECURITY_NAME": "ST贵人",
+          "SSEDATE": "2024-02-02",
+          "TITLE": "贵人鸟股份有限公司关于股票被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-02/603555_20240202_NKZS.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8450884010806165",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600387",
+          "SECURITY_NAME": "ST海越",
+          "SSEDATE": "2024-02-01",
+          "TITLE": "海越能源关于股票交易被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-02-01/600387_20240201_HH2B.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "1"
+  }
+}

@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync, renameSync, realpathSync } from 'node:fs';
-import { join, resolve, relative, isAbsolute } from 'node:path';
+import { join, resolve, relative, isAbsolute, sep } from 'node:path';
 import { spawn } from 'node:child_process';
 
 export const SCHEMA_VERSION = 'factor-activity.v1';
@@ -116,7 +116,7 @@ export function createFactorActivityService({ projectRoot, pythonExecutable, sen
     if (!path) return null;
     if (typeof path !== 'string') throw fail('行情快照路径无效。');
     const full = resolve(projectRoot, path); const outputs = resolve(projectRoot, 'outputs');
-    const contained = (base, target) => { const rel = relative(base, target); return rel !== '..' && !rel.startsWith('..' + '/') && !isAbsolute(rel); };
+    const contained = (base, target) => { const rel = relative(base, target); return rel !== '..' && !rel.startsWith('..' + sep) && !isAbsolute(rel); };
     if (!contained(outputs, full) || (existsSync(full) && !contained(realpathSync(outputs), realpathSync(full)))) throw fail('行情快照须位于本项目 outputs 目录内。');
     return full;
   }

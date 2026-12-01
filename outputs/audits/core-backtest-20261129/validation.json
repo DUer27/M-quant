@@ -1,0 +1,86 @@
+{
+  "checkedAt": "2026-11-29T10:52:18.075Z",
+  "runId": "f0471b22-d8af-41fd-8533-ea43f04520d7",
+  "status": "succeeded",
+  "strategy": "core_volume_price_trend_v1",
+  "range": {
+    "start": "2026-11-02",
+    "end": "2026-11-13",
+    "baseDate": "2026-10-30",
+    "requestedStart": "2026-11-02",
+    "requestedEnd": "2026-11-13"
+  },
+  "stocks": 300,
+  "fills": 78,
+  "metrics": {
+    "strategy_return": 0.012330350000000045,
+    "strategy_annual_return": 0.3618236902342451,
+    "excess_return": 0.004569870110552765,
+    "benchmark_return": 0.007725176834731506,
+    "alpha": 0.4214516481397686,
+    "beta": -0.5165681570902638,
+    "sharpe": 2.6816642449656007,
+    "trade_win_rate": 0.6086956521739131,
+    "profit_loss_ratio": 0.704571745243746,
+    "max_drawdown": 0.014925672603899431,
+    "sortino": 5.653059665568498,
+    "daily_excess_return": 0.0005745072310385346,
+    "excess_max_drawdown": 0.03669167860242484,
+    "excess_sharpe": 0.5628824359995643,
+    "daily_win_rate": 0.4,
+    "winning_trades": 14,
+    "losing_trades": 9,
+    "information_ratio": 0.4235961329231386,
+    "strategy_volatility": 0.11754112970872838,
+    "benchmark_volatility": 0.1615215793022695,
+    "max_drawdown_interval": {
+      "start": "2026-11-03",
+      "end": "2026-11-11",
+      "recovery": "2026-11-13",
+      "peakValue": 1.01024392,
+      "troughValue": 0.99516535
+    }
+  },
+  "fees": {
+    "commission": 638.87,
+    "stampDuty": 372.95,
+    "transferFee": 24.64,
+    "slippageImpact": 737.74,
+    "accountingFees": 1036.46
+  },
+  "finalAccount": {
+    "cash": 25942.35,
+    "marketValue": 986388,
+    "equity": 1012330.35,
+    "realizedPnl": 1200.49,
+    "unrealizedPnl": 11129.86,
+    "closedCyclePnl": 1200.49,
+    "openCyclePnl": 11129.86
+  },
+  "checks": {
+    "cashLedger": true,
+    "portfolioValuation": true,
+    "realizedAndOpenPnl": true,
+    "nonnegativeCash": true,
+    "quantitySettlement": "T+1",
+    "allSignalsBeforeFills": true
+  },
+  "testsPassed": 291,
+  "browser": {
+    "exports": [
+      "JSON",
+      "CSV",
+      "SVG",
+      "PNG",
+      "metricsCSV"
+    ],
+    "logs": true,
+    "parameterInvalidation": true,
+    "otherStrategiesBlocked": true,
+    "fullMonthBlocked": true,
+    "desktop": true,
+    "mobile": true,
+    "overflow": false,
+    "errors": []
+  }
+}

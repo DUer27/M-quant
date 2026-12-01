@@ -1,0 +1,195 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2025-03-01",
+    "END_DATE": "2025-03-31",
+    "SECURITY_CODE": "",
+    "TITLE": "简称",
+    "BULLETIN_TYPE": "",
+    "stockType": "1"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T10:00:07.136375+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2025-03-31\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2025-03-01\",\"TITLE\":\"简称\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254488007514191\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600185\",\"SECURITY_NAME\":\"格力地产\",\"SSEDATE\":\"2025-03-19\",\"TITLE\":\"关于拟变更公司名称、证券简称、经营范围及修订公司《章程》的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-03-19\\/600185_20250319_TSCD.pdf\"},{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254488007514191\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600185\",\"SECURITY_NAME\":\"格力地产\",\"SSEDATE\":\"2025-03-19\",\"TITLE\":\"章程\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-03-19\\/600185_20250319_QK3I.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"250316203716968324009\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"601211\",\"SECURITY_NAME\":\"国泰君安\",\"SSEDATE\":\"2025-03-17\",\"TITLE\":\"国泰君安证券股份有限公司关于拟变更公司名称、证券简称及注册资本的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-03-17\\/601211_20250317_7931.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254426923141865\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603319\",\"SECURITY_NAME\":\"湘油泵\",\"SSEDATE\":\"2025-03-17\",\"TITLE\":\"公司证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-03-17\\/603319_20250317_KHUS.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254365837869891\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603319\",\"SECURITY_NAME\":\"湘油泵\",\"SSEDATE\":\"2025-03-04\",\"TITLE\":\"关于拟变更公司证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-03-04\\/603319_20250304_C082.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":4},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254488007514191\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600185\",\"SECURITY_NAME\":\"格力地产\",\"SSEDATE\":\"2025-03-19\",\"TITLE\":\"关于拟变更公司名称、证券简称、经营范围及修订公司《章程》的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-03-19\\/600185_20250319_TSCD.pdf\"},{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254488007514191\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600185\",\"SECURITY_NAME\":\"格力地产\",\"SSEDATE\":\"2025-03-19\",\"TITLE\":\"章程\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-03-19\\/600185_20250319_QK3I.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"250316203716968324009\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"601211\",\"SECURITY_NAME\":\"国泰君安\",\"SSEDATE\":\"2025-03-17\",\"TITLE\":\"国泰君安证券股份有限公司关于拟变更公司名称、证券简称及注册资本的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-03-17\\/601211_20250317_7931.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254426923141865\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603319\",\"SECURITY_NAME\":\"湘油泵\",\"SSEDATE\":\"2025-03-17\",\"TITLE\":\"公司证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-03-17\\/603319_20250317_KHUS.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254365837869891\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603319\",\"SECURITY_NAME\":\"湘油泵\",\"SSEDATE\":\"2025-03-04\",\"TITLE\":\"关于拟变更公司证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-03-04\\/603319_20250304_C082.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"1\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2025-03-31",
+    "SECURITY_CODE": "",
+    "START_DATE": "2025-03-01",
+    "TITLE": "简称",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8254488007514191",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600185",
+            "SECURITY_NAME": "格力地产",
+            "SSEDATE": "2025-03-19",
+            "TITLE": "关于拟变更公司名称、证券简称、经营范围及修订公司《章程》的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-03-19/600185_20250319_TSCD.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8254488007514191",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "600185",
+            "SECURITY_NAME": "格力地产",
+            "SSEDATE": "2025-03-19",
+            "TITLE": "章程",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-03-19/600185_20250319_QK3I.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "董事会和监事会",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "250316203716968324009",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "601211",
+            "SECURITY_NAME": "国泰君安",
+            "SSEDATE": "2025-03-17",
+            "TITLE": "国泰君安证券股份有限公司关于拟变更公司名称、证券简称及注册资本的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-03-17/601211_20250317_7931.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8254426923141865",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603319",
+            "SECURITY_NAME": "湘油泵",
+            "SSEDATE": "2025-03-17",
+            "TITLE": "公司证券简称变更实施公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-03-17/603319_20250317_KHUS.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "董事会和监事会",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8254365837869891",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603319",
+            "SECURITY_NAME": "湘油泵",
+            "SSEDATE": "2025-03-04",
+            "TITLE": "关于拟变更公司证券简称的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-03-04/603319_20250304_C082.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 4
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8254488007514191",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600185",
+          "SECURITY_NAME": "格力地产",
+          "SSEDATE": "2025-03-19",
+          "TITLE": "关于拟变更公司名称、证券简称、经营范围及修订公司《章程》的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-03-19/600185_20250319_TSCD.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8254488007514191",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "600185",
+          "SECURITY_NAME": "格力地产",
+          "SSEDATE": "2025-03-19",
+          "TITLE": "章程",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-03-19/600185_20250319_QK3I.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "董事会和监事会",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "250316203716968324009",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "601211",
+          "SECURITY_NAME": "国泰君安",
+          "SSEDATE": "2025-03-17",
+          "TITLE": "国泰君安证券股份有限公司关于拟变更公司名称、证券简称及注册资本的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-03-17/601211_20250317_7931.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8254426923141865",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603319",
+          "SECURITY_NAME": "湘油泵",
+          "SSEDATE": "2025-03-17",
+          "TITLE": "公司证券简称变更实施公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-03-17/603319_20250317_KHUS.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "董事会和监事会",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8254365837869891",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603319",
+          "SECURITY_NAME": "湘油泵",
+          "SSEDATE": "2025-03-04",
+          "TITLE": "关于拟变更公司证券简称的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-03-04/603319_20250304_C082.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "1"
+  }
+}

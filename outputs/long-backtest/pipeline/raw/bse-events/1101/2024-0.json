@@ -1,0 +1,296 @@
+{
+  "source": "https://www.bse.cn/tradingtipsController/tradingtipsExPage.do",
+  "parameters": {
+    "xxfcbj[]": "2",
+    "label[]": [
+      "0",
+      "2"
+    ],
+    "typecode": "1101",
+    "companycode": "",
+    "publishDate": "",
+    "startTime": "2024-01-01",
+    "endTime": "2024-12-31",
+    "page": "0",
+    "needPublishDate": "true",
+    "isInit": "0",
+    "sortfield": "publish_date",
+    "sorttype": "asc"
+  },
+  "retrievedAt": "2026-12-01T08:20:25.032154+00:00",
+  "data": [
+    [
+      {
+        "content": [
+          {
+            "comments": "",
+            "companycode": "873690",
+            "companyname": "N捷众",
+            "productType": "10",
+            "publishdate": "2024-01-05",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "835579",
+            "companyname": "机科股份",
+            "productType": "10",
+            "publishdate": "2024-01-08",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "873703",
+            "companyname": "广厦环能",
+            "productType": "10",
+            "publishdate": "2024-01-09",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "430564",
+            "companyname": "天润科技",
+            "productType": "10",
+            "publishdate": "2024-01-10",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "873806",
+            "companyname": "N云星宇",
+            "productType": "10",
+            "publishdate": "2024-01-11",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "自13时33分56秒起临时停牌，13时43分56秒复牌",
+            "companycode": "873806",
+            "companyname": "N云星宇",
+            "productType": "10",
+            "publishdate": "2024-01-11",
+            "typecode": "9001",
+            "typename": "盘中临停",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "821001",
+            "companyname": "24京资01",
+            "productType": "20",
+            "publishdate": "2024-01-15",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": ""
+          },
+          {
+            "comments": "",
+            "companycode": "821002",
+            "companyname": "24京投01",
+            "productType": "20",
+            "publishdate": "2024-01-15",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": ""
+          },
+          {
+            "comments": "",
+            "companycode": "821003",
+            "companyname": "24智都01",
+            "productType": "20",
+            "publishdate": "2024-01-15",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": ""
+          },
+          {
+            "comments": "",
+            "companycode": "836547",
+            "companyname": "无锡晶海",
+            "productType": "10",
+            "publishdate": "2024-01-16",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "831175",
+            "companyname": "派诺科技",
+            "productType": "10",
+            "publishdate": "2024-01-18",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "837403",
+            "companyname": "N康农",
+            "productType": "10",
+            "publishdate": "2024-01-18",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "833284",
+            "companyname": "灵鸽科技",
+            "productType": "10",
+            "publishdate": "2024-01-23",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "430047",
+            "companyname": "诺思兰德",
+            "productType": "10",
+            "publishdate": "2024-01-25",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "836961",
+            "companyname": "西磁科技",
+            "productType": "10",
+            "publishdate": "2024-01-25",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "831396",
+            "companyname": "N许智",
+            "productType": "10",
+            "publishdate": "2024-01-26",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "871263",
+            "companyname": "莱赛激光",
+            "productType": "10",
+            "publishdate": "2024-02-01",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "870656",
+            "companyname": "N海昇",
+            "productType": "10",
+            "publishdate": "2024-02-02",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "835185",
+            "companyname": "贝特瑞",
+            "productType": "10",
+            "publishdate": "2024-02-08",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "873690",
+            "companyname": "捷众科技",
+            "productType": "10",
+            "publishdate": "2024-02-08",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          }
+        ],
+        "firstPage": true,
+        "lastPage": false,
+        "number": 0,
+        "numberOfElements": 20,
+        "size": 20,
+        "sort": null,
+        "totalElements": 334,
+        "totalPages": 17
+      }
+    ],
+    [
+      {
+        "typecode": "0101",
+        "num": 32,
+        "typename": "上市/挂牌"
+      },
+      {
+        "typecode": "0200",
+        "num": 37,
+        "typename": "增发上市"
+      },
+      {
+        "typecode": "0400",
+        "num": 249,
+        "typename": "除权除息"
+      },
+      {
+        "typecode": "0600",
+        "num": 2,
+        "typename": "停牌"
+      },
+      {
+        "typecode": "0700",
+        "num": 2,
+        "typename": "复牌"
+      },
+      {
+        "typecode": "1101",
+        "num": 3,
+        "typename": "退市/摘牌"
+      },
+      {
+        "typecode": "9001",
+        "num": 9,
+        "typename": "盘中临停"
+      }
+    ],
+    "2024-01-01",
+    "2024-12-31"
+  ]
+}

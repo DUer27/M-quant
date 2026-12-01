@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "liveApplication": true,
+  "comparedRows": 3,
+  "chartValuesMatchApi": true,
+  "all20NumericMetrics": true,
+  "tradeCharts": true,
+  "mobileNoOverflow": true,
+  "errors": [],
+  "newRuns": []
+}

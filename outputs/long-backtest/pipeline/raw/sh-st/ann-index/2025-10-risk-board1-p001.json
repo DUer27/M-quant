@@ -1,0 +1,591 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2025-10-01",
+    "END_DATE": "2025-10-31",
+    "SECURITY_CODE": "",
+    "TITLE": "风险警示",
+    "BULLETIN_TYPE": "",
+    "stockType": "1"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T10:00:55.148811+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2025-10-31\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2025-10-01\",\"TITLE\":\"风险警示\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6522712593374585\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600107\",\"SECURITY_NAME\":\"ST尔雅\",\"SSEDATE\":\"2025-10-31\",\"TITLE\":\"关于公司股票被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-31\\/600107_20251031_9CEZ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6722712593167926\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600365\",\"SECURITY_NAME\":\"ST通葡\",\"SSEDATE\":\"2025-10-31\",\"TITLE\":\"通化葡萄酒股份有限公司关于股票被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-31\\/600365_20251031_EO29.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6622712593300903\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600525\",\"SECURITY_NAME\":\"ST长园\",\"SSEDATE\":\"2025-10-31\",\"TITLE\":\"关于公司股票被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-31\\/600525_20251031_A5M4.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6722712593170348\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603828\",\"SECURITY_NAME\":\"ST柯利达\",\"SSEDATE\":\"2025-10-31\",\"TITLE\":\"柯利达关于公司股票触及其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-31\\/603828_20251031_0RGP.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6722712593162224\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603843\",\"SECURITY_NAME\":\"*ST正平\",\"SSEDATE\":\"2025-10-31\",\"TITLE\":\"正平股份关于公司股票被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-31\\/603843_20251031_GHL0.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6622712593287400\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"605199\",\"SECURITY_NAME\":\"ST葫芦娃\",\"SSEDATE\":\"2025-10-31\",\"TITLE\":\"海南葫芦娃药业集团股份有限公司关于公司股票被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-31\\/605199_20251031_O9XI.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6522712593245911\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603559\",\"SECURITY_NAME\":\"ST通脉\",\"SSEDATE\":\"2025-10-30\",\"TITLE\":\"中通国脉通信股份有限公司关于公司股票继续被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-30\\/603559_20251030_U3WI.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6722712593032760\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603595\",\"SECURITY_NAME\":\"东尼电子\",\"SSEDATE\":\"2025-10-30\",\"TITLE\":\"东尼电子关于实施其他风险警示暨停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-30\\/603595_20251030_U1DE.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6522712593139111\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603377\",\"SECURITY_NAME\":\"ST东时\",\"SSEDATE\":\"2025-10-29\",\"TITLE\":\"关于公司股票被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-29\\/603377_20251029_WMZD.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6622712592915208\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600603\",\"SECURITY_NAME\":\"ST广物\",\"SSEDATE\":\"2025-10-28\",\"TITLE\":\"广汇物流股份有限公司关于撤销股票其他风险警示暨停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-28\\/600603_20251028_GHHJ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6622712592651432\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600360\",\"SECURITY_NAME\":\"*ST华微\",\"SSEDATE\":\"2025-10-21\",\"TITLE\":\"关于公司股票被实施退市风险警示及其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-21\\/600360_20251021_FBQX.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6622712592604319\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600735\",\"SECURITY_NAME\":\"ST新华锦\",\"SSEDATE\":\"2025-10-18\",\"TITLE\":\"新华锦关于资金占用责令改正进展暨可能被实施退市风险警示的风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-18\\/600735_20251018_2E0V.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6622712592384976\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600603\",\"SECURITY_NAME\":\"ST广物\",\"SSEDATE\":\"2025-10-14\",\"TITLE\":\"广汇物流股份有限公司关于申请撤销公司股票其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-14\\/600603_20251014_RHZE.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他重大事项\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6522712592438522\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603388\",\"SECURITY_NAME\":\"*ST元成\",\"SSEDATE\":\"2025-10-11\",\"TITLE\":\"元成环境股份有限公司关于叠加实施退市风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-11\\/603388_20251011_MFJH.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6722712592214041\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603398\",\"SECURITY_NAME\":\"*ST沐邦\",\"SSEDATE\":\"2025-10-11\",\"TITLE\":\"关于公司股票被实施退市风险警示及其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-11\\/603398_20251011_ZCU6.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6622712592262881\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600289\",\"SECURITY_NAME\":\"ST信通\",\"SSEDATE\":\"2025-10-10\",\"TITLE\":\"亿阳信通关于公司股票继续被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-10\\/600289_20251010_HHMQ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6622712592270060\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600831\",\"SECURITY_NAME\":\"ST广网\",\"SSEDATE\":\"2025-10-10\",\"TITLE\":\"关于申请撤销公司股票其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-10\\/600831_20251010_7RQV.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6522712592288082\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603377\",\"SECURITY_NAME\":\"ST东时\",\"SSEDATE\":\"2025-10-01\",\"TITLE\":\"关于公司股票被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-01\\/603377_20251001_K1T2.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6622712592208341\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603843\",\"SECURITY_NAME\":\"*ST正平\",\"SSEDATE\":\"2025-10-01\",\"TITLE\":\"正平股份关于公司股票被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-01\\/603843_20251001_G7I5.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":19},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6522712593374585\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600107\",\"SECURITY_NAME\":\"ST尔雅\",\"SSEDATE\":\"2025-10-31\",\"TITLE\":\"关于公司股票被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-31\\/600107_20251031_9CEZ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6722712593167926\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600365\",\"SECURITY_NAME\":\"ST通葡\",\"SSEDATE\":\"2025-10-31\",\"TITLE\":\"通化葡萄酒股份有限公司关于股票被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-31\\/600365_20251031_EO29.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6622712593300903\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600525\",\"SECURITY_NAME\":\"ST长园\",\"SSEDATE\":\"2025-10-31\",\"TITLE\":\"关于公司股票被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-31\\/600525_20251031_A5M4.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6722712593170348\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603828\",\"SECURITY_NAME\":\"ST柯利达\",\"SSEDATE\":\"2025-10-31\",\"TITLE\":\"柯利达关于公司股票触及其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-31\\/603828_20251031_0RGP.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6722712593162224\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603843\",\"SECURITY_NAME\":\"*ST正平\",\"SSEDATE\":\"2025-10-31\",\"TITLE\":\"正平股份关于公司股票被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-31\\/603843_20251031_GHL0.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6622712593287400\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"605199\",\"SECURITY_NAME\":\"ST葫芦娃\",\"SSEDATE\":\"2025-10-31\",\"TITLE\":\"海南葫芦娃药业集团股份有限公司关于公司股票被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-31\\/605199_20251031_O9XI.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6522712593245911\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603559\",\"SECURITY_NAME\":\"ST通脉\",\"SSEDATE\":\"2025-10-30\",\"TITLE\":\"中通国脉通信股份有限公司关于公司股票继续被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-30\\/603559_20251030_U3WI.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6722712593032760\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603595\",\"SECURITY_NAME\":\"东尼电子\",\"SSEDATE\":\"2025-10-30\",\"TITLE\":\"东尼电子关于实施其他风险警示暨停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-30\\/603595_20251030_U1DE.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6522712593139111\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603377\",\"SECURITY_NAME\":\"ST东时\",\"SSEDATE\":\"2025-10-29\",\"TITLE\":\"关于公司股票被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-29\\/603377_20251029_WMZD.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6622712592915208\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600603\",\"SECURITY_NAME\":\"ST广物\",\"SSEDATE\":\"2025-10-28\",\"TITLE\":\"广汇物流股份有限公司关于撤销股票其他风险警示暨停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-28\\/600603_20251028_GHHJ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6622712592651432\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600360\",\"SECURITY_NAME\":\"*ST华微\",\"SSEDATE\":\"2025-10-21\",\"TITLE\":\"关于公司股票被实施退市风险警示及其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-21\\/600360_20251021_FBQX.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6622712592604319\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600735\",\"SECURITY_NAME\":\"ST新华锦\",\"SSEDATE\":\"2025-10-18\",\"TITLE\":\"新华锦关于资金占用责令改正进展暨可能被实施退市风险警示的风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-18\\/600735_20251018_2E0V.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6622712592384976\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600603\",\"SECURITY_NAME\":\"ST广物\",\"SSEDATE\":\"2025-10-14\",\"TITLE\":\"广汇物流股份有限公司关于申请撤销公司股票其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-14\\/600603_20251014_RHZE.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他重大事项\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6522712592438522\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603388\",\"SECURITY_NAME\":\"*ST元成\",\"SSEDATE\":\"2025-10-11\",\"TITLE\":\"元成环境股份有限公司关于叠加实施退市风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-11\\/603388_20251011_MFJH.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6722712592214041\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603398\",\"SECURITY_NAME\":\"*ST沐邦\",\"SSEDATE\":\"2025-10-11\",\"TITLE\":\"关于公司股票被实施退市风险警示及其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-11\\/603398_20251011_ZCU6.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6622712592262881\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600289\",\"SECURITY_NAME\":\"ST信通\",\"SSEDATE\":\"2025-10-10\",\"TITLE\":\"亿阳信通关于公司股票继续被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-10\\/600289_20251010_HHMQ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6622712592270060\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600831\",\"SECURITY_NAME\":\"ST广网\",\"SSEDATE\":\"2025-10-10\",\"TITLE\":\"关于申请撤销公司股票其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-10\\/600831_20251010_7RQV.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6522712592288082\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603377\",\"SECURITY_NAME\":\"ST东时\",\"SSEDATE\":\"2025-10-01\",\"TITLE\":\"关于公司股票被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-01\\/603377_20251001_K1T2.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6622712592208341\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603843\",\"SECURITY_NAME\":\"*ST正平\",\"SSEDATE\":\"2025-10-01\",\"TITLE\":\"正平股份关于公司股票被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-01\\/603843_20251001_G7I5.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"1\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2025-10-31",
+    "SECURITY_CODE": "",
+    "START_DATE": "2025-10-01",
+    "TITLE": "风险警示",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "6522712593374585",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600107",
+            "SECURITY_NAME": "ST尔雅",
+            "SSEDATE": "2025-10-31",
+            "TITLE": "关于公司股票被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-31/600107_20251031_9CEZ.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "6722712593167926",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600365",
+            "SECURITY_NAME": "ST通葡",
+            "SSEDATE": "2025-10-31",
+            "TITLE": "通化葡萄酒股份有限公司关于股票被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-31/600365_20251031_EO29.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "6622712593300903",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600525",
+            "SECURITY_NAME": "ST长园",
+            "SSEDATE": "2025-10-31",
+            "TITLE": "关于公司股票被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-31/600525_20251031_A5M4.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "6722712593170348",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603828",
+            "SECURITY_NAME": "ST柯利达",
+            "SSEDATE": "2025-10-31",
+            "TITLE": "柯利达关于公司股票触及其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-31/603828_20251031_0RGP.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "6722712593162224",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603843",
+            "SECURITY_NAME": "*ST正平",
+            "SSEDATE": "2025-10-31",
+            "TITLE": "正平股份关于公司股票被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-31/603843_20251031_GHL0.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "6622712593287400",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "605199",
+            "SECURITY_NAME": "ST葫芦娃",
+            "SSEDATE": "2025-10-31",
+            "TITLE": "海南葫芦娃药业集团股份有限公司关于公司股票被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-31/605199_20251031_O9XI.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "6522712593245911",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603559",
+            "SECURITY_NAME": "ST通脉",
+            "SSEDATE": "2025-10-30",
+            "TITLE": "中通国脉通信股份有限公司关于公司股票继续被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-30/603559_20251030_U3WI.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "6722712593032760",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603595",
+            "SECURITY_NAME": "东尼电子",
+            "SSEDATE": "2025-10-30",
+            "TITLE": "东尼电子关于实施其他风险警示暨停牌的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-30/603595_20251030_U1DE.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "6522712593139111",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603377",
+            "SECURITY_NAME": "ST东时",
+            "SSEDATE": "2025-10-29",
+            "TITLE": "关于公司股票被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-29/603377_20251029_WMZD.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "6622712592915208",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600603",
+            "SECURITY_NAME": "ST广物",
+            "SSEDATE": "2025-10-28",
+            "TITLE": "广汇物流股份有限公司关于撤销股票其他风险警示暨停牌的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-28/600603_20251028_GHHJ.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "6622712592651432",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600360",
+            "SECURITY_NAME": "*ST华微",
+            "SSEDATE": "2025-10-21",
+            "TITLE": "关于公司股票被实施退市风险警示及其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-21/600360_20251021_FBQX.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "6622712592604319",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600735",
+            "SECURITY_NAME": "ST新华锦",
+            "SSEDATE": "2025-10-18",
+            "TITLE": "新华锦关于资金占用责令改正进展暨可能被实施退市风险警示的风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-18/600735_20251018_2E0V.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "6622712592384976",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600603",
+            "SECURITY_NAME": "ST广物",
+            "SSEDATE": "2025-10-14",
+            "TITLE": "广汇物流股份有限公司关于申请撤销公司股票其他风险警示的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-14/600603_20251014_RHZE.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "其他重大事项",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "6522712592438522",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603388",
+            "SECURITY_NAME": "*ST元成",
+            "SSEDATE": "2025-10-11",
+            "TITLE": "元成环境股份有限公司关于叠加实施退市风险警示的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-11/603388_20251011_MFJH.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "6722712592214041",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603398",
+            "SECURITY_NAME": "*ST沐邦",
+            "SSEDATE": "2025-10-11",
+            "TITLE": "关于公司股票被实施退市风险警示及其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-11/603398_20251011_ZCU6.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "6622712592262881",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600289",
+            "SECURITY_NAME": "ST信通",
+            "SSEDATE": "2025-10-10",
+            "TITLE": "亿阳信通关于公司股票继续被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-10/600289_20251010_HHMQ.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "6622712592270060",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600831",
+            "SECURITY_NAME": "ST广网",
+            "SSEDATE": "2025-10-10",
+            "TITLE": "关于申请撤销公司股票其他风险警示的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-10/600831_20251010_7RQV.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "6522712592288082",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603377",
+            "SECURITY_NAME": "ST东时",
+            "SSEDATE": "2025-10-01",
+            "TITLE": "关于公司股票被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-01/603377_20251001_K1T2.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "6622712592208341",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603843",
+            "SECURITY_NAME": "*ST正平",
+            "SSEDATE": "2025-10-01",
+            "TITLE": "正平股份关于公司股票被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-01/603843_20251001_G7I5.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 19
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "6522712593374585",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600107",
+          "SECURITY_NAME": "ST尔雅",
+          "SSEDATE": "2025-10-31",
+          "TITLE": "关于公司股票被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-31/600107_20251031_9CEZ.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "6722712593167926",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600365",
+          "SECURITY_NAME": "ST通葡",
+          "SSEDATE": "2025-10-31",
+          "TITLE": "通化葡萄酒股份有限公司关于股票被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-31/600365_20251031_EO29.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "6622712593300903",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600525",
+          "SECURITY_NAME": "ST长园",
+          "SSEDATE": "2025-10-31",
+          "TITLE": "关于公司股票被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-31/600525_20251031_A5M4.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "6722712593170348",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603828",
+          "SECURITY_NAME": "ST柯利达",
+          "SSEDATE": "2025-10-31",
+          "TITLE": "柯利达关于公司股票触及其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-31/603828_20251031_0RGP.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "6722712593162224",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603843",
+          "SECURITY_NAME": "*ST正平",
+          "SSEDATE": "2025-10-31",
+          "TITLE": "正平股份关于公司股票被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-31/603843_20251031_GHL0.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "6622712593287400",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "605199",
+          "SECURITY_NAME": "ST葫芦娃",
+          "SSEDATE": "2025-10-31",
+          "TITLE": "海南葫芦娃药业集团股份有限公司关于公司股票被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-31/605199_20251031_O9XI.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "6522712593245911",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603559",
+          "SECURITY_NAME": "ST通脉",
+          "SSEDATE": "2025-10-30",
+          "TITLE": "中通国脉通信股份有限公司关于公司股票继续被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-30/603559_20251030_U3WI.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "6722712593032760",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603595",
+          "SECURITY_NAME": "东尼电子",
+          "SSEDATE": "2025-10-30",
+          "TITLE": "东尼电子关于实施其他风险警示暨停牌的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-30/603595_20251030_U1DE.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "6522712593139111",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603377",
+          "SECURITY_NAME": "ST东时",
+          "SSEDATE": "2025-10-29",
+          "TITLE": "关于公司股票被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-29/603377_20251029_WMZD.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "6622712592915208",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600603",
+          "SECURITY_NAME": "ST广物",
+          "SSEDATE": "2025-10-28",
+          "TITLE": "广汇物流股份有限公司关于撤销股票其他风险警示暨停牌的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-28/600603_20251028_GHHJ.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "6622712592651432",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600360",
+          "SECURITY_NAME": "*ST华微",
+          "SSEDATE": "2025-10-21",
+          "TITLE": "关于公司股票被实施退市风险警示及其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-21/600360_20251021_FBQX.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "6622712592604319",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600735",
+          "SECURITY_NAME": "ST新华锦",
+          "SSEDATE": "2025-10-18",
+          "TITLE": "新华锦关于资金占用责令改正进展暨可能被实施退市风险警示的风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-18/600735_20251018_2E0V.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "6622712592384976",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600603",
+          "SECURITY_NAME": "ST广物",
+          "SSEDATE": "2025-10-14",
+          "TITLE": "广汇物流股份有限公司关于申请撤销公司股票其他风险警示的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-14/600603_20251014_RHZE.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "其他重大事项",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "6522712592438522",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603388",
+          "SECURITY_NAME": "*ST元成",
+          "SSEDATE": "2025-10-11",
+          "TITLE": "元成环境股份有限公司关于叠加实施退市风险警示的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-11/603388_20251011_MFJH.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "6722712592214041",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603398",
+          "SECURITY_NAME": "*ST沐邦",
+          "SSEDATE": "2025-10-11",
+          "TITLE": "关于公司股票被实施退市风险警示及其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-11/603398_20251011_ZCU6.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "6622712592262881",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600289",
+          "SECURITY_NAME": "ST信通",
+          "SSEDATE": "2025-10-10",
+          "TITLE": "亿阳信通关于公司股票继续被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-10/600289_20251010_HHMQ.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "6622712592270060",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600831",
+          "SECURITY_NAME": "ST广网",
+          "SSEDATE": "2025-10-10",
+          "TITLE": "关于申请撤销公司股票其他风险警示的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-10/600831_20251010_7RQV.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "6522712592288082",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603377",
+          "SECURITY_NAME": "ST东时",
+          "SSEDATE": "2025-10-01",
+          "TITLE": "关于公司股票被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-01/603377_20251001_K1T2.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "6622712592208341",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603843",
+          "SECURITY_NAME": "*ST正平",
+          "SSEDATE": "2025-10-01",
+          "TITLE": "正平股份关于公司股票被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-01/603843_20251001_G7I5.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "1"
+  }
+}

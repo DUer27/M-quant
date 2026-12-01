@@ -1,0 +1,271 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2023-04-01",
+    "END_DATE": "2023-04-30",
+    "SECURITY_CODE": "",
+    "TITLE": "风险警示",
+    "BULLETIN_TYPE": "",
+    "stockType": "2"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T09:57:20.292881+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2023-04-30\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2023-04-01\",\"TITLE\":\"风险警示\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440615026844\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688500\",\"SECURITY_NAME\":\"慧辰股份\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"关于实施退市风险警示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/688500_20230429_MZM6.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440618677315\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688272\",\"SECURITY_NAME\":\"富吉瑞\",\"SSEDATE\":\"2023-04-26\",\"TITLE\":\"关于公司股票实施退市风险警示暨停牌公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-26\\/688272_20230426_6SRA.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448379534626113\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688272\",\"SECURITY_NAME\":\"富吉瑞\",\"SSEDATE\":\"2023-04-22\",\"TITLE\":\"关于公司股票可能被实施退市风险警示的第三次提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-22\\/688272_20230422_YHYJ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"规范运作\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248318443157842\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688272\",\"SECURITY_NAME\":\"富吉瑞\",\"SSEDATE\":\"2023-04-15\",\"TITLE\":\"关于上海证券交易所问询函的回复公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-15\\/688272_20230415_RSCP.pdf\"},{\"BULLETIN_TYPE_DESC\":\"规范运作\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248318443157842\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"688272\",\"SECURITY_NAME\":\"富吉瑞\",\"SSEDATE\":\"2023-04-15\",\"TITLE\":\"独立董事关于上海证券交易所问询函相关事项的独立意见\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-15\\/688272_20230415_0CLX.pdf\"},{\"BULLETIN_TYPE_DESC\":\"规范运作\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248318443157842\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"688272\",\"SECURITY_NAME\":\"富吉瑞\",\"SSEDATE\":\"2023-04-15\",\"TITLE\":\"华英证券有限责任公司关于北京富吉瑞光电科技股份有限公司股票可能被实施退市风险警示事项的问询函回复的核查意见\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-15\\/688272_20230415_0D2D.pdf\"},{\"BULLETIN_TYPE_DESC\":\"规范运作\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248318443157842\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"688272\",\"SECURITY_NAME\":\"富吉瑞\",\"SSEDATE\":\"2023-04-15\",\"TITLE\":\"容诚会计师事务所(特殊普通合伙)关于北京富吉瑞光电科技股份有限公司股票可能被实施退市风险警示事项的问询函涉及问题的说明\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-15\\/688272_20230415_UKJA.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248318443182400\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688272\",\"SECURITY_NAME\":\"富吉瑞\",\"SSEDATE\":\"2023-04-15\",\"TITLE\":\"关于公司股票可能被实施退市风险警示的第二次提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-15\\/688272_20230415_3VA1.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":5},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440615026844\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688500\",\"SECURITY_NAME\":\"慧辰股份\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"关于实施退市风险警示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/688500_20230429_MZM6.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440618677315\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688272\",\"SECURITY_NAME\":\"富吉瑞\",\"SSEDATE\":\"2023-04-26\",\"TITLE\":\"关于公司股票实施退市风险警示暨停牌公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-26\\/688272_20230426_6SRA.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448379534626113\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688272\",\"SECURITY_NAME\":\"富吉瑞\",\"SSEDATE\":\"2023-04-22\",\"TITLE\":\"关于公司股票可能被实施退市风险警示的第三次提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-22\\/688272_20230422_YHYJ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"规范运作\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248318443157842\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688272\",\"SECURITY_NAME\":\"富吉瑞\",\"SSEDATE\":\"2023-04-15\",\"TITLE\":\"关于上海证券交易所问询函的回复公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-15\\/688272_20230415_RSCP.pdf\"},{\"BULLETIN_TYPE_DESC\":\"规范运作\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248318443157842\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"688272\",\"SECURITY_NAME\":\"富吉瑞\",\"SSEDATE\":\"2023-04-15\",\"TITLE\":\"独立董事关于上海证券交易所问询函相关事项的独立意见\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-15\\/688272_20230415_0CLX.pdf\"},{\"BULLETIN_TYPE_DESC\":\"规范运作\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248318443157842\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"688272\",\"SECURITY_NAME\":\"富吉瑞\",\"SSEDATE\":\"2023-04-15\",\"TITLE\":\"华英证券有限责任公司关于北京富吉瑞光电科技股份有限公司股票可能被实施退市风险警示事项的问询函回复的核查意见\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-15\\/688272_20230415_0D2D.pdf\"},{\"BULLETIN_TYPE_DESC\":\"规范运作\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248318443157842\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"688272\",\"SECURITY_NAME\":\"富吉瑞\",\"SSEDATE\":\"2023-04-15\",\"TITLE\":\"容诚会计师事务所(特殊普通合伙)关于北京富吉瑞光电科技股份有限公司股票可能被实施退市风险警示事项的问询函涉及问题的说明\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-15\\/688272_20230415_UKJA.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248318443182400\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688272\",\"SECURITY_NAME\":\"富吉瑞\",\"SSEDATE\":\"2023-04-15\",\"TITLE\":\"关于公司股票可能被实施退市风险警示的第二次提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-15\\/688272_20230415_3VA1.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"2\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2023-04-30",
+    "SECURITY_CODE": "",
+    "START_DATE": "2023-04-01",
+    "TITLE": "风险警示",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440615026844",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688500",
+            "SECURITY_NAME": "慧辰股份",
+            "SSEDATE": "2023-04-29",
+            "TITLE": "关于实施退市风险警示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/688500_20230429_MZM6.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448440618677315",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688272",
+            "SECURITY_NAME": "富吉瑞",
+            "SSEDATE": "2023-04-26",
+            "TITLE": "关于公司股票实施退市风险警示暨停牌公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-26/688272_20230426_6SRA.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448379534626113",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688272",
+            "SECURITY_NAME": "富吉瑞",
+            "SSEDATE": "2023-04-22",
+            "TITLE": "关于公司股票可能被实施退市风险警示的第三次提示性公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-22/688272_20230422_YHYJ.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "规范运作",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248318443157842",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688272",
+            "SECURITY_NAME": "富吉瑞",
+            "SSEDATE": "2023-04-15",
+            "TITLE": "关于上海证券交易所问询函的回复公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-15/688272_20230415_RSCP.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "规范运作",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248318443157842",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "688272",
+            "SECURITY_NAME": "富吉瑞",
+            "SSEDATE": "2023-04-15",
+            "TITLE": "独立董事关于上海证券交易所问询函相关事项的独立意见",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-15/688272_20230415_0CLX.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "规范运作",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248318443157842",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "688272",
+            "SECURITY_NAME": "富吉瑞",
+            "SSEDATE": "2023-04-15",
+            "TITLE": "华英证券有限责任公司关于北京富吉瑞光电科技股份有限公司股票可能被实施退市风险警示事项的问询函回复的核查意见",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-15/688272_20230415_0D2D.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "规范运作",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248318443157842",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "688272",
+            "SECURITY_NAME": "富吉瑞",
+            "SSEDATE": "2023-04-15",
+            "TITLE": "容诚会计师事务所(特殊普通合伙)关于北京富吉瑞光电科技股份有限公司股票可能被实施退市风险警示事项的问询函涉及问题的说明",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-15/688272_20230415_UKJA.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248318443182400",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688272",
+            "SECURITY_NAME": "富吉瑞",
+            "SSEDATE": "2023-04-15",
+            "TITLE": "关于公司股票可能被实施退市风险警示的第二次提示性公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-15/688272_20230415_3VA1.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 5
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440615026844",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688500",
+          "SECURITY_NAME": "慧辰股份",
+          "SSEDATE": "2023-04-29",
+          "TITLE": "关于实施退市风险警示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/688500_20230429_MZM6.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448440618677315",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688272",
+          "SECURITY_NAME": "富吉瑞",
+          "SSEDATE": "2023-04-26",
+          "TITLE": "关于公司股票实施退市风险警示暨停牌公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-26/688272_20230426_6SRA.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448379534626113",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688272",
+          "SECURITY_NAME": "富吉瑞",
+          "SSEDATE": "2023-04-22",
+          "TITLE": "关于公司股票可能被实施退市风险警示的第三次提示性公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-22/688272_20230422_YHYJ.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "规范运作",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248318443157842",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688272",
+          "SECURITY_NAME": "富吉瑞",
+          "SSEDATE": "2023-04-15",
+          "TITLE": "关于上海证券交易所问询函的回复公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-15/688272_20230415_RSCP.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "规范运作",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248318443157842",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "688272",
+          "SECURITY_NAME": "富吉瑞",
+          "SSEDATE": "2023-04-15",
+          "TITLE": "独立董事关于上海证券交易所问询函相关事项的独立意见",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-15/688272_20230415_0CLX.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "规范运作",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248318443157842",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "688272",
+          "SECURITY_NAME": "富吉瑞",
+          "SSEDATE": "2023-04-15",
+          "TITLE": "华英证券有限责任公司关于北京富吉瑞光电科技股份有限公司股票可能被实施退市风险警示事项的问询函回复的核查意见",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-15/688272_20230415_0D2D.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "规范运作",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248318443157842",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "688272",
+          "SECURITY_NAME": "富吉瑞",
+          "SSEDATE": "2023-04-15",
+          "TITLE": "容诚会计师事务所(特殊普通合伙)关于北京富吉瑞光电科技股份有限公司股票可能被实施退市风险警示事项的问询函涉及问题的说明",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-15/688272_20230415_UKJA.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248318443182400",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688272",
+          "SECURITY_NAME": "富吉瑞",
+          "SSEDATE": "2023-04-15",
+          "TITLE": "关于公司股票可能被实施退市风险警示的第二次提示性公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-15/688272_20230415_3VA1.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "2"
+  }
+}

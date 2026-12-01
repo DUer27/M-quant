@@ -20,6 +20,10 @@ export const DEFAULT_BACKTEST_CONFIG = deepFreeze({
   },
   benchmark: { id: '000300.XSHG', returnType: 'price' },
   account: { initialCash: 1_000_000, currency: 'CNY', externalCashFlows: false },
+  corporateActions: {
+    taxModel: 'fixed_rate_assumption', cashTaxRate: 0,
+    fractionalSharePolicy: 'block', unknownActionPolicy: 'block',
+  },
   portfolio: {
     selectionCount: 30, maxHoldings: 30, targetExposure: 1,
     maxSingleWeight: 0.1, rebalanceEveryTradingDays: 5,

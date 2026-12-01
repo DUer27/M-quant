@@ -1,0 +1,283 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2023-05-01",
+    "END_DATE": "2023-05-31",
+    "SECURITY_CODE": "",
+    "TITLE": "简称",
+    "BULLETIN_TYPE": "",
+    "stockType": "1"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T09:57:28.694811+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2023-05-31\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2023-05-01\",\"TITLE\":\"简称\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448746042173203\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600227\",\"SECURITY_NAME\":\"圣济堂\",\"SSEDATE\":\"2023-05-30\",\"TITLE\":\"贵州赤天化股份有限公司变更证券简称公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-30\\/600227_20230530_YEPR.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448684957555552\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"601868\",\"SECURITY_NAME\":\"中国能建\",\"SSEDATE\":\"2023-05-24\",\"TITLE\":\"中国能源建设股份有限公司关于所属企业变更公司名称和证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-24\\/601868_20230524_62XR.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248623867181433\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600155\",\"SECURITY_NAME\":\"华创阳安\",\"SSEDATE\":\"2023-05-22\",\"TITLE\":\"华创云信数字技术股份有限公司关于完成工商变更登记并换发营业执照暨变更公司证券简称的实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-22\\/600155_20230522_5IHQ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448623872576090\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600223\",\"SECURITY_NAME\":\"鲁商发展\",\"SSEDATE\":\"2023-05-16\",\"TITLE\":\"鲁商福瑞达医药股份有限公司证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-16\\/600223_20230516_S1PB.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248562782397577\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600861\",\"SECURITY_NAME\":\"北京城乡\",\"SSEDATE\":\"2023-05-16\",\"TITLE\":\"北京城乡公司证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-16\\/600861_20230516_LT0C.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248562781768473\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600861\",\"SECURITY_NAME\":\"北京城乡\",\"SSEDATE\":\"2023-05-11\",\"TITLE\":\"北京城乡关于拟变更公司证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-11\\/600861_20230511_I24P.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248562781913900\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600223\",\"SECURITY_NAME\":\"鲁商发展\",\"SSEDATE\":\"2023-05-10\",\"TITLE\":\" 鲁商福瑞达医药股份有限公司关于董事会审议变更证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-10\\/600223_20230510_STRS.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248562781870771\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600301\",\"SECURITY_NAME\":\"南化股份\",\"SSEDATE\":\"2023-05-10\",\"TITLE\":\"南宁化工股份有限公司关于变更公司名称及证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-10\\/600301_20230510_FKHI.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":8},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448746042173203\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600227\",\"SECURITY_NAME\":\"圣济堂\",\"SSEDATE\":\"2023-05-30\",\"TITLE\":\"贵州赤天化股份有限公司变更证券简称公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-30\\/600227_20230530_YEPR.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448684957555552\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"601868\",\"SECURITY_NAME\":\"中国能建\",\"SSEDATE\":\"2023-05-24\",\"TITLE\":\"中国能源建设股份有限公司关于所属企业变更公司名称和证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-24\\/601868_20230524_62XR.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248623867181433\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600155\",\"SECURITY_NAME\":\"华创阳安\",\"SSEDATE\":\"2023-05-22\",\"TITLE\":\"华创云信数字技术股份有限公司关于完成工商变更登记并换发营业执照暨变更公司证券简称的实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-22\\/600155_20230522_5IHQ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448623872576090\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600223\",\"SECURITY_NAME\":\"鲁商发展\",\"SSEDATE\":\"2023-05-16\",\"TITLE\":\"鲁商福瑞达医药股份有限公司证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-16\\/600223_20230516_S1PB.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248562782397577\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600861\",\"SECURITY_NAME\":\"北京城乡\",\"SSEDATE\":\"2023-05-16\",\"TITLE\":\"北京城乡公司证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-16\\/600861_20230516_LT0C.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248562781768473\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600861\",\"SECURITY_NAME\":\"北京城乡\",\"SSEDATE\":\"2023-05-11\",\"TITLE\":\"北京城乡关于拟变更公司证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-11\\/600861_20230511_I24P.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248562781913900\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600223\",\"SECURITY_NAME\":\"鲁商发展\",\"SSEDATE\":\"2023-05-10\",\"TITLE\":\" 鲁商福瑞达医药股份有限公司关于董事会审议变更证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-10\\/600223_20230510_STRS.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248562781870771\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600301\",\"SECURITY_NAME\":\"南化股份\",\"SSEDATE\":\"2023-05-10\",\"TITLE\":\"南宁化工股份有限公司关于变更公司名称及证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-10\\/600301_20230510_FKHI.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"1\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2023-05-31",
+    "SECURITY_CODE": "",
+    "START_DATE": "2023-05-01",
+    "TITLE": "简称",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "董事会和监事会",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448746042173203",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600227",
+            "SECURITY_NAME": "圣济堂",
+            "SSEDATE": "2023-05-30",
+            "TITLE": "贵州赤天化股份有限公司变更证券简称公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-30/600227_20230530_YEPR.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "其他",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448684957555552",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "601868",
+            "SECURITY_NAME": "中国能建",
+            "SSEDATE": "2023-05-24",
+            "TITLE": "中国能源建设股份有限公司关于所属企业变更公司名称和证券简称的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-24/601868_20230524_62XR.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248623867181433",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600155",
+            "SECURITY_NAME": "华创阳安",
+            "SSEDATE": "2023-05-22",
+            "TITLE": "华创云信数字技术股份有限公司关于完成工商变更登记并换发营业执照暨变更公司证券简称的实施公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-22/600155_20230522_5IHQ.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448623872576090",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600223",
+            "SECURITY_NAME": "鲁商发展",
+            "SSEDATE": "2023-05-16",
+            "TITLE": "鲁商福瑞达医药股份有限公司证券简称变更实施公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-16/600223_20230516_S1PB.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248562782397577",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600861",
+            "SECURITY_NAME": "北京城乡",
+            "SSEDATE": "2023-05-16",
+            "TITLE": "北京城乡公司证券简称变更实施公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-16/600861_20230516_LT0C.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "董事会和监事会",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248562781768473",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600861",
+            "SECURITY_NAME": "北京城乡",
+            "SSEDATE": "2023-05-11",
+            "TITLE": "北京城乡关于拟变更公司证券简称的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-11/600861_20230511_I24P.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "董事会和监事会",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248562781913900",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600223",
+            "SECURITY_NAME": "鲁商发展",
+            "SSEDATE": "2023-05-10",
+            "TITLE": " 鲁商福瑞达医药股份有限公司关于董事会审议变更证券简称的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-10/600223_20230510_STRS.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "董事会和监事会",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248562781870771",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600301",
+            "SECURITY_NAME": "南化股份",
+            "SSEDATE": "2023-05-10",
+            "TITLE": "南宁化工股份有限公司关于变更公司名称及证券简称的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-10/600301_20230510_FKHI.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 8
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "董事会和监事会",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448746042173203",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600227",
+          "SECURITY_NAME": "圣济堂",
+          "SSEDATE": "2023-05-30",
+          "TITLE": "贵州赤天化股份有限公司变更证券简称公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-30/600227_20230530_YEPR.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "其他",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448684957555552",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "601868",
+          "SECURITY_NAME": "中国能建",
+          "SSEDATE": "2023-05-24",
+          "TITLE": "中国能源建设股份有限公司关于所属企业变更公司名称和证券简称的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-24/601868_20230524_62XR.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248623867181433",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600155",
+          "SECURITY_NAME": "华创阳安",
+          "SSEDATE": "2023-05-22",
+          "TITLE": "华创云信数字技术股份有限公司关于完成工商变更登记并换发营业执照暨变更公司证券简称的实施公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-22/600155_20230522_5IHQ.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448623872576090",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600223",
+          "SECURITY_NAME": "鲁商发展",
+          "SSEDATE": "2023-05-16",
+          "TITLE": "鲁商福瑞达医药股份有限公司证券简称变更实施公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-16/600223_20230516_S1PB.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248562782397577",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600861",
+          "SECURITY_NAME": "北京城乡",
+          "SSEDATE": "2023-05-16",
+          "TITLE": "北京城乡公司证券简称变更实施公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-16/600861_20230516_LT0C.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "董事会和监事会",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248562781768473",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600861",
+          "SECURITY_NAME": "北京城乡",
+          "SSEDATE": "2023-05-11",
+          "TITLE": "北京城乡关于拟变更公司证券简称的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-11/600861_20230511_I24P.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "董事会和监事会",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248562781913900",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600223",
+          "SECURITY_NAME": "鲁商发展",
+          "SSEDATE": "2023-05-10",
+          "TITLE": " 鲁商福瑞达医药股份有限公司关于董事会审议变更证券简称的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-10/600223_20230510_STRS.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "董事会和监事会",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248562781870771",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600301",
+          "SECURITY_NAME": "南化股份",
+          "SSEDATE": "2023-05-10",
+          "TITLE": "南宁化工股份有限公司关于变更公司名称及证券简称的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-10/600301_20230510_FKHI.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "1"
+  }
+}

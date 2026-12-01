@@ -1,0 +1,199 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2025-11-01",
+    "END_DATE": "2025-11-30",
+    "SECURITY_CODE": "",
+    "TITLE": "简称",
+    "BULLETIN_TYPE": "",
+    "stockType": "2"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T10:01:05.951733+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2025-11-30\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2025-11-01\",\"TITLE\":\"简称\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6626337814449845\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688335\",\"SECURITY_NAME\":\"复洁环保\",\"SSEDATE\":\"2025-11-21\",\"TITLE\":\"公司证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-11-21\\/688335_20251121_KI9I.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6826337814268713\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688156\",\"SECURITY_NAME\":\"路德环境\",\"SSEDATE\":\"2025-11-13\",\"TITLE\":\"公司证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-11-13\\/688156_20251113_EVYQ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6626337814126467\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688335\",\"SECURITY_NAME\":\"复洁环保\",\"SSEDATE\":\"2025-11-13\",\"TITLE\":\"关于拟变更公司证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-11-13\\/688335_20251113_Q2VF.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6526337814195220\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688156\",\"SECURITY_NAME\":\"路德环境\",\"SSEDATE\":\"2025-11-06\",\"TITLE\":\"关于拟变更公司证券简称的提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-11-06\\/688156_20251106_SGSM.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6826337814032510\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688288\",\"SECURITY_NAME\":\"鸿泉物联\",\"SSEDATE\":\"2025-11-06\",\"TITLE\":\"鸿泉物联：公司证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-11-06\\/688288_20251106_JPND.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":5},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6626337814449845\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688335\",\"SECURITY_NAME\":\"复洁环保\",\"SSEDATE\":\"2025-11-21\",\"TITLE\":\"公司证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-11-21\\/688335_20251121_KI9I.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6826337814268713\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688156\",\"SECURITY_NAME\":\"路德环境\",\"SSEDATE\":\"2025-11-13\",\"TITLE\":\"公司证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-11-13\\/688156_20251113_EVYQ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6626337814126467\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688335\",\"SECURITY_NAME\":\"复洁环保\",\"SSEDATE\":\"2025-11-13\",\"TITLE\":\"关于拟变更公司证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-11-13\\/688335_20251113_Q2VF.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6526337814195220\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688156\",\"SECURITY_NAME\":\"路德环境\",\"SSEDATE\":\"2025-11-06\",\"TITLE\":\"关于拟变更公司证券简称的提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-11-06\\/688156_20251106_SGSM.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6826337814032510\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688288\",\"SECURITY_NAME\":\"鸿泉物联\",\"SSEDATE\":\"2025-11-06\",\"TITLE\":\"鸿泉物联：公司证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-11-06\\/688288_20251106_JPND.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"2\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2025-11-30",
+    "SECURITY_CODE": "",
+    "START_DATE": "2025-11-01",
+    "TITLE": "简称",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "6626337814449845",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688335",
+            "SECURITY_NAME": "复洁环保",
+            "SSEDATE": "2025-11-21",
+            "TITLE": "公司证券简称变更实施公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-11-21/688335_20251121_KI9I.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "6826337814268713",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688156",
+            "SECURITY_NAME": "路德环境",
+            "SSEDATE": "2025-11-13",
+            "TITLE": "公司证券简称变更实施公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-11-13/688156_20251113_EVYQ.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "董事会和监事会",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "6626337814126467",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688335",
+            "SECURITY_NAME": "复洁环保",
+            "SSEDATE": "2025-11-13",
+            "TITLE": "关于拟变更公司证券简称的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-11-13/688335_20251113_Q2VF.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "董事会和监事会",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "6526337814195220",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688156",
+            "SECURITY_NAME": "路德环境",
+            "SSEDATE": "2025-11-06",
+            "TITLE": "关于拟变更公司证券简称的提示性公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-11-06/688156_20251106_SGSM.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "6826337814032510",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688288",
+            "SECURITY_NAME": "鸿泉物联",
+            "SSEDATE": "2025-11-06",
+            "TITLE": "鸿泉物联：公司证券简称变更实施公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-11-06/688288_20251106_JPND.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 5
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "6626337814449845",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688335",
+          "SECURITY_NAME": "复洁环保",
+          "SSEDATE": "2025-11-21",
+          "TITLE": "公司证券简称变更实施公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-11-21/688335_20251121_KI9I.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "6826337814268713",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688156",
+          "SECURITY_NAME": "路德环境",
+          "SSEDATE": "2025-11-13",
+          "TITLE": "公司证券简称变更实施公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-11-13/688156_20251113_EVYQ.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "董事会和监事会",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "6626337814126467",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688335",
+          "SECURITY_NAME": "复洁环保",
+          "SSEDATE": "2025-11-13",
+          "TITLE": "关于拟变更公司证券简称的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-11-13/688335_20251113_Q2VF.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "董事会和监事会",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "6526337814195220",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688156",
+          "SECURITY_NAME": "路德环境",
+          "SSEDATE": "2025-11-06",
+          "TITLE": "关于拟变更公司证券简称的提示性公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-11-06/688156_20251106_SGSM.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "6826337814032510",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688288",
+          "SECURITY_NAME": "鸿泉物联",
+          "SSEDATE": "2025-11-06",
+          "TITLE": "鸿泉物联：公司证券简称变更实施公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-11-06/688288_20251106_JPND.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "2"
+  }
+}

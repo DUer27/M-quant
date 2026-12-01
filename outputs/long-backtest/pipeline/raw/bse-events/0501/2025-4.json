@@ -1,0 +1,306 @@
+{
+  "source": "https://www.bse.cn/tradingtipsController/tradingtipsExPage.do",
+  "parameters": {
+    "xxfcbj[]": "2",
+    "label[]": [
+      "0",
+      "2"
+    ],
+    "typecode": "0501",
+    "companycode": "",
+    "publishDate": "",
+    "startTime": "2025-01-01",
+    "endTime": "2025-12-31",
+    "page": "4",
+    "needPublishDate": "true",
+    "isInit": "0",
+    "sortfield": "publish_date",
+    "sorttype": "asc"
+  },
+  "retrievedAt": "2026-12-01T08:18:41.447816+00:00",
+  "data": [
+    [
+      {
+        "content": [
+          {
+            "comments": "每10股，送转4.000000股，派3.000000元",
+            "companycode": "832522",
+            "companyname": "DR纳科诺",
+            "productType": "10",
+            "publishdate": "2025-05-28",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派1.450000元",
+            "companycode": "833427",
+            "companyname": "XD华维设",
+            "productType": "10",
+            "publishdate": "2025-05-28",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转3.000000股，派2.000000元",
+            "companycode": "833533",
+            "companyname": "DR骏创科",
+            "productType": "10",
+            "publishdate": "2025-05-28",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转3.000000股，派3.000000元",
+            "companycode": "837023",
+            "companyname": "DR芭薇股",
+            "productType": "10",
+            "publishdate": "2025-05-28",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转4.600000股，派4.000000元",
+            "companycode": "870726",
+            "companyname": "DR鸿智科",
+            "productType": "10",
+            "publishdate": "2025-05-28",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派1.500000元",
+            "companycode": "872541",
+            "companyname": "XD铁大科",
+            "productType": "10",
+            "publishdate": "2025-05-28",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派15.000000元",
+            "companycode": "920029",
+            "companyname": "XD开发科",
+            "productType": "10",
+            "publishdate": "2025-05-28",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转4.000000股，派4.000000元",
+            "companycode": "430478",
+            "companyname": "DR峆一药",
+            "productType": "10",
+            "publishdate": "2025-05-29",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派1.748125元",
+            "companycode": "430685",
+            "companyname": "XD新芝生",
+            "productType": "10",
+            "publishdate": "2025-05-29",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派0.991477元",
+            "companycode": "832278",
+            "companyname": "XD鹿得医",
+            "productType": "10",
+            "publishdate": "2025-05-29",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派1.000000元",
+            "companycode": "832419",
+            "companyname": "XD路斯股",
+            "productType": "10",
+            "publishdate": "2025-05-29",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派3.000000元",
+            "companycode": "832491",
+            "companyname": "XD奥迪威",
+            "productType": "10",
+            "publishdate": "2025-05-29",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转5.000000股，派4.600000元",
+            "companycode": "832735",
+            "companyname": "DR德源药",
+            "productType": "10",
+            "publishdate": "2025-05-29",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派5.950000元",
+            "companycode": "834058",
+            "companyname": "XD华洋赛",
+            "productType": "10",
+            "publishdate": "2025-05-29",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派0.600000元",
+            "companycode": "837212",
+            "companyname": "XD智新电",
+            "productType": "10",
+            "publishdate": "2025-05-29",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派0.600000元",
+            "companycode": "838275",
+            "companyname": "XD驱动力",
+            "productType": "10",
+            "publishdate": "2025-05-29",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派5.000000元",
+            "companycode": "870357",
+            "companyname": "XD雅葆轩",
+            "productType": "10",
+            "publishdate": "2025-05-29",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派0.900000元",
+            "companycode": "873132",
+            "companyname": "XD泰鹏智",
+            "productType": "10",
+            "publishdate": "2025-05-29",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派4.000000元",
+            "companycode": "873690",
+            "companyname": "XD捷众科",
+            "productType": "10",
+            "publishdate": "2025-05-29",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派1.428492元",
+            "companycode": "430476",
+            "companyname": "XD海能技",
+            "productType": "10",
+            "publishdate": "2025-05-30",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          }
+        ],
+        "firstPage": false,
+        "lastPage": false,
+        "number": 4,
+        "numberOfElements": 20,
+        "size": 20,
+        "sort": null,
+        "totalElements": 360,
+        "totalPages": 18
+      }
+    ],
+    [
+      {
+        "typecode": "0101",
+        "num": 35,
+        "typename": "上市/挂牌"
+      },
+      {
+        "typecode": "0200",
+        "num": 35,
+        "typename": "增发上市"
+      },
+      {
+        "typecode": "0400",
+        "num": 256,
+        "typename": "除权除息"
+      },
+      {
+        "typecode": "0501",
+        "num": 2,
+        "typename": "风险警示"
+      },
+      {
+        "typecode": "0600",
+        "num": 12,
+        "typename": "停牌"
+      },
+      {
+        "typecode": "0700",
+        "num": 11,
+        "typename": "复牌"
+      },
+      {
+        "typecode": "1000",
+        "num": 4,
+        "typename": "简称变更"
+      },
+      {
+        "typecode": "1101",
+        "num": 1,
+        "typename": "退市/摘牌"
+      },
+      {
+        "typecode": "9001",
+        "num": 4,
+        "typename": "盘中临停"
+      }
+    ],
+    "2025-01-01",
+    "2025-12-31"
+  ]
+}

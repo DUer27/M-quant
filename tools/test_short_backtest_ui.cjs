@@ -14,6 +14,7 @@ const {chromium}=require(join(os.homedir(),'.cache/codex-runtimes/codex-primary-
     const directory=join(process.cwd(),'outputs/audits/short-backtest-20261129');fs.mkdirSync(directory,{recursive:true});
     await page.goto('http://127.0.0.1:5555/',{waitUntil:'domcontentloaded'});
     await page.locator('[data-view-target=data-backtest]').click();
+    await page.locator('.db-validation-example>summary').click();
     const root=page.locator('#short-backtest-panel'),field=name=>root.locator(`[data-sb=${name}]`);
     await field('run').waitFor({state:'visible'});
     await page.waitForFunction(()=>!document.querySelector('[data-sb=run]').disabled);
@@ -48,13 +49,13 @@ const {chromium}=require(join(os.homedir(),'.cache/codex-runtimes/codex-primary-
     console.log('正在验证刷新恢复',final);
     await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-view-target=data-backtest]').click();
     await page.waitForFunction(id=>document.querySelector('[data-sb=meta]').textContent.includes(id),final);
-    const formal=await(await page.request.get('http://127.0.0.1:5555/strategy-backtest-api/spec')).json();assert.equal(formal.canRunBacktest,false);
+    const formal=await(await page.request.get('http://127.0.0.1:5555/strategy-backtest-api/spec')).json();if(formal.canRunBacktest)assert.deepEqual(formal.execution.strategyIds,['core_volume_price_trend_v1']);
     const report=await(await page.request.get('http://127.0.0.1:5555/strategy-backtest-api/short/runs/'+final+'/result')).json();
     for(const file of report.artifacts)assert.equal(fs.existsSync(join(process.cwd(),'outputs/short-backtest/runs',final,file)),true,file);
     assert.deepEqual(errors,[]);
     const validation={checkedAt:new Date().toISOString(),runId:final,range:report.actualRange,observations:report.observations,fills:report.fills.length,
       metrics:report.metrics,fees:report.fees,finalAccount:report.finalAccount,checks:report.checks,
-      browser:{exports:true,parameterChangeInvalidates:true,newExecution:true,reloadRestores:true,desktop:true,mobile:true,overflow,errors},formalStrategiesStillGated:true};
+      browser:{exports:true,parameterChangeInvalidates:true,newExecution:true,reloadRestores:true,desktop:true,mobile:true,overflow,errors},otherProjectStrategiesStillGated:true};
     fs.writeFileSync(join(directory,'validation.json'),JSON.stringify(validation,null,2));
     console.log(JSON.stringify(validation));
   }finally{await browser.close();}

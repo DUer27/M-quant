@@ -1,0 +1,115 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2025-10-01",
+    "END_DATE": "2025-10-31",
+    "SECURITY_CODE": "",
+    "TITLE": "简称",
+    "BULLETIN_TYPE": "",
+    "stockType": "2"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T10:00:58.749426+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2025-10-31\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2025-10-01\",\"TITLE\":\"简称\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6722712592901449\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688288\",\"SECURITY_NAME\":\"鸿泉物联\",\"SSEDATE\":\"2025-10-29\",\"TITLE\":\"鸿泉物联：关于拟变更公司证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-29\\/688288_20251029_5EKD.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6522712592750742\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688235\",\"SECURITY_NAME\":\"百济神州\",\"SSEDATE\":\"2025-10-20\",\"TITLE\":\"港股公告：变更英文公司名称及英文股份简称\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-20\\/688235_20251020_M6AO.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":2},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6722712592901449\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688288\",\"SECURITY_NAME\":\"鸿泉物联\",\"SSEDATE\":\"2025-10-29\",\"TITLE\":\"鸿泉物联：关于拟变更公司证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-29\\/688288_20251029_5EKD.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6522712592750742\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688235\",\"SECURITY_NAME\":\"百济神州\",\"SSEDATE\":\"2025-10-20\",\"TITLE\":\"港股公告：变更英文公司名称及英文股份简称\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-10-20\\/688235_20251020_M6AO.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"2\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2025-10-31",
+    "SECURITY_CODE": "",
+    "START_DATE": "2025-10-01",
+    "TITLE": "简称",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "董事会和监事会",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "6722712592901449",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688288",
+            "SECURITY_NAME": "鸿泉物联",
+            "SSEDATE": "2025-10-29",
+            "TITLE": "鸿泉物联：关于拟变更公司证券简称的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-29/688288_20251029_5EKD.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "其他",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "6522712592750742",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688235",
+            "SECURITY_NAME": "百济神州",
+            "SSEDATE": "2025-10-20",
+            "TITLE": "港股公告：变更英文公司名称及英文股份简称",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-20/688235_20251020_M6AO.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 2
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "董事会和监事会",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "6722712592901449",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688288",
+          "SECURITY_NAME": "鸿泉物联",
+          "SSEDATE": "2025-10-29",
+          "TITLE": "鸿泉物联：关于拟变更公司证券简称的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-29/688288_20251029_5EKD.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "其他",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "6522712592750742",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688235",
+          "SECURITY_NAME": "百济神州",
+          "SSEDATE": "2025-10-20",
+          "TITLE": "港股公告：变更英文公司名称及英文股份简称",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-10-20/688235_20251020_M6AO.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "2"
+  }
+}

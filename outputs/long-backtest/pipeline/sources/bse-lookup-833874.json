@@ -1,0 +1,12 @@
+{
+  "id": "bse-lookup-833874",
+  "url": "https://www.bse.cn/nqxxController/nqxxCnzq.do",
+  "retrievedAt": "2026-12-01T07:44:43.580627+00:00",
+  "status": 200,
+  "text": "null([{\"msg\":\"请求参数异常\"}])",
+  "json": [
+    {
+      "msg": "请求参数异常"
+    }
+  ]
+}

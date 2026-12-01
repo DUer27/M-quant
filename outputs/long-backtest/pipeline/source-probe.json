@@ -1,0 +1,179 @@
+{
+  "time": "2026-12-01T07:37:32.802094+00:00",
+  "selectedMaster": [
+    {
+      "code": "688287",
+      "name": "退市观典",
+      "exchange": "sh",
+      "listed_date": "2022-05-25",
+      "delisted_date": "2026-06-10",
+      "status": "delisted",
+      "metadata_source": "sse_delisted"
+    },
+    {
+      "code": "301192",
+      "name": "泰祥股份",
+      "exchange": "sz",
+      "listed_date": "2022-08-11",
+      "delisted_date": null,
+      "status": "listed",
+      "metadata_source": "szse"
+    },
+    {
+      "code": "301321",
+      "name": "翰博高新",
+      "exchange": "sz",
+      "listed_date": "2022-08-18",
+      "delisted_date": null,
+      "status": "listed",
+      "metadata_source": "szse"
+    },
+    {
+      "code": "600849",
+      "name": "上药转换",
+      "exchange": "sh",
+      "listed_date": null,
+      "delisted_date": null,
+      "status": "legacy_pool",
+      "metadata_source": "existing_pool_20260720"
+    },
+    {
+      "code": "832317",
+      "name": "观典防务",
+      "exchange": "bj",
+      "listed_date": null,
+      "delisted_date": null,
+      "status": "legacy_pool",
+      "metadata_source": "existing_pool_20260720"
+    },
+    {
+      "code": "833874",
+      "name": "泰祥股份",
+      "exchange": "bj",
+      "listed_date": null,
+      "delisted_date": null,
+      "status": "legacy_pool",
+      "metadata_source": "existing_pool_20260720"
+    },
+    {
+      "code": "833994",
+      "name": "翰博高新",
+      "exchange": "bj",
+      "listed_date": null,
+      "delisted_date": null,
+      "status": "legacy_pool",
+      "metadata_source": "existing_pool_20260720"
+    },
+    {
+      "code": "920305",
+      "name": "云创退",
+      "exchange": "bj",
+      "listed_date": null,
+      "delisted_date": null,
+      "status": "legacy_pool",
+      "metadata_source": "existing_pool_20260720"
+    },
+    {
+      "code": "920680",
+      "name": "广道退",
+      "exchange": "bj",
+      "listed_date": null,
+      "delisted_date": null,
+      "status": "legacy_pool",
+      "metadata_source": "existing_pool_20260720"
+    }
+  ],
+  "dependencies": {
+    "baostock": true,
+    "akshare": true,
+    "pandas": true,
+    "numpy": true,
+    "requests": true,
+    "jqdatasdk": false,
+    "tushare": false
+  },
+  "cachedBseColumns": [
+    "证券代码",
+    "证券简称",
+    "总股本",
+    "流通股本",
+    "上市日期",
+    "所属行业",
+    "地区",
+    "报告日期"
+  ],
+  "cachedBseSamples": [
+    {
+      "证券代码": "920000",
+      "证券简称": "安徽凤凰",
+      "总股本": 91680000,
+      "流通股本": 57593925,
+      "上市日期": "2020-12-23T00:00:00.000",
+      "所属行业": "汽车制造业",
+      "地区": "安徽省",
+      "报告日期": "2026-11-27T00:00:00.000"
+    },
+    {
+      "证券代码": "920001",
+      "证券简称": "纬达光电",
+      "总股本": 153646104,
+      "流通股本": 90052514,
+      "上市日期": "2022-12-27T00:00:00.000",
+      "所属行业": "计算机、通信和其他电子设备制造业",
+      "地区": "广东省",
+      "报告日期": "2026-11-27T00:00:00.000"
+    },
+    {
+      "证券代码": "920002",
+      "证券简称": "万达轴承",
+      "总股本": 63704155,
+      "流通股本": 44597153,
+      "上市日期": "2024-05-30T00:00:00.000",
+      "所属行业": "通用设备制造业",
+      "地区": "江苏省",
+      "报告日期": "2026-11-27T00:00:00.000"
+    }
+  ],
+  "cachedBseMissing": [],
+  "baostockMaster": {
+    "count": 9062,
+    "selected": [
+      {
+        "code": "sh.600849",
+        "code_name": "上药转换",
+        "ipoDate": "1994-03-24",
+        "outDate": "2010-03-05",
+        "type": "1",
+        "status": "0"
+      },
+      {
+        "code": "sh.688287",
+        "code_name": "退市观典",
+        "ipoDate": "2022-05-25",
+        "outDate": "2026-06-10",
+        "type": "1",
+        "status": "0"
+      },
+      {
+        "code": "sz.301192",
+        "code_name": "泰祥股份",
+        "ipoDate": "2022-08-11",
+        "outDate": "",
+        "type": "1",
+        "status": "1"
+      },
+      {
+        "code": "sz.301321",
+        "code_name": "翰博高新",
+        "ipoDate": "2022-08-18",
+        "outDate": "",
+        "type": "1",
+        "status": "1"
+      }
+    ]
+  },
+  "baostockHistoricalSample": {
+    "rows": 4,
+    "errorCode": "0"
+  }
+}

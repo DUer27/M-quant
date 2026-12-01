@@ -14,7 +14,9 @@
     <script src="/config/app-config.js"></script>
     <link rel="stylesheet" href="/assets/return-mapping.css?v=20261130-collapsible-notes-v1" />
     <link rel="stylesheet" href="/assets/factor-activity-lab.css?v=20261130-summary-v1" />
-    <link rel="stylesheet" href="/assets/data-backtest.css?v=20261129-project-strategies" />
+    <link rel="stylesheet" href="/assets/data-backtest.css?v=20261201-all-playback" />
+    <link rel="stylesheet" href="/assets/backtest-database.css?v=20261201-strategy-pool" />
+    <link rel="stylesheet" href="/assets/comparison-charts.css?v=20261201" />
     <link rel="stylesheet" href="/assets/history-data.css?v=20261128" />
   </head>
   <body>
@@ -908,9 +910,68 @@
               <h2 id="db-title">数据回测</h2>
               <p>用历史数据检验策略，比较收益、风险与基准表现。</p>
             </div>
-            <span class="db-status"><span></span>短区间验证可运行 · 原策略逐项准入</span>
+            <span class="db-status"><span></span>项目策略回测 · 按区间准入</span>
           </section>
 
+          <section id="backtest-database-panel" class="panel br-panel" aria-labelledby="br-title">
+            <div class="panel-head"><div><p class="eyebrow">Backtest Results</p><h3 id="br-title">策略回测数据库</h3></div><span class="tag neutral">本机 SQLite · 自动归档</span></div>
+            <p class="db-help">每次成功回测自动保存策略、参数、数据版本、每日净值与21项指标。按年份、年代或自定义区间比较已有结果，保留每次运行记录。</p>
+            <div class="br-stats" aria-label="数据库概况"><div><span>已归档回测</span><strong data-br="count">--</strong></div><div><span>项目策略回测</span><strong data-br="project-count">--</strong></div><div><span>独立验证回测</span><strong data-br="validation-count">--</strong></div><div><span>实际覆盖年份</span><strong data-br="years">--</strong></div></div>
+            <form data-br="filters" class="br-filters">
+              <label>回测类别<select data-br="engine"><option value="project">项目策略</option><option value="core">项目策略 · 区间</option><option value="annual">项目策略 · 连续年度</option><option value="short">独立验证策略</option><option value="all">全部类别</option></select></label>
+              <label>策略<select data-br="strategy"><option value="">全部策略</option></select></label>
+              <label>开始年份<input data-br="start-year" type="number" min="1900" max="9999" step="1" placeholder="不限" aria-label="筛选开始年份"></label>
+              <label>结束年份<input data-br="end-year" type="number" min="1900" max="9999" step="1" placeholder="不限" aria-label="筛选结束年份"></label>
+              <button class="db-button" type="submit">筛选记录</button>
+              <button data-br="sync" class="db-button" type="button">同步已有报告</button>
+            </form>
+            <p data-br="message" class="db-message" role="status" aria-live="polite">正在读取回测结果数据库。</p>
+            <p data-br="sync-notice" class="db-help"></p>
+            <div class="br-pool-heading"><h4>选择对比策略 <span data-br="pool-count" class="tag neutral">读取中</span></h4><p class="db-help">先完成实际回测并保存，再选择已保存回测作为区间参照。默认只比较同一时间段的真实结果；尚无相同区间结果的策略会单独注明。</p></div>
+            <div data-br="strategy-pool" class="br-strategy-pool" aria-label="对比策略池"></div>
+            <details data-br="run-history" class="br-run-history"><summary>选择具体历史运行（可选）</summary><p class="db-help">需要比较同一策略的不同运行或历史参数时，在这里指定记录。</p>
+              <div class="br-scroll br-run-scroll" tabindex="0" role="region" aria-label="已归档回测记录"><table class="br-table"><thead><tr><th>选择</th><th>策略／运行</th><th>类别</th><th>实际交易区间</th><th>交易日</th><th>记录</th></tr></thead><tbody data-br="runs"></tbody></table></div>
+              <div class="br-pagination"><span data-br="pagination">暂无记录</span><div><button data-br="previous" class="db-button" type="button" disabled>上一页</button><button data-br="next" class="db-button" type="button" disabled>下一页</button></div></div>
+            </details>
+            <div class="br-comparison">
+              <h4>已保存回测 · 同区间对比</h4>
+              <div class="br-compare-controls"><label>对比方式<select data-br="group"><option value="same_period" selected>相同回测区间</option><option value="year">按自然年切片</option><option value="decade">按年代切片</option><option value="full">各次完整回测</option><option value="custom">自定义净值切片</option></select></label><label data-br="reference-label">参照已保存回测<select data-br="reference"><option value="">暂无已保存回测</option></select></label><label data-br="custom-start-label" hidden>开始日期<input data-br="custom-start" type="date"></label><label data-br="custom-end-label" hidden>结束日期<input data-br="custom-end" type="date"></label><button data-br="compare" class="db-button db-button-primary" type="button" disabled>对比所选回测</button><button data-br="clear" class="db-button" type="button" disabled>清空选择</button><button data-br="export" class="db-button" type="button" disabled>导出对比 CSV</button><span data-br="selected" class="db-help">已选0项，最多10项</span></div>
+              <p class="db-help">相同回测区间会核对请求起止日、实际全部交易日期和净值基点；不同时间段不混入比较。年度、年代及自定义切片保留为其他分析方式，参数、股票池、费用和版本差异仍单独提示。</p>
+              <div data-br="comparison" hidden><ul data-br="warnings" class="br-warnings"></ul><ul data-br="unavailable" class="br-unavailable"></ul><div class="br-scroll" tabindex="0" role="region" aria-label="分期回报对比"><table class="br-table"><thead><tr><th>分期／范围</th><th>策略／运行</th><th>股票池</th><th>对照基准</th><th>实际交易区间</th><th>交易日</th><th>策略收益</th><th>基准收益</th><th>相对超额</th><th>年化收益</th><th>最大回撤</th><th>夏普比率</th><th>索提诺比率</th><th>年化波动率</th><th>平仓胜率</th></tr></thead><tbody data-br="comparison-rows"></tbody></table></div><p data-br="comparison-note" class="db-help"></p></div>
+            </div>
+            <p class="db-help br-location">数据库位置：<code>outputs/backtest-database/results.sqlite</code> · 可导出所选回测的完整 JSON 报告及对比 CSV。</p>
+            <dialog data-br="detail" class="db-log-dialog br-dialog" aria-labelledby="br-detail-title"><div class="db-log-heading"><h3 id="br-detail-title">回测归档详情</h3><button data-br="close-detail" class="db-button" type="button">关闭</button></div><div data-br="detail-body"></div></dialog>
+          </section>
+
+          <section id="annual-backtest-panel" class="panel sb-panel" aria-labelledby="annual-backtest-title">
+            <div class="panel-head"><h3 id="annual-backtest-title">全A年度回测 · 2023—2025</h3><span class="tag neutral">连续三年</span></div>
+            <p class="db-help">沪深北历史A股候选池；跨年保持持仓、现金和调仓周期连续。数据缺口会列明，只有通过完整检查才生成收益。</p>
+            <form data-annual="form">
+              <div class="db-field-pair">
+                <label>开始年度<select data-annual="start"><option selected>2023</option><option>2024</option><option>2025</option></select></label>
+                <label>结束年度<select data-annual="end"><option>2023</option><option>2024</option><option selected>2025</option></select></label>
+              </div>
+              <div class="db-field-pair">
+                <label>初始资金（元）<input data-annual="capital" type="number" value="1000000" min="10000" max="100000000" step="0.01" required /></label>
+                <label>最多选股／持仓<input data-annual="selection" type="number" value="30" min="10" max="6000" required /></label>
+              </div>
+              <div class="db-field-pair">
+                <label>调仓间隔（交易日）<input data-annual="rebalance" type="number" value="5" min="1" max="252" required /></label>
+                <label>最少上市交易日<input data-annual="listed" type="number" value="126" min="126" max="1000" required /></label>
+              </div>
+              <label>模拟红利税率（%）<input data-annual="tax" type="number" value="0" min="0" max="100" step="any" required /></label>
+              <p class="db-help">默认红利税0%表示税前红利，未实现自然人按持有期补税。默认佣金万分之2.5、最低5元、滑点5bp；印花税与过户费按成交日期匹配。</p>
+              <div class="db-config-actions"><button data-annual="prepare" type="button" class="db-button">检查年度全A数据</button><button data-annual="run" type="button" class="db-button db-button-primary" disabled>运行年度回测</button><button data-annual="cancel" type="button" class="db-button" disabled>取消回测</button></div>
+            </form>
+            <p data-annual="message" class="db-message" role="status" aria-live="polite">正在读取年度回测状态。</p>
+            <p data-annual="readiness" class="db-help"></p><div data-annual="pipeline" class="db-help" aria-label="全A补采阶段与替代来源"></div><ul data-annual="blockers" class="db-help"></ul>
+            <label>年度历史任务<select data-annual="history"><option value="">暂无年度任务</option></select></label>
+            <div data-annual="result" hidden><p data-annual="summary" class="db-help"></p><div class="db-chart-tabs" role="tablist" aria-label="年度回测图表类型"><button type="button" class="active" data-annual-chart="return" role="tab" aria-selected="true">累计收益</button><button type="button" data-annual-chart="drawdown" role="tab" aria-selected="false">回撤</button></div><div data-annual="chart" class="db-chart" style="max-width:100%;overflow:hidden"></div><div data-annual="years" class="sb-table"></div></div>
+            <button data-annual="export" type="button" class="db-button" disabled>导出年度完整报告</button>
+            <div class="db-result-save"><button data-annual="save-result" type="button" class="db-button db-button-primary" disabled>保存回测结果</button><button data-annual="compare-result" type="button" class="db-button" disabled>按此区间对比</button><p data-annual="save-status" class="db-help" role="status" aria-live="polite">实际回测成功完成后可保存。</p></div>
+          </section>
+
+          <details class="db-validation-example"><summary>查看三银行引擎验证示例（非项目原策略）</summary>
           <section id="short-backtest-panel" class="panel sb-panel" aria-labelledby="sb-title">
             <div class="panel-head"><div><h3 id="sb-title">短区间完整回测 · 独立引擎验证</h3><p class="db-help">固定名单：浦发银行、招商银行、平安银行。10日原价动量择一、每5交易日调仓、目标90%仓位；收盘后产生信号，次交易日开盘撮合。</p></div><span class="tag neutral">真实行情 · 日线</span></div>
             <p class="db-notice">本流程验证策略执行、成交和账户账本。固定名单具有事后选样偏差，结果不代表项目原策略或全A选股业绩；含公司行动、ST或数据缺失的区间会阻断。</p>
@@ -919,10 +980,17 @@
             <p class="db-help">佣金万分之2.5、最低5元、滑点5bp为模拟假设；卖出印花税万分之5、过户费双向十万分之1。流动性限额使用信号日已知成交量的1%，期末持仓按市值保留。</p>
             <label class="sb-history">保存的运行<select data-sb="history"><option value="">尚无记录</option></select></label>
             <div data-sb="results" hidden>
+              <div class="db-result-save"><button data-sb="save-result" type="button" class="db-button db-button-primary" disabled>保存回测结果</button><button data-sb="compare-result" type="button" class="db-button" disabled>按此区间对比</button><p data-sb="save-status" class="db-help" role="status" aria-live="polite">实际回测成功完成后可保存。</p></div>
               <p data-sb="meta" class="db-help"></p>
               <div class="db-primary-metrics"><article class="db-primary-card"><span>扣费后策略收益</span><strong data-sb="strategy_return">--</strong></article><article class="db-primary-card"><span>沪深300收益</span><strong data-sb="benchmark_return">--</strong></article><article class="db-primary-card"><span>相对净值超额收益</span><strong data-sb="excess_return">--</strong></article><article class="db-primary-card"><span>日终最大回撤</span><strong data-sb="max_drawdown">--</strong></article></div>
               <p data-sb="account" class="db-help"></p><p data-sb="checks" class="db-help"></p>
               <div class="market-data-actions"><button type="button" class="db-button" data-sb="return">收益曲线</button><button type="button" class="db-button" data-sb="drawdown">回撤曲线</button><button type="button" class="db-button" data-sb="json" disabled>导出完整JSON</button><button type="button" class="db-button" data-sb="csv" disabled>导出成交CSV</button><button type="button" class="db-button" data-sb="svg" disabled>导出图表SVG</button></div>
+              <div data-sb="playback" class="sb-playback" role="group" aria-label="历史曲线日期回放" hidden>
+                <div class="sb-playback-toolbar"><button type="button" class="db-button" data-sb="playback-toggle" disabled>播放</button><button type="button" class="db-button" data-sb="playback-replay" disabled>从头重播</button><label>速度<select data-sb="playback-speed" disabled><option value="0.5">0.5× · 慢速</option><option value="1" selected>1× · 标准</option><option value="2">2×</option><option value="4">4×</option></select></label><strong class="sb-playback-date">回放至 <time data-sb="playback-date">--</time></strong><span data-sb="playback-status" class="db-help" role="status" aria-live="polite">等待回测结果</span></div>
+                <label class="sb-playback-timeline">交易日期<input type="range" data-sb="playback-seek" min="0" max="0" value="0" step="1" aria-label="拖动选择曲线回放日期" disabled></label>
+                <p data-sb="playback-values" class="sb-playback-values"></p>
+                <p class="db-help">回测已完成，曲线按历史交易日期回放；上方指标为整段结果。1×约每0.5秒前进一个交易日，导出保留完整曲线。</p>
+              </div>
               <div data-sb="chart" class="sb-chart"></div>
               <details open><summary>本次成交及逐项费用</summary><div data-sb="trades" class="sb-table"></div></details>
               <details><summary>委托、剩余数量和未成交原因</summary><div data-sb="orders" class="sb-table"></div></details>
@@ -933,10 +1001,11 @@
               <p data-sb="evidence" class="db-help"></p>
             </div>
           </section>
-          <h3>项目原策略配置与数据检查</h3>
+          </details>
+          <h3>项目原策略回测</h3>
           <div class="db-notice" role="status">
             <span class="db-notice-icon" aria-hidden="true">i</span>
-            <span>可直接选择项目已有策略，定位策略来源并检查历史档案。实际交易回测须通过数据准入并接通执行引擎，检查结果不产生收益。</span>
+            <span>选择项目已有策略并检查数据。已接通的核心量价策略仅在已验收短区间开放，其他策略保留独立准入；收益、成交和日志来自本次重新执行。</span>
           </div>
 
           <section id="db-primary-metrics" class="db-primary-metrics" aria-label="核心回测指标">
@@ -983,7 +1052,8 @@
                         <label>滑点（bp）<input id="db-slippage" name="slippage" type="number" min="0" max="1000" step="any" value="5" required /></label>
                         <label>无风险年利率（%）<input id="db-risk-free" name="riskFree" type="number" min="-99" max="100" step="any" value="0" required /></label>
                       </div>
-                      <p class="db-help">无风险利率用于夏普等指标；默认0为计算假设。印花税与过户费按成交日期匹配规则。</p>
+                      <label>模拟红利税率（%）<input id="db-dividend-tax" name="dividendTax" type="number" min="0" max="100" step="any" value="0" required /></label>
+                      <p class="db-help">无风险利率默认0为计算假设。红利税采用固定税率模拟；默认0%为税前红利，未实现自然人按持有期补税。印花税与过户费按成交日期匹配规则。</p>
                     </div>
                   </details>
                   <div class="db-rule-tags" aria-label="交易规则"><span>T+1</span><span>停牌过滤</span><span>涨跌停约束</span><span>次日开盘成交</span></div>
@@ -992,7 +1062,8 @@
               </form>
               <p id="db-message" class="db-message" role="status" aria-live="polite">首次进入时加载参数配置。</p>
               <button id="db-retry" type="button" class="db-button" hidden>重新加载</button>
-              <div class="db-footer-actions"><button id="db-export" type="button" class="db-button" disabled>导出参数</button><button type="button" class="db-button" disabled title="行情和回测引擎接入后开放">运行回测 · 待开放</button></div>
+              <div class="db-footer-actions"><button id="db-export" type="button" class="db-button" disabled>导出参数</button><button id="db-run" type="button" class="db-button db-button-primary" disabled>运行所选策略</button><button id="db-cancel" type="button" class="db-button" disabled>取消任务</button></div>
+              <label class="db-help">原策略运行记录<select id="db-history"><option value="">尚无记录</option></select></label>
             </section>
 
             <div class="db-results">
@@ -1005,19 +1076,21 @@
                 </div>
                 <div id="db-chart" class="db-chart" hidden></div>
                 <div class="db-result-meta"><span>实际回测区间 <strong id="db-actual-range">待运行</strong></span><span>运行状态 <strong id="db-run-status">尚未运行</strong></span></div>
+                <p id="db-execution-summary" class="db-help" hidden></p>
               </section>
 
               <section class="panel db-risk-panel" aria-labelledby="db-risk-title">
                 <div class="panel-head"><h3 id="db-risk-title">风险与交易指标</h3><span class="db-help">全部21项指标</span></div>
                 <div id="db-secondary-metrics" class="db-secondary-metrics" aria-label="风险与交易指标明细"><p class="db-help">进入页面后加载指标配置。</p></div>
                 <div class="db-report-exports"><button type="button" id="db-export-metrics" class="db-button" disabled>导出指标 CSV</button><button type="button" id="db-export-report" class="db-button" disabled>导出回测 JSON</button></div>
+                <div class="db-result-save"><button type="button" id="db-save-result" class="db-button db-button-primary" disabled>保存回测结果</button><button type="button" id="db-compare-result" class="db-button" disabled>按此区间对比</button><p id="db-save-status" class="db-help" role="status" aria-live="polite">实际回测成功完成后可保存。</p></div>
                 <details class="db-formulas"><summary>查看指标计算口径</summary><dl id="db-formulas"></dl></details>
               </section>
 
               <section class="panel db-detail-panel" aria-label="回测结果明细">
                 <div class="db-detail-head"><div class="db-detail-tabs" role="tablist" aria-label="结果明细类型"><button type="button" class="active" role="tab" aria-selected="true" data-db-detail="year">年度表现</button><button type="button" role="tab" aria-selected="false" data-db-detail="month">月度表现</button><button type="button" role="tab" aria-selected="false" data-db-detail="trades">交易记录</button></div><button id="db-open-log" type="button" class="db-button">交易日志</button></div>
                 <p id="db-detail-empty" class="db-detail-empty">完成回测后展示各年度的策略收益与基准收益。</p>
-                <div id="db-detail-table" class="table-scroll" hidden></div>
+                <div id="db-detail-table" class="table-scroll" hidden></div><button id="db-export-trades" type="button" class="db-button" disabled>导出成交 CSV</button>
               </section>
             </div>
           </div>
@@ -1684,7 +1757,9 @@
         console.error('Return mapping interface failed to load', error);
       });
     </script>
-    <script type="module" src="/assets/data-backtest.js?v=20261129-strategy-adapter"></script>
+    <script type="module" src="/assets/data-backtest.js?v=20261201-all-playback"></script>
+    <script type="module" src="/assets/annual-backtest.js?v=20261201-symbol-verified"></script>
+    <script type="module" src="/assets/backtest-database.js?v=20261201-comparison-bars"></script>
     <script type="module" src="/assets/quant-engineer.js?v=20261201"></script>
   </body>
 </html>

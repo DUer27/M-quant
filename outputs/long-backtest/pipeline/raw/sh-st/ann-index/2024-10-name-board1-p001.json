@@ -1,0 +1,195 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2024-10-01",
+    "END_DATE": "2024-10-31",
+    "SECURITY_CODE": "",
+    "TITLE": "简称",
+    "BULLETIN_TYPE": "",
+    "stockType": "1"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T09:59:31.125995+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2024-10-31\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2024-10-01\",\"TITLE\":\"简称\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8453266317916958\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600589\",\"SECURITY_NAME\":\"广东榕泰\",\"SSEDATE\":\"2024-10-30\",\"TITLE\":\"关于拟变更公司全称及证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-10-30\\/600589_20241030_UEZJ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8253205226442770\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"601226\",\"SECURITY_NAME\":\"华电重工\",\"SSEDATE\":\"2024-10-22\",\"TITLE\":\"华电重工：证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-10-22\\/601226_20241022_NMX2.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8253144141628742\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603300\",\"SECURITY_NAME\":\"华铁应急\",\"SSEDATE\":\"2024-10-14\",\"TITLE\":\"浙江华铁应急设备科技股份有限公司关于变更公司名称、证券简称、经营范围及修订《公司章程》的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-10-14\\/603300_20241014_6A90.pdf\"},{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8253144141628742\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"603300\",\"SECURITY_NAME\":\"华铁应急\",\"SSEDATE\":\"2024-10-14\",\"TITLE\":\"浙江华铁应急设备科技股份有限公司章程（2024.10修订版）\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-10-14\\/603300_20241014_LSTZ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8453083063599676\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"601226\",\"SECURITY_NAME\":\"华电重工\",\"SSEDATE\":\"2024-10-11\",\"TITLE\":\"华电重工：关于拟变更公司证券简称的公告 \",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-10-11\\/601226_20241011_5GSW.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":4},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8453266317916958\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600589\",\"SECURITY_NAME\":\"广东榕泰\",\"SSEDATE\":\"2024-10-30\",\"TITLE\":\"关于拟变更公司全称及证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-10-30\\/600589_20241030_UEZJ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8253205226442770\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"601226\",\"SECURITY_NAME\":\"华电重工\",\"SSEDATE\":\"2024-10-22\",\"TITLE\":\"华电重工：证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-10-22\\/601226_20241022_NMX2.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8253144141628742\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603300\",\"SECURITY_NAME\":\"华铁应急\",\"SSEDATE\":\"2024-10-14\",\"TITLE\":\"浙江华铁应急设备科技股份有限公司关于变更公司名称、证券简称、经营范围及修订《公司章程》的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-10-14\\/603300_20241014_6A90.pdf\"},{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8253144141628742\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"603300\",\"SECURITY_NAME\":\"华铁应急\",\"SSEDATE\":\"2024-10-14\",\"TITLE\":\"浙江华铁应急设备科技股份有限公司章程（2024.10修订版）\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-10-14\\/603300_20241014_LSTZ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8453083063599676\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"601226\",\"SECURITY_NAME\":\"华电重工\",\"SSEDATE\":\"2024-10-11\",\"TITLE\":\"华电重工：关于拟变更公司证券简称的公告 \",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-10-11\\/601226_20241011_5GSW.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"1\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2024-10-31",
+    "SECURITY_CODE": "",
+    "START_DATE": "2024-10-01",
+    "TITLE": "简称",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8453266317916958",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600589",
+            "SECURITY_NAME": "广东榕泰",
+            "SSEDATE": "2024-10-30",
+            "TITLE": "关于拟变更公司全称及证券简称的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-10-30/600589_20241030_UEZJ.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8253205226442770",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "601226",
+            "SECURITY_NAME": "华电重工",
+            "SSEDATE": "2024-10-22",
+            "TITLE": "华电重工：证券简称变更实施公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-10-22/601226_20241022_NMX2.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8253144141628742",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603300",
+            "SECURITY_NAME": "华铁应急",
+            "SSEDATE": "2024-10-14",
+            "TITLE": "浙江华铁应急设备科技股份有限公司关于变更公司名称、证券简称、经营范围及修订《公司章程》的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-10-14/603300_20241014_6A90.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8253144141628742",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "603300",
+            "SECURITY_NAME": "华铁应急",
+            "SSEDATE": "2024-10-14",
+            "TITLE": "浙江华铁应急设备科技股份有限公司章程（2024.10修订版）",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-10-14/603300_20241014_LSTZ.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "董事会和监事会",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8453083063599676",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "601226",
+            "SECURITY_NAME": "华电重工",
+            "SSEDATE": "2024-10-11",
+            "TITLE": "华电重工：关于拟变更公司证券简称的公告 ",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-10-11/601226_20241011_5GSW.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 4
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8453266317916958",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600589",
+          "SECURITY_NAME": "广东榕泰",
+          "SSEDATE": "2024-10-30",
+          "TITLE": "关于拟变更公司全称及证券简称的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-10-30/600589_20241030_UEZJ.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8253205226442770",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "601226",
+          "SECURITY_NAME": "华电重工",
+          "SSEDATE": "2024-10-22",
+          "TITLE": "华电重工：证券简称变更实施公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-10-22/601226_20241022_NMX2.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8253144141628742",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603300",
+          "SECURITY_NAME": "华铁应急",
+          "SSEDATE": "2024-10-14",
+          "TITLE": "浙江华铁应急设备科技股份有限公司关于变更公司名称、证券简称、经营范围及修订《公司章程》的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-10-14/603300_20241014_6A90.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8253144141628742",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "603300",
+          "SECURITY_NAME": "华铁应急",
+          "SSEDATE": "2024-10-14",
+          "TITLE": "浙江华铁应急设备科技股份有限公司章程（2024.10修订版）",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-10-14/603300_20241014_LSTZ.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "董事会和监事会",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8453083063599676",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "601226",
+          "SECURITY_NAME": "华电重工",
+          "SSEDATE": "2024-10-11",
+          "TITLE": "华电重工：关于拟变更公司证券简称的公告 ",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-10-11/601226_20241011_5GSW.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "1"
+  }
+}

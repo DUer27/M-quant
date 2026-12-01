@@ -1,0 +1,139 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2023-12-01",
+    "END_DATE": "2023-12-31",
+    "SECURITY_CODE": "",
+    "TITLE": "简称",
+    "BULLETIN_TYPE": "",
+    "stockType": "1"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T09:58:19.107526+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2023-12-31\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2023-12-01\",\"TITLE\":\"简称\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8250517495887287\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600720\",\"SECURITY_NAME\":\"祁连山\",\"SSEDATE\":\"2023-12-22\",\"TITLE\":\"中交设计咨询集团股份有限公司公司证券简称变更实施的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-12-22\\/600720_20231222_87XL.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8450395331983263\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600720\",\"SECURITY_NAME\":\"祁连山\",\"SSEDATE\":\"2023-12-06\",\"TITLE\":\"祁连山关于拟变更公司名称、证券简称、注册资本、经营范围并修订《公司章程》的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-12-06\\/600720_20231206_4A68.pdf\"},{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8450395331983263\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600720\",\"SECURITY_NAME\":\"祁连山\",\"SSEDATE\":\"2023-12-06\",\"TITLE\":\"祁连山公司章程\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-12-06\\/600720_20231206_LMK3.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":2},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8250517495887287\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600720\",\"SECURITY_NAME\":\"祁连山\",\"SSEDATE\":\"2023-12-22\",\"TITLE\":\"中交设计咨询集团股份有限公司公司证券简称变更实施的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-12-22\\/600720_20231222_87XL.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8450395331983263\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600720\",\"SECURITY_NAME\":\"祁连山\",\"SSEDATE\":\"2023-12-06\",\"TITLE\":\"祁连山关于拟变更公司名称、证券简称、注册资本、经营范围并修订《公司章程》的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-12-06\\/600720_20231206_4A68.pdf\"},{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8450395331983263\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600720\",\"SECURITY_NAME\":\"祁连山\",\"SSEDATE\":\"2023-12-06\",\"TITLE\":\"祁连山公司章程\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-12-06\\/600720_20231206_LMK3.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"1\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2023-12-31",
+    "SECURITY_CODE": "",
+    "START_DATE": "2023-12-01",
+    "TITLE": "简称",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8250517495887287",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600720",
+            "SECURITY_NAME": "祁连山",
+            "SSEDATE": "2023-12-22",
+            "TITLE": "中交设计咨询集团股份有限公司公司证券简称变更实施的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-12-22/600720_20231222_87XL.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8450395331983263",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600720",
+            "SECURITY_NAME": "祁连山",
+            "SSEDATE": "2023-12-06",
+            "TITLE": "祁连山关于拟变更公司名称、证券简称、注册资本、经营范围并修订《公司章程》的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-12-06/600720_20231206_4A68.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8450395331983263",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "600720",
+            "SECURITY_NAME": "祁连山",
+            "SSEDATE": "2023-12-06",
+            "TITLE": "祁连山公司章程",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-12-06/600720_20231206_LMK3.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 2
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8250517495887287",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600720",
+          "SECURITY_NAME": "祁连山",
+          "SSEDATE": "2023-12-22",
+          "TITLE": "中交设计咨询集团股份有限公司公司证券简称变更实施的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-12-22/600720_20231222_87XL.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8450395331983263",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600720",
+          "SECURITY_NAME": "祁连山",
+          "SSEDATE": "2023-12-06",
+          "TITLE": "祁连山关于拟变更公司名称、证券简称、注册资本、经营范围并修订《公司章程》的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-12-06/600720_20231206_4A68.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8450395331983263",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "600720",
+          "SECURITY_NAME": "祁连山",
+          "SSEDATE": "2023-12-06",
+          "TITLE": "祁连山公司章程",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-12-06/600720_20231206_LMK3.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "1"
+  }
+}

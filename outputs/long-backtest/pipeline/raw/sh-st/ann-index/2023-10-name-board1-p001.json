@@ -1,0 +1,199 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2023-10-01",
+    "END_DATE": "2023-10-31",
+    "SECURITY_CODE": "",
+    "TITLE": "简称",
+    "BULLETIN_TYPE": "",
+    "stockType": "1"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T09:58:04.703543+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2023-10-31\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2023-10-01\",\"TITLE\":\"简称\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8250089901796952\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"601515\",\"SECURITY_NAME\":\"东风股份\",\"SSEDATE\":\"2023-10-31\",\"TITLE\":\"东风股份拟变更公司证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-10-31\\/601515_20231031_WJ1E.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8450028823825803\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603698\",\"SECURITY_NAME\":\"航天工程\",\"SSEDATE\":\"2023-10-28\",\"TITLE\":\"航天工程公司关于变更公司英文全称和英文简称并修订《公司章程》的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-10-28\\/603698_20231028_BASS.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8250028817423132\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600084\",\"SECURITY_NAME\":\"中葡股份\",\"SSEDATE\":\"2023-10-27\",\"TITLE\":\"中信尼雅葡萄酒股份有限公司公司证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-10-27\\/600084_20231027_QYAM.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449967738447588\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600084\",\"SECURITY_NAME\":\"中葡股份\",\"SSEDATE\":\"2023-10-19\",\"TITLE\":\"中信尼雅葡萄酒股份有限公司关于拟变更证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-10-19\\/600084_20231019_15SO.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449906653835734\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600322\",\"SECURITY_NAME\":\"天房发展\",\"SSEDATE\":\"2023-10-11\",\"TITLE\":\"天房发展证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-10-11\\/600322_20231011_RFJC.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":5},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8250089901796952\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"601515\",\"SECURITY_NAME\":\"东风股份\",\"SSEDATE\":\"2023-10-31\",\"TITLE\":\"东风股份拟变更公司证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-10-31\\/601515_20231031_WJ1E.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8450028823825803\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603698\",\"SECURITY_NAME\":\"航天工程\",\"SSEDATE\":\"2023-10-28\",\"TITLE\":\"航天工程公司关于变更公司英文全称和英文简称并修订《公司章程》的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-10-28\\/603698_20231028_BASS.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8250028817423132\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600084\",\"SECURITY_NAME\":\"中葡股份\",\"SSEDATE\":\"2023-10-27\",\"TITLE\":\"中信尼雅葡萄酒股份有限公司公司证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-10-27\\/600084_20231027_QYAM.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449967738447588\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600084\",\"SECURITY_NAME\":\"中葡股份\",\"SSEDATE\":\"2023-10-19\",\"TITLE\":\"中信尼雅葡萄酒股份有限公司关于拟变更证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-10-19\\/600084_20231019_15SO.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449906653835734\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600322\",\"SECURITY_NAME\":\"天房发展\",\"SSEDATE\":\"2023-10-11\",\"TITLE\":\"天房发展证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-10-11\\/600322_20231011_RFJC.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"1\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2023-10-31",
+    "SECURITY_CODE": "",
+    "START_DATE": "2023-10-01",
+    "TITLE": "简称",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "董事会和监事会",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8250089901796952",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "601515",
+            "SECURITY_NAME": "东风股份",
+            "SSEDATE": "2023-10-31",
+            "TITLE": "东风股份拟变更公司证券简称的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-10-31/601515_20231031_WJ1E.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8450028823825803",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603698",
+            "SECURITY_NAME": "航天工程",
+            "SSEDATE": "2023-10-28",
+            "TITLE": "航天工程公司关于变更公司英文全称和英文简称并修订《公司章程》的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-10-28/603698_20231028_BASS.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8250028817423132",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600084",
+            "SECURITY_NAME": "中葡股份",
+            "SSEDATE": "2023-10-27",
+            "TITLE": "中信尼雅葡萄酒股份有限公司公司证券简称变更实施公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-10-27/600084_20231027_QYAM.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "董事会和监事会",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8449967738447588",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600084",
+            "SECURITY_NAME": "中葡股份",
+            "SSEDATE": "2023-10-19",
+            "TITLE": "中信尼雅葡萄酒股份有限公司关于拟变更证券简称的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-10-19/600084_20231019_15SO.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8449906653835734",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600322",
+            "SECURITY_NAME": "天房发展",
+            "SSEDATE": "2023-10-11",
+            "TITLE": "天房发展证券简称变更实施公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-10-11/600322_20231011_RFJC.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 5
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "董事会和监事会",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8250089901796952",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "601515",
+          "SECURITY_NAME": "东风股份",
+          "SSEDATE": "2023-10-31",
+          "TITLE": "东风股份拟变更公司证券简称的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-10-31/601515_20231031_WJ1E.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8450028823825803",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603698",
+          "SECURITY_NAME": "航天工程",
+          "SSEDATE": "2023-10-28",
+          "TITLE": "航天工程公司关于变更公司英文全称和英文简称并修订《公司章程》的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-10-28/603698_20231028_BASS.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8250028817423132",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600084",
+          "SECURITY_NAME": "中葡股份",
+          "SSEDATE": "2023-10-27",
+          "TITLE": "中信尼雅葡萄酒股份有限公司公司证券简称变更实施公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-10-27/600084_20231027_QYAM.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "董事会和监事会",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8449967738447588",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600084",
+          "SECURITY_NAME": "中葡股份",
+          "SSEDATE": "2023-10-19",
+          "TITLE": "中信尼雅葡萄酒股份有限公司关于拟变更证券简称的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-10-19/600084_20231019_15SO.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8449906653835734",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600322",
+          "SECURITY_NAME": "天房发展",
+          "SSEDATE": "2023-10-11",
+          "TITLE": "天房发展证券简称变更实施公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-10-11/600322_20231011_RFJC.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "1"
+  }
+}

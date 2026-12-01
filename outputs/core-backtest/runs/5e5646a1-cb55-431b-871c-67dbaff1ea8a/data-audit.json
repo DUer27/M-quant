@@ -1,0 +1,41 @@
+{
+  "status": "passed_for_core_snapshot",
+  "strategyId": "core_volume_price_trend_v1",
+  "variant": "historical_ohlcv_rank_v1",
+  "source": "baostock",
+  "universe": "csi300",
+  "membershipEvidence": "供应商逐日历史查询，300个唯一成员且版本日不晚于决策日；按当日ST和上市天数过滤",
+  "tradingDays": 10,
+  "symbols": 300,
+  "factorNames": [
+    "volume_price_confirmation",
+    "trend_alignment",
+    "technical_composite",
+    "kline_event_score",
+    "crowding_risk",
+    "volume_price_divergence_risk",
+    "trend_extension_risk"
+  ],
+  "formula": {
+    "factorWeights": {
+      "crowding_risk": -0.2,
+      "kline_event_score": 0.1,
+      "technical_composite": 0.15,
+      "trend_alignment": 0.3,
+      "trend_extension_risk": -0.1,
+      "volume_price_confirmation": 0.35,
+      "volume_price_divergence_risk": -0.15
+    },
+    "formulaSha256": "54ca6046567a40ad03179f030fb4fcfea17c1fada565af89917eb886d473f4b4",
+    "nontradingVolumePolicy": "仅来源tradestatus=0且量额字段为空时，因子输入按无成交0解释；原始空值保留，交易日缺失阻断",
+    "source": "server.mjs:buildJoinQuantStrategyHistoricalScript",
+    "sourceScriptSha256": "28f2d146dde4d36d45633dbb04ab0524856a6619b512b7c75e48a434497e51dc",
+    "transform": "仅抽取因子计算，删除未来收益研究列；门槛与权重由现有核心策略适配器执行"
+  },
+  "corporateActions": "记录所有来源除权事件；账户实际持仓跨越未验收事件时阻断，不静默忽略或填零",
+  "limitations": [
+    "日线收盘后18:30重建可见；只取决策日及以前的量价和除权因子。成分来源版本日不得晚于决策日。未证明供应商原始逐条发布时间。",
+    "历史OHLCV重建版；数据供应商替换为BaoStock，不冒充聚宽或Yiwan原始数据结果",
+    "日线开盘成交为显式模拟，不能复现真实队列"
+  ]
+}

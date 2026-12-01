@@ -1,0 +1,3824 @@
+{
+  "schema": "annual-symbol-history-verification.v1",
+  "status": "passed",
+  "verifiedAt": "2026-12-01T09:29:23.858372+00:00",
+  "scope": {
+    "start": "2023-01-01",
+    "end": "2025-12-31",
+    "priceAuditWarmupStart": "2021-01-01"
+  },
+  "targetStocks": 5596,
+  "structure": {
+    "bseAliases": 248,
+    "pilotAliases": 6,
+    "batchAliases": 242,
+    "allAliases": 249,
+    "missingEffectiveDates": 0,
+    "targetStocks": 5596,
+    "duplicateIdentities": 0,
+    "overlaps": 0,
+    "gaps": 0
+  },
+  "pilotDate": "2025-05-06",
+  "batchDate": "2025-10-09",
+  "pilotMap": {
+    "833819": "920819",
+    "830799": "920799",
+    "831445": "920445",
+    "430489": "920489",
+    "839167": "920167",
+    "834682": "920682"
+  },
+  "sourceReferences": {
+    "mappingSource": "https://www.bse.cn/service/code_mapping.html",
+    "pilotSource": "https://www.bse.cn/important_news/200025603.html",
+    "batchSource": "https://www.bse.cn/important_news/200026735.html",
+    "pilotListSource": "https://www.bse.cn/uploads/6/file/public/202504/20250411154401_8koefomf6a.docx"
+  },
+  "prices": {
+    "counts": {
+      "aliasesChecked": 249,
+      "uniqueObservedSecurityDays": 208204,
+      "sourceFilesRead": 249,
+      "matchingAliasOverlapRows": 0
+    },
+    "errors": [],
+    "details": [
+      {
+        "oldCode": "872931",
+        "canonicalCode": "920931",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 364,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920931.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "837023",
+        "canonicalCode": "920123",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 368,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920123.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "835438",
+        "canonicalCode": "920438",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 372,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920438.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "873706",
+        "canonicalCode": "920706",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 383,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920706.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "870656",
+        "canonicalCode": "920656",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 402,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920656.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "831396",
+        "canonicalCode": "920496",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 407,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920496.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "837403",
+        "canonicalCode": "920403",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 413,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920403.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "873806",
+        "canonicalCode": "920806",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 418,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920806.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "873690",
+        "canonicalCode": "920690",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 422,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920690.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "871263",
+        "canonicalCode": "920363",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 427,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920363.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "836961",
+        "canonicalCode": "920061",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 432,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920061.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "833284",
+        "canonicalCode": "920284",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 434,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920284.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "831175",
+        "canonicalCode": "920375",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 437,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920375.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "836547",
+        "canonicalCode": "920547",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 439,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920547.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "873703",
+        "canonicalCode": "920703",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 444,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920703.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "835579",
+        "canonicalCode": "920579",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 447,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920579.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "873570",
+        "canonicalCode": "920570",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 452,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920570.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "832522",
+        "canonicalCode": "920522",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 457,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920522.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "873132",
+        "canonicalCode": "920132",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 457,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920132.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "873679",
+        "canonicalCode": "920679",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 461,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920679.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "873833",
+        "canonicalCode": "920833",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 463,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920833.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "833030",
+        "canonicalCode": "920130",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 467,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920130.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "839493",
+        "canonicalCode": "920493",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 468,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920493.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "873693",
+        "canonicalCode": "920693",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 471,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920693.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "873726",
+        "canonicalCode": "920026",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 477,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920026.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "832786",
+        "canonicalCode": "920786",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 481,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920786.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "832978",
+        "canonicalCode": "920978",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 486,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920978.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "873665",
+        "canonicalCode": "920665",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 488,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920665.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "832469",
+        "canonicalCode": "920469",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 494,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920469.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "836419",
+        "canonicalCode": "920519",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 495,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920519.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "831627",
+        "canonicalCode": "920627",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 501,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920627.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "870976",
+        "canonicalCode": "920976",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 505,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920976.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "872953",
+        "canonicalCode": "920953",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 512,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920953.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "837174",
+        "canonicalCode": "920274",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 515,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920274.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "836504",
+        "canonicalCode": "920504",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 516,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920504.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "837748",
+        "canonicalCode": "920748",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 517,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920748.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "834058",
+        "canonicalCode": "920058",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 521,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920058.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "870726",
+        "canonicalCode": "920926",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 523,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920926.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "832982",
+        "canonicalCode": "920982",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 536,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920982.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "838701",
+        "canonicalCode": "920701",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 537,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920701.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "833751",
+        "canonicalCode": "920751",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 539,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920751.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "873576",
+        "canonicalCode": "920576",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 542,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920576.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "837592",
+        "canonicalCode": "920592",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 544,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920592.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "836717",
+        "canonicalCode": "920717",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 549,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920717.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "832175",
+        "canonicalCode": "920175",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 550,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920175.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "836208",
+        "canonicalCode": "920208",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 551,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920208.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "832651",
+        "canonicalCode": "920651",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 553,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920651.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "833455",
+        "canonicalCode": "920455",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 555,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920455.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "836221",
+        "canonicalCode": "920221",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 564,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920221.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "830779",
+        "canonicalCode": "920779",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 569,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920779.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "430017",
+        "canonicalCode": "920017",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 570,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920017.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "839719",
+        "canonicalCode": "920719",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 573,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920719.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "832471",
+        "canonicalCode": "920471",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 574,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920471.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "837006",
+        "canonicalCode": "920006",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 579,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920006.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "838837",
+        "canonicalCode": "920837",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 582,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920837.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "871478",
+        "canonicalCode": "920578",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 583,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920578.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "836699",
+        "canonicalCode": "920699",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 586,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920699.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "833394",
+        "canonicalCode": "920394",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 593,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920394.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "871694",
+        "canonicalCode": "920694",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 594,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920694.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "830896",
+        "canonicalCode": "920896",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 597,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920896.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "831304",
+        "canonicalCode": "920304",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 598,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920304.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "873593",
+        "canonicalCode": "920593",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 601,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920593.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "872895",
+        "canonicalCode": "920895",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 606,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920895.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "834261",
+        "canonicalCode": "920261",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 608,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920261.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "839792",
+        "canonicalCode": "920792",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 610,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920792.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "830809",
+        "canonicalCode": "920809",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 615,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920809.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "430556",
+        "canonicalCode": "920556",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 619,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920556.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "837663",
+        "canonicalCode": "920663",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 621,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920663.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "833575",
+        "canonicalCode": "920575",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 621,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920575.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "835857",
+        "canonicalCode": "920057",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 622,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920057.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "872541",
+        "canonicalCode": "920541",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 624,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920541.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "830974",
+        "canonicalCode": "920974",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 626,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920974.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "836422",
+        "canonicalCode": "920422",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 631,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920422.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "834770",
+        "canonicalCode": "920770",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 632,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920770.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "430478",
+        "canonicalCode": "920478",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 635,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920478.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "831906",
+        "canonicalCode": "920906",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 636,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920906.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "839273",
+        "canonicalCode": "920273",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 637,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920273.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "832149",
+        "canonicalCode": "920249",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 639,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920249.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "834407",
+        "canonicalCode": "920407",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 640,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920407.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "873167",
+        "canonicalCode": "920367",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 645,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920367.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "832802",
+        "canonicalCode": "920802",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 648,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920802.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "832023",
+        "canonicalCode": "920023",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 650,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920023.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "430425",
+        "canonicalCode": "920425",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 653,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920425.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "873152",
+        "canonicalCode": "920252",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 655,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920252.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "839371",
+        "canonicalCode": "920371",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 656,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920371.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "834950",
+        "canonicalCode": "920950",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 661,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920950.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "872392",
+        "canonicalCode": "920392",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 668,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920392.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "838262",
+        "canonicalCode": "920262",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 668,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920262.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "831195",
+        "canonicalCode": "920195",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 668,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920195.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "831855",
+        "canonicalCode": "920855",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 669,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920855.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "872351",
+        "canonicalCode": "920351",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 669,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920351.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "838227",
+        "canonicalCode": "920227",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 670,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920227.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "873001",
+        "canonicalCode": "920001",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 671,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920001.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "833781",
+        "canonicalCode": "920781",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 672,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920781.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "836247",
+        "canonicalCode": "920247",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 673,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920247.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "872190",
+        "canonicalCode": "920190",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 673,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920190.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "430718",
+        "canonicalCode": "920718",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 674,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920718.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "831526",
+        "canonicalCode": "920526",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 671,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920526.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "873305",
+        "canonicalCode": "920505",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 675,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920505.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "834033",
+        "canonicalCode": "920033",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 675,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920033.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "830879",
+        "canonicalCode": "920879",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 676,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920879.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "836807",
+        "canonicalCode": "920807",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 676,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920807.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "838810",
+        "canonicalCode": "920810",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 678,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920810.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "870508",
+        "canonicalCode": "920608",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 678,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920608.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "833429",
+        "canonicalCode": "920429",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 679,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920429.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "833171",
+        "canonicalCode": "920571",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 679,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920571.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "836957",
+        "canonicalCode": "920957",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 680,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920957.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "833075",
+        "canonicalCode": "920075",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 680,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920075.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "834014",
+        "canonicalCode": "920014",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 681,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920014.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "836414",
+        "canonicalCode": "920414",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 682,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920414.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "870866",
+        "canonicalCode": "920866",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 683,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920866.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "833230",
+        "canonicalCode": "920230",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 683,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920230.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "836942",
+        "canonicalCode": "920942",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 684,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920942.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "430300",
+        "canonicalCode": "920300",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 685,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920300.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "831087",
+        "canonicalCode": "920087",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 685,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920087.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "832110",
+        "canonicalCode": "920110",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 686,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920110.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "831641",
+        "canonicalCode": "920641",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 688,
+        "afterObservedRows": 59,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920641.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "870199",
+        "canonicalCode": "920199",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 689,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920199.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "872374",
+        "canonicalCode": "920374",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 691,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920374.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "832662",
+        "canonicalCode": "920662",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 692,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920662.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "835237",
+        "canonicalCode": "920237",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 693,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920237.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "871634",
+        "canonicalCode": "920634",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 694,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920634.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "872808",
+        "canonicalCode": "920808",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 688,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920808.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "870357",
+        "canonicalCode": "920357",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 698,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920357.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "873339",
+        "canonicalCode": "920339",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 699,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920339.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "833914",
+        "canonicalCode": "920914",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 703,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920914.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "832876",
+        "canonicalCode": "920876",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 705,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920876.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "871753",
+        "canonicalCode": "920753",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 705,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920753.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "430139",
+        "canonicalCode": "920139",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 713,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920139.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "873527",
+        "canonicalCode": "920527",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 714,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920527.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "835892",
+        "canonicalCode": "920992",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 721,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920992.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "430476",
+        "canonicalCode": "920476",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 723,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920476.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "837046",
+        "canonicalCode": "920046",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 724,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920046.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "430685",
+        "canonicalCode": "920685",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 727,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920685.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "838402",
+        "canonicalCode": "920402",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 730,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920402.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "838971",
+        "canonicalCode": "920971",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 731,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920971.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "873122",
+        "canonicalCode": "920122",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 731,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920122.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "835207",
+        "canonicalCode": "920207",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 733,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920207.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "839790",
+        "canonicalCode": "920790",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 747,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920790.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "836270",
+        "canonicalCode": "920270",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 747,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920270.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "836395",
+        "canonicalCode": "920395",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 748,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920395.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "831152",
+        "canonicalCode": "920152",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 748,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920152.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "831834",
+        "canonicalCode": "920834",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 756,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920834.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "835985",
+        "canonicalCode": "920985",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 766,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920985.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "836871",
+        "canonicalCode": "920871",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 777,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920871.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "839725",
+        "canonicalCode": "920725",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 781,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920725.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "834062",
+        "canonicalCode": "920062",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 784,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920062.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "834639",
+        "canonicalCode": "920639",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 785,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920639.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "837821",
+        "canonicalCode": "920821",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 789,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920821.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "838670",
+        "canonicalCode": "920870",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 790,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920870.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "833943",
+        "canonicalCode": "920943",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 797,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920943.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "831278",
+        "canonicalCode": "920378",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 801,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920378.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "430564",
+        "canonicalCode": "920564",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 802,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920564.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "832491",
+        "canonicalCode": "920491",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 805,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920491.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "870299",
+        "canonicalCode": "920299",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 807,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920299.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "873223",
+        "canonicalCode": "920223",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 808,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920223.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "838171",
+        "canonicalCode": "920271",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 812,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920271.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "831167",
+        "canonicalCode": "920267",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 816,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920267.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "833533",
+        "canonicalCode": "920533",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 819,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920533.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "871970",
+        "canonicalCode": "920970",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 823,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920970.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "833580",
+        "canonicalCode": "920580",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 826,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920580.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "873169",
+        "canonicalCode": "920169",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 843,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920169.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "831689",
+        "canonicalCode": "920689",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 860,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920689.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "832419",
+        "canonicalCode": "920419",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 866,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920419.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "835179",
+        "canonicalCode": "920179",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 871,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920179.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "871857",
+        "canonicalCode": "920857",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 875,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920857.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "833346",
+        "canonicalCode": "920346",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 878,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920346.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "870204",
+        "canonicalCode": "920204",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 899,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920204.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "871245",
+        "canonicalCode": "920245",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 907,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920245.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "836720",
+        "canonicalCode": "920720",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 937,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920720.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "871981",
+        "canonicalCode": "920981",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 944,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920981.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "833873",
+        "canonicalCode": "920873",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 944,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920873.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "831832",
+        "canonicalCode": "920932",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 944,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920932.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "839680",
+        "canonicalCode": "920680",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 900,
+        "afterObservedRows": 15,
+        "lastObservedBefore": "2025-09-12",
+        "firstObservedOnOrAfter": "2025-12-11",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920680.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "833454",
+        "canonicalCode": "920454",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 944,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920454.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "870436",
+        "canonicalCode": "920436",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 944,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920436.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "836260",
+        "canonicalCode": "920260",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 944,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920260.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "832171",
+        "canonicalCode": "920171",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 941,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920171.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "832145",
+        "canonicalCode": "920145",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 944,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920145.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "837092",
+        "canonicalCode": "920092",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 944,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920092.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "832089",
+        "canonicalCode": "920089",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 948,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920089.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "831305",
+        "canonicalCode": "920405",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 950,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920405.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "838924",
+        "canonicalCode": "920924",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 952,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920924.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "836892",
+        "canonicalCode": "920892",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 956,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920892.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "872925",
+        "canonicalCode": "920925",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 959,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920925.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "836077",
+        "canonicalCode": "920077",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 991,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920077.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "835305",
+        "canonicalCode": "920305",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 938,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920305.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "835174",
+        "canonicalCode": "920174",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 988,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920174.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "831039",
+        "canonicalCode": "920039",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 987,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920039.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "871642",
+        "canonicalCode": "920642",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1000,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920642.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "832566",
+        "canonicalCode": "920566",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1002,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920566.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "430090",
+        "canonicalCode": "920090",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1002,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920090.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "871553",
+        "canonicalCode": "920553",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1007,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920553.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "839946",
+        "canonicalCode": "920146",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1021,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920146.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "832885",
+        "canonicalCode": "920885",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1029,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920885.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "834765",
+        "canonicalCode": "920765",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1027,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920765.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "831768",
+        "canonicalCode": "920768",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1037,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920768.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "837212",
+        "canonicalCode": "920212",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1049,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920212.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "833523",
+        "canonicalCode": "920523",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1053,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920523.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "831726",
+        "canonicalCode": "920726",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1054,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920726.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "832225",
+        "canonicalCode": "920225",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1113,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920225.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "830832",
+        "canonicalCode": "920832",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1109,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920832.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "834599",
+        "canonicalCode": "920599",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1119,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920599.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "832735",
+        "canonicalCode": "920735",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1119,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920735.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "836239",
+        "canonicalCode": "920239",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1117,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920239.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "833427",
+        "canonicalCode": "920427",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1104,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920427.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "838275",
+        "canonicalCode": "920275",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1129,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920275.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "836826",
+        "canonicalCode": "920826",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1129,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920826.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "833509",
+        "canonicalCode": "920509",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1134,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920509.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "837344",
+        "canonicalCode": "920344",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1129,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920344.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "836675",
+        "canonicalCode": "920675",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1152,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920675.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "430510",
+        "canonicalCode": "920510",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1150,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920510.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "831856",
+        "canonicalCode": "920856",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1130,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920856.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "832000",
+        "canonicalCode": "920000",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1136,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920000.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "835670",
+        "canonicalCode": "920670",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1142,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920670.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "838030",
+        "canonicalCode": "920030",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1142,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920030.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "430047",
+        "canonicalCode": "920047",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1150,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920047.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "871396",
+        "canonicalCode": "920396",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1126,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920396.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "830839",
+        "canonicalCode": "920839",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1148,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920839.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "830964",
+        "canonicalCode": "920964",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1147,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920964.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "831961",
+        "canonicalCode": "920961",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1146,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920961.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "830946",
+        "canonicalCode": "920946",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1148,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920946.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "833819",
+        "canonicalCode": "920819",
+        "effectiveDate": "2025-05-06",
+        "batch": "pilot",
+        "beforeObservedRows": 1046,
+        "afterObservedRows": 165,
+        "lastObservedBefore": "2025-04-30",
+        "firstObservedOnOrAfter": "2025-05-06",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920819.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200025603.html"
+      },
+      {
+        "oldCode": "830799",
+        "canonicalCode": "920799",
+        "effectiveDate": "2025-05-06",
+        "batch": "pilot",
+        "beforeObservedRows": 1046,
+        "afterObservedRows": 165,
+        "lastObservedBefore": "2025-04-30",
+        "firstObservedOnOrAfter": "2025-05-06",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920799.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200025603.html"
+      },
+      {
+        "oldCode": "839729",
+        "canonicalCode": "920729",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1152,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920729.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "834682",
+        "canonicalCode": "920682",
+        "effectiveDate": "2025-05-06",
+        "batch": "pilot",
+        "beforeObservedRows": 1047,
+        "afterObservedRows": 165,
+        "lastObservedBefore": "2025-04-30",
+        "firstObservedOnOrAfter": "2025-05-06",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920682.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200025603.html"
+      },
+      {
+        "oldCode": "835640",
+        "canonicalCode": "920640",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1150,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920640.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "835508",
+        "canonicalCode": "920508",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1136,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920508.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "430489",
+        "canonicalCode": "920489",
+        "effectiveDate": "2025-05-06",
+        "batch": "pilot",
+        "beforeObservedRows": 1034,
+        "afterObservedRows": 165,
+        "lastObservedBefore": "2025-04-30",
+        "firstObservedOnOrAfter": "2025-05-06",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920489.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200025603.html"
+      },
+      {
+        "oldCode": "834475",
+        "canonicalCode": "920475",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1142,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920475.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "831445",
+        "canonicalCode": "920445",
+        "effectiveDate": "2025-05-06",
+        "batch": "pilot",
+        "beforeObservedRows": 1047,
+        "afterObservedRows": 165,
+        "lastObservedBefore": "2025-04-30",
+        "firstObservedOnOrAfter": "2025-05-06",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920445.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200025603.html"
+      },
+      {
+        "oldCode": "836433",
+        "canonicalCode": "920433",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1150,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920433.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "430418",
+        "canonicalCode": "920418",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1144,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920418.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "834415",
+        "canonicalCode": "920415",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1133,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920415.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "831370",
+        "canonicalCode": "920370",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1150,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920370.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "835368",
+        "canonicalCode": "920368",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1152,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920368.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "832278",
+        "canonicalCode": "920278",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1151,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920278.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "833266",
+        "canonicalCode": "920266",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1150,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920266.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "836263",
+        "canonicalCode": "920263",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1135,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920263.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "837242",
+        "canonicalCode": "920242",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1134,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920242.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "430198",
+        "canonicalCode": "920198",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1146,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920198.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "835185",
+        "canonicalCode": "920185",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1152,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920185.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "835184",
+        "canonicalCode": "920184",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1149,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920184.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "839167",
+        "canonicalCode": "920167",
+        "effectiveDate": "2025-05-06",
+        "batch": "pilot",
+        "beforeObservedRows": 1045,
+        "afterObservedRows": 165,
+        "lastObservedBefore": "2025-04-30",
+        "firstObservedOnOrAfter": "2025-05-06",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920167.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200025603.html"
+      },
+      {
+        "oldCode": "838163",
+        "canonicalCode": "920163",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1137,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920163.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "836149",
+        "canonicalCode": "920149",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1148,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920149.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "834021",
+        "canonicalCode": "920021",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1151,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920021.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "831010",
+        "canonicalCode": "920010",
+        "effectiveDate": "2025-10-09",
+        "batch": "batch",
+        "beforeObservedRows": 1151,
+        "afterObservedRows": 60,
+        "lastObservedBefore": "2025-09-30",
+        "firstObservedOnOrAfter": "2025-10-09",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/920010.csv"
+        ],
+        "effectiveDateSource": "https://www.bse.cn/important_news/200026735.html"
+      },
+      {
+        "oldCode": "300114",
+        "canonicalCode": "302132",
+        "effectiveDate": "2025-02-17",
+        "batch": "issuer_notice",
+        "beforeObservedRows": 985,
+        "afterObservedRows": 217,
+        "lastObservedBefore": "2025-02-14",
+        "firstObservedOnOrAfter": "2025-02-17",
+        "matchingAliasOverlapRows": 0,
+        "sourceFiles": [
+          "outputs/live-market-data/history-archive/daily/sina-none/302132.csv"
+        ],
+        "effectiveDateSource": "https://static.cninfo.com.cn/finalpage/2025-02-15/1222544408.PDF"
+      }
+    ]
+  },
+  "workingDatabase": {
+    "rows": 3880107,
+    "distinctCanonicalCodes": 5596,
+    "oldAliasesDuplicatedAsSecurities": 0,
+    "modified": false
+  },
+  "transferReview": [
+    {
+      "oldCode": "832317",
+      "newCode": "688287",
+      "oldTerminationDate": "2022-04-26",
+      "oldCodeExcludedFromTarget": true,
+      "newCodeIncluded": true
+    },
+    {
+      "oldCode": "833874",
+      "newCode": "301192",
+      "oldTerminationDate": "2022-07-18",
+      "oldCodeExcludedFromTarget": true,
+      "newCodeIncluded": true
+    },
+    {
+      "oldCode": "833994",
+      "newCode": "301321",
+      "oldTerminationDate": "2022-07-25",
+      "oldCodeExcludedFromTarget": true,
+      "newCodeIncluded": true
+    }
+  ],
+  "symbolHistoryFingerprint": "faba20fc4448a9a5f07c8c88b0719fe12f5a2584fe6f1344318173057b1732c2",
+  "canRunBacktest": false,
+  "note": "只完成身份及代码有效期核验。原始价格、状态和账户未改写；缺K线与停牌、公司行动、价格限制及全市场因子仍由后续阶段处理。",
+  "validation": {
+    "pythonUnitTests": 40,
+    "pipelineApiTests": 4,
+    "desktop": "passed",
+    "mobile": "passed",
+    "liveService": "passed",
+    "missingSnapshotStillBlocksBacktest": true
+  }
+}

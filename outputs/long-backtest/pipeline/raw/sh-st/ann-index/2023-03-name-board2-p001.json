@@ -1,0 +1,143 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2023-03-01",
+    "END_DATE": "2023-03-31",
+    "SECURITY_CODE": "",
+    "TITLE": "简称",
+    "BULLETIN_TYPE": "",
+    "stockType": "2"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T09:57:15.491395+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2023-03-31\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2023-03-01\",\"TITLE\":\"简称\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448196279239782\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688337\",\"SECURITY_NAME\":\"普源精电\",\"SSEDATE\":\"2023-03-29\",\"TITLE\":\"普源精电科技股份有限公司关于首次实现盈利暨取消股票简称特别标识U的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-03-29\\/688337_20230329_VRHH.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248135189018055\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688521\",\"SECURITY_NAME\":\"芯原股份\",\"SSEDATE\":\"2023-03-25\",\"TITLE\":\"关于首次实现盈利暨取消股票简称标识U的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-03-25\\/688521_20230325_P3QJ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8247951933909318\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688091\",\"SECURITY_NAME\":\"上海谊众\",\"SSEDATE\":\"2023-03-01\",\"TITLE\":\"上海谊众药业股份有限公司关于首次实现盈利暨取消股票简称标识U的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-03-01\\/688091_20230301_6615.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":3},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448196279239782\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688337\",\"SECURITY_NAME\":\"普源精电\",\"SSEDATE\":\"2023-03-29\",\"TITLE\":\"普源精电科技股份有限公司关于首次实现盈利暨取消股票简称特别标识U的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-03-29\\/688337_20230329_VRHH.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248135189018055\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688521\",\"SECURITY_NAME\":\"芯原股份\",\"SSEDATE\":\"2023-03-25\",\"TITLE\":\"关于首次实现盈利暨取消股票简称标识U的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-03-25\\/688521_20230325_P3QJ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8247951933909318\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688091\",\"SECURITY_NAME\":\"上海谊众\",\"SSEDATE\":\"2023-03-01\",\"TITLE\":\"上海谊众药业股份有限公司关于首次实现盈利暨取消股票简称标识U的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-03-01\\/688091_20230301_6615.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"2\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2023-03-31",
+    "SECURITY_CODE": "",
+    "START_DATE": "2023-03-01",
+    "TITLE": "简称",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448196279239782",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688337",
+            "SECURITY_NAME": "普源精电",
+            "SSEDATE": "2023-03-29",
+            "TITLE": "普源精电科技股份有限公司关于首次实现盈利暨取消股票简称特别标识U的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-03-29/688337_20230329_VRHH.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248135189018055",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688521",
+            "SECURITY_NAME": "芯原股份",
+            "SSEDATE": "2023-03-25",
+            "TITLE": "关于首次实现盈利暨取消股票简称标识U的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-03-25/688521_20230325_P3QJ.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8247951933909318",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688091",
+            "SECURITY_NAME": "上海谊众",
+            "SSEDATE": "2023-03-01",
+            "TITLE": "上海谊众药业股份有限公司关于首次实现盈利暨取消股票简称标识U的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-03-01/688091_20230301_6615.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 3
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448196279239782",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688337",
+          "SECURITY_NAME": "普源精电",
+          "SSEDATE": "2023-03-29",
+          "TITLE": "普源精电科技股份有限公司关于首次实现盈利暨取消股票简称特别标识U的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-03-29/688337_20230329_VRHH.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248135189018055",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688521",
+          "SECURITY_NAME": "芯原股份",
+          "SSEDATE": "2023-03-25",
+          "TITLE": "关于首次实现盈利暨取消股票简称标识U的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-03-25/688521_20230325_P3QJ.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8247951933909318",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688091",
+          "SECURITY_NAME": "上海谊众",
+          "SSEDATE": "2023-03-01",
+          "TITLE": "上海谊众药业股份有限公司关于首次实现盈利暨取消股票简称标识U的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-03-01/688091_20230301_6615.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "2"
+  }
+}

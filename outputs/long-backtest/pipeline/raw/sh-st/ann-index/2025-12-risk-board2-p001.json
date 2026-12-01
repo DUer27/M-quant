@@ -1,0 +1,115 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2025-12-01",
+    "END_DATE": "2025-12-31",
+    "SECURITY_CODE": "",
+    "TITLE": "风险警示",
+    "BULLETIN_TYPE": "",
+    "stockType": "2"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T10:01:10.752988+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2025-12-31\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2025-12-01\",\"TITLE\":\"风险警示\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"其他重大事项\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6526337816114609\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688184\",\"SECURITY_NAME\":\"ST帕瓦\",\"SSEDATE\":\"2025-12-30\",\"TITLE\":\"浙江帕瓦新能源股份有限公司关于公司股票被实施其他风险警示的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-12-30\\/688184_20251230_Y7UL.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他重大事项\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6526337816108583\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688646\",\"SECURITY_NAME\":\"ST逸飞\",\"SSEDATE\":\"2025-12-30\",\"TITLE\":\"逸飞激光关于公司股票被实施其他风险警示的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-12-30\\/688646_20251230_24J2.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":2},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"其他重大事项\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6526337816114609\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688184\",\"SECURITY_NAME\":\"ST帕瓦\",\"SSEDATE\":\"2025-12-30\",\"TITLE\":\"浙江帕瓦新能源股份有限公司关于公司股票被实施其他风险警示的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-12-30\\/688184_20251230_Y7UL.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他重大事项\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"6526337816108583\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688646\",\"SECURITY_NAME\":\"ST逸飞\",\"SSEDATE\":\"2025-12-30\",\"TITLE\":\"逸飞激光关于公司股票被实施其他风险警示的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-12-30\\/688646_20251230_24J2.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"2\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2025-12-31",
+    "SECURITY_CODE": "",
+    "START_DATE": "2025-12-01",
+    "TITLE": "风险警示",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "其他重大事项",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "6526337816114609",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688184",
+            "SECURITY_NAME": "ST帕瓦",
+            "SSEDATE": "2025-12-30",
+            "TITLE": "浙江帕瓦新能源股份有限公司关于公司股票被实施其他风险警示的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-12-30/688184_20251230_Y7UL.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "其他重大事项",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "6526337816108583",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688646",
+            "SECURITY_NAME": "ST逸飞",
+            "SSEDATE": "2025-12-30",
+            "TITLE": "逸飞激光关于公司股票被实施其他风险警示的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-12-30/688646_20251230_24J2.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 2
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "其他重大事项",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "6526337816114609",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688184",
+          "SECURITY_NAME": "ST帕瓦",
+          "SSEDATE": "2025-12-30",
+          "TITLE": "浙江帕瓦新能源股份有限公司关于公司股票被实施其他风险警示的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-12-30/688184_20251230_Y7UL.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "其他重大事项",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "6526337816108583",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688646",
+          "SECURITY_NAME": "ST逸飞",
+          "SSEDATE": "2025-12-30",
+          "TITLE": "逸飞激光关于公司股票被实施其他风险警示的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-12-30/688646_20251230_24J2.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "2"
+  }
+}

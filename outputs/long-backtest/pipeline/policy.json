@@ -1,0 +1,70 @@
+{
+  "schema": "annual-backfill-policy.v1",
+  "requestedRange": {
+    "start": "2023-01-01",
+    "end": "2025-12-31"
+  },
+  "universe": "historical_all_a",
+  "warmupStart": "2021-01-01",
+  "numericFallback": {
+    "method": "previous_next_observation_arithmetic_mean",
+    "authorizedByUser": true,
+    "afterAlternateSources": true,
+    "preserveOriginalFiles": true,
+    "tagEveryCell": true,
+    "usesFutureData": true,
+    "resultClassification": "exploratory_with_future_interpolation",
+    "allowedFields": [
+      "open",
+      "high",
+      "low",
+      "close",
+      "volume",
+      "amount"
+    ],
+    "forbiddenFields": [
+      "ipoDate",
+      "outDate",
+      "securityIdentity",
+      "tradestatus",
+      "isST",
+      "corporateActions",
+      "adjustmentFactor",
+      "priceLimitRule"
+    ]
+  },
+  "stages": [
+    {
+      "id": "security_master",
+      "status": "completed",
+      "detail": "证券主身份、上市日期和249组代码有效期已核验；北交所6组试点、242组批量切换，中航1组更码，原始行情身份衔接检查通过。",
+      "verifiedAt": "2026-12-01T09:29:23.858372+00:00"
+    },
+    {
+      "id": "status_actions_gaps",
+      "status": "in_progress",
+      "detail": "主表与代码沿革已通过；继续核验历史ST、停复牌、公司行动及行情缺口。"
+    },
+    {
+      "id": "all_a_factors",
+      "status": "pending"
+    },
+    {
+      "id": "immutable_snapshot",
+      "status": "pending"
+    },
+    {
+      "id": "three_year_validation",
+      "status": "pending"
+    }
+  ],
+  "masterSummary": {
+    "targetStocks": 5596,
+    "aliases": 249,
+    "unresolvedListingDates": 0,
+    "identityCorrections": 1,
+    "unresolvedSymbolEffectiveDates": 0,
+    "verifiedSymbolMappings": 249,
+    "symbolHistoryFingerprint": "faba20fc4448a9a5f07c8c88b0719fe12f5a2584fe6f1344318173057b1732c2"
+  }
+}

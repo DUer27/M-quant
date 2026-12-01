@@ -1,0 +1,255 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2024-04-01",
+    "END_DATE": "2024-04-30",
+    "SECURITY_CODE": "",
+    "TITLE": "退市整理",
+    "BULLETIN_TYPE": "",
+    "stockType": "1"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T09:58:50.314641+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2024-04-30\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2024-04-01\",\"TITLE\":\"退市整理\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451555943508826\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603603\",\"SECURITY_NAME\":\"退市博天\",\"SSEDATE\":\"2024-04-18\",\"TITLE\":\"博天环境集团股份有限公司关于公司股票进入退市整理期交易的第八次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-04-18\\/603603_20240418_BEZL.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451555943269303\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603603\",\"SECURITY_NAME\":\"退市博天\",\"SSEDATE\":\"2024-04-17\",\"TITLE\":\"博天环境集团股份有限公司关于公司股票进入退市整理期交易的第七次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-04-17\\/603603_20240417_6SMV.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451555943002969\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603603\",\"SECURITY_NAME\":\"退市博天\",\"SSEDATE\":\"2024-04-16\",\"TITLE\":\"博天环境集团股份有限公司关于公司股票进入退市整理期交易的第六次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-04-16\\/603603_20240416_AH2C.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8251494853000662\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603603\",\"SECURITY_NAME\":\"退市博天\",\"SSEDATE\":\"2024-04-13\",\"TITLE\":\"博天环境集团股份有限公司关于公司股票进入退市整理期交易的第五次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-04-13\\/603603_20240413_OVXU.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451494858824307\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603603\",\"SECURITY_NAME\":\"退市博天\",\"SSEDATE\":\"2024-04-12\",\"TITLE\":\"博天环境集团股份有限公司关于公司股票进入退市整理期交易的第四次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-04-12\\/603603_20240412_PG3M.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8251494852580935\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603603\",\"SECURITY_NAME\":\"退市博天\",\"SSEDATE\":\"2024-04-11\",\"TITLE\":\"博天环境集团股份有限公司关于公司股票进入退市整理期交易的第三次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-04-11\\/603603_20240411_3WBR.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451433773698171\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603603\",\"SECURITY_NAME\":\"退市博天\",\"SSEDATE\":\"2024-04-03\",\"TITLE\":\"博天环境集团股份有限公司关于公司股票进入退市整理期交易的第二次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-04-03\\/603603_20240403_7Z38.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":7},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451555943508826\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603603\",\"SECURITY_NAME\":\"退市博天\",\"SSEDATE\":\"2024-04-18\",\"TITLE\":\"博天环境集团股份有限公司关于公司股票进入退市整理期交易的第八次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-04-18\\/603603_20240418_BEZL.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451555943269303\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603603\",\"SECURITY_NAME\":\"退市博天\",\"SSEDATE\":\"2024-04-17\",\"TITLE\":\"博天环境集团股份有限公司关于公司股票进入退市整理期交易的第七次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-04-17\\/603603_20240417_6SMV.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451555943002969\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603603\",\"SECURITY_NAME\":\"退市博天\",\"SSEDATE\":\"2024-04-16\",\"TITLE\":\"博天环境集团股份有限公司关于公司股票进入退市整理期交易的第六次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-04-16\\/603603_20240416_AH2C.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8251494853000662\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603603\",\"SECURITY_NAME\":\"退市博天\",\"SSEDATE\":\"2024-04-13\",\"TITLE\":\"博天环境集团股份有限公司关于公司股票进入退市整理期交易的第五次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-04-13\\/603603_20240413_OVXU.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451494858824307\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603603\",\"SECURITY_NAME\":\"退市博天\",\"SSEDATE\":\"2024-04-12\",\"TITLE\":\"博天环境集团股份有限公司关于公司股票进入退市整理期交易的第四次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-04-12\\/603603_20240412_PG3M.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8251494852580935\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603603\",\"SECURITY_NAME\":\"退市博天\",\"SSEDATE\":\"2024-04-11\",\"TITLE\":\"博天环境集团股份有限公司关于公司股票进入退市整理期交易的第三次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-04-11\\/603603_20240411_3WBR.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451433773698171\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603603\",\"SECURITY_NAME\":\"退市博天\",\"SSEDATE\":\"2024-04-03\",\"TITLE\":\"博天环境集团股份有限公司关于公司股票进入退市整理期交易的第二次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-04-03\\/603603_20240403_7Z38.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"1\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2024-04-30",
+    "SECURITY_CODE": "",
+    "START_DATE": "2024-04-01",
+    "TITLE": "退市整理",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8451555943508826",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603603",
+            "SECURITY_NAME": "退市博天",
+            "SSEDATE": "2024-04-18",
+            "TITLE": "博天环境集团股份有限公司关于公司股票进入退市整理期交易的第八次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-04-18/603603_20240418_BEZL.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8451555943269303",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603603",
+            "SECURITY_NAME": "退市博天",
+            "SSEDATE": "2024-04-17",
+            "TITLE": "博天环境集团股份有限公司关于公司股票进入退市整理期交易的第七次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-04-17/603603_20240417_6SMV.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8451555943002969",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603603",
+            "SECURITY_NAME": "退市博天",
+            "SSEDATE": "2024-04-16",
+            "TITLE": "博天环境集团股份有限公司关于公司股票进入退市整理期交易的第六次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-04-16/603603_20240416_AH2C.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8251494853000662",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603603",
+            "SECURITY_NAME": "退市博天",
+            "SSEDATE": "2024-04-13",
+            "TITLE": "博天环境集团股份有限公司关于公司股票进入退市整理期交易的第五次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-04-13/603603_20240413_OVXU.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8451494858824307",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603603",
+            "SECURITY_NAME": "退市博天",
+            "SSEDATE": "2024-04-12",
+            "TITLE": "博天环境集团股份有限公司关于公司股票进入退市整理期交易的第四次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-04-12/603603_20240412_PG3M.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8251494852580935",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603603",
+            "SECURITY_NAME": "退市博天",
+            "SSEDATE": "2024-04-11",
+            "TITLE": "博天环境集团股份有限公司关于公司股票进入退市整理期交易的第三次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-04-11/603603_20240411_3WBR.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8451433773698171",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603603",
+            "SECURITY_NAME": "退市博天",
+            "SSEDATE": "2024-04-03",
+            "TITLE": "博天环境集团股份有限公司关于公司股票进入退市整理期交易的第二次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-04-03/603603_20240403_7Z38.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 7
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8451555943508826",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603603",
+          "SECURITY_NAME": "退市博天",
+          "SSEDATE": "2024-04-18",
+          "TITLE": "博天环境集团股份有限公司关于公司股票进入退市整理期交易的第八次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-04-18/603603_20240418_BEZL.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8451555943269303",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603603",
+          "SECURITY_NAME": "退市博天",
+          "SSEDATE": "2024-04-17",
+          "TITLE": "博天环境集团股份有限公司关于公司股票进入退市整理期交易的第七次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-04-17/603603_20240417_6SMV.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8451555943002969",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603603",
+          "SECURITY_NAME": "退市博天",
+          "SSEDATE": "2024-04-16",
+          "TITLE": "博天环境集团股份有限公司关于公司股票进入退市整理期交易的第六次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-04-16/603603_20240416_AH2C.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8251494853000662",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603603",
+          "SECURITY_NAME": "退市博天",
+          "SSEDATE": "2024-04-13",
+          "TITLE": "博天环境集团股份有限公司关于公司股票进入退市整理期交易的第五次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-04-13/603603_20240413_OVXU.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8451494858824307",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603603",
+          "SECURITY_NAME": "退市博天",
+          "SSEDATE": "2024-04-12",
+          "TITLE": "博天环境集团股份有限公司关于公司股票进入退市整理期交易的第四次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-04-12/603603_20240412_PG3M.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8251494852580935",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603603",
+          "SECURITY_NAME": "退市博天",
+          "SSEDATE": "2024-04-11",
+          "TITLE": "博天环境集团股份有限公司关于公司股票进入退市整理期交易的第三次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-04-11/603603_20240411_3WBR.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8451433773698171",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603603",
+          "SECURITY_NAME": "退市博天",
+          "SSEDATE": "2024-04-03",
+          "TITLE": "博天环境集团股份有限公司关于公司股票进入退市整理期交易的第二次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-04-03/603603_20240403_7Z38.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "1"
+  }
+}

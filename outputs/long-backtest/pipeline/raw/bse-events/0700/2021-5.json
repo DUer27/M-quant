@@ -1,0 +1,296 @@
+{
+  "source": "https://www.bse.cn/tradingtipsController/tradingtipsExPage.do",
+  "parameters": {
+    "xxfcbj[]": "2",
+    "label[]": [
+      "0",
+      "2"
+    ],
+    "typecode": "0700",
+    "companycode": "",
+    "publishDate": "",
+    "startTime": "2021-01-01",
+    "endTime": "2021-12-31",
+    "page": "5",
+    "needPublishDate": "true",
+    "isInit": "0",
+    "sortfield": "publish_date",
+    "sorttype": "asc"
+  },
+  "retrievedAt": "2026-12-01T08:19:51.820971+00:00",
+  "data": [
+    [
+      {
+        "content": [
+          {
+            "comments": "N拾比佰变更为拾比佰",
+            "companycode": "831768",
+            "companyname": "拾比佰",
+            "productType": "10",
+            "publishdate": "2021-06-29",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派2.500000元",
+            "companycode": "831010",
+            "companyname": "XD凯添燃",
+            "productType": "10",
+            "publishdate": "2021-07-01",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "834765",
+            "companyname": "N美之高",
+            "productType": "10",
+            "publishdate": "2021-07-05",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "美之高变更为N美之高",
+            "companycode": "834765",
+            "companyname": "N美之高",
+            "productType": "10",
+            "publishdate": "2021-07-05",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N美之高变更为美之高",
+            "companycode": "834765",
+            "companyname": "美之高",
+            "productType": "10",
+            "publishdate": "2021-07-06",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派2.000000元",
+            "companycode": "835508",
+            "companyname": "XD殷图网",
+            "productType": "10",
+            "publishdate": "2021-07-07",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "832885",
+            "companyname": "N星辰",
+            "productType": "10",
+            "publishdate": "2021-07-08",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "星辰科技变更为N星辰",
+            "companycode": "832885",
+            "companyname": "N星辰",
+            "productType": "10",
+            "publishdate": "2021-07-08",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "833523",
+            "companyname": "德瑞锂电",
+            "productType": "10",
+            "publishdate": "2021-07-08",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派4.500000元",
+            "companycode": "430510",
+            "companyname": "XD丰光精",
+            "productType": "10",
+            "publishdate": "2021-07-09",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N星辰变更为星辰科技",
+            "companycode": "832885",
+            "companyname": "星辰科技",
+            "productType": "10",
+            "publishdate": "2021-07-09",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "837212",
+            "companyname": "智新电子",
+            "productType": "10",
+            "publishdate": "2021-07-13",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "839946",
+            "companyname": "N华阳",
+            "productType": "10",
+            "publishdate": "2021-07-20",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "华阳变速变更为N华阳",
+            "companycode": "839946",
+            "companyname": "N华阳",
+            "productType": "10",
+            "publishdate": "2021-07-20",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N华阳变更为华阳变速",
+            "companycode": "839946",
+            "companyname": "华阳变速",
+            "productType": "10",
+            "publishdate": "2021-07-21",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "831768",
+            "companyname": "拾比佰",
+            "productType": "10",
+            "publishdate": "2021-07-30",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "871553",
+            "companyname": "N凯腾",
+            "productType": "10",
+            "publishdate": "2021-08-06",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "凯腾精工变更为N凯腾",
+            "companycode": "871553",
+            "companyname": "N凯腾",
+            "productType": "10",
+            "publishdate": "2021-08-06",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "430090",
+            "companyname": "N同辉",
+            "productType": "10",
+            "publishdate": "2021-08-09",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "同辉信息变更为N同辉",
+            "companycode": "430090",
+            "companyname": "N同辉",
+            "productType": "10",
+            "publishdate": "2021-08-09",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          }
+        ],
+        "firstPage": false,
+        "lastPage": false,
+        "number": 5,
+        "numberOfElements": 20,
+        "size": 20,
+        "sort": null,
+        "totalElements": 227,
+        "totalPages": 12
+      }
+    ],
+    [
+      {
+        "typecode": "0101",
+        "num": 11,
+        "typename": "上市/挂牌"
+      },
+      {
+        "typecode": "0200",
+        "num": 37,
+        "typename": "增发上市"
+      },
+      {
+        "typecode": "0400",
+        "num": 61,
+        "typename": "除权除息"
+      },
+      {
+        "typecode": "0600",
+        "num": 5,
+        "typename": "停牌"
+      },
+      {
+        "typecode": "0700",
+        "num": 30,
+        "typename": "复牌"
+      },
+      {
+        "typecode": "1000",
+        "num": 62,
+        "typename": "简称变更"
+      },
+      {
+        "typecode": "9001",
+        "num": 21,
+        "typename": "盘中临停"
+      }
+    ],
+    "2021-01-01",
+    "2021-12-31"
+  ]
+}

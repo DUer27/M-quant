@@ -1,0 +1,115 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2025-03-01",
+    "END_DATE": "2025-03-31",
+    "SECURITY_CODE": "",
+    "TITLE": "简称",
+    "BULLETIN_TYPE": "",
+    "stockType": "2"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T10:00:08.336582+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2025-03-31\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2025-03-01\",\"TITLE\":\"简称\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8454549099593887\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688506\",\"SECURITY_NAME\":\"百利天恒\",\"SSEDATE\":\"2025-03-29\",\"TITLE\":\"四川百利天恒药业股份有限公司关于首次实现盈利暨取消股票简称特别标识U的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-03-29\\/688506_20250329_2G3W.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254549092905114\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688351\",\"SECURITY_NAME\":\"微电生理\",\"SSEDATE\":\"2025-03-28\",\"TITLE\":\"关于首次实现盈利暨取消股票简称标识U的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-03-28\\/688351_20250328_DVH1.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":2},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8454549099593887\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688506\",\"SECURITY_NAME\":\"百利天恒\",\"SSEDATE\":\"2025-03-29\",\"TITLE\":\"四川百利天恒药业股份有限公司关于首次实现盈利暨取消股票简称特别标识U的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-03-29\\/688506_20250329_2G3W.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254549092905114\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688351\",\"SECURITY_NAME\":\"微电生理\",\"SSEDATE\":\"2025-03-28\",\"TITLE\":\"关于首次实现盈利暨取消股票简称标识U的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-03-28\\/688351_20250328_DVH1.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"2\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2025-03-31",
+    "SECURITY_CODE": "",
+    "START_DATE": "2025-03-01",
+    "TITLE": "简称",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8454549099593887",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688506",
+            "SECURITY_NAME": "百利天恒",
+            "SSEDATE": "2025-03-29",
+            "TITLE": "四川百利天恒药业股份有限公司关于首次实现盈利暨取消股票简称特别标识U的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-03-29/688506_20250329_2G3W.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8254549092905114",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688351",
+            "SECURITY_NAME": "微电生理",
+            "SSEDATE": "2025-03-28",
+            "TITLE": "关于首次实现盈利暨取消股票简称标识U的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-03-28/688351_20250328_DVH1.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 2
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8454549099593887",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688506",
+          "SECURITY_NAME": "百利天恒",
+          "SSEDATE": "2025-03-29",
+          "TITLE": "四川百利天恒药业股份有限公司关于首次实现盈利暨取消股票简称特别标识U的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-03-29/688506_20250329_2G3W.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8254549092905114",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688351",
+          "SECURITY_NAME": "微电生理",
+          "SSEDATE": "2025-03-28",
+          "TITLE": "关于首次实现盈利暨取消股票简称标识U的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-03-28/688351_20250328_DVH1.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "2"
+  }
+}

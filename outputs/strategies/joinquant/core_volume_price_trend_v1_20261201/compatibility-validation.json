@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-01",
+  "compatibilityVersion": "jq-compat-20261201-r8",
+  "actualLogEvidence": {
+    "confirmedRejectedCode": "688036.XSHG",
+    "quantity": 579,
+    "attempts": 5,
+    "cause": "Missing STAR market-order protection limit",
+    "positionWarnings": 103
+  },
+  "fixes": [
+    "STAR orders retain market-order semantics and pass known daily high/low limit as buy/sell protection through MarketOrderStyle.",
+    "Read position only after actual-key membership check."
+  ],
+  "changedFunctionsSinceR7": [
+    "_position_amount",
+    "market_open"
+  ],
+  "selectionFactorsAndSizingFunctionsUnchanged": true,
+  "formulaSha256": "54ca6046567a40ad03179f030fb4fcfea17c1fada565af89917eb886d473f4b4",
+  "offlineTestsPassed": 38,
+  "newRegressionCases": [
+    "r7 five rejected 579-share attempts",
+    "r8 protected STAR buy",
+    "r8 protected STAR sell",
+    "nonexistent position mapping",
+    "invalid protection cannot submit unprotected order"
+  ],
+  "joinquantR8ServerRetested": false,
+  "fullCrossPlatformReconciliationComplete": false,
+  "sourceReconciliation": "JOINQUANT_LOG_RECONCILIATION.json",
+  "strategySha256": "bd95fe6e99bdd314b29c7ed96db9c6b530a2eb4ffade362825732f4813a713dc",
+  "recommendedFile": "strategy_joinquant_compat_r8.py"
+}

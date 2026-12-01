@@ -1,0 +1,10 @@
+{
+  "disabledHosts": {
+    "static.sse.com.cn": {
+      "reason": "X-Tengine-Error: denied by bot; HTTP 200 HTML challenge, not PDF",
+      "retryAllowed": false,
+      "detectedAt": "2026-12-01T09:57:38Z"
+    }
+  },
+  "note": "查询公告索引的query.sse.com.cn仍正常；不解防护、不切换IP或身份。附件改查独立公开披露源。"
+}

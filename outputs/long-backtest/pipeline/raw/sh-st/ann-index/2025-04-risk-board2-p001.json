@@ -1,0 +1,391 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2025-04-01",
+    "END_DATE": "2025-04-30",
+    "SECURITY_CODE": "",
+    "TITLE": "风险警示",
+    "BULLETIN_TYPE": "",
+    "stockType": "2"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T10:00:13.137325+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2025-04-30\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2025-04-01\",\"TITLE\":\"风险警示\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8454854523674046\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688184\",\"SECURITY_NAME\":\"帕瓦股份\",\"SSEDATE\":\"2025-04-30\",\"TITLE\":\"浙江帕瓦新能源股份有限公司关于股票被实施其他风险警示暨股票停牌的提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-30\\/688184_20250430_BWHD.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254854517755078\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688282\",\"SECURITY_NAME\":\"*ST导航\",\"SSEDATE\":\"2025-04-30\",\"TITLE\":\"北京理工导航控制科技股份有限公司关于撤销退市风险警示暨停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-30\\/688282_20250430_N0GN.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254854518087484\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688511\",\"SECURITY_NAME\":\"天微电子\",\"SSEDATE\":\"2025-04-30\",\"TITLE\":\"关于实施退市风险警示暨停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-30\\/688511_20250430_33UQ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8454854524355266\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688646\",\"SECURITY_NAME\":\"逸飞激光\",\"SSEDATE\":\"2025-04-30\",\"TITLE\":\"逸飞激光关于股票被实施其他风险警示暨股票停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-30\\/688646_20250430_B2ET.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254854516766897\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688287\",\"SECURITY_NAME\":\"ST观典\",\"SSEDATE\":\"2025-04-29\",\"TITLE\":\"关于实施退市风险警示及叠加其他风险警示暨公司股票停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-29\\/688287_20250429_7FJK.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他重大事项\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254793433479914\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688287\",\"SECURITY_NAME\":\"ST观典\",\"SSEDATE\":\"2025-04-26\",\"TITLE\":\"关于公司股票可能被实施退市风险警示的第三次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-26\\/688287_20250426_JFH6.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254793433285673\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688511\",\"SECURITY_NAME\":\"天微电子\",\"SSEDATE\":\"2025-04-26\",\"TITLE\":\"关于公司股票可能被实施退市风险警示的第三次风险提示性公告 \",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-26\\/688511_20250426_DBN6.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8454793437501078\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688282\",\"SECURITY_NAME\":\"*ST导航\",\"SSEDATE\":\"2025-04-22\",\"TITLE\":\"北京理工导航控制科技股份有限公司关于申请撤销公司股票退市风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-22\\/688282_20250422_J756.pdf\"},{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8454793437501078\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"688282\",\"SECURITY_NAME\":\"*ST导航\",\"SSEDATE\":\"2025-04-22\",\"TITLE\":\"中国国际金融股份有限公司关于北京理工导航控制科技股份有限公司申请撤销公司股票退市风险警示的核查意见\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-22\\/688282_20250422_OG1T.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他重大事项\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8454732353819785\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688287\",\"SECURITY_NAME\":\"ST观典\",\"SSEDATE\":\"2025-04-19\",\"TITLE\":\"关于公司股票可能被实施退市风险警示的第二次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-19\\/688287_20250419_UEES.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"业绩预告、业绩快报和盈利预测\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8454671268987803\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688287\",\"SECURITY_NAME\":\"ST观典\",\"SSEDATE\":\"2025-04-12\",\"TITLE\":\"2024年度业绩预告、业绩快报更正暨可能被实施退市风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-12\\/688287_20250412_WEQ5.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他重大事项\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254610177907975\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688287\",\"SECURITY_NAME\":\"ST观典\",\"SSEDATE\":\"2025-04-04\",\"TITLE\":\"关于公司股票被实施其他风险警示的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-04\\/688287_20250404_NV4H.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":11},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8454854523674046\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688184\",\"SECURITY_NAME\":\"帕瓦股份\",\"SSEDATE\":\"2025-04-30\",\"TITLE\":\"浙江帕瓦新能源股份有限公司关于股票被实施其他风险警示暨股票停牌的提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-30\\/688184_20250430_BWHD.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254854517755078\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688282\",\"SECURITY_NAME\":\"*ST导航\",\"SSEDATE\":\"2025-04-30\",\"TITLE\":\"北京理工导航控制科技股份有限公司关于撤销退市风险警示暨停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-30\\/688282_20250430_N0GN.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254854518087484\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688511\",\"SECURITY_NAME\":\"天微电子\",\"SSEDATE\":\"2025-04-30\",\"TITLE\":\"关于实施退市风险警示暨停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-30\\/688511_20250430_33UQ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8454854524355266\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688646\",\"SECURITY_NAME\":\"逸飞激光\",\"SSEDATE\":\"2025-04-30\",\"TITLE\":\"逸飞激光关于股票被实施其他风险警示暨股票停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-30\\/688646_20250430_B2ET.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254854516766897\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688287\",\"SECURITY_NAME\":\"ST观典\",\"SSEDATE\":\"2025-04-29\",\"TITLE\":\"关于实施退市风险警示及叠加其他风险警示暨公司股票停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-29\\/688287_20250429_7FJK.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他重大事项\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254793433479914\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688287\",\"SECURITY_NAME\":\"ST观典\",\"SSEDATE\":\"2025-04-26\",\"TITLE\":\"关于公司股票可能被实施退市风险警示的第三次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-26\\/688287_20250426_JFH6.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254793433285673\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688511\",\"SECURITY_NAME\":\"天微电子\",\"SSEDATE\":\"2025-04-26\",\"TITLE\":\"关于公司股票可能被实施退市风险警示的第三次风险提示性公告 \",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-26\\/688511_20250426_DBN6.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8454793437501078\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688282\",\"SECURITY_NAME\":\"*ST导航\",\"SSEDATE\":\"2025-04-22\",\"TITLE\":\"北京理工导航控制科技股份有限公司关于申请撤销公司股票退市风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-22\\/688282_20250422_J756.pdf\"},{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8454793437501078\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"688282\",\"SECURITY_NAME\":\"*ST导航\",\"SSEDATE\":\"2025-04-22\",\"TITLE\":\"中国国际金融股份有限公司关于北京理工导航控制科技股份有限公司申请撤销公司股票退市风险警示的核查意见\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-22\\/688282_20250422_OG1T.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他重大事项\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8454732353819785\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688287\",\"SECURITY_NAME\":\"ST观典\",\"SSEDATE\":\"2025-04-19\",\"TITLE\":\"关于公司股票可能被实施退市风险警示的第二次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-19\\/688287_20250419_UEES.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"业绩预告、业绩快报和盈利预测\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8454671268987803\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688287\",\"SECURITY_NAME\":\"ST观典\",\"SSEDATE\":\"2025-04-12\",\"TITLE\":\"2024年度业绩预告、业绩快报更正暨可能被实施退市风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-12\\/688287_20250412_WEQ5.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他重大事项\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254610177907975\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688287\",\"SECURITY_NAME\":\"ST观典\",\"SSEDATE\":\"2025-04-04\",\"TITLE\":\"关于公司股票被实施其他风险警示的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-04\\/688287_20250404_NV4H.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"2\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2025-04-30",
+    "SECURITY_CODE": "",
+    "START_DATE": "2025-04-01",
+    "TITLE": "风险警示",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8454854523674046",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688184",
+            "SECURITY_NAME": "帕瓦股份",
+            "SSEDATE": "2025-04-30",
+            "TITLE": "浙江帕瓦新能源股份有限公司关于股票被实施其他风险警示暨股票停牌的提示性公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-30/688184_20250430_BWHD.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8254854517755078",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688282",
+            "SECURITY_NAME": "*ST导航",
+            "SSEDATE": "2025-04-30",
+            "TITLE": "北京理工导航控制科技股份有限公司关于撤销退市风险警示暨停牌的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-30/688282_20250430_N0GN.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8254854518087484",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688511",
+            "SECURITY_NAME": "天微电子",
+            "SSEDATE": "2025-04-30",
+            "TITLE": "关于实施退市风险警示暨停牌的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-30/688511_20250430_33UQ.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8454854524355266",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688646",
+            "SECURITY_NAME": "逸飞激光",
+            "SSEDATE": "2025-04-30",
+            "TITLE": "逸飞激光关于股票被实施其他风险警示暨股票停牌的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-30/688646_20250430_B2ET.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8254854516766897",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688287",
+            "SECURITY_NAME": "ST观典",
+            "SSEDATE": "2025-04-29",
+            "TITLE": "关于实施退市风险警示及叠加其他风险警示暨公司股票停牌的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-29/688287_20250429_7FJK.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "其他重大事项",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8254793433479914",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688287",
+            "SECURITY_NAME": "ST观典",
+            "SSEDATE": "2025-04-26",
+            "TITLE": "关于公司股票可能被实施退市风险警示的第三次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-26/688287_20250426_JFH6.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8254793433285673",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688511",
+            "SECURITY_NAME": "天微电子",
+            "SSEDATE": "2025-04-26",
+            "TITLE": "关于公司股票可能被实施退市风险警示的第三次风险提示性公告 ",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-26/688511_20250426_DBN6.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8454793437501078",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688282",
+            "SECURITY_NAME": "*ST导航",
+            "SSEDATE": "2025-04-22",
+            "TITLE": "北京理工导航控制科技股份有限公司关于申请撤销公司股票退市风险警示的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-22/688282_20250422_J756.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8454793437501078",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "688282",
+            "SECURITY_NAME": "*ST导航",
+            "SSEDATE": "2025-04-22",
+            "TITLE": "中国国际金融股份有限公司关于北京理工导航控制科技股份有限公司申请撤销公司股票退市风险警示的核查意见",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-22/688282_20250422_OG1T.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "其他重大事项",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8454732353819785",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688287",
+            "SECURITY_NAME": "ST观典",
+            "SSEDATE": "2025-04-19",
+            "TITLE": "关于公司股票可能被实施退市风险警示的第二次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-19/688287_20250419_UEES.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "业绩预告、业绩快报和盈利预测",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8454671268987803",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688287",
+            "SECURITY_NAME": "ST观典",
+            "SSEDATE": "2025-04-12",
+            "TITLE": "2024年度业绩预告、业绩快报更正暨可能被实施退市风险警示的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-12/688287_20250412_WEQ5.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "其他重大事项",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8254610177907975",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688287",
+            "SECURITY_NAME": "ST观典",
+            "SSEDATE": "2025-04-04",
+            "TITLE": "关于公司股票被实施其他风险警示的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-04/688287_20250404_NV4H.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 11
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8454854523674046",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688184",
+          "SECURITY_NAME": "帕瓦股份",
+          "SSEDATE": "2025-04-30",
+          "TITLE": "浙江帕瓦新能源股份有限公司关于股票被实施其他风险警示暨股票停牌的提示性公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-30/688184_20250430_BWHD.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8254854517755078",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688282",
+          "SECURITY_NAME": "*ST导航",
+          "SSEDATE": "2025-04-30",
+          "TITLE": "北京理工导航控制科技股份有限公司关于撤销退市风险警示暨停牌的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-30/688282_20250430_N0GN.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8254854518087484",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688511",
+          "SECURITY_NAME": "天微电子",
+          "SSEDATE": "2025-04-30",
+          "TITLE": "关于实施退市风险警示暨停牌的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-30/688511_20250430_33UQ.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8454854524355266",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688646",
+          "SECURITY_NAME": "逸飞激光",
+          "SSEDATE": "2025-04-30",
+          "TITLE": "逸飞激光关于股票被实施其他风险警示暨股票停牌的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-30/688646_20250430_B2ET.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8254854516766897",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688287",
+          "SECURITY_NAME": "ST观典",
+          "SSEDATE": "2025-04-29",
+          "TITLE": "关于实施退市风险警示及叠加其他风险警示暨公司股票停牌的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-29/688287_20250429_7FJK.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "其他重大事项",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8254793433479914",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688287",
+          "SECURITY_NAME": "ST观典",
+          "SSEDATE": "2025-04-26",
+          "TITLE": "关于公司股票可能被实施退市风险警示的第三次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-26/688287_20250426_JFH6.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8254793433285673",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688511",
+          "SECURITY_NAME": "天微电子",
+          "SSEDATE": "2025-04-26",
+          "TITLE": "关于公司股票可能被实施退市风险警示的第三次风险提示性公告 ",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-26/688511_20250426_DBN6.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8454793437501078",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688282",
+          "SECURITY_NAME": "*ST导航",
+          "SSEDATE": "2025-04-22",
+          "TITLE": "北京理工导航控制科技股份有限公司关于申请撤销公司股票退市风险警示的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-22/688282_20250422_J756.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8454793437501078",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "688282",
+          "SECURITY_NAME": "*ST导航",
+          "SSEDATE": "2025-04-22",
+          "TITLE": "中国国际金融股份有限公司关于北京理工导航控制科技股份有限公司申请撤销公司股票退市风险警示的核查意见",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-22/688282_20250422_OG1T.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "其他重大事项",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8454732353819785",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688287",
+          "SECURITY_NAME": "ST观典",
+          "SSEDATE": "2025-04-19",
+          "TITLE": "关于公司股票可能被实施退市风险警示的第二次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-19/688287_20250419_UEES.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "业绩预告、业绩快报和盈利预测",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8454671268987803",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688287",
+          "SECURITY_NAME": "ST观典",
+          "SSEDATE": "2025-04-12",
+          "TITLE": "2024年度业绩预告、业绩快报更正暨可能被实施退市风险警示的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-12/688287_20250412_WEQ5.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "其他重大事项",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8254610177907975",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688287",
+          "SECURITY_NAME": "ST观典",
+          "SSEDATE": "2025-04-04",
+          "TITLE": "关于公司股票被实施其他风险警示的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-04/688287_20250404_NV4H.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "2"
+  }
+}

@@ -1,0 +1,471 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2025-04-01",
+    "END_DATE": "2025-04-30",
+    "SECURITY_CODE": "",
+    "TITLE": "简称",
+    "BULLETIN_TYPE": "",
+    "stockType": "1"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T10:00:14.337733+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2025-04-30\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2025-04-01\",\"TITLE\":\"简称\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8454854523475933\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600185\",\"SECURITY_NAME\":\"格力地产\",\"SSEDATE\":\"2025-04-30\",\"TITLE\":\"关于公司名称完成工商变更登记暨证券简称变更实施的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-30\\/600185_20250430_0VWU.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8454854523774643\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600743\",\"SECURITY_NAME\":\"华远地产\",\"SSEDATE\":\"2025-04-30\",\"TITLE\":\"华远地产关于变更公司名称、证券简称、公司住所、经营范围的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-30\\/600743_20250430_H2OH.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254854516642805\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"601717\",\"SECURITY_NAME\":\"郑煤机\",\"SSEDATE\":\"2025-04-29\",\"TITLE\":\"郑州煤矿机械集团股份有限公司关于变更公司名称、证券简称、取消监事会、修订《公司章程》及相关管理制度的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-29\\/601717_20250429_36FS.pdf\"},{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254854516642805\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"601717\",\"SECURITY_NAME\":\"郑煤机\",\"SSEDATE\":\"2025-04-29\",\"TITLE\":\"董事会议事规则（2025年修订，尚需提交股东会审议批准）\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-29\\/601717_20250429_BWP7.pdf\"},{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254854516642805\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"601717\",\"SECURITY_NAME\":\"郑煤机\",\"SSEDATE\":\"2025-04-29\",\"TITLE\":\"重大投融资管理办法（2025年修订，尚需提交股东会审议批准）\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-29\\/601717_20250429_CPX9.pdf\"},{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254854516642805\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"601717\",\"SECURITY_NAME\":\"郑煤机\",\"SSEDATE\":\"2025-04-29\",\"TITLE\":\"募集资金管理制度（2025年修订，尚需提交股东会审议批准）\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-29\\/601717_20250429_D0H6.pdf\"},{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254854516642805\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"601717\",\"SECURITY_NAME\":\"郑煤机\",\"SSEDATE\":\"2025-04-29\",\"TITLE\":\"累积投票制度实施细则（2025年修订，尚需提交股东会审议批准）\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-29\\/601717_20250429_KHLK.pdf\"},{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254854516642805\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"601717\",\"SECURITY_NAME\":\"郑煤机\",\"SSEDATE\":\"2025-04-29\",\"TITLE\":\"公司章程（2025年第二次修订，尚需提交股东大会审议批准）\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-29\\/601717_20250429_KQH5.pdf\"},{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254854516642805\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"601717\",\"SECURITY_NAME\":\"郑煤机\",\"SSEDATE\":\"2025-04-29\",\"TITLE\":\"独立董事工作制度（2025年修订，尚需提交股东会审议批准）\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-29\\/601717_20250429_L5ET.pdf\"},{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254854516642805\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"601717\",\"SECURITY_NAME\":\"郑煤机\",\"SSEDATE\":\"2025-04-29\",\"TITLE\":\"股东会议事规则（2025年第二次修订，尚需提交股东大会审议批准）\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-29\\/601717_20250429_M8K0.pdf\"},{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254854516642805\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"601717\",\"SECURITY_NAME\":\"郑煤机\",\"SSEDATE\":\"2025-04-29\",\"TITLE\":\"对外担保管理细则（2025年修订，尚需提交股东会审议批准）\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-29\\/601717_20250429_ON5N.pdf\"},{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254854516642805\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"601717\",\"SECURITY_NAME\":\"郑煤机\",\"SSEDATE\":\"2025-04-29\",\"TITLE\":\"关联交易决策制度（2025年修订，尚需提交股东会审议批准）\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-29\\/601717_20250429_XTO9.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254671262653390\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600520\",\"SECURITY_NAME\":\"文一科技\",\"SSEDATE\":\"2025-04-11\",\"TITLE\":\"产投三佳（安徽）科技股份有限公司证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-11\\/600520_20250411_XA19.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254671262410973\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600742\",\"SECURITY_NAME\":\"一汽富维\",\"SSEDATE\":\"2025-04-10\",\"TITLE\":\"关于变更公司名称、证券简称及修订《公司章程》的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-10\\/600742_20250410_98UY.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254671261790942\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"601211\",\"SECURITY_NAME\":\"国泰君安\",\"SSEDATE\":\"2025-04-08\",\"TITLE\":\"国泰海通证券股份有限公司关于公司A股证券简称变更实施的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-08\\/601211_20250408_4UTC.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254610177626404\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600520\",\"SECURITY_NAME\":\"文一科技\",\"SSEDATE\":\"2025-04-03\",\"TITLE\":\"产投三佳（安徽）科技股份有限公司关于拟变更公司证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-03\\/600520_20250403_Z1D3.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":7},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8454854523475933\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600185\",\"SECURITY_NAME\":\"格力地产\",\"SSEDATE\":\"2025-04-30\",\"TITLE\":\"关于公司名称完成工商变更登记暨证券简称变更实施的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-30\\/600185_20250430_0VWU.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8454854523774643\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600743\",\"SECURITY_NAME\":\"华远地产\",\"SSEDATE\":\"2025-04-30\",\"TITLE\":\"华远地产关于变更公司名称、证券简称、公司住所、经营范围的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-30\\/600743_20250430_H2OH.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254854516642805\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"601717\",\"SECURITY_NAME\":\"郑煤机\",\"SSEDATE\":\"2025-04-29\",\"TITLE\":\"郑州煤矿机械集团股份有限公司关于变更公司名称、证券简称、取消监事会、修订《公司章程》及相关管理制度的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-29\\/601717_20250429_36FS.pdf\"},{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254854516642805\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"601717\",\"SECURITY_NAME\":\"郑煤机\",\"SSEDATE\":\"2025-04-29\",\"TITLE\":\"董事会议事规则（2025年修订，尚需提交股东会审议批准）\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-29\\/601717_20250429_BWP7.pdf\"},{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254854516642805\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"601717\",\"SECURITY_NAME\":\"郑煤机\",\"SSEDATE\":\"2025-04-29\",\"TITLE\":\"重大投融资管理办法（2025年修订，尚需提交股东会审议批准）\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-29\\/601717_20250429_CPX9.pdf\"},{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254854516642805\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"601717\",\"SECURITY_NAME\":\"郑煤机\",\"SSEDATE\":\"2025-04-29\",\"TITLE\":\"募集资金管理制度（2025年修订，尚需提交股东会审议批准）\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-29\\/601717_20250429_D0H6.pdf\"},{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254854516642805\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"601717\",\"SECURITY_NAME\":\"郑煤机\",\"SSEDATE\":\"2025-04-29\",\"TITLE\":\"累积投票制度实施细则（2025年修订，尚需提交股东会审议批准）\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-29\\/601717_20250429_KHLK.pdf\"},{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254854516642805\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"601717\",\"SECURITY_NAME\":\"郑煤机\",\"SSEDATE\":\"2025-04-29\",\"TITLE\":\"公司章程（2025年第二次修订，尚需提交股东大会审议批准）\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-29\\/601717_20250429_KQH5.pdf\"},{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254854516642805\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"601717\",\"SECURITY_NAME\":\"郑煤机\",\"SSEDATE\":\"2025-04-29\",\"TITLE\":\"独立董事工作制度（2025年修订，尚需提交股东会审议批准）\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-29\\/601717_20250429_L5ET.pdf\"},{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254854516642805\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"601717\",\"SECURITY_NAME\":\"郑煤机\",\"SSEDATE\":\"2025-04-29\",\"TITLE\":\"股东会议事规则（2025年第二次修订，尚需提交股东大会审议批准）\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-29\\/601717_20250429_M8K0.pdf\"},{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254854516642805\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"601717\",\"SECURITY_NAME\":\"郑煤机\",\"SSEDATE\":\"2025-04-29\",\"TITLE\":\"对外担保管理细则（2025年修订，尚需提交股东会审议批准）\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-29\\/601717_20250429_ON5N.pdf\"},{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254854516642805\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"601717\",\"SECURITY_NAME\":\"郑煤机\",\"SSEDATE\":\"2025-04-29\",\"TITLE\":\"关联交易决策制度（2025年修订，尚需提交股东会审议批准）\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-29\\/601717_20250429_XTO9.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254671262653390\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600520\",\"SECURITY_NAME\":\"文一科技\",\"SSEDATE\":\"2025-04-11\",\"TITLE\":\"产投三佳（安徽）科技股份有限公司证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-11\\/600520_20250411_XA19.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254671262410973\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600742\",\"SECURITY_NAME\":\"一汽富维\",\"SSEDATE\":\"2025-04-10\",\"TITLE\":\"关于变更公司名称、证券简称及修订《公司章程》的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-10\\/600742_20250410_98UY.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254671261790942\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"601211\",\"SECURITY_NAME\":\"国泰君安\",\"SSEDATE\":\"2025-04-08\",\"TITLE\":\"国泰海通证券股份有限公司关于公司A股证券简称变更实施的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-08\\/601211_20250408_4UTC.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254610177626404\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600520\",\"SECURITY_NAME\":\"文一科技\",\"SSEDATE\":\"2025-04-03\",\"TITLE\":\"产投三佳（安徽）科技股份有限公司关于拟变更公司证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-04-03\\/600520_20250403_Z1D3.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"1\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2025-04-30",
+    "SECURITY_CODE": "",
+    "START_DATE": "2025-04-01",
+    "TITLE": "简称",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8454854523475933",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600185",
+            "SECURITY_NAME": "格力地产",
+            "SSEDATE": "2025-04-30",
+            "TITLE": "关于公司名称完成工商变更登记暨证券简称变更实施的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-30/600185_20250430_0VWU.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8454854523774643",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600743",
+            "SECURITY_NAME": "华远地产",
+            "SSEDATE": "2025-04-30",
+            "TITLE": "华远地产关于变更公司名称、证券简称、公司住所、经营范围的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-30/600743_20250430_H2OH.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8254854516642805",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "601717",
+            "SECURITY_NAME": "郑煤机",
+            "SSEDATE": "2025-04-29",
+            "TITLE": "郑州煤矿机械集团股份有限公司关于变更公司名称、证券简称、取消监事会、修订《公司章程》及相关管理制度的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-29/601717_20250429_36FS.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8254854516642805",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "601717",
+            "SECURITY_NAME": "郑煤机",
+            "SSEDATE": "2025-04-29",
+            "TITLE": "董事会议事规则（2025年修订，尚需提交股东会审议批准）",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-29/601717_20250429_BWP7.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8254854516642805",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "601717",
+            "SECURITY_NAME": "郑煤机",
+            "SSEDATE": "2025-04-29",
+            "TITLE": "重大投融资管理办法（2025年修订，尚需提交股东会审议批准）",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-29/601717_20250429_CPX9.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8254854516642805",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "601717",
+            "SECURITY_NAME": "郑煤机",
+            "SSEDATE": "2025-04-29",
+            "TITLE": "募集资金管理制度（2025年修订，尚需提交股东会审议批准）",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-29/601717_20250429_D0H6.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8254854516642805",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "601717",
+            "SECURITY_NAME": "郑煤机",
+            "SSEDATE": "2025-04-29",
+            "TITLE": "累积投票制度实施细则（2025年修订，尚需提交股东会审议批准）",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-29/601717_20250429_KHLK.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8254854516642805",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "601717",
+            "SECURITY_NAME": "郑煤机",
+            "SSEDATE": "2025-04-29",
+            "TITLE": "公司章程（2025年第二次修订，尚需提交股东大会审议批准）",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-29/601717_20250429_KQH5.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8254854516642805",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "601717",
+            "SECURITY_NAME": "郑煤机",
+            "SSEDATE": "2025-04-29",
+            "TITLE": "独立董事工作制度（2025年修订，尚需提交股东会审议批准）",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-29/601717_20250429_L5ET.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8254854516642805",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "601717",
+            "SECURITY_NAME": "郑煤机",
+            "SSEDATE": "2025-04-29",
+            "TITLE": "股东会议事规则（2025年第二次修订，尚需提交股东大会审议批准）",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-29/601717_20250429_M8K0.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8254854516642805",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "601717",
+            "SECURITY_NAME": "郑煤机",
+            "SSEDATE": "2025-04-29",
+            "TITLE": "对外担保管理细则（2025年修订，尚需提交股东会审议批准）",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-29/601717_20250429_ON5N.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8254854516642805",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "601717",
+            "SECURITY_NAME": "郑煤机",
+            "SSEDATE": "2025-04-29",
+            "TITLE": "关联交易决策制度（2025年修订，尚需提交股东会审议批准）",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-29/601717_20250429_XTO9.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8254671262653390",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600520",
+            "SECURITY_NAME": "文一科技",
+            "SSEDATE": "2025-04-11",
+            "TITLE": "产投三佳（安徽）科技股份有限公司证券简称变更实施公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-11/600520_20250411_XA19.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8254671262410973",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600742",
+            "SECURITY_NAME": "一汽富维",
+            "SSEDATE": "2025-04-10",
+            "TITLE": "关于变更公司名称、证券简称及修订《公司章程》的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-10/600742_20250410_98UY.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8254671261790942",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "601211",
+            "SECURITY_NAME": "国泰君安",
+            "SSEDATE": "2025-04-08",
+            "TITLE": "国泰海通证券股份有限公司关于公司A股证券简称变更实施的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-08/601211_20250408_4UTC.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "董事会和监事会",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8254610177626404",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600520",
+            "SECURITY_NAME": "文一科技",
+            "SSEDATE": "2025-04-03",
+            "TITLE": "产投三佳（安徽）科技股份有限公司关于拟变更公司证券简称的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-03/600520_20250403_Z1D3.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 7
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8454854523475933",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600185",
+          "SECURITY_NAME": "格力地产",
+          "SSEDATE": "2025-04-30",
+          "TITLE": "关于公司名称完成工商变更登记暨证券简称变更实施的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-30/600185_20250430_0VWU.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8454854523774643",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600743",
+          "SECURITY_NAME": "华远地产",
+          "SSEDATE": "2025-04-30",
+          "TITLE": "华远地产关于变更公司名称、证券简称、公司住所、经营范围的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-30/600743_20250430_H2OH.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8254854516642805",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "601717",
+          "SECURITY_NAME": "郑煤机",
+          "SSEDATE": "2025-04-29",
+          "TITLE": "郑州煤矿机械集团股份有限公司关于变更公司名称、证券简称、取消监事会、修订《公司章程》及相关管理制度的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-29/601717_20250429_36FS.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8254854516642805",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "601717",
+          "SECURITY_NAME": "郑煤机",
+          "SSEDATE": "2025-04-29",
+          "TITLE": "董事会议事规则（2025年修订，尚需提交股东会审议批准）",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-29/601717_20250429_BWP7.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8254854516642805",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "601717",
+          "SECURITY_NAME": "郑煤机",
+          "SSEDATE": "2025-04-29",
+          "TITLE": "重大投融资管理办法（2025年修订，尚需提交股东会审议批准）",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-29/601717_20250429_CPX9.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8254854516642805",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "601717",
+          "SECURITY_NAME": "郑煤机",
+          "SSEDATE": "2025-04-29",
+          "TITLE": "募集资金管理制度（2025年修订，尚需提交股东会审议批准）",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-29/601717_20250429_D0H6.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8254854516642805",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "601717",
+          "SECURITY_NAME": "郑煤机",
+          "SSEDATE": "2025-04-29",
+          "TITLE": "累积投票制度实施细则（2025年修订，尚需提交股东会审议批准）",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-29/601717_20250429_KHLK.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8254854516642805",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "601717",
+          "SECURITY_NAME": "郑煤机",
+          "SSEDATE": "2025-04-29",
+          "TITLE": "公司章程（2025年第二次修订，尚需提交股东大会审议批准）",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-29/601717_20250429_KQH5.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8254854516642805",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "601717",
+          "SECURITY_NAME": "郑煤机",
+          "SSEDATE": "2025-04-29",
+          "TITLE": "独立董事工作制度（2025年修订，尚需提交股东会审议批准）",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-29/601717_20250429_L5ET.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8254854516642805",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "601717",
+          "SECURITY_NAME": "郑煤机",
+          "SSEDATE": "2025-04-29",
+          "TITLE": "股东会议事规则（2025年第二次修订，尚需提交股东大会审议批准）",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-29/601717_20250429_M8K0.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8254854516642805",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "601717",
+          "SECURITY_NAME": "郑煤机",
+          "SSEDATE": "2025-04-29",
+          "TITLE": "对外担保管理细则（2025年修订，尚需提交股东会审议批准）",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-29/601717_20250429_ON5N.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8254854516642805",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "601717",
+          "SECURITY_NAME": "郑煤机",
+          "SSEDATE": "2025-04-29",
+          "TITLE": "关联交易决策制度（2025年修订，尚需提交股东会审议批准）",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-29/601717_20250429_XTO9.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8254671262653390",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600520",
+          "SECURITY_NAME": "文一科技",
+          "SSEDATE": "2025-04-11",
+          "TITLE": "产投三佳（安徽）科技股份有限公司证券简称变更实施公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-11/600520_20250411_XA19.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8254671262410973",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600742",
+          "SECURITY_NAME": "一汽富维",
+          "SSEDATE": "2025-04-10",
+          "TITLE": "关于变更公司名称、证券简称及修订《公司章程》的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-10/600742_20250410_98UY.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8254671261790942",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "601211",
+          "SECURITY_NAME": "国泰君安",
+          "SSEDATE": "2025-04-08",
+          "TITLE": "国泰海通证券股份有限公司关于公司A股证券简称变更实施的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-08/601211_20250408_4UTC.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "董事会和监事会",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8254610177626404",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600520",
+          "SECURITY_NAME": "文一科技",
+          "SSEDATE": "2025-04-03",
+          "TITLE": "产投三佳（安徽）科技股份有限公司关于拟变更公司证券简称的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-04-03/600520_20250403_Z1D3.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "1"
+  }
+}

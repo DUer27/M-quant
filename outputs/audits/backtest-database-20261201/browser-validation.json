@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "source": "http://127.0.0.1:53495",
+  "archivedRuns": 19,
+  "projectRuns": 3,
+  "listedProjectStrategies": 5,
+  "manualSaveControls": false,
+  "samePeriodAlignment": true,
+  "unrunStrategiesVisible": true,
+  "selectionMetricsHidden": true,
+  "benchmarksOnlyInComparison": true,
+  "all21Metrics": true,
+  "yearComparison": true,
+  "decadeComparison": true,
+  "missingEraNotFabricated": true,
+  "csvExport": true,
+  "jsonExport": true,
+  "validationSeparated": true,
+  "mobileNoOverflow": true,
+  "pageErrors": []
+}

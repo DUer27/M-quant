@@ -1,0 +1,296 @@
+{
+  "source": "https://www.bse.cn/tradingtipsController/tradingtipsExPage.do",
+  "parameters": {
+    "xxfcbj[]": "2",
+    "label[]": [
+      "0",
+      "2"
+    ],
+    "typecode": "0700",
+    "companycode": "",
+    "publishDate": "",
+    "startTime": "2021-01-01",
+    "endTime": "2021-12-31",
+    "page": "1",
+    "needPublishDate": "true",
+    "isInit": "0",
+    "sortfield": "publish_date",
+    "sorttype": "asc"
+  },
+  "retrievedAt": "2026-12-01T08:19:46.791224+00:00",
+  "data": [
+    [
+      {
+        "content": [
+          {
+            "comments": "",
+            "companycode": "836239",
+            "companyname": "N长虹",
+            "productType": "10",
+            "publishdate": "2021-02-09",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "长虹能源变更为N长虹",
+            "companycode": "836239",
+            "companyname": "N长虹",
+            "productType": "10",
+            "publishdate": "2021-02-09",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N长虹变更为长虹能源",
+            "companycode": "836239",
+            "companyname": "长虹能源",
+            "productType": "10",
+            "publishdate": "2021-02-10",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "832735",
+            "companyname": "N德源",
+            "productType": "10",
+            "publishdate": "2021-02-19",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "德源药业变更为N德源",
+            "companycode": "832735",
+            "companyname": "N德源",
+            "productType": "10",
+            "publishdate": "2021-02-19",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N德源变更为德源药业",
+            "companycode": "832735",
+            "companyname": "德源药业",
+            "productType": "10",
+            "publishdate": "2021-02-22",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "834599",
+            "companyname": "N同力",
+            "productType": "10",
+            "publishdate": "2021-02-22",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "同力股份变更为N同力",
+            "companycode": "834599",
+            "companyname": "N同力",
+            "productType": "10",
+            "publishdate": "2021-02-22",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "830832",
+            "companyname": "N华信",
+            "productType": "10",
+            "publishdate": "2021-02-23",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "齐鲁华信变更为N华信",
+            "companycode": "830832",
+            "companyname": "N华信",
+            "productType": "10",
+            "publishdate": "2021-02-23",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "833509",
+            "companyname": "同惠电子",
+            "productType": "10",
+            "publishdate": "2021-02-23",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N同力变更为同力股份",
+            "companycode": "834599",
+            "companyname": "同力股份",
+            "productType": "10",
+            "publishdate": "2021-02-23",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "836826",
+            "companyname": "盖世食品",
+            "productType": "10",
+            "publishdate": "2021-02-23",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N华信变更为齐鲁华信",
+            "companycode": "830832",
+            "companyname": "齐鲁华信",
+            "productType": "10",
+            "publishdate": "2021-02-24",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "832225",
+            "companyname": "N利通",
+            "productType": "10",
+            "publishdate": "2021-02-25",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "利通科技变更为N利通",
+            "companycode": "832225",
+            "companyname": "N利通",
+            "productType": "10",
+            "publishdate": "2021-02-25",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N利通变更为利通科技",
+            "companycode": "832225",
+            "companyname": "利通科技",
+            "productType": "10",
+            "publishdate": "2021-02-26",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "838275",
+            "companyname": "驱动力",
+            "productType": "10",
+            "publishdate": "2021-03-01",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "836239",
+            "companyname": "长虹能源",
+            "productType": "10",
+            "publishdate": "2021-03-18",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "832735",
+            "companyname": "德源药业",
+            "productType": "10",
+            "publishdate": "2021-03-25",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          }
+        ],
+        "firstPage": false,
+        "lastPage": false,
+        "number": 1,
+        "numberOfElements": 20,
+        "size": 20,
+        "sort": null,
+        "totalElements": 227,
+        "totalPages": 12
+      }
+    ],
+    [
+      {
+        "typecode": "0101",
+        "num": 11,
+        "typename": "上市/挂牌"
+      },
+      {
+        "typecode": "0200",
+        "num": 37,
+        "typename": "增发上市"
+      },
+      {
+        "typecode": "0400",
+        "num": 61,
+        "typename": "除权除息"
+      },
+      {
+        "typecode": "0600",
+        "num": 5,
+        "typename": "停牌"
+      },
+      {
+        "typecode": "0700",
+        "num": 30,
+        "typename": "复牌"
+      },
+      {
+        "typecode": "1000",
+        "num": 62,
+        "typename": "简称变更"
+      },
+      {
+        "typecode": "9001",
+        "num": 21,
+        "typename": "盘中临停"
+      }
+    ],
+    "2021-01-01",
+    "2021-12-31"
+  ]
+}

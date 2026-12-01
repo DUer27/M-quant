@@ -1,0 +1,31 @@
+{
+  "snapshotId": "5ab3461985269e02f914cd33bb4abd113d5468214a168cc880ad8467563db813",
+  "sha256": "5ab3461985269e02f914cd33bb4abd113d5468214a168cc880ad8467563db813",
+  "period": {
+    "start": "2026-11-02",
+    "end": "2026-11-27",
+    "warmupStart": "2025-09-01"
+  },
+  "stocks": 300,
+  "sessions": 20,
+  "universe": "csi300",
+  "strategyId": "core_volume_price_trend_v1",
+  "variant": "historical_ohlcv_rank_v1",
+  "formula": {
+    "formulaSha256": "54ca6046567a40ad03179f030fb4fcfea17c1fada565af89917eb886d473f4b4",
+    "sourceScriptSha256": "28f2d146dde4d36d45633dbb04ab0524856a6619b512b7c75e48a434497e51dc",
+    "source": "server.mjs:buildJoinQuantStrategyHistoricalScript",
+    "factorWeights": {
+      "volume_price_confirmation": 0.35,
+      "trend_alignment": 0.3,
+      "technical_composite": 0.15,
+      "kline_event_score": 0.1,
+      "crowding_risk": -0.2,
+      "volume_price_divergence_risk": -0.15,
+      "trend_extension_risk": -0.1
+    },
+    "transform": "仅抽取因子计算，删除未来收益研究列；门槛与权重由现有核心策略适配器执行",
+    "nontradingVolumePolicy": "仅来源tradestatus=0且量额字段为空时，因子输入按无成交0解释；原始空值保留，交易日缺失阻断"
+  },
+  "createdAt": "2026-11-29T10:40:46.410812+00:00"
+}
