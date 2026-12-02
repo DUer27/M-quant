@@ -121,7 +121,7 @@ const quantEngineerModel = process.env.QUANT_ENGINEER_MODEL || process.env.OPENA
 const quantEngineerApiProtocol = (process.env.QUANT_ENGINEER_API_PROTOCOL || 'auto').toLowerCase();
 const quantEngineerApiTimeoutMs = Number(process.env.QUANT_ENGINEER_API_TIMEOUT_MS || 180000);
 const accessKey = process.env.MQUANT_ACCESS_KEY || 'MQ2727';
-const maxSessions = 5;
+const maxSessions = null;
 const sessionIdleMs = 30 * 60 * 1000;
 const authSessions = new Map();
 const authCookieName = 'mquant_session';
@@ -237,6 +237,12 @@ function parseCookies(req) {
 function pruneAuthSessions() {
   const cutoff = Date.now() - sessionIdleMs;
   for (const [token, session] of authSessions) if (session.lastSeen < cutoff) authSessions.delete(token);
+}
+
+function clientAddress(req) {
+  const forwarded = req.headers['x-forwarded-for'];
+  const address = forwarded ? String(forwarded).split(',')[0].trim() : (req.socket.remoteAddress || 'unknown');
+  return address.replace(/^::ffff:/, '');
 }
 
 function currentAuthSession(req) {
@@ -9619,12 +9625,17 @@ createServer(async (req, res) => {
       sendError(res, '访问密钥不正确', 401);
       return;
     }
-    if (authSessions.size >= maxSessions) {
-      sendError(res, '当前在线人数已达到 5 人，请稍后再试', 429);
+    const address = clientAddress(req);
+    const sameClient = [...authSessions.entries()].find(([, session]) => session.address === address);
+    if (sameClient) {
+      const [token, session] = sameClient;
+      session.lastSeen = Date.now();
+      sendAuthCookie(res, token);
+      sendJson(res, { authenticated: true, activeCount: authSessions.size, maxSessions, reused: true });
       return;
     }
     const token = randomUUID();
-    authSessions.set(token, { createdAt: Date.now(), lastSeen: Date.now() });
+    authSessions.set(token, { address, createdAt: Date.now(), lastSeen: Date.now() });
     sendAuthCookie(res, token);
     sendJson(res, { authenticated: true, activeCount: authSessions.size, maxSessions });
     return;

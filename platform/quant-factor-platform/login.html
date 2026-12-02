@@ -43,7 +43,7 @@
       </form>
       <p id="login-status" class="status" role="status"></p>
       <div class="capacity"><span>当前在线会话</span><strong id="capacity-text">读取中…</strong></div>
-      <p class="note">最多同时允许 5 个在线会话。长时间无操作的会话会自动释放名额。</p>
+      <p class="note">在线会话不设人数上限。长时间无操作的会话会自动释放。</p>
     </section>
   </main>
   <script>
@@ -56,7 +56,7 @@
       try {
         const response = await fetch('/auth/status', { cache: 'no-store' });
         const data = await response.json();
-        capacity.textContent = `${data.activeCount || 0} / ${data.maxSessions || 5}`;
+        capacity.textContent = data.maxSessions ? `${data.activeCount || 0} / ${data.maxSessions}` : `${data.activeCount || 0} / 不限`;
       } catch { capacity.textContent = '暂不可用'; }
     }
     form.addEventListener('submit', async (event) => {
