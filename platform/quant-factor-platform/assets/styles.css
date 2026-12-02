@@ -2970,3 +2970,7 @@ meter {
 
 .mquant-logout { background: #f7fafc; border: 1px solid var(--border); border-radius: 6px; color: var(--muted); cursor: pointer; font-size: 12px; padding: 8px 10px; white-space: nowrap; }
 .mquant-logout:hover { border-color: var(--primary); color: var(--primary); }
+
+.quant-engineer-db-download { align-items: center; background: #f7fafc; border: 1px solid var(--border); border-radius: 5px; color: var(--primary); display: grid; flex: 0 0 auto; font-size: 16px; height: 24px; place-items: center; text-decoration: none; width: 24px; }
+.quant-engineer-db-download:hover { background: var(--primary-soft); border-color: var(--primary); }
+.quant-engineer-detail-download { display: flex; justify-content: flex-end; margin-bottom: 8px; }

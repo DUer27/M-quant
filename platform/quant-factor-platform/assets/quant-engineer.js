@@ -174,11 +174,11 @@ async function persistAnalysis(result, payload, documentIds) {
 }
 
 function renderFactorLibraryCard(item) {
-  return `<article class="quant-engineer-factor-card" data-quant-open-detail="factor" data-detail-id="${escapeHtml(item.id)}" tabindex="0" role="button" aria-label="查看因子${escapeHtml(item.name)}详情"><div class="quant-engineer-card-head"><span class="quant-engineer-factor-id">${escapeHtml(item.factor_key || item.id)}</span><span class="tag good">${escapeHtml(item.status || 'candidate')}</span></div><h3>${escapeHtml(item.name)}</h3><p><strong>计算表达：</strong>${escapeHtml(item.formula || '待补充计算表达式')}</p><p><strong>方向：</strong>${escapeHtml(item.direction || '待确认')}　<strong>来源：</strong>${escapeHtml(item.source || 'API / 研究资料')}</p><div class="quant-engineer-card-footer"><span>置信度 ${escapeHtml(item.confidence ?? '待评估')}</span></div></article>`;
+  return `<article class="quant-engineer-factor-card" data-quant-open-detail="factor" data-detail-id="${escapeHtml(item.id)}" tabindex="0" role="button" aria-label="查看因子${escapeHtml(item.name)}详情"><div class="quant-engineer-card-head"><span class="quant-engineer-factor-id">${escapeHtml(item.factor_key || item.id)}</span><span class="tag ${item.executable_status === 'ready' ? 'good' : 'pending'}">${escapeHtml(item.executable_status === 'ready' ? '可执行' : '待补齐')}</span></div><h3>${escapeHtml(item.name)}</h3><p><strong>计算表达：</strong>${escapeHtml(item.formula || '待补充计算表达式')}</p><p><strong>方向：</strong>${escapeHtml(item.direction || '待确认')}　<strong>来源：</strong>${escapeHtml(item.source || 'API / 研究资料')}</p><div class="quant-engineer-card-footer"><span>置信度 ${escapeHtml(item.confidence ?? '待评估')}</span></div></article>`;
 }
 
 function renderStrategyLibraryCard(item) {
-  return `<article class="quant-engineer-strategy-card" data-quant-open-detail="strategy" data-detail-id="${escapeHtml(item.id)}" tabindex="0" role="button" aria-label="查看策略${escapeHtml(item.name)}详情"><div class="quant-engineer-card-head"><span class="tag neutral">策略草案</span><span class="quant-engineer-draft-state">${escapeHtml(item.status || 'draft')}</span></div><h3>${escapeHtml(item.name)}</h3><dl><div><dt>股票范围</dt><dd>${escapeHtml(item.universe || '待确定股票范围')}</dd></div><div><dt>排序逻辑</dt><dd><code>${escapeHtml(item.ranking || '待补充排序逻辑')}</code></dd></div><div><dt>调仓规则</dt><dd>${escapeHtml(item.rebalance || '日频')}</dd></div><div><dt>风险约束</dt><dd>${escapeHtml(item.risk_constraints || '暂不约束')}</dd></div></dl><div class="quant-engineer-strategy-actions"><span>点击查看详情</span></div></article>`;
+  return `<article class="quant-engineer-strategy-card" data-quant-open-detail="strategy" data-detail-id="${escapeHtml(item.id)}" tabindex="0" role="button" aria-label="查看策略${escapeHtml(item.name)}详情"><div class="quant-engineer-card-head"><span class="tag neutral">策略草案</span><span class="quant-engineer-draft-state">${escapeHtml(item.executable_status === 'ready' ? '可执行' : '待补齐')}</span></div><h3>${escapeHtml(item.name)}</h3><dl><div><dt>股票范围</dt><dd>${escapeHtml(item.universe || '待确定股票范围')}</dd></div><div><dt>排序逻辑</dt><dd><code>${escapeHtml(item.ranking || '待补充排序逻辑')}</code></dd></div><div><dt>调仓规则</dt><dd>${escapeHtml(item.rebalance || '日频')}</dd></div><div><dt>风险约束</dt><dd>${escapeHtml(item.risk_constraints || '暂不约束')}</dd></div></dl><div class="quant-engineer-strategy-actions"><span>点击查看详情</span></div></article>`;
 }
 
 function renderPersistentLibraries(factors, strategies) {
@@ -212,7 +212,7 @@ function renderDatabaseOverview(overview) {
   const factors = overview.factors || [];
   const strategies = overview.strategies || [];
   renderPersistentLibraries(factors, strategies);
-  $('#quant-engineer-db-document-list').innerHTML = documents.length ? documents.map((item) => `<div class="quant-engineer-db-item"><strong class="quant-engineer-db-item-main" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}<small>${formatBytes(item.sizeBytes)}</small></strong><button type="button" class="quant-engineer-db-delete" data-quant-delete-document="${escapeHtml(item.id)}" aria-label="删除${escapeHtml(item.name)}" title="删除资料">×</button></div>`).join('') : '<span class="agent-empty-state">暂无资料</span>';
+  $('#quant-engineer-db-document-list').innerHTML = documents.length ? documents.map((item) => `<div class="quant-engineer-db-item"><button type="button" class="quant-engineer-db-item-main" data-quant-open-detail="document" data-detail-id="${escapeHtml(item.id)}" title="打开${escapeHtml(item.name)}"><strong>${escapeHtml(item.name)}</strong><small>${formatBytes(item.sizeBytes)}</small></button><a class="quant-engineer-db-download" href="/quant-engineer-api/documents/${encodeURIComponent(item.id)}/download" title="下载资料" aria-label="下载${escapeHtml(item.name)}">↓</a><button type="button" class="quant-engineer-db-delete" data-quant-delete-document="${escapeHtml(item.id)}" aria-label="删除${escapeHtml(item.name)}" title="删除资料">×</button></div>`).join('') : '<span class="agent-empty-state">暂无资料</span>';
   $('#quant-engineer-db-factor-list').innerHTML = factors.slice(0, 8).length ? factors.slice(0, 8).map((item) => `<div class="quant-engineer-db-item"><button type="button" class="quant-engineer-db-item-main" data-quant-open-detail="factor" data-detail-id="${escapeHtml(item.id)}"><strong title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</strong><small>${escapeHtml(item.status || 'candidate')}</small></button></div>`).join('') : '<span class="agent-empty-state">暂无因子</span>';
   $('#quant-engineer-db-strategy-list').innerHTML = strategies.slice(0, 8).length ? strategies.slice(0, 8).map((item) => `<div class="quant-engineer-db-item"><button type="button" class="quant-engineer-db-item-main" data-quant-open-detail="strategy" data-detail-id="${escapeHtml(item.id)}"><strong title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</strong><small>${escapeHtml(item.status || 'draft')}</small></button></div>`).join('') : '<span class="agent-empty-state">暂无策略</span>';
 }
@@ -288,15 +288,15 @@ function renderResult(result) {
   setText('#quant-engineer-factor-count', String(factors.length));
   setText('#quant-engineer-strategy-count', '1');
   setText('#quant-engineer-factor-badge', String(factors.length));
-  setText('#quant-engineer-result-summary', `已从 ${meta.chars} 个字符中提炼 ${insights.length} 条研究要点，生成 ${factors.length} 个候选因子和 1 个策略草案。`);
+  setText('#quant-engineer-result-summary', `已从 ${meta.chars} 个字符中提炼 ${insights.length} 条研究要点，生成 ${factors.length} 个候选因子和 1 个策略草案；执行状态：${result.execution_readiness?.strategy_status === 'ready' ? '可进入回测预检' : '待补齐执行字段'}。`);
   setText('#quant-engineer-run-status', '分析完成');
   $('#quant-engineer-run-status')?.classList.remove('neutral', 'pending');
   $('#quant-engineer-run-status')?.classList.add('good');
   $('#quant-engineer-save').disabled = false;
   $('#quant-engineer-export').disabled = false;
 
-  $('#quant-engineer-result-factors').innerHTML = `<div class="quant-engineer-insight-strip"><strong>识别要点</strong>${insights.map((item) => `<span>${escapeHtml(item)}</span>`).join('')}</div><div class="quant-engineer-factor-grid">${factors.map((factor) => `<article class="quant-engineer-factor-card"><div class="quant-engineer-card-head"><span class="quant-engineer-factor-id">${escapeHtml(factor.id)}</span><span class="tag good">置信度 ${escapeHtml(factor.confidence)}</span></div><h3>${escapeHtml(factor.name)}</h3><p><strong>计算表达：</strong>${escapeHtml(factor.formula)}</p><p><strong>方向：</strong>${escapeHtml(factor.direction)}　<strong>来源：</strong>${escapeHtml(factor.source)}</p><div class="quant-engineer-card-footer"><span>待验证</span><button type="button" data-quant-copy-factor="${escapeHtml(factor.id)}">复制因子定义</button></div></article>`).join('')}</div>`;
-  $('#quant-engineer-result-strategy').innerHTML = `<div class="quant-engineer-strategy-card"><div class="quant-engineer-card-head"><span class="tag neutral">策略草案</span><span class="quant-engineer-draft-state">未回测</span></div><h3>${escapeHtml(strategy.name)}</h3><dl><div><dt>股票范围</dt><dd>${escapeHtml(strategy.universe)}</dd></div><div><dt>排序逻辑</dt><dd><code>${escapeHtml(strategy.ranking)}</code></dd></div><div><dt>调仓规则</dt><dd>${escapeHtml(strategy.rebalance)}</dd></div><div><dt>风险约束</dt><dd>${escapeHtml(strategy.risk)}</dd></div></dl><div class="quant-engineer-strategy-actions"><button type="button" class="primary" data-quant-create-strategy>带入策略回测</button><span>仅生成草案，不会自动执行</span></div></div>`;
+  $('#quant-engineer-result-factors').innerHTML = `<div class="quant-engineer-insight-strip"><strong>识别要点</strong>${insights.map((item) => `<span>${escapeHtml(item)}</span>`).join('')}</div><div class="quant-engineer-factor-grid">${factors.map((factor) => `<article class="quant-engineer-factor-card"><div class="quant-engineer-card-head"><span class="quant-engineer-factor-id">${escapeHtml(factor.id)}</span><span class="tag ${factor.executable_status === 'ready' ? 'good' : 'pending'}">${escapeHtml(factor.executable_status === 'ready' ? '可执行' : '待补齐')}</span></div><h3>${escapeHtml(factor.name)}</h3><p><strong>计算表达：</strong>${escapeHtml(factor.formula)}</p><p><strong>方向：</strong>${escapeHtml(factor.direction)}　<strong>来源：</strong>${escapeHtml(factor.source)}</p><div class="quant-engineer-card-footer"><span>${escapeHtml(factor.executable_status === 'ready' ? '已具备执行定义，仍需回测验证' : '缺少执行字段')}</span><button type="button" data-quant-copy-factor="${escapeHtml(factor.id)}">复制因子定义</button></div></article>`).join('')}</div>`;
+  $('#quant-engineer-result-strategy').innerHTML = `<div class="quant-engineer-strategy-card"><div class="quant-engineer-card-head"><span class="tag neutral">策略草案</span><span class="quant-engineer-draft-state">${escapeHtml(strategy.executable_status === 'ready' ? '可执行草案' : '待补齐执行定义')}</span></div><h3>${escapeHtml(strategy.name)}</h3><dl><div><dt>股票范围</dt><dd>${escapeHtml(strategy.universe)}</dd></div><div><dt>排序逻辑</dt><dd><code>${escapeHtml(strategy.ranking)}</code></dd></div><div><dt>调仓规则</dt><dd>${escapeHtml(strategy.rebalance)}</dd></div><div><dt>风险约束</dt><dd>${escapeHtml(strategy.risk)}</dd></div></dl><div class="quant-engineer-strategy-actions"><button type="button" class="primary" data-quant-create-strategy>带入策略回测</button><span>仅生成草案，不会自动执行</span></div></div>`;
   $('#quant-engineer-result-validation').innerHTML = `<div class="quant-engineer-validation-list">${validation.map((item, index) => `<article><span>${index + 1}</span><div><strong>${index < 2 ? '数据与口径' : '验证路径'}</strong><p>${escapeHtml(item)}</p></div></article>`).join('')}</div>`;
   setStepState('parse', 'done'); setStepState('factor', 'done'); setStepState('strategy', 'done'); setStepState('validate', 'done');
 }
@@ -435,14 +435,19 @@ function renderDetailRows(rows) {
 
 async function openDetail(kind, id) {
   try {
-    const item = await requestDatabase(`/${kind === 'factor' ? 'factors' : 'strategies'}/${encodeURIComponent(id)}`);
+    const endpoint = kind === 'factor' ? 'factors' : kind === 'strategy' ? 'strategies' : 'documents';
+    const item = await requestDatabase(`/${endpoint}/${encodeURIComponent(id)}`);
     const isFactor = kind === 'factor';
-    setText('#quant-engineer-detail-kind', isFactor ? 'Factor Detail' : 'Strategy Detail');
+    const isDocument = kind === 'document';
+    setText('#quant-engineer-detail-kind', isDocument ? 'Source Document' : isFactor ? 'Factor Detail' : 'Strategy Detail');
     setText('#quant-engineer-detail-title', item.name || item.definition?.name || '详细内容');
-    const rows = isFactor
-      ? [['因子编号', item.factor_key], ['名称', item.name], ['计算公式', item.formula], ['方向', item.direction], ['来源', item.source], ['置信度', item.confidence], ['状态', item.status], ['所属分析', item.analysis_id], ['完整定义', item.definition]]
-      : [['策略编号', item.strategy_key], ['名称', item.name], ['股票范围', item.universe], ['排序逻辑', item.ranking], ['调仓规则', item.rebalance], ['风险约束', item.risk_constraints], ['状态', item.status], ['所属分析', item.analysis_id], ['完整定义', item.definition]];
-    $('#quant-engineer-detail-body').innerHTML = renderDetailRows(rows);
+    const rows = isDocument
+      ? [['文件名', item.name], ['文件类型', item.mimeType], ['文件大小', formatBytes(item.sizeBytes)], ['来源', item.sourceKind], ['SHA256', item.sha256], ['保存时间', item.createdAt], ['正文', item.contentText || '该文件暂无可预览文本，请点击“下载原文件”。']]
+      : isFactor
+        ? [['因子编号', item.factor_key], ['名称', item.name], ['计算公式', item.formula], ['方向', item.direction], ['来源', item.source], ['置信度', item.confidence], ['状态', item.status], ['执行状态', item.executable_status], ['协议版本', item.contract_version], ['所属分析', item.analysis_id], ['完整定义', item.definition]]
+        : [['策略编号', item.strategy_key], ['名称', item.name], ['股票范围', item.universe], ['排序逻辑', item.ranking], ['调仓规则', item.rebalance], ['风险约束', item.risk_constraints], ['状态', item.status], ['执行状态', item.executable_status], ['协议版本', item.contract_version], ['所属分析', item.analysis_id], ['完整定义', item.definition]];
+    const download = isDocument ? `<div class="quant-engineer-detail-download"><a class="button-lite" href="/quant-engineer-api/documents/${encodeURIComponent(item.id)}/download">下载原文件</a></div>` : '';
+    $('#quant-engineer-detail-body').innerHTML = download + renderDetailRows(rows);
     $('#quant-engineer-detail-modal').hidden = false;
     $('#quant-engineer-detail-close')?.focus();
   } catch (error) {
@@ -488,7 +493,7 @@ function mount() {
   $('#quant-engineer-database-refresh')?.addEventListener('click', loadDatabaseOverview);
   $('#quant-engineer-factor-library-search')?.addEventListener('input', renderFilteredLibraries);
   $('#quant-engineer-strategy-library-search')?.addEventListener('input', renderFilteredLibraries);
-  $('#quant-engineer-db-document-list')?.addEventListener('click', (event) => { const button = event.target.closest('[data-quant-delete-document]'); if (button) deleteDocument(button.dataset.quantDeleteDocument); });
+  $('#quant-engineer-db-document-list')?.addEventListener('click', (event) => { const deleteButton = event.target.closest('[data-quant-delete-document]'); if (deleteButton) { deleteDocument(deleteButton.dataset.quantDeleteDocument); return; } const openButton = event.target.closest('[data-quant-open-detail="document"]'); if (openButton) openDetail('document', openButton.dataset.detailId); });
   $('#quant-engineer-db-factor-list')?.addEventListener('click', (event) => { const button = event.target.closest('[data-quant-open-detail="factor"]'); if (button) openDetail('factor', button.dataset.detailId); });
   $('#quant-engineer-db-strategy-list')?.addEventListener('click', (event) => { const button = event.target.closest('[data-quant-open-detail="strategy"]'); if (button) openDetail('strategy', button.dataset.detailId); });
   $('#quant-engineer-factor-library-grid')?.addEventListener('click', (event) => { const card = event.target.closest('[data-quant-open-detail="factor"]'); if (card) openDetail('factor', card.dataset.detailId); });
