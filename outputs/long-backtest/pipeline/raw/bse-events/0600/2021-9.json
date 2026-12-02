@@ -1,0 +1,296 @@
+{
+  "source": "https://www.bse.cn/tradingtipsController/tradingtipsExPage.do",
+  "parameters": {
+    "xxfcbj[]": "2",
+    "label[]": [
+      "0",
+      "2"
+    ],
+    "typecode": "0600",
+    "companycode": "",
+    "publishDate": "",
+    "startTime": "2021-01-01",
+    "endTime": "2021-12-31",
+    "page": "9",
+    "needPublishDate": "true",
+    "isInit": "0",
+    "sortfield": "publish_date",
+    "sorttype": "asc"
+  },
+  "retrievedAt": "2026-12-01T08:19:24.189412+00:00",
+  "data": [
+    [
+      {
+        "content": [
+          {
+            "comments": "",
+            "companycode": "837092",
+            "companyname": "N汉鑫",
+            "productType": "10",
+            "publishdate": "2021-11-15",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "839680",
+            "companyname": "N广道",
+            "productType": "10",
+            "publishdate": "2021-11-15",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "870436",
+            "companyname": "N大地",
+            "productType": "10",
+            "publishdate": "2021-11-15",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "871981",
+            "companyname": "N晶赛",
+            "productType": "10",
+            "publishdate": "2021-11-15",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "自09时31分07秒起临时停牌，09时41分07秒复牌",
+            "companycode": "833454",
+            "companyname": "N同心",
+            "productType": "10",
+            "publishdate": "2021-11-15",
+            "typecode": "9001",
+            "typename": "盘中临停",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "自09时32分04秒起临时停牌，09时42分04秒复牌",
+            "companycode": "870436",
+            "companyname": "N大地",
+            "productType": "10",
+            "publishdate": "2021-11-15",
+            "typecode": "9001",
+            "typename": "盘中临停",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "自09时32分09秒起临时停牌，09时42分09秒复牌",
+            "companycode": "871981",
+            "companyname": "N晶赛",
+            "productType": "10",
+            "publishdate": "2021-11-15",
+            "typecode": "9001",
+            "typename": "盘中临停",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "自09时32分32秒起临时停牌，09时42分32秒复牌",
+            "companycode": "832145",
+            "companyname": "N恒合",
+            "productType": "10",
+            "publishdate": "2021-11-15",
+            "typecode": "9001",
+            "typename": "盘中临停",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "自09时32分46秒起临时停牌，09时42分46秒复牌",
+            "companycode": "833873",
+            "companyname": "N中设",
+            "productType": "10",
+            "publishdate": "2021-11-15",
+            "typecode": "9001",
+            "typename": "盘中临停",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "自09时33分01秒起临时停牌，09时43分01秒复牌",
+            "companycode": "837092",
+            "companyname": "N汉鑫",
+            "productType": "10",
+            "publishdate": "2021-11-15",
+            "typecode": "9001",
+            "typename": "盘中临停",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "自09时33分16秒起临时停牌，09时43分16秒复牌",
+            "companycode": "836260",
+            "companyname": "N中寰",
+            "productType": "10",
+            "publishdate": "2021-11-15",
+            "typecode": "9001",
+            "typename": "盘中临停",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "自09时33分39秒起临时停牌，09时43分39秒复牌",
+            "companycode": "832171",
+            "companyname": "N志晟",
+            "productType": "10",
+            "publishdate": "2021-11-15",
+            "typecode": "9001",
+            "typename": "盘中临停",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "自09时33分45秒起临时停牌，09时43分45秒复牌",
+            "companycode": "831832",
+            "companyname": "N科达",
+            "productType": "10",
+            "publishdate": "2021-11-15",
+            "typecode": "9001",
+            "typename": "盘中临停",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "自09时34分21秒起临时停牌，09时44分21秒复牌",
+            "companycode": "839680",
+            "companyname": "N广道",
+            "productType": "10",
+            "publishdate": "2021-11-15",
+            "typecode": "9001",
+            "typename": "盘中临停",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "自09时42分28秒起临时停牌，09时52分28秒复牌",
+            "companycode": "833454",
+            "companyname": "N同心",
+            "productType": "10",
+            "publishdate": "2021-11-15",
+            "typecode": "9001",
+            "typename": "盘中临停",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "自09时43分49秒起临时停牌，09时53分49秒复牌",
+            "companycode": "871981",
+            "companyname": "N晶赛",
+            "productType": "10",
+            "publishdate": "2021-11-15",
+            "typecode": "9001",
+            "typename": "盘中临停",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "自09时43分51秒起临时停牌，09时53分51秒复牌",
+            "companycode": "832145",
+            "companyname": "N恒合",
+            "productType": "10",
+            "publishdate": "2021-11-15",
+            "typecode": "9001",
+            "typename": "盘中临停",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "自09时44分01秒起临时停牌，09时54分01秒复牌",
+            "companycode": "833873",
+            "companyname": "N中设",
+            "productType": "10",
+            "publishdate": "2021-11-15",
+            "typecode": "9001",
+            "typename": "盘中临停",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "自09时44分22秒起临时停牌，09时54分22秒复牌",
+            "companycode": "837092",
+            "companyname": "N汉鑫",
+            "productType": "10",
+            "publishdate": "2021-11-15",
+            "typecode": "9001",
+            "typename": "盘中临停",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "自09时44分50秒起临时停牌，09时54分50秒复牌",
+            "companycode": "836260",
+            "companyname": "N中寰",
+            "productType": "10",
+            "publishdate": "2021-11-15",
+            "typecode": "9001",
+            "typename": "盘中临停",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          }
+        ],
+        "firstPage": false,
+        "lastPage": false,
+        "number": 9,
+        "numberOfElements": 20,
+        "size": 20,
+        "sort": null,
+        "totalElements": 227,
+        "totalPages": 12
+      }
+    ],
+    [
+      {
+        "typecode": "0101",
+        "num": 11,
+        "typename": "上市/挂牌"
+      },
+      {
+        "typecode": "0200",
+        "num": 37,
+        "typename": "增发上市"
+      },
+      {
+        "typecode": "0400",
+        "num": 61,
+        "typename": "除权除息"
+      },
+      {
+        "typecode": "0600",
+        "num": 5,
+        "typename": "停牌"
+      },
+      {
+        "typecode": "0700",
+        "num": 30,
+        "typename": "复牌"
+      },
+      {
+        "typecode": "1000",
+        "num": 62,
+        "typename": "简称变更"
+      },
+      {
+        "typecode": "9001",
+        "num": 21,
+        "typename": "盘中临停"
+      }
+    ],
+    "2021-01-01",
+    "2021-12-31"
+  ]
+}

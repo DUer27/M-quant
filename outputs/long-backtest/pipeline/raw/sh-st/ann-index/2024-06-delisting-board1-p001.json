@@ -1,0 +1,899 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2024-06-01",
+    "END_DATE": "2024-06-30",
+    "SECURITY_CODE": "",
+    "TITLE": "退市整理",
+    "BULLETIN_TYPE": "",
+    "stockType": "1"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T09:59:04.718231+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2024-06-30\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2024-06-01\",\"TITLE\":\"退市整理\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8452166791263190\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600647\",\"SECURITY_NAME\":\"退市同达\",\"SSEDATE\":\"2024-06-26\",\"TITLE\":\"退市同达关于公司股票进入退市整理期交易的第八次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-26\\/600647_20240626_Y3XK.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8452166791258700\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600766\",\"SECURITY_NAME\":\"退市园城\",\"SSEDATE\":\"2024-06-26\",\"TITLE\":\"烟台园城黄金股份有限公司关于公司股票进入退市整理期交易的第七次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-26\\/600766_20240626_PO39.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8452166791284669\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603133\",\"SECURITY_NAME\":\"退市碳元\",\"SSEDATE\":\"2024-06-26\",\"TITLE\":\"碳元科技股份有限公司关于公司股票进入退市整理期交易的第八次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-26\\/603133_20240626_ITDM.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8452166790975984\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600647\",\"SECURITY_NAME\":\"退市同达\",\"SSEDATE\":\"2024-06-25\",\"TITLE\":\"退市同达关于公司股票进入退市整理期交易的第七次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-25\\/600647_20240625_LTNR.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8452166791004110\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600766\",\"SECURITY_NAME\":\"退市园城\",\"SSEDATE\":\"2024-06-25\",\"TITLE\":\"烟台园城黄金股份有限公司关于公司股票进入退市整理期交易的第六次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-25\\/600766_20240625_ZZEM.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8252166784936698\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603133\",\"SECURITY_NAME\":\"退市碳元\",\"SSEDATE\":\"2024-06-25\",\"TITLE\":\"碳元科技股份有限公司关于公司股票进入退市整理期交易的第七次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-25\\/603133_20240625_6AVI.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8252105700894553\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600647\",\"SECURITY_NAME\":\"退市同达\",\"SSEDATE\":\"2024-06-22\",\"TITLE\":\"退市同达关于公司股票进入退市整理期交易的第六次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-22\\/600647_20240622_B1BE.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8452105706965105\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600766\",\"SECURITY_NAME\":\"退市园城\",\"SSEDATE\":\"2024-06-22\",\"TITLE\":\"烟台园城黄金股份有限公司关于公司股票进入退市整理期交易的第五次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-22\\/600766_20240622_KTIO.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8252105700838239\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603133\",\"SECURITY_NAME\":\"退市碳元\",\"SSEDATE\":\"2024-06-22\",\"TITLE\":\"碳元科技股份有限公司关于公司股票进入退市整理期交易的第六次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-22\\/603133_20240622_FFOB.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8252105700733299\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600647\",\"SECURITY_NAME\":\"退市同达\",\"SSEDATE\":\"2024-06-21\",\"TITLE\":\"退市同达关于公司股票进入退市整理期交易的第五次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-21\\/600647_20240621_GYCS.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8252105700681545\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600766\",\"SECURITY_NAME\":\"退市园城\",\"SSEDATE\":\"2024-06-21\",\"TITLE\":\"烟台园城黄金股份有限公司关于公司股票进入退市整理期交易的第四次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-21\\/600766_20240621_83TV.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8252105700672510\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603133\",\"SECURITY_NAME\":\"退市碳元\",\"SSEDATE\":\"2024-06-21\",\"TITLE\":\"碳元科技股份有限公司关于公司股票进入退市整理期交易的第五次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-21\\/603133_20240621_1W3E.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8452105706543392\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600647\",\"SECURITY_NAME\":\"退市同达\",\"SSEDATE\":\"2024-06-20\",\"TITLE\":\"退市同达关于公司股票进入退市整理期交易的第四次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-20\\/600647_20240620_4OJ5.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8252105700585842\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600766\",\"SECURITY_NAME\":\"退市园城\",\"SSEDATE\":\"2024-06-20\",\"TITLE\":\"烟台园城黄金股份有限公司关于公司股票进入退市整理期交易的第三次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-20\\/600766_20240620_AWYY.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8452105706565077\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603133\",\"SECURITY_NAME\":\"退市碳元\",\"SSEDATE\":\"2024-06-20\",\"TITLE\":\"碳元科技股份有限公司关于公司股票进入退市整理期交易的第四次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-20\\/603133_20240620_EDWH.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8252105700331552\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600306\",\"SECURITY_NAME\":\"退市商城\",\"SSEDATE\":\"2024-06-19\",\"TITLE\":\"沈阳商业城股份有限公司关于公司股票进入退市整理期交易的第八次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-19\\/600306_20240619_QUPL.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8452105706337711\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600647\",\"SECURITY_NAME\":\"退市同达\",\"SSEDATE\":\"2024-06-19\",\"TITLE\":\"退市同达关于公司股票进入退市整理期交易的第三次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-19\\/600647_20240619_1XWZ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8452105706356404\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603133\",\"SECURITY_NAME\":\"退市碳元\",\"SSEDATE\":\"2024-06-19\",\"TITLE\":\"碳元科技股份有限公司关于公司股票进入退市整理期交易的第三次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-19\\/603133_20240619_ZEZG.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8252105700076583\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600306\",\"SECURITY_NAME\":\"退市商城\",\"SSEDATE\":\"2024-06-18\",\"TITLE\":\"沈阳商业城股份有限公司关于公司股票进入退市整理期交易的第七次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-18\\/600306_20240618_NZ3P.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8252044616124412\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600306\",\"SECURITY_NAME\":\"退市商城\",\"SSEDATE\":\"2024-06-15\",\"TITLE\":\"沈阳商业城股份有限公司关于公司股票进入退市整理期交易的第六次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-15\\/600306_20240615_9AGJ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8452044621891869\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600306\",\"SECURITY_NAME\":\"退市商城\",\"SSEDATE\":\"2024-06-14\",\"TITLE\":\"沈阳商业城股份有限公司关于公司股票进入退市整理期交易的第五次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-14\\/600306_20240614_X1PQ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8452044621558626\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600306\",\"SECURITY_NAME\":\"退市商城\",\"SSEDATE\":\"2024-06-13\",\"TITLE\":\"沈阳商业城股份有限公司关于公司股票进入退市整理期交易的第四次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-13\\/600306_20240613_1VW7.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8452044621693516\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600647\",\"SECURITY_NAME\":\"退市同达\",\"SSEDATE\":\"2024-06-13\",\"TITLE\":\"退市同达关于公司股票进入退市整理期交易的第二次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-13\\/600647_20240613_X0KX.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8252044615631412\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600766\",\"SECURITY_NAME\":\"退市园城\",\"SSEDATE\":\"2024-06-13\",\"TITLE\":\"烟台园城黄金股份有限公司关于公司股票进入退市整理期交易的第二次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-13\\/600766_20240613_MEGP.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8252044615652333\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603133\",\"SECURITY_NAME\":\"退市碳元\",\"SSEDATE\":\"2024-06-13\",\"TITLE\":\"碳元科技股份有限公司关于公司股票进入退市整理期交易的第二次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-13\\/603133_20240613_JUBE.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8452044621415484\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600306\",\"SECURITY_NAME\":\"退市商城\",\"SSEDATE\":\"2024-06-12\",\"TITLE\":\"沈阳商业城股份有限公司关于公司股票进入退市整理期交易的第三次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-12\\/600306_20240612_XT5M.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451983536995573\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600306\",\"SECURITY_NAME\":\"退市商城\",\"SSEDATE\":\"2024-06-05\",\"TITLE\":\"沈阳商业城股份有限公司关于公司股票进入退市整理期交易的第二次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-05\\/600306_20240605_IDQB.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8251983530730311\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600647\",\"SECURITY_NAME\":\"*ST同达\",\"SSEDATE\":\"2024-06-05\",\"TITLE\":\"*ST同达关于公司股票进入退市整理期交易的第一次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-05\\/600647_20240605_UHOJ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451983536984478\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600766\",\"SECURITY_NAME\":\"*ST园城\",\"SSEDATE\":\"2024-06-05\",\"TITLE\":\"烟台园城黄金股份有限公司关于公司股票进入退市整理期交易的第一次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-05\\/600766_20240605_VLH1.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451983536942294\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603133\",\"SECURITY_NAME\":\"*ST碳元\",\"SSEDATE\":\"2024-06-05\",\"TITLE\":\"碳元科技股份有限公司关于公司股票进入退市整理期交易的第一次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-05\\/603133_20240605_2S0R.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":30},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8452166791263190\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600647\",\"SECURITY_NAME\":\"退市同达\",\"SSEDATE\":\"2024-06-26\",\"TITLE\":\"退市同达关于公司股票进入退市整理期交易的第八次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-26\\/600647_20240626_Y3XK.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8452166791258700\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600766\",\"SECURITY_NAME\":\"退市园城\",\"SSEDATE\":\"2024-06-26\",\"TITLE\":\"烟台园城黄金股份有限公司关于公司股票进入退市整理期交易的第七次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-26\\/600766_20240626_PO39.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8452166791284669\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603133\",\"SECURITY_NAME\":\"退市碳元\",\"SSEDATE\":\"2024-06-26\",\"TITLE\":\"碳元科技股份有限公司关于公司股票进入退市整理期交易的第八次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-26\\/603133_20240626_ITDM.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8452166790975984\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600647\",\"SECURITY_NAME\":\"退市同达\",\"SSEDATE\":\"2024-06-25\",\"TITLE\":\"退市同达关于公司股票进入退市整理期交易的第七次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-25\\/600647_20240625_LTNR.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8452166791004110\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600766\",\"SECURITY_NAME\":\"退市园城\",\"SSEDATE\":\"2024-06-25\",\"TITLE\":\"烟台园城黄金股份有限公司关于公司股票进入退市整理期交易的第六次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-25\\/600766_20240625_ZZEM.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8252166784936698\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603133\",\"SECURITY_NAME\":\"退市碳元\",\"SSEDATE\":\"2024-06-25\",\"TITLE\":\"碳元科技股份有限公司关于公司股票进入退市整理期交易的第七次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-25\\/603133_20240625_6AVI.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8252105700894553\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600647\",\"SECURITY_NAME\":\"退市同达\",\"SSEDATE\":\"2024-06-22\",\"TITLE\":\"退市同达关于公司股票进入退市整理期交易的第六次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-22\\/600647_20240622_B1BE.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8452105706965105\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600766\",\"SECURITY_NAME\":\"退市园城\",\"SSEDATE\":\"2024-06-22\",\"TITLE\":\"烟台园城黄金股份有限公司关于公司股票进入退市整理期交易的第五次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-22\\/600766_20240622_KTIO.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8252105700838239\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603133\",\"SECURITY_NAME\":\"退市碳元\",\"SSEDATE\":\"2024-06-22\",\"TITLE\":\"碳元科技股份有限公司关于公司股票进入退市整理期交易的第六次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-22\\/603133_20240622_FFOB.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8252105700733299\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600647\",\"SECURITY_NAME\":\"退市同达\",\"SSEDATE\":\"2024-06-21\",\"TITLE\":\"退市同达关于公司股票进入退市整理期交易的第五次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-21\\/600647_20240621_GYCS.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8252105700681545\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600766\",\"SECURITY_NAME\":\"退市园城\",\"SSEDATE\":\"2024-06-21\",\"TITLE\":\"烟台园城黄金股份有限公司关于公司股票进入退市整理期交易的第四次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-21\\/600766_20240621_83TV.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8252105700672510\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603133\",\"SECURITY_NAME\":\"退市碳元\",\"SSEDATE\":\"2024-06-21\",\"TITLE\":\"碳元科技股份有限公司关于公司股票进入退市整理期交易的第五次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-21\\/603133_20240621_1W3E.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8452105706543392\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600647\",\"SECURITY_NAME\":\"退市同达\",\"SSEDATE\":\"2024-06-20\",\"TITLE\":\"退市同达关于公司股票进入退市整理期交易的第四次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-20\\/600647_20240620_4OJ5.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8252105700585842\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600766\",\"SECURITY_NAME\":\"退市园城\",\"SSEDATE\":\"2024-06-20\",\"TITLE\":\"烟台园城黄金股份有限公司关于公司股票进入退市整理期交易的第三次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-20\\/600766_20240620_AWYY.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8452105706565077\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603133\",\"SECURITY_NAME\":\"退市碳元\",\"SSEDATE\":\"2024-06-20\",\"TITLE\":\"碳元科技股份有限公司关于公司股票进入退市整理期交易的第四次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-20\\/603133_20240620_EDWH.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8252105700331552\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600306\",\"SECURITY_NAME\":\"退市商城\",\"SSEDATE\":\"2024-06-19\",\"TITLE\":\"沈阳商业城股份有限公司关于公司股票进入退市整理期交易的第八次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-19\\/600306_20240619_QUPL.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8452105706337711\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600647\",\"SECURITY_NAME\":\"退市同达\",\"SSEDATE\":\"2024-06-19\",\"TITLE\":\"退市同达关于公司股票进入退市整理期交易的第三次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-19\\/600647_20240619_1XWZ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8452105706356404\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603133\",\"SECURITY_NAME\":\"退市碳元\",\"SSEDATE\":\"2024-06-19\",\"TITLE\":\"碳元科技股份有限公司关于公司股票进入退市整理期交易的第三次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-19\\/603133_20240619_ZEZG.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8252105700076583\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600306\",\"SECURITY_NAME\":\"退市商城\",\"SSEDATE\":\"2024-06-18\",\"TITLE\":\"沈阳商业城股份有限公司关于公司股票进入退市整理期交易的第七次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-18\\/600306_20240618_NZ3P.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8252044616124412\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600306\",\"SECURITY_NAME\":\"退市商城\",\"SSEDATE\":\"2024-06-15\",\"TITLE\":\"沈阳商业城股份有限公司关于公司股票进入退市整理期交易的第六次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-15\\/600306_20240615_9AGJ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8452044621891869\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600306\",\"SECURITY_NAME\":\"退市商城\",\"SSEDATE\":\"2024-06-14\",\"TITLE\":\"沈阳商业城股份有限公司关于公司股票进入退市整理期交易的第五次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-14\\/600306_20240614_X1PQ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8452044621558626\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600306\",\"SECURITY_NAME\":\"退市商城\",\"SSEDATE\":\"2024-06-13\",\"TITLE\":\"沈阳商业城股份有限公司关于公司股票进入退市整理期交易的第四次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-13\\/600306_20240613_1VW7.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8452044621693516\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600647\",\"SECURITY_NAME\":\"退市同达\",\"SSEDATE\":\"2024-06-13\",\"TITLE\":\"退市同达关于公司股票进入退市整理期交易的第二次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-13\\/600647_20240613_X0KX.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8252044615631412\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600766\",\"SECURITY_NAME\":\"退市园城\",\"SSEDATE\":\"2024-06-13\",\"TITLE\":\"烟台园城黄金股份有限公司关于公司股票进入退市整理期交易的第二次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-13\\/600766_20240613_MEGP.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8252044615652333\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603133\",\"SECURITY_NAME\":\"退市碳元\",\"SSEDATE\":\"2024-06-13\",\"TITLE\":\"碳元科技股份有限公司关于公司股票进入退市整理期交易的第二次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-13\\/603133_20240613_JUBE.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8452044621415484\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600306\",\"SECURITY_NAME\":\"退市商城\",\"SSEDATE\":\"2024-06-12\",\"TITLE\":\"沈阳商业城股份有限公司关于公司股票进入退市整理期交易的第三次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-12\\/600306_20240612_XT5M.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451983536995573\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600306\",\"SECURITY_NAME\":\"退市商城\",\"SSEDATE\":\"2024-06-05\",\"TITLE\":\"沈阳商业城股份有限公司关于公司股票进入退市整理期交易的第二次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-05\\/600306_20240605_IDQB.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8251983530730311\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600647\",\"SECURITY_NAME\":\"*ST同达\",\"SSEDATE\":\"2024-06-05\",\"TITLE\":\"*ST同达关于公司股票进入退市整理期交易的第一次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-05\\/600647_20240605_UHOJ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451983536984478\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600766\",\"SECURITY_NAME\":\"*ST园城\",\"SSEDATE\":\"2024-06-05\",\"TITLE\":\"烟台园城黄金股份有限公司关于公司股票进入退市整理期交易的第一次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-05\\/600766_20240605_VLH1.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451983536942294\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603133\",\"SECURITY_NAME\":\"*ST碳元\",\"SSEDATE\":\"2024-06-05\",\"TITLE\":\"碳元科技股份有限公司关于公司股票进入退市整理期交易的第一次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-06-05\\/603133_20240605_2S0R.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"1\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2024-06-30",
+    "SECURITY_CODE": "",
+    "START_DATE": "2024-06-01",
+    "TITLE": "退市整理",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8452166791263190",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600647",
+            "SECURITY_NAME": "退市同达",
+            "SSEDATE": "2024-06-26",
+            "TITLE": "退市同达关于公司股票进入退市整理期交易的第八次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-26/600647_20240626_Y3XK.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8452166791258700",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600766",
+            "SECURITY_NAME": "退市园城",
+            "SSEDATE": "2024-06-26",
+            "TITLE": "烟台园城黄金股份有限公司关于公司股票进入退市整理期交易的第七次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-26/600766_20240626_PO39.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8452166791284669",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603133",
+            "SECURITY_NAME": "退市碳元",
+            "SSEDATE": "2024-06-26",
+            "TITLE": "碳元科技股份有限公司关于公司股票进入退市整理期交易的第八次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-26/603133_20240626_ITDM.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8452166790975984",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600647",
+            "SECURITY_NAME": "退市同达",
+            "SSEDATE": "2024-06-25",
+            "TITLE": "退市同达关于公司股票进入退市整理期交易的第七次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-25/600647_20240625_LTNR.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8452166791004110",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600766",
+            "SECURITY_NAME": "退市园城",
+            "SSEDATE": "2024-06-25",
+            "TITLE": "烟台园城黄金股份有限公司关于公司股票进入退市整理期交易的第六次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-25/600766_20240625_ZZEM.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8252166784936698",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603133",
+            "SECURITY_NAME": "退市碳元",
+            "SSEDATE": "2024-06-25",
+            "TITLE": "碳元科技股份有限公司关于公司股票进入退市整理期交易的第七次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-25/603133_20240625_6AVI.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8252105700894553",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600647",
+            "SECURITY_NAME": "退市同达",
+            "SSEDATE": "2024-06-22",
+            "TITLE": "退市同达关于公司股票进入退市整理期交易的第六次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-22/600647_20240622_B1BE.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8452105706965105",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600766",
+            "SECURITY_NAME": "退市园城",
+            "SSEDATE": "2024-06-22",
+            "TITLE": "烟台园城黄金股份有限公司关于公司股票进入退市整理期交易的第五次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-22/600766_20240622_KTIO.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8252105700838239",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603133",
+            "SECURITY_NAME": "退市碳元",
+            "SSEDATE": "2024-06-22",
+            "TITLE": "碳元科技股份有限公司关于公司股票进入退市整理期交易的第六次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-22/603133_20240622_FFOB.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8252105700733299",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600647",
+            "SECURITY_NAME": "退市同达",
+            "SSEDATE": "2024-06-21",
+            "TITLE": "退市同达关于公司股票进入退市整理期交易的第五次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-21/600647_20240621_GYCS.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8252105700681545",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600766",
+            "SECURITY_NAME": "退市园城",
+            "SSEDATE": "2024-06-21",
+            "TITLE": "烟台园城黄金股份有限公司关于公司股票进入退市整理期交易的第四次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-21/600766_20240621_83TV.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8252105700672510",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603133",
+            "SECURITY_NAME": "退市碳元",
+            "SSEDATE": "2024-06-21",
+            "TITLE": "碳元科技股份有限公司关于公司股票进入退市整理期交易的第五次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-21/603133_20240621_1W3E.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8452105706543392",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600647",
+            "SECURITY_NAME": "退市同达",
+            "SSEDATE": "2024-06-20",
+            "TITLE": "退市同达关于公司股票进入退市整理期交易的第四次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-20/600647_20240620_4OJ5.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8252105700585842",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600766",
+            "SECURITY_NAME": "退市园城",
+            "SSEDATE": "2024-06-20",
+            "TITLE": "烟台园城黄金股份有限公司关于公司股票进入退市整理期交易的第三次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-20/600766_20240620_AWYY.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8452105706565077",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603133",
+            "SECURITY_NAME": "退市碳元",
+            "SSEDATE": "2024-06-20",
+            "TITLE": "碳元科技股份有限公司关于公司股票进入退市整理期交易的第四次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-20/603133_20240620_EDWH.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8252105700331552",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600306",
+            "SECURITY_NAME": "退市商城",
+            "SSEDATE": "2024-06-19",
+            "TITLE": "沈阳商业城股份有限公司关于公司股票进入退市整理期交易的第八次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-19/600306_20240619_QUPL.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8452105706337711",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600647",
+            "SECURITY_NAME": "退市同达",
+            "SSEDATE": "2024-06-19",
+            "TITLE": "退市同达关于公司股票进入退市整理期交易的第三次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-19/600647_20240619_1XWZ.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8452105706356404",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603133",
+            "SECURITY_NAME": "退市碳元",
+            "SSEDATE": "2024-06-19",
+            "TITLE": "碳元科技股份有限公司关于公司股票进入退市整理期交易的第三次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-19/603133_20240619_ZEZG.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8252105700076583",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600306",
+            "SECURITY_NAME": "退市商城",
+            "SSEDATE": "2024-06-18",
+            "TITLE": "沈阳商业城股份有限公司关于公司股票进入退市整理期交易的第七次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-18/600306_20240618_NZ3P.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8252044616124412",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600306",
+            "SECURITY_NAME": "退市商城",
+            "SSEDATE": "2024-06-15",
+            "TITLE": "沈阳商业城股份有限公司关于公司股票进入退市整理期交易的第六次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-15/600306_20240615_9AGJ.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8452044621891869",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600306",
+            "SECURITY_NAME": "退市商城",
+            "SSEDATE": "2024-06-14",
+            "TITLE": "沈阳商业城股份有限公司关于公司股票进入退市整理期交易的第五次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-14/600306_20240614_X1PQ.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8452044621558626",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600306",
+            "SECURITY_NAME": "退市商城",
+            "SSEDATE": "2024-06-13",
+            "TITLE": "沈阳商业城股份有限公司关于公司股票进入退市整理期交易的第四次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-13/600306_20240613_1VW7.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8452044621693516",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600647",
+            "SECURITY_NAME": "退市同达",
+            "SSEDATE": "2024-06-13",
+            "TITLE": "退市同达关于公司股票进入退市整理期交易的第二次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-13/600647_20240613_X0KX.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8252044615631412",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600766",
+            "SECURITY_NAME": "退市园城",
+            "SSEDATE": "2024-06-13",
+            "TITLE": "烟台园城黄金股份有限公司关于公司股票进入退市整理期交易的第二次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-13/600766_20240613_MEGP.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8252044615652333",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603133",
+            "SECURITY_NAME": "退市碳元",
+            "SSEDATE": "2024-06-13",
+            "TITLE": "碳元科技股份有限公司关于公司股票进入退市整理期交易的第二次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-13/603133_20240613_JUBE.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8452044621415484",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600306",
+            "SECURITY_NAME": "退市商城",
+            "SSEDATE": "2024-06-12",
+            "TITLE": "沈阳商业城股份有限公司关于公司股票进入退市整理期交易的第三次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-12/600306_20240612_XT5M.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8451983536995573",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600306",
+            "SECURITY_NAME": "退市商城",
+            "SSEDATE": "2024-06-05",
+            "TITLE": "沈阳商业城股份有限公司关于公司股票进入退市整理期交易的第二次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-05/600306_20240605_IDQB.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8251983530730311",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600647",
+            "SECURITY_NAME": "*ST同达",
+            "SSEDATE": "2024-06-05",
+            "TITLE": "*ST同达关于公司股票进入退市整理期交易的第一次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-05/600647_20240605_UHOJ.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8451983536984478",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600766",
+            "SECURITY_NAME": "*ST园城",
+            "SSEDATE": "2024-06-05",
+            "TITLE": "烟台园城黄金股份有限公司关于公司股票进入退市整理期交易的第一次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-05/600766_20240605_VLH1.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8451983536942294",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603133",
+            "SECURITY_NAME": "*ST碳元",
+            "SSEDATE": "2024-06-05",
+            "TITLE": "碳元科技股份有限公司关于公司股票进入退市整理期交易的第一次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-05/603133_20240605_2S0R.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 30
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8452166791263190",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600647",
+          "SECURITY_NAME": "退市同达",
+          "SSEDATE": "2024-06-26",
+          "TITLE": "退市同达关于公司股票进入退市整理期交易的第八次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-26/600647_20240626_Y3XK.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8452166791258700",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600766",
+          "SECURITY_NAME": "退市园城",
+          "SSEDATE": "2024-06-26",
+          "TITLE": "烟台园城黄金股份有限公司关于公司股票进入退市整理期交易的第七次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-26/600766_20240626_PO39.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8452166791284669",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603133",
+          "SECURITY_NAME": "退市碳元",
+          "SSEDATE": "2024-06-26",
+          "TITLE": "碳元科技股份有限公司关于公司股票进入退市整理期交易的第八次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-26/603133_20240626_ITDM.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8452166790975984",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600647",
+          "SECURITY_NAME": "退市同达",
+          "SSEDATE": "2024-06-25",
+          "TITLE": "退市同达关于公司股票进入退市整理期交易的第七次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-25/600647_20240625_LTNR.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8452166791004110",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600766",
+          "SECURITY_NAME": "退市园城",
+          "SSEDATE": "2024-06-25",
+          "TITLE": "烟台园城黄金股份有限公司关于公司股票进入退市整理期交易的第六次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-25/600766_20240625_ZZEM.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8252166784936698",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603133",
+          "SECURITY_NAME": "退市碳元",
+          "SSEDATE": "2024-06-25",
+          "TITLE": "碳元科技股份有限公司关于公司股票进入退市整理期交易的第七次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-25/603133_20240625_6AVI.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8252105700894553",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600647",
+          "SECURITY_NAME": "退市同达",
+          "SSEDATE": "2024-06-22",
+          "TITLE": "退市同达关于公司股票进入退市整理期交易的第六次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-22/600647_20240622_B1BE.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8452105706965105",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600766",
+          "SECURITY_NAME": "退市园城",
+          "SSEDATE": "2024-06-22",
+          "TITLE": "烟台园城黄金股份有限公司关于公司股票进入退市整理期交易的第五次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-22/600766_20240622_KTIO.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8252105700838239",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603133",
+          "SECURITY_NAME": "退市碳元",
+          "SSEDATE": "2024-06-22",
+          "TITLE": "碳元科技股份有限公司关于公司股票进入退市整理期交易的第六次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-22/603133_20240622_FFOB.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8252105700733299",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600647",
+          "SECURITY_NAME": "退市同达",
+          "SSEDATE": "2024-06-21",
+          "TITLE": "退市同达关于公司股票进入退市整理期交易的第五次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-21/600647_20240621_GYCS.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8252105700681545",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600766",
+          "SECURITY_NAME": "退市园城",
+          "SSEDATE": "2024-06-21",
+          "TITLE": "烟台园城黄金股份有限公司关于公司股票进入退市整理期交易的第四次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-21/600766_20240621_83TV.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8252105700672510",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603133",
+          "SECURITY_NAME": "退市碳元",
+          "SSEDATE": "2024-06-21",
+          "TITLE": "碳元科技股份有限公司关于公司股票进入退市整理期交易的第五次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-21/603133_20240621_1W3E.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8452105706543392",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600647",
+          "SECURITY_NAME": "退市同达",
+          "SSEDATE": "2024-06-20",
+          "TITLE": "退市同达关于公司股票进入退市整理期交易的第四次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-20/600647_20240620_4OJ5.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8252105700585842",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600766",
+          "SECURITY_NAME": "退市园城",
+          "SSEDATE": "2024-06-20",
+          "TITLE": "烟台园城黄金股份有限公司关于公司股票进入退市整理期交易的第三次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-20/600766_20240620_AWYY.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8452105706565077",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603133",
+          "SECURITY_NAME": "退市碳元",
+          "SSEDATE": "2024-06-20",
+          "TITLE": "碳元科技股份有限公司关于公司股票进入退市整理期交易的第四次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-20/603133_20240620_EDWH.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8252105700331552",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600306",
+          "SECURITY_NAME": "退市商城",
+          "SSEDATE": "2024-06-19",
+          "TITLE": "沈阳商业城股份有限公司关于公司股票进入退市整理期交易的第八次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-19/600306_20240619_QUPL.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8452105706337711",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600647",
+          "SECURITY_NAME": "退市同达",
+          "SSEDATE": "2024-06-19",
+          "TITLE": "退市同达关于公司股票进入退市整理期交易的第三次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-19/600647_20240619_1XWZ.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8452105706356404",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603133",
+          "SECURITY_NAME": "退市碳元",
+          "SSEDATE": "2024-06-19",
+          "TITLE": "碳元科技股份有限公司关于公司股票进入退市整理期交易的第三次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-19/603133_20240619_ZEZG.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8252105700076583",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600306",
+          "SECURITY_NAME": "退市商城",
+          "SSEDATE": "2024-06-18",
+          "TITLE": "沈阳商业城股份有限公司关于公司股票进入退市整理期交易的第七次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-18/600306_20240618_NZ3P.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8252044616124412",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600306",
+          "SECURITY_NAME": "退市商城",
+          "SSEDATE": "2024-06-15",
+          "TITLE": "沈阳商业城股份有限公司关于公司股票进入退市整理期交易的第六次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-15/600306_20240615_9AGJ.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8452044621891869",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600306",
+          "SECURITY_NAME": "退市商城",
+          "SSEDATE": "2024-06-14",
+          "TITLE": "沈阳商业城股份有限公司关于公司股票进入退市整理期交易的第五次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-14/600306_20240614_X1PQ.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8452044621558626",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600306",
+          "SECURITY_NAME": "退市商城",
+          "SSEDATE": "2024-06-13",
+          "TITLE": "沈阳商业城股份有限公司关于公司股票进入退市整理期交易的第四次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-13/600306_20240613_1VW7.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8452044621693516",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600647",
+          "SECURITY_NAME": "退市同达",
+          "SSEDATE": "2024-06-13",
+          "TITLE": "退市同达关于公司股票进入退市整理期交易的第二次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-13/600647_20240613_X0KX.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8252044615631412",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600766",
+          "SECURITY_NAME": "退市园城",
+          "SSEDATE": "2024-06-13",
+          "TITLE": "烟台园城黄金股份有限公司关于公司股票进入退市整理期交易的第二次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-13/600766_20240613_MEGP.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8252044615652333",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603133",
+          "SECURITY_NAME": "退市碳元",
+          "SSEDATE": "2024-06-13",
+          "TITLE": "碳元科技股份有限公司关于公司股票进入退市整理期交易的第二次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-13/603133_20240613_JUBE.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8452044621415484",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600306",
+          "SECURITY_NAME": "退市商城",
+          "SSEDATE": "2024-06-12",
+          "TITLE": "沈阳商业城股份有限公司关于公司股票进入退市整理期交易的第三次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-12/600306_20240612_XT5M.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8451983536995573",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600306",
+          "SECURITY_NAME": "退市商城",
+          "SSEDATE": "2024-06-05",
+          "TITLE": "沈阳商业城股份有限公司关于公司股票进入退市整理期交易的第二次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-05/600306_20240605_IDQB.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8251983530730311",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600647",
+          "SECURITY_NAME": "*ST同达",
+          "SSEDATE": "2024-06-05",
+          "TITLE": "*ST同达关于公司股票进入退市整理期交易的第一次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-05/600647_20240605_UHOJ.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8451983536984478",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600766",
+          "SECURITY_NAME": "*ST园城",
+          "SSEDATE": "2024-06-05",
+          "TITLE": "烟台园城黄金股份有限公司关于公司股票进入退市整理期交易的第一次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-05/600766_20240605_VLH1.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8451983536942294",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603133",
+          "SECURITY_NAME": "*ST碳元",
+          "SSEDATE": "2024-06-05",
+          "TITLE": "碳元科技股份有限公司关于公司股票进入退市整理期交易的第一次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-06-05/603133_20240605_2S0R.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "1"
+  }
+}

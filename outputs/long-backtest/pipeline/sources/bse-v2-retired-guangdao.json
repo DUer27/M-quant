@@ -1,0 +1,94 @@
+{
+  "url": "https://www.bse.cn/disclosureInfoController/companyAnnouncement.do",
+  "parameters": {
+    "siteId": "6",
+    "flag": "0",
+    "disclosureType[]": "5",
+    "page": "0",
+    "isNewThree": "1",
+    "xxfcbj[]": "2",
+    "needFields[]": [
+      "companyCd",
+      "xxfcbj",
+      "companyName",
+      "disclosureTitle",
+      "disclosurePostTitle",
+      "destFilePath",
+      "publishDate",
+      "fileExt"
+    ],
+    "companyCd": "920680",
+    "keyword": "终止上市",
+    "startTime": "2025-01-01",
+    "endTime": "2026-12-01"
+  },
+  "status": 200,
+  "text": "null([{\"listInfo\":{\"content\":[{\"companyCd\":\"920680\",\"companyName\":\"广道退\",\"destFilePath\":\"/disclosure/2025/2025-12-31/8690dbac1d5c42db98e9c7388e562129.pdf\",\"disclosurePostTitle\":\"\",\"disclosureTitle\":\"[临时公告]广道退:关于公司股票终止上市暨摘牌的公告\",\"fileExt\":\"pdf\",\"publishDate\":\"2025-12-31\",\"xxfcbj\":\"2\"},{\"companyCd\":\"920680\",\"companyName\":\"*ST广道\",\"destFilePath\":\"/disclosure/2025/2025-11-26/cac0c0b24e0f414e8dc2197fbae2578a.pdf\",\"disclosurePostTitle\":\"\",\"disclosureTitle\":\"[临时公告]*ST广道:关于股票终止上市的风险提示公告\",\"fileExt\":\"pdf\",\"publishDate\":\"2025-11-26\",\"xxfcbj\":\"2\"},{\"companyCd\":\"920680\",\"companyName\":\"*ST广道\",\"destFilePath\":\"/disclosure/2025/2025-11-19/7ed462e0547d4f129838b4ef00ba7358.pdf\",\"disclosurePostTitle\":\"\",\"disclosureTitle\":\"[临时公告]*ST广道:关于股票终止上市的风险提示公告\",\"fileExt\":\"pdf\",\"publishDate\":\"2025-11-19\",\"xxfcbj\":\"2\"},{\"companyCd\":\"920680\",\"companyName\":\"*ST广道\",\"destFilePath\":\"/disclosure/2025/2025-11-12/a18e6d7647f9415e853dd75df698978b.pdf\",\"disclosurePostTitle\":\"\",\"disclosureTitle\":\"[临时公告]*ST广道:关于收到股票终止上市决定的公告\",\"fileExt\":\"pdf\",\"publishDate\":\"2025-11-12\",\"xxfcbj\":\"2\"},{\"companyCd\":\"839680\",\"companyName\":\"*ST广道\",\"destFilePath\":\"/disclosure/2025/2025-09-12/a998a306557c4ad48d542b59d71cd0f0.pdf\",\"disclosurePostTitle\":\"\",\"disclosureTitle\":\"[临时公告]*ST广道:关于公司股票将被终止上市的风险提示公告\",\"fileExt\":\"pdf\",\"publishDate\":\"2025-09-12\",\"xxfcbj\":\"2\"}],\"firstPage\":true,\"lastPage\":true,\"number\":0,\"numberOfElements\":5,\"size\":20,\"sort\":null,\"totalElements\":5,\"totalPages\":1},\"status\":0}])",
+  "data": [
+    {
+      "listInfo": {
+        "content": [
+          {
+            "companyCd": "920680",
+            "companyName": "广道退",
+            "destFilePath": "/disclosure/2025/2025-12-31/8690dbac1d5c42db98e9c7388e562129.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]广道退:关于公司股票终止上市暨摘牌的公告",
+            "fileExt": "pdf",
+            "publishDate": "2025-12-31",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920680",
+            "companyName": "*ST广道",
+            "destFilePath": "/disclosure/2025/2025-11-26/cac0c0b24e0f414e8dc2197fbae2578a.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]*ST广道:关于股票终止上市的风险提示公告",
+            "fileExt": "pdf",
+            "publishDate": "2025-11-26",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920680",
+            "companyName": "*ST广道",
+            "destFilePath": "/disclosure/2025/2025-11-19/7ed462e0547d4f129838b4ef00ba7358.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]*ST广道:关于股票终止上市的风险提示公告",
+            "fileExt": "pdf",
+            "publishDate": "2025-11-19",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920680",
+            "companyName": "*ST广道",
+            "destFilePath": "/disclosure/2025/2025-11-12/a18e6d7647f9415e853dd75df698978b.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]*ST广道:关于收到股票终止上市决定的公告",
+            "fileExt": "pdf",
+            "publishDate": "2025-11-12",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "839680",
+            "companyName": "*ST广道",
+            "destFilePath": "/disclosure/2025/2025-09-12/a998a306557c4ad48d542b59d71cd0f0.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]*ST广道:关于公司股票将被终止上市的风险提示公告",
+            "fileExt": "pdf",
+            "publishDate": "2025-09-12",
+            "xxfcbj": "2"
+          }
+        ],
+        "firstPage": true,
+        "lastPage": true,
+        "number": 0,
+        "numberOfElements": 5,
+        "size": 20,
+        "sort": null,
+        "totalElements": 5,
+        "totalPages": 1
+      },
+      "status": 0
+    }
+  ]
+}

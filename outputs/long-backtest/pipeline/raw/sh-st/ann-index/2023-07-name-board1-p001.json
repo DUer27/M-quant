@@ -1,0 +1,167 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2023-07-01",
+    "END_DATE": "2023-07-31",
+    "SECURITY_CODE": "",
+    "TITLE": "简称",
+    "BULLETIN_TYPE": "",
+    "stockType": "1"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T09:57:43.098333+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2023-07-31\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2023-07-01\",\"TITLE\":\"简称\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449234721067731\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600372\",\"SECURITY_NAME\":\"中航电子\",\"SSEDATE\":\"2023-07-28\",\"TITLE\":\"中航电子关于变更公司名称、证券简称、经营范围、注册资本并相应修订《公司章程》的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-07-28\\/600372_20230728_0I59.pdf\"},{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449234721067731\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600372\",\"SECURITY_NAME\":\"中航电子\",\"SSEDATE\":\"2023-07-28\",\"TITLE\":\"中航电子公司章程(修订草案）\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-07-28\\/600372_20230728_U8ZH.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8249173629856800\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600128\",\"SECURITY_NAME\":\"弘业股份\",\"SSEDATE\":\"2023-07-19\",\"TITLE\":\"公司变更证券简称实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-07-19\\/600128_20230719_Y3ON.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449051466364861\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600128\",\"SECURITY_NAME\":\"弘业股份\",\"SSEDATE\":\"2023-07-04\",\"TITLE\":\"弘业股份拟变更公司证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-07-04\\/600128_20230704_SQXJ.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":3},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449234721067731\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600372\",\"SECURITY_NAME\":\"中航电子\",\"SSEDATE\":\"2023-07-28\",\"TITLE\":\"中航电子关于变更公司名称、证券简称、经营范围、注册资本并相应修订《公司章程》的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-07-28\\/600372_20230728_0I59.pdf\"},{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449234721067731\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600372\",\"SECURITY_NAME\":\"中航电子\",\"SSEDATE\":\"2023-07-28\",\"TITLE\":\"中航电子公司章程(修订草案）\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-07-28\\/600372_20230728_U8ZH.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8249173629856800\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600128\",\"SECURITY_NAME\":\"弘业股份\",\"SSEDATE\":\"2023-07-19\",\"TITLE\":\"公司变更证券简称实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-07-19\\/600128_20230719_Y3ON.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449051466364861\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600128\",\"SECURITY_NAME\":\"弘业股份\",\"SSEDATE\":\"2023-07-04\",\"TITLE\":\"弘业股份拟变更公司证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-07-04\\/600128_20230704_SQXJ.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"1\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2023-07-31",
+    "SECURITY_CODE": "",
+    "START_DATE": "2023-07-01",
+    "TITLE": "简称",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "董事会和监事会",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8449234721067731",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600372",
+            "SECURITY_NAME": "中航电子",
+            "SSEDATE": "2023-07-28",
+            "TITLE": "中航电子关于变更公司名称、证券简称、经营范围、注册资本并相应修订《公司章程》的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-07-28/600372_20230728_0I59.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "董事会和监事会",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8449234721067731",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "600372",
+            "SECURITY_NAME": "中航电子",
+            "SSEDATE": "2023-07-28",
+            "TITLE": "中航电子公司章程(修订草案）",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-07-28/600372_20230728_U8ZH.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8249173629856800",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600128",
+            "SECURITY_NAME": "弘业股份",
+            "SSEDATE": "2023-07-19",
+            "TITLE": "公司变更证券简称实施公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-07-19/600128_20230719_Y3ON.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "董事会和监事会",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8449051466364861",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600128",
+            "SECURITY_NAME": "弘业股份",
+            "SSEDATE": "2023-07-04",
+            "TITLE": "弘业股份拟变更公司证券简称的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-07-04/600128_20230704_SQXJ.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 3
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "董事会和监事会",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8449234721067731",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600372",
+          "SECURITY_NAME": "中航电子",
+          "SSEDATE": "2023-07-28",
+          "TITLE": "中航电子关于变更公司名称、证券简称、经营范围、注册资本并相应修订《公司章程》的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-07-28/600372_20230728_0I59.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "董事会和监事会",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8449234721067731",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "600372",
+          "SECURITY_NAME": "中航电子",
+          "SSEDATE": "2023-07-28",
+          "TITLE": "中航电子公司章程(修订草案）",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-07-28/600372_20230728_U8ZH.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8249173629856800",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600128",
+          "SECURITY_NAME": "弘业股份",
+          "SSEDATE": "2023-07-19",
+          "TITLE": "公司变更证券简称实施公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-07-19/600128_20230719_Y3ON.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "董事会和监事会",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8449051466364861",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600128",
+          "SECURITY_NAME": "弘业股份",
+          "SSEDATE": "2023-07-04",
+          "TITLE": "弘业股份拟变更公司证券简称的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-07-04/600128_20230704_SQXJ.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "1"
+  }
+}

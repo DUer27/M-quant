@@ -1,0 +1,323 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "10",
+    "pageHelp.pageNo": "1",
+    "START_DATE": "2023-05-01",
+    "END_DATE": "2023-05-31",
+    "SECURITY_CODE": "600112",
+    "TITLE": "",
+    "BULLETIN_TYPE": ""
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T09:51:32.748747+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2023-05-31\",\"SECURITY_CODE\":\"600112\",\"START_DATE\":\"2023-05-01\",\"TITLE\":\"\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448746042380087\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600112\",\"SECURITY_NAME\":\"ST天成\",\"SSEDATE\":\"2023-05-31\",\"TITLE\":\"关于公司股票触及其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-31\\/600112_20230531_4845.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"规范运作\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248746035919595\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600112\",\"SECURITY_NAME\":\"ST天成\",\"SSEDATE\":\"2023-05-29\",\"TITLE\":\"关于收到上海证券交易所对公司2022年年度报告信息披露监管问询函的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-29\\/600112_20230529_9VT7.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248684951464737\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600112\",\"SECURITY_NAME\":\"ST天成\",\"SSEDATE\":\"2023-05-24\",\"TITLE\":\"2023年第一次临时董事会决议公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-24\\/600112_20230524_8DQ9.pdf\"},{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248684951464737\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600112\",\"SECURITY_NAME\":\"ST天成\",\"SSEDATE\":\"2023-05-24\",\"TITLE\":\"独立董事关于2023年第一次临时董事会相关事项的事前认可意见\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-24\\/600112_20230524_AVGO.pdf\"},{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248684951464737\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600112\",\"SECURITY_NAME\":\"ST天成\",\"SSEDATE\":\"2023-05-24\",\"TITLE\":\"独立董事关于2023年第一次临时董事会相关事项的独立意见\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-24\\/600112_20230524_X014.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"关联交易\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448684957622179\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600112\",\"SECURITY_NAME\":\"ST天成\",\"SSEDATE\":\"2023-05-24\",\"TITLE\":\"关于签订关联交易协议及预计关联交易的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-24\\/600112_20230524_FR1V.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"股东会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448623873412453\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600112\",\"SECURITY_NAME\":\"ST天成\",\"SSEDATE\":\"2023-05-20\",\"TITLE\":\"2022年年度股东大会决议公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-20\\/600112_20230520_PQGP.pdf\"},{\"BULLETIN_TYPE_DESC\":\"股东会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448623873412453\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600112\",\"SECURITY_NAME\":\"ST天成\",\"SSEDATE\":\"2023-05-20\",\"TITLE\":\"2022年年度股东大会的法律意见书\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-20\\/600112_20230520_8TSV.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"股东会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448562788381218\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600112\",\"SECURITY_NAME\":\"ST天成\",\"SSEDATE\":\"2023-05-12\",\"TITLE\":\"2022年年度股东大会会议资料\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-12\\/600112_20230512_D4B9.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"规范运作\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248501696839990\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600112\",\"SECURITY_NAME\":\"ST天成\",\"SSEDATE\":\"2023-05-05\",\"TITLE\":\"关于参加2022年度贵州辖区上市公司业绩说明会暨投资者集体接待日活动的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-05\\/600112_20230505_MU0X.pdf\"}]],\"endDate\":null,\"endPage\":null,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":10,\"pageSizeWithOutLimit\":10,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":7},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448746042380087\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600112\",\"SECURITY_NAME\":\"ST天成\",\"SSEDATE\":\"2023-05-31\",\"TITLE\":\"关于公司股票触及其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-31\\/600112_20230531_4845.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"规范运作\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248746035919595\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600112\",\"SECURITY_NAME\":\"ST天成\",\"SSEDATE\":\"2023-05-29\",\"TITLE\":\"关于收到上海证券交易所对公司2022年年度报告信息披露监管问询函的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-29\\/600112_20230529_9VT7.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248684951464737\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600112\",\"SECURITY_NAME\":\"ST天成\",\"SSEDATE\":\"2023-05-24\",\"TITLE\":\"2023年第一次临时董事会决议公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-24\\/600112_20230524_8DQ9.pdf\"},{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248684951464737\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600112\",\"SECURITY_NAME\":\"ST天成\",\"SSEDATE\":\"2023-05-24\",\"TITLE\":\"独立董事关于2023年第一次临时董事会相关事项的事前认可意见\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-24\\/600112_20230524_AVGO.pdf\"},{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248684951464737\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600112\",\"SECURITY_NAME\":\"ST天成\",\"SSEDATE\":\"2023-05-24\",\"TITLE\":\"独立董事关于2023年第一次临时董事会相关事项的独立意见\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-24\\/600112_20230524_X014.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"关联交易\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448684957622179\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600112\",\"SECURITY_NAME\":\"ST天成\",\"SSEDATE\":\"2023-05-24\",\"TITLE\":\"关于签订关联交易协议及预计关联交易的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-24\\/600112_20230524_FR1V.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"股东会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448623873412453\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600112\",\"SECURITY_NAME\":\"ST天成\",\"SSEDATE\":\"2023-05-20\",\"TITLE\":\"2022年年度股东大会决议公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-20\\/600112_20230520_PQGP.pdf\"},{\"BULLETIN_TYPE_DESC\":\"股东会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448623873412453\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600112\",\"SECURITY_NAME\":\"ST天成\",\"SSEDATE\":\"2023-05-20\",\"TITLE\":\"2022年年度股东大会的法律意见书\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-20\\/600112_20230520_8TSV.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"股东会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448562788381218\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600112\",\"SECURITY_NAME\":\"ST天成\",\"SSEDATE\":\"2023-05-12\",\"TITLE\":\"2022年年度股东大会会议资料\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-12\\/600112_20230512_D4B9.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"规范运作\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248501696839990\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600112\",\"SECURITY_NAME\":\"ST天成\",\"SSEDATE\":\"2023-05-05\",\"TITLE\":\"关于参加2022年度贵州辖区上市公司业绩说明会暨投资者集体接待日活动的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-05\\/600112_20230505_MU0X.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":null}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2023-05-31",
+    "SECURITY_CODE": "600112",
+    "START_DATE": "2023-05-01",
+    "TITLE": "",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448746042380087",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600112",
+            "SECURITY_NAME": "ST天成",
+            "SSEDATE": "2023-05-31",
+            "TITLE": "关于公司股票触及其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-31/600112_20230531_4845.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "规范运作",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248746035919595",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600112",
+            "SECURITY_NAME": "ST天成",
+            "SSEDATE": "2023-05-29",
+            "TITLE": "关于收到上海证券交易所对公司2022年年度报告信息披露监管问询函的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-29/600112_20230529_9VT7.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "董事会和监事会",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248684951464737",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600112",
+            "SECURITY_NAME": "ST天成",
+            "SSEDATE": "2023-05-24",
+            "TITLE": "2023年第一次临时董事会决议公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-24/600112_20230524_8DQ9.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "董事会和监事会",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248684951464737",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "600112",
+            "SECURITY_NAME": "ST天成",
+            "SSEDATE": "2023-05-24",
+            "TITLE": "独立董事关于2023年第一次临时董事会相关事项的事前认可意见",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-24/600112_20230524_AVGO.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "董事会和监事会",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248684951464737",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "600112",
+            "SECURITY_NAME": "ST天成",
+            "SSEDATE": "2023-05-24",
+            "TITLE": "独立董事关于2023年第一次临时董事会相关事项的独立意见",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-24/600112_20230524_X014.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "关联交易",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448684957622179",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600112",
+            "SECURITY_NAME": "ST天成",
+            "SSEDATE": "2023-05-24",
+            "TITLE": "关于签订关联交易协议及预计关联交易的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-24/600112_20230524_FR1V.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "股东会",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448623873412453",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600112",
+            "SECURITY_NAME": "ST天成",
+            "SSEDATE": "2023-05-20",
+            "TITLE": "2022年年度股东大会决议公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-20/600112_20230520_PQGP.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "股东会",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448623873412453",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "600112",
+            "SECURITY_NAME": "ST天成",
+            "SSEDATE": "2023-05-20",
+            "TITLE": "2022年年度股东大会的法律意见书",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-20/600112_20230520_8TSV.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "股东会",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448562788381218",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600112",
+            "SECURITY_NAME": "ST天成",
+            "SSEDATE": "2023-05-12",
+            "TITLE": "2022年年度股东大会会议资料",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-12/600112_20230512_D4B9.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "规范运作",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248501696839990",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600112",
+            "SECURITY_NAME": "ST天成",
+            "SSEDATE": "2023-05-05",
+            "TITLE": "关于参加2022年度贵州辖区上市公司业绩说明会暨投资者集体接待日活动的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-05/600112_20230505_MU0X.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": null,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 10,
+      "pageSizeWithOutLimit": 10,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 7
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448746042380087",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600112",
+          "SECURITY_NAME": "ST天成",
+          "SSEDATE": "2023-05-31",
+          "TITLE": "关于公司股票触及其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-31/600112_20230531_4845.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "规范运作",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248746035919595",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600112",
+          "SECURITY_NAME": "ST天成",
+          "SSEDATE": "2023-05-29",
+          "TITLE": "关于收到上海证券交易所对公司2022年年度报告信息披露监管问询函的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-29/600112_20230529_9VT7.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "董事会和监事会",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248684951464737",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600112",
+          "SECURITY_NAME": "ST天成",
+          "SSEDATE": "2023-05-24",
+          "TITLE": "2023年第一次临时董事会决议公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-24/600112_20230524_8DQ9.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "董事会和监事会",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248684951464737",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "600112",
+          "SECURITY_NAME": "ST天成",
+          "SSEDATE": "2023-05-24",
+          "TITLE": "独立董事关于2023年第一次临时董事会相关事项的事前认可意见",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-24/600112_20230524_AVGO.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "董事会和监事会",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248684951464737",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "600112",
+          "SECURITY_NAME": "ST天成",
+          "SSEDATE": "2023-05-24",
+          "TITLE": "独立董事关于2023年第一次临时董事会相关事项的独立意见",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-24/600112_20230524_X014.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "关联交易",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448684957622179",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600112",
+          "SECURITY_NAME": "ST天成",
+          "SSEDATE": "2023-05-24",
+          "TITLE": "关于签订关联交易协议及预计关联交易的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-24/600112_20230524_FR1V.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "股东会",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448623873412453",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600112",
+          "SECURITY_NAME": "ST天成",
+          "SSEDATE": "2023-05-20",
+          "TITLE": "2022年年度股东大会决议公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-20/600112_20230520_PQGP.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "股东会",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448623873412453",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "600112",
+          "SECURITY_NAME": "ST天成",
+          "SSEDATE": "2023-05-20",
+          "TITLE": "2022年年度股东大会的法律意见书",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-20/600112_20230520_8TSV.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "股东会",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448562788381218",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600112",
+          "SECURITY_NAME": "ST天成",
+          "SSEDATE": "2023-05-12",
+          "TITLE": "2022年年度股东大会会议资料",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-12/600112_20230512_D4B9.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "规范运作",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248501696839990",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600112",
+          "SECURITY_NAME": "ST天成",
+          "SSEDATE": "2023-05-05",
+          "TITLE": "关于参加2022年度贵州辖区上市公司业绩说明会暨投资者集体接待日活动的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-05/600112_20230505_MU0X.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": null
+  }
+}

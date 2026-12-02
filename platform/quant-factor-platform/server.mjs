@@ -8,19 +8,23 @@ import {
   statSync,
   writeFileSync,
 } from 'node:fs';
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { createServer, request as httpRequest } from 'node:http';
 import { basename, extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createStrategyBacktestService } from "./backtest/service.mjs";
 import { createReturnMappingService } from './return-mapping-service.mjs';
+import { createFactorActivityService } from './factor-activity-service.mjs';
 import { createMarketDataController } from './market-data.mjs';
+import { createAllMarketData } from './all-market-data.mjs';
 import { createIntradayTrial } from './intraday-trial.mjs';
 import { createStockLibrary } from './stock-library.mjs';
 import { createHistoryPreparation } from './history-preparation.mjs';
 import { createMinuteReadiness } from './minute-readiness.mjs';
 import { createMinuteSourceVerification } from './minute-source-verification.mjs';
 import { createServiceHealth } from './service-health.mjs';
+import {isLocalServiceProbe} from './local-service-probe.mjs';
 import { createCandleHistory } from './candle-history.mjs';
 import { createSourceCatalog } from './source-catalog.mjs';
 import { createTdxCollection } from './tdx-collection.mjs';
@@ -32,8 +36,29 @@ import { createPaperDesk } from './paper-desk.mjs';
 import { createPaperLiveFeed,quoteWorker } from './paper-live-feed.mjs';
 import { createMarketCenter } from './market-center.mjs';
 import { createMarketRegistry } from './market-registry.mjs';
+import { createHistoryCatalog } from './history-catalog.mjs';
+import { createHistoryBackfill } from './history-backfill.mjs';
+import { createQuantEngineerDb } from './quant-engineer-db.mjs';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
+
+function loadLocalEnv(filePath) {
+  if (!existsSync(filePath)) return;
+  const lines = readFileSync(filePath, 'utf8').split(/\r?\n/);
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    const separator = trimmed.indexOf('=');
+    if (separator < 1) continue;
+    const key = trimmed.slice(0, separator).trim();
+    const value = trimmed.slice(separator + 1).trim().replace(/^['"]|['"]$/g, '');
+    if (process.env[key] == null) process.env[key] = value;
+  }
+}
+
+loadLocalEnv(join(root, '.env.local'));
+loadLocalEnv(join(root, '.env'));
+
 const host = process.env.HOST || '127.0.0.1';
 const port = Number(process.env.PORT || 5555);
 const dataDir = join(root, 'data');
@@ -47,13 +72,18 @@ const projectRoot = projectRootCandidates.find((path) => existsSync(join(path, '
 const outputPath = (...parts) => join(projectRoot, 'outputs', ...parts);
 const bundledPythonPath = '/Users/Admin/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3';
 const pythonExecutable = existsSync(bundledPythonPath) ? bundledPythonPath : (process.env.PYTHON || 'python3');
+const handleStrategyBacktestApi = createStrategyBacktestService({ sendJson, readJsonBody,projectRoot,
+  getLiveStrategies:()=>buildLiveStrategySignals().strategies,
+  getDefinitions:()=>readJsonFile(strategyDefinitionsPath,[]) });
 const handleReturnMappingApi = createReturnMappingService({ root, projectRoot, pythonExecutable, sendJson });
+const handleFactorActivityApi = createFactorActivityService({ projectRoot, pythonExecutable, sendJson });
 const stockLibrary = createStockLibrary({projectRoot,platformRoot:root});
 stockLibrary.initialize();
 const sourceCatalog = createSourceCatalog({projectRoot});
 const tdxCollection = createTdxCollection({projectRoot,platformRoot:root,python:pythonExecutable,sourceCatalog,transport:'tq_local_http',configFile:'tdx-local.json'});
 const tdxHistory = createTdxHistory({projectRoot,python:pythonExecutable,busy:()=>tdxCollection.status().active});
 const marketData = createMarketDataController({ projectRoot, platformRoot: root, python: pythonExecutable });
+const allMarketData = createAllMarketData({ projectRoot, platformRoot: root, python: pythonExecutable });
 const intradayTrial = createIntradayTrial({ projectRoot, platformRoot: root, python: pythonExecutable });
 const minuteReadiness = createMinuteReadiness({projectRoot});
 const minuteSourceVerification=createMinuteSourceVerification({projectRoot});
@@ -67,6 +97,10 @@ const paperDesk = createPaperDesk({projectRoot});
 const marketCenter = (()=>{try{return createMarketCenter({projectRoot,library:()=>JSON.parse(readFileSync(join(root,'config/stock-library.json'),'utf8').replace(/^\uFEFF/,'')),fetchQuotes:codes=>quoteWorker({projectRoot,python:pythonExecutable,codes})});}catch(error){console.error('Market center unavailable:',error.message);const fail=()=>{throw Error('统一行情中心不可用，原账户与文件保留：'+error.message);};return Object.fromEntries(['status','master','security','upsertMaster','syncLibrary','latest','history','ingest','cachedBatch','start','pause','once','cycle','subscribe'].map(k=>[k,fail]));}})();
 const marketRegistry = createMarketRegistry({projectRoot,python:pythonExecutable,marketCenter});
 const paperLiveFeed = createPaperLiveFeed({projectRoot,python:pythonExecutable,desk:paperDesk,marketCenter});
+const historyCatalog=createHistoryCatalog({projectRoot,platformRoot:root});
+const historyBackfill=createHistoryBackfill({projectRoot});
+const historyBackfillSync=setInterval(()=>{try{historyBackfill.syncCatalog(historyCatalog);allMarketData.syncCatalog(historyCatalog);}catch(error){console.error('历史补采库存更新失败：',error.message);}},30000);
+historyBackfillSync.unref();
 const historyPreparation = createHistoryPreparation({projectRoot,platformRoot:root,python:pythonExecutable,
   busy:()=>marketData.isRunning()||intradayTrial.backgroundBusy()});
 const realFactorResultsPath = outputPath('real-factors', 'yiwan-real-factor-results.json');
@@ -75,6 +109,28 @@ const researchFactorResultsPath = outputPath('research-factor-pipeline', 'yiwan-
 const researchFactorSummaryPath = outputPath('research-factor-pipeline', 'yiwan-research-factor-summary.json');
 const paperTerminalRoot = join(root, 'paper-terminal');
 const paperExecutionIndexPath = join(paperTerminalRoot, 'index.html');
+const paperExecutionRoot = normalize(process.env.MQUANT_EXECUTION_ROOT || join(root, '..', '..', '..', 'mquant-execution'));
+const quantEngineerDb = createQuantEngineerDb({ platformRoot: root });
+const quantEngineerApiKey = process.env.QUANT_ENGINEER_API_KEY || process.env.OPENAI_API_KEY || '';
+const quantEngineerApiBaseUrl = (process.env.QUANT_ENGINEER_API_BASE_URL || process.env.OPENAI_BASE_URL || '').replace(/\/$/, '');
+const quantEngineerApiConfigured = Boolean(quantEngineerApiKey && quantEngineerApiBaseUrl);
+const quantEngineerModel = process.env.QUANT_ENGINEER_MODEL || process.env.OPENAI_MODEL || 'gpt-4o-mini';
+const quantEngineerApiProtocol = (process.env.QUANT_ENGINEER_API_PROTOCOL || 'auto').toLowerCase();
+const quantEngineerApiTimeoutMs = Number(process.env.QUANT_ENGINEER_API_TIMEOUT_MS || 180000);
+const accessKey = process.env.MQUANT_ACCESS_KEY || 'MQ2727';
+const maxSessions = 5;
+const sessionIdleMs = 30 * 60 * 1000;
+const authSessions = new Map();
+const authCookieName = 'mquant_session';
+const quantEngineerMarket = '中国 A 股';
+const quantEngineerUniverse = '全部 A 股（沪市、深市、北交所）；排除 ST、退市风险股、上市不足一年';
+const quantEngineerConstraints = [
+  '只研究中国 A 股；默认覆盖沪市、深市、北交所，排除 ST、退市风险股、上市不足一年。',
+  '不编造收益、回测、实盘或未提供的数据。',
+  '财报和公告按可得时间使用，禁止未来函数。',
+  '先生成候选因子，再组合策略；默认分析基本面、技术、资金流、估值、情绪/拥挤度，所有因子未验证前不得视为有效。',
+  '默认使用日频研究；不自动下单、不自动修改正式策略。',
+];
 const capitalFactorResultsPath = outputPath('capital-flow-factors', 'yiwan-capital-factor-results.json');
 const capitalFactorSummaryPath = outputPath('capital-flow-factors', 'yiwan-capital-factor-summary.json');
 const strategyDefinitionsPath = join(dataDir, 'strategy-definitions.json');
@@ -166,6 +222,38 @@ const requiredStrategyHorizons = [1, 5, 10, 20];
 const primaryStrategyHorizons = [5, 10, 20];
 const akshareLatestSignalTradeabilityReviewSource = 'joinquant_akshare_latest_signal_tradeability_review';
 const coreMediumSmallLatestSignalReviewSource = 'joinquant_core_medium_small_latest_signal_review';
+
+function parseCookies(req) {
+  const header = req.headers.cookie || '';
+  return Object.fromEntries(header.split(';').map((item) => item.trim()).filter(Boolean).map((item) => {
+    const index = item.indexOf('=');
+    return index > 0 ? [item.slice(0, index), decodeURIComponent(item.slice(index + 1))] : [item, ''];
+  }));
+}
+
+function pruneAuthSessions() {
+  const cutoff = Date.now() - sessionIdleMs;
+  for (const [token, session] of authSessions) if (session.lastSeen < cutoff) authSessions.delete(token);
+}
+
+function currentAuthSession(req) {
+  pruneAuthSessions();
+  const token = parseCookies(req)[authCookieName];
+  const session = token ? authSessions.get(token) : null;
+  if (!session) return null;
+  session.lastSeen = Date.now();
+  return { token, ...session };
+}
+
+function sendLoginPage(res) {
+  const loginPath = join(root, 'login.html');
+  res.writeHead(200, { 'Cache-Control': 'no-store', 'Content-Type': 'text/html; charset=utf-8' });
+  res.end(readFileSync(loginPath, 'utf8'));
+}
+
+function sendAuthCookie(res, token) {
+  res.setHeader('Set-Cookie', `${authCookieName}=${encodeURIComponent(token)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${Math.floor(sessionIdleMs / 1000)}`);
+}
 
 const contentTypes = {
   '.css': 'text/css; charset=utf-8',
@@ -6681,8 +6769,9 @@ function buildAssistantResponse(message, factorId, direction, context = {}) {
     if (selected.dataGaps.length) bullets.push(`数据缺口：${selected.dataGaps.join('；')}`);
     bullets.push(`下一步：${selected.nextAction}`);
   } else if (direction === 'factor_quality_activity' || lower.includes('活性') || lower.includes('因子')) {
-    bullets.push(activity.summary?.headline || `因子流水线当前跟踪 ${pipeline.metrics.factorCount} 个因子，其中 ${pipeline.metrics.testedCount} 个已有真实回填结果。`);
-    bullets.push(`活跃 ${activity.metrics.activeCount} 个、观察 ${activity.metrics.watchCount} 个、待测/休眠 ${activity.metrics.dormantCount} 个、阻塞 ${activity.metrics.blockedCount} 个；没有真实证据的因子不作收益结论。`);
+    bullets.push('以下为历史结果与数据准备度评分；近期是否仍有效，请在“因子活性”页查看新增的滚动成熟标签证据。');
+    bullets.push(String(activity.summary?.headline || `因子流水线当前跟踪 ${pipeline.metrics.factorCount} 个因子，其中 ${pipeline.metrics.testedCount} 个已有真实回填结果。`).replaceAll('活性良好', '历史研究达标').replaceAll('因子活跃', '历史候选').replaceAll('活性', '历史表现'));
+    bullets.push(`历史候选 ${activity.metrics.activeCount} 个、历史观察 ${activity.metrics.watchCount} 个、待测 ${activity.metrics.dormantCount} 个、阻塞 ${activity.metrics.blockedCount} 个；历史候选不等于当前有效。`);
     bullets.push(activity.summary?.nextAction || '先补历史截面和真实回测结果。');
   } else if (direction === 'strategy_evidence_admission' || lower.includes('准入') || lower.includes('证据')) {
     const formal = signalPack.formalPolicy || {};
@@ -7722,60 +7811,6 @@ function buildLiveStrategySignals() {
           : '路线已生成；等待 JoinQuant 策略级实测',
       },
       {
-        id: 'akshare_ohlcv_candidate_review_pack',
-        name: 'AkShare强分层候选复核包',
-        pool: 'draft',
-        status: akshareJqReviewPassed
-          ? 'real_strategy_backtested'
-          : akshareJqReviewImported
-            ? 'joinquant_review_not_passed'
-            : 'ready_for_joinquant_strategy_backtest',
-        validationState: akshareJqReviewImported
-          ? `已导入 JoinQuant AkShare候选复核 ${akshareJqReviewSummary.importedRecordCount} 条；目标路线交易净值 ${akshareJqReviewSummary.targetRouteCount} 条，其中 ${akshareJqReviewSummary.passedTargetRouteCount} 条通过受控观察硬门槛。`
-          : akshareReviewCandidateCount
-            ? `本地 AkShare 300股/608日 OHLCV 稳定性验证筛出 ${akshareReviewCandidateCount} 条待复核候选；尚未导入 JoinQuant 真实复核结果。`
-            : '等待 AkShare 本地候选稳定性验证结果。',
-        role: '待聚宽复核的候选策略包',
-        objective: '把本地强分层路线迁移到 JoinQuant，用真实 OHLCV、沪深300波动、市值、成交额和换手率复核目标路线与波动×市值交叉层。',
-        dataBasis: akshareJqReviewImported
-          ? `JoinQuant 真实复核已回填 ${akshareJqReviewSummary.importedRecordCount} 条，覆盖 ${akshareJqReviewSummary.candidateCount} 条候选；本地来源 ${akshareCandidateValidation.unique_stocks || 0} 股 / ${akshareCandidateValidation.unique_dates || 0} 日`
-          : akshareReviewCandidateCount
-            ? `AkShare 本地验证 ${akshareCandidateValidation.unique_stocks || 0} 股 / ${akshareCandidateValidation.unique_dates || 0} 日；候选 ${akshareReviewCandidateCount} 条`
-            : '等待 AkShare 候选验证文件',
-        factorState: akshareReviewFactors,
-        rankingFormula: '按每条本地候选路线分别复核：高波动均值回归、低波动防守确认、低波动量价趋势、高波动反拥挤、低波动收缩突破、低波动趋势回踩；不合并展示未实测收益。',
-        entryRules: [
-          '只复核本地已通过年度/样本外/回撤/Sharpe 门槛的候选',
-          '目标路线保留本地高/低波动与中流动性约束',
-          '额外输出高/中/低波动 × 大/中/小市值交叉层',
-          '每期 Top20，5日等权调仓',
-        ],
-        riskFilters: [
-          akshareJqReviewPassed
-            ? '已有目标路线通过 JoinQuant 复核硬门槛，但仍需独立性、行业暴露、最新可交易性和模拟观察账本跟踪'
-            : '未导入或未通过 JoinQuant 结果前，不进入正式策略池',
-          '腾讯源缺成交额的本地流动性兜底会被 JoinQuant money_ma20 替换',
-          '使用 valuation.market_cap 做市值层，使用 valuation.turnover_ratio 做拥挤风险复核',
-        ],
-        portfolioRules: [
-          '脚本输出事件回测 5/10/20 日结果',
-          '脚本输出 5日调仓交易净值、成本、滑点、换手和最大回撤',
-          '默认包含目标路线、市值层、波动×市值交叉层',
-        ],
-        nextAction: akshareJqReviewPassed
-          ? `优先审查已通过目标路线：${akshareJqReviewSummary.passedTargetRoutes.map((route) => route.strategy_name || route.strategy_id).join('、')}；再做独立性和最新交易可行性复核。`
-          : akshareJqReviewImported
-            ? 'JoinQuant 目标路线暂未过硬门槛；先查看交叉层结果，判断是否只保留特定市值/波动层或重做因子权重。'
-            : '下载聚宽复核脚本，在 JoinQuant Python3 研究环境运行，回填 JSON 后再筛选是否升级为正式候选。',
-        candidateCount: akshareJqReviewImported ? akshareJqReviewSummary.candidateCount : akshareReviewCandidateCount,
-        computedSignalCount: akshareJqReviewImported ? akshareJqReviewSummary.importedRecordCount : akshareCandidateValidation.rows || 0,
-        exportable: false,
-        specialBacktestScriptEndpoint: '/strategy-api/joinquant-akshare-candidate-review-script.py',
-        exportStatus: akshareJqReviewImported
-          ? `已识别真实 JoinQuant 复核结果；目标路线通过 ${akshareJqReviewSummary.passedTargetRouteCount}/${akshareJqReviewSummary.targetRouteCount}`
-          : '已生成 JoinQuant 复核脚本；等待真实结果回填',
-      },
-      {
         id: 'money_flow_kline_confirmation_v0',
         name: '主力资金广度K线确认策略 v0',
         pool: 'draft',
@@ -8009,6 +8044,34 @@ function stableJson(value) {
   return JSON.stringify(value);
 }
 
+let executionCatalogCache = { expiresAt: 0, value: null };
+function buildPaperSignalFromContext(strategyId, context) {
+  const { signalPack, strategy, operations, sleeve, rawSleeve, stressStrategy } = context;
+  if (!strategy) return null;
+  const latestSignal = rawSleeve?.latest_signal || sleeve?.latestSignal || {};
+  const latestLedger = rawSleeve?.latest_ledger || sleeve?.latestLedger || {};
+  const selectedCodes = selectedCodesList(latestSignal.selected_codes || latestLedger.selected_codes || sleeve?.selectedCodes || stressStrategy?.selectedCodes || [])
+    .map(normalizePaperSignalCode).filter((code, index, values) => code && values.indexOf(code) === index);
+  const signalDate = dateOnly(latestSignal.signal_date || latestLedger.date || sleeve?.signalDate || signalPack.generatedAt);
+  const canTrade = Boolean(sleeve?.canStartObservation && ['open_allowed', 'paper_watch_open_allowed'].includes(sleeve.latestAction || latestSignal.action || '') && selectedCodes.length);
+  const action = canTrade ? 'TARGET_PORTFOLIO' : 'RECORD_ONLY';
+  const gateStatus = sleeve?.gateStatus || rawSleeve?.operational_status || strategy.status || 'unknown';
+  const plannedWeightValue = Number(rawSleeve?.planned_weight ?? latestSignal.planned_weight ?? (canTrade ? 1 : 0));
+  const plannedWeight = Number.isFinite(plannedWeightValue) && plannedWeightValue >= 0 ? Math.min(1, plannedWeightValue) : 0;
+  const plannedUnits = Math.max(0, Math.round(plannedWeight * 1_000_000_000_000));
+  const baseUnits = selectedCodes.length ? Math.floor(plannedUnits / selectedCodes.length) : 0;
+  const portfolio = selectedCodes.map((symbol, index) => ({
+    symbol,
+    asset_type: symbol.startsWith('5') || symbol.startsWith('1') ? 'etf' : 'stock',
+    target_weight: (index === selectedCodes.length - 1 ? plannedUnits - baseUnits * (selectedCodes.length - 1) : baseUnits) / 1_000_000_000_000,
+    target_quantity: null,
+    rank: index + 1,
+  })).map((item) => ({ ...item, target_weight: Number(item.target_weight).toFixed(12) }));
+  const identity = { strategy_id: strategyId, strategy_version: 'm-quant-route-v1', sleeve_id: rawSleeve?.sleeve_id || sleeve?.sleeveId || strategyId, signal_date: signalDate, action, gate_status: gateStatus, planned_weight: plannedWeight.toFixed(12), cash_target_weight: (1 - plannedWeight).toFixed(12), portfolio };
+  const signalId = createHash('sha256').update(stableJson(identity)).digest('hex');
+  return { schema_version: 'signal.v1', signal_id: signalId, strategy_id: strategyId, strategy_version: 'm-quant-route-v1', sleeve_id: identity.sleeve_id, generated_at: new Date().toISOString(), signal_date: signalDate, effective_at: paperSignalTimestamp(signalDate, '09:30:00'), expires_at: canTrade ? paperSignalTimestamp(signalDate, '15:00:00') : null, action, gate_status: gateStatus, planned_weight: identity.planned_weight, cash_target_weight: identity.cash_target_weight, portfolio, provenance: { source: 'M-quant', data_policy: signalPack.dataPolicy || operations?.dataPolicy || '本地研究平台生成的策略信号；不包含未来收益或实盘保证。', source_date: signalDate, run_id: signalPack.generatedAt || new Date().toISOString() }, metadata: { strategy_name: strategy.name || strategyId, strategy_status: strategy.status || '', selected_count: selectedCodes.length, export_warning: canTrade ? '' : '当前策略没有通过准模拟盘开仓门禁；该信号只能记录，不会创建订单。' } };
+}
+
 function paperSignalContext(strategyId) {
   const signalPack = buildLiveStrategySignals();
   const strategies = [...(signalPack.formalStrategies || []), ...(signalPack.strategies || [])];
@@ -8131,34 +8194,62 @@ function paperSignalDownload(strategyId) {
 }
 
 function buildExecutionCatalog() {
-  const catalog = buildPositionStressStrategyCatalog();
-  const strategies = (catalog.strategies || []).map((item) => {
-    const signal = buildPaperSignal(item.strategyId);
+  const now = Date.now();
+  if (executionCatalogCache.value && executionCatalogCache.expiresAt > now) return executionCatalogCache.value;
+  const livePack = buildLiveStrategySignals();
+  const operations = buildPaperWatchRoutes();
+  const stressCatalog = buildPositionStressStrategyCatalog();
+  const all = new Map();
+  [...(livePack.formalStrategies || []), ...(livePack.strategies || [])].forEach((item) => {
+    if (item?.id && !all.has(item.id)) all.set(item.id, item);
+  });
+  const sleeves = operations.paperWatchConsole?.sleeves || [];
+  const rawSleeves = operations.operationsPack?.capital_sleeves || [];
+  const stressItems = stressCatalog.strategies || [];
+  const strategies = [...all.values()].map((item) => {
+    const context = {
+      signalPack: livePack,
+      strategy: item,
+      operations,
+      sleeve: sleeves.find((value) => value.strategyId === item.id) || null,
+      rawSleeve: rawSleeves.find((value) => value.strategy_id === item.id) || null,
+      stressStrategy: stressItems.find((value) => value.strategyId === item.id) || null,
+    };
+    const signal = buildPaperSignalFromContext(item.id, context);
+    const portfolioCount = signal?.portfolio?.length || 0;
+    const runnable = Boolean(signal);
     return {
-      strategy_id: item.strategyId,
-      strategy_name: item.name,
+      strategy_id: item.id,
+      strategy_name: item.name || item.id,
       strategy_version: 'm-quant-route-v1',
-      runnable: Boolean(item.runnable),
-      gate_status: item.gateStatus || '',
-      runnable_reason: item.runnableReason || '',
-      selected_count: Array.isArray(item.selectedCodes) ? item.selectedCodes.length : 0,
+      runnable,
+      gate_status: signal?.gate_status || item.status || '',
+      runnable_reason: !runnable
+        ? '策略未能生成内部 signal.v1，暂不能进入 PAPER。'
+        : signal.action === 'TARGET_PORTFOLIO'
+          ? `内部信号可运行，目标组合 ${portfolioCount} 个标的。`
+          : '内部信号可生成，但当前为 RECORD_ONLY，只记录不产生订单。',
+      selected_count: portfolioCount,
       signal_date: signal?.signal_date || '',
       action: signal?.action || 'RECORD_ONLY',
-      portfolio_count: signal?.portfolio?.length || 0,
-      data_policy: signal?.provenance?.data_policy || '',
+      portfolio_count: portfolioCount,
+      data_policy: signal?.provenance?.data_policy || livePack.dataPolicy || '',
     };
   });
-  return {
-    schema_version: 'execution-catalog.v1',
-    generated_at: new Date().toISOString(),
-    mode: 'PAPER',
-    source: 'M-quant',
-    data_policy: '只返回当前策略准入、信号和目标组合状态；不自动修改策略、不执行 LIVE 交易。',
-    current_strategy_id: catalog.current?.strategyId || '',
-    strategies,
+  executionCatalogCache = {
+    expiresAt: now + 30_000,
+    value: {
+      schema_version: 'execution-catalog.v1',
+      generated_at: new Date().toISOString(),
+      mode: 'PAPER',
+      source: 'M-quant',
+      data_policy: '只返回操作台当前内部策略、信号和目标组合状态；不执行 LIVE 交易。',
+      current_strategy_id: '',
+      strategies,
+    },
   };
+  return executionCatalogCache.value;
 }
-
 function buildExecutionHealth() {
   const catalog = buildExecutionCatalog();
   return {
@@ -8171,6 +8262,133 @@ function buildExecutionHealth() {
     strategy_count: catalog.strategies.length,
     runnable_count: catalog.strategies.filter((item) => item.runnable).length,
   };
+}
+
+function normalizeQuantEngineerResult(raw, payload) {
+  const result = raw && typeof raw === 'object' ? raw : {};
+  const options = payload.options || {};
+  const material = String(payload.material || '');
+  const rawFactors = result.factors || result.factor_candidates || result.candidate_factors || [];
+  const rawStrategy = result.strategy || result.strategy_plan || result.strategy_draft || {};
+  const rawValidation = result.validation || result.validations || result.next_steps || result.recommendations || [];
+  const rawInsights = result.insights || result.key_insights || result.highlights || [];
+  return {
+    meta: {
+      chars: Number(result.meta?.chars || material.length),
+      words: Number(result.meta?.words || material.trim().split(/\s+/).filter(Boolean).length),
+      sourceCount: Number(result.meta?.sourceCount || payload.files?.length || 1),
+      market: result.meta?.market || options.market || '中国 A 股',
+      universe: result.meta?.universe || options.universe || quantEngineerUniverse,
+      goal: result.meta?.goal || options.goal || 'factor_strategy',
+      horizon: result.meta?.horizon || options.horizon || '日频',
+    },
+    insights: (Array.isArray(rawInsights) ? rawInsights : [rawInsights]).filter(Boolean).map(String).slice(0, 12),
+    factors: (Array.isArray(rawFactors) ? rawFactors : []).map((factor, index) => ({
+      id: String(factor.id || factor.key || factor.factor_id || `API_${String(index + 1).padStart(2, '0')}`),
+      name: String(factor.name || factor.title || `候选因子 ${index + 1}`),
+      formula: String(factor.formula || factor.expression || factor.definition || '待补充计算表达式'),
+      direction: String(factor.direction || factor.sign || '待确认'),
+      source: String(factor.source || factor.evidence || 'API 返回'),
+      confidence: factor.confidence == null ? '待评估' : String(factor.confidence),
+    })),
+    strategy: {
+      name: String(rawStrategy.name || rawStrategy.title || 'API 策略草案'),
+      universe: `${quantEngineerUniverse}${rawStrategy.universe || rawStrategy.stock_scope ? `；API补充：${String(rawStrategy.universe || rawStrategy.stock_scope)}` : ''}`,
+      ranking: String(rawStrategy.ranking || rawStrategy.selection || rawStrategy.logic || '待补充排序逻辑'),
+      rebalance: String(rawStrategy.rebalance || rawStrategy.frequency || options.horizon || '待确定调仓周期'),
+      risk: String(rawStrategy.risk || rawStrategy.risk_constraints || rawStrategy.constraints || '待补充风险约束'),
+    },
+    validation: (Array.isArray(rawValidation) ? rawValidation : [rawValidation]).filter(Boolean).map(String).slice(0, 12),
+  };
+}
+
+function extractQuantEngineerText(body) {
+  if (typeof body.output_text === 'string' && body.output_text.trim()) return body.output_text;
+  const responseText = (body.output || [])
+    .flatMap((item) => item.content || [])
+    .map((item) => item.text || item.value || '')
+    .filter(Boolean)
+    .join('');
+  if (responseText) return responseText;
+  const message = body.choices?.[0]?.message?.content;
+  if (typeof message === 'string') return message;
+  if (Array.isArray(message)) return message.map((item) => item.text || item.content || '').join('');
+  return '';
+}
+
+function parseQuantEngineerJson(text) {
+  const cleaned = String(text || '').replace(/^```(?:json)?\s*|\s*```$/gi, '').trim();
+  try { return JSON.parse(cleaned); } catch {
+    const start = cleaned.indexOf('{');
+    const end = cleaned.lastIndexOf('}');
+    if (start >= 0 && end > start) return JSON.parse(cleaned.slice(start, end + 1));
+    throw new Error('量化工程 API 返回的内容不是有效 JSON');
+  }
+}
+
+async function callQuantEngineerEndpoint(endpoint, payload, systemPrompt, userPrompt) {
+  const isChat = endpoint.endsWith('/chat/completions');
+  const requestBody = isChat ? {
+    model: quantEngineerModel,
+    messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: userPrompt }],
+    response_format: { type: 'json_object' },
+  } : {
+    model: quantEngineerModel,
+    store: false,
+    input: [
+      { role: 'system', content: [{ type: 'input_text', text: systemPrompt }] },
+      { role: 'user', content: [{ type: 'input_text', text: userPrompt }] },
+    ],
+    text: { format: { type: 'json_object' } },
+  };
+  const response = await fetch(endpoint, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${quantEngineerApiKey}`, 'Content-Type': 'application/json' },
+    signal: AbortSignal.timeout(quantEngineerApiTimeoutMs),
+    body: JSON.stringify(requestBody),
+  });
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const error = new Error(body.error?.message || `量化工程 API 请求失败（${response.status}）`);
+    error.status = response.status >= 500 ? 502 : response.status;
+    throw error;
+  }
+  const text = extractQuantEngineerText(body);
+  if (!text) {
+    const error = new Error('量化工程 API 没有返回可解析内容');
+    error.status = 502;
+    throw error;
+  }
+  return parseQuantEngineerJson(text);
+}
+
+async function analyzeWithQuantEngineerApi(payload) {
+  if (!quantEngineerApiConfigured) {
+    const error = new Error(quantEngineerApiKey ? '已配置 API 密钥，但缺少非官方 API Base URL' : '尚未配置量化工程 API 密钥');
+    error.status = 503;
+    throw error;
+  }
+  const constrainedPayload = {
+    ...payload,
+    options: { ...(payload.options || {}), market: quantEngineerMarket, universe: quantEngineerUniverse },
+    constraints: quantEngineerConstraints,
+  };
+  const systemPrompt = `你是量化工程开发师。请把用户提供的策略资料、财报或研报转换成可验证的量化研究蓝图。只输出严格 JSON，不要 Markdown，不要额外解释。JSON 必须包含：meta（chars、words、sourceCount、market、universe、goal、horizon）、insights（字符串数组）、factors（对象数组，每项包含 id、name、formula、direction、source、confidence）、strategy（包含 name、universe、ranking、rebalance、risk）、validation（字符串数组）。必须严格遵守以下系统约束：${quantEngineerConstraints.join('；')} 严禁编造历史收益、回测结果或实盘结论；无法确认的数据请明确写入 validation。`;
+  const userPrompt = JSON.stringify({ material: String(constrainedPayload.material || '').slice(0, 120000), files: constrainedPayload.files || [], options: constrainedPayload.options || {}, constraints: constrainedPayload.constraints });
+  const endpoints = quantEngineerApiProtocol === 'responses'
+    ? [`${quantEngineerApiBaseUrl}/responses`]
+    : quantEngineerApiProtocol === 'chat-completions'
+      ? [`${quantEngineerApiBaseUrl}/chat/completions`]
+      : [`${quantEngineerApiBaseUrl}/chat/completions`, `${quantEngineerApiBaseUrl}/responses`];
+  let lastError = null;
+  for (const endpoint of endpoints) {
+    try {
+      return normalizeQuantEngineerResult(await callQuantEngineerEndpoint(endpoint, constrainedPayload, systemPrompt, userPrompt), constrainedPayload);
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw lastError || new Error('量化工程 API 调用失败');
 }
 
 async function handleApi(req, res, pathname) {
@@ -8219,6 +8437,94 @@ async function handleApi(req, res, pathname) {
       sendError(res, '通达信操作或请求方式无效', 405); return true;
     } catch (error) { sendError(res, error.message, 400); return true; }
   }
+  if (pathname.startsWith('/quant-engineer-api/')) {
+    const url = new URL(req.url || '/', `http://localhost:${port}`);
+    if (req.method === 'GET' && pathname === '/quant-engineer-api/status') {
+      sendJson(res, { configured: quantEngineerApiConfigured, provider: 'openai-compatible', protocol: quantEngineerApiProtocol, model: quantEngineerModel, baseUrl: quantEngineerApiBaseUrl || null, reason: quantEngineerApiConfigured ? null : (quantEngineerApiKey ? 'missing_base_url' : 'missing_api_key') });
+      return true;
+    }
+    if (req.method === 'POST' && pathname === '/quant-engineer-api/analyze') {
+      if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) {
+        sendError(res, '只允许从本平台调用量化工程 API', 403);
+        return true;
+      }
+      const body = await readJsonBody(req);
+      sendJson(res, await analyzeWithQuantEngineerApi(body));
+      return true;
+    }
+    if (req.method === 'GET' && pathname.startsWith('/quant-engineer-api/factors/')) {
+      const factor = quantEngineerDb.getFactor(pathname.split('/').pop());
+      if (!factor) { sendError(res, '因子记录不存在', 404); return true; }
+      sendJson(res, factor);
+      return true;
+    }
+    if (req.method === 'GET' && pathname.startsWith('/quant-engineer-api/strategies/')) {
+      const strategy = quantEngineerDb.getStrategy(pathname.split('/').pop());
+      if (!strategy) { sendError(res, '策略记录不存在', 404); return true; }
+      sendJson(res, strategy);
+      return true;
+    }
+    if (req.method === 'DELETE' && pathname.startsWith('/quant-engineer-api/documents/')) {
+      if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) {
+        sendError(res, '只允许从本平台删除量化工程资料', 403);
+        return true;
+      }
+      const deleted = quantEngineerDb.deleteDocument(pathname.split('/').pop());
+      if (!deleted) { sendError(res, '资料记录不存在', 404); return true; }
+      sendJson(res, { deleted: true, document: deleted });
+      return true;
+    }
+    if (req.method === 'GET' && pathname === '/quant-engineer-api/overview') {
+      sendJson(res, quantEngineerDb.overview());
+      return true;
+    }
+    if (req.method === 'GET' && pathname === '/quant-engineer-api/documents') {
+      sendJson(res, quantEngineerDb.list('documents', url.searchParams.get('limit')));
+      return true;
+    }
+    if (req.method === 'GET' && pathname === '/quant-engineer-api/factors') {
+      sendJson(res, quantEngineerDb.list('factors', url.searchParams.get('limit')));
+      return true;
+    }
+    if (req.method === 'GET' && pathname === '/quant-engineer-api/strategies') {
+      sendJson(res, quantEngineerDb.list('strategies', url.searchParams.get('limit')));
+      return true;
+    }
+    if (req.method === 'GET' && pathname === '/quant-engineer-api/analyses') {
+      sendJson(res, quantEngineerDb.list('analyses', url.searchParams.get('limit')));
+      return true;
+    }
+    if (req.method === 'GET' && pathname.startsWith('/quant-engineer-api/analyses/')) {
+      const analysis = quantEngineerDb.getAnalysis(pathname.split('/').pop());
+      if (!analysis) { sendError(res, '分析记录不存在', 404); return true; }
+      sendJson(res, analysis);
+      return true;
+    }
+    if (req.method === 'POST' && pathname === '/quant-engineer-api/documents') {
+      if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) {
+        sendError(res, '只允许从本平台保存量化工程资料', 403);
+        return true;
+      }
+      const body = await readJsonBody(req);
+      if (!body.originalName && !body.name) { sendError(res, '缺少资料文件名', 400); return true; }
+      sendJson(res, quantEngineerDb.saveDocument(body), 201);
+      return true;
+    }
+    if (req.method === 'POST' && pathname === '/quant-engineer-api/analyses') {
+      if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) {
+        sendError(res, '只允许从本平台保存量化工程分析', 403);
+        return true;
+      }
+      const body = await readJsonBody(req);
+      if (!body.result) { sendError(res, '缺少分析结果', 400); return true; }
+      sendJson(res, quantEngineerDb.saveAnalysis(body), 201);
+      return true;
+    }
+    sendError(res, '量化工程数据库接口不存在', 404);
+    return true;
+  }
+  if (await handleFactorActivityApi(req, res, pathname)) return true;
+  if (await handleStrategyBacktestApi(req, res, pathname)) return true;
   if (await handleReturnMappingApi(req, res, pathname)) return true;
   if(req.method==='GET'&&pathname==='/market-data-api/service/health'){sendJson(res,serviceHealth.probe());return true;}
   const state = readState();
@@ -8305,6 +8611,48 @@ async function handleApi(req, res, pathname) {
   if (req.method === 'GET' && pathname === '/market-data-api/status') {
     sendJson(res, marketData.status());
     return true;
+  }
+  if (pathname === '/market-data-api/all-market') {
+    try {
+      if (req.method === 'GET') { sendJson(res, allMarketData.status()); return true; }
+      if (req.method === 'POST') {
+        if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) { sendError(res, '只允许从本平台操作全A更新', 403); return true; }
+        const body = await readJsonBody(req);
+        const result = body.action === 'refresh' ? allMarketData.start() : body.action === 'pause' ? allMarketData.pause() : typeof body.enabled === 'boolean' ? allMarketData.setEnabled(body.enabled) : null;
+        if (!result) { sendError(res, '请选择更新、暂停或修改自动更新开关', 400); return true; }
+        sendJson(res, result, result.accepted ? 202 : 200); return true;
+      }
+      sendError(res, '全A更新接口不支持此方法', 405); return true;
+    } catch (error) { sendError(res, error.message, 400); return true; }
+  }
+  if (pathname === '/market-data-api/history-backfill' || pathname === '/market-data-api/history-backfill/report') {
+    try {
+      if(req.method==='GET'&&pathname==='/market-data-api/history-backfill/report'){sendJson(res,historyBackfill.report());return true;}
+      if(pathname!=='/market-data-api/history-backfill'){sendError(res,'历史补采接口不存在',404);return true;}
+      if(req.method==='GET'){historyBackfill.syncCatalog(historyCatalog);sendJson(res,historyBackfill.status());return true;}
+      if(req.method==='POST'){
+        if(req.headers.origin&&new URL(req.headers.origin).host!==req.headers.host){sendError(res,'只允许从本平台操作历史补采',403);return true;}
+        const body=await readJsonBody(req);
+        const result=body.action==='pause'?historyBackfill.pause():body.action==='resume'?historyBackfill.resume():null;
+        if(!result){sendError(res,'历史补采操作无效',400);return true;}sendJson(res,result,result.accepted?202:200);return true;
+      }
+      sendError(res,'历史补采接口不存在',404);return true;
+    }catch(error){sendError(res,error.message,error.status||500);return true;}
+  }
+  if (pathname === '/market-data-api/history-catalog' || pathname.startsWith('/market-data-api/history-catalog/')) {
+    try {
+      const params=new URL(req.url,`http://localhost:${port}`).searchParams;
+      if(req.method==='GET'&&pathname==='/market-data-api/history-catalog'){sendJson(res,historyCatalog.status(params));return true;}
+      if(req.method==='GET'&&pathname==='/market-data-api/history-catalog/preview'){sendJson(res,await historyCatalog.preview(params));return true;}
+      if(req.method==='GET'&&pathname==='/market-data-api/history-catalog/export'){sendJson(res,historyCatalog.exportData(params));return true;}
+      if(req.method==='POST'&&pathname==='/market-data-api/history-catalog'){
+        if(req.headers.origin&&new URL(req.headers.origin).host!==req.headers.host){sendError(res,'只允许从本平台管理历史目录',403);return true;}
+        const body=await readJsonBody(req);
+        const result=body.action==='configure'?historyCatalog.configure(body):body.action==='audit'?historyCatalog.start(body):body.action==='cancel'?await historyCatalog.cancel():null;
+        if(!result){sendError(res,'历史目录操作无效',400);return true;}sendJson(res,result,result.accepted?202:200);return true;
+      }
+      sendError(res,'历史目录接口不存在',404);return true;
+    }catch(error){sendError(res,error.message,error.status||400);return true;}
   }
   if (pathname === '/market-data-api/stock-library') {
     try {
@@ -9249,8 +9597,59 @@ function handlePaperRequest(req, res, pathname) {
 
 createServer(async (req, res) => {
   const { pathname } = new URL(req.url || '/', `http://localhost:${port}`);
+  if (req.method === 'GET' && (pathname === '/login' || pathname === '/login.html')) {
+    sendLoginPage(res);
+    return;
+  }
+  if (req.method === 'GET' && pathname === '/auth/status') {
+    pruneAuthSessions();
+    sendJson(res, { authenticated: Boolean(currentAuthSession(req)), activeCount: authSessions.size, maxSessions });
+    return;
+  }
+  if (req.method === 'POST' && pathname === '/auth/login') {
+    const body = await readJsonBody(req);
+    pruneAuthSessions();
+    const existing = currentAuthSession(req);
+    if (existing) {
+      sendJson(res, { authenticated: true, activeCount: authSessions.size, maxSessions });
+      return;
+    }
+    if (String(body.key || '') !== accessKey) {
+      sendError(res, '访问密钥不正确', 401);
+      return;
+    }
+    if (authSessions.size >= maxSessions) {
+      sendError(res, '当前在线人数已达到 5 人，请稍后再试', 429);
+      return;
+    }
+    const token = randomUUID();
+    authSessions.set(token, { createdAt: Date.now(), lastSeen: Date.now() });
+    sendAuthCookie(res, token);
+    sendJson(res, { authenticated: true, activeCount: authSessions.size, maxSessions });
+    return;
+  }
+  if (req.method === 'POST' && pathname === '/auth/logout') {
+    const token = parseCookies(req)[authCookieName];
+    if (token) authSessions.delete(token);
+    res.setHeader('Set-Cookie', `${authCookieName}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0`);
+    sendJson(res, { authenticated: false });
+    return;
+  }
+  if (isLocalServiceProbe(req,pathname)) {
+    sendJson(res,serviceHealth.probe());
+    return;
+  }
+  if (!currentAuthSession(req)) {
+    if (req.method === 'GET' && (pathname === '/' || pathname === '/index.html')) { sendLoginPage(res); return; }
+    if (pathname.startsWith('/auth/')) { sendError(res, '未登录', 401); return; }
+    if (req.method === 'GET' && !pathname.startsWith('/api/') && !pathname.includes('-api/') && !pathname.startsWith('/paper/api/') && !pathname.startsWith('/market-center/api/')) { sendLoginPage(res); return; }
+    sendError(res, '未登录', 401);
+    return;
+  }
   if (handlePaperRequest(req, res, pathname)) return;
   const isApiRequest = pathname.startsWith('/api/')
+    || pathname.startsWith('/factor-activity-api/')
+    || pathname.startsWith('/strategy-backtest-api/')
     || pathname.startsWith('/return-mapping-api/')
     || pathname.startsWith('/factor-api/')
     || pathname.startsWith('/backtest-api/')
@@ -9259,7 +9658,8 @@ createServer(async (req, res) => {
     || pathname.startsWith('/research-api/')
     || pathname.startsWith('/strategy-api/')
     || pathname.startsWith('/paper-watch-api/')
-    || pathname.startsWith('/position-stress-api/');
+    || pathname.startsWith('/position-stress-api/')
+    || pathname.startsWith('/quant-engineer-api/');
 
   if (isApiRequest) {
     try {
@@ -9294,6 +9694,7 @@ createServer(async (req, res) => {
 }).listen(port, host, () => {
   console.log(`Quant factor platform is running at http://${host}:${port}`);
   marketData.schedule();
+  allMarketData.schedule();
   intradayTrial.schedule();
   historyPreparation.schedule();
 });

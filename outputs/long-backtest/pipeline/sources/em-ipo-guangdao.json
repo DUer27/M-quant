@@ -1,0 +1,14 @@
+{
+  "id": "em-ipo-guangdao",
+  "url": "https://datacenter-web.eastmoney.com/api/data/v1/get",
+  "retrievedAt": "2026-12-01T07:44:45.284171+00:00",
+  "status": 200,
+  "text": "{\"version\":null,\"result\":null,\"success\":false,\"message\":\"返回数据为空\",\"code\":9201}",
+  "json": {
+    "version": null,
+    "result": null,
+    "success": false,
+    "message": "返回数据为空",
+    "code": 9201
+  }
+}

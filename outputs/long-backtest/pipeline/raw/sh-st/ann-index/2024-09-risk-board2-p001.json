@@ -1,0 +1,87 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2024-09-01",
+    "END_DATE": "2024-09-30",
+    "SECURITY_CODE": "",
+    "TITLE": "风险警示",
+    "BULLETIN_TYPE": "",
+    "stockType": "2"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T09:59:22.723249+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2024-09-30\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2024-09-01\",\"TITLE\":\"风险警示\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8253021972092762\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688287\",\"SECURITY_NAME\":\"观典防务\",\"SSEDATE\":\"2024-09-30\",\"TITLE\":\"关于公司股票可能被实施其他风险警示的风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-09-30\\/688287_20240930_8UST.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":1},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8253021972092762\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688287\",\"SECURITY_NAME\":\"观典防务\",\"SSEDATE\":\"2024-09-30\",\"TITLE\":\"关于公司股票可能被实施其他风险警示的风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-09-30\\/688287_20240930_8UST.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"2\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2024-09-30",
+    "SECURITY_CODE": "",
+    "START_DATE": "2024-09-01",
+    "TITLE": "风险警示",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8253021972092762",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688287",
+            "SECURITY_NAME": "观典防务",
+            "SSEDATE": "2024-09-30",
+            "TITLE": "关于公司股票可能被实施其他风险警示的风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-09-30/688287_20240930_8UST.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 1
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8253021972092762",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688287",
+          "SECURITY_NAME": "观典防务",
+          "SSEDATE": "2024-09-30",
+          "TITLE": "关于公司股票可能被实施其他风险警示的风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-09-30/688287_20240930_8UST.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "2"
+  }
+}

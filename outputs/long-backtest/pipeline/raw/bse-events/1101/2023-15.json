@@ -1,0 +1,296 @@
+{
+  "source": "https://www.bse.cn/tradingtipsController/tradingtipsExPage.do",
+  "parameters": {
+    "xxfcbj[]": "2",
+    "label[]": [
+      "0",
+      "2"
+    ],
+    "typecode": "1101",
+    "companycode": "",
+    "publishDate": "",
+    "startTime": "2023-01-01",
+    "endTime": "2023-12-31",
+    "page": "15",
+    "needPublishDate": "true",
+    "isInit": "0",
+    "sortfield": "publish_date",
+    "sorttype": "asc"
+  },
+  "retrievedAt": "2026-12-01T08:20:39.007911+00:00",
+  "data": [
+    [
+      {
+        "content": [
+          {
+            "comments": "",
+            "companycode": "873693",
+            "companyname": "N阿为特",
+            "productType": "10",
+            "publishdate": "2023-10-27",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "自09时39分42秒起临时停牌，09时49分42秒复牌",
+            "companycode": "873693",
+            "companyname": "N阿为特",
+            "productType": "10",
+            "publishdate": "2023-10-27",
+            "typecode": "9001",
+            "typename": "盘中临停",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "自09时52分39秒起临时停牌，10时02分39秒复牌",
+            "companycode": "873693",
+            "companyname": "N阿为特",
+            "productType": "10",
+            "publishdate": "2023-10-27",
+            "typecode": "9001",
+            "typename": "盘中临停",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "831856",
+            "companyname": "浩淼科技",
+            "productType": "10",
+            "publishdate": "2023-10-30",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "839493",
+            "companyname": "N并行",
+            "productType": "10",
+            "publishdate": "2023-11-01",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "833030",
+            "companyname": "N立方",
+            "productType": "10",
+            "publishdate": "2023-11-02",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "自13时03分51秒起临时停牌，13时13分51秒复牌",
+            "companycode": "833030",
+            "companyname": "N立方",
+            "productType": "10",
+            "publishdate": "2023-11-02",
+            "typecode": "9001",
+            "typename": "盘中临停",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "自13时42分36秒起临时停牌，13时52分36秒复牌",
+            "companycode": "833030",
+            "companyname": "N立方",
+            "productType": "10",
+            "publishdate": "2023-11-02",
+            "typecode": "9001",
+            "typename": "盘中临停",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "832978",
+            "companyname": "开特股份",
+            "productType": "10",
+            "publishdate": "2023-11-03",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "873833",
+            "companyname": "N美心",
+            "productType": "10",
+            "publishdate": "2023-11-08",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "873679",
+            "companyname": "N前进",
+            "productType": "10",
+            "publishdate": "2023-11-10",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "自09时42分33秒起临时停牌，09时52分33秒复牌",
+            "companycode": "873679",
+            "companyname": "N前进",
+            "productType": "10",
+            "publishdate": "2023-11-10",
+            "typecode": "9001",
+            "typename": "盘中临停",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "832522",
+            "companyname": "N纳科",
+            "productType": "10",
+            "publishdate": "2023-11-16",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "873132",
+            "companyname": "N泰鹏",
+            "productType": "10",
+            "publishdate": "2023-11-16",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "自14时22分06秒起临时停牌，14时32分06秒复牌",
+            "companycode": "873132",
+            "companyname": "N泰鹏",
+            "productType": "10",
+            "publishdate": "2023-11-16",
+            "typecode": "9001",
+            "typename": "盘中临停",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派1.500000元",
+            "companycode": "831726",
+            "companyname": "XD朱老六",
+            "productType": "10",
+            "publishdate": "2023-11-21",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派1.499989元",
+            "companycode": "870199",
+            "companyname": "XD倍益康",
+            "productType": "10",
+            "publishdate": "2023-11-21",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派1.082070元",
+            "companycode": "836717",
+            "companyname": "XD瑞星股",
+            "productType": "10",
+            "publishdate": "2023-11-23",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "873570",
+            "companyname": "N坤博",
+            "productType": "10",
+            "publishdate": "2023-11-23",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "833533",
+            "companyname": "骏创科技",
+            "productType": "10",
+            "publishdate": "2023-11-27",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          }
+        ],
+        "firstPage": false,
+        "lastPage": false,
+        "number": 15,
+        "numberOfElements": 20,
+        "size": 20,
+        "sort": null,
+        "totalElements": 352,
+        "totalPages": 18
+      }
+    ],
+    [
+      {
+        "typecode": "0101",
+        "num": 77,
+        "typename": "上市/挂牌"
+      },
+      {
+        "typecode": "0200",
+        "num": 54,
+        "typename": "增发上市"
+      },
+      {
+        "typecode": "0400",
+        "num": 187,
+        "typename": "除权除息"
+      },
+      {
+        "typecode": "0600",
+        "num": 7,
+        "typename": "停牌"
+      },
+      {
+        "typecode": "0700",
+        "num": 7,
+        "typename": "复牌"
+      },
+      {
+        "typecode": "1000",
+        "num": 1,
+        "typename": "简称变更"
+      },
+      {
+        "typecode": "9001",
+        "num": 19,
+        "typename": "盘中临停"
+      }
+    ],
+    "2023-01-01",
+    "2023-12-31"
+  ]
+}

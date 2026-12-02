@@ -1,0 +1,22 @@
+{
+  "id": "em-suspension-start-range",
+  "url": "https://datacenter-web.eastmoney.com/api/data/v1/get",
+  "parameters": {
+    "reportName": "RPT_CUSTOM_SUSPEND_DATA_INTERFACE",
+    "columns": "ALL",
+    "pageSize": "5",
+    "pageNumber": "1",
+    "sortColumns": "SUSPEND_START_DATE",
+    "sortTypes": "-1",
+    "source": "WEB",
+    "client": "WEB",
+    "filter": "(MARKET=\"全部\")(SUSPEND_START_DATE>='2021-01-01')(SUSPEND_START_DATE<='2025-12-31')"
+  },
+  "data": {
+    "version": null,
+    "result": null,
+    "success": false,
+    "message": "filter参数必须包含DATETIME",
+    "code": 9501
+  }
+}

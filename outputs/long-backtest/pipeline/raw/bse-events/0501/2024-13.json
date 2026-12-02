@@ -1,0 +1,296 @@
+{
+  "source": "https://www.bse.cn/tradingtipsController/tradingtipsExPage.do",
+  "parameters": {
+    "xxfcbj[]": "2",
+    "label[]": [
+      "0",
+      "2"
+    ],
+    "typecode": "0501",
+    "companycode": "",
+    "publishDate": "",
+    "startTime": "2024-01-01",
+    "endTime": "2024-12-31",
+    "page": "13",
+    "needPublishDate": "true",
+    "isInit": "0",
+    "sortfield": "publish_date",
+    "sorttype": "asc"
+  },
+  "retrievedAt": "2026-12-01T08:18:49.320356+00:00",
+  "data": [
+    [
+      {
+        "content": [
+          {
+            "comments": "",
+            "companycode": "834599",
+            "companyname": "同力股份",
+            "productType": "10",
+            "publishdate": "2024-08-12",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "821005",
+            "companyname": "S24京能1",
+            "productType": "20",
+            "publishdate": "2024-08-12",
+            "typecode": "1101",
+            "typename": "退市/摘牌",
+            "xxfcbj": "2",
+            "xxzqjb": ""
+          },
+          {
+            "comments": "",
+            "companycode": "821007",
+            "companyname": "24京建01",
+            "productType": "20",
+            "publishdate": "2024-08-13",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": ""
+          },
+          {
+            "comments": "",
+            "companycode": "920118",
+            "companyname": "N远大",
+            "productType": "10",
+            "publishdate": "2024-08-22",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "821008",
+            "companyname": "24京投02",
+            "productType": "20",
+            "publishdate": "2024-08-23",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": ""
+          },
+          {
+            "comments": "",
+            "companycode": "920008",
+            "companyname": "N成电",
+            "productType": "10",
+            "publishdate": "2024-08-29",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "430139",
+            "companyname": "华岭股份",
+            "productType": "10",
+            "publishdate": "2024-09-13",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "920016",
+            "companyname": "N中草",
+            "productType": "10",
+            "publishdate": "2024-09-13",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "自10时34分11秒起临时停牌，10时44分11秒复牌",
+            "companycode": "920016",
+            "companyname": "N中草",
+            "productType": "10",
+            "publishdate": "2024-09-13",
+            "typecode": "9001",
+            "typename": "盘中临停",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "自10时47分25秒起临时停牌，10时57分25秒复牌",
+            "companycode": "920016",
+            "companyname": "N中草",
+            "productType": "10",
+            "publishdate": "2024-09-13",
+            "typecode": "9001",
+            "typename": "盘中临停",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派1.000000元",
+            "companycode": "835438",
+            "companyname": "XD戈碧迦",
+            "productType": "10",
+            "publishdate": "2024-09-19",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派1.453655元",
+            "companycode": "830879",
+            "companyname": "XD基康仪",
+            "productType": "10",
+            "publishdate": "2024-09-23",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派1.000000元",
+            "companycode": "833533",
+            "companyname": "XD骏创科",
+            "productType": "10",
+            "publishdate": "2024-09-23",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派3.000000元",
+            "companycode": "873679",
+            "companyname": "XD前进科",
+            "productType": "10",
+            "publishdate": "2024-09-23",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派4.998846元",
+            "companycode": "830779",
+            "companyname": "XD武汉蓝",
+            "productType": "10",
+            "publishdate": "2024-09-24",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派1.000000元",
+            "companycode": "831834",
+            "companyname": "XD三维股",
+            "productType": "10",
+            "publishdate": "2024-09-24",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派10.000000元",
+            "companycode": "832982",
+            "companyname": "XD锦波生",
+            "productType": "10",
+            "publishdate": "2024-09-24",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派0.497863元",
+            "companycode": "830799",
+            "companyname": "XD艾融软",
+            "productType": "10",
+            "publishdate": "2024-09-25",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派0.200000元",
+            "companycode": "873152",
+            "companyname": "XD天宏锂",
+            "productType": "10",
+            "publishdate": "2024-09-25",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "920099",
+            "companyname": "N瑞华",
+            "productType": "10",
+            "publishdate": "2024-09-25",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          }
+        ],
+        "firstPage": false,
+        "lastPage": false,
+        "number": 13,
+        "numberOfElements": 20,
+        "size": 20,
+        "sort": null,
+        "totalElements": 334,
+        "totalPages": 17
+      }
+    ],
+    [
+      {
+        "typecode": "0101",
+        "num": 32,
+        "typename": "上市/挂牌"
+      },
+      {
+        "typecode": "0200",
+        "num": 37,
+        "typename": "增发上市"
+      },
+      {
+        "typecode": "0400",
+        "num": 249,
+        "typename": "除权除息"
+      },
+      {
+        "typecode": "0600",
+        "num": 2,
+        "typename": "停牌"
+      },
+      {
+        "typecode": "0700",
+        "num": 2,
+        "typename": "复牌"
+      },
+      {
+        "typecode": "1101",
+        "num": 3,
+        "typename": "退市/摘牌"
+      },
+      {
+        "typecode": "9001",
+        "num": 9,
+        "typename": "盘中临停"
+      }
+    ],
+    "2024-01-01",
+    "2024-12-31"
+  ]
+}

@@ -37,9 +37,11 @@ try {
     $link.WindowStyle = 7; $link.Description = 'Local M-quant platform supervision'; $link.Save()
 }
 foreach ($name in @('Start-MQuant.ps1','Stop-MQuant.ps1')) {
+    $source = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot $name))
     $destination = Join-Path $DeploymentRoot $name
+    if ([string]::Equals($source, [IO.Path]::GetFullPath($destination), [StringComparison]::OrdinalIgnoreCase)) { continue }
     if (Test-Path -LiteralPath $destination) { Copy-Item -LiteralPath $destination -Destination (Join-Path $logs ($stamp + '-before-' + $name)) }
-    Copy-Item -LiteralPath (Join-Path $PSScriptRoot $name) -Destination $destination -Force
+    Copy-Item -LiteralPath $source -Destination $destination -Force
 }
 $runtime = Join-Path $deployment.repository 'outputs\live-market-data\service'
 New-Item -ItemType Directory -Force -Path $runtime | Out-Null

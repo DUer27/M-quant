@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "defaults": "2023—2025 / all_a",
+  "realSnapshotReady": false,
+  "readinessRendered": true,
+  "missingEvidenceVisible": true,
+  "unavailableReturnsHidden": true,
+  "missingDataReturns409": true,
+  "crossOriginRejected": true,
+  "desktop": true,
+  "mobile": true,
+  "overflow": false,
+  "errors": []
+}

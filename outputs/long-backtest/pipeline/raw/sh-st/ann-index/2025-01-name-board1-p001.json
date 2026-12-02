@@ -1,0 +1,167 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2025-01-01",
+    "END_DATE": "2025-01-31",
+    "SECURITY_CODE": "",
+    "TITLE": "简称",
+    "BULLETIN_TYPE": "",
+    "stockType": "1"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T09:59:52.732508+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2025-01-31\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2025-01-01\",\"TITLE\":\"简称\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254060413727396\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"601777\",\"SECURITY_NAME\":\"力帆科技\",\"SSEDATE\":\"2025-01-28\",\"TITLE\":\"力帆科技（集团）股份有限公司关于变更公司名称、证券简称及修订《公司章程》的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-01-28\\/601777_20250128_YI5B.pdf\"},{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254060413727396\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"601777\",\"SECURITY_NAME\":\"力帆科技\",\"SSEDATE\":\"2025-01-28\",\"TITLE\":\"重庆千里科技股份有限公司章程（2025年1月修订）\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-01-28\\/601777_20250128_YBMT.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8453999334998225\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600579\",\"SECURITY_NAME\":\"克劳斯\",\"SSEDATE\":\"2025-01-21\",\"TITLE\":\"中化装备科技（青岛）股份有限公司证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-01-21\\/600579_20250121_V19W.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8453938250108335\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"601456\",\"SECURITY_NAME\":\"国联证券\",\"SSEDATE\":\"2025-01-14\",\"TITLE\":\"国联证券股份有限公司关于拟变更公司名称、证券简称、注册资本并修订《公司章程》及其附件的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-01-14\\/601456_20250114_QLJR.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":3},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254060413727396\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"601777\",\"SECURITY_NAME\":\"力帆科技\",\"SSEDATE\":\"2025-01-28\",\"TITLE\":\"力帆科技（集团）股份有限公司关于变更公司名称、证券简称及修订《公司章程》的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-01-28\\/601777_20250128_YI5B.pdf\"},{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254060413727396\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"601777\",\"SECURITY_NAME\":\"力帆科技\",\"SSEDATE\":\"2025-01-28\",\"TITLE\":\"重庆千里科技股份有限公司章程（2025年1月修订）\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-01-28\\/601777_20250128_YBMT.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8453999334998225\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600579\",\"SECURITY_NAME\":\"克劳斯\",\"SSEDATE\":\"2025-01-21\",\"TITLE\":\"中化装备科技（青岛）股份有限公司证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-01-21\\/600579_20250121_V19W.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8453938250108335\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"601456\",\"SECURITY_NAME\":\"国联证券\",\"SSEDATE\":\"2025-01-14\",\"TITLE\":\"国联证券股份有限公司关于拟变更公司名称、证券简称、注册资本并修订《公司章程》及其附件的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-01-14\\/601456_20250114_QLJR.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"1\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2025-01-31",
+    "SECURITY_CODE": "",
+    "START_DATE": "2025-01-01",
+    "TITLE": "简称",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "董事会和监事会",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8254060413727396",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "601777",
+            "SECURITY_NAME": "力帆科技",
+            "SSEDATE": "2025-01-28",
+            "TITLE": "力帆科技（集团）股份有限公司关于变更公司名称、证券简称及修订《公司章程》的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-01-28/601777_20250128_YI5B.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "董事会和监事会",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8254060413727396",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "601777",
+            "SECURITY_NAME": "力帆科技",
+            "SSEDATE": "2025-01-28",
+            "TITLE": "重庆千里科技股份有限公司章程（2025年1月修订）",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-01-28/601777_20250128_YBMT.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8453999334998225",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600579",
+            "SECURITY_NAME": "克劳斯",
+            "SSEDATE": "2025-01-21",
+            "TITLE": "中化装备科技（青岛）股份有限公司证券简称变更实施公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-01-21/600579_20250121_V19W.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8453938250108335",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "601456",
+            "SECURITY_NAME": "国联证券",
+            "SSEDATE": "2025-01-14",
+            "TITLE": "国联证券股份有限公司关于拟变更公司名称、证券简称、注册资本并修订《公司章程》及其附件的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-01-14/601456_20250114_QLJR.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 3
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "董事会和监事会",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8254060413727396",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "601777",
+          "SECURITY_NAME": "力帆科技",
+          "SSEDATE": "2025-01-28",
+          "TITLE": "力帆科技（集团）股份有限公司关于变更公司名称、证券简称及修订《公司章程》的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-01-28/601777_20250128_YI5B.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "董事会和监事会",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8254060413727396",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "601777",
+          "SECURITY_NAME": "力帆科技",
+          "SSEDATE": "2025-01-28",
+          "TITLE": "重庆千里科技股份有限公司章程（2025年1月修订）",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-01-28/601777_20250128_YBMT.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8453999334998225",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600579",
+          "SECURITY_NAME": "克劳斯",
+          "SSEDATE": "2025-01-21",
+          "TITLE": "中化装备科技（青岛）股份有限公司证券简称变更实施公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-01-21/600579_20250121_V19W.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8453938250108335",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "601456",
+          "SECURITY_NAME": "国联证券",
+          "SSEDATE": "2025-01-14",
+          "TITLE": "国联证券股份有限公司关于拟变更公司名称、证券简称、注册资本并修订《公司章程》及其附件的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-01-14/601456_20250114_QLJR.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "1"
+  }
+}

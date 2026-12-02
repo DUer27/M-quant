@@ -1,0 +1,8 @@
+{
+  "id": "sse-name-history-page",
+  "source": "https://www.sse.com.cn/assortment/stock/list/name/",
+  "parameters": {},
+  "retrievedAt": "2026-12-01T08:37:27.738797+00:00",
+  "httpStatus": 404,
+  "error": "404 Client Error: Not Found for url: https://www.sse.com.cn/assortment/stock/list/name/"
+}

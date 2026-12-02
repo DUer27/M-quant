@@ -1,0 +1,296 @@
+{
+  "source": "https://www.bse.cn/tradingtipsController/tradingtipsExPage.do",
+  "parameters": {
+    "xxfcbj[]": "2",
+    "label[]": [
+      "0",
+      "2"
+    ],
+    "typecode": "1000",
+    "companycode": "",
+    "publishDate": "",
+    "startTime": "2023-01-01",
+    "endTime": "2023-12-31",
+    "page": "12",
+    "needPublishDate": "true",
+    "isInit": "0",
+    "sortfield": "publish_date",
+    "sorttype": "asc"
+  },
+  "retrievedAt": "2026-12-01T08:21:08.281857+00:00",
+  "data": [
+    [
+      {
+        "content": [
+          {
+            "comments": "长期停牌",
+            "companycode": "871753",
+            "companyname": "天纺标",
+            "productType": "10",
+            "publishdate": "2023-07-17",
+            "typecode": "0600",
+            "typename": "停牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派3.000000元",
+            "companycode": "872351",
+            "companyname": "XD华光源",
+            "productType": "10",
+            "publishdate": "2023-07-17",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派0.598574元",
+            "companycode": "830832",
+            "companyname": "XD齐鲁华",
+            "productType": "10",
+            "publishdate": "2023-07-18",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "838701",
+            "companyname": "N豪声",
+            "productType": "10",
+            "publishdate": "2023-07-19",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "自10时31分02秒起临时停牌，10时41分02秒复牌",
+            "companycode": "838701",
+            "companyname": "N豪声",
+            "productType": "10",
+            "publishdate": "2023-07-19",
+            "typecode": "9001",
+            "typename": "盘中临停",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "832982",
+            "companyname": "N锦波",
+            "productType": "10",
+            "publishdate": "2023-07-20",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "833455",
+            "companyname": "汇隆活塞",
+            "productType": "10",
+            "publishdate": "2023-07-25",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "871753",
+            "companyname": "天纺标",
+            "productType": "10",
+            "publishdate": "2023-07-26",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派4.430306元",
+            "companycode": "837006",
+            "companyname": "XD晟楠科",
+            "productType": "10",
+            "publishdate": "2023-07-31",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "长期停牌",
+            "companycode": "430090",
+            "companyname": "同辉信息",
+            "productType": "10",
+            "publishdate": "2023-08-02",
+            "typecode": "0600",
+            "typename": "停牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "836077",
+            "companyname": "吉林碳谷",
+            "productType": "10",
+            "publishdate": "2023-08-03",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "870726",
+            "companyname": "N鸿智",
+            "productType": "10",
+            "publishdate": "2023-08-08",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "430090",
+            "companyname": "同辉信息",
+            "productType": "10",
+            "publishdate": "2023-08-09",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "834058",
+            "companyname": "N华洋",
+            "productType": "10",
+            "publishdate": "2023-08-10",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "自09时35分46秒起临时停牌，09时45分46秒复牌",
+            "companycode": "834058",
+            "companyname": "N华洋",
+            "productType": "10",
+            "publishdate": "2023-08-10",
+            "typecode": "9001",
+            "typename": "盘中临停",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "自09时46分49秒起临时停牌，09时56分49秒复牌",
+            "companycode": "834058",
+            "companyname": "N华洋",
+            "productType": "10",
+            "publishdate": "2023-08-10",
+            "typecode": "9001",
+            "typename": "盘中临停",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "837592",
+            "companyname": "华信永道",
+            "productType": "10",
+            "publishdate": "2023-08-14",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "837748",
+            "companyname": "N路信息",
+            "productType": "10",
+            "publishdate": "2023-08-16",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "873576",
+            "companyname": "天力复合",
+            "productType": "10",
+            "publishdate": "2023-08-16",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "自09时48分48秒起临时停牌，09时58分48秒复牌",
+            "companycode": "837748",
+            "companyname": "N路信息",
+            "productType": "10",
+            "publishdate": "2023-08-16",
+            "typecode": "9001",
+            "typename": "盘中临停",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          }
+        ],
+        "firstPage": false,
+        "lastPage": false,
+        "number": 12,
+        "numberOfElements": 20,
+        "size": 20,
+        "sort": null,
+        "totalElements": 352,
+        "totalPages": 18
+      }
+    ],
+    [
+      {
+        "typecode": "0101",
+        "num": 77,
+        "typename": "上市/挂牌"
+      },
+      {
+        "typecode": "0200",
+        "num": 54,
+        "typename": "增发上市"
+      },
+      {
+        "typecode": "0400",
+        "num": 187,
+        "typename": "除权除息"
+      },
+      {
+        "typecode": "0600",
+        "num": 7,
+        "typename": "停牌"
+      },
+      {
+        "typecode": "0700",
+        "num": 7,
+        "typename": "复牌"
+      },
+      {
+        "typecode": "1000",
+        "num": 1,
+        "typename": "简称变更"
+      },
+      {
+        "typecode": "9001",
+        "num": 19,
+        "typename": "盘中临停"
+      }
+    ],
+    "2023-01-01",
+    "2023-12-31"
+  ]
+}

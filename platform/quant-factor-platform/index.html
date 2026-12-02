@@ -3,10 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script data-local-entry-redirect>
+      // The app needs its local HTTP API; file:// cannot load root-relative modules.
+      if (window.location.protocol === 'file:') {
+        window.location.replace('http://127.0.0.1:5555/' + window.location.hash);
+      }
+    </script>
     <title>量化因子策略平台</title>
     <link rel="stylesheet" href="/assets/styles.css?v=20261127-merged-data-model" />
     <script src="/config/app-config.js"></script>
-    <link rel="stylesheet" href="/assets/return-mapping.css?v=20261125-explanation-v2" />
+    <link rel="stylesheet" href="/assets/return-mapping.css?v=20261130-collapsible-notes-v1" />
+    <link rel="stylesheet" href="/assets/factor-activity-lab.css?v=20261130-summary-v1" />
+    <link rel="stylesheet" href="/assets/data-backtest.css?v=20261201-all-playback" />
+    <link rel="stylesheet" href="/assets/backtest-database.css?v=20261201-strategy-pool" />
+    <link rel="stylesheet" href="/assets/comparison-charts.css?v=20261201" />
+    <link rel="stylesheet" href="/assets/history-data.css?v=20261128" />
   </head>
   <body>
     <div class="app-shell">
@@ -20,12 +31,13 @@
         </div>
         <nav class="nav" aria-label="主导航">
           <button data-view-target="dashboard">操作台</button>
+          <button data-view-target="quant-engineer" aria-controls="quant-engineer-view">量化工程开发师</button>
           <button data-view-target="data-collection" aria-controls="data-collection-view">数据采集中心</button>
           <button class="group-nav active" data-view-target="research-strategy" aria-controls="research-strategy-subnav">研究与策略</button>
           <button class="group-nav" data-view-target="evidence-retest" aria-controls="evidence-retest-subnav">证据与复测</button>
           <a class="paper-nav-link" href="/paper/">模拟盘 · 行情与历史成交</a>
-          <button data-view-target="paper-watch">准模拟盘</button>
           <button data-view-target="position-stress">建仓压力测试</button>
+          <button data-view-target="data-backtest" aria-controls="data-backtest-view">数据回测</button>
           <button type="button" data-view-target="model-explanation">模型解释</button>
         </nav>
       </aside>
@@ -45,6 +57,7 @@
               <span>开发环境</span>
               <strong id="api-url">/api</strong>
             </div>
+            <button id="mquant-logout" class="mquant-logout" type="button">退出登录</button>
           </div>
           <div class="load-strip" id="data-load-strip" hidden>
             <span class="load-spinner"></span>
@@ -66,6 +79,7 @@
 
           <div class="collection-center-tabs view-subnav-actions" role="tablist" aria-label="数据采集中心功能">
             <button id="collection-tab-sources" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="source-catalog-panel" data-collection-target="sources">数据来源</button>
+            <button id="collection-tab-history" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="history-data-panel" data-collection-target="history">历史数据</button>
             <button id="collection-tab-stocks" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="stock-library-panel" data-collection-target="stocks">股票数据管理库</button>
             <button id="collection-tab-monitor" type="button" role="tab" class="active" aria-selected="true" aria-controls="collection-monitor-pane" data-collection-target="monitor">采集监控</button>
             <button id="collection-tab-charts" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="collection-charts-pane" data-collection-target="charts">行情图表</button>
@@ -101,6 +115,24 @@
             <details open><summary>站点、失败原因与响应证据</summary><div data-sources="tdx-attempts"></div></details>
           </section>
         </section>
+          <section id="history-data-panel" class="panel history-data-panel" data-collection-pane="history" role="tabpanel" aria-labelledby="collection-tab-history" hidden>
+            <div class="panel-head"><div><p class="eyebrow">历史行情档案</p><h2>历史数据</h2><p>统一查看本机历史库存、逐年覆盖与待补齐项目，供后续回测选择数据版本。</p></div><button type="button" data-history="refresh">刷新目录</button></div>
+            <p class="history-notice">2009—2026是管理目标，不代表已经下载完整。库存检查只读取本机文件，不触发联网补采；2026年尚未发生的日期不计入待补齐。</p>
+            <div data-history="cards" class="history-cards" aria-live="polite"></div>
+            <section class="history-backfill" aria-label="2009年以来真实日线补采"><div class="history-section-head"><h3>真实历史补采</h3><span data-history="backfill-state">读取任务状态</span></div><div data-history="backfill-summary" role="status" aria-live="polite"></div><progress data-history="backfill-progress" max="100" value="0" aria-label="历史补采进度"></progress><p data-history="backfill-note"></p><div class="history-actions"><button type="button" data-history="backfill-resume">开始 / 继续补采</button><button type="button" data-history="backfill-pause" disabled>暂停补采</button><button type="button" data-history="backfill-audit">将已补采数据更新到库存</button><button type="button" data-history="backfill-report">查看完成核验清单</button></div><details><summary>最近补采失败项目</summary><ul data-history="backfill-errors"><li>暂无任务记录</li></ul></details><details data-history="backfill-review" hidden><summary>本轮文件核验与待处理项</summary><div data-history="backfill-review-content"></div></details></section>
+            <form data-history="target-form" class="history-target"><strong>管理范围</strong><label>起始年份<input data-history="start" type="number" value="2009" min="2009" max="2026" step="1" required></label><label>结束年份<input data-history="end" type="number" value="2026" min="2009" max="2026" step="1" required></label><button type="submit">保存管理范围</button><span data-history="cutoff"></span></form>
+            <div class="history-actions"><label>检查范围<select data-history="scope"><option value="managed">管理库中的日线股票</option><option value="local">本机已存的全部股票文件</option></select></label><button type="button" data-history="audit">检查本机历史库存</button><button type="button" data-history="cancel" disabled>停止本次检查</button><button type="button" data-history="export">导出覆盖清单</button></div>
+            <p data-history="message" role="status" aria-live="polite">打开本页后读取历史目录。</p>
+            <div data-history="progress" class="history-progress" hidden></div>
+            <details class="history-file-errors"><summary>查看库存检查中的文件问题</summary><ul data-history="errors"><li>尚未检查。</li></ul></details>
+            <div class="history-section-head"><h3>逐年库存</h3><span>点击年份筛选。已发现记录不等于当年覆盖完整。</span></div>
+            <div data-history="years" class="history-years" aria-label="2009年至2026年历史库存"></div>
+            <form data-history="filter-form" class="history-filters"><label>年份<select data-history="year"><option value="all">全部年份</option></select></label><label>频率<select data-history="frequency"><option value="all">日线与分钟</option><option value="1d">日线</option><option value="1m">分钟候选</option></select></label><label>复权口径<select data-history="adjust"><option value="all">全部口径</option><option value="none">不复权</option><option value="qfq">前复权</option><option value="hfq">后复权</option></select></label><label>股票搜索<input data-history="search" type="search" placeholder="代码或名称" maxlength="60"></label><button type="submit">查询</button><button type="button" data-history="reset">重置筛选</button></form>
+            <div class="history-table-scroll"><table><thead><tr><th>股票 / 数据集</th><th>频率 / 口径</th><th>实际记录区间</th><th>库存记录</th><th>来源</th><th>质量与回测准入</th><th>查看</th></tr></thead><tbody data-history="rows"><tr><td colspan="7">尚未读取库存目录。</td></tr></tbody></table></div>
+            <div class="history-pagination"><button type="button" data-history="previous">上一页</button><span data-history="page"></span><button type="button" data-history="next">下一页</button></div>
+            <details data-history="preview" class="history-preview"><summary>原始记录预览</summary><p data-history="preview-title">选择数据集的“查看记录”。</p><div class="history-table-scroll" data-history="preview-rows"></div></details>
+            <div class="history-bottom"><section><h3>回测数据准备清单</h3><div data-history="requirements"></div></section><section><h3>数据保存与版本</h3><p data-history="storage"></p><p>页面负责管理；原始行情保留在本机目录。每次检查保存独立清单和文件指纹，不修改行情，也不将旧回测净值当作历史行情。</p><p>通过“开始 / 继续补采”执行2009年以来真实原价日线下载；来源拒绝或限流时暂停，失败单独保留。复权因子、历史状态和分钟历史仍需补充核验。</p></section></div>
+          </section>
         <section id="intraday-trial-panel" class="panel market-data-panel" aria-label="盘中数据采集">
           <div class="panel-head">
             <div><h2>盘中数据</h2><span>报价、五档盘口与分钟走势 · 仅观察</span></div>
@@ -254,8 +286,15 @@
           <details><summary>恢复此前股票池名单</summary><label>版本 <select data-stock-library="restore-version"></select></label><button type="button" data-stock-library="restore">恢复所选名单</button><p>恢复会生成新版本。停采不会删除历史行情、缓存或运行记录。</p></details>
         </section>
         <section id="market-data-panel" class="panel market-data-panel" data-collection-pane="daily" role="tabpanel" aria-labelledby="collection-tab-daily" hidden>
+          <section aria-label="全A日线自动更新" id="all-market-daily-panel">
+            <div class="panel-head"><div><h2>全A日线自动更新</h2><span>上海、深圳、北京交易所上市A股</span></div><div class="market-data-actions"><strong data-all-market="state">正在连接…</strong><button type="button" data-all-market="refresh">立即更新全部A股</button><button type="button" data-all-market="toggle">自动更新开关</button></div></div>
+            <p data-all-market="coverage" aria-live="polite">正在读取全A覆盖情况</p>
+            <p class="library-source" data-all-market="schedule"></p>
+            <p data-all-market="message"></p>
+            <details><summary>查看最新待补齐项目</summary><div data-all-market="failures"></div></details>
+          </section>
           <div class="panel-head">
-            <div><h2>日线更新</h2><span data-market="scope">当前日线股票池</span></div>
+            <div><h2>策略观察股票池日线</h2><span data-market="scope">当前日线股票池</span></div>
             <div class="market-data-actions"><strong data-market="state">正在连接…</strong><button type="button" data-market="refresh">立即更新行情</button></div>
           </div>
           <p>数据截至 <strong data-market="date">尚未校验</strong> · <span data-market="coverage">等待校验</span></p>
@@ -348,74 +387,170 @@
           </div>
         </div>
 
-        <div id="paper-watch-view" class="view">
-          <section class="panel">
-            <div class="panel-head">
-              <div>
-                <p class="eyebrow">Paper Watch</p>
-                <h2>准模拟盘观察台</h2>
-              </div>
-              <div class="paper-watch-head-actions">
-                <span class="tag neutral">策略由研究平台策略池管理</span>
+        <div id="quant-engineer-view" class="view quant-engineer-page" aria-labelledby="quant-engineer-title">
+          <section class="panel quant-engineer-hero">
+            <div class="quant-engineer-hero-copy">
+              <p class="eyebrow">AI Quant Engineering</p>
+              <h2 id="quant-engineer-title">量化工程开发师</h2>
+              <p>把策略资料、研报或财报交给智能体，自动拆解研究假设，生成可落地的因子候选与策略草案。</p>
+              <div class="quant-engineer-hero-tags" aria-label="功能特点">
+                <span class="tag good">文本理解</span>
+                <span class="tag neutral">因子生成</span>
+                <span class="tag pending">策略编排</span>
               </div>
             </div>
-            <section class="paper-watch-console">
-              <div id="paper-watch-console-summary" class="paper-watch-console-summary"></div>
-              <div id="paper-watch-refresh-summary" class="paper-watch-refresh-summary"></div>
-              <details class="compact-details" open>
-                <summary>JoinQuant准模拟报告</summary>
-                <div id="paper-watch-joinquant-report" class="paper-watch-joinquant-report">
-                  <div class="paper-watch-note compact">
-                    <strong>策略由研究平台策略池管理</strong>
-                    <p>请在研究与策略页面的“模拟盘策略列表”中加入或移除策略；此处只展示模拟盘运行结果。</p>
-                  </div>
+            <div class="quant-engineer-mode-card">
+              <span class="quant-engineer-live-dot"></span>
+              <div>
+                <strong id="quant-engineer-mode-title">本地演示模式</strong>
+                <small id="quant-engineer-mode-detail">API 接口预留，接入后可替换分析引擎</small>
+              </div>
+              <button id="quant-engineer-api-settings" type="button" class="button-lite">接口说明</button>
+            </div>
+          </section>
+
+          <section class="quant-engineer-status-lights" aria-label="量化工程服务状态">
+            <article class="quant-engineer-status-light"><span id="quant-engineer-signal-database" class="quant-signal-dot is-connecting"></span><div><strong>数据库</strong><small id="quant-engineer-signal-database-text">连接中</small></div></article>
+            <article class="quant-engineer-status-light"><span id="quant-engineer-signal-storage" class="quant-signal-dot is-connecting"></span><div><strong>自动保存</strong><small id="quant-engineer-signal-storage-text">等待资料</small></div></article>
+            <article class="quant-engineer-status-light"><span id="quant-engineer-signal-engine" class="quant-signal-dot is-local"></span><div><strong>分析引擎</strong><small id="quant-engineer-signal-engine-text">本地演示模式</small></div></article>
+            <article class="quant-engineer-status-light"><span id="quant-engineer-signal-api" class="quant-signal-dot is-waiting"></span><div><strong>外部 API</strong><small id="quant-engineer-signal-api-text">等待接入</small></div></article>
+          </section>
+
+          <section class="metrics-grid quant-engineer-metrics" aria-label="量化工程开发师摘要">
+            <article class="metric"><span>已载入资料</span><strong id="quant-engineer-source-count">0</strong><small>策略资料、财报或研报</small></article>
+            <article class="metric"><span>识别研究要点</span><strong id="quant-engineer-insight-count">0</strong><small>从文本中提炼的信号线索</small></article>
+            <article class="metric"><span>候选因子</span><strong id="quant-engineer-factor-count">0</strong><small>等待分析后生成</small></article>
+            <article class="metric"><span>策略草案</span><strong id="quant-engineer-strategy-count">0</strong><small>可继续回测和验证</small></article>
+          </section>
+
+          <section class="content-grid quant-engineer-workspace">
+            <section class="panel quant-engineer-input-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">01 · Input Materials</p>
+                  <h2>输入策略资料或财报</h2>
                 </div>
-              </details>
-              <details class="compact-details" open>
-                <summary>准模拟表现报告</summary>
-                <div id="paper-watch-performance-report" class="paper-watch-performance-report">
-                  <div class="paper-watch-note compact">
-                    <strong>等待真实观察收益</strong>
-                    <p>表现报告只使用账本中的真实收益字段；没有收益时不生成净值曲线。</p>
-                  </div>
-                </div>
-              </details>
-              <details class="compact-details" open>
-                <summary>BigQuant测试准备</summary>
-                <div id="paper-watch-bigquant-summary" class="paper-watch-bigquant-summary">
-                  <div class="paper-watch-note compact">
-                    <strong>待生成</strong>
-                    <p>生成包只包含准模拟盘真实证据和待测试输入，不包含 BigQuant 回测结论。</p>
-                  </div>
-                </div>
-                <div class="backtest-actions">
-                  <button id="build-bigquant-paper-watch-pack" type="button">生成BigQuant包</button>
-                  <a class="inline-link" href="/paper-watch-api/bigquant-test-pack.json">下载JSON包</a>
-                  <a class="inline-link" href="/paper-watch-api/bigquant-test-targets.csv">下载CSV清单</a>
-                  <a class="inline-link" href="/paper-watch-api/bigquant-test-guide.md">下载操作说明</a>
-                </div>
-              </details>
-              <div class="paper-watch-console-grid">
-                <article>
-                  <strong>最新信号</strong>
-                  <div id="paper-watch-signal-list" class="paper-watch-mini-list"></div>
-                </article>
-                <article>
-                  <strong>观察账本</strong>
-                  <div id="paper-watch-ledger-summary" class="paper-watch-mini-list"></div>
-                </article>
-                <article>
-                  <strong>升级/暂停判断</strong>
-                  <div id="paper-watch-upgrade-list" class="paper-watch-mini-list"></div>
-                </article>
+                <button id="quant-engineer-fill-example" type="button" class="button-lite">填入示例</button>
+              </div>
+              <div class="quant-engineer-input-tabs" role="tablist" aria-label="资料输入方式">
+                <button type="button" class="active" data-quant-input-tab="text" role="tab" aria-selected="true">粘贴文本</button>
+                <button type="button" data-quant-input-tab="file" role="tab" aria-selected="false">上传文件</button>
+              </div>
+              <div class="quant-engineer-input-pane" data-quant-input-pane="text">
+                <label class="agent-field">
+                  资料内容
+                  <textarea id="quant-engineer-material" rows="11" placeholder="粘贴策略说明、研究笔记、财报摘要或研报正文…
+
+智能体会从文本中识别：投资逻辑、可观测变量、方向、频率、适用市场与风险约束。"></textarea>
+                </label>
+                <div class="quant-engineer-input-meta"><span id="quant-engineer-char-count">0 字符</span><span>建议输入 300 字以上</span></div>
+              </div>
+              <div class="quant-engineer-input-pane" data-quant-input-pane="file" hidden>
+                <label class="quant-engineer-dropzone" for="quant-engineer-file">
+                  <span class="quant-engineer-upload-icon">↑</span>
+                  <strong>拖拽或选择资料文件</strong>
+                  <small>支持 TXT、MD、CSV、JSON；PDF/DOCX 可先上传，后续由 API 负责解析</small>
+                  <input id="quant-engineer-file" type="file" accept=".txt,.md,.csv,.json,.pdf,.doc,.docx" />
+                </label>
+                <div id="quant-engineer-file-list" class="quant-engineer-file-list"><span class="agent-empty-state">尚未选择文件</span></div>
+              </div>
+
+              <div class="quant-engineer-config-grid">
+                <label class="agent-field">分析目标<select id="quant-engineer-goal"><option value="factor_then_strategy">先生成候选因子，再组合策略</option><option value="factor_only">只生成因子候选</option><option value="financial_signal">提炼财报信号</option><option value="research_review">复核研究假设</option></select></label>
+                <div class="agent-field quant-engineer-fixed-field"><span>目标市场</span><strong>中国 A 股</strong><small>系统固定约束，不允许切换其他市场</small></div>
+                <div class="agent-field quant-engineer-fixed-field"><span>默认股票池</span><strong>全部 A 股（沪深北）</strong><small>排除 ST、退市风险股、上市不足一年</small></div>
+                <label class="agent-field">持有周期<select id="quant-engineer-horizon"><option>日频</option><option>周频</option><option>月频</option><option>事件驱动</option></select></label>
+                <div class="agent-field quant-engineer-fixed-field"><span>风险偏好</span><strong>暂不约束</strong><small>风险上限和组合规则稍后由你确认</small></div>
+              </div>
+              <div class="quant-engineer-constraint-card" aria-label="量化工程师固定约束">
+                <div><strong>工程师固定约束</strong><small>这些规则会随每次分析发送给 API，并写入分析记录。</small></div>
+                <ul>
+                  <li>只研究中国 A 股；默认覆盖沪市、深市、北交所，排除 ST、退市风险股、上市不足一年。</li>
+                  <li>不编造收益、回测、实盘或未提供的数据。</li>
+                  <li>财报和公告必须按可得时间使用，禁止未来函数。</li>
+                  <li>先生成候选因子，再组合策略；默认分析基本面、技术、资金流、估值、情绪/拥挤度，所有因子未验证前不得视为有效。</li>
+                  <li>默认使用日频研究，不自动下单、不自动修改正式策略。</li>
+                </ul>
+              </div>
+              <div class="assistant-actions quant-engineer-actions">
+                <span id="quant-engineer-input-status" class="agent-readonly-hint">资料会自动保存到量化工程数据库，不会自动修改策略或下单。</span>
+                <button id="quant-engineer-clear" type="button" class="button-lite">清空</button>
+                <button id="quant-engineer-analyze" type="button" class="primary">开始分析</button>
               </div>
             </section>
-            <div id="paper-watch-list" class="paper-watch-list"></div>
-            <details class="compact-details">
-              <summary>运行约束</summary>
-              <ul id="paper-watch-controls" class="text-list"></ul>
-            </details>
+
+            <section class="panel quant-engineer-pipeline-panel">
+              <div class="panel-head"><div><p class="eyebrow">02 · Agent Pipeline</p><h2>智能体工作流</h2></div><span id="quant-engineer-run-status" class="tag neutral">等待输入</span></div>
+              <div class="quant-engineer-pipeline" aria-live="polite">
+                <article class="quant-engineer-step is-ready" data-quant-step="parse"><span>1</span><div><strong>解析资料</strong><small>识别主题、变量和证据</small></div></article>
+                <article class="quant-engineer-step" data-quant-step="factor"><span>2</span><div><strong>提炼因子</strong><small>转成可计算的字段与方向</small></div></article>
+                <article class="quant-engineer-step" data-quant-step="strategy"><span>3</span><div><strong>编排策略</strong><small>组合选股、过滤与调仓规则</small></div></article>
+                <article class="quant-engineer-step" data-quant-step="validate"><span>4</span><div><strong>给出验证建议</strong><small>提示数据需求、风险和回测路径</small></div></article>
+              </div>
+              <div class="quant-engineer-contract">
+                <span class="eyebrow">API Contract</span>
+                <p>后续 API 只需接收资料与分析参数，返回 <code>insights</code>、<code>factors</code>、<code>strategy</code>、<code>validation</code> 四个字段即可接入当前界面。</p>
+              </div>
+            </section>
           </section>
+
+          <section class="panel quant-engineer-results-panel" aria-labelledby="quant-engineer-results-title">
+            <div class="panel-head">
+              <div><p class="eyebrow">03 · Generated Blueprint</p><h2 id="quant-engineer-results-title">生成结果</h2><p id="quant-engineer-result-summary" class="quant-engineer-result-summary">输入资料后，因子候选和策略草案会显示在这里。</p></div>
+              <div class="quant-engineer-result-actions"><button id="quant-engineer-save" type="button" class="button-lite" disabled>保存草案</button><button id="quant-engineer-export" type="button" class="button-lite" disabled>导出 JSON</button></div>
+            </div>
+            <div class="quant-engineer-result-tabs" role="tablist" aria-label="生成结果分类">
+              <button type="button" class="active" data-quant-result-tab="factors" role="tab" aria-selected="true">因子候选 <span id="quant-engineer-factor-badge">0</span></button>
+              <button type="button" data-quant-result-tab="strategy" role="tab" aria-selected="false">策略草案</button>
+              <button type="button" data-quant-result-tab="validation" role="tab" aria-selected="false">验证建议</button>
+            </div>
+            <div id="quant-engineer-result-factors" class="quant-engineer-result-pane" data-quant-result-pane="factors"><div class="agent-empty-state">尚未生成结果。先输入资料并点击“开始分析”。</div></div>
+            <div id="quant-engineer-result-strategy" class="quant-engineer-result-pane" data-quant-result-pane="strategy" hidden><div class="agent-empty-state">策略草案将在分析完成后生成。</div></div>
+            <div id="quant-engineer-result-validation" class="quant-engineer-result-pane" data-quant-result-pane="validation" hidden><div class="agent-empty-state">验证建议将在分析完成后生成。</div></div>
+          </section>
+
+          <section id="quant-engineer-api-note" class="panel quant-engineer-api-note" hidden>
+            <div><p class="eyebrow">Integration Note</p><h2>预留 API 接口</h2><p>当前已支持 OpenAI 兼容协议；把非官方服务的 Base URL、模型和协议写入本地配置后，界面会自动切换到 API。API 不可用时保留本地兜底，不留空白。</p></div>
+            <code>POST /quant-engineer-api/analyze</code>
+          </section>
+          <section class="panel quant-engineer-database-panel" aria-labelledby="quant-engineer-database-title">
+            <div class="panel-head">
+              <div><p class="eyebrow">04 · Persistent Workspace</p><h2 id="quant-engineer-database-title">量化工程数据库</h2><p id="quant-engineer-database-detail" class="quant-engineer-result-summary">正在连接本地 SQLite 数据库…</p></div>
+              <div class="quant-engineer-result-actions"><span id="quant-engineer-database-status" class="tag pending">连接中</span><button id="quant-engineer-database-refresh" type="button" class="button-lite">刷新数据库</button></div>
+            </div>
+            <div class="quant-engineer-db-metrics" aria-label="量化工程数据库表统计">
+              <article><span>资料库</span><strong id="quant-engineer-db-documents">0</strong><small>原始文件和文本资料</small></article>
+              <article><span>分析记录</span><strong id="quant-engineer-db-analyses">0</strong><small>每次智能体运行的结果</small></article>
+              <article><span>因子库</span><strong id="quant-engineer-db-factors">0</strong><small>候选和待验证因子</small></article>
+              <article><span>策略库</span><strong id="quant-engineer-db-strategies">0</strong><small>策略草案与回测入口</small></article>
+            </div>
+            <div class="quant-engineer-db-grid">
+              <section><div class="quant-engineer-db-section-head"><h3>最近资料</h3><span>documents</span></div><div id="quant-engineer-db-document-list" class="quant-engineer-db-list"><span class="agent-empty-state">暂无资料</span></div></section>
+              <section><div class="quant-engineer-db-section-head"><h3>最近因子</h3><span>factors</span></div><div id="quant-engineer-db-factor-list" class="quant-engineer-db-list"><span class="agent-empty-state">暂无因子</span></div></section>
+              <section><div class="quant-engineer-db-section-head"><h3>最近策略</h3><span>strategies</span></div><div id="quant-engineer-db-strategy-list" class="quant-engineer-db-list"><span class="agent-empty-state">暂无策略</span></div></section>
+            </div>
+          </section>
+          <section class="panel quant-engineer-library-panel" aria-labelledby="quant-engineer-library-title">
+            <div class="panel-head">
+              <div><p class="eyebrow">05 · Persistent Libraries</p><h2 id="quant-engineer-library-title">因子库与策略库</h2><p class="quant-engineer-result-summary">这里展示已经保存到数据库的完整因子卡片和策略草案，呈现方式与上方生成结果保持一致。</p></div>
+              <span class="tag neutral">可点击查看详情</span>
+            </div>
+            <section class="quant-engineer-library-section" aria-labelledby="quant-engineer-factor-library-title">
+              <div class="quant-engineer-library-heading"><div><h3 id="quant-engineer-factor-library-title">因子库</h3><span id="quant-engineer-factor-library-count">0 个因子</span></div><input id="quant-engineer-factor-library-search" class="quant-engineer-library-search" type="search" placeholder="搜索因子名称、公式或来源" aria-label="搜索因子库" /></div>
+              <div id="quant-engineer-factor-library-grid" class="quant-engineer-factor-grid quant-engineer-library-scroll"><div class="agent-empty-state">暂无已保存因子</div></div>
+            </section>
+            <section class="quant-engineer-library-section" aria-labelledby="quant-engineer-strategy-library-title">
+              <div class="quant-engineer-library-heading"><div><h3 id="quant-engineer-strategy-library-title">策略库</h3><span id="quant-engineer-strategy-library-count">0 个策略</span></div><input id="quant-engineer-strategy-library-search" class="quant-engineer-library-search" type="search" placeholder="搜索策略名称、股票范围或逻辑" aria-label="搜索策略库" /></div>
+              <div id="quant-engineer-strategy-library-grid" class="quant-engineer-strategy-library-grid quant-engineer-library-scroll"><div class="agent-empty-state">暂无已保存策略</div></div>
+            </section>
+          </section>
+          <div id="quant-engineer-detail-modal" class="quant-engineer-detail-modal" hidden role="dialog" aria-modal="true" aria-labelledby="quant-engineer-detail-title">
+            <div class="quant-engineer-detail-backdrop" data-quant-close-detail></div>
+            <section class="quant-engineer-detail-dialog">
+              <div class="panel-head"><div><p class="eyebrow" id="quant-engineer-detail-kind">Database Detail</p><h2 id="quant-engineer-detail-title">详细内容</h2></div><button id="quant-engineer-detail-close" type="button" class="button-lite" data-quant-close-detail>关闭</button></div>
+              <div id="quant-engineer-detail-body" class="quant-engineer-detail-body"></div>
+            </section>
+          </div>
         </div>
 
         <div id="research-agent-view" class="view active research-agent-page">
@@ -733,6 +868,204 @@
               <div id="strategy-library-list" class="strategy-list"></div>
             </section>
           </section>
+        </div>
+
+        <div id="data-backtest-view" class="view db-page" aria-labelledby="db-title">
+          <section class="db-heading">
+            <div>
+              <p class="eyebrow">Data Backtest</p>
+              <h2 id="db-title">数据回测</h2>
+              <p>用历史数据检验策略，比较收益、风险与基准表现。</p>
+            </div>
+            <span class="db-status"><span></span>项目策略回测 · 按区间准入</span>
+          </section>
+
+          <section id="backtest-database-panel" class="panel br-panel" aria-labelledby="br-title">
+            <div class="panel-head"><div><p class="eyebrow">Backtest Results</p><h3 id="br-title">策略回测数据库</h3></div><span class="tag neutral">本机 SQLite · 自动归档</span></div>
+            <p class="db-help">每次成功回测自动保存策略、参数、数据版本、每日净值与21项指标。按年份、年代或自定义区间比较已有结果，保留每次运行记录。</p>
+            <div class="br-stats" aria-label="数据库概况"><div><span>已归档回测</span><strong data-br="count">--</strong></div><div><span>项目策略回测</span><strong data-br="project-count">--</strong></div><div><span>独立验证回测</span><strong data-br="validation-count">--</strong></div><div><span>实际覆盖年份</span><strong data-br="years">--</strong></div></div>
+            <form data-br="filters" class="br-filters">
+              <label>回测类别<select data-br="engine"><option value="project">项目策略</option><option value="core">项目策略 · 区间</option><option value="annual">项目策略 · 连续年度</option><option value="short">独立验证策略</option><option value="all">全部类别</option></select></label>
+              <label>策略<select data-br="strategy"><option value="">全部策略</option></select></label>
+              <label>开始年份<input data-br="start-year" type="number" min="1900" max="9999" step="1" placeholder="不限" aria-label="筛选开始年份"></label>
+              <label>结束年份<input data-br="end-year" type="number" min="1900" max="9999" step="1" placeholder="不限" aria-label="筛选结束年份"></label>
+              <button class="db-button" type="submit">筛选记录</button>
+              <button data-br="sync" class="db-button" type="button">同步已有报告</button>
+            </form>
+            <p data-br="message" class="db-message" role="status" aria-live="polite">正在读取回测结果数据库。</p>
+            <p data-br="sync-notice" class="db-help"></p>
+            <div class="br-pool-heading"><h4>选择对比策略 <span data-br="pool-count" class="tag neutral">读取中</span></h4><p class="db-help">先完成实际回测并保存，再选择已保存回测作为区间参照。默认只比较同一时间段的真实结果；尚无相同区间结果的策略会单独注明。</p></div>
+            <div data-br="strategy-pool" class="br-strategy-pool" aria-label="对比策略池"></div>
+            <details data-br="run-history" class="br-run-history"><summary>选择具体历史运行（可选）</summary><p class="db-help">需要比较同一策略的不同运行或历史参数时，在这里指定记录。</p>
+              <div class="br-scroll br-run-scroll" tabindex="0" role="region" aria-label="已归档回测记录"><table class="br-table"><thead><tr><th>选择</th><th>策略／运行</th><th>类别</th><th>实际交易区间</th><th>交易日</th><th>记录</th></tr></thead><tbody data-br="runs"></tbody></table></div>
+              <div class="br-pagination"><span data-br="pagination">暂无记录</span><div><button data-br="previous" class="db-button" type="button" disabled>上一页</button><button data-br="next" class="db-button" type="button" disabled>下一页</button></div></div>
+            </details>
+            <div class="br-comparison">
+              <h4>已保存回测 · 同区间对比</h4>
+              <div class="br-compare-controls"><label>对比方式<select data-br="group"><option value="same_period" selected>相同回测区间</option><option value="year">按自然年切片</option><option value="decade">按年代切片</option><option value="full">各次完整回测</option><option value="custom">自定义净值切片</option></select></label><label data-br="reference-label">参照已保存回测<select data-br="reference"><option value="">暂无已保存回测</option></select></label><label data-br="custom-start-label" hidden>开始日期<input data-br="custom-start" type="date"></label><label data-br="custom-end-label" hidden>结束日期<input data-br="custom-end" type="date"></label><button data-br="compare" class="db-button db-button-primary" type="button" disabled>对比所选回测</button><button data-br="clear" class="db-button" type="button" disabled>清空选择</button><button data-br="export" class="db-button" type="button" disabled>导出对比 CSV</button><span data-br="selected" class="db-help">已选0项，最多10项</span></div>
+              <p class="db-help">相同回测区间会核对请求起止日、实际全部交易日期和净值基点；不同时间段不混入比较。年度、年代及自定义切片保留为其他分析方式，参数、股票池、费用和版本差异仍单独提示。</p>
+              <div data-br="comparison" hidden><ul data-br="warnings" class="br-warnings"></ul><ul data-br="unavailable" class="br-unavailable"></ul><div class="br-scroll" tabindex="0" role="region" aria-label="分期回报对比"><table class="br-table"><thead><tr><th>分期／范围</th><th>策略／运行</th><th>股票池</th><th>对照基准</th><th>实际交易区间</th><th>交易日</th><th>策略收益</th><th>基准收益</th><th>相对超额</th><th>年化收益</th><th>最大回撤</th><th>夏普比率</th><th>索提诺比率</th><th>年化波动率</th><th>平仓胜率</th></tr></thead><tbody data-br="comparison-rows"></tbody></table></div><p data-br="comparison-note" class="db-help"></p></div>
+            </div>
+            <p class="db-help br-location">数据库位置：<code>outputs/backtest-database/results.sqlite</code> · 可导出所选回测的完整 JSON 报告及对比 CSV。</p>
+            <dialog data-br="detail" class="db-log-dialog br-dialog" aria-labelledby="br-detail-title"><div class="db-log-heading"><h3 id="br-detail-title">回测归档详情</h3><button data-br="close-detail" class="db-button" type="button">关闭</button></div><div data-br="detail-body"></div></dialog>
+          </section>
+
+          <section id="annual-backtest-panel" class="panel sb-panel" aria-labelledby="annual-backtest-title">
+            <div class="panel-head"><h3 id="annual-backtest-title">全A年度回测 · 2023—2025</h3><span class="tag neutral">连续三年</span></div>
+            <p class="db-help">沪深北历史A股候选池；跨年保持持仓、现金和调仓周期连续。数据缺口会列明，只有通过完整检查才生成收益。</p>
+            <form data-annual="form">
+              <div class="db-field-pair">
+                <label>开始年度<select data-annual="start"><option selected>2023</option><option>2024</option><option>2025</option></select></label>
+                <label>结束年度<select data-annual="end"><option>2023</option><option>2024</option><option selected>2025</option></select></label>
+              </div>
+              <div class="db-field-pair">
+                <label>初始资金（元）<input data-annual="capital" type="number" value="1000000" min="10000" max="100000000" step="0.01" required /></label>
+                <label>最多选股／持仓<input data-annual="selection" type="number" value="30" min="10" max="6000" required /></label>
+              </div>
+              <div class="db-field-pair">
+                <label>调仓间隔（交易日）<input data-annual="rebalance" type="number" value="5" min="1" max="252" required /></label>
+                <label>最少上市交易日<input data-annual="listed" type="number" value="126" min="126" max="1000" required /></label>
+              </div>
+              <label>模拟红利税率（%）<input data-annual="tax" type="number" value="0" min="0" max="100" step="any" required /></label>
+              <p class="db-help">默认红利税0%表示税前红利，未实现自然人按持有期补税。默认佣金万分之2.5、最低5元、滑点5bp；印花税与过户费按成交日期匹配。</p>
+              <div class="db-config-actions"><button data-annual="prepare" type="button" class="db-button">检查年度全A数据</button><button data-annual="run" type="button" class="db-button db-button-primary" disabled>运行年度回测</button><button data-annual="cancel" type="button" class="db-button" disabled>取消回测</button></div>
+            </form>
+            <p data-annual="message" class="db-message" role="status" aria-live="polite">正在读取年度回测状态。</p>
+            <p data-annual="readiness" class="db-help"></p><div data-annual="pipeline" class="db-help" aria-label="全A补采阶段与替代来源"></div><ul data-annual="blockers" class="db-help"></ul>
+            <label>年度历史任务<select data-annual="history"><option value="">暂无年度任务</option></select></label>
+            <div data-annual="result" hidden><p data-annual="summary" class="db-help"></p><div class="db-chart-tabs" role="tablist" aria-label="年度回测图表类型"><button type="button" class="active" data-annual-chart="return" role="tab" aria-selected="true">累计收益</button><button type="button" data-annual-chart="drawdown" role="tab" aria-selected="false">回撤</button></div><div data-annual="chart" class="db-chart" style="max-width:100%;overflow:hidden"></div><div data-annual="years" class="sb-table"></div></div>
+            <button data-annual="export" type="button" class="db-button" disabled>导出年度完整报告</button>
+            <div class="db-result-save"><button data-annual="save-result" type="button" class="db-button db-button-primary" disabled>保存回测结果</button><button data-annual="compare-result" type="button" class="db-button" disabled>按此区间对比</button><p data-annual="save-status" class="db-help" role="status" aria-live="polite">实际回测成功完成后可保存。</p></div>
+          </section>
+
+          <details class="db-validation-example"><summary>查看三银行引擎验证示例（非项目原策略）</summary>
+          <section id="short-backtest-panel" class="panel sb-panel" aria-labelledby="sb-title">
+            <div class="panel-head"><div><h3 id="sb-title">短区间完整回测 · 独立引擎验证</h3><p class="db-help">固定名单：浦发银行、招商银行、平安银行。10日原价动量择一、每5交易日调仓、目标90%仓位；收盘后产生信号，次交易日开盘撮合。</p></div><span class="tag neutral">真实行情 · 日线</span></div>
+            <p class="db-notice">本流程验证策略执行、成交和账户账本。固定名单具有事后选样偏差，结果不代表项目原策略或全A选股业绩；含公司行动、ST或数据缺失的区间会阻断。</p>
+            <form data-sb="form" class="sb-form"><label>开始日期<input data-sb="start" type="date" min="2026-11-02" max="2026-11-27" value="2026-11-02" required></label><label>结束日期<input data-sb="end" type="date" min="2026-11-02" max="2026-11-27" value="2026-11-27" required></label><label>初始资金（元）<input data-sb="capital" type="number" min="10000" max="100000000" step="0.01" value="1000000" required></label><button data-sb="run" class="db-button db-button-primary" type="submit" disabled>运行短区间回测</button><button data-sb="cancel" class="db-button" type="button" disabled>取消任务</button></form>
+            <p data-sb="message" class="db-message" role="status" aria-live="polite">正在读取短区间执行器…</p>
+            <p class="db-help">佣金万分之2.5、最低5元、滑点5bp为模拟假设；卖出印花税万分之5、过户费双向十万分之1。流动性限额使用信号日已知成交量的1%，期末持仓按市值保留。</p>
+            <label class="sb-history">保存的运行<select data-sb="history"><option value="">尚无记录</option></select></label>
+            <div data-sb="results" hidden>
+              <div class="db-result-save"><button data-sb="save-result" type="button" class="db-button db-button-primary" disabled>保存回测结果</button><button data-sb="compare-result" type="button" class="db-button" disabled>按此区间对比</button><p data-sb="save-status" class="db-help" role="status" aria-live="polite">实际回测成功完成后可保存。</p></div>
+              <p data-sb="meta" class="db-help"></p>
+              <div class="db-primary-metrics"><article class="db-primary-card"><span>扣费后策略收益</span><strong data-sb="strategy_return">--</strong></article><article class="db-primary-card"><span>沪深300收益</span><strong data-sb="benchmark_return">--</strong></article><article class="db-primary-card"><span>相对净值超额收益</span><strong data-sb="excess_return">--</strong></article><article class="db-primary-card"><span>日终最大回撤</span><strong data-sb="max_drawdown">--</strong></article></div>
+              <p data-sb="account" class="db-help"></p><p data-sb="checks" class="db-help"></p>
+              <div class="market-data-actions"><button type="button" class="db-button" data-sb="return">收益曲线</button><button type="button" class="db-button" data-sb="drawdown">回撤曲线</button><button type="button" class="db-button" data-sb="json" disabled>导出完整JSON</button><button type="button" class="db-button" data-sb="csv" disabled>导出成交CSV</button><button type="button" class="db-button" data-sb="svg" disabled>导出图表SVG</button></div>
+              <div data-sb="playback" class="sb-playback" role="group" aria-label="历史曲线日期回放" hidden>
+                <div class="sb-playback-toolbar"><button type="button" class="db-button" data-sb="playback-toggle" disabled>播放</button><button type="button" class="db-button" data-sb="playback-replay" disabled>从头重播</button><label>速度<select data-sb="playback-speed" disabled><option value="0.5">0.5× · 慢速</option><option value="1" selected>1× · 标准</option><option value="2">2×</option><option value="4">4×</option></select></label><strong class="sb-playback-date">回放至 <time data-sb="playback-date">--</time></strong><span data-sb="playback-status" class="db-help" role="status" aria-live="polite">等待回测结果</span></div>
+                <label class="sb-playback-timeline">交易日期<input type="range" data-sb="playback-seek" min="0" max="0" value="0" step="1" aria-label="拖动选择曲线回放日期" disabled></label>
+                <p data-sb="playback-values" class="sb-playback-values"></p>
+                <p class="db-help">回测已完成，曲线按历史交易日期回放；上方指标为整段结果。1×约每0.5秒前进一个交易日，导出保留完整曲线。</p>
+              </div>
+              <div data-sb="chart" class="sb-chart"></div>
+              <details open><summary>本次成交及逐项费用</summary><div data-sb="trades" class="sb-table"></div></details>
+              <details><summary>委托、剩余数量和未成交原因</summary><div data-sb="orders" class="sb-table"></div></details>
+              <details><summary>逐日净值与账户对账</summary><div data-sb="daily" class="sb-table"></div></details>
+              <details><summary>期末未平仓持仓</summary><div data-sb="positions" class="sb-table"></div></details>
+              <details><summary>全部21项指标及不可用原因</summary><div data-sb="metrics" class="sb-table"></div></details>
+              <details><summary>本次交易日志</summary><div data-sb="logs" class="sb-logs"></div></details>
+              <p data-sb="evidence" class="db-help"></p>
+            </div>
+          </section>
+          </details>
+          <h3>项目原策略回测</h3>
+          <div class="db-notice" role="status">
+            <span class="db-notice-icon" aria-hidden="true">i</span>
+            <span>选择项目已有策略并检查数据。已接通的核心量价策略仅在已验收短区间开放，其他策略保留独立准入；收益、成交和日志来自本次重新执行。</span>
+          </div>
+
+          <section id="db-primary-metrics" class="db-primary-metrics" aria-label="核心回测指标">
+            <article class="db-primary-card"><span>策略收益</span><strong>--</strong><small>扣除交易费用后</small></article>
+            <article class="db-primary-card"><span>策略年化收益</span><strong>--</strong><small>按实际交易日年化</small></article>
+            <article class="db-primary-card"><span>超额收益</span><strong>--</strong><small>相对基准净值</small></article>
+            <article class="db-primary-card"><span>基准收益</span><strong>--</strong><small id="db-benchmark-caption">沪深300</small></article>
+          </section>
+
+          <div class="db-layout">
+            <section class="panel db-config-panel" aria-labelledby="db-config-title">
+              <div class="panel-head"><h3 id="db-config-title">回测配置</h3><span class="tag neutral">日线</span></div>
+              <p class="db-help" id="db-config-help">正在读取项目真实策略池。</p>
+              <form id="db-form">
+                <fieldset id="db-fields" disabled>
+                  <label>项目已有策略<select id="db-strategy" name="strategy"><option value="core_volume_price_trend_v1">核心量价趋势策略 v1</option></select><small id="db-strategy-source">读取策略来源后显示</small><small id="db-strategy-adaptation" aria-live="polite">正在读取策略适配状态</small></label>
+                  <div class="db-config-actions"><button type="button" id="db-open-pool" class="db-button">打开研究与策略中的策略池</button><button type="button" id="db-check-data" class="db-button">检查历史档案是否可回测</button></div>
+                  <div id="db-preflight" class="db-help" role="status" aria-live="polite" hidden></div>
+                  <div class="db-field-pair">
+                    <label>股票池<select id="db-universe" name="universe"><option value="csi300">沪深300</option><option value="csi500">中证500</option><option value="all_a">全A</option></select></label>
+                    <label>对照基准<select id="db-benchmark" name="benchmark"><option value="000300.XSHG">沪深300</option><option value="000905.XSHG">中证500</option><option value="000852.XSHG">中证1000</option><option value="000001.XSHG">上证指数</option></select></label>
+                  </div>
+                  <p class="db-universe-hint">按历史成分与当时交易状态筛选</p>
+                  <label>开始日期<input id="db-start" name="start" type="date" min="2009-01-01" required value="2009-01-01" /></label>
+                  <label>结束日期<select id="db-end-policy" name="endPolicy"><option value="previous_trading_day">上一交易日 · 自动确定</option><option value="explicit">指定日期</option></select></label>
+                  <label id="db-end-row" hidden>指定结束日期<input id="db-end" name="end" type="date" min="2009-01-01" disabled /></label>
+                  <label>初始资金（元）<input id="db-capital" name="capital" type="number" min="1" max="1000000000000" step="any" value="1000000" required /></label>
+                  <div class="db-field-pair">
+                    <label>调仓间隔（交易日）<input id="db-rebalance" name="rebalance" type="number" min="1" max="252" value="5" required /></label>
+                    <label>选股数量<input id="db-selection" name="selection" type="number" min="1" max="6000" value="30" required /></label>
+                  </div>
+                  <details class="db-advanced">
+                    <summary>仓位与费用设置</summary>
+                    <div class="db-advanced-fields">
+                      <div class="db-field-pair">
+                        <label>最大持仓数量<input id="db-holdings" name="holdings" type="number" min="1" max="6000" value="30" required /></label>
+                        <label>单股上限（%）<input id="db-max-weight" name="maxWeight" type="number" min="0.01" max="100" step="any" value="10" required /></label>
+                      </div>
+                      <div class="db-field-pair">
+                        <label>佣金（万分之）<input id="db-commission" name="commission" type="number" min="0" max="500" step="any" value="2.5" required /></label>
+                        <label>最低佣金（元）<input id="db-min-commission" name="minCommission" type="number" min="0" max="10000" step="any" value="5" required /></label>
+                      </div>
+                      <div class="db-field-pair">
+                        <label>滑点（bp）<input id="db-slippage" name="slippage" type="number" min="0" max="1000" step="any" value="5" required /></label>
+                        <label>无风险年利率（%）<input id="db-risk-free" name="riskFree" type="number" min="-99" max="100" step="any" value="0" required /></label>
+                      </div>
+                      <label>模拟红利税率（%）<input id="db-dividend-tax" name="dividendTax" type="number" min="0" max="100" step="any" value="0" required /></label>
+                      <p class="db-help">无风险利率默认0为计算假设。红利税采用固定税率模拟；默认0%为税前红利，未实现自然人按持有期补税。印花税与过户费按成交日期匹配规则。</p>
+                    </div>
+                  </details>
+                  <div class="db-rule-tags" aria-label="交易规则"><span>T+1</span><span>停牌过滤</span><span>涨跌停约束</span><span>次日开盘成交</span></div>
+                  <div class="db-config-actions"><button id="db-validate" type="submit" class="db-button db-button-primary">校验参数</button><button id="db-reset" type="button" class="db-button">恢复默认</button></div>
+                </fieldset>
+              </form>
+              <p id="db-message" class="db-message" role="status" aria-live="polite">首次进入时加载参数配置。</p>
+              <button id="db-retry" type="button" class="db-button" hidden>重新加载</button>
+              <div class="db-footer-actions"><button id="db-export" type="button" class="db-button" disabled>导出参数</button><button id="db-run" type="button" class="db-button db-button-primary" disabled>运行所选策略</button><button id="db-cancel" type="button" class="db-button" disabled>取消任务</button></div>
+              <label class="db-help">原策略运行记录<select id="db-history"><option value="">尚无记录</option></select></label>
+            </section>
+
+            <div class="db-results">
+              <section class="panel db-chart-panel" aria-labelledby="db-chart-title">
+                <div class="panel-head"><h3 id="db-chart-title">收益表现</h3><div class="db-chart-exports"><button type="button" id="db-export-svg" class="db-button" disabled>SVG</button><button type="button" id="db-export-png" class="db-button" disabled>PNG</button></div></div>
+                <div class="db-chart-toolbar"><div class="db-chart-tabs" role="tablist" aria-label="图表类型"><button type="button" class="active" data-db-chart="return" role="tab" aria-selected="true">累计收益</button><button type="button" data-db-chart="drawdown" role="tab" aria-selected="false">回撤</button></div><div class="db-chart-legend"><span class="db-legend-strategy">策略</span><span class="db-legend-benchmark">基准</span><span class="db-legend-excess">超额</span></div></div>
+                <div class="db-chart-empty">
+                  <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="6" stroke="currentColor" stroke-width="1.5"/><path d="M15 31V25M24 31V17M33 31V21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  <strong id="db-chart-empty-title">等待首次回测</strong><p id="db-chart-empty-text">运行后将在这里对比策略、基准和超额收益。</p>
+                </div>
+                <div id="db-chart" class="db-chart" hidden></div>
+                <div class="db-result-meta"><span>实际回测区间 <strong id="db-actual-range">待运行</strong></span><span>运行状态 <strong id="db-run-status">尚未运行</strong></span></div>
+                <p id="db-execution-summary" class="db-help" hidden></p>
+              </section>
+
+              <section class="panel db-risk-panel" aria-labelledby="db-risk-title">
+                <div class="panel-head"><h3 id="db-risk-title">风险与交易指标</h3><span class="db-help">全部21项指标</span></div>
+                <div id="db-secondary-metrics" class="db-secondary-metrics" aria-label="风险与交易指标明细"><p class="db-help">进入页面后加载指标配置。</p></div>
+                <div class="db-report-exports"><button type="button" id="db-export-metrics" class="db-button" disabled>导出指标 CSV</button><button type="button" id="db-export-report" class="db-button" disabled>导出回测 JSON</button></div>
+                <div class="db-result-save"><button type="button" id="db-save-result" class="db-button db-button-primary" disabled>保存回测结果</button><button type="button" id="db-compare-result" class="db-button" disabled>按此区间对比</button><p id="db-save-status" class="db-help" role="status" aria-live="polite">实际回测成功完成后可保存。</p></div>
+                <details class="db-formulas"><summary>查看指标计算口径</summary><dl id="db-formulas"></dl></details>
+              </section>
+
+              <section class="panel db-detail-panel" aria-label="回测结果明细">
+                <div class="db-detail-head"><div class="db-detail-tabs" role="tablist" aria-label="结果明细类型"><button type="button" class="active" role="tab" aria-selected="true" data-db-detail="year">年度表现</button><button type="button" role="tab" aria-selected="false" data-db-detail="month">月度表现</button><button type="button" role="tab" aria-selected="false" data-db-detail="trades">交易记录</button></div><button id="db-open-log" type="button" class="db-button">交易日志</button></div>
+                <p id="db-detail-empty" class="db-detail-empty">完成回测后展示各年度的策略收益与基准收益。</p>
+                <div id="db-detail-table" class="table-scroll" hidden></div><button id="db-export-trades" type="button" class="db-button" disabled>导出成交 CSV</button>
+              </section>
+            </div>
+          </div>
+          <dialog id="db-log-dialog" class="db-log-dialog" aria-labelledby="db-log-title" aria-describedby="db-log-description">
+            <div class="db-log-heading"><h3 id="db-log-title">交易日志</h3><button id="db-close-log" type="button" class="db-button" autofocus>关闭</button></div>
+            <p id="db-log-description" class="db-help">记录本次回测的信号、委托、成交、未成交原因及费用处理。</p>
+            <div class="db-log-empty"><strong>暂无交易日志</strong><p>尚未运行回测。日志将在选定策略和区间执行后生成。</p></div>
+          </dialog>
         </div>
 
         <div id="position-stress-view" class="view position-stress-page">
@@ -1255,14 +1588,15 @@
         </div>
 
         <div id="factor-activity-view" class="view">
+          <div id="factor-activity-lab"></div>
           <section class="metrics-grid" aria-label="因子活性摘要">
             <article class="metric">
-              <span>活跃因子</span>
+              <span>历史候选因子</span>
               <strong id="activity-active-count">-</strong>
-              <small>已通过历史活性门槛</small>
+              <small>已通过原有历史研究门槛</small>
             </article>
             <article class="metric">
-              <span>观察因子</span>
+              <span>历史观察因子</span>
               <strong id="activity-watch-count">-</strong>
               <small>方向可跟踪，强度待确认</small>
             </article>
@@ -1282,7 +1616,7 @@
             <div class="panel-head">
               <div>
                 <p class="eyebrow">Factor Activity</p>
-                <h2>因子活性检查</h2>
+                <h2>历史研究评分</h2>
               </div>
               <div id="activity-source-file" class="library-source">等待加载</div>
             </div>
@@ -1292,7 +1626,7 @@
                 <thead>
                   <tr>
                     <th>因子</th>
-                    <th>活性</th>
+                    <th>历史状态</th>
                     <th>分数</th>
                     <th>最佳周期</th>
                     <th>RankIC</th>
@@ -1379,13 +1713,33 @@
       const controls=mountSourceRefresh({root:document.querySelector('#collection-source-controls'),isVisible:sourceView});
       window.addEventListener('platform:viewchange',()=>{if(sourceView())controls?.cache();});
     </script>
-    <script type="module" src="/assets/app.js?v=20261127-merged-data-model"></script>
+    <script type="module" src="/assets/app.js?v=20261130-direct-formula-v1"></script>
     <script type="module">
-      import('/assets/return-mapping.js?v=20261125-explanation-v3').catch((error) => {
+      import('/assets/factor-activity-lab.js?v=20261130-summary-v1')
+        .then(({ mountFactorActivityLab }) => mountFactorActivityLab({
+          isVisible: () => document.getElementById('factor-activity-view')?.classList.contains('active'),
+        }))
+        .catch((error) => {
+          const panel = document.getElementById('factor-activity-lab');
+          if (panel) panel.textContent = `近期因子评价未能载入，请刷新重试：${error.message}`;
+        });
+    </script>
+    <script type="module">
+      import('/assets/return-mapping.js?v=20261130-collapsible-notes-v1').catch((error) => {
         document.querySelectorAll('[data-rm-explanation-content], [data-rm-config-content]').forEach((element) => {
           element.textContent = `模型界面未能载入，请刷新页面重试。原因：${error.message}`;
         });
         console.error('Return mapping interface failed to load', error);
+      });
+    </script>
+    <script type="module" src="/assets/data-backtest.js?v=20261201-all-playback"></script>
+    <script type="module" src="/assets/annual-backtest.js?v=20261201-symbol-verified"></script>
+    <script type="module" src="/assets/backtest-database.js?v=20261201-comparison-bars"></script>
+    <script type="module" src="/assets/quant-engineer.js?v=20261201"></script>
+    <script>
+      document.querySelector('#mquant-logout')?.addEventListener('click', async () => {
+        await fetch('/auth/logout', { method: 'POST' });
+        location.href = '/login';
       });
     </script>
   </body>

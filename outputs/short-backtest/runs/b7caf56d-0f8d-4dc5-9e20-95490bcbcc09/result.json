@@ -1,0 +1,1966 @@
+{
+  "contractVersion": "1.0.0",
+  "calculationVersion": "1.0.0",
+  "status": "succeeded",
+  "name": "固定三银行10日动量 · 短区间引擎验证",
+  "actualRange": {
+    "start": "2026-11-02",
+    "end": "2026-11-27",
+    "baseDate": "2026-10-30",
+    "requestedStart": "2026-11-02",
+    "requestedEnd": "2026-11-27"
+  },
+  "observations": 20,
+  "metrics": {
+    "strategy_return": 0.022346947368421022,
+    "strategy_annual_return": 0.3211089583690865,
+    "excess_return": 0.0028305685275420434,
+    "benchmark_return": 0.019461292319334467,
+    "alpha": 0.4173091540312689,
+    "beta": -0.465915728363652,
+    "sharpe": 1.5770535430329544,
+    "trade_win_rate": 0.5,
+    "profit_loss_ratio": 4.210972200144002,
+    "max_drawdown": 0.026573922461599286,
+    "sortino": 2.638912028215327,
+    "daily_excess_return": 0.0003523196541815266,
+    "excess_max_drawdown": 0.053680167168536186,
+    "excess_sharpe": 0.2663236537470024,
+    "daily_win_rate": 0.45,
+    "winning_trades": 1,
+    "losing_trades": 1,
+    "information_ratio": 0.09830084581441113,
+    "strategy_volatility": 0.1871938577209382,
+    "benchmark_volatility": 0.2019225470512627,
+    "max_drawdown_interval": {
+      "start": "2026-11-20",
+      "end": "2026-11-27",
+      "recovery": null,
+      "peakValue": 1.0502563789473685,
+      "troughValue": 1.022346947368421
+    }
+  },
+  "metricAvailability": {
+    "strategy_return": {
+      "status": "available",
+      "reason": null
+    },
+    "strategy_annual_return": {
+      "status": "available",
+      "reason": null
+    },
+    "excess_return": {
+      "status": "available",
+      "reason": null
+    },
+    "benchmark_return": {
+      "status": "available",
+      "reason": null
+    },
+    "alpha": {
+      "status": "available",
+      "reason": null
+    },
+    "beta": {
+      "status": "available",
+      "reason": null
+    },
+    "sharpe": {
+      "status": "available",
+      "reason": null
+    },
+    "trade_win_rate": {
+      "status": "available",
+      "reason": null
+    },
+    "profit_loss_ratio": {
+      "status": "available",
+      "reason": null
+    },
+    "max_drawdown": {
+      "status": "available",
+      "reason": null
+    },
+    "sortino": {
+      "status": "available",
+      "reason": null
+    },
+    "daily_excess_return": {
+      "status": "available",
+      "reason": null
+    },
+    "excess_max_drawdown": {
+      "status": "available",
+      "reason": null
+    },
+    "excess_sharpe": {
+      "status": "available",
+      "reason": null
+    },
+    "daily_win_rate": {
+      "status": "available",
+      "reason": null
+    },
+    "winning_trades": {
+      "status": "available",
+      "reason": null
+    },
+    "losing_trades": {
+      "status": "available",
+      "reason": null
+    },
+    "information_ratio": {
+      "status": "available",
+      "reason": null
+    },
+    "strategy_volatility": {
+      "status": "available",
+      "reason": null
+    },
+    "benchmark_volatility": {
+      "status": "available",
+      "reason": null
+    },
+    "max_drawdown_interval": {
+      "status": "available",
+      "reason": null
+    }
+  },
+  "series": [
+    {
+      "date": "2026-10-30",
+      "isInitial": true,
+      "nav": 1,
+      "dailyReturn": null,
+      "benchmarkNav": 1,
+      "benchmarkReturn": null,
+      "riskFreeReturn": null,
+      "excessNav": 1,
+      "drawdown": 0,
+      "excessDrawdown": 0
+    },
+    {
+      "date": "2026-11-02",
+      "isInitial": false,
+      "nav": 1.0069501789473685,
+      "dailyReturn": 0.0069501789473684905,
+      "benchmarkNav": 1.0078827981726763,
+      "benchmarkReturn": 0.007882798172676342,
+      "riskFreeReturn": 0,
+      "excessNav": 0.9990746749254985,
+      "drawdown": 0,
+      "excessDrawdown": 0.0009253250745014929
+    },
+    {
+      "date": "2026-11-03",
+      "isInitial": false,
+      "nav": 1.0096438631578948,
+      "dailyReturn": 0.002675091843513222,
+      "benchmarkNav": 1.005864708100688,
+      "benchmarkReturn": -0.0020023062955804027,
+      "riskFreeReturn": 0,
+      "excessNav": 1.0037571206413463,
+      "drawdown": 0,
+      "excessDrawdown": 0
+    },
+    {
+      "date": "2026-11-04",
+      "isInitial": false,
+      "nav": 1.0096438631578948,
+      "dailyReturn": 0,
+      "benchmarkNav": 1.0290638491873418,
+      "benchmarkReturn": 0.02306387817349642,
+      "riskFreeReturn": 0,
+      "excessNav": 0.9811284926151248,
+      "drawdown": 0,
+      "excessDrawdown": 0.02254392776986025
+    },
+    {
+      "date": "2026-11-05",
+      "isInitial": false,
+      "nav": 0.9898901789473684,
+      "dailyReturn": -0.019565002008472665,
+      "benchmarkNav": 1.0320938822998662,
+      "benchmarkReturn": 0.0029444558905817875,
+      "riskFreeReturn": 0,
+      "excessNav": 0.9591086585471729,
+      "drawdown": 0.019565002008472665,
+      "excessDrawdown": 0.04448134033225637
+    },
+    {
+      "date": "2026-11-06",
+      "isInitial": false,
+      "nav": 1.0042564947368422,
+      "dailyReturn": 0.014513040027077206,
+      "benchmarkNav": 1.0172565255911363,
+      "benchmarkReturn": -0.014375975832418564,
+      "riskFreeReturn": 0,
+      "excessNav": 0.987220498932912,
+      "drawdown": 0.005335909638674363,
+      "excessDrawdown": 0.016474724182149014
+    },
+    {
+      "date": "2026-11-09",
+      "isInitial": false,
+      "nav": 1.0029151894736843,
+      "dailyReturn": -0.0013356202027943187,
+      "benchmarkNav": 1.0177159910385167,
+      "benchmarkReturn": 0.00045167117223798847,
+      "riskFreeReturn": 0,
+      "excessNav": 0.9854568448416251,
+      "drawdown": 0.006664403092754956,
+      "excessDrawdown": 0.0182317768147221
+    },
+    {
+      "date": "2026-11-10",
+      "isInitial": false,
+      "nav": 1.0006194,
+      "dailyReturn": -0.0022891162660415576,
+      "benchmarkNav": 1.0184693216737368,
+      "benchmarkReturn": 0.0007402169582215734,
+      "riskFreeReturn": 0,
+      "excessNav": 0.9824737757987618,
+      "drawdown": 0.008938263765273402,
+      "excessDrawdown": 0.02120368005856388
+    },
+    {
+      "date": "2026-11-11",
+      "isInitial": false,
+      "nav": 0.9891404526315789,
+      "dailyReturn": -0.011471841709666086,
+      "benchmarkNav": 1.0226341180192904,
+      "benchmarkReturn": 0.004089270297026992,
+      "riskFreeReturn": 0,
+      "excessNav": 0.9672476550532224,
+      "drawdown": 0.020307567127864967,
+      "excessDrawdown": 0.036372808558305714
+    },
+    {
+      "date": "2026-11-12",
+      "isInitial": false,
+      "nav": 0.9952625578947368,
+      "dailyReturn": 0.006189318460154247,
+      "benchmarkNav": 1.01465923606593,
+      "benchmarkReturn": -0.0077983726660780794,
+      "riskFreeReturn": 0,
+      "excessNav": 0.9808835543187894,
+      "drawdown": 0.014243938667816036,
+      "excessDrawdown": 0.022787949248063044
+    },
+    {
+      "date": "2026-11-13",
+      "isInitial": false,
+      "nav": 1.0166899263157896,
+      "dailyReturn": 0.021529362529600027,
+      "benchmarkNav": 1.0077251768347315,
+      "benchmarkReturn": -0.006833879774340135,
+      "riskFreeReturn": 0,
+      "excessNav": 1.0088960261062607,
+      "drawdown": 0,
+      "excessDrawdown": 0
+    },
+    {
+      "date": "2026-11-16",
+      "isInitial": false,
+      "nav": 1.042345852631579,
+      "dailyReturn": 0.02523476003028735,
+      "benchmarkNav": 0.99857044321404,
+      "benchmarkReturn": -0.009084553835844944,
+      "riskFreeReturn": 0,
+      "excessNav": 1.0438380784400565,
+      "drawdown": 0,
+      "excessDrawdown": 0
+    },
+    {
+      "date": "2026-11-17",
+      "isInitial": false,
+      "nav": 1.0493774315789475,
+      "dailyReturn": 0.006745917326399953,
+      "benchmarkNav": 0.9977322549912796,
+      "benchmarkReturn": -0.0008393881758231858,
+      "riskFreeReturn": 0,
+      "excessNav": 1.0517625608767347,
+      "drawdown": 0,
+      "excessDrawdown": 0
+    },
+    {
+      "date": "2026-11-18",
+      "isInitial": false,
+      "nav": 1.0370721684210527,
+      "dailyReturn": -0.011726251001395793,
+      "benchmarkNav": 0.999564847681634,
+      "benchmarkReturn": 0.001836757989116533,
+      "riskFreeReturn": 0,
+      "excessNav": 1.03752364924238,
+      "drawdown": 0.011726251001395793,
+      "excessDrawdown": 0.013538142698752531
+    },
+    {
+      "date": "2026-11-19",
+      "isInitial": false,
+      "nav": 1.0353142736842105,
+      "dailyReturn": -0.0016950553590870943,
+      "benchmarkNav": 0.9998341237400266,
+      "benchmarkReturn": 0.00026939328550534825,
+      "riskFreeReturn": 0,
+      "excessNav": 1.035486036235156,
+      "drawdown": 0.013401429715880986,
+      "excessDrawdown": 0.01547547445310371
+    },
+    {
+      "date": "2026-11-20",
+      "isInitial": false,
+      "nav": 1.0502563789473685,
+      "dailyReturn": 0.014432434327391164,
+      "benchmarkNav": 0.9922378641982526,
+      "benchmarkReturn": -0.007597519789941831,
+      "riskFreeReturn": 0,
+      "excessNav": 1.0584723853448144,
+      "drawdown": 0,
+      "excessDrawdown": 0
+    },
+    {
+      "date": "2026-11-23",
+      "isInitial": false,
+      "nav": 1.0397364210526316,
+      "dailyReturn": -0.010016561770641697,
+      "benchmarkNav": 0.993173455482761,
+      "benchmarkReturn": 0.0009429102821676416,
+      "riskFreeReturn": 0,
+      "excessNav": 1.0468830145558383,
+      "drawdown": 0.010016561770641697,
+      "excessDrawdown": 0.010949147988589814
+    },
+    {
+      "date": "2026-11-24",
+      "isInitial": false,
+      "nav": 1.0345195789473685,
+      "dailyReturn": -0.005017465965058365,
+      "benchmarkNav": 0.9945608343844349,
+      "benchmarkReturn": 0.001396915004136412,
+      "riskFreeReturn": 0,
+      "excessNav": 1.0401772754179137,
+      "drawdown": 0.01498376997792894,
+      "excessDrawdown": 0.01728444707694543
+    },
+    {
+      "date": "2026-11-25",
+      "isInitial": false,
+      "nav": 1.0327806315789474,
+      "dailyReturn": -0.0016809226270907418,
+      "benchmarkNav": 0.9781042835016225,
+      "benchmarkReturn": -0.016546550310316488,
+      "riskFreeReturn": 0,
+      "excessNav": 1.0559003257623851,
+      "drawdown": 0.0166395060470248,
+      "excessDrawdown": 0.002429973250167805
+    },
+    {
+      "date": "2026-11-26",
+      "isInitial": false,
+      "nav": 1.037128,
+      "dailyReturn": 0.004209382213535839,
+      "benchmarkNav": 0.9786845618656224,
+      "benchmarkReturn": 0.0005932684007092792,
+      "riskFreeReturn": 0,
+      "excessNav": 1.0597163176079631,
+      "drawdown": 0.012500165874285374,
+      "excessDrawdown": 0
+    },
+    {
+      "date": "2026-11-27",
+      "isInitial": false,
+      "nav": 1.022346947368421,
+      "dailyReturn": -0.014251907798824237,
+      "benchmarkNav": 1.0194612923193345,
+      "benchmarkReturn": 0.041664834659270955,
+      "riskFreeReturn": 0,
+      "excessNav": 1.002830568527542,
+      "drawdown": 0.026573922461599286,
+      "excessDrawdown": 0.053680167168536186
+    }
+  ],
+  "periods": {
+    "yearly": [
+      {
+        "period": "2026",
+        "start": "2026-11-02",
+        "end": "2026-11-27",
+        "observations": 20,
+        "strategyReturn": 0.022346947368421022,
+        "benchmarkReturn": 0.01946129231933469,
+        "excessReturn": 0.0028305685275418213
+      }
+    ],
+    "monthly": [
+      {
+        "period": "2026-11",
+        "start": "2026-11-02",
+        "end": "2026-11-27",
+        "observations": 20,
+        "strategyReturn": 0.022346947368421022,
+        "benchmarkReturn": 0.01946129231933469,
+        "excessReturn": 0.0028305685275418213
+      }
+    ]
+  },
+  "closedPositions": [
+    {
+      "id": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-cycle-1",
+      "security": "sh.600000",
+      "entryDate": "2026-11-02",
+      "buyCost": 85151533,
+      "sellNet": 84723761,
+      "exitDate": "2026-11-09",
+      "netPnl": -4277.72
+    },
+    {
+      "id": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-cycle-2",
+      "security": "sz.000001",
+      "entryDate": "2026-11-09",
+      "buyCost": 85735585,
+      "sellNet": 87536921,
+      "exitDate": "2026-11-16",
+      "netPnl": 18013.36
+    }
+  ],
+  "fees": {
+    "commission": 1081.43,
+    "stampDuty": 866.82,
+    "transferFee": 43.15,
+    "slippageImpact": 2298,
+    "accountingFees": 1991.4
+  },
+  "statistics": {
+    "annualizationDays": 252,
+    "standardDeviationDof": 1,
+    "riskFree": {
+      "mode": "constant_annual",
+      "annualRate": 0
+    },
+    "excessMethod": "relative_nav"
+  },
+  "provenance": {
+    "source": "strategy_execution",
+    "sourceName": "BaoStock固定样本 / validation_bank_momentum_10d_v1",
+    "feeStatus": "recorded",
+    "feeTreatment": "成交引擎逐笔扣除现金费用；滑点只进入成交价；指标层不重复扣费",
+    "boundary": "固定验证名单，具有事后选样偏差；独立验证策略，不代表项目原策略、指数增强或全A选股业绩。",
+    "snapshotId": "e071cd956307f88bafe57e9bbdda7b71ba88f5876d746bf9c40fe1af377bb861",
+    "strategyId": "validation_bank_momentum_10d_v1",
+    "engineVersion": "1.0.0",
+    "executionModel": "主板原价、收盘信号、次交易日开盘、T+1；前一已知信号日成交量的1%为日成交上限；触及价格限制保守不成交；期末持仓按市值保留",
+    "codeHashes": {
+      "short-data.mjs": "4f46b544d5e8adfa22f6c999e5aff77d893a3acd6ba1df13aa65d6867aaefec4",
+      "short-engine.mjs": "19289e276ff36f48e45c725392d8c7b8f6f0077e2cd419e6d927c4fdac88b0ae",
+      "short-worker.mjs": "ea3476fd07a5e2b5605e1afa71a5f59de1c221f79403e1d0fec23aadcbad582e",
+      "short-service.mjs": "216d078bf0dd5591dea0d1fb17e3b70f452c7c76c541316f2958cbaa0366bf1f",
+      "metrics.mjs": "40ef804e66751808fbe5663b26fe55a8e25d483f2d82e4ee605e54eafbb6023d",
+      "../assets/data-backtest-io.js": "6fe6db052d0021b49266c634d48a1dbe97d173969780e9cee2f1299657f7c19a"
+    }
+  },
+  "runId": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09",
+  "config": {
+    "strategyId": "validation_bank_momentum_10d_v1",
+    "start": "2026-11-02",
+    "end": "2026-11-27",
+    "initialCash": 950000
+  },
+  "configHash": "abb51b69bd3c2b26cdf095b1b15d73f7126040cd3c558efc6357e745ab0e40d5",
+  "strategy": {
+    "id": "validation_bank_momentum_10d_v1",
+    "version": "1.0.0",
+    "name": "固定三银行10日动量 · 短区间引擎验证",
+    "symbols": [
+      "sh.600000",
+      "sh.600036",
+      "sz.000001"
+    ],
+    "lookback": 10,
+    "rebalanceDays": 5,
+    "targetWeight": 0.9,
+    "boundary": "固定验证名单，具有事后选样偏差；独立验证策略，不代表项目原策略、指数增强或全A选股业绩。"
+  },
+  "orders": [
+    {
+      "id": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-order-1",
+      "signalId": "signal-1",
+      "code": "sh.600000",
+      "side": "buy",
+      "quantity": 85300,
+      "remaining": 0,
+      "filledQuantity": 85300,
+      "submittedAt": "2026-10-30T18:30:00+08:00",
+      "signalDate": "2026-10-30",
+      "status": "filled",
+      "liquidityReferenceDate": "2026-10-30",
+      "dailyQuantityCap": 648800,
+      "reason": "已成交"
+    },
+    {
+      "id": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-order-2",
+      "signalId": "signal-2",
+      "code": "sh.600000",
+      "side": "sell",
+      "quantity": 85300,
+      "remaining": 0,
+      "filledQuantity": 85300,
+      "submittedAt": "2026-11-06T18:30:00+08:00",
+      "signalDate": "2026-11-06",
+      "status": "filled",
+      "liquidityReferenceDate": "2026-11-06",
+      "dailyQuantityCap": 642700,
+      "reason": "已成交"
+    },
+    {
+      "id": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-order-3",
+      "signalId": "signal-2",
+      "code": "sz.000001",
+      "side": "buy",
+      "quantity": 72700,
+      "remaining": 0,
+      "filledQuantity": 72700,
+      "submittedAt": "2026-11-06T18:30:00+08:00",
+      "signalDate": "2026-11-06",
+      "status": "filled",
+      "liquidityReferenceDate": "2026-11-06",
+      "dailyQuantityCap": 1640200,
+      "reason": "已成交"
+    },
+    {
+      "id": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-order-4",
+      "signalId": "signal-3",
+      "code": "sh.600000",
+      "side": "buy",
+      "quantity": 83500,
+      "remaining": 0,
+      "filledQuantity": 83500,
+      "submittedAt": "2026-11-13T18:30:00+08:00",
+      "signalDate": "2026-11-13",
+      "status": "filled",
+      "liquidityReferenceDate": "2026-11-13",
+      "dailyQuantityCap": 761500,
+      "reason": "已成交"
+    },
+    {
+      "id": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-order-5",
+      "signalId": "signal-3",
+      "code": "sz.000001",
+      "side": "sell",
+      "quantity": 72700,
+      "remaining": 0,
+      "filledQuantity": 72700,
+      "submittedAt": "2026-11-13T18:30:00+08:00",
+      "signalDate": "2026-11-13",
+      "status": "filled",
+      "liquidityReferenceDate": "2026-11-13",
+      "dailyQuantityCap": 2189400,
+      "reason": "已成交"
+    },
+    {
+      "id": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-order-6",
+      "signalId": "signal-4",
+      "code": "sh.600000",
+      "side": "sell",
+      "quantity": 900,
+      "remaining": 0,
+      "filledQuantity": 900,
+      "submittedAt": "2026-11-20T18:30:00+08:00",
+      "signalDate": "2026-11-20",
+      "status": "filled",
+      "liquidityReferenceDate": "2026-11-20",
+      "dailyQuantityCap": 1008600,
+      "reason": "已成交"
+    }
+  ],
+  "fills": [
+    {
+      "id": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-fill-1",
+      "orderId": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-order-1",
+      "signalId": "signal-1",
+      "signalDate": "2026-10-30",
+      "date": "2026-11-02",
+      "time": "2026-11-02T09:30:00+08:00",
+      "code": "sh.600000",
+      "name": "浦发银行",
+      "side": "buy",
+      "quantity": 85300,
+      "open": 9.98,
+      "price": 9.98,
+      "gross": 851294,
+      "commission": 212.82,
+      "stampDuty": 0,
+      "transferFee": 8.51,
+      "accountingFees": 221.33,
+      "slippageImpact": 0,
+      "cashAfter": 98484.67,
+      "cashDelta": -851515.33
+    },
+    {
+      "id": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-fill-2",
+      "orderId": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-order-2",
+      "signalId": "signal-2",
+      "signalDate": "2026-11-06",
+      "date": "2026-11-09",
+      "time": "2026-11-09T09:30:00+08:00",
+      "code": "sh.600000",
+      "name": "浦发银行",
+      "side": "sell",
+      "quantity": 85300,
+      "open": 9.94,
+      "price": 9.94,
+      "gross": 847882,
+      "commission": 211.97,
+      "stampDuty": 423.94,
+      "transferFee": 8.48,
+      "accountingFees": 644.39,
+      "slippageImpact": 0,
+      "cashAfter": 945722.28,
+      "cashDelta": 847237.61
+    },
+    {
+      "id": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-fill-3",
+      "orderId": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-order-3",
+      "signalId": "signal-2",
+      "signalDate": "2026-11-06",
+      "date": "2026-11-09",
+      "time": "2026-11-09T09:30:00+08:00",
+      "code": "sz.000001",
+      "name": "平安银行",
+      "side": "buy",
+      "quantity": 72700,
+      "open": 11.78,
+      "price": 11.79,
+      "gross": 857133,
+      "commission": 214.28,
+      "stampDuty": 0,
+      "transferFee": 8.57,
+      "accountingFees": 222.85,
+      "slippageImpact": 727,
+      "cashAfter": 88366.43,
+      "cashDelta": -857355.85
+    },
+    {
+      "id": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-fill-4",
+      "orderId": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-order-5",
+      "signalId": "signal-3",
+      "signalDate": "2026-11-13",
+      "date": "2026-11-16",
+      "time": "2026-11-16T09:30:00+08:00",
+      "code": "sz.000001",
+      "name": "平安银行",
+      "side": "sell",
+      "quantity": 72700,
+      "open": 12.06,
+      "price": 12.05,
+      "gross": 876035,
+      "commission": 219.01,
+      "stampDuty": 438.02,
+      "transferFee": 8.76,
+      "accountingFees": 665.79,
+      "slippageImpact": 727,
+      "cashAfter": 963735.64,
+      "cashDelta": 875369.21
+    },
+    {
+      "id": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-fill-5",
+      "orderId": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-order-4",
+      "signalId": "signal-3",
+      "signalDate": "2026-11-13",
+      "date": "2026-11-16",
+      "time": "2026-11-16T09:30:00+08:00",
+      "code": "sh.600000",
+      "name": "浦发银行",
+      "side": "buy",
+      "quantity": 83500,
+      "open": 10.45,
+      "price": 10.46,
+      "gross": 873410,
+      "commission": 218.35,
+      "stampDuty": 0,
+      "transferFee": 8.73,
+      "accountingFees": 227.08,
+      "slippageImpact": 835,
+      "cashAfter": 90098.56,
+      "cashDelta": -873637.08
+    },
+    {
+      "id": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-fill-6",
+      "orderId": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-order-6",
+      "signalId": "signal-4",
+      "signalDate": "2026-11-20",
+      "date": "2026-11-23",
+      "time": "2026-11-23T09:30:00+08:00",
+      "code": "sh.600000",
+      "name": "浦发银行",
+      "side": "sell",
+      "quantity": 900,
+      "open": 10.8,
+      "price": 10.79,
+      "gross": 9711,
+      "commission": 5,
+      "stampDuty": 4.86,
+      "transferFee": 0.1,
+      "accountingFees": 9.96,
+      "slippageImpact": 9,
+      "cashAfter": 99799.6,
+      "cashDelta": 9701.04
+    }
+  ],
+  "events": [
+    {
+      "signalId": "signal-1",
+      "scores": [
+        {
+          "code": "sh.600000",
+          "score": 0.029804727646454143
+        },
+        {
+          "code": "sh.600036",
+          "score": 0.025912838633686652
+        },
+        {
+          "code": "sz.000001",
+          "score": 0.012173913043478368
+        }
+      ],
+      "id": 1,
+      "date": "2026-10-30",
+      "type": "signal",
+      "message": "10日动量最高且为正，目标配置90%：sh.600000"
+    },
+    {
+      "orderId": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-order-1",
+      "code": "sh.600000",
+      "side": "buy",
+      "quantity": 85300,
+      "id": 2,
+      "date": "2026-10-30",
+      "type": "order",
+      "message": "提交次交易日开盘委托"
+    },
+    {
+      "orderId": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-order-1",
+      "fillId": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-fill-1",
+      "id": 3,
+      "signalId": "signal-1",
+      "signalDate": "2026-10-30",
+      "date": "2026-11-02",
+      "time": "2026-11-02T09:30:00+08:00",
+      "code": "sh.600000",
+      "name": "浦发银行",
+      "side": "buy",
+      "quantity": 85300,
+      "open": 9.98,
+      "price": 9.98,
+      "gross": 851294,
+      "commission": 212.82,
+      "stampDuty": 0,
+      "transferFee": 8.51,
+      "accountingFees": 221.33,
+      "slippageImpact": 0,
+      "cashAfter": 98484.67,
+      "cashDelta": -851515.33,
+      "type": "fill",
+      "message": "浦发银行买入85300股，价格9.98，现金费用221.33"
+    },
+    {
+      "equity": 956602.67,
+      "cash": 98484.67,
+      "holdings": [
+        {
+          "code": "sh.600000",
+          "name": "浦发银行",
+          "quantity": 85300,
+          "price": 10.06,
+          "marketValue": 858118,
+          "cost": 851515.33,
+          "sellable": 0
+        }
+      ],
+      "id": 4,
+      "date": "2026-11-02",
+      "type": "valuation",
+      "message": "日终资产956602.67，现金98484.67，持仓市值858118"
+    },
+    {
+      "equity": 959161.67,
+      "cash": 98484.67,
+      "holdings": [
+        {
+          "code": "sh.600000",
+          "name": "浦发银行",
+          "quantity": 85300,
+          "price": 10.09,
+          "marketValue": 860677,
+          "cost": 851515.33,
+          "sellable": 85300
+        }
+      ],
+      "id": 5,
+      "date": "2026-11-03",
+      "type": "valuation",
+      "message": "日终资产959161.67，现金98484.67，持仓市值860677"
+    },
+    {
+      "equity": 959161.67,
+      "cash": 98484.67,
+      "holdings": [
+        {
+          "code": "sh.600000",
+          "name": "浦发银行",
+          "quantity": 85300,
+          "price": 10.09,
+          "marketValue": 860677,
+          "cost": 851515.33,
+          "sellable": 85300
+        }
+      ],
+      "id": 6,
+      "date": "2026-11-04",
+      "type": "valuation",
+      "message": "日终资产959161.67，现金98484.67，持仓市值860677"
+    },
+    {
+      "equity": 940395.67,
+      "cash": 98484.67,
+      "holdings": [
+        {
+          "code": "sh.600000",
+          "name": "浦发银行",
+          "quantity": 85300,
+          "price": 9.87,
+          "marketValue": 841911,
+          "cost": 851515.33,
+          "sellable": 85300
+        }
+      ],
+      "id": 7,
+      "date": "2026-11-05",
+      "type": "valuation",
+      "message": "日终资产940395.67，现金98484.67，持仓市值841911"
+    },
+    {
+      "equity": 954043.67,
+      "cash": 98484.67,
+      "holdings": [
+        {
+          "code": "sh.600000",
+          "name": "浦发银行",
+          "quantity": 85300,
+          "price": 10.03,
+          "marketValue": 855559,
+          "cost": 851515.33,
+          "sellable": 85300
+        }
+      ],
+      "id": 8,
+      "date": "2026-11-06",
+      "type": "valuation",
+      "message": "日终资产954043.67，现金98484.67，持仓市值855559"
+    },
+    {
+      "signalId": "signal-2",
+      "scores": [
+        {
+          "code": "sz.000001",
+          "score": 0.054464285714285854
+        },
+        {
+          "code": "sh.600000",
+          "score": 0.05246589716684147
+        },
+        {
+          "code": "sh.600036",
+          "score": 0.026574096241321454
+        }
+      ],
+      "id": 9,
+      "date": "2026-11-06",
+      "type": "signal",
+      "message": "10日动量最高且为正，目标配置90%：sz.000001"
+    },
+    {
+      "orderId": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-order-2",
+      "code": "sh.600000",
+      "side": "sell",
+      "quantity": 85300,
+      "id": 10,
+      "date": "2026-11-06",
+      "type": "order",
+      "message": "提交次交易日开盘委托"
+    },
+    {
+      "orderId": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-order-3",
+      "code": "sz.000001",
+      "side": "buy",
+      "quantity": 72700,
+      "id": 11,
+      "date": "2026-11-06",
+      "type": "order",
+      "message": "提交次交易日开盘委托"
+    },
+    {
+      "orderId": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-order-2",
+      "fillId": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-fill-2",
+      "id": 12,
+      "signalId": "signal-2",
+      "signalDate": "2026-11-06",
+      "date": "2026-11-09",
+      "time": "2026-11-09T09:30:00+08:00",
+      "code": "sh.600000",
+      "name": "浦发银行",
+      "side": "sell",
+      "quantity": 85300,
+      "open": 9.94,
+      "price": 9.94,
+      "gross": 847882,
+      "commission": 211.97,
+      "stampDuty": 423.94,
+      "transferFee": 8.48,
+      "accountingFees": 644.39,
+      "slippageImpact": 0,
+      "cashAfter": 945722.28,
+      "cashDelta": 847237.61,
+      "type": "fill",
+      "message": "浦发银行卖出85300股，价格9.94，现金费用644.39"
+    },
+    {
+      "orderId": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-order-3",
+      "fillId": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-fill-3",
+      "id": 13,
+      "signalId": "signal-2",
+      "signalDate": "2026-11-06",
+      "date": "2026-11-09",
+      "time": "2026-11-09T09:30:00+08:00",
+      "code": "sz.000001",
+      "name": "平安银行",
+      "side": "buy",
+      "quantity": 72700,
+      "open": 11.78,
+      "price": 11.79,
+      "gross": 857133,
+      "commission": 214.28,
+      "stampDuty": 0,
+      "transferFee": 8.57,
+      "accountingFees": 222.85,
+      "slippageImpact": 727,
+      "cashAfter": 88366.43,
+      "cashDelta": -857355.85,
+      "type": "fill",
+      "message": "平安银行买入72700股，价格11.79，现金费用222.85"
+    },
+    {
+      "equity": 952769.43,
+      "cash": 88366.43,
+      "holdings": [
+        {
+          "code": "sz.000001",
+          "name": "平安银行",
+          "quantity": 72700,
+          "price": 11.89,
+          "marketValue": 864403,
+          "cost": 857355.85,
+          "sellable": 0
+        }
+      ],
+      "id": 14,
+      "date": "2026-11-09",
+      "type": "valuation",
+      "message": "日终资产952769.43，现金88366.43，持仓市值864403"
+    },
+    {
+      "equity": 950588.43,
+      "cash": 88366.43,
+      "holdings": [
+        {
+          "code": "sz.000001",
+          "name": "平安银行",
+          "quantity": 72700,
+          "price": 11.86,
+          "marketValue": 862222,
+          "cost": 857355.85,
+          "sellable": 72700
+        }
+      ],
+      "id": 15,
+      "date": "2026-11-10",
+      "type": "valuation",
+      "message": "日终资产950588.43，现金88366.43，持仓市值862222"
+    },
+    {
+      "equity": 939683.43,
+      "cash": 88366.43,
+      "holdings": [
+        {
+          "code": "sz.000001",
+          "name": "平安银行",
+          "quantity": 72700,
+          "price": 11.71,
+          "marketValue": 851317,
+          "cost": 857355.85,
+          "sellable": 72700
+        }
+      ],
+      "id": 16,
+      "date": "2026-11-11",
+      "type": "valuation",
+      "message": "日终资产939683.43，现金88366.43，持仓市值851317"
+    },
+    {
+      "equity": 945499.43,
+      "cash": 88366.43,
+      "holdings": [
+        {
+          "code": "sz.000001",
+          "name": "平安银行",
+          "quantity": 72700,
+          "price": 11.79,
+          "marketValue": 857133,
+          "cost": 857355.85,
+          "sellable": 72700
+        }
+      ],
+      "id": 17,
+      "date": "2026-11-12",
+      "type": "valuation",
+      "message": "日终资产945499.43，现金88366.43，持仓市值857133"
+    },
+    {
+      "equity": 965855.43,
+      "cash": 88366.43,
+      "holdings": [
+        {
+          "code": "sz.000001",
+          "name": "平安银行",
+          "quantity": 72700,
+          "price": 12.07,
+          "marketValue": 877489,
+          "cost": 857355.85,
+          "sellable": 72700
+        }
+      ],
+      "id": 18,
+      "date": "2026-11-13",
+      "type": "valuation",
+      "message": "日终资产965855.43，现金88366.43，持仓市值877489"
+    },
+    {
+      "signalId": "signal-3",
+      "scores": [
+        {
+          "code": "sh.600000",
+          "score": 0.0379241516966069
+        },
+        {
+          "code": "sz.000001",
+          "score": 0.036941580756013614
+        },
+        {
+          "code": "sh.600036",
+          "score": -0.014236509758897786
+        }
+      ],
+      "id": 19,
+      "date": "2026-11-13",
+      "type": "signal",
+      "message": "10日动量最高且为正，目标配置90%：sh.600000"
+    },
+    {
+      "orderId": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-order-4",
+      "code": "sh.600000",
+      "side": "buy",
+      "quantity": 83500,
+      "id": 20,
+      "date": "2026-11-13",
+      "type": "order",
+      "message": "提交次交易日开盘委托"
+    },
+    {
+      "orderId": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-order-5",
+      "code": "sz.000001",
+      "side": "sell",
+      "quantity": 72700,
+      "id": 21,
+      "date": "2026-11-13",
+      "type": "order",
+      "message": "提交次交易日开盘委托"
+    },
+    {
+      "orderId": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-order-5",
+      "fillId": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-fill-4",
+      "id": 22,
+      "signalId": "signal-3",
+      "signalDate": "2026-11-13",
+      "date": "2026-11-16",
+      "time": "2026-11-16T09:30:00+08:00",
+      "code": "sz.000001",
+      "name": "平安银行",
+      "side": "sell",
+      "quantity": 72700,
+      "open": 12.06,
+      "price": 12.05,
+      "gross": 876035,
+      "commission": 219.01,
+      "stampDuty": 438.02,
+      "transferFee": 8.76,
+      "accountingFees": 665.79,
+      "slippageImpact": 727,
+      "cashAfter": 963735.64,
+      "cashDelta": 875369.21,
+      "type": "fill",
+      "message": "平安银行卖出72700股，价格12.05，现金费用665.79"
+    },
+    {
+      "orderId": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-order-4",
+      "fillId": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-fill-5",
+      "id": 23,
+      "signalId": "signal-3",
+      "signalDate": "2026-11-13",
+      "date": "2026-11-16",
+      "time": "2026-11-16T09:30:00+08:00",
+      "code": "sh.600000",
+      "name": "浦发银行",
+      "side": "buy",
+      "quantity": 83500,
+      "open": 10.45,
+      "price": 10.46,
+      "gross": 873410,
+      "commission": 218.35,
+      "stampDuty": 0,
+      "transferFee": 8.73,
+      "accountingFees": 227.08,
+      "slippageImpact": 835,
+      "cashAfter": 90098.56,
+      "cashDelta": -873637.08,
+      "type": "fill",
+      "message": "浦发银行买入83500股，价格10.46，现金费用227.08"
+    },
+    {
+      "equity": 990228.56,
+      "cash": 90098.56,
+      "holdings": [
+        {
+          "code": "sh.600000",
+          "name": "浦发银行",
+          "quantity": 83500,
+          "price": 10.78,
+          "marketValue": 900130,
+          "cost": 873637.08,
+          "sellable": 0
+        }
+      ],
+      "id": 24,
+      "date": "2026-11-16",
+      "type": "valuation",
+      "message": "日终资产990228.56，现金90098.56，持仓市值900130"
+    },
+    {
+      "equity": 996908.56,
+      "cash": 90098.56,
+      "holdings": [
+        {
+          "code": "sh.600000",
+          "name": "浦发银行",
+          "quantity": 83500,
+          "price": 10.86,
+          "marketValue": 906810,
+          "cost": 873637.08,
+          "sellable": 83500
+        }
+      ],
+      "id": 25,
+      "date": "2026-11-17",
+      "type": "valuation",
+      "message": "日终资产996908.56，现金90098.56，持仓市值906810"
+    },
+    {
+      "equity": 985218.56,
+      "cash": 90098.56,
+      "holdings": [
+        {
+          "code": "sh.600000",
+          "name": "浦发银行",
+          "quantity": 83500,
+          "price": 10.72,
+          "marketValue": 895120,
+          "cost": 873637.08,
+          "sellable": 83500
+        }
+      ],
+      "id": 26,
+      "date": "2026-11-18",
+      "type": "valuation",
+      "message": "日终资产985218.56，现金90098.56，持仓市值895120"
+    },
+    {
+      "equity": 983548.56,
+      "cash": 90098.56,
+      "holdings": [
+        {
+          "code": "sh.600000",
+          "name": "浦发银行",
+          "quantity": 83500,
+          "price": 10.7,
+          "marketValue": 893450,
+          "cost": 873637.08,
+          "sellable": 83500
+        }
+      ],
+      "id": 27,
+      "date": "2026-11-19",
+      "type": "valuation",
+      "message": "日终资产983548.56，现金90098.56，持仓市值893450"
+    },
+    {
+      "equity": 997743.56,
+      "cash": 90098.56,
+      "holdings": [
+        {
+          "code": "sh.600000",
+          "name": "浦发银行",
+          "quantity": 83500,
+          "price": 10.87,
+          "marketValue": 907645,
+          "cost": 873637.08,
+          "sellable": 83500
+        }
+      ],
+      "id": 28,
+      "date": "2026-11-20",
+      "type": "valuation",
+      "message": "日终资产997743.56，现金90098.56，持仓市值907645"
+    },
+    {
+      "signalId": "signal-4",
+      "scores": [
+        {
+          "code": "sh.600000",
+          "score": 0.08374875373878354
+        },
+        {
+          "code": "sz.000001",
+          "score": 0.03471634208298058
+        },
+        {
+          "code": "sh.600036",
+          "score": 0.026119402985074647
+        }
+      ],
+      "id": 29,
+      "date": "2026-11-20",
+      "type": "signal",
+      "message": "10日动量最高且为正，目标配置90%：sh.600000"
+    },
+    {
+      "orderId": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-order-6",
+      "code": "sh.600000",
+      "side": "sell",
+      "quantity": 900,
+      "id": 30,
+      "date": "2026-11-20",
+      "type": "order",
+      "message": "提交次交易日开盘委托"
+    },
+    {
+      "orderId": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-order-6",
+      "fillId": "b7caf56d-0f8d-4dc5-9e20-95490bcbcc09-fill-6",
+      "id": 31,
+      "signalId": "signal-4",
+      "signalDate": "2026-11-20",
+      "date": "2026-11-23",
+      "time": "2026-11-23T09:30:00+08:00",
+      "code": "sh.600000",
+      "name": "浦发银行",
+      "side": "sell",
+      "quantity": 900,
+      "open": 10.8,
+      "price": 10.79,
+      "gross": 9711,
+      "commission": 5,
+      "stampDuty": 4.86,
+      "transferFee": 0.1,
+      "accountingFees": 9.96,
+      "slippageImpact": 9,
+      "cashAfter": 99799.6,
+      "cashDelta": 9701.04,
+      "type": "fill",
+      "message": "浦发银行卖出900股，价格10.79，现金费用9.96"
+    },
+    {
+      "equity": 987749.6,
+      "cash": 99799.6,
+      "holdings": [
+        {
+          "code": "sh.600000",
+          "name": "浦发银行",
+          "quantity": 82600,
+          "price": 10.75,
+          "marketValue": 887950,
+          "cost": 864220.63,
+          "sellable": 82600
+        }
+      ],
+      "id": 32,
+      "date": "2026-11-23",
+      "type": "valuation",
+      "message": "日终资产987749.6，现金99799.6，持仓市值887950"
+    },
+    {
+      "equity": 982793.6,
+      "cash": 99799.6,
+      "holdings": [
+        {
+          "code": "sh.600000",
+          "name": "浦发银行",
+          "quantity": 82600,
+          "price": 10.69,
+          "marketValue": 882994,
+          "cost": 864220.63,
+          "sellable": 82600
+        }
+      ],
+      "id": 33,
+      "date": "2026-11-24",
+      "type": "valuation",
+      "message": "日终资产982793.6，现金99799.6，持仓市值882994"
+    },
+    {
+      "equity": 981141.6,
+      "cash": 99799.6,
+      "holdings": [
+        {
+          "code": "sh.600000",
+          "name": "浦发银行",
+          "quantity": 82600,
+          "price": 10.67,
+          "marketValue": 881342,
+          "cost": 864220.63,
+          "sellable": 82600
+        }
+      ],
+      "id": 34,
+      "date": "2026-11-25",
+      "type": "valuation",
+      "message": "日终资产981141.6，现金99799.6，持仓市值881342"
+    },
+    {
+      "equity": 985271.6,
+      "cash": 99799.6,
+      "holdings": [
+        {
+          "code": "sh.600000",
+          "name": "浦发银行",
+          "quantity": 82600,
+          "price": 10.72,
+          "marketValue": 885472,
+          "cost": 864220.63,
+          "sellable": 82600
+        }
+      ],
+      "id": 35,
+      "date": "2026-11-26",
+      "type": "valuation",
+      "message": "日终资产985271.6，现金99799.6，持仓市值885472"
+    },
+    {
+      "equity": 971229.6,
+      "cash": 99799.6,
+      "holdings": [
+        {
+          "code": "sh.600000",
+          "name": "浦发银行",
+          "quantity": 82600,
+          "price": 10.55,
+          "marketValue": 871430,
+          "cost": 864220.63,
+          "sellable": 82600
+        }
+      ],
+      "id": 36,
+      "date": "2026-11-27",
+      "type": "valuation",
+      "message": "日终资产971229.6，现金99799.6，持仓市值871430"
+    }
+  ],
+  "signals": [
+    {
+      "id": "signal-1",
+      "date": "2026-10-30",
+      "availableAt": "2026-10-30T18:30:00+08:00",
+      "selected": "sh.600000",
+      "scores": [
+        {
+          "code": "sh.600000",
+          "score": 0.029804727646454143
+        },
+        {
+          "code": "sh.600036",
+          "score": 0.025912838633686652
+        },
+        {
+          "code": "sz.000001",
+          "score": 0.012173913043478368
+        }
+      ],
+      "targetWeight": 0.9
+    },
+    {
+      "id": "signal-2",
+      "date": "2026-11-06",
+      "availableAt": "2026-11-06T18:30:00+08:00",
+      "selected": "sz.000001",
+      "scores": [
+        {
+          "code": "sz.000001",
+          "score": 0.054464285714285854
+        },
+        {
+          "code": "sh.600000",
+          "score": 0.05246589716684147
+        },
+        {
+          "code": "sh.600036",
+          "score": 0.026574096241321454
+        }
+      ],
+      "targetWeight": 0.9
+    },
+    {
+      "id": "signal-3",
+      "date": "2026-11-13",
+      "availableAt": "2026-11-13T18:30:00+08:00",
+      "selected": "sh.600000",
+      "scores": [
+        {
+          "code": "sh.600000",
+          "score": 0.0379241516966069
+        },
+        {
+          "code": "sz.000001",
+          "score": 0.036941580756013614
+        },
+        {
+          "code": "sh.600036",
+          "score": -0.014236509758897786
+        }
+      ],
+      "targetWeight": 0.9
+    },
+    {
+      "id": "signal-4",
+      "date": "2026-11-20",
+      "availableAt": "2026-11-20T18:30:00+08:00",
+      "selected": "sh.600000",
+      "scores": [
+        {
+          "code": "sh.600000",
+          "score": 0.08374875373878354
+        },
+        {
+          "code": "sz.000001",
+          "score": 0.03471634208298058
+        },
+        {
+          "code": "sh.600036",
+          "score": 0.026119402985074647
+        }
+      ],
+      "targetWeight": 0.9
+    }
+  ],
+  "daily": [
+    {
+      "date": "2026-11-02",
+      "nav": 1.0069501789473685,
+      "benchmarkNav": 1.0078827981726763,
+      "cash": 98484.67,
+      "marketValue": 858118,
+      "equity": 956602.67,
+      "holdings": [
+        {
+          "code": "sh.600000",
+          "name": "浦发银行",
+          "quantity": 85300,
+          "price": 10.06,
+          "marketValue": 858118,
+          "cost": 851515.33,
+          "sellable": 0
+        }
+      ],
+      "balanceVariance": 0
+    },
+    {
+      "date": "2026-11-03",
+      "nav": 1.0096438631578948,
+      "benchmarkNav": 1.005864708100688,
+      "cash": 98484.67,
+      "marketValue": 860677,
+      "equity": 959161.67,
+      "holdings": [
+        {
+          "code": "sh.600000",
+          "name": "浦发银行",
+          "quantity": 85300,
+          "price": 10.09,
+          "marketValue": 860677,
+          "cost": 851515.33,
+          "sellable": 85300
+        }
+      ],
+      "balanceVariance": 0
+    },
+    {
+      "date": "2026-11-04",
+      "nav": 1.0096438631578948,
+      "benchmarkNav": 1.0290638491873418,
+      "cash": 98484.67,
+      "marketValue": 860677,
+      "equity": 959161.67,
+      "holdings": [
+        {
+          "code": "sh.600000",
+          "name": "浦发银行",
+          "quantity": 85300,
+          "price": 10.09,
+          "marketValue": 860677,
+          "cost": 851515.33,
+          "sellable": 85300
+        }
+      ],
+      "balanceVariance": 0
+    },
+    {
+      "date": "2026-11-05",
+      "nav": 0.9898901789473684,
+      "benchmarkNav": 1.0320938822998662,
+      "cash": 98484.67,
+      "marketValue": 841911,
+      "equity": 940395.67,
+      "holdings": [
+        {
+          "code": "sh.600000",
+          "name": "浦发银行",
+          "quantity": 85300,
+          "price": 9.87,
+          "marketValue": 841911,
+          "cost": 851515.33,
+          "sellable": 85300
+        }
+      ],
+      "balanceVariance": 0
+    },
+    {
+      "date": "2026-11-06",
+      "nav": 1.0042564947368422,
+      "benchmarkNav": 1.0172565255911363,
+      "cash": 98484.67,
+      "marketValue": 855559,
+      "equity": 954043.67,
+      "holdings": [
+        {
+          "code": "sh.600000",
+          "name": "浦发银行",
+          "quantity": 85300,
+          "price": 10.03,
+          "marketValue": 855559,
+          "cost": 851515.33,
+          "sellable": 85300
+        }
+      ],
+      "balanceVariance": 0
+    },
+    {
+      "date": "2026-11-09",
+      "nav": 1.0029151894736843,
+      "benchmarkNav": 1.0177159910385167,
+      "cash": 88366.43,
+      "marketValue": 864403,
+      "equity": 952769.43,
+      "holdings": [
+        {
+          "code": "sz.000001",
+          "name": "平安银行",
+          "quantity": 72700,
+          "price": 11.89,
+          "marketValue": 864403,
+          "cost": 857355.85,
+          "sellable": 0
+        }
+      ],
+      "balanceVariance": 0
+    },
+    {
+      "date": "2026-11-10",
+      "nav": 1.0006194,
+      "benchmarkNav": 1.0184693216737368,
+      "cash": 88366.43,
+      "marketValue": 862222,
+      "equity": 950588.43,
+      "holdings": [
+        {
+          "code": "sz.000001",
+          "name": "平安银行",
+          "quantity": 72700,
+          "price": 11.86,
+          "marketValue": 862222,
+          "cost": 857355.85,
+          "sellable": 72700
+        }
+      ],
+      "balanceVariance": 0
+    },
+    {
+      "date": "2026-11-11",
+      "nav": 0.9891404526315789,
+      "benchmarkNav": 1.0226341180192904,
+      "cash": 88366.43,
+      "marketValue": 851317,
+      "equity": 939683.43,
+      "holdings": [
+        {
+          "code": "sz.000001",
+          "name": "平安银行",
+          "quantity": 72700,
+          "price": 11.71,
+          "marketValue": 851317,
+          "cost": 857355.85,
+          "sellable": 72700
+        }
+      ],
+      "balanceVariance": 0
+    },
+    {
+      "date": "2026-11-12",
+      "nav": 0.9952625578947368,
+      "benchmarkNav": 1.01465923606593,
+      "cash": 88366.43,
+      "marketValue": 857133,
+      "equity": 945499.43,
+      "holdings": [
+        {
+          "code": "sz.000001",
+          "name": "平安银行",
+          "quantity": 72700,
+          "price": 11.79,
+          "marketValue": 857133,
+          "cost": 857355.85,
+          "sellable": 72700
+        }
+      ],
+      "balanceVariance": 0
+    },
+    {
+      "date": "2026-11-13",
+      "nav": 1.0166899263157896,
+      "benchmarkNav": 1.0077251768347315,
+      "cash": 88366.43,
+      "marketValue": 877489,
+      "equity": 965855.43,
+      "holdings": [
+        {
+          "code": "sz.000001",
+          "name": "平安银行",
+          "quantity": 72700,
+          "price": 12.07,
+          "marketValue": 877489,
+          "cost": 857355.85,
+          "sellable": 72700
+        }
+      ],
+      "balanceVariance": 0
+    },
+    {
+      "date": "2026-11-16",
+      "nav": 1.042345852631579,
+      "benchmarkNav": 0.99857044321404,
+      "cash": 90098.56,
+      "marketValue": 900130,
+      "equity": 990228.56,
+      "holdings": [
+        {
+          "code": "sh.600000",
+          "name": "浦发银行",
+          "quantity": 83500,
+          "price": 10.78,
+          "marketValue": 900130,
+          "cost": 873637.08,
+          "sellable": 0
+        }
+      ],
+      "balanceVariance": 0
+    },
+    {
+      "date": "2026-11-17",
+      "nav": 1.0493774315789475,
+      "benchmarkNav": 0.9977322549912796,
+      "cash": 90098.56,
+      "marketValue": 906810,
+      "equity": 996908.56,
+      "holdings": [
+        {
+          "code": "sh.600000",
+          "name": "浦发银行",
+          "quantity": 83500,
+          "price": 10.86,
+          "marketValue": 906810,
+          "cost": 873637.08,
+          "sellable": 83500
+        }
+      ],
+      "balanceVariance": 0
+    },
+    {
+      "date": "2026-11-18",
+      "nav": 1.0370721684210527,
+      "benchmarkNav": 0.999564847681634,
+      "cash": 90098.56,
+      "marketValue": 895120,
+      "equity": 985218.56,
+      "holdings": [
+        {
+          "code": "sh.600000",
+          "name": "浦发银行",
+          "quantity": 83500,
+          "price": 10.72,
+          "marketValue": 895120,
+          "cost": 873637.08,
+          "sellable": 83500
+        }
+      ],
+      "balanceVariance": 0
+    },
+    {
+      "date": "2026-11-19",
+      "nav": 1.0353142736842105,
+      "benchmarkNav": 0.9998341237400266,
+      "cash": 90098.56,
+      "marketValue": 893450,
+      "equity": 983548.56,
+      "holdings": [
+        {
+          "code": "sh.600000",
+          "name": "浦发银行",
+          "quantity": 83500,
+          "price": 10.7,
+          "marketValue": 893450,
+          "cost": 873637.08,
+          "sellable": 83500
+        }
+      ],
+      "balanceVariance": 0
+    },
+    {
+      "date": "2026-11-20",
+      "nav": 1.0502563789473685,
+      "benchmarkNav": 0.9922378641982526,
+      "cash": 90098.56,
+      "marketValue": 907645,
+      "equity": 997743.56,
+      "holdings": [
+        {
+          "code": "sh.600000",
+          "name": "浦发银行",
+          "quantity": 83500,
+          "price": 10.87,
+          "marketValue": 907645,
+          "cost": 873637.08,
+          "sellable": 83500
+        }
+      ],
+      "balanceVariance": 0
+    },
+    {
+      "date": "2026-11-23",
+      "nav": 1.0397364210526316,
+      "benchmarkNav": 0.993173455482761,
+      "cash": 99799.6,
+      "marketValue": 887950,
+      "equity": 987749.6,
+      "holdings": [
+        {
+          "code": "sh.600000",
+          "name": "浦发银行",
+          "quantity": 82600,
+          "price": 10.75,
+          "marketValue": 887950,
+          "cost": 864220.63,
+          "sellable": 82600
+        }
+      ],
+      "balanceVariance": 0
+    },
+    {
+      "date": "2026-11-24",
+      "nav": 1.0345195789473685,
+      "benchmarkNav": 0.9945608343844349,
+      "cash": 99799.6,
+      "marketValue": 882994,
+      "equity": 982793.6,
+      "holdings": [
+        {
+          "code": "sh.600000",
+          "name": "浦发银行",
+          "quantity": 82600,
+          "price": 10.69,
+          "marketValue": 882994,
+          "cost": 864220.63,
+          "sellable": 82600
+        }
+      ],
+      "balanceVariance": 0
+    },
+    {
+      "date": "2026-11-25",
+      "nav": 1.0327806315789474,
+      "benchmarkNav": 0.9781042835016225,
+      "cash": 99799.6,
+      "marketValue": 881342,
+      "equity": 981141.6,
+      "holdings": [
+        {
+          "code": "sh.600000",
+          "name": "浦发银行",
+          "quantity": 82600,
+          "price": 10.67,
+          "marketValue": 881342,
+          "cost": 864220.63,
+          "sellable": 82600
+        }
+      ],
+      "balanceVariance": 0
+    },
+    {
+      "date": "2026-11-26",
+      "nav": 1.037128,
+      "benchmarkNav": 0.9786845618656224,
+      "cash": 99799.6,
+      "marketValue": 885472,
+      "equity": 985271.6,
+      "holdings": [
+        {
+          "code": "sh.600000",
+          "name": "浦发银行",
+          "quantity": 82600,
+          "price": 10.72,
+          "marketValue": 885472,
+          "cost": 864220.63,
+          "sellable": 82600
+        }
+      ],
+      "balanceVariance": 0
+    },
+    {
+      "date": "2026-11-27",
+      "nav": 1.022346947368421,
+      "benchmarkNav": 1.0194612923193345,
+      "cash": 99799.6,
+      "marketValue": 871430,
+      "equity": 971229.6,
+      "holdings": [
+        {
+          "code": "sh.600000",
+          "name": "浦发银行",
+          "quantity": 82600,
+          "price": 10.55,
+          "marketValue": 871430,
+          "cost": 864220.63,
+          "sellable": 82600
+        }
+      ],
+      "balanceVariance": 0
+    }
+  ],
+  "initial": {
+    "date": "2026-10-30",
+    "nav": 1,
+    "benchmarkNav": 1
+  },
+  "openPositions": [
+    {
+      "code": "sh.600000",
+      "name": "浦发银行",
+      "quantity": 82600,
+      "price": 10.55,
+      "marketValue": 871430,
+      "cost": 864220.63,
+      "sellable": 82600
+    }
+  ],
+  "finalAccount": {
+    "cash": 99799.6,
+    "marketValue": 871430,
+    "equity": 971229.6,
+    "realizedPnl": 14020.23,
+    "unrealizedPnl": 7209.37,
+    "closedCyclePnl": 13735.64,
+    "openCyclePnl": 7493.96
+  },
+  "dataAudit": {
+    "status": "passed_for_fixed_validation_window",
+    "tradingDays": 20,
+    "warmupDays": 11,
+    "symbols": [
+      "sh.600000",
+      "sh.600036",
+      "sz.000001"
+    ],
+    "source": "baostock",
+    "corporateActions": "来源窗口内未返回事件，且前收盘价连续性复核通过；含公司行动区间暂不支持",
+    "limitations": [
+      "仅固定三股票名单，未验证历史指数成分或全A选股",
+      "日线开盘撮合为明确的模拟假设，不能还原真实排队成交",
+      "行情和状态为来源事后历史版本，未证明逐条原始发布时间"
+    ]
+  },
+  "feeRules": {
+    "id": "cn-main-short-202611.v1",
+    "validFrom": "2026-11-02",
+    "validThrough": "2026-11-27",
+    "commissionRate": 0.00025,
+    "minimumCommission": 5,
+    "stampDutySellRate": 0.0005,
+    "transferRate": 0.00001,
+    "slippageBps": 5,
+    "assumptions": "佣金万分之2.5、最低5元和滑点5bp为沿用项目默认的模拟假设；佣金视为包含经手费及监管费，不重复收取。仅覆盖本验证窗口。",
+    "sources": [
+      {
+        "label": "上交所：2023-08-28起证券交易印花税减半",
+        "url": "https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20230827_5725662.shtml"
+      },
+      {
+        "label": "cnht.com.cn 2026-04-29费用公示：卖出印花税0.5‰、双向过户费0.01‰",
+        "url": "https://www.cnht.com.cn/ueditor/jsp/upload/file/20260429/1777451680723035407.pdf"
+      },
+      {
+        "label": "上交所2026年交易规则（7月6日生效）：主板、T+1及交易单位",
+        "url": "https://www.sse.com.cn/lawandrules/sselawsrules2025/stocks/exchange/c/c_20260424_10816482.shtml"
+      },
+      {
+        "label": "深交所2026年交易规则",
+        "url": "https://docs.static.szse.cn/www/lawrules/rule/trade/W020260424690713155663.pdf"
+      }
+    ]
+  },
+  "engineVersion": "1.0.0",
+  "checks": {
+    "cashLedger": true,
+    "portfolioValuation": true,
+    "realizedAndOpenPnl": true,
+    "nonnegativeCash": true,
+    "quantitySettlement": "T+1",
+    "allSignalsBeforeFills": true
+  },
+  "createdAt": "2026-11-29T09:56:16.487Z",
+  "finishedAt": "2026-11-29T09:56:16.563Z",
+  "artifacts": [
+    "result.json",
+    "fills.csv",
+    "orders.csv",
+    "daily.csv",
+    "events.json",
+    "return.svg",
+    "drawdown.svg",
+    "REPORT.md"
+  ]
+}

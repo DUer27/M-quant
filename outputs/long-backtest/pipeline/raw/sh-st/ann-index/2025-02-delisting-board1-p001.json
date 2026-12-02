@@ -1,0 +1,283 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2025-02-01",
+    "END_DATE": "2025-02-28",
+    "SECURITY_CODE": "",
+    "TITLE": "退市整理",
+    "BULLETIN_TYPE": "",
+    "stockType": "1"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T10:00:02.334984+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2025-02-28\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2025-02-01\",\"TITLE\":\"退市整理\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254304753230084\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600225\",\"SECURITY_NAME\":\"退市卓朗\",\"SSEDATE\":\"2025-02-27\",\"TITLE\":\"天津卓朗信息科技股份有限公司关于公司股票进入退市整理期交易的第八次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-02-27\\/600225_20250227_XXUD.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8454304759122346\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600225\",\"SECURITY_NAME\":\"退市卓朗\",\"SSEDATE\":\"2025-02-26\",\"TITLE\":\"天津卓朗信息科技股份有限公司关于公司股票进入退市整理期交易的第七次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-02-26\\/600225_20250226_IXVQ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254304752894404\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600225\",\"SECURITY_NAME\":\"退市卓朗\",\"SSEDATE\":\"2025-02-25\",\"TITLE\":\"天津卓朗信息科技股份有限公司关于公司股票进入退市整理期交易的第六次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-02-25\\/600225_20250225_OZ7N.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8454243674781632\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600225\",\"SECURITY_NAME\":\"退市卓朗\",\"SSEDATE\":\"2025-02-22\",\"TITLE\":\"天津卓朗信息科技股份有限公司关于公司股票进入退市整理期交易的第五次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-02-22\\/600225_20250222_630T.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8454243674662639\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600225\",\"SECURITY_NAME\":\"退市卓朗\",\"SSEDATE\":\"2025-02-21\",\"TITLE\":\"天津卓朗信息科技股份有限公司关于公司股票进入退市整理期交易的第四次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-02-21\\/600225_20250221_DXW8.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8454243674513950\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600225\",\"SECURITY_NAME\":\"退市卓朗\",\"SSEDATE\":\"2025-02-20\",\"TITLE\":\"天津卓朗信息科技股份有限公司关于公司股票进入退市整理期交易的第三次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-02-20\\/600225_20250220_HA87.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254182583792216\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600225\",\"SECURITY_NAME\":\"退市卓朗\",\"SSEDATE\":\"2025-02-14\",\"TITLE\":\"天津卓朗信息科技股份有限公司关于公司股票进入退市整理期交易的第二次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-02-14\\/600225_20250214_YLS5.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8454125788103262\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600225\",\"SECURITY_NAME\":\"*ST卓朗\",\"SSEDATE\":\"2025-02-07\",\"TITLE\":\"天津卓朗信息科技股份有限公司关于公司股票进入退市整理期交易的第一次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-02-07\\/600225_20250207_JSPN.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":8},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254304753230084\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600225\",\"SECURITY_NAME\":\"退市卓朗\",\"SSEDATE\":\"2025-02-27\",\"TITLE\":\"天津卓朗信息科技股份有限公司关于公司股票进入退市整理期交易的第八次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-02-27\\/600225_20250227_XXUD.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8454304759122346\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600225\",\"SECURITY_NAME\":\"退市卓朗\",\"SSEDATE\":\"2025-02-26\",\"TITLE\":\"天津卓朗信息科技股份有限公司关于公司股票进入退市整理期交易的第七次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-02-26\\/600225_20250226_IXVQ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254304752894404\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600225\",\"SECURITY_NAME\":\"退市卓朗\",\"SSEDATE\":\"2025-02-25\",\"TITLE\":\"天津卓朗信息科技股份有限公司关于公司股票进入退市整理期交易的第六次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-02-25\\/600225_20250225_OZ7N.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8454243674781632\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600225\",\"SECURITY_NAME\":\"退市卓朗\",\"SSEDATE\":\"2025-02-22\",\"TITLE\":\"天津卓朗信息科技股份有限公司关于公司股票进入退市整理期交易的第五次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-02-22\\/600225_20250222_630T.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8454243674662639\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600225\",\"SECURITY_NAME\":\"退市卓朗\",\"SSEDATE\":\"2025-02-21\",\"TITLE\":\"天津卓朗信息科技股份有限公司关于公司股票进入退市整理期交易的第四次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-02-21\\/600225_20250221_DXW8.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8454243674513950\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600225\",\"SECURITY_NAME\":\"退市卓朗\",\"SSEDATE\":\"2025-02-20\",\"TITLE\":\"天津卓朗信息科技股份有限公司关于公司股票进入退市整理期交易的第三次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-02-20\\/600225_20250220_HA87.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254182583792216\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600225\",\"SECURITY_NAME\":\"退市卓朗\",\"SSEDATE\":\"2025-02-14\",\"TITLE\":\"天津卓朗信息科技股份有限公司关于公司股票进入退市整理期交易的第二次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-02-14\\/600225_20250214_YLS5.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8454125788103262\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600225\",\"SECURITY_NAME\":\"*ST卓朗\",\"SSEDATE\":\"2025-02-07\",\"TITLE\":\"天津卓朗信息科技股份有限公司关于公司股票进入退市整理期交易的第一次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-02-07\\/600225_20250207_JSPN.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"1\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2025-02-28",
+    "SECURITY_CODE": "",
+    "START_DATE": "2025-02-01",
+    "TITLE": "退市整理",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8254304753230084",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600225",
+            "SECURITY_NAME": "退市卓朗",
+            "SSEDATE": "2025-02-27",
+            "TITLE": "天津卓朗信息科技股份有限公司关于公司股票进入退市整理期交易的第八次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-02-27/600225_20250227_XXUD.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8454304759122346",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600225",
+            "SECURITY_NAME": "退市卓朗",
+            "SSEDATE": "2025-02-26",
+            "TITLE": "天津卓朗信息科技股份有限公司关于公司股票进入退市整理期交易的第七次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-02-26/600225_20250226_IXVQ.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8254304752894404",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600225",
+            "SECURITY_NAME": "退市卓朗",
+            "SSEDATE": "2025-02-25",
+            "TITLE": "天津卓朗信息科技股份有限公司关于公司股票进入退市整理期交易的第六次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-02-25/600225_20250225_OZ7N.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8454243674781632",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600225",
+            "SECURITY_NAME": "退市卓朗",
+            "SSEDATE": "2025-02-22",
+            "TITLE": "天津卓朗信息科技股份有限公司关于公司股票进入退市整理期交易的第五次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-02-22/600225_20250222_630T.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8454243674662639",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600225",
+            "SECURITY_NAME": "退市卓朗",
+            "SSEDATE": "2025-02-21",
+            "TITLE": "天津卓朗信息科技股份有限公司关于公司股票进入退市整理期交易的第四次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-02-21/600225_20250221_DXW8.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8454243674513950",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600225",
+            "SECURITY_NAME": "退市卓朗",
+            "SSEDATE": "2025-02-20",
+            "TITLE": "天津卓朗信息科技股份有限公司关于公司股票进入退市整理期交易的第三次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-02-20/600225_20250220_HA87.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8254182583792216",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600225",
+            "SECURITY_NAME": "退市卓朗",
+            "SSEDATE": "2025-02-14",
+            "TITLE": "天津卓朗信息科技股份有限公司关于公司股票进入退市整理期交易的第二次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-02-14/600225_20250214_YLS5.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8454125788103262",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600225",
+            "SECURITY_NAME": "*ST卓朗",
+            "SSEDATE": "2025-02-07",
+            "TITLE": "天津卓朗信息科技股份有限公司关于公司股票进入退市整理期交易的第一次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-02-07/600225_20250207_JSPN.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 8
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8254304753230084",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600225",
+          "SECURITY_NAME": "退市卓朗",
+          "SSEDATE": "2025-02-27",
+          "TITLE": "天津卓朗信息科技股份有限公司关于公司股票进入退市整理期交易的第八次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-02-27/600225_20250227_XXUD.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8454304759122346",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600225",
+          "SECURITY_NAME": "退市卓朗",
+          "SSEDATE": "2025-02-26",
+          "TITLE": "天津卓朗信息科技股份有限公司关于公司股票进入退市整理期交易的第七次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-02-26/600225_20250226_IXVQ.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8254304752894404",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600225",
+          "SECURITY_NAME": "退市卓朗",
+          "SSEDATE": "2025-02-25",
+          "TITLE": "天津卓朗信息科技股份有限公司关于公司股票进入退市整理期交易的第六次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-02-25/600225_20250225_OZ7N.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8454243674781632",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600225",
+          "SECURITY_NAME": "退市卓朗",
+          "SSEDATE": "2025-02-22",
+          "TITLE": "天津卓朗信息科技股份有限公司关于公司股票进入退市整理期交易的第五次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-02-22/600225_20250222_630T.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8454243674662639",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600225",
+          "SECURITY_NAME": "退市卓朗",
+          "SSEDATE": "2025-02-21",
+          "TITLE": "天津卓朗信息科技股份有限公司关于公司股票进入退市整理期交易的第四次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-02-21/600225_20250221_DXW8.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8454243674513950",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600225",
+          "SECURITY_NAME": "退市卓朗",
+          "SSEDATE": "2025-02-20",
+          "TITLE": "天津卓朗信息科技股份有限公司关于公司股票进入退市整理期交易的第三次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-02-20/600225_20250220_HA87.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8254182583792216",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600225",
+          "SECURITY_NAME": "退市卓朗",
+          "SSEDATE": "2025-02-14",
+          "TITLE": "天津卓朗信息科技股份有限公司关于公司股票进入退市整理期交易的第二次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-02-14/600225_20250214_YLS5.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8454125788103262",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600225",
+          "SECURITY_NAME": "*ST卓朗",
+          "SSEDATE": "2025-02-07",
+          "TITLE": "天津卓朗信息科技股份有限公司关于公司股票进入退市整理期交易的第一次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-02-07/600225_20250207_JSPN.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "1"
+  }
+}

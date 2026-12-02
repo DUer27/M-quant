@@ -1,0 +1,2671 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2023-04-01",
+    "END_DATE": "2023-04-30",
+    "SECURITY_CODE": "",
+    "TITLE": "风险警示",
+    "BULLETIN_TYPE": "",
+    "stockType": "1"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T09:57:19.092605+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2023-04-30\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2023-04-01\",\"TITLE\":\"风险警示\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440614282507\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600077\",\"SECURITY_NAME\":\"宋都股份\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"宋都基业投资股份有限公司（600077）关于实施退市风险警示叠加其他风险警示暨停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600077_20230429_PNOI.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440620635957\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600112\",\"SECURITY_NAME\":\"ST天成\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"关于公司股票触及其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600112_20230429_IS1B.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440620572052\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600117\",\"SECURITY_NAME\":\"西宁特钢\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"西宁特殊钢股份有限公司关于公司股票被实施退市风险警示叠加其他风险警示暨临时停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600117_20230429_S6LO.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440620805537\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600122\",\"SECURITY_NAME\":\"*ST宏图\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"关于公司股票被叠加实施退市风险警示和其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600122_20230429_DASY.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440614460714\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600182\",\"SECURITY_NAME\":\"S*ST佳通\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"佳通轮胎股份有限公司关于申请撤销公司股票退市风险警示及其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600182_20230429_LSDU.pdf\"},{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440614460714\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600182\",\"SECURITY_NAME\":\"S*ST佳通\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"佳通轮胎股份有限公司独立董事关于申请撤销公司股票退市风险警示及其他风险警示的专项意见\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600182_20230429_VOSB.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440621183170\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600242\",\"SECURITY_NAME\":\"*ST中昌\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"中昌大数据股份有限公司关于公司股票实施退市风险警示暨临时停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600242_20230429_08ZL.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他重大事项\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440614796116\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600289\",\"SECURITY_NAME\":\"ST信通\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"亿阳信通关于公司股票被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600289_20230429_I68S.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440620637523\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600303\",\"SECURITY_NAME\":\"ST 曙光\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"ST曙光关于公司股票被继续实施其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600303_20230429_CSYP.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440614492850\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600306\",\"SECURITY_NAME\":\"*ST商城\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"沈阳商业城股份有限公司关于公司股票被叠加实施其他风险警示相关事项进展情况的提示性公告（三）\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600306_20230429_YC57.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440614328908\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600365\",\"SECURITY_NAME\":\"ST通葡\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"通化葡萄酒股份有限公司关于公司股票继续实施其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600365_20230429_CPLV.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440615021207\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600387\",\"SECURITY_NAME\":\"海越能源\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"海越能源关于股票交易实施其他风险警示暨公司股票停牌的提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600387_20230429_FFDS.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440614365812\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600393\",\"SECURITY_NAME\":\"粤泰股份\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"广州粤泰集团股份有限公司关于实施其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600393_20230429_HN8D.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440614545730\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600518\",\"SECURITY_NAME\":\"ST康美\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"康美药业关于公司股票申请撤销其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600518_20230429_ZXYC.pdf\"},{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440614545730\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600518\",\"SECURITY_NAME\":\"ST康美\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"康美药业独立董事关于公司股票申请撤销其他风险警示的独立意见\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600518_20230429_780R.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440620744779\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600599\",\"SECURITY_NAME\":\"ST熊猫\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"ST熊猫关于公司股票继续实施其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600599_20230429_E2J5.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440620367434\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600601\",\"SECURITY_NAME\":\"*ST方科\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"方正科技集团股份有限公司关于申请撤销公司股票退市风险警示及其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600601_20230429_L5TH.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440614430035\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600647\",\"SECURITY_NAME\":\"同达创业\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"同达创业关于公司股票实施退市风险警示暨停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600647_20230429_77RE.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440613893277\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600666\",\"SECURITY_NAME\":\"*ST瑞德\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"*ST瑞德关于申请撤销公司股票退市风险警示并继续实施其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600666_20230429_Q7Q0.pdf\"},{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440613893277\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600666\",\"SECURITY_NAME\":\"*ST瑞德\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"黑龙江华谦律师事务所关于奥瑞德光电股份有限公司违规担保事项之法律意见书\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600666_20230429_HI9N.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440621187189\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600666\",\"SECURITY_NAME\":\"*ST瑞德\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"*ST瑞德独立董事关于申请撤销公司股票其他风险警示的专项意见\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600666_20230429_GVUP.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440620922447\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600759\",\"SECURITY_NAME\":\"ST洲际\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"洲际油气股份有限公司关于公司股票继续实施其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600759_20230429_UIV4.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440614948877\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600766\",\"SECURITY_NAME\":\"园城黄金\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"烟台园城黄金股份有限公司关于实施退市风险警示暨临时停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600766_20230429_ZYJ6.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440615038757\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600823\",\"SECURITY_NAME\":\"世茂股份\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"世茂股份关于实施其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600823_20230429_B40O.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440614417505\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600898\",\"SECURITY_NAME\":\"国美通讯\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"国美通讯设备股份有限公司关于公司股票实施其他风险警示暨停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600898_20230429_DJE2.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440615010473\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"601258\",\"SECURITY_NAME\":\"庞大集团\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\" 关于公司股票实施退市风险警示暨股票停牌的提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/601258_20230429_KZL0.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440614424791\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603007\",\"SECURITY_NAME\":\"ST花王\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"关于公司股票继续实施其他风险警示的公告 \",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/603007_20230429_GLOU.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440620958356\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603030\",\"SECURITY_NAME\":\"全筑股份\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"关于公司股票实施退市风险警示叠加其他风险警示暨停牌的公告.docx\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/603030_20230429_VE33.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440614349018\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603557\",\"SECURITY_NAME\":\"ST起步\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"ST起步：关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/603557_20230429_IM3B.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440614156150\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600070\",\"SECURITY_NAME\":\"浙江富润\",\"SSEDATE\":\"2023-04-28\",\"TITLE\":\"浙江富润关于公司股票实施其他风险警示暨停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-28\\/600070_20230428_XH1A.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440614069012\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600239\",\"SECURITY_NAME\":\"ST云城\",\"SSEDATE\":\"2023-04-28\",\"TITLE\":\"云南城投第九届董事会独立董事关于公司股票申请撤销其他风险警示的专项意见\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-28\\/600239_20230428_2EAP.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440614033687\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600265\",\"SECURITY_NAME\":\"ST景谷\",\"SSEDATE\":\"2023-04-28\",\"TITLE\":\"关于公司股票继续实施其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-28\\/600265_20230428_ICW7.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440613967351\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600289\",\"SECURITY_NAME\":\"ST信通\",\"SSEDATE\":\"2023-04-28\",\"TITLE\":\"亿阳信通关于公司股票交易继续被实施其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-28\\/600289_20230428_Y9RQ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440613641540\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600290\",\"SECURITY_NAME\":\"ST华仪\",\"SSEDATE\":\"2023-04-28\",\"TITLE\":\"ST华仪关于实施退市风险警示及继续被实施其他风险警示暨停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-28\\/600290_20230428_QQTY.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440613860181\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600462\",\"SECURITY_NAME\":\"ST九有\",\"SSEDATE\":\"2023-04-28\",\"TITLE\":\"湖北九有投资股份有限公司关于公司股票继续被实施其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-28\\/600462_20230428_YEDV.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440620017870\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600466\",\"SECURITY_NAME\":\"蓝光发展\",\"SSEDATE\":\"2023-04-28\",\"TITLE\":\"蓝光发展关于公司股票被实施退市风险警示及其他风险警示暨停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-28\\/600466_20230428_CP1N.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440620233887\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600543\",\"SECURITY_NAME\":\"莫高股份\",\"SSEDATE\":\"2023-04-28\",\"TITLE\":\"莫高股份关于公司股票被实施退市风险警示暨停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-28\\/600543_20230428_TL0Y.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440613918614\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600589\",\"SECURITY_NAME\":\"*ST榕泰\",\"SSEDATE\":\"2023-04-28\",\"TITLE\":\"关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-28\\/600589_20230428_BYWT.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440620018896\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600766\",\"SECURITY_NAME\":\"园城黄金\",\"SSEDATE\":\"2023-04-28\",\"TITLE\":\"烟台园城黄金股份有限公司关于公司股票可能被实施退市风险警示的第三次提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-28\\/600766_20230428_SXXH.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440620325460\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600816\",\"SECURITY_NAME\":\"ST安信\",\"SSEDATE\":\"2023-04-28\",\"TITLE\":\"关于申请撤销公司股票其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-28\\/600816_20230428_YHZT.pdf\"},{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440620325460\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600816\",\"SECURITY_NAME\":\"ST安信\",\"SSEDATE\":\"2023-04-28\",\"TITLE\":\"独立董事关于申请撤销公司股票其他风险警示的独立意见\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-28\\/600816_20230428_V5Z4.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440620282991\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603559\",\"SECURITY_NAME\":\"中通国脉\",\"SSEDATE\":\"2023-04-28\",\"TITLE\":\"中通国脉通信股份有限公司股票交易实施其他风险警示暨公司股票停牌的提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-28\\/603559_20230428_ZMCN.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440613738773\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603880\",\"SECURITY_NAME\":\"南卫股份\",\"SSEDATE\":\"2023-04-28\",\"TITLE\":\"南卫股份关于股票实施其他风险警示暨公司股票停牌的提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-28\\/603880_20230428_KVG3.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"应当披露的交易\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440613306803\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600077\",\"SECURITY_NAME\":\"宋都股份\",\"SSEDATE\":\"2023-04-27\",\"TITLE\":\"宋都基业投资股份有限公司（600077）关于公司股票可能被实施退市风险警示的第三次风险提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-27\\/600077_20230427_K311.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"规范运作\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440619555186\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600078\",\"SECURITY_NAME\":\"ST澄星\",\"SSEDATE\":\"2023-04-27\",\"TITLE\":\"江苏澄星磷化工股份有限公司关于延期回复上海证券交易所关于公司2022年年度报告及公司股票申请撤销其他风险警示事项的信息披露监管问询函的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-27\\/600078_20230427_XAGO.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440619271571\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600136\",\"SECURITY_NAME\":\"ST明诚\",\"SSEDATE\":\"2023-04-27\",\"TITLE\":\"武汉当代明诚文化体育集团股份有限公司关于公司股票被实施退市风险警示及继续被实施其他风险警示暨公司股票停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-27\\/600136_20230427_7Z39.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440613218683\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600382\",\"SECURITY_NAME\":\"ST广珠\",\"SSEDATE\":\"2023-04-27\",\"TITLE\":\"广东明珠集团股份有限公司关于申请撤销公司股票其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-27\\/600382_20230427_SR6K.pdf\"},{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440613218683\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600382\",\"SECURITY_NAME\":\"ST广珠\",\"SSEDATE\":\"2023-04-27\",\"TITLE\":\"广东明珠集团股份有限公司第十届董事会独立董事关于公司股票申请撤销其他风险警示的专项意见\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-27\\/600382_20230427_UKI5.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440619379615\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600726\",\"SECURITY_NAME\":\"*ST华源\",\"SSEDATE\":\"2023-04-27\",\"TITLE\":\"关于申请撤销股票风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-27\\/600726_20230427_34KP.pdf\"},{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440619379615\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600726\",\"SECURITY_NAME\":\"*ST华源\",\"SSEDATE\":\"2023-04-27\",\"TITLE\":\"华电能源关于公司2021年度审计报告非标准审计意见所涉及事项影响已消除的专项说明\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-27\\/600726_20230427_DEAB.pdf\"},{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440619379615\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600726\",\"SECURITY_NAME\":\"*ST华源\",\"SSEDATE\":\"2023-04-27\",\"TITLE\":\"天职国际会计师事务所关于华电能源股份有限公司审计报告非标准审计意见涉及事项影响已消除的专项说明审核报告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-27\\/600726_20230427_ZWU5.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440613266915\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600766\",\"SECURITY_NAME\":\"园城黄金\",\"SSEDATE\":\"2023-04-27\",\"TITLE\":\"烟台园城黄金股份有限公司关于公司股票可能被实施退市风险警示的第二次提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-27\\/600766_20230427_QFRZ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440619480254\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600804\",\"SECURITY_NAME\":\"ST鹏博士\",\"SSEDATE\":\"2023-04-27\",\"TITLE\":\"鹏博士关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-27\\/600804_20230427_BNEB.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440613282969\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603133\",\"SECURITY_NAME\":\"碳元科技\",\"SSEDATE\":\"2023-04-27\",\"TITLE\":\"碳元科技股份有限公司关于实施退市风险警示及其他风险警示暨停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-27\\/603133_20230427_6C58.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440613424989\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603555\",\"SECURITY_NAME\":\"贵人鸟\",\"SSEDATE\":\"2023-04-27\",\"TITLE\":\"贵人鸟股份有限公司关于公司股票实施其他风险警示暨临时停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-27\\/603555_20230427_6XNH.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440618791509\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600290\",\"SECURITY_NAME\":\"ST华仪\",\"SSEDATE\":\"2023-04-26\",\"TITLE\":\"ST华仪关于公司股票可能被实施退市风险警示的第四次提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-26\\/600290_20230426_EDZX.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440612511286\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600589\",\"SECURITY_NAME\":\"ST榕泰\",\"SSEDATE\":\"2023-04-26\",\"TITLE\":\"关于公司股票被实施退市风险警示暨停牌的公告 \",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-26\\/600589_20230426_5FUT.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440618815539\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600608\",\"SECURITY_NAME\":\"ST沪科\",\"SSEDATE\":\"2023-04-26\",\"TITLE\":\"ST沪科关于公司股票继续实施其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-26\\/600608_20230426_9V20.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440618727674\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600671\",\"SECURITY_NAME\":\"ST目药\",\"SSEDATE\":\"2023-04-26\",\"TITLE\":\"杭州天目山药业股份有限公司关于公司股票被实施退市风险警示及继续被实施其他风险警示暨停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-26\\/600671_20230426_V2Q9.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440612899391\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600766\",\"SECURITY_NAME\":\"园城黄金\",\"SSEDATE\":\"2023-04-26\",\"TITLE\":\"烟台园城黄金股份有限公司关于公司股票可能被实施退市风险警示的第一次提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-26\\/600766_20230426_B4WS.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440618734991\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603001\",\"SECURITY_NAME\":\"奥康国际\",\"SSEDATE\":\"2023-04-26\",\"TITLE\":\"奥康国际关于公司股票实施其他风险警示暨临时停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-26\\/603001_20230426_H24Y.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"应当披露的交易\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440618507366\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600077\",\"SECURITY_NAME\":\"宋都股份\",\"SSEDATE\":\"2023-04-25\",\"TITLE\":\"宋都基业投资股份有限公司（600077）关于公司股票可能被实施退市风险警示的第二次风险提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-25\\/600077_20230425_J712.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440612250553\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600117\",\"SECURITY_NAME\":\"西宁特钢\",\"SSEDATE\":\"2023-04-25\",\"TITLE\":\"西宁特殊钢股份有限公司股票可能被实施退市风险警示的第三次提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-25\\/600117_20230425_CJT1.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440612053549\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600239\",\"SECURITY_NAME\":\"ST云城\",\"SSEDATE\":\"2023-04-25\",\"TITLE\":\"云南城投置业股份有限公司关于申请撤销公司其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-25\\/600239_20230425_5QQ9.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440612352298\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600671\",\"SECURITY_NAME\":\"ST目药\",\"SSEDATE\":\"2023-04-25\",\"TITLE\":\"杭州天目山药业股份有限公司关于公司股票可能被实施退市风险警示的第四次风险提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-25\\/600671_20230425_WUGR.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"应当披露的交易\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448379534780023\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600077\",\"SECURITY_NAME\":\"宋都股份\",\"SSEDATE\":\"2023-04-22\",\"TITLE\":\"宋都基业投资股份有限公司（600077）关于公司股票可能被实施退市风险警示的风险提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-22\\/600077_20230422_5PNT.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248379528447499\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600117\",\"SECURITY_NAME\":\"西宁特钢\",\"SSEDATE\":\"2023-04-22\",\"TITLE\":\"西宁特殊钢股份有限公司股票可能被实施退市风险警示的第二次提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-22\\/600117_20230422_W55L.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248379528479838\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600671\",\"SECURITY_NAME\":\"ST目药\",\"SSEDATE\":\"2023-04-22\",\"TITLE\":\"杭州天目山药业股份有限公司关于公司股票可能被实施退市风险警示的第三次风险提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-22\\/600671_20230422_2NNR.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448379534758281\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603133\",\"SECURITY_NAME\":\"碳元科技\",\"SSEDATE\":\"2023-04-22\",\"TITLE\":\"碳元科技股份有限公司关于公司股票可能被实施退市风险警示的第三次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-22\\/603133_20230422_0RVQ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248379527971190\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600396\",\"SECURITY_NAME\":\"金山股份\",\"SSEDATE\":\"2023-04-21\",\"TITLE\":\"金山股份关于实施退市风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-21\\/600396_20230421_WWQL.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248379528142268\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600671\",\"SECURITY_NAME\":\"ST目药\",\"SSEDATE\":\"2023-04-21\",\"TITLE\":\"杭州天目山药业股份有限公司关于公司股票可能被实施退市风险警示的第二次风险提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-21\\/600671_20230421_NKE9.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448379533935813\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600568\",\"SECURITY_NAME\":\"ST中珠\",\"SSEDATE\":\"2023-04-20\",\"TITLE\":\"中珠医疗控股股份有限公司关于公司股票继续实施其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-20\\/600568_20230420_AHW8.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248379527703929\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600671\",\"SECURITY_NAME\":\"ST目药\",\"SSEDATE\":\"2023-04-20\",\"TITLE\":\"杭州天目山药业股份有公司关于公司股票可能被实施退市风险警示的风险提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-20\\/600671_20230420_JI4S.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448379534023380\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603133\",\"SECURITY_NAME\":\"碳元科技\",\"SSEDATE\":\"2023-04-20\",\"TITLE\":\"碳元科技股份有限公司关于公司股票可能被实施退市风险警示的第二次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-20\\/603133_20230420_WJG2.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248379527610981\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600122\",\"SECURITY_NAME\":\"ST宏图\",\"SSEDATE\":\"2023-04-19\",\"TITLE\":\"关于公司股票实施退市风险警示暨停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-19\\/600122_20230419_MX1N.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"规范运作\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448379533884461\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600122\",\"SECURITY_NAME\":\"ST宏图\",\"SSEDATE\":\"2023-04-19\",\"TITLE\":\"关于收到上海证券交易所《关于ST宏图触及重大违法退市风险警示情形相关事项的监管工作函》的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-19\\/600122_20230419_JQCB.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248379527559767\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603133\",\"SECURITY_NAME\":\"碳元科技\",\"SSEDATE\":\"2023-04-19\",\"TITLE\":\"碳元科技股份有限公司关于公司股票可能被实施退市风险警示的提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-19\\/603133_20230419_4D3P.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248379527301102\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600543\",\"SECURITY_NAME\":\"莫高股份\",\"SSEDATE\":\"2023-04-18\",\"TITLE\":\"莫高股份关于公司股票可能被实施退市风险警示的第三次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-18\\/600543_20230418_FZ80.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248318443333067\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600654\",\"SECURITY_NAME\":\"*ST中安\",\"SSEDATE\":\"2023-04-15\",\"TITLE\":\"关于申请撤销公司股票退市风险警示及其他风险警示的公告 \",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-15\\/600654_20230415_DRON.pdf\"},{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248318443333067\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600654\",\"SECURITY_NAME\":\"*ST中安\",\"SSEDATE\":\"2023-04-15\",\"TITLE\":\"独立董事关于公司申请撤销退市风险警示及其他风险警示的专项意见\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-15\\/600654_20230415_29KL.pdf\"},{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248318443333067\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600654\",\"SECURITY_NAME\":\"*ST中安\",\"SSEDATE\":\"2023-04-15\",\"TITLE\":\"与持续经营重大不确定性段落无保留意见涉及事项影响已消除的审核报告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-15\\/600654_20230415_ES7Y.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248318443320715\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603117\",\"SECURITY_NAME\":\"ST万林\",\"SSEDATE\":\"2023-04-15\",\"TITLE\":\"江苏万林现代物流股份有限公司关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-15\\/603117_20230415_GVYN.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448318449230148\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600290\",\"SECURITY_NAME\":\"ST华仪\",\"SSEDATE\":\"2023-04-14\",\"TITLE\":\"ST华仪关于公司股票可能被实施退市风险警示的第三次提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-14\\/600290_20230414_XWS3.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248257358263650\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600241\",\"SECURITY_NAME\":\"ST时万\",\"SSEDATE\":\"2023-04-10\",\"TITLE\":\"辽宁时代万恒股份有限公司关于公司股票申请撤销其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-10\\/600241_20230410_OG7W.pdf\"},{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248257358263650\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600241\",\"SECURITY_NAME\":\"ST时万\",\"SSEDATE\":\"2023-04-10\",\"TITLE\":\"辽宁时代万恒股份有限公司独立董事关于公司股票申请撤销其他风险警示的独立意见\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-10\\/600241_20230410_2HAR.pdf\"},{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248257358263650\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600241\",\"SECURITY_NAME\":\"ST时万\",\"SSEDATE\":\"2023-04-10\",\"TITLE\":\"众环专字（2023）3200001号-辽宁时代万恒股份有限公司-非经营性资金占用期后清偿情况专项审核报告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-10\\/600241_20230410_JKO6.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248257358186589\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600122\",\"SECURITY_NAME\":\"ST宏图\",\"SSEDATE\":\"2023-04-08\",\"TITLE\":\"关于公司股票可能被实施退市风险警示的第三次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-08\\/600122_20230408_6H64.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448257363920325\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600388\",\"SECURITY_NAME\":\"ST龙净\",\"SSEDATE\":\"2023-04-05\",\"TITLE\":\"关于申请撤销其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-05\\/600388_20230405_YG4F.pdf\"},{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448257363920325\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600388\",\"SECURITY_NAME\":\"ST龙净\",\"SSEDATE\":\"2023-04-05\",\"TITLE\":\"独立董事关于公司股票申请撤销其他风险警示的专项意见\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-05\\/600388_20230405_M69O.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他重大事项\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448257364031000\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600466\",\"SECURITY_NAME\":\"蓝光发展\",\"SSEDATE\":\"2023-04-05\",\"TITLE\":\"蓝光发展关于公司股票可能被实施退市风险警示的第二次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-05\\/600466_20230405_3VB1.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他重大事项\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448196280182821\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600289\",\"SECURITY_NAME\":\"ST信通\",\"SSEDATE\":\"2023-04-01\",\"TITLE\":\"亿阳信通关于公司股票被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-01\\/600289_20230401_451W.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448196280177852\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600303\",\"SECURITY_NAME\":\"ST 曙光\",\"SSEDATE\":\"2023-04-01\",\"TITLE\":\"ST曙光关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-01\\/600303_20230401_UWD2.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248196274118714\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600306\",\"SECURITY_NAME\":\"*ST商城\",\"SSEDATE\":\"2023-04-01\",\"TITLE\":\"沈阳商业城股份有限公司关于公司股票被叠加实施其他风险警示相关事项进展情况的提示性公告（二）\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-01\\/600306_20230401_UMTB.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他重大事项\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248196274052741\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600647\",\"SECURITY_NAME\":\"同达创业\",\"SSEDATE\":\"2023-04-01\",\"TITLE\":\"同达创业关于公司股票可能被实施退市风险警示的第三次提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-01\\/600647_20230401_2I9P.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248196274030944\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603030\",\"SECURITY_NAME\":\"全筑股份\",\"SSEDATE\":\"2023-04-01\",\"TITLE\":\"关于公司股票可能被实施退市风险警示的提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-01\\/603030_20230401_Y1BU.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":83},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440614282507\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600077\",\"SECURITY_NAME\":\"宋都股份\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"宋都基业投资股份有限公司（600077）关于实施退市风险警示叠加其他风险警示暨停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600077_20230429_PNOI.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440620635957\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600112\",\"SECURITY_NAME\":\"ST天成\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"关于公司股票触及其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600112_20230429_IS1B.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440620572052\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600117\",\"SECURITY_NAME\":\"西宁特钢\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"西宁特殊钢股份有限公司关于公司股票被实施退市风险警示叠加其他风险警示暨临时停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600117_20230429_S6LO.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440620805537\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600122\",\"SECURITY_NAME\":\"*ST宏图\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"关于公司股票被叠加实施退市风险警示和其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600122_20230429_DASY.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440614460714\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600182\",\"SECURITY_NAME\":\"S*ST佳通\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"佳通轮胎股份有限公司关于申请撤销公司股票退市风险警示及其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600182_20230429_LSDU.pdf\"},{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440614460714\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600182\",\"SECURITY_NAME\":\"S*ST佳通\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"佳通轮胎股份有限公司独立董事关于申请撤销公司股票退市风险警示及其他风险警示的专项意见\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600182_20230429_VOSB.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440621183170\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600242\",\"SECURITY_NAME\":\"*ST中昌\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"中昌大数据股份有限公司关于公司股票实施退市风险警示暨临时停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600242_20230429_08ZL.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他重大事项\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440614796116\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600289\",\"SECURITY_NAME\":\"ST信通\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"亿阳信通关于公司股票被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600289_20230429_I68S.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440620637523\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600303\",\"SECURITY_NAME\":\"ST 曙光\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"ST曙光关于公司股票被继续实施其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600303_20230429_CSYP.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440614492850\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600306\",\"SECURITY_NAME\":\"*ST商城\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"沈阳商业城股份有限公司关于公司股票被叠加实施其他风险警示相关事项进展情况的提示性公告（三）\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600306_20230429_YC57.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440614328908\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600365\",\"SECURITY_NAME\":\"ST通葡\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"通化葡萄酒股份有限公司关于公司股票继续实施其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600365_20230429_CPLV.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440615021207\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600387\",\"SECURITY_NAME\":\"海越能源\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"海越能源关于股票交易实施其他风险警示暨公司股票停牌的提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600387_20230429_FFDS.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440614365812\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600393\",\"SECURITY_NAME\":\"粤泰股份\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"广州粤泰集团股份有限公司关于实施其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600393_20230429_HN8D.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440614545730\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600518\",\"SECURITY_NAME\":\"ST康美\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"康美药业关于公司股票申请撤销其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600518_20230429_ZXYC.pdf\"},{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440614545730\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600518\",\"SECURITY_NAME\":\"ST康美\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"康美药业独立董事关于公司股票申请撤销其他风险警示的独立意见\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600518_20230429_780R.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440620744779\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600599\",\"SECURITY_NAME\":\"ST熊猫\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"ST熊猫关于公司股票继续实施其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600599_20230429_E2J5.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440620367434\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600601\",\"SECURITY_NAME\":\"*ST方科\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"方正科技集团股份有限公司关于申请撤销公司股票退市风险警示及其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600601_20230429_L5TH.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440614430035\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600647\",\"SECURITY_NAME\":\"同达创业\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"同达创业关于公司股票实施退市风险警示暨停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600647_20230429_77RE.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440613893277\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600666\",\"SECURITY_NAME\":\"*ST瑞德\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"*ST瑞德关于申请撤销公司股票退市风险警示并继续实施其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600666_20230429_Q7Q0.pdf\"},{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440613893277\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600666\",\"SECURITY_NAME\":\"*ST瑞德\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"黑龙江华谦律师事务所关于奥瑞德光电股份有限公司违规担保事项之法律意见书\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600666_20230429_HI9N.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440621187189\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600666\",\"SECURITY_NAME\":\"*ST瑞德\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"*ST瑞德独立董事关于申请撤销公司股票其他风险警示的专项意见\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600666_20230429_GVUP.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440620922447\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600759\",\"SECURITY_NAME\":\"ST洲际\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"洲际油气股份有限公司关于公司股票继续实施其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600759_20230429_UIV4.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440614948877\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600766\",\"SECURITY_NAME\":\"园城黄金\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"烟台园城黄金股份有限公司关于实施退市风险警示暨临时停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600766_20230429_ZYJ6.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440615038757\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600823\",\"SECURITY_NAME\":\"世茂股份\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"世茂股份关于实施其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600823_20230429_B40O.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440614417505\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600898\",\"SECURITY_NAME\":\"国美通讯\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"国美通讯设备股份有限公司关于公司股票实施其他风险警示暨停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/600898_20230429_DJE2.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440615010473\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"601258\",\"SECURITY_NAME\":\"庞大集团\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\" 关于公司股票实施退市风险警示暨股票停牌的提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/601258_20230429_KZL0.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440614424791\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603007\",\"SECURITY_NAME\":\"ST花王\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"关于公司股票继续实施其他风险警示的公告 \",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/603007_20230429_GLOU.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440620958356\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603030\",\"SECURITY_NAME\":\"全筑股份\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"关于公司股票实施退市风险警示叠加其他风险警示暨停牌的公告.docx\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/603030_20230429_VE33.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440614349018\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603557\",\"SECURITY_NAME\":\"ST起步\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"ST起步：关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/603557_20230429_IM3B.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440614156150\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600070\",\"SECURITY_NAME\":\"浙江富润\",\"SSEDATE\":\"2023-04-28\",\"TITLE\":\"浙江富润关于公司股票实施其他风险警示暨停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-28\\/600070_20230428_XH1A.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440614069012\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600239\",\"SECURITY_NAME\":\"ST云城\",\"SSEDATE\":\"2023-04-28\",\"TITLE\":\"云南城投第九届董事会独立董事关于公司股票申请撤销其他风险警示的专项意见\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-28\\/600239_20230428_2EAP.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440614033687\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600265\",\"SECURITY_NAME\":\"ST景谷\",\"SSEDATE\":\"2023-04-28\",\"TITLE\":\"关于公司股票继续实施其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-28\\/600265_20230428_ICW7.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440613967351\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600289\",\"SECURITY_NAME\":\"ST信通\",\"SSEDATE\":\"2023-04-28\",\"TITLE\":\"亿阳信通关于公司股票交易继续被实施其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-28\\/600289_20230428_Y9RQ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440613641540\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600290\",\"SECURITY_NAME\":\"ST华仪\",\"SSEDATE\":\"2023-04-28\",\"TITLE\":\"ST华仪关于实施退市风险警示及继续被实施其他风险警示暨停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-28\\/600290_20230428_QQTY.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440613860181\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600462\",\"SECURITY_NAME\":\"ST九有\",\"SSEDATE\":\"2023-04-28\",\"TITLE\":\"湖北九有投资股份有限公司关于公司股票继续被实施其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-28\\/600462_20230428_YEDV.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440620017870\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600466\",\"SECURITY_NAME\":\"蓝光发展\",\"SSEDATE\":\"2023-04-28\",\"TITLE\":\"蓝光发展关于公司股票被实施退市风险警示及其他风险警示暨停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-28\\/600466_20230428_CP1N.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440620233887\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600543\",\"SECURITY_NAME\":\"莫高股份\",\"SSEDATE\":\"2023-04-28\",\"TITLE\":\"莫高股份关于公司股票被实施退市风险警示暨停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-28\\/600543_20230428_TL0Y.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440613918614\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600589\",\"SECURITY_NAME\":\"*ST榕泰\",\"SSEDATE\":\"2023-04-28\",\"TITLE\":\"关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-28\\/600589_20230428_BYWT.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440620018896\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600766\",\"SECURITY_NAME\":\"园城黄金\",\"SSEDATE\":\"2023-04-28\",\"TITLE\":\"烟台园城黄金股份有限公司关于公司股票可能被实施退市风险警示的第三次提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-28\\/600766_20230428_SXXH.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440620325460\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600816\",\"SECURITY_NAME\":\"ST安信\",\"SSEDATE\":\"2023-04-28\",\"TITLE\":\"关于申请撤销公司股票其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-28\\/600816_20230428_YHZT.pdf\"},{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440620325460\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600816\",\"SECURITY_NAME\":\"ST安信\",\"SSEDATE\":\"2023-04-28\",\"TITLE\":\"独立董事关于申请撤销公司股票其他风险警示的独立意见\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-28\\/600816_20230428_V5Z4.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440620282991\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603559\",\"SECURITY_NAME\":\"中通国脉\",\"SSEDATE\":\"2023-04-28\",\"TITLE\":\"中通国脉通信股份有限公司股票交易实施其他风险警示暨公司股票停牌的提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-28\\/603559_20230428_ZMCN.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440613738773\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603880\",\"SECURITY_NAME\":\"南卫股份\",\"SSEDATE\":\"2023-04-28\",\"TITLE\":\"南卫股份关于股票实施其他风险警示暨公司股票停牌的提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-28\\/603880_20230428_KVG3.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"应当披露的交易\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440613306803\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600077\",\"SECURITY_NAME\":\"宋都股份\",\"SSEDATE\":\"2023-04-27\",\"TITLE\":\"宋都基业投资股份有限公司（600077）关于公司股票可能被实施退市风险警示的第三次风险提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-27\\/600077_20230427_K311.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"规范运作\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440619555186\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600078\",\"SECURITY_NAME\":\"ST澄星\",\"SSEDATE\":\"2023-04-27\",\"TITLE\":\"江苏澄星磷化工股份有限公司关于延期回复上海证券交易所关于公司2022年年度报告及公司股票申请撤销其他风险警示事项的信息披露监管问询函的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-27\\/600078_20230427_XAGO.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440619271571\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600136\",\"SECURITY_NAME\":\"ST明诚\",\"SSEDATE\":\"2023-04-27\",\"TITLE\":\"武汉当代明诚文化体育集团股份有限公司关于公司股票被实施退市风险警示及继续被实施其他风险警示暨公司股票停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-27\\/600136_20230427_7Z39.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440613218683\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600382\",\"SECURITY_NAME\":\"ST广珠\",\"SSEDATE\":\"2023-04-27\",\"TITLE\":\"广东明珠集团股份有限公司关于申请撤销公司股票其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-27\\/600382_20230427_SR6K.pdf\"},{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440613218683\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600382\",\"SECURITY_NAME\":\"ST广珠\",\"SSEDATE\":\"2023-04-27\",\"TITLE\":\"广东明珠集团股份有限公司第十届董事会独立董事关于公司股票申请撤销其他风险警示的专项意见\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-27\\/600382_20230427_UKI5.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440619379615\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600726\",\"SECURITY_NAME\":\"*ST华源\",\"SSEDATE\":\"2023-04-27\",\"TITLE\":\"关于申请撤销股票风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-27\\/600726_20230427_34KP.pdf\"},{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440619379615\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600726\",\"SECURITY_NAME\":\"*ST华源\",\"SSEDATE\":\"2023-04-27\",\"TITLE\":\"华电能源关于公司2021年度审计报告非标准审计意见所涉及事项影响已消除的专项说明\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-27\\/600726_20230427_DEAB.pdf\"},{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440619379615\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600726\",\"SECURITY_NAME\":\"*ST华源\",\"SSEDATE\":\"2023-04-27\",\"TITLE\":\"天职国际会计师事务所关于华电能源股份有限公司审计报告非标准审计意见涉及事项影响已消除的专项说明审核报告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-27\\/600726_20230427_ZWU5.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440613266915\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600766\",\"SECURITY_NAME\":\"园城黄金\",\"SSEDATE\":\"2023-04-27\",\"TITLE\":\"烟台园城黄金股份有限公司关于公司股票可能被实施退市风险警示的第二次提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-27\\/600766_20230427_QFRZ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440619480254\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600804\",\"SECURITY_NAME\":\"ST鹏博士\",\"SSEDATE\":\"2023-04-27\",\"TITLE\":\"鹏博士关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-27\\/600804_20230427_BNEB.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440613282969\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603133\",\"SECURITY_NAME\":\"碳元科技\",\"SSEDATE\":\"2023-04-27\",\"TITLE\":\"碳元科技股份有限公司关于实施退市风险警示及其他风险警示暨停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-27\\/603133_20230427_6C58.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440613424989\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603555\",\"SECURITY_NAME\":\"贵人鸟\",\"SSEDATE\":\"2023-04-27\",\"TITLE\":\"贵人鸟股份有限公司关于公司股票实施其他风险警示暨临时停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-27\\/603555_20230427_6XNH.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440618791509\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600290\",\"SECURITY_NAME\":\"ST华仪\",\"SSEDATE\":\"2023-04-26\",\"TITLE\":\"ST华仪关于公司股票可能被实施退市风险警示的第四次提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-26\\/600290_20230426_EDZX.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440612511286\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600589\",\"SECURITY_NAME\":\"ST榕泰\",\"SSEDATE\":\"2023-04-26\",\"TITLE\":\"关于公司股票被实施退市风险警示暨停牌的公告 \",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-26\\/600589_20230426_5FUT.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440618815539\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600608\",\"SECURITY_NAME\":\"ST沪科\",\"SSEDATE\":\"2023-04-26\",\"TITLE\":\"ST沪科关于公司股票继续实施其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-26\\/600608_20230426_9V20.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440618727674\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600671\",\"SECURITY_NAME\":\"ST目药\",\"SSEDATE\":\"2023-04-26\",\"TITLE\":\"杭州天目山药业股份有限公司关于公司股票被实施退市风险警示及继续被实施其他风险警示暨停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-26\\/600671_20230426_V2Q9.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440612899391\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600766\",\"SECURITY_NAME\":\"园城黄金\",\"SSEDATE\":\"2023-04-26\",\"TITLE\":\"烟台园城黄金股份有限公司关于公司股票可能被实施退市风险警示的第一次提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-26\\/600766_20230426_B4WS.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440618734991\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603001\",\"SECURITY_NAME\":\"奥康国际\",\"SSEDATE\":\"2023-04-26\",\"TITLE\":\"奥康国际关于公司股票实施其他风险警示暨临时停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-26\\/603001_20230426_H24Y.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"应当披露的交易\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440618507366\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600077\",\"SECURITY_NAME\":\"宋都股份\",\"SSEDATE\":\"2023-04-25\",\"TITLE\":\"宋都基业投资股份有限公司（600077）关于公司股票可能被实施退市风险警示的第二次风险提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-25\\/600077_20230425_J712.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440612250553\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600117\",\"SECURITY_NAME\":\"西宁特钢\",\"SSEDATE\":\"2023-04-25\",\"TITLE\":\"西宁特殊钢股份有限公司股票可能被实施退市风险警示的第三次提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-25\\/600117_20230425_CJT1.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440612053549\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600239\",\"SECURITY_NAME\":\"ST云城\",\"SSEDATE\":\"2023-04-25\",\"TITLE\":\"云南城投置业股份有限公司关于申请撤销公司其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-25\\/600239_20230425_5QQ9.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440612352298\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600671\",\"SECURITY_NAME\":\"ST目药\",\"SSEDATE\":\"2023-04-25\",\"TITLE\":\"杭州天目山药业股份有限公司关于公司股票可能被实施退市风险警示的第四次风险提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-25\\/600671_20230425_WUGR.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"应当披露的交易\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448379534780023\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600077\",\"SECURITY_NAME\":\"宋都股份\",\"SSEDATE\":\"2023-04-22\",\"TITLE\":\"宋都基业投资股份有限公司（600077）关于公司股票可能被实施退市风险警示的风险提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-22\\/600077_20230422_5PNT.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248379528447499\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600117\",\"SECURITY_NAME\":\"西宁特钢\",\"SSEDATE\":\"2023-04-22\",\"TITLE\":\"西宁特殊钢股份有限公司股票可能被实施退市风险警示的第二次提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-22\\/600117_20230422_W55L.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248379528479838\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600671\",\"SECURITY_NAME\":\"ST目药\",\"SSEDATE\":\"2023-04-22\",\"TITLE\":\"杭州天目山药业股份有限公司关于公司股票可能被实施退市风险警示的第三次风险提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-22\\/600671_20230422_2NNR.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448379534758281\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603133\",\"SECURITY_NAME\":\"碳元科技\",\"SSEDATE\":\"2023-04-22\",\"TITLE\":\"碳元科技股份有限公司关于公司股票可能被实施退市风险警示的第三次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-22\\/603133_20230422_0RVQ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248379527971190\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600396\",\"SECURITY_NAME\":\"金山股份\",\"SSEDATE\":\"2023-04-21\",\"TITLE\":\"金山股份关于实施退市风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-21\\/600396_20230421_WWQL.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248379528142268\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600671\",\"SECURITY_NAME\":\"ST目药\",\"SSEDATE\":\"2023-04-21\",\"TITLE\":\"杭州天目山药业股份有限公司关于公司股票可能被实施退市风险警示的第二次风险提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-21\\/600671_20230421_NKE9.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448379533935813\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600568\",\"SECURITY_NAME\":\"ST中珠\",\"SSEDATE\":\"2023-04-20\",\"TITLE\":\"中珠医疗控股股份有限公司关于公司股票继续实施其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-20\\/600568_20230420_AHW8.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248379527703929\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600671\",\"SECURITY_NAME\":\"ST目药\",\"SSEDATE\":\"2023-04-20\",\"TITLE\":\"杭州天目山药业股份有公司关于公司股票可能被实施退市风险警示的风险提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-20\\/600671_20230420_JI4S.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448379534023380\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603133\",\"SECURITY_NAME\":\"碳元科技\",\"SSEDATE\":\"2023-04-20\",\"TITLE\":\"碳元科技股份有限公司关于公司股票可能被实施退市风险警示的第二次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-20\\/603133_20230420_WJG2.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248379527610981\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600122\",\"SECURITY_NAME\":\"ST宏图\",\"SSEDATE\":\"2023-04-19\",\"TITLE\":\"关于公司股票实施退市风险警示暨停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-19\\/600122_20230419_MX1N.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"规范运作\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448379533884461\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600122\",\"SECURITY_NAME\":\"ST宏图\",\"SSEDATE\":\"2023-04-19\",\"TITLE\":\"关于收到上海证券交易所《关于ST宏图触及重大违法退市风险警示情形相关事项的监管工作函》的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-19\\/600122_20230419_JQCB.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248379527559767\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603133\",\"SECURITY_NAME\":\"碳元科技\",\"SSEDATE\":\"2023-04-19\",\"TITLE\":\"碳元科技股份有限公司关于公司股票可能被实施退市风险警示的提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-19\\/603133_20230419_4D3P.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248379527301102\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600543\",\"SECURITY_NAME\":\"莫高股份\",\"SSEDATE\":\"2023-04-18\",\"TITLE\":\"莫高股份关于公司股票可能被实施退市风险警示的第三次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-18\\/600543_20230418_FZ80.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248318443333067\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600654\",\"SECURITY_NAME\":\"*ST中安\",\"SSEDATE\":\"2023-04-15\",\"TITLE\":\"关于申请撤销公司股票退市风险警示及其他风险警示的公告 \",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-15\\/600654_20230415_DRON.pdf\"},{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248318443333067\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600654\",\"SECURITY_NAME\":\"*ST中安\",\"SSEDATE\":\"2023-04-15\",\"TITLE\":\"独立董事关于公司申请撤销退市风险警示及其他风险警示的专项意见\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-15\\/600654_20230415_29KL.pdf\"},{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248318443333067\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600654\",\"SECURITY_NAME\":\"*ST中安\",\"SSEDATE\":\"2023-04-15\",\"TITLE\":\"与持续经营重大不确定性段落无保留意见涉及事项影响已消除的审核报告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-15\\/600654_20230415_ES7Y.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248318443320715\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603117\",\"SECURITY_NAME\":\"ST万林\",\"SSEDATE\":\"2023-04-15\",\"TITLE\":\"江苏万林现代物流股份有限公司关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-15\\/603117_20230415_GVYN.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448318449230148\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600290\",\"SECURITY_NAME\":\"ST华仪\",\"SSEDATE\":\"2023-04-14\",\"TITLE\":\"ST华仪关于公司股票可能被实施退市风险警示的第三次提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-14\\/600290_20230414_XWS3.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248257358263650\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600241\",\"SECURITY_NAME\":\"ST时万\",\"SSEDATE\":\"2023-04-10\",\"TITLE\":\"辽宁时代万恒股份有限公司关于公司股票申请撤销其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-10\\/600241_20230410_OG7W.pdf\"},{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248257358263650\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600241\",\"SECURITY_NAME\":\"ST时万\",\"SSEDATE\":\"2023-04-10\",\"TITLE\":\"辽宁时代万恒股份有限公司独立董事关于公司股票申请撤销其他风险警示的独立意见\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-10\\/600241_20230410_2HAR.pdf\"},{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248257358263650\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600241\",\"SECURITY_NAME\":\"ST时万\",\"SSEDATE\":\"2023-04-10\",\"TITLE\":\"众环专字（2023）3200001号-辽宁时代万恒股份有限公司-非经营性资金占用期后清偿情况专项审核报告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-10\\/600241_20230410_JKO6.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248257358186589\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600122\",\"SECURITY_NAME\":\"ST宏图\",\"SSEDATE\":\"2023-04-08\",\"TITLE\":\"关于公司股票可能被实施退市风险警示的第三次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-08\\/600122_20230408_6H64.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448257363920325\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600388\",\"SECURITY_NAME\":\"ST龙净\",\"SSEDATE\":\"2023-04-05\",\"TITLE\":\"关于申请撤销其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-05\\/600388_20230405_YG4F.pdf\"},{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448257363920325\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600388\",\"SECURITY_NAME\":\"ST龙净\",\"SSEDATE\":\"2023-04-05\",\"TITLE\":\"独立董事关于公司股票申请撤销其他风险警示的专项意见\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-05\\/600388_20230405_M69O.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他重大事项\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448257364031000\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600466\",\"SECURITY_NAME\":\"蓝光发展\",\"SSEDATE\":\"2023-04-05\",\"TITLE\":\"蓝光发展关于公司股票可能被实施退市风险警示的第二次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-05\\/600466_20230405_3VB1.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他重大事项\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448196280182821\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600289\",\"SECURITY_NAME\":\"ST信通\",\"SSEDATE\":\"2023-04-01\",\"TITLE\":\"亿阳信通关于公司股票被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-01\\/600289_20230401_451W.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448196280177852\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600303\",\"SECURITY_NAME\":\"ST 曙光\",\"SSEDATE\":\"2023-04-01\",\"TITLE\":\"ST曙光关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-01\\/600303_20230401_UWD2.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248196274118714\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600306\",\"SECURITY_NAME\":\"*ST商城\",\"SSEDATE\":\"2023-04-01\",\"TITLE\":\"沈阳商业城股份有限公司关于公司股票被叠加实施其他风险警示相关事项进展情况的提示性公告（二）\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-01\\/600306_20230401_UMTB.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他重大事项\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248196274052741\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600647\",\"SECURITY_NAME\":\"同达创业\",\"SSEDATE\":\"2023-04-01\",\"TITLE\":\"同达创业关于公司股票可能被实施退市风险警示的第三次提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-01\\/600647_20230401_2I9P.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248196274030944\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603030\",\"SECURITY_NAME\":\"全筑股份\",\"SSEDATE\":\"2023-04-01\",\"TITLE\":\"关于公司股票可能被实施退市风险警示的提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-01\\/603030_20230401_Y1BU.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"1\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2023-04-30",
+    "SECURITY_CODE": "",
+    "START_DATE": "2023-04-01",
+    "TITLE": "风险警示",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440614282507",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600077",
+            "SECURITY_NAME": "宋都股份",
+            "SSEDATE": "2023-04-29",
+            "TITLE": "宋都基业投资股份有限公司（600077）关于实施退市风险警示叠加其他风险警示暨停牌的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600077_20230429_PNOI.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448440620635957",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600112",
+            "SECURITY_NAME": "ST天成",
+            "SSEDATE": "2023-04-29",
+            "TITLE": "关于公司股票触及其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600112_20230429_IS1B.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448440620572052",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600117",
+            "SECURITY_NAME": "西宁特钢",
+            "SSEDATE": "2023-04-29",
+            "TITLE": "西宁特殊钢股份有限公司关于公司股票被实施退市风险警示叠加其他风险警示暨临时停牌的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600117_20230429_S6LO.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448440620805537",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600122",
+            "SECURITY_NAME": "*ST宏图",
+            "SSEDATE": "2023-04-29",
+            "TITLE": "关于公司股票被叠加实施退市风险警示和其他风险警示的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600122_20230429_DASY.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440614460714",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600182",
+            "SECURITY_NAME": "S*ST佳通",
+            "SSEDATE": "2023-04-29",
+            "TITLE": "佳通轮胎股份有限公司关于申请撤销公司股票退市风险警示及其他风险警示的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600182_20230429_LSDU.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440614460714",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "600182",
+            "SECURITY_NAME": "S*ST佳通",
+            "SSEDATE": "2023-04-29",
+            "TITLE": "佳通轮胎股份有限公司独立董事关于申请撤销公司股票退市风险警示及其他风险警示的专项意见",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600182_20230429_VOSB.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448440621183170",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600242",
+            "SECURITY_NAME": "*ST中昌",
+            "SSEDATE": "2023-04-29",
+            "TITLE": "中昌大数据股份有限公司关于公司股票实施退市风险警示暨临时停牌的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600242_20230429_08ZL.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "其他重大事项",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440614796116",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600289",
+            "SECURITY_NAME": "ST信通",
+            "SSEDATE": "2023-04-29",
+            "TITLE": "亿阳信通关于公司股票被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600289_20230429_I68S.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448440620637523",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600303",
+            "SECURITY_NAME": "ST 曙光",
+            "SSEDATE": "2023-04-29",
+            "TITLE": "ST曙光关于公司股票被继续实施其他风险警示的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600303_20230429_CSYP.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440614492850",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600306",
+            "SECURITY_NAME": "*ST商城",
+            "SSEDATE": "2023-04-29",
+            "TITLE": "沈阳商业城股份有限公司关于公司股票被叠加实施其他风险警示相关事项进展情况的提示性公告（三）",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600306_20230429_YC57.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440614328908",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600365",
+            "SECURITY_NAME": "ST通葡",
+            "SSEDATE": "2023-04-29",
+            "TITLE": "通化葡萄酒股份有限公司关于公司股票继续实施其他风险警示的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600365_20230429_CPLV.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440615021207",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600387",
+            "SECURITY_NAME": "海越能源",
+            "SSEDATE": "2023-04-29",
+            "TITLE": "海越能源关于股票交易实施其他风险警示暨公司股票停牌的提示性公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600387_20230429_FFDS.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440614365812",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600393",
+            "SECURITY_NAME": "粤泰股份",
+            "SSEDATE": "2023-04-29",
+            "TITLE": "广州粤泰集团股份有限公司关于实施其他风险警示的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600393_20230429_HN8D.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440614545730",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600518",
+            "SECURITY_NAME": "ST康美",
+            "SSEDATE": "2023-04-29",
+            "TITLE": "康美药业关于公司股票申请撤销其他风险警示的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600518_20230429_ZXYC.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440614545730",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "600518",
+            "SECURITY_NAME": "ST康美",
+            "SSEDATE": "2023-04-29",
+            "TITLE": "康美药业独立董事关于公司股票申请撤销其他风险警示的独立意见",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600518_20230429_780R.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448440620744779",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600599",
+            "SECURITY_NAME": "ST熊猫",
+            "SSEDATE": "2023-04-29",
+            "TITLE": "ST熊猫关于公司股票继续实施其他风险警示的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600599_20230429_E2J5.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448440620367434",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600601",
+            "SECURITY_NAME": "*ST方科",
+            "SSEDATE": "2023-04-29",
+            "TITLE": "方正科技集团股份有限公司关于申请撤销公司股票退市风险警示及其他风险警示的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600601_20230429_L5TH.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440614430035",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600647",
+            "SECURITY_NAME": "同达创业",
+            "SSEDATE": "2023-04-29",
+            "TITLE": "同达创业关于公司股票实施退市风险警示暨停牌的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600647_20230429_77RE.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440613893277",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600666",
+            "SECURITY_NAME": "*ST瑞德",
+            "SSEDATE": "2023-04-29",
+            "TITLE": "*ST瑞德关于申请撤销公司股票退市风险警示并继续实施其他风险警示的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600666_20230429_Q7Q0.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440613893277",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "600666",
+            "SECURITY_NAME": "*ST瑞德",
+            "SSEDATE": "2023-04-29",
+            "TITLE": "黑龙江华谦律师事务所关于奥瑞德光电股份有限公司违规担保事项之法律意见书",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600666_20230429_HI9N.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "其他",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448440621187189",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600666",
+            "SECURITY_NAME": "*ST瑞德",
+            "SSEDATE": "2023-04-29",
+            "TITLE": "*ST瑞德独立董事关于申请撤销公司股票其他风险警示的专项意见",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600666_20230429_GVUP.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448440620922447",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600759",
+            "SECURITY_NAME": "ST洲际",
+            "SSEDATE": "2023-04-29",
+            "TITLE": "洲际油气股份有限公司关于公司股票继续实施其他风险警示的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600759_20230429_UIV4.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440614948877",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600766",
+            "SECURITY_NAME": "园城黄金",
+            "SSEDATE": "2023-04-29",
+            "TITLE": "烟台园城黄金股份有限公司关于实施退市风险警示暨临时停牌的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600766_20230429_ZYJ6.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440615038757",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600823",
+            "SECURITY_NAME": "世茂股份",
+            "SSEDATE": "2023-04-29",
+            "TITLE": "世茂股份关于实施其他风险警示的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600823_20230429_B40O.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440614417505",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600898",
+            "SECURITY_NAME": "国美通讯",
+            "SSEDATE": "2023-04-29",
+            "TITLE": "国美通讯设备股份有限公司关于公司股票实施其他风险警示暨停牌的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600898_20230429_DJE2.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440615010473",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "601258",
+            "SECURITY_NAME": "庞大集团",
+            "SSEDATE": "2023-04-29",
+            "TITLE": " 关于公司股票实施退市风险警示暨股票停牌的提示性公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/601258_20230429_KZL0.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440614424791",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603007",
+            "SECURITY_NAME": "ST花王",
+            "SSEDATE": "2023-04-29",
+            "TITLE": "关于公司股票继续实施其他风险警示的公告 ",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/603007_20230429_GLOU.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448440620958356",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603030",
+            "SECURITY_NAME": "全筑股份",
+            "SSEDATE": "2023-04-29",
+            "TITLE": "关于公司股票实施退市风险警示叠加其他风险警示暨停牌的公告.docx",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/603030_20230429_VE33.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440614349018",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603557",
+            "SECURITY_NAME": "ST起步",
+            "SSEDATE": "2023-04-29",
+            "TITLE": "ST起步：关于股票交易被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/603557_20230429_IM3B.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440614156150",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600070",
+            "SECURITY_NAME": "浙江富润",
+            "SSEDATE": "2023-04-28",
+            "TITLE": "浙江富润关于公司股票实施其他风险警示暨停牌的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-28/600070_20230428_XH1A.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "其他",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440614069012",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600239",
+            "SECURITY_NAME": "ST云城",
+            "SSEDATE": "2023-04-28",
+            "TITLE": "云南城投第九届董事会独立董事关于公司股票申请撤销其他风险警示的专项意见",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-28/600239_20230428_2EAP.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440614033687",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600265",
+            "SECURITY_NAME": "ST景谷",
+            "SSEDATE": "2023-04-28",
+            "TITLE": "关于公司股票继续实施其他风险警示的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-28/600265_20230428_ICW7.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440613967351",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600289",
+            "SECURITY_NAME": "ST信通",
+            "SSEDATE": "2023-04-28",
+            "TITLE": "亿阳信通关于公司股票交易继续被实施其他风险警示的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-28/600289_20230428_Y9RQ.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440613641540",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600290",
+            "SECURITY_NAME": "ST华仪",
+            "SSEDATE": "2023-04-28",
+            "TITLE": "ST华仪关于实施退市风险警示及继续被实施其他风险警示暨停牌的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-28/600290_20230428_QQTY.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440613860181",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600462",
+            "SECURITY_NAME": "ST九有",
+            "SSEDATE": "2023-04-28",
+            "TITLE": "湖北九有投资股份有限公司关于公司股票继续被实施其他风险警示的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-28/600462_20230428_YEDV.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448440620017870",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600466",
+            "SECURITY_NAME": "蓝光发展",
+            "SSEDATE": "2023-04-28",
+            "TITLE": "蓝光发展关于公司股票被实施退市风险警示及其他风险警示暨停牌的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-28/600466_20230428_CP1N.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448440620233887",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600543",
+            "SECURITY_NAME": "莫高股份",
+            "SSEDATE": "2023-04-28",
+            "TITLE": "莫高股份关于公司股票被实施退市风险警示暨停牌的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-28/600543_20230428_TL0Y.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440613918614",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600589",
+            "SECURITY_NAME": "*ST榕泰",
+            "SSEDATE": "2023-04-28",
+            "TITLE": "关于股票交易被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-28/600589_20230428_BYWT.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448440620018896",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600766",
+            "SECURITY_NAME": "园城黄金",
+            "SSEDATE": "2023-04-28",
+            "TITLE": "烟台园城黄金股份有限公司关于公司股票可能被实施退市风险警示的第三次提示性公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-28/600766_20230428_SXXH.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448440620325460",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600816",
+            "SECURITY_NAME": "ST安信",
+            "SSEDATE": "2023-04-28",
+            "TITLE": "关于申请撤销公司股票其他风险警示的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-28/600816_20230428_YHZT.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448440620325460",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "600816",
+            "SECURITY_NAME": "ST安信",
+            "SSEDATE": "2023-04-28",
+            "TITLE": "独立董事关于申请撤销公司股票其他风险警示的独立意见",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-28/600816_20230428_V5Z4.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448440620282991",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603559",
+            "SECURITY_NAME": "中通国脉",
+            "SSEDATE": "2023-04-28",
+            "TITLE": "中通国脉通信股份有限公司股票交易实施其他风险警示暨公司股票停牌的提示性公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-28/603559_20230428_ZMCN.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440613738773",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603880",
+            "SECURITY_NAME": "南卫股份",
+            "SSEDATE": "2023-04-28",
+            "TITLE": "南卫股份关于股票实施其他风险警示暨公司股票停牌的提示性公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-28/603880_20230428_KVG3.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "应当披露的交易",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440613306803",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600077",
+            "SECURITY_NAME": "宋都股份",
+            "SSEDATE": "2023-04-27",
+            "TITLE": "宋都基业投资股份有限公司（600077）关于公司股票可能被实施退市风险警示的第三次风险提示性公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-27/600077_20230427_K311.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "规范运作",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448440619555186",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600078",
+            "SECURITY_NAME": "ST澄星",
+            "SSEDATE": "2023-04-27",
+            "TITLE": "江苏澄星磷化工股份有限公司关于延期回复上海证券交易所关于公司2022年年度报告及公司股票申请撤销其他风险警示事项的信息披露监管问询函的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-27/600078_20230427_XAGO.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448440619271571",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600136",
+            "SECURITY_NAME": "ST明诚",
+            "SSEDATE": "2023-04-27",
+            "TITLE": "武汉当代明诚文化体育集团股份有限公司关于公司股票被实施退市风险警示及继续被实施其他风险警示暨公司股票停牌的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-27/600136_20230427_7Z39.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440613218683",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600382",
+            "SECURITY_NAME": "ST广珠",
+            "SSEDATE": "2023-04-27",
+            "TITLE": "广东明珠集团股份有限公司关于申请撤销公司股票其他风险警示的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-27/600382_20230427_SR6K.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440613218683",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "600382",
+            "SECURITY_NAME": "ST广珠",
+            "SSEDATE": "2023-04-27",
+            "TITLE": "广东明珠集团股份有限公司第十届董事会独立董事关于公司股票申请撤销其他风险警示的专项意见",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-27/600382_20230427_UKI5.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448440619379615",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600726",
+            "SECURITY_NAME": "*ST华源",
+            "SSEDATE": "2023-04-27",
+            "TITLE": "关于申请撤销股票风险警示的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-27/600726_20230427_34KP.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448440619379615",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "600726",
+            "SECURITY_NAME": "*ST华源",
+            "SSEDATE": "2023-04-27",
+            "TITLE": "华电能源关于公司2021年度审计报告非标准审计意见所涉及事项影响已消除的专项说明",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-27/600726_20230427_DEAB.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448440619379615",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "600726",
+            "SECURITY_NAME": "*ST华源",
+            "SSEDATE": "2023-04-27",
+            "TITLE": "天职国际会计师事务所关于华电能源股份有限公司审计报告非标准审计意见涉及事项影响已消除的专项说明审核报告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-27/600726_20230427_ZWU5.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440613266915",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600766",
+            "SECURITY_NAME": "园城黄金",
+            "SSEDATE": "2023-04-27",
+            "TITLE": "烟台园城黄金股份有限公司关于公司股票可能被实施退市风险警示的第二次提示性公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-27/600766_20230427_QFRZ.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448440619480254",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600804",
+            "SECURITY_NAME": "ST鹏博士",
+            "SSEDATE": "2023-04-27",
+            "TITLE": "鹏博士关于股票交易被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-27/600804_20230427_BNEB.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440613282969",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603133",
+            "SECURITY_NAME": "碳元科技",
+            "SSEDATE": "2023-04-27",
+            "TITLE": "碳元科技股份有限公司关于实施退市风险警示及其他风险警示暨停牌的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-27/603133_20230427_6C58.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440613424989",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603555",
+            "SECURITY_NAME": "贵人鸟",
+            "SSEDATE": "2023-04-27",
+            "TITLE": "贵人鸟股份有限公司关于公司股票实施其他风险警示暨临时停牌的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-27/603555_20230427_6XNH.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448440618791509",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600290",
+            "SECURITY_NAME": "ST华仪",
+            "SSEDATE": "2023-04-26",
+            "TITLE": "ST华仪关于公司股票可能被实施退市风险警示的第四次提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-26/600290_20230426_EDZX.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440612511286",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600589",
+            "SECURITY_NAME": "ST榕泰",
+            "SSEDATE": "2023-04-26",
+            "TITLE": "关于公司股票被实施退市风险警示暨停牌的公告 ",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-26/600589_20230426_5FUT.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448440618815539",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600608",
+            "SECURITY_NAME": "ST沪科",
+            "SSEDATE": "2023-04-26",
+            "TITLE": "ST沪科关于公司股票继续实施其他风险警示的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-26/600608_20230426_9V20.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448440618727674",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600671",
+            "SECURITY_NAME": "ST目药",
+            "SSEDATE": "2023-04-26",
+            "TITLE": "杭州天目山药业股份有限公司关于公司股票被实施退市风险警示及继续被实施其他风险警示暨停牌的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-26/600671_20230426_V2Q9.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440612899391",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600766",
+            "SECURITY_NAME": "园城黄金",
+            "SSEDATE": "2023-04-26",
+            "TITLE": "烟台园城黄金股份有限公司关于公司股票可能被实施退市风险警示的第一次提示性公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-26/600766_20230426_B4WS.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448440618734991",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603001",
+            "SECURITY_NAME": "奥康国际",
+            "SSEDATE": "2023-04-26",
+            "TITLE": "奥康国际关于公司股票实施其他风险警示暨临时停牌的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-26/603001_20230426_H24Y.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "应当披露的交易",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448440618507366",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600077",
+            "SECURITY_NAME": "宋都股份",
+            "SSEDATE": "2023-04-25",
+            "TITLE": "宋都基业投资股份有限公司（600077）关于公司股票可能被实施退市风险警示的第二次风险提示性公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-25/600077_20230425_J712.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440612250553",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600117",
+            "SECURITY_NAME": "西宁特钢",
+            "SSEDATE": "2023-04-25",
+            "TITLE": "西宁特殊钢股份有限公司股票可能被实施退市风险警示的第三次提示性公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-25/600117_20230425_CJT1.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440612053549",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600239",
+            "SECURITY_NAME": "ST云城",
+            "SSEDATE": "2023-04-25",
+            "TITLE": "云南城投置业股份有限公司关于申请撤销公司其他风险警示的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-25/600239_20230425_5QQ9.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440612352298",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600671",
+            "SECURITY_NAME": "ST目药",
+            "SSEDATE": "2023-04-25",
+            "TITLE": "杭州天目山药业股份有限公司关于公司股票可能被实施退市风险警示的第四次风险提示性公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-25/600671_20230425_WUGR.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "应当披露的交易",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448379534780023",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600077",
+            "SECURITY_NAME": "宋都股份",
+            "SSEDATE": "2023-04-22",
+            "TITLE": "宋都基业投资股份有限公司（600077）关于公司股票可能被实施退市风险警示的风险提示性公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-22/600077_20230422_5PNT.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248379528447499",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600117",
+            "SECURITY_NAME": "西宁特钢",
+            "SSEDATE": "2023-04-22",
+            "TITLE": "西宁特殊钢股份有限公司股票可能被实施退市风险警示的第二次提示性公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-22/600117_20230422_W55L.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248379528479838",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600671",
+            "SECURITY_NAME": "ST目药",
+            "SSEDATE": "2023-04-22",
+            "TITLE": "杭州天目山药业股份有限公司关于公司股票可能被实施退市风险警示的第三次风险提示性公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-22/600671_20230422_2NNR.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448379534758281",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603133",
+            "SECURITY_NAME": "碳元科技",
+            "SSEDATE": "2023-04-22",
+            "TITLE": "碳元科技股份有限公司关于公司股票可能被实施退市风险警示的第三次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-22/603133_20230422_0RVQ.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248379527971190",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600396",
+            "SECURITY_NAME": "金山股份",
+            "SSEDATE": "2023-04-21",
+            "TITLE": "金山股份关于实施退市风险警示的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-21/600396_20230421_WWQL.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248379528142268",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600671",
+            "SECURITY_NAME": "ST目药",
+            "SSEDATE": "2023-04-21",
+            "TITLE": "杭州天目山药业股份有限公司关于公司股票可能被实施退市风险警示的第二次风险提示性公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-21/600671_20230421_NKE9.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448379533935813",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600568",
+            "SECURITY_NAME": "ST中珠",
+            "SSEDATE": "2023-04-20",
+            "TITLE": "中珠医疗控股股份有限公司关于公司股票继续实施其他风险警示的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-20/600568_20230420_AHW8.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248379527703929",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600671",
+            "SECURITY_NAME": "ST目药",
+            "SSEDATE": "2023-04-20",
+            "TITLE": "杭州天目山药业股份有公司关于公司股票可能被实施退市风险警示的风险提示性公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-20/600671_20230420_JI4S.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448379534023380",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603133",
+            "SECURITY_NAME": "碳元科技",
+            "SSEDATE": "2023-04-20",
+            "TITLE": "碳元科技股份有限公司关于公司股票可能被实施退市风险警示的第二次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-20/603133_20230420_WJG2.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248379527610981",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600122",
+            "SECURITY_NAME": "ST宏图",
+            "SSEDATE": "2023-04-19",
+            "TITLE": "关于公司股票实施退市风险警示暨停牌的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-19/600122_20230419_MX1N.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "规范运作",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448379533884461",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600122",
+            "SECURITY_NAME": "ST宏图",
+            "SSEDATE": "2023-04-19",
+            "TITLE": "关于收到上海证券交易所《关于ST宏图触及重大违法退市风险警示情形相关事项的监管工作函》的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-19/600122_20230419_JQCB.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248379527559767",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603133",
+            "SECURITY_NAME": "碳元科技",
+            "SSEDATE": "2023-04-19",
+            "TITLE": "碳元科技股份有限公司关于公司股票可能被实施退市风险警示的提示性公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-19/603133_20230419_4D3P.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248379527301102",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600543",
+            "SECURITY_NAME": "莫高股份",
+            "SSEDATE": "2023-04-18",
+            "TITLE": "莫高股份关于公司股票可能被实施退市风险警示的第三次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-18/600543_20230418_FZ80.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248318443333067",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600654",
+            "SECURITY_NAME": "*ST中安",
+            "SSEDATE": "2023-04-15",
+            "TITLE": "关于申请撤销公司股票退市风险警示及其他风险警示的公告 ",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-15/600654_20230415_DRON.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248318443333067",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "600654",
+            "SECURITY_NAME": "*ST中安",
+            "SSEDATE": "2023-04-15",
+            "TITLE": "独立董事关于公司申请撤销退市风险警示及其他风险警示的专项意见",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-15/600654_20230415_29KL.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248318443333067",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "600654",
+            "SECURITY_NAME": "*ST中安",
+            "SSEDATE": "2023-04-15",
+            "TITLE": "与持续经营重大不确定性段落无保留意见涉及事项影响已消除的审核报告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-15/600654_20230415_ES7Y.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248318443320715",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603117",
+            "SECURITY_NAME": "ST万林",
+            "SSEDATE": "2023-04-15",
+            "TITLE": "江苏万林现代物流股份有限公司关于股票交易被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-15/603117_20230415_GVYN.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448318449230148",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600290",
+            "SECURITY_NAME": "ST华仪",
+            "SSEDATE": "2023-04-14",
+            "TITLE": "ST华仪关于公司股票可能被实施退市风险警示的第三次提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-14/600290_20230414_XWS3.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248257358263650",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600241",
+            "SECURITY_NAME": "ST时万",
+            "SSEDATE": "2023-04-10",
+            "TITLE": "辽宁时代万恒股份有限公司关于公司股票申请撤销其他风险警示的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-10/600241_20230410_OG7W.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248257358263650",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "600241",
+            "SECURITY_NAME": "ST时万",
+            "SSEDATE": "2023-04-10",
+            "TITLE": "辽宁时代万恒股份有限公司独立董事关于公司股票申请撤销其他风险警示的独立意见",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-10/600241_20230410_2HAR.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248257358263650",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "600241",
+            "SECURITY_NAME": "ST时万",
+            "SSEDATE": "2023-04-10",
+            "TITLE": "众环专字（2023）3200001号-辽宁时代万恒股份有限公司-非经营性资金占用期后清偿情况专项审核报告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-10/600241_20230410_JKO6.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248257358186589",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600122",
+            "SECURITY_NAME": "ST宏图",
+            "SSEDATE": "2023-04-08",
+            "TITLE": "关于公司股票可能被实施退市风险警示的第三次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-08/600122_20230408_6H64.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448257363920325",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600388",
+            "SECURITY_NAME": "ST龙净",
+            "SSEDATE": "2023-04-05",
+            "TITLE": "关于申请撤销其他风险警示的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-05/600388_20230405_YG4F.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448257363920325",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "600388",
+            "SECURITY_NAME": "ST龙净",
+            "SSEDATE": "2023-04-05",
+            "TITLE": "独立董事关于公司股票申请撤销其他风险警示的专项意见",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-05/600388_20230405_M69O.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "其他重大事项",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448257364031000",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600466",
+            "SECURITY_NAME": "蓝光发展",
+            "SSEDATE": "2023-04-05",
+            "TITLE": "蓝光发展关于公司股票可能被实施退市风险警示的第二次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-05/600466_20230405_3VB1.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "其他重大事项",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448196280182821",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600289",
+            "SECURITY_NAME": "ST信通",
+            "SSEDATE": "2023-04-01",
+            "TITLE": "亿阳信通关于公司股票被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-01/600289_20230401_451W.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448196280177852",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600303",
+            "SECURITY_NAME": "ST 曙光",
+            "SSEDATE": "2023-04-01",
+            "TITLE": "ST曙光关于股票交易被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-01/600303_20230401_UWD2.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248196274118714",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600306",
+            "SECURITY_NAME": "*ST商城",
+            "SSEDATE": "2023-04-01",
+            "TITLE": "沈阳商业城股份有限公司关于公司股票被叠加实施其他风险警示相关事项进展情况的提示性公告（二）",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-01/600306_20230401_UMTB.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "其他重大事项",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248196274052741",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600647",
+            "SECURITY_NAME": "同达创业",
+            "SSEDATE": "2023-04-01",
+            "TITLE": "同达创业关于公司股票可能被实施退市风险警示的第三次提示性公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-01/600647_20230401_2I9P.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248196274030944",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603030",
+            "SECURITY_NAME": "全筑股份",
+            "SSEDATE": "2023-04-01",
+            "TITLE": "关于公司股票可能被实施退市风险警示的提示性公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-01/603030_20230401_Y1BU.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 83
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440614282507",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600077",
+          "SECURITY_NAME": "宋都股份",
+          "SSEDATE": "2023-04-29",
+          "TITLE": "宋都基业投资股份有限公司（600077）关于实施退市风险警示叠加其他风险警示暨停牌的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600077_20230429_PNOI.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448440620635957",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600112",
+          "SECURITY_NAME": "ST天成",
+          "SSEDATE": "2023-04-29",
+          "TITLE": "关于公司股票触及其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600112_20230429_IS1B.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448440620572052",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600117",
+          "SECURITY_NAME": "西宁特钢",
+          "SSEDATE": "2023-04-29",
+          "TITLE": "西宁特殊钢股份有限公司关于公司股票被实施退市风险警示叠加其他风险警示暨临时停牌的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600117_20230429_S6LO.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448440620805537",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600122",
+          "SECURITY_NAME": "*ST宏图",
+          "SSEDATE": "2023-04-29",
+          "TITLE": "关于公司股票被叠加实施退市风险警示和其他风险警示的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600122_20230429_DASY.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440614460714",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600182",
+          "SECURITY_NAME": "S*ST佳通",
+          "SSEDATE": "2023-04-29",
+          "TITLE": "佳通轮胎股份有限公司关于申请撤销公司股票退市风险警示及其他风险警示的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600182_20230429_LSDU.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440614460714",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "600182",
+          "SECURITY_NAME": "S*ST佳通",
+          "SSEDATE": "2023-04-29",
+          "TITLE": "佳通轮胎股份有限公司独立董事关于申请撤销公司股票退市风险警示及其他风险警示的专项意见",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600182_20230429_VOSB.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448440621183170",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600242",
+          "SECURITY_NAME": "*ST中昌",
+          "SSEDATE": "2023-04-29",
+          "TITLE": "中昌大数据股份有限公司关于公司股票实施退市风险警示暨临时停牌的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600242_20230429_08ZL.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "其他重大事项",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440614796116",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600289",
+          "SECURITY_NAME": "ST信通",
+          "SSEDATE": "2023-04-29",
+          "TITLE": "亿阳信通关于公司股票被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600289_20230429_I68S.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448440620637523",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600303",
+          "SECURITY_NAME": "ST 曙光",
+          "SSEDATE": "2023-04-29",
+          "TITLE": "ST曙光关于公司股票被继续实施其他风险警示的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600303_20230429_CSYP.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440614492850",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600306",
+          "SECURITY_NAME": "*ST商城",
+          "SSEDATE": "2023-04-29",
+          "TITLE": "沈阳商业城股份有限公司关于公司股票被叠加实施其他风险警示相关事项进展情况的提示性公告（三）",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600306_20230429_YC57.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440614328908",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600365",
+          "SECURITY_NAME": "ST通葡",
+          "SSEDATE": "2023-04-29",
+          "TITLE": "通化葡萄酒股份有限公司关于公司股票继续实施其他风险警示的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600365_20230429_CPLV.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440615021207",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600387",
+          "SECURITY_NAME": "海越能源",
+          "SSEDATE": "2023-04-29",
+          "TITLE": "海越能源关于股票交易实施其他风险警示暨公司股票停牌的提示性公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600387_20230429_FFDS.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440614365812",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600393",
+          "SECURITY_NAME": "粤泰股份",
+          "SSEDATE": "2023-04-29",
+          "TITLE": "广州粤泰集团股份有限公司关于实施其他风险警示的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600393_20230429_HN8D.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440614545730",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600518",
+          "SECURITY_NAME": "ST康美",
+          "SSEDATE": "2023-04-29",
+          "TITLE": "康美药业关于公司股票申请撤销其他风险警示的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600518_20230429_ZXYC.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440614545730",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "600518",
+          "SECURITY_NAME": "ST康美",
+          "SSEDATE": "2023-04-29",
+          "TITLE": "康美药业独立董事关于公司股票申请撤销其他风险警示的独立意见",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600518_20230429_780R.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448440620744779",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600599",
+          "SECURITY_NAME": "ST熊猫",
+          "SSEDATE": "2023-04-29",
+          "TITLE": "ST熊猫关于公司股票继续实施其他风险警示的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600599_20230429_E2J5.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448440620367434",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600601",
+          "SECURITY_NAME": "*ST方科",
+          "SSEDATE": "2023-04-29",
+          "TITLE": "方正科技集团股份有限公司关于申请撤销公司股票退市风险警示及其他风险警示的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600601_20230429_L5TH.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440614430035",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600647",
+          "SECURITY_NAME": "同达创业",
+          "SSEDATE": "2023-04-29",
+          "TITLE": "同达创业关于公司股票实施退市风险警示暨停牌的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600647_20230429_77RE.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440613893277",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600666",
+          "SECURITY_NAME": "*ST瑞德",
+          "SSEDATE": "2023-04-29",
+          "TITLE": "*ST瑞德关于申请撤销公司股票退市风险警示并继续实施其他风险警示的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600666_20230429_Q7Q0.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440613893277",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "600666",
+          "SECURITY_NAME": "*ST瑞德",
+          "SSEDATE": "2023-04-29",
+          "TITLE": "黑龙江华谦律师事务所关于奥瑞德光电股份有限公司违规担保事项之法律意见书",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600666_20230429_HI9N.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "其他",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448440621187189",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600666",
+          "SECURITY_NAME": "*ST瑞德",
+          "SSEDATE": "2023-04-29",
+          "TITLE": "*ST瑞德独立董事关于申请撤销公司股票其他风险警示的专项意见",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600666_20230429_GVUP.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448440620922447",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600759",
+          "SECURITY_NAME": "ST洲际",
+          "SSEDATE": "2023-04-29",
+          "TITLE": "洲际油气股份有限公司关于公司股票继续实施其他风险警示的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600759_20230429_UIV4.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440614948877",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600766",
+          "SECURITY_NAME": "园城黄金",
+          "SSEDATE": "2023-04-29",
+          "TITLE": "烟台园城黄金股份有限公司关于实施退市风险警示暨临时停牌的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600766_20230429_ZYJ6.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440615038757",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600823",
+          "SECURITY_NAME": "世茂股份",
+          "SSEDATE": "2023-04-29",
+          "TITLE": "世茂股份关于实施其他风险警示的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600823_20230429_B40O.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440614417505",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600898",
+          "SECURITY_NAME": "国美通讯",
+          "SSEDATE": "2023-04-29",
+          "TITLE": "国美通讯设备股份有限公司关于公司股票实施其他风险警示暨停牌的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/600898_20230429_DJE2.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440615010473",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "601258",
+          "SECURITY_NAME": "庞大集团",
+          "SSEDATE": "2023-04-29",
+          "TITLE": " 关于公司股票实施退市风险警示暨股票停牌的提示性公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/601258_20230429_KZL0.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440614424791",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603007",
+          "SECURITY_NAME": "ST花王",
+          "SSEDATE": "2023-04-29",
+          "TITLE": "关于公司股票继续实施其他风险警示的公告 ",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/603007_20230429_GLOU.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448440620958356",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603030",
+          "SECURITY_NAME": "全筑股份",
+          "SSEDATE": "2023-04-29",
+          "TITLE": "关于公司股票实施退市风险警示叠加其他风险警示暨停牌的公告.docx",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/603030_20230429_VE33.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440614349018",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603557",
+          "SECURITY_NAME": "ST起步",
+          "SSEDATE": "2023-04-29",
+          "TITLE": "ST起步：关于股票交易被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/603557_20230429_IM3B.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440614156150",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600070",
+          "SECURITY_NAME": "浙江富润",
+          "SSEDATE": "2023-04-28",
+          "TITLE": "浙江富润关于公司股票实施其他风险警示暨停牌的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-28/600070_20230428_XH1A.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "其他",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440614069012",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600239",
+          "SECURITY_NAME": "ST云城",
+          "SSEDATE": "2023-04-28",
+          "TITLE": "云南城投第九届董事会独立董事关于公司股票申请撤销其他风险警示的专项意见",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-28/600239_20230428_2EAP.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440614033687",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600265",
+          "SECURITY_NAME": "ST景谷",
+          "SSEDATE": "2023-04-28",
+          "TITLE": "关于公司股票继续实施其他风险警示的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-28/600265_20230428_ICW7.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440613967351",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600289",
+          "SECURITY_NAME": "ST信通",
+          "SSEDATE": "2023-04-28",
+          "TITLE": "亿阳信通关于公司股票交易继续被实施其他风险警示的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-28/600289_20230428_Y9RQ.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440613641540",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600290",
+          "SECURITY_NAME": "ST华仪",
+          "SSEDATE": "2023-04-28",
+          "TITLE": "ST华仪关于实施退市风险警示及继续被实施其他风险警示暨停牌的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-28/600290_20230428_QQTY.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440613860181",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600462",
+          "SECURITY_NAME": "ST九有",
+          "SSEDATE": "2023-04-28",
+          "TITLE": "湖北九有投资股份有限公司关于公司股票继续被实施其他风险警示的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-28/600462_20230428_YEDV.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448440620017870",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600466",
+          "SECURITY_NAME": "蓝光发展",
+          "SSEDATE": "2023-04-28",
+          "TITLE": "蓝光发展关于公司股票被实施退市风险警示及其他风险警示暨停牌的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-28/600466_20230428_CP1N.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448440620233887",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600543",
+          "SECURITY_NAME": "莫高股份",
+          "SSEDATE": "2023-04-28",
+          "TITLE": "莫高股份关于公司股票被实施退市风险警示暨停牌的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-28/600543_20230428_TL0Y.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440613918614",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600589",
+          "SECURITY_NAME": "*ST榕泰",
+          "SSEDATE": "2023-04-28",
+          "TITLE": "关于股票交易被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-28/600589_20230428_BYWT.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448440620018896",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600766",
+          "SECURITY_NAME": "园城黄金",
+          "SSEDATE": "2023-04-28",
+          "TITLE": "烟台园城黄金股份有限公司关于公司股票可能被实施退市风险警示的第三次提示性公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-28/600766_20230428_SXXH.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448440620325460",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600816",
+          "SECURITY_NAME": "ST安信",
+          "SSEDATE": "2023-04-28",
+          "TITLE": "关于申请撤销公司股票其他风险警示的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-28/600816_20230428_YHZT.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448440620325460",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "600816",
+          "SECURITY_NAME": "ST安信",
+          "SSEDATE": "2023-04-28",
+          "TITLE": "独立董事关于申请撤销公司股票其他风险警示的独立意见",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-28/600816_20230428_V5Z4.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448440620282991",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603559",
+          "SECURITY_NAME": "中通国脉",
+          "SSEDATE": "2023-04-28",
+          "TITLE": "中通国脉通信股份有限公司股票交易实施其他风险警示暨公司股票停牌的提示性公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-28/603559_20230428_ZMCN.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440613738773",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603880",
+          "SECURITY_NAME": "南卫股份",
+          "SSEDATE": "2023-04-28",
+          "TITLE": "南卫股份关于股票实施其他风险警示暨公司股票停牌的提示性公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-28/603880_20230428_KVG3.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "应当披露的交易",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440613306803",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600077",
+          "SECURITY_NAME": "宋都股份",
+          "SSEDATE": "2023-04-27",
+          "TITLE": "宋都基业投资股份有限公司（600077）关于公司股票可能被实施退市风险警示的第三次风险提示性公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-27/600077_20230427_K311.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "规范运作",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448440619555186",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600078",
+          "SECURITY_NAME": "ST澄星",
+          "SSEDATE": "2023-04-27",
+          "TITLE": "江苏澄星磷化工股份有限公司关于延期回复上海证券交易所关于公司2022年年度报告及公司股票申请撤销其他风险警示事项的信息披露监管问询函的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-27/600078_20230427_XAGO.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448440619271571",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600136",
+          "SECURITY_NAME": "ST明诚",
+          "SSEDATE": "2023-04-27",
+          "TITLE": "武汉当代明诚文化体育集团股份有限公司关于公司股票被实施退市风险警示及继续被实施其他风险警示暨公司股票停牌的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-27/600136_20230427_7Z39.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440613218683",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600382",
+          "SECURITY_NAME": "ST广珠",
+          "SSEDATE": "2023-04-27",
+          "TITLE": "广东明珠集团股份有限公司关于申请撤销公司股票其他风险警示的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-27/600382_20230427_SR6K.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440613218683",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "600382",
+          "SECURITY_NAME": "ST广珠",
+          "SSEDATE": "2023-04-27",
+          "TITLE": "广东明珠集团股份有限公司第十届董事会独立董事关于公司股票申请撤销其他风险警示的专项意见",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-27/600382_20230427_UKI5.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448440619379615",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600726",
+          "SECURITY_NAME": "*ST华源",
+          "SSEDATE": "2023-04-27",
+          "TITLE": "关于申请撤销股票风险警示的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-27/600726_20230427_34KP.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448440619379615",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "600726",
+          "SECURITY_NAME": "*ST华源",
+          "SSEDATE": "2023-04-27",
+          "TITLE": "华电能源关于公司2021年度审计报告非标准审计意见所涉及事项影响已消除的专项说明",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-27/600726_20230427_DEAB.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448440619379615",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "600726",
+          "SECURITY_NAME": "*ST华源",
+          "SSEDATE": "2023-04-27",
+          "TITLE": "天职国际会计师事务所关于华电能源股份有限公司审计报告非标准审计意见涉及事项影响已消除的专项说明审核报告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-27/600726_20230427_ZWU5.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440613266915",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600766",
+          "SECURITY_NAME": "园城黄金",
+          "SSEDATE": "2023-04-27",
+          "TITLE": "烟台园城黄金股份有限公司关于公司股票可能被实施退市风险警示的第二次提示性公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-27/600766_20230427_QFRZ.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448440619480254",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600804",
+          "SECURITY_NAME": "ST鹏博士",
+          "SSEDATE": "2023-04-27",
+          "TITLE": "鹏博士关于股票交易被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-27/600804_20230427_BNEB.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440613282969",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603133",
+          "SECURITY_NAME": "碳元科技",
+          "SSEDATE": "2023-04-27",
+          "TITLE": "碳元科技股份有限公司关于实施退市风险警示及其他风险警示暨停牌的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-27/603133_20230427_6C58.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440613424989",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603555",
+          "SECURITY_NAME": "贵人鸟",
+          "SSEDATE": "2023-04-27",
+          "TITLE": "贵人鸟股份有限公司关于公司股票实施其他风险警示暨临时停牌的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-27/603555_20230427_6XNH.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448440618791509",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600290",
+          "SECURITY_NAME": "ST华仪",
+          "SSEDATE": "2023-04-26",
+          "TITLE": "ST华仪关于公司股票可能被实施退市风险警示的第四次提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-26/600290_20230426_EDZX.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440612511286",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600589",
+          "SECURITY_NAME": "ST榕泰",
+          "SSEDATE": "2023-04-26",
+          "TITLE": "关于公司股票被实施退市风险警示暨停牌的公告 ",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-26/600589_20230426_5FUT.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448440618815539",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600608",
+          "SECURITY_NAME": "ST沪科",
+          "SSEDATE": "2023-04-26",
+          "TITLE": "ST沪科关于公司股票继续实施其他风险警示的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-26/600608_20230426_9V20.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448440618727674",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600671",
+          "SECURITY_NAME": "ST目药",
+          "SSEDATE": "2023-04-26",
+          "TITLE": "杭州天目山药业股份有限公司关于公司股票被实施退市风险警示及继续被实施其他风险警示暨停牌的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-26/600671_20230426_V2Q9.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440612899391",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600766",
+          "SECURITY_NAME": "园城黄金",
+          "SSEDATE": "2023-04-26",
+          "TITLE": "烟台园城黄金股份有限公司关于公司股票可能被实施退市风险警示的第一次提示性公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-26/600766_20230426_B4WS.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448440618734991",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603001",
+          "SECURITY_NAME": "奥康国际",
+          "SSEDATE": "2023-04-26",
+          "TITLE": "奥康国际关于公司股票实施其他风险警示暨临时停牌的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-26/603001_20230426_H24Y.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "应当披露的交易",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448440618507366",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600077",
+          "SECURITY_NAME": "宋都股份",
+          "SSEDATE": "2023-04-25",
+          "TITLE": "宋都基业投资股份有限公司（600077）关于公司股票可能被实施退市风险警示的第二次风险提示性公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-25/600077_20230425_J712.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440612250553",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600117",
+          "SECURITY_NAME": "西宁特钢",
+          "SSEDATE": "2023-04-25",
+          "TITLE": "西宁特殊钢股份有限公司股票可能被实施退市风险警示的第三次提示性公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-25/600117_20230425_CJT1.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440612053549",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600239",
+          "SECURITY_NAME": "ST云城",
+          "SSEDATE": "2023-04-25",
+          "TITLE": "云南城投置业股份有限公司关于申请撤销公司其他风险警示的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-25/600239_20230425_5QQ9.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440612352298",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600671",
+          "SECURITY_NAME": "ST目药",
+          "SSEDATE": "2023-04-25",
+          "TITLE": "杭州天目山药业股份有限公司关于公司股票可能被实施退市风险警示的第四次风险提示性公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-25/600671_20230425_WUGR.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "应当披露的交易",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448379534780023",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600077",
+          "SECURITY_NAME": "宋都股份",
+          "SSEDATE": "2023-04-22",
+          "TITLE": "宋都基业投资股份有限公司（600077）关于公司股票可能被实施退市风险警示的风险提示性公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-22/600077_20230422_5PNT.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248379528447499",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600117",
+          "SECURITY_NAME": "西宁特钢",
+          "SSEDATE": "2023-04-22",
+          "TITLE": "西宁特殊钢股份有限公司股票可能被实施退市风险警示的第二次提示性公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-22/600117_20230422_W55L.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248379528479838",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600671",
+          "SECURITY_NAME": "ST目药",
+          "SSEDATE": "2023-04-22",
+          "TITLE": "杭州天目山药业股份有限公司关于公司股票可能被实施退市风险警示的第三次风险提示性公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-22/600671_20230422_2NNR.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448379534758281",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603133",
+          "SECURITY_NAME": "碳元科技",
+          "SSEDATE": "2023-04-22",
+          "TITLE": "碳元科技股份有限公司关于公司股票可能被实施退市风险警示的第三次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-22/603133_20230422_0RVQ.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248379527971190",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600396",
+          "SECURITY_NAME": "金山股份",
+          "SSEDATE": "2023-04-21",
+          "TITLE": "金山股份关于实施退市风险警示的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-21/600396_20230421_WWQL.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248379528142268",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600671",
+          "SECURITY_NAME": "ST目药",
+          "SSEDATE": "2023-04-21",
+          "TITLE": "杭州天目山药业股份有限公司关于公司股票可能被实施退市风险警示的第二次风险提示性公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-21/600671_20230421_NKE9.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448379533935813",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600568",
+          "SECURITY_NAME": "ST中珠",
+          "SSEDATE": "2023-04-20",
+          "TITLE": "中珠医疗控股股份有限公司关于公司股票继续实施其他风险警示的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-20/600568_20230420_AHW8.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248379527703929",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600671",
+          "SECURITY_NAME": "ST目药",
+          "SSEDATE": "2023-04-20",
+          "TITLE": "杭州天目山药业股份有公司关于公司股票可能被实施退市风险警示的风险提示性公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-20/600671_20230420_JI4S.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448379534023380",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603133",
+          "SECURITY_NAME": "碳元科技",
+          "SSEDATE": "2023-04-20",
+          "TITLE": "碳元科技股份有限公司关于公司股票可能被实施退市风险警示的第二次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-20/603133_20230420_WJG2.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248379527610981",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600122",
+          "SECURITY_NAME": "ST宏图",
+          "SSEDATE": "2023-04-19",
+          "TITLE": "关于公司股票实施退市风险警示暨停牌的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-19/600122_20230419_MX1N.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "规范运作",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448379533884461",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600122",
+          "SECURITY_NAME": "ST宏图",
+          "SSEDATE": "2023-04-19",
+          "TITLE": "关于收到上海证券交易所《关于ST宏图触及重大违法退市风险警示情形相关事项的监管工作函》的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-19/600122_20230419_JQCB.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248379527559767",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603133",
+          "SECURITY_NAME": "碳元科技",
+          "SSEDATE": "2023-04-19",
+          "TITLE": "碳元科技股份有限公司关于公司股票可能被实施退市风险警示的提示性公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-19/603133_20230419_4D3P.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248379527301102",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600543",
+          "SECURITY_NAME": "莫高股份",
+          "SSEDATE": "2023-04-18",
+          "TITLE": "莫高股份关于公司股票可能被实施退市风险警示的第三次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-18/600543_20230418_FZ80.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248318443333067",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600654",
+          "SECURITY_NAME": "*ST中安",
+          "SSEDATE": "2023-04-15",
+          "TITLE": "关于申请撤销公司股票退市风险警示及其他风险警示的公告 ",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-15/600654_20230415_DRON.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248318443333067",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "600654",
+          "SECURITY_NAME": "*ST中安",
+          "SSEDATE": "2023-04-15",
+          "TITLE": "独立董事关于公司申请撤销退市风险警示及其他风险警示的专项意见",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-15/600654_20230415_29KL.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248318443333067",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "600654",
+          "SECURITY_NAME": "*ST中安",
+          "SSEDATE": "2023-04-15",
+          "TITLE": "与持续经营重大不确定性段落无保留意见涉及事项影响已消除的审核报告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-15/600654_20230415_ES7Y.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248318443320715",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603117",
+          "SECURITY_NAME": "ST万林",
+          "SSEDATE": "2023-04-15",
+          "TITLE": "江苏万林现代物流股份有限公司关于股票交易被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-15/603117_20230415_GVYN.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448318449230148",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600290",
+          "SECURITY_NAME": "ST华仪",
+          "SSEDATE": "2023-04-14",
+          "TITLE": "ST华仪关于公司股票可能被实施退市风险警示的第三次提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-14/600290_20230414_XWS3.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248257358263650",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600241",
+          "SECURITY_NAME": "ST时万",
+          "SSEDATE": "2023-04-10",
+          "TITLE": "辽宁时代万恒股份有限公司关于公司股票申请撤销其他风险警示的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-10/600241_20230410_OG7W.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248257358263650",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "600241",
+          "SECURITY_NAME": "ST时万",
+          "SSEDATE": "2023-04-10",
+          "TITLE": "辽宁时代万恒股份有限公司独立董事关于公司股票申请撤销其他风险警示的独立意见",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-10/600241_20230410_2HAR.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248257358263650",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "600241",
+          "SECURITY_NAME": "ST时万",
+          "SSEDATE": "2023-04-10",
+          "TITLE": "众环专字（2023）3200001号-辽宁时代万恒股份有限公司-非经营性资金占用期后清偿情况专项审核报告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-10/600241_20230410_JKO6.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248257358186589",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600122",
+          "SECURITY_NAME": "ST宏图",
+          "SSEDATE": "2023-04-08",
+          "TITLE": "关于公司股票可能被实施退市风险警示的第三次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-08/600122_20230408_6H64.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448257363920325",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600388",
+          "SECURITY_NAME": "ST龙净",
+          "SSEDATE": "2023-04-05",
+          "TITLE": "关于申请撤销其他风险警示的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-05/600388_20230405_YG4F.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448257363920325",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "600388",
+          "SECURITY_NAME": "ST龙净",
+          "SSEDATE": "2023-04-05",
+          "TITLE": "独立董事关于公司股票申请撤销其他风险警示的专项意见",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-05/600388_20230405_M69O.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "其他重大事项",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448257364031000",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600466",
+          "SECURITY_NAME": "蓝光发展",
+          "SSEDATE": "2023-04-05",
+          "TITLE": "蓝光发展关于公司股票可能被实施退市风险警示的第二次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-05/600466_20230405_3VB1.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "其他重大事项",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448196280182821",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600289",
+          "SECURITY_NAME": "ST信通",
+          "SSEDATE": "2023-04-01",
+          "TITLE": "亿阳信通关于公司股票被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-01/600289_20230401_451W.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448196280177852",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600303",
+          "SECURITY_NAME": "ST 曙光",
+          "SSEDATE": "2023-04-01",
+          "TITLE": "ST曙光关于股票交易被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-01/600303_20230401_UWD2.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248196274118714",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600306",
+          "SECURITY_NAME": "*ST商城",
+          "SSEDATE": "2023-04-01",
+          "TITLE": "沈阳商业城股份有限公司关于公司股票被叠加实施其他风险警示相关事项进展情况的提示性公告（二）",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-01/600306_20230401_UMTB.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "其他重大事项",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248196274052741",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600647",
+          "SECURITY_NAME": "同达创业",
+          "SSEDATE": "2023-04-01",
+          "TITLE": "同达创业关于公司股票可能被实施退市风险警示的第三次提示性公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-01/600647_20230401_2I9P.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248196274030944",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603030",
+          "SECURITY_NAME": "全筑股份",
+          "SSEDATE": "2023-04-01",
+          "TITLE": "关于公司股票可能被实施退市风险警示的提示性公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-01/603030_20230401_Y1BU.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "1"
+  }
+}

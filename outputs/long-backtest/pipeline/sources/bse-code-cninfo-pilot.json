@@ -1,0 +1,26 @@
+{
+  "source": "https://www.cninfo.com.cn/new/hisAnnouncement/query",
+  "parameters": {
+    "pageNum": "1",
+    "pageSize": "30",
+    "tabName": "fulltext",
+    "column": "bj",
+    "stock": "",
+    "searchkey": "证券代码",
+    "category": "",
+    "seDate": "2025-04-01~2025-10-31",
+    "sortName": "time",
+    "sortType": "asc",
+    "isHLtitle": "false"
+  },
+  "data": {
+    "classifiedAnnouncements": null,
+    "totalSecurities": 0,
+    "totalAnnouncement": 0,
+    "totalRecordNum": 0,
+    "announcements": null,
+    "categoryList": null,
+    "hasMore": false,
+    "totalpages": 0
+  }
+}

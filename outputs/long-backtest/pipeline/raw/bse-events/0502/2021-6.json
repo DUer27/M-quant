@@ -1,0 +1,296 @@
+{
+  "source": "https://www.bse.cn/tradingtipsController/tradingtipsExPage.do",
+  "parameters": {
+    "xxfcbj[]": "2",
+    "label[]": [
+      "0",
+      "2"
+    ],
+    "typecode": "0502",
+    "companycode": "",
+    "publishDate": "",
+    "startTime": "2021-01-01",
+    "endTime": "2021-12-31",
+    "page": "6",
+    "needPublishDate": "true",
+    "isInit": "0",
+    "sortfield": "publish_date",
+    "sorttype": "asc"
+  },
+  "retrievedAt": "2026-12-01T08:18:50.080647+00:00",
+  "data": [
+    [
+      {
+        "content": [
+          {
+            "comments": "N凯腾变更为凯腾精工",
+            "companycode": "871553",
+            "companyname": "凯腾精工",
+            "productType": "10",
+            "publishdate": "2021-08-09",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N同辉变更为同辉信息",
+            "companycode": "430090",
+            "companyname": "同辉信息",
+            "productType": "10",
+            "publishdate": "2021-08-10",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "832885",
+            "companyname": "星辰科技",
+            "productType": "10",
+            "publishdate": "2021-08-12",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "832566",
+            "companyname": "N梓橦宫",
+            "productType": "10",
+            "publishdate": "2021-08-13",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "梓橦宫变更为N梓橦宫",
+            "companycode": "832566",
+            "companyname": "N梓橦宫",
+            "productType": "10",
+            "publishdate": "2021-08-13",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N梓橦宫变更为梓橦宫",
+            "companycode": "832566",
+            "companyname": "梓橦宫",
+            "productType": "10",
+            "publishdate": "2021-08-16",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "871642",
+            "companyname": "N通易",
+            "productType": "10",
+            "publishdate": "2021-08-16",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "通易航天变更为N通易",
+            "companycode": "871642",
+            "companyname": "N通易",
+            "productType": "10",
+            "publishdate": "2021-08-16",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N通易变更为通易航天",
+            "companycode": "871642",
+            "companyname": "通易航天",
+            "productType": "10",
+            "publishdate": "2021-08-17",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "831039",
+            "companyname": "N国义",
+            "productType": "10",
+            "publishdate": "2021-08-18",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "国义招标变更为N国义",
+            "companycode": "831039",
+            "companyname": "N国义",
+            "productType": "10",
+            "publishdate": "2021-08-18",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N国义变更为国义招标",
+            "companycode": "831039",
+            "companyname": "国义招标",
+            "productType": "10",
+            "publishdate": "2021-08-19",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "835174",
+            "companyname": "N五新隧",
+            "productType": "10",
+            "publishdate": "2021-08-20",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "五新隧装变更为N五新隧",
+            "companycode": "835174",
+            "companyname": "N五新隧",
+            "productType": "10",
+            "publishdate": "2021-08-20",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N五新隧变更为五新隧装",
+            "companycode": "835174",
+            "companyname": "五新隧装",
+            "productType": "10",
+            "publishdate": "2021-08-23",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "839946",
+            "companyname": "华阳变速",
+            "productType": "10",
+            "publishdate": "2021-08-24",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "835305",
+            "companyname": "N云创",
+            "productType": "10",
+            "publishdate": "2021-08-26",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "云创数据变更为N云创",
+            "companycode": "835305",
+            "companyname": "N云创",
+            "productType": "10",
+            "publishdate": "2021-08-26",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N云创变更为云创数据",
+            "companycode": "835305",
+            "companyname": "云创数据",
+            "productType": "10",
+            "publishdate": "2021-08-27",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "836077",
+            "companyname": "N碳谷",
+            "productType": "10",
+            "publishdate": "2021-08-31",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          }
+        ],
+        "firstPage": false,
+        "lastPage": false,
+        "number": 6,
+        "numberOfElements": 20,
+        "size": 20,
+        "sort": null,
+        "totalElements": 227,
+        "totalPages": 12
+      }
+    ],
+    [
+      {
+        "typecode": "0101",
+        "num": 11,
+        "typename": "上市/挂牌"
+      },
+      {
+        "typecode": "0200",
+        "num": 37,
+        "typename": "增发上市"
+      },
+      {
+        "typecode": "0400",
+        "num": 61,
+        "typename": "除权除息"
+      },
+      {
+        "typecode": "0600",
+        "num": 5,
+        "typename": "停牌"
+      },
+      {
+        "typecode": "0700",
+        "num": 30,
+        "typename": "复牌"
+      },
+      {
+        "typecode": "1000",
+        "num": 62,
+        "typename": "简称变更"
+      },
+      {
+        "typecode": "9001",
+        "num": 21,
+        "typename": "盘中临停"
+      }
+    ],
+    "2021-01-01",
+    "2021-12-31"
+  ]
+}

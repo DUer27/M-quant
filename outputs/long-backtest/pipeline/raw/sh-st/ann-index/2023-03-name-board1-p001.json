@@ -1,0 +1,223 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2023-03-01",
+    "END_DATE": "2023-03-31",
+    "SECURITY_CODE": "",
+    "TITLE": "简称",
+    "BULLETIN_TYPE": "",
+    "stockType": "1"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T09:57:14.290989+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2023-03-31\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2023-03-01\",\"TITLE\":\"简称\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248196273434224\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603399\",\"SECURITY_NAME\":\"吉翔股份\",\"SSEDATE\":\"2023-03-30\",\"TITLE\":\"吉翔股份关于变更公司全称、证券简称并修改公司章程的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-03-30\\/603399_20230330_9WN9.pdf\"},{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248196273434224\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"603399\",\"SECURITY_NAME\":\"吉翔股份\",\"SSEDATE\":\"2023-03-30\",\"TITLE\":\"吉翔股份章程（2023年3月修订）\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-03-30\\/603399_20230330_FETL.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248074103365795\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600506\",\"SECURITY_NAME\":\"香梨股份\",\"SSEDATE\":\"2023-03-15\",\"TITLE\":\" 统一低碳科技（新疆）股份有限公司关于变更证券简称实施的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-03-15\\/600506_20230315_9M6X.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448074109590649\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600753\",\"SECURITY_NAME\":\"东方银星\",\"SSEDATE\":\"2023-03-15\",\"TITLE\":\"东方银星关于公司证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-03-15\\/600753_20230315_737M.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448074109336201\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600877\",\"SECURITY_NAME\":\"声光电科\",\"SSEDATE\":\"2023-03-14\",\"TITLE\":\"中电科芯片技术股份有限公司关于证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-03-14\\/600877_20230314_BJH0.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448013024952125\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600506\",\"SECURITY_NAME\":\"香梨股份\",\"SSEDATE\":\"2023-03-10\",\"TITLE\":\" 统一低碳科技（新疆）股份有限公司关于拟变更证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-03-10\\/600506_20230310_UXUO.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":5},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248196273434224\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603399\",\"SECURITY_NAME\":\"吉翔股份\",\"SSEDATE\":\"2023-03-30\",\"TITLE\":\"吉翔股份关于变更公司全称、证券简称并修改公司章程的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-03-30\\/603399_20230330_9WN9.pdf\"},{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248196273434224\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"603399\",\"SECURITY_NAME\":\"吉翔股份\",\"SSEDATE\":\"2023-03-30\",\"TITLE\":\"吉翔股份章程（2023年3月修订）\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-03-30\\/603399_20230330_FETL.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248074103365795\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600506\",\"SECURITY_NAME\":\"香梨股份\",\"SSEDATE\":\"2023-03-15\",\"TITLE\":\" 统一低碳科技（新疆）股份有限公司关于变更证券简称实施的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-03-15\\/600506_20230315_9M6X.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448074109590649\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600753\",\"SECURITY_NAME\":\"东方银星\",\"SSEDATE\":\"2023-03-15\",\"TITLE\":\"东方银星关于公司证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-03-15\\/600753_20230315_737M.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448074109336201\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600877\",\"SECURITY_NAME\":\"声光电科\",\"SSEDATE\":\"2023-03-14\",\"TITLE\":\"中电科芯片技术股份有限公司关于证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-03-14\\/600877_20230314_BJH0.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448013024952125\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600506\",\"SECURITY_NAME\":\"香梨股份\",\"SSEDATE\":\"2023-03-10\",\"TITLE\":\" 统一低碳科技（新疆）股份有限公司关于拟变更证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-03-10\\/600506_20230310_UXUO.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"1\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2023-03-31",
+    "SECURITY_CODE": "",
+    "START_DATE": "2023-03-01",
+    "TITLE": "简称",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248196273434224",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603399",
+            "SECURITY_NAME": "吉翔股份",
+            "SSEDATE": "2023-03-30",
+            "TITLE": "吉翔股份关于变更公司全称、证券简称并修改公司章程的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-03-30/603399_20230330_9WN9.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248196273434224",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "603399",
+            "SECURITY_NAME": "吉翔股份",
+            "SSEDATE": "2023-03-30",
+            "TITLE": "吉翔股份章程（2023年3月修订）",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-03-30/603399_20230330_FETL.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248074103365795",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600506",
+            "SECURITY_NAME": "香梨股份",
+            "SSEDATE": "2023-03-15",
+            "TITLE": " 统一低碳科技（新疆）股份有限公司关于变更证券简称实施的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-03-15/600506_20230315_9M6X.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448074109590649",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600753",
+            "SECURITY_NAME": "东方银星",
+            "SSEDATE": "2023-03-15",
+            "TITLE": "东方银星关于公司证券简称变更实施公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-03-15/600753_20230315_737M.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448074109336201",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600877",
+            "SECURITY_NAME": "声光电科",
+            "SSEDATE": "2023-03-14",
+            "TITLE": "中电科芯片技术股份有限公司关于证券简称变更实施公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-03-14/600877_20230314_BJH0.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448013024952125",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600506",
+            "SECURITY_NAME": "香梨股份",
+            "SSEDATE": "2023-03-10",
+            "TITLE": " 统一低碳科技（新疆）股份有限公司关于拟变更证券简称的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-03-10/600506_20230310_UXUO.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 5
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248196273434224",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603399",
+          "SECURITY_NAME": "吉翔股份",
+          "SSEDATE": "2023-03-30",
+          "TITLE": "吉翔股份关于变更公司全称、证券简称并修改公司章程的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-03-30/603399_20230330_9WN9.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248196273434224",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "603399",
+          "SECURITY_NAME": "吉翔股份",
+          "SSEDATE": "2023-03-30",
+          "TITLE": "吉翔股份章程（2023年3月修订）",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-03-30/603399_20230330_FETL.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248074103365795",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600506",
+          "SECURITY_NAME": "香梨股份",
+          "SSEDATE": "2023-03-15",
+          "TITLE": " 统一低碳科技（新疆）股份有限公司关于变更证券简称实施的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-03-15/600506_20230315_9M6X.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448074109590649",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600753",
+          "SECURITY_NAME": "东方银星",
+          "SSEDATE": "2023-03-15",
+          "TITLE": "东方银星关于公司证券简称变更实施公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-03-15/600753_20230315_737M.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448074109336201",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600877",
+          "SECURITY_NAME": "声光电科",
+          "SSEDATE": "2023-03-14",
+          "TITLE": "中电科芯片技术股份有限公司关于证券简称变更实施公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-03-14/600877_20230314_BJH0.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448013024952125",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600506",
+          "SECURITY_NAME": "香梨股份",
+          "SSEDATE": "2023-03-10",
+          "TITLE": " 统一低碳科技（新疆）股份有限公司关于拟变更证券简称的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-03-10/600506_20230310_UXUO.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "1"
+  }
+}

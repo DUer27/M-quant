@@ -1,0 +1,43 @@
+{
+  "url": "https://www.bse.cn/disclosureInfoController/companyAnnouncement.do",
+  "parameters": {
+    "siteId": "6",
+    "flag": "0",
+    "disclosureType[]": "5",
+    "page": "0",
+    "isNewThree": "1",
+    "xxfcbj[]": "2",
+    "needFields[]": [
+      "companyCd",
+      "xxfcbj",
+      "companyName",
+      "disclosureTitle",
+      "disclosurePostTitle",
+      "destFilePath",
+      "publishDate",
+      "fileExt"
+    ],
+    "companyCd": "920000",
+    "keyword": "证券代码",
+    "startTime": "2024-01-01",
+    "endTime": "2025-12-31"
+  },
+  "status": 200,
+  "text": "null([{\"listInfo\":{\"content\":[],\"firstPage\":true,\"lastPage\":true,\"number\":0,\"numberOfElements\":0,\"size\":20,\"sort\":null,\"totalElements\":0,\"totalPages\":0},\"status\":0}])",
+  "data": [
+    {
+      "listInfo": {
+        "content": [],
+        "firstPage": true,
+        "lastPage": true,
+        "number": 0,
+        "numberOfElements": 0,
+        "size": 20,
+        "sort": null,
+        "totalElements": 0,
+        "totalPages": 0
+      },
+      "status": 0
+    }
+  ]
+}

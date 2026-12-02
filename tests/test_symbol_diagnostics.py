@@ -18,6 +18,13 @@ from intraday_probe import collect, parse_sina_minutes, CHINA
 class DiagnosticsTests(unittest.TestCase):
     now = datetime(2026,11,25,13,32,20,tzinfo=CHINA)
 
+    def setUp(self):
+        # Recovery timing must not depend on the ignored production calendar being present in a checkout.
+        directory=tempfile.TemporaryDirectory();self.addCleanup(directory.cleanup)
+        root=Path(directory.name);calendar=root/'outputs/live-market-data/calendar.json'
+        calendar.parent.mkdir(parents=True);calendar.write_text(json.dumps({'dates':['2026-11-25']}),encoding='utf-8')
+        fixture_root=patch('intraday_probe.ROOT',root);fixture_root.start();self.addCleanup(fixture_root.stop)
+
     def raw(self, label='13:31', close='10'):
         return '=('+json.dumps([{'day':f'2026-11-25 {label}:00','open':'10','high':'11','low':'9','close':close,'volume':'100','amount':'1000'}])+');'
 

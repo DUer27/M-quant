@@ -1,0 +1,82 @@
+{
+  "checkedAt": "2026-11-29T10:01:48.901Z",
+  "runId": "ce7d903e-8ee4-4e50-93f1-6081570e9375",
+  "range": {
+    "start": "2026-11-02",
+    "end": "2026-11-27",
+    "baseDate": "2026-10-30",
+    "requestedStart": "2026-11-02",
+    "requestedEnd": "2026-11-27"
+  },
+  "observations": 20,
+  "fills": 6,
+  "metrics": {
+    "strategy_return": 0.022352949999999927,
+    "strategy_annual_return": 0.32120669724869155,
+    "excess_return": 0.0028364565702017064,
+    "benchmark_return": 0.019461292319334467,
+    "alpha": 0.4173526141892583,
+    "beta": -0.4658086861715901,
+    "sharpe": 1.5775564889468174,
+    "trade_win_rate": 0.5,
+    "profit_loss_ratio": 4.209022072212107,
+    "max_drawdown": 0.02656364790961585,
+    "sortino": 2.639889259610242,
+    "daily_excess_return": 0.0003525873491355025,
+    "excess_max_drawdown": 0.053672740402184616,
+    "excess_sharpe": 0.26654185117014406,
+    "daily_win_rate": 0.45,
+    "winning_trades": 1,
+    "losing_trades": 1,
+    "information_ratio": 0.0985189251685797,
+    "strategy_volatility": 0.1871795079682113,
+    "benchmark_volatility": 0.2019225470512627,
+    "max_drawdown_interval": {
+      "start": "2026-11-20",
+      "end": "2026-11-27",
+      "recovery": null,
+      "peakValue": 1.05025146,
+      "troughValue": 1.02235295
+    }
+  },
+  "fees": {
+    "commission": 1138,
+    "stampDuty": 912.62,
+    "transferFee": 45.43,
+    "slippageImpact": 2419,
+    "accountingFees": 2096.05
+  },
+  "finalAccount": {
+    "cash": 105557.95,
+    "marketValue": 916795,
+    "equity": 1022352.95,
+    "realizedPnl": 14768.28,
+    "unrealizedPnl": 7584.67,
+    "closedCyclePnl": 14451.51,
+    "openCyclePnl": 7901.44
+  },
+  "checks": {
+    "cashLedger": true,
+    "portfolioValuation": true,
+    "realizedAndOpenPnl": true,
+    "nonnegativeCash": true,
+    "quantitySettlement": "T+1",
+    "allSignalsBeforeFills": true
+  },
+  "browser": {
+    "exports": true,
+    "parameterChangeInvalidates": true,
+    "newExecution": true,
+    "reloadRestores": true,
+    "desktop": true,
+    "mobile": true,
+    "overflow": false,
+    "errors": []
+  },
+  "formalStrategiesStillGated": true,
+  "automatedTestsPassed": 276,
+  "crossSourceBarsMatched": 60,
+  "codeHashesVerified": true,
+  "serviceHealthy": true,
+  "allMarketDailyStillEnabled": true
+}

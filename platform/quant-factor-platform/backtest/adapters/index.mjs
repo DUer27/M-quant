@@ -1,0 +1,31 @@
+import {CORE_PRICE_ADAPTER,createCorePriceAdapter} from './core-volume-price.mjs';
+import {DATA_ACCESS_CONTRACT} from './data-access.mjs';
+const families={
+  core_volume_price_trend_v1:['market_daily','日线量价'],
+  kline_assisted_confirmation:['market_daily','日线量价'],
+  csi500_low_crowding_reversal_index_enhancement_v0:['market_daily','日线量价'],
+  csi500_low_crowding_reversal_index_enhancement_v1:['market_daily','日线量价'],
+  csi500_low_crowding_reversal_index_enhancement_v2:['market_daily','日线量价'],
+  csi500_low_crowding_reversal_index_enhancement_v2_1:['market_daily','日线量价'],
+  jq_quality_profit_liquidity_v1:['financial','财报与基本面（后续接入）'],
+  capital_follow_v0:['capital_flow','资金流'],
+  money_flow_kline_confirmation_v0:['capital_flow','资金流'],
+  market_capital_regime_position:['position_overlay','资金仓位模块'],
+  structured_reversal_csi500_v1:['intraday','历史分钟因子'],
+  huafu_emotion_weighted_kline:['sentiment','情绪与量价'],
+  akshare_index_enhancement_volume_confirmation_v0:['factor_research','日线因子研究'],
+};
+export function describeProjectAdapter(id){
+  const [family,familyLabel]=families[id]||['unclassified','待声明数据类型'];
+  const ready=id===CORE_PRICE_ADAPTER.id;
+  return {family,familyLabel,requiresFinancials:family==='unclassified'?null:family==='financial',
+    localAdapterReady:ready,stage:ready?'signal_adapter_ready':family==='financial'?'deferred_financial':'pending_strategy_rules',
+    statusLabel:ready?'信号适配已实现；交易引擎待接通':family==='financial'?'首版暂缓；财报接口已预留':'具体策略适配待完成',
+    outputs:ready?CORE_PRICE_ADAPTER.outputs:[],canRunBacktest:false};
+}
+export function createProjectStrategyAdapter(id,options){
+  if(id===CORE_PRICE_ADAPTER.id)return createCorePriceAdapter(options);
+  const description=describeProjectAdapter(id);
+  throw Object.assign(Error(description.family==='financial'?'财报型策略已保留，首版暂不创建财报策略适配器':'该策略具体适配规则尚未实现，不套用其他策略'),{code:'ADAPTER_NOT_IMPLEMENTED',status:409});
+}
+export function describeStrategyAdapterContract(execution={}){return {version:'1.1.0',scope:'market_daily_first',methods:['describe','initialize','onBar'],firstAdapter:CORE_PRICE_ADAPTER,dataAccess:DATA_ACCESS_CONTRACT,executionScope:'project_strategy_pool',executionEngineImplemented:true,marketDataProviderImplemented:true,marketDataProviderConnected:!!execution.canRun,canRunBacktest:!!execution.canRun,availableRange:execution.canRun?execution.availableRange:null};}

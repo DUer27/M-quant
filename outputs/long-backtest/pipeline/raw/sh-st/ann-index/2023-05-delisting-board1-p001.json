@@ -1,0 +1,283 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2023-05-01",
+    "END_DATE": "2023-05-31",
+    "SECURITY_CODE": "",
+    "TITLE": "退市整理",
+    "BULLETIN_TYPE": "",
+    "stockType": "1"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T09:57:31.095351+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2023-05-31\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2023-05-01\",\"TITLE\":\"退市整理\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248746036253094\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600242\",\"SECURITY_NAME\":\"*ST中昌\",\"SSEDATE\":\"2023-05-31\",\"TITLE\":\"中昌大数据股份有限公司关于公司股票进入退市整理期交易的第一次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-31\\/600242_20230531_616F.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448746042485396\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600767\",\"SECURITY_NAME\":\"*ST运盛\",\"SSEDATE\":\"2023-05-31\",\"TITLE\":\"运盛医疗：关于公司股票进入退市整理期交易的第一次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-31\\/600767_20230531_F9UZ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248746036020284\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600532\",\"SECURITY_NAME\":\"*ST未来\",\"SSEDATE\":\"2023-05-30\",\"TITLE\":\"上海智汇未来医疗服务股份有限公司关于公司股票进入退市整理期交易的第一次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-30\\/600532_20230530_YY71.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他重大事项\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248746036093865\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600781\",\"SECURITY_NAME\":\"*ST辅仁\",\"SSEDATE\":\"2023-05-30\",\"TITLE\":\"退市辅仁 关于公司股票进入退市整理期交易的第一次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-30\\/600781_20230530_8N6Z.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248684951456473\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600242\",\"SECURITY_NAME\":\"*ST中昌\",\"SSEDATE\":\"2023-05-24\",\"TITLE\":\"中昌大数据股份有限公司关于公司股票进入退市整理期交易的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-24\\/600242_20230524_OIDR.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448684957577987\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600767\",\"SECURITY_NAME\":\"*ST运盛\",\"SSEDATE\":\"2023-05-24\",\"TITLE\":\"运盛医疗：关于公司股票进入退市整理期交易的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-24\\/600767_20230524_PSF7.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448684957416135\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600532\",\"SECURITY_NAME\":\"*ST未来\",\"SSEDATE\":\"2023-05-23\",\"TITLE\":\"上海智汇未来医疗服务股份有限公司关于关于公司股票进入退市整理期交易的公告 \",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-23\\/600532_20230523_X1BT.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448684957425205\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600781\",\"SECURITY_NAME\":\"*ST辅仁\",\"SSEDATE\":\"2023-05-23\",\"TITLE\":\"*ST辅仁 关于公司股票进入退市整理期交易的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-23\\/600781_20230523_J1JT.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":8},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248746036253094\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600242\",\"SECURITY_NAME\":\"*ST中昌\",\"SSEDATE\":\"2023-05-31\",\"TITLE\":\"中昌大数据股份有限公司关于公司股票进入退市整理期交易的第一次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-31\\/600242_20230531_616F.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448746042485396\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600767\",\"SECURITY_NAME\":\"*ST运盛\",\"SSEDATE\":\"2023-05-31\",\"TITLE\":\"运盛医疗：关于公司股票进入退市整理期交易的第一次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-31\\/600767_20230531_F9UZ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248746036020284\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600532\",\"SECURITY_NAME\":\"*ST未来\",\"SSEDATE\":\"2023-05-30\",\"TITLE\":\"上海智汇未来医疗服务股份有限公司关于公司股票进入退市整理期交易的第一次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-30\\/600532_20230530_YY71.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他重大事项\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248746036093865\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600781\",\"SECURITY_NAME\":\"*ST辅仁\",\"SSEDATE\":\"2023-05-30\",\"TITLE\":\"退市辅仁 关于公司股票进入退市整理期交易的第一次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-30\\/600781_20230530_8N6Z.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248684951456473\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600242\",\"SECURITY_NAME\":\"*ST中昌\",\"SSEDATE\":\"2023-05-24\",\"TITLE\":\"中昌大数据股份有限公司关于公司股票进入退市整理期交易的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-24\\/600242_20230524_OIDR.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448684957577987\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600767\",\"SECURITY_NAME\":\"*ST运盛\",\"SSEDATE\":\"2023-05-24\",\"TITLE\":\"运盛医疗：关于公司股票进入退市整理期交易的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-24\\/600767_20230524_PSF7.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448684957416135\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600532\",\"SECURITY_NAME\":\"*ST未来\",\"SSEDATE\":\"2023-05-23\",\"TITLE\":\"上海智汇未来医疗服务股份有限公司关于关于公司股票进入退市整理期交易的公告 \",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-23\\/600532_20230523_X1BT.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448684957425205\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600781\",\"SECURITY_NAME\":\"*ST辅仁\",\"SSEDATE\":\"2023-05-23\",\"TITLE\":\"*ST辅仁 关于公司股票进入退市整理期交易的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-05-23\\/600781_20230523_J1JT.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"1\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2023-05-31",
+    "SECURITY_CODE": "",
+    "START_DATE": "2023-05-01",
+    "TITLE": "退市整理",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248746036253094",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600242",
+            "SECURITY_NAME": "*ST中昌",
+            "SSEDATE": "2023-05-31",
+            "TITLE": "中昌大数据股份有限公司关于公司股票进入退市整理期交易的第一次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-31/600242_20230531_616F.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448746042485396",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600767",
+            "SECURITY_NAME": "*ST运盛",
+            "SSEDATE": "2023-05-31",
+            "TITLE": "运盛医疗：关于公司股票进入退市整理期交易的第一次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-31/600767_20230531_F9UZ.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248746036020284",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600532",
+            "SECURITY_NAME": "*ST未来",
+            "SSEDATE": "2023-05-30",
+            "TITLE": "上海智汇未来医疗服务股份有限公司关于公司股票进入退市整理期交易的第一次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-30/600532_20230530_YY71.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "其他重大事项",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248746036093865",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600781",
+            "SECURITY_NAME": "*ST辅仁",
+            "SSEDATE": "2023-05-30",
+            "TITLE": "退市辅仁 关于公司股票进入退市整理期交易的第一次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-30/600781_20230530_8N6Z.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248684951456473",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600242",
+            "SECURITY_NAME": "*ST中昌",
+            "SSEDATE": "2023-05-24",
+            "TITLE": "中昌大数据股份有限公司关于公司股票进入退市整理期交易的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-24/600242_20230524_OIDR.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448684957577987",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600767",
+            "SECURITY_NAME": "*ST运盛",
+            "SSEDATE": "2023-05-24",
+            "TITLE": "运盛医疗：关于公司股票进入退市整理期交易的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-24/600767_20230524_PSF7.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448684957416135",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600532",
+            "SECURITY_NAME": "*ST未来",
+            "SSEDATE": "2023-05-23",
+            "TITLE": "上海智汇未来医疗服务股份有限公司关于关于公司股票进入退市整理期交易的公告 ",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-23/600532_20230523_X1BT.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448684957425205",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600781",
+            "SECURITY_NAME": "*ST辅仁",
+            "SSEDATE": "2023-05-23",
+            "TITLE": "*ST辅仁 关于公司股票进入退市整理期交易的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-23/600781_20230523_J1JT.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 8
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248746036253094",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600242",
+          "SECURITY_NAME": "*ST中昌",
+          "SSEDATE": "2023-05-31",
+          "TITLE": "中昌大数据股份有限公司关于公司股票进入退市整理期交易的第一次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-31/600242_20230531_616F.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448746042485396",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600767",
+          "SECURITY_NAME": "*ST运盛",
+          "SSEDATE": "2023-05-31",
+          "TITLE": "运盛医疗：关于公司股票进入退市整理期交易的第一次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-31/600767_20230531_F9UZ.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248746036020284",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600532",
+          "SECURITY_NAME": "*ST未来",
+          "SSEDATE": "2023-05-30",
+          "TITLE": "上海智汇未来医疗服务股份有限公司关于公司股票进入退市整理期交易的第一次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-30/600532_20230530_YY71.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "其他重大事项",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248746036093865",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600781",
+          "SECURITY_NAME": "*ST辅仁",
+          "SSEDATE": "2023-05-30",
+          "TITLE": "退市辅仁 关于公司股票进入退市整理期交易的第一次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-30/600781_20230530_8N6Z.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248684951456473",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600242",
+          "SECURITY_NAME": "*ST中昌",
+          "SSEDATE": "2023-05-24",
+          "TITLE": "中昌大数据股份有限公司关于公司股票进入退市整理期交易的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-24/600242_20230524_OIDR.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448684957577987",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600767",
+          "SECURITY_NAME": "*ST运盛",
+          "SSEDATE": "2023-05-24",
+          "TITLE": "运盛医疗：关于公司股票进入退市整理期交易的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-24/600767_20230524_PSF7.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448684957416135",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600532",
+          "SECURITY_NAME": "*ST未来",
+          "SSEDATE": "2023-05-23",
+          "TITLE": "上海智汇未来医疗服务股份有限公司关于关于公司股票进入退市整理期交易的公告 ",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-23/600532_20230523_X1BT.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448684957425205",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600781",
+          "SECURITY_NAME": "*ST辅仁",
+          "SSEDATE": "2023-05-23",
+          "TITLE": "*ST辅仁 关于公司股票进入退市整理期交易的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-05-23/600781_20230523_J1JT.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "1"
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2023-11-01",
+    "END_DATE": "2023-11-30",
+    "SECURITY_CODE": "",
+    "TITLE": "简称",
+    "BULLETIN_TYPE": "",
+    "stockType": "2"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T09:58:13.105787+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2023-11-30\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2023-11-01\",\"TITLE\":\"简称\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8450212077521179\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688469\",\"SECURITY_NAME\":\"中芯集成\",\"SSEDATE\":\"2023-11-14\",\"TITLE\":\"绍兴中芯集成电路制造股份有限公司关于变更公司名称、证券简称并修订《公司章程》及授权办理工商变更登记的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-11-14\\/688469_20231114_SNF7.pdf\"},{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8450212077521179\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"688469\",\"SECURITY_NAME\":\"中芯集成\",\"SSEDATE\":\"2023-11-14\",\"TITLE\":\"芯联集成电路制造股份有限公司章程\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-11-14\\/688469_20231114_JB9U.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8250150986964113\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688529\",\"SECURITY_NAME\":\"豪森股份\",\"SSEDATE\":\"2023-11-11\",\"TITLE\":\"豪森股份关于拟变更公司名称、证券简称、注册资本、修订《公司章程》并办理工商登记的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-11-11\\/688529_20231111_RAEK.pdf\"},{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8250150986964113\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"688529\",\"SECURITY_NAME\":\"豪森股份\",\"SSEDATE\":\"2023-11-11\",\"TITLE\":\"大连豪森智能制造股份有限公司章程（修订版）\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-11-11\\/688529_20231111_SOV8.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8450089908152217\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688188\",\"SECURITY_NAME\":\"柏楚电子\",\"SSEDATE\":\"2023-11-01\",\"TITLE\":\"关于变更英文名称、英文简称、修订《公司章程》并办理工商变更登记的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-11-01\\/688188_20231101_RYI6.pdf\"},{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8450089908152217\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"688188\",\"SECURITY_NAME\":\"柏楚电子\",\"SSEDATE\":\"2023-11-01\",\"TITLE\":\"公司章程\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-11-01\\/688188_20231101_67MU.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":3},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8450212077521179\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688469\",\"SECURITY_NAME\":\"中芯集成\",\"SSEDATE\":\"2023-11-14\",\"TITLE\":\"绍兴中芯集成电路制造股份有限公司关于变更公司名称、证券简称并修订《公司章程》及授权办理工商变更登记的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-11-14\\/688469_20231114_SNF7.pdf\"},{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8450212077521179\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"688469\",\"SECURITY_NAME\":\"中芯集成\",\"SSEDATE\":\"2023-11-14\",\"TITLE\":\"芯联集成电路制造股份有限公司章程\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-11-14\\/688469_20231114_JB9U.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8250150986964113\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688529\",\"SECURITY_NAME\":\"豪森股份\",\"SSEDATE\":\"2023-11-11\",\"TITLE\":\"豪森股份关于拟变更公司名称、证券简称、注册资本、修订《公司章程》并办理工商登记的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-11-11\\/688529_20231111_RAEK.pdf\"},{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8250150986964113\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"688529\",\"SECURITY_NAME\":\"豪森股份\",\"SSEDATE\":\"2023-11-11\",\"TITLE\":\"大连豪森智能制造股份有限公司章程（修订版）\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-11-11\\/688529_20231111_SOV8.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8450089908152217\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688188\",\"SECURITY_NAME\":\"柏楚电子\",\"SSEDATE\":\"2023-11-01\",\"TITLE\":\"关于变更英文名称、英文简称、修订《公司章程》并办理工商变更登记的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-11-01\\/688188_20231101_RYI6.pdf\"},{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8450089908152217\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"688188\",\"SECURITY_NAME\":\"柏楚电子\",\"SSEDATE\":\"2023-11-01\",\"TITLE\":\"公司章程\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-11-01\\/688188_20231101_67MU.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"2\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2023-11-30",
+    "SECURITY_CODE": "",
+    "START_DATE": "2023-11-01",
+    "TITLE": "简称",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "董事会和监事会",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8450212077521179",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688469",
+            "SECURITY_NAME": "中芯集成",
+            "SSEDATE": "2023-11-14",
+            "TITLE": "绍兴中芯集成电路制造股份有限公司关于变更公司名称、证券简称并修订《公司章程》及授权办理工商变更登记的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-11-14/688469_20231114_SNF7.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "董事会和监事会",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8450212077521179",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "688469",
+            "SECURITY_NAME": "中芯集成",
+            "SSEDATE": "2023-11-14",
+            "TITLE": "芯联集成电路制造股份有限公司章程",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-11-14/688469_20231114_JB9U.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8250150986964113",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688529",
+            "SECURITY_NAME": "豪森股份",
+            "SSEDATE": "2023-11-11",
+            "TITLE": "豪森股份关于拟变更公司名称、证券简称、注册资本、修订《公司章程》并办理工商登记的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-11-11/688529_20231111_RAEK.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8250150986964113",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "688529",
+            "SECURITY_NAME": "豪森股份",
+            "SSEDATE": "2023-11-11",
+            "TITLE": "大连豪森智能制造股份有限公司章程（修订版）",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-11-11/688529_20231111_SOV8.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8450089908152217",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688188",
+            "SECURITY_NAME": "柏楚电子",
+            "SSEDATE": "2023-11-01",
+            "TITLE": "关于变更英文名称、英文简称、修订《公司章程》并办理工商变更登记的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-11-01/688188_20231101_RYI6.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8450089908152217",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "688188",
+            "SECURITY_NAME": "柏楚电子",
+            "SSEDATE": "2023-11-01",
+            "TITLE": "公司章程",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-11-01/688188_20231101_67MU.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 3
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "董事会和监事会",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8450212077521179",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688469",
+          "SECURITY_NAME": "中芯集成",
+          "SSEDATE": "2023-11-14",
+          "TITLE": "绍兴中芯集成电路制造股份有限公司关于变更公司名称、证券简称并修订《公司章程》及授权办理工商变更登记的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-11-14/688469_20231114_SNF7.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "董事会和监事会",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8450212077521179",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "688469",
+          "SECURITY_NAME": "中芯集成",
+          "SSEDATE": "2023-11-14",
+          "TITLE": "芯联集成电路制造股份有限公司章程",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-11-14/688469_20231114_JB9U.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8250150986964113",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688529",
+          "SECURITY_NAME": "豪森股份",
+          "SSEDATE": "2023-11-11",
+          "TITLE": "豪森股份关于拟变更公司名称、证券简称、注册资本、修订《公司章程》并办理工商登记的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-11-11/688529_20231111_RAEK.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8250150986964113",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "688529",
+          "SECURITY_NAME": "豪森股份",
+          "SSEDATE": "2023-11-11",
+          "TITLE": "大连豪森智能制造股份有限公司章程（修订版）",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-11-11/688529_20231111_SOV8.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8450089908152217",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688188",
+          "SECURITY_NAME": "柏楚电子",
+          "SSEDATE": "2023-11-01",
+          "TITLE": "关于变更英文名称、英文简称、修订《公司章程》并办理工商变更登记的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-11-01/688188_20231101_RYI6.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8450089908152217",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "688188",
+          "SECURITY_NAME": "柏楚电子",
+          "SSEDATE": "2023-11-01",
+          "TITLE": "公司章程",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-11-01/688188_20231101_67MU.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "2"
+  }
+}

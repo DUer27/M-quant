@@ -2,6 +2,7 @@ import { mountMarketDataPanel } from './market-data.js';
 import { mountIntradayTrial } from './intraday-trial.js';
 import { mountStockLibrary } from './stock-library.js';
 import { mountSourceCatalog } from './source-catalog.js';
+import { mountHistoryData } from './history-data.js';
 
 export function mountDataCollectionCenter({ mountDaily = mountMarketDataPanel, mountIntraday = mountIntradayTrial } = {}) {
   const root = document.querySelector('#data-collection-view');
@@ -14,7 +15,8 @@ export function mountDataCollectionCenter({ mountDaily = mountMarketDataPanel, m
   const daily = mountDaily({ isVisible: () => visible() && selected === 'daily' });
   const stocks=mountStockLibrary({isVisible:()=>visible()&&selected==='stocks'});
   const sources=mountSourceCatalog({isVisible:()=>visible()&&selected==='sources'});
-  const intraday = mountIntraday({ isVisible: () => visible() && !['daily','stocks','sources'].includes(selected),
+  const history=mountHistoryData({isVisible:()=>visible()&&selected==='history'});
+  const intraday = mountIntraday({ isVisible: () => visible() && !['daily','stocks','sources','history'].includes(selected),
     isChartVisible: () => visible() && selected === 'charts', isQualityVisible:()=>visible()&&selected==='quality' });
 
   function refresh() {
@@ -22,6 +24,7 @@ export function mountDataCollectionCenter({ mountDaily = mountMarketDataPanel, m
     if (selected === 'daily') daily?.refresh();
     else if(selected==='stocks')stocks?.refresh();
     else if(selected==='sources')sources?.refresh();
+    else if(selected==='history')history?.refresh();
     else intraday?.refresh();
   }
   function select(name) {
@@ -34,7 +37,7 @@ export function mountDataCollectionCenter({ mountDaily = mountMarketDataPanel, m
       button.tabIndex = active ? 0 : -1;
     }
     for (const pane of panes) pane.hidden = pane.dataset.collectionPane !== name;
-    intradayPanel.hidden = ['daily','stocks','sources'].includes(name);
+    intradayPanel.hidden = ['daily','stocks','sources','history'].includes(name);
     refresh();
   }
   for (const [index, button] of buttons.entries()) {

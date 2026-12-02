@@ -1,0 +1,199 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2024-05-01",
+    "END_DATE": "2024-05-31",
+    "SECURITY_CODE": "",
+    "TITLE": "退市整理",
+    "BULLETIN_TYPE": "",
+    "stockType": "1"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T09:58:57.516472+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2024-05-31\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2024-05-01\",\"TITLE\":\"退市整理\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8251922445904154\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600306\",\"SECURITY_NAME\":\"*ST商城\",\"SSEDATE\":\"2024-05-29\",\"TITLE\":\"沈阳商业城股份有限公司关于公司股票进入退市整理期交易的第一次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-05-29\\/600306_20240529_90ZT.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451922452065667\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600647\",\"SECURITY_NAME\":\"*ST同达\",\"SSEDATE\":\"2024-05-29\",\"TITLE\":\"*ST同达关于公司股票进入退市整理期交易的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-05-29\\/600647_20240529_IU6Z.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451922452069859\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600766\",\"SECURITY_NAME\":\"*ST园城\",\"SSEDATE\":\"2024-05-29\",\"TITLE\":\"烟台园城黄金股份有限公司关于公司股票进入退市整理期交易的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-05-29\\/600766_20240529_9WBN.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451922452066285\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603133\",\"SECURITY_NAME\":\"*ST碳元\",\"SSEDATE\":\"2024-05-29\",\"TITLE\":\"碳元科技股份有限公司关于公司股票进入退市整理期交易的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-05-29\\/603133_20240529_4505.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451861367168167\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600306\",\"SECURITY_NAME\":\"*ST商城\",\"SSEDATE\":\"2024-05-22\",\"TITLE\":\"沈阳商业城股份有限公司关于公司股票进入退市整理期交易的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-05-22\\/600306_20240522_PMXQ.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":5},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8251922445904154\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600306\",\"SECURITY_NAME\":\"*ST商城\",\"SSEDATE\":\"2024-05-29\",\"TITLE\":\"沈阳商业城股份有限公司关于公司股票进入退市整理期交易的第一次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-05-29\\/600306_20240529_90ZT.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451922452065667\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600647\",\"SECURITY_NAME\":\"*ST同达\",\"SSEDATE\":\"2024-05-29\",\"TITLE\":\"*ST同达关于公司股票进入退市整理期交易的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-05-29\\/600647_20240529_IU6Z.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451922452069859\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600766\",\"SECURITY_NAME\":\"*ST园城\",\"SSEDATE\":\"2024-05-29\",\"TITLE\":\"烟台园城黄金股份有限公司关于公司股票进入退市整理期交易的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-05-29\\/600766_20240529_9WBN.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451922452066285\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603133\",\"SECURITY_NAME\":\"*ST碳元\",\"SSEDATE\":\"2024-05-29\",\"TITLE\":\"碳元科技股份有限公司关于公司股票进入退市整理期交易的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-05-29\\/603133_20240529_4505.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451861367168167\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600306\",\"SECURITY_NAME\":\"*ST商城\",\"SSEDATE\":\"2024-05-22\",\"TITLE\":\"沈阳商业城股份有限公司关于公司股票进入退市整理期交易的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-05-22\\/600306_20240522_PMXQ.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"1\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2024-05-31",
+    "SECURITY_CODE": "",
+    "START_DATE": "2024-05-01",
+    "TITLE": "退市整理",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8251922445904154",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600306",
+            "SECURITY_NAME": "*ST商城",
+            "SSEDATE": "2024-05-29",
+            "TITLE": "沈阳商业城股份有限公司关于公司股票进入退市整理期交易的第一次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-05-29/600306_20240529_90ZT.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8451922452065667",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600647",
+            "SECURITY_NAME": "*ST同达",
+            "SSEDATE": "2024-05-29",
+            "TITLE": "*ST同达关于公司股票进入退市整理期交易的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-05-29/600647_20240529_IU6Z.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8451922452069859",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600766",
+            "SECURITY_NAME": "*ST园城",
+            "SSEDATE": "2024-05-29",
+            "TITLE": "烟台园城黄金股份有限公司关于公司股票进入退市整理期交易的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-05-29/600766_20240529_9WBN.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8451922452066285",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603133",
+            "SECURITY_NAME": "*ST碳元",
+            "SSEDATE": "2024-05-29",
+            "TITLE": "碳元科技股份有限公司关于公司股票进入退市整理期交易的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-05-29/603133_20240529_4505.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8451861367168167",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600306",
+            "SECURITY_NAME": "*ST商城",
+            "SSEDATE": "2024-05-22",
+            "TITLE": "沈阳商业城股份有限公司关于公司股票进入退市整理期交易的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-05-22/600306_20240522_PMXQ.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 5
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8251922445904154",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600306",
+          "SECURITY_NAME": "*ST商城",
+          "SSEDATE": "2024-05-29",
+          "TITLE": "沈阳商业城股份有限公司关于公司股票进入退市整理期交易的第一次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-05-29/600306_20240529_90ZT.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8451922452065667",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600647",
+          "SECURITY_NAME": "*ST同达",
+          "SSEDATE": "2024-05-29",
+          "TITLE": "*ST同达关于公司股票进入退市整理期交易的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-05-29/600647_20240529_IU6Z.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8451922452069859",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600766",
+          "SECURITY_NAME": "*ST园城",
+          "SSEDATE": "2024-05-29",
+          "TITLE": "烟台园城黄金股份有限公司关于公司股票进入退市整理期交易的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-05-29/600766_20240529_9WBN.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8451922452066285",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603133",
+          "SECURITY_NAME": "*ST碳元",
+          "SSEDATE": "2024-05-29",
+          "TITLE": "碳元科技股份有限公司关于公司股票进入退市整理期交易的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-05-29/603133_20240529_4505.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8451861367168167",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600306",
+          "SECURITY_NAME": "*ST商城",
+          "SSEDATE": "2024-05-22",
+          "TITLE": "沈阳商业城股份有限公司关于公司股票进入退市整理期交易的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-05-22/600306_20240522_PMXQ.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "1"
+  }
+}

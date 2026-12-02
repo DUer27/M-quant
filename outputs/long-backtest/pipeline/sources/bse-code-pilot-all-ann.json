@@ -1,0 +1,242 @@
+{
+  "source": "https://www.bse.cn/disclosureInfoController/companyAnnouncement.do",
+  "parameters": {
+    "siteId": "6",
+    "flag": "0",
+    "disclosureType[]": "5",
+    "page": "0",
+    "isNewThree": "1",
+    "xxfcbj[]": "2",
+    "needFields[]": [
+      "companyCd",
+      "xxfcbj",
+      "companyName",
+      "disclosureTitle",
+      "disclosurePostTitle",
+      "destFilePath",
+      "publishDate",
+      "fileExt"
+    ],
+    "companyCd": "430047",
+    "keyword": "",
+    "startTime": "2024-01-01",
+    "endTime": "2026-12-01"
+  },
+  "data": [
+    {
+      "listInfo": {
+        "content": [
+          {
+            "companyCd": "920047",
+            "companyName": "诺思兰德",
+            "destFilePath": "/disclosure/2026/2026-11-27/9c6c8a1e0c9d44ea9e9e3a8c1ed7307d.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]诺思兰德:北京市高朋律师事务所关于北京诺思兰德生物技术股份有限公司2026年度向特定对象发行股票的法律意见书（注册稿）",
+            "fileExt": "pdf",
+            "publishDate": "2026-11-27",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920047",
+            "companyName": "诺思兰德",
+            "destFilePath": "/disclosure/2026/2026-11-27/0902cd664e0c4164b08910ab4270c820.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]诺思兰德:最近2年的财务报告和审计报告及最近1期（如有）的财务报告",
+            "fileExt": "pdf",
+            "publishDate": "2026-11-27",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920047",
+            "companyName": "诺思兰德",
+            "destFilePath": "/disclosure/2026/2026-11-27/c64786cafbeb41fa9e4a970fea12c50a.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]诺思兰德:中泰证券股份有限公司关于北京诺思兰德生物技术股份有限公司2026年度向特定对象发行股票之上市保荐书（注册稿）",
+            "fileExt": "pdf",
+            "publishDate": "2026-11-27",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920047",
+            "companyName": "诺思兰德",
+            "destFilePath": "/disclosure/2026/2026-11-27/a857cc9229c547ed81440552725fe3b8.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]诺思兰德:中泰证券股份有限公司关于北京诺思兰德生物技术股份有限公司2026年度向特定对象发行股票之发行保荐书（注册稿）",
+            "fileExt": "pdf",
+            "publishDate": "2026-11-27",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920047",
+            "companyName": "诺思兰德",
+            "destFilePath": "/disclosure/2026/2026-11-27/5decad688d364bb4977e99d8c918bbbd.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]诺思兰德:关于向特定对象发行股票申请获得中国证监会同意注册批复的公告",
+            "fileExt": "pdf",
+            "publishDate": "2026-11-27",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920047",
+            "companyName": "诺思兰德",
+            "destFilePath": "/disclosure/2026/2026-11-27/58053ea43c1847b184ad58e3f6bf6742.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]诺思兰德:2026年度向特定对象发行股票募集说明书（注册稿）",
+            "fileExt": "pdf",
+            "publishDate": "2026-11-27",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920047",
+            "companyName": "诺思兰德",
+            "destFilePath": "/disclosure/2026/2026-11-18/e0dd68e14099426fa526c2f11a54d421.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]诺思兰德:投资者关系活动记录表",
+            "fileExt": "pdf",
+            "publishDate": "2026-11-18",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920047",
+            "companyName": "诺思兰德",
+            "destFilePath": "/disclosure/2026/2026-10-28/8a1fcf087f414f28b6a82239e495637c.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]诺思兰德:对外捐赠管理制度",
+            "fileExt": "pdf",
+            "publishDate": "2026-10-28",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920047",
+            "companyName": "诺思兰德",
+            "destFilePath": "/disclosure/2026/2026-10-28/ff1507d121f841489cf0a6b4b0b945f5.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[定期报告]诺思兰德:2026年三季度报告",
+            "fileExt": "pdf",
+            "publishDate": "2026-10-28",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920047",
+            "companyName": "诺思兰德",
+            "destFilePath": "/disclosure/2026/2026-10-28/f6cdb686713343eca3553145c1712281.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]诺思兰德:第七届董事会第九次会议决议公告",
+            "fileExt": "pdf",
+            "publishDate": "2026-10-28",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920047",
+            "companyName": "诺思兰德",
+            "destFilePath": "/disclosure/2026/2026-10-22/3b243d302c5044d1a807a8ffe0b243b6.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]诺思兰德:关于公司拟向银行申请综合授信额度的公告",
+            "fileExt": "pdf",
+            "publishDate": "2026-10-22",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920047",
+            "companyName": "诺思兰德",
+            "destFilePath": "/disclosure/2026/2026-10-22/5439070597bb4aba93291fe769afce4b.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]诺思兰德:第七届董事会第八次会议决议公告",
+            "fileExt": "pdf",
+            "publishDate": "2026-10-22",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920047",
+            "companyName": "诺思兰德",
+            "destFilePath": "/disclosure/2026/2026-10-13/9ace51ed699e4be7b97898a2ebd84d3b.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]诺思兰德:关于使用部分闲置自有资金委托理财的进展公告",
+            "fileExt": "pdf",
+            "publishDate": "2026-10-13",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920047",
+            "companyName": "诺思兰德",
+            "destFilePath": "/disclosure/2026/2026-10-12/5a42b236fdab45bfbd7408a067e89bbb.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]诺思兰德:中审亚太会计师事务所（特殊普通合伙）关于北京诺思兰德生物技术股份有限公司向特定对象发行股票申请文件的审核问询函之回复",
+            "fileExt": "pdf",
+            "publishDate": "2026-10-12",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920047",
+            "companyName": "诺思兰德",
+            "destFilePath": "/disclosure/2026/2026-10-12/b5aa790e171847b19ef814c9dee25b7b.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]诺思兰德:最近2年的财务报告和审计报告及最近1期（如有）的财务报告",
+            "fileExt": "pdf",
+            "publishDate": "2026-10-12",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920047",
+            "companyName": "诺思兰德",
+            "destFilePath": "/disclosure/2026/2026-10-12/3d33c5a6a4db4d418b1393ec54eed140.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]诺思兰德:关于北京诺思兰德生物技术股份有限公司向特定对象发行股票申请文件的审核问询函之回复",
+            "fileExt": "pdf",
+            "publishDate": "2026-10-12",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920047",
+            "companyName": "诺思兰德",
+            "destFilePath": "/disclosure/2026/2026-10-12/3a884077b11c4479aaf1d90ecdb3452a.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]诺思兰德:北京市高朋律师事务所关于北京诺思兰德生物技术股份有限公司2026年度向特定对象发行股票的补充法律意见书（一）",
+            "fileExt": "pdf",
+            "publishDate": "2026-10-12",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920047",
+            "companyName": "诺思兰德",
+            "destFilePath": "/disclosure/2026/2026-10-12/cf507a550e504ec8af98206104d1f205.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]诺思兰德:中泰证券股份有限公司关于北京诺思兰德生物技术股份有限公司2026年度向特定对象发行股票之发行保荐书（修订稿）",
+            "fileExt": "pdf",
+            "publishDate": "2026-10-12",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920047",
+            "companyName": "诺思兰德",
+            "destFilePath": "/disclosure/2026/2026-10-12/5b3b4c6cfc544c669ab0a18f6ee3dc23.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]诺思兰德:中泰证券股份有限公司关于北京诺思兰德生物技术股份有限公司2026年度向特定对象发行股票之上市保荐书（修订稿）",
+            "fileExt": "pdf",
+            "publishDate": "2026-10-12",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920047",
+            "companyName": "诺思兰德",
+            "destFilePath": "/disclosure/2026/2026-10-12/6c794a8f251840e294343e00dc850b2c.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]诺思兰德:2026年度向特定对象发行股票募集说明书（修订稿）",
+            "fileExt": "pdf",
+            "publishDate": "2026-10-12",
+            "xxfcbj": "2"
+          }
+        ],
+        "firstPage": true,
+        "lastPage": false,
+        "number": 0,
+        "numberOfElements": 20,
+        "size": 20,
+        "sort": null,
+        "totalElements": 382,
+        "totalPages": 20
+      },
+      "status": 0
+    }
+  ]
+}

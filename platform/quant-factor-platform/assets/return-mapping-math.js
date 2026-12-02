@@ -27,7 +27,27 @@ const period = (config = {}) => config.frequency === 'monthly' ? `${config.horiz
 const math = (expression, label = '', display = false) => `<math xmlns="http://www.w3.org/1998/Math/MathML"${display ? ' display="block"' : ''}${label ? ` aria-label="${html(label)}"` : ''}>${expression}</math>`;
 
 export function equationBlock(expression, symbols, { label = '', note = '', title = '' } = {}) {
-  return `${title ? `<h4 class="rm-equation-title">${html(title)}</h4>` : ''}<figure class="rm-equation-block"><div class="rm-equation-display">${math(expression, label, true)}</div><figcaption class="rm-equation-caption"><p class="rm-equation-lead">其中：</p><dl class="rm-symbol-list">${symbols.map(([symbol, meaning]) => `<div><dt>${math(symbol)}</dt><dd>${html(meaning)}</dd></div>`).join('')}</dl>${note ? `<p class="rm-equation-note">${html(note)}</p>` : ''}</figcaption></figure>`;
+  return `${title ? `<h4 class="rm-equation-title">${html(title)}</h4>` : ''}<figure class="rm-equation-block"><div class="rm-equation-display">${math(expression, label, true)}</div><figcaption class="rm-equation-caption"><details class="rm-equation-notes"><summary><span class="rm-notes-closed-label">展开符号说明与注释</span><span class="rm-notes-open-label">收起符号说明与注释</span></summary><div class="rm-equation-notes-content"><p class="rm-equation-lead">其中：</p><dl class="rm-symbol-list">${symbols.map(([symbol, meaning]) => `<div><dt>${math(symbol)}</dt><dd>${html(meaning)}</dd></div>`).join('')}</dl>${note ? `<p class="rm-equation-note">${html(note)}</p>` : ''}</div></details></figcaption></figure>`;
+}
+
+const renderedMathContent = new WeakMap();
+
+// Keep a user's disclosure choice during draft edits and background refreshes.
+export function replaceMathContent(root, content) {
+  if (!root || renderedMathContent.get(root) === content) return;
+  const previous = [...root.querySelectorAll('details.rm-equation-notes')];
+  const opened = previous.map(element => element.open);
+  const focused = previous.findIndex(element => element.querySelector('summary') === root.ownerDocument?.activeElement);
+  root.innerHTML = content;
+  renderedMathContent.set(root, content);
+  const current = [...root.querySelectorAll('details.rm-equation-notes')];
+  current.forEach((element, index) => { element.open = opened[index] ?? false; });
+  if (focused >= 0) current[focused]?.querySelector('summary')?.focus({ preventScroll: true });
+}
+
+export function renderEstimationModel(config = {}, { dirty = false, estimated = false } = {}) {
+  const status = dirty ? '草稿未保存；下式随草稿更新，尚未重新估计。' : estimated ? '参数与当前模型快照一致；下式说明估计过程。' : '当前配置尚未估计，或原快照已过期；下式不代表已获得估计系数。';
+  return `<section class="rm-direct-model" aria-label="当前配置的估计公式"><h3>当前配置的估计公式</h3><p class="rm-help">${html(status)}</p>${modelMath(config.method, config)}${targetMath(config)}</section>`;
 }
 
 export function modelMath(method = 'characteristic_fmb', config = {}) {
@@ -49,12 +69,18 @@ export function modelMath(method = 'characteristic_fmb', config = {}) {
     return equationBlock(lines(prediction, kernelFormula, surrogate), [[v('z'), '当前股票的标准化因子暴露向量。'], [v('j'), '暴露分量或因子编号。'], [v('K'), '回转到原始暴露坐标后的因子维度；实际保留基底见诊断。'], [v('n'), '真实历史训练样本编号。'], [row(v('a'), o(','), v('c')), '进行高斯核距离计算的两个变换后暴露向量。'], [idx('z', 'n'), '第n条真实历史训练样本的暴露向量。'], [idx('R', 'n'), '第n条训练样本已经成熟的真实持有期收益标签。'], [v('N'), '非线性预测器实际使用的历史训练样本数；不含留出期未来收益。'], [call('ψ', v('z')), '训练阶段确定并冻结的共线性处理变换。'], [call('K', v('a'), v('c'), v('ρ')), '对变换后的两个暴露向量计算的高斯核权重。'], [v('ρ'), `核带宽，对应界面的带宽参数，当前为${finite(config.local?.bandwidth, 0.8)}；控制邻域范围。`], [call('m', v('z')), '真实RBF核回归预测器给出的持有期预期收益。'], [idx('z', 0), '当前解释的参考股票暴露点。'], [row(idx('b', 'j'), par(idx('z', 0))), '在参考点邻域用加权最小二乘得到的第j个局部代理斜率；核带宽使用独立符号ρ表示。'], [call('g', v('z'), idx('z', 0)), '锚定参考点预测值的局部线性代理；仅在邻域内解释非线性预测器。']], { label: '非线性核回归预测和参考点局部线性代理', note: '局部斜率不是风险溢价。报告的加权R²衡量解释保真度，不是未来收益预测准确率。各股票的预测贡献使用各自位置的核预测器梯度。' });
   }
   const exposure = method === 'parametric_operator' ? row(x(), o('='), idx('d', 'j'), call('g', idx('X', 'i', 't'), idx('θ', 'j'))) : null;
+  const psi = call('ψ', idx('z', 'i', 't'));
+  const basis = row(psi, o('='), idx('z', 'i', 't'), v('B'), o('+'), v('c'));
+  const minimizer = tag('munder', normal('arg min') + row(v('a′'), o(','), v('γ')));
+  const fit = row(par(hat(idx('a′', 't')), o(','), hat(idx('γ', 't'))), o('='), minimizer, tag('munder', o('∑') + row(v('i'), o('∈'), idx('I', 't'))), sup(par(held('R', 'i', 't'), o('−'), v('a′'), o('−'), psi, v('γ')), n(2)));
+  const backTransform = row(hat(idx('λ', 't')), o('='), v('B'), hat(idx('γ', 't')), o(','), hat(idx('a', 't')), o('='), hat(idx('a′', 't')), o('+'), v('c'), hat(idx('γ', 't')));
   const regression = row(held('R', 'i', 't'), o('='), idx('a', 't'), o('+'), sum('j', n(1), v('K'), row(idx('λ', 'j', 't'), z())), o('+'), held('ε', 'i', 't'));
   const forecast = row(hat(idx('μ', 'i', 't')), o('='), bar(v('a')), o('+'), sum('j', n(1), v('K'), row(lambda(), z())));
-  const averaging = row(lambda(), o('='), frac(n(1), v('T')), sum('τ', n(1), v('T'), hat(idx('λ', 'j', 'τ'))));
+  const averaging = row(lambda(), o('='), frac(n(1), v('T')), sum('τ', n(1), v('T'), hat(idx('λ', 'j', 'τ'))), o(','), bar(v('a')), o('='), frac(n(1), v('T')), sum('τ', n(1), v('T'), hat(idx('a', 'τ'))));
   const symbols = [...indices, [held('R', 'i', 't'), '股票i在时点t形成信号后实现的持有期收益率，执行口径见下方收益定义。'], [z(), '第j个有向原始因子经同日截面缩尾和标准化后的暴露；一单位等于一个截面标准差。'], [idx('a', 't'), '每期截面回归的截距。'], [idx('λ', 'j', 't'), '每期截面回归中，第j个标准化因子的条件收益系数。'], [row(bar(v('a')), o(','), lambda()), '训练期逐期截距及因子系数的时间平均；训练完成后冻结用于预测。'], [v('T'), '有效且在研究交易日历中连续的训练截面数。'], [v('τ'), '训练截面序号；不包含验证期或未来信息。'], [hat(idx('μ', 'i', 't')), `股票i在时点t的${period(config)}预期收益率。`], [held('ε', 'i', 't'), '实际持有期收益与当期截面模型解释部分之差。']];
+  symbols.push([idx('z', 'i', 't'), '标准化因子暴露行向量。'], [row(v('B'), o(','), v('c')), '训练期确定的基底矩阵与平移行向量；筛选或正交化后冻结。'], [psi, '保留基底的回归暴露行向量，可能比原始因子维数少。'], [row(idx('a′', 't'), o(','), idx('γ', 't')), '变换坐标中的截距与斜率列向量；逐期最小化残差平方和。'], [idx('I', 't'), '日期t标签及暴露均有效的股票集合；样本不足或不满秩的截面不参与估计。有效训练期不足或系数时间序列缺期时阻塞整体估计。'], [idx('λ', 't'), '回转到原标准化坐标的系数列向量；截距同步回转。']);
   if (exposure) symbols.push([idx('X', 'i', 't'), '在时点t已知的真实价格、成交量等历史输入。'], [call('g', idx('X', 'i', 't'), idx('θ', 'j')), '数学定义明确、可实际计算的第j个因子构造算子。'], [idx('θ', 'j'), '算子参数，例如历史窗口；修改后会重新构造暴露并估计映射。'], [idx('d', 'j'), '算子方向，取+1或−1。'], [x(), '乘方向之后、标准化之前的原始因子值。']);
-  return equationBlock(lines(...(exposure ? [exposure] : []), regression, averaging, forecast), symbols, { label: '逐期截面回归，时间平均系数，再由因子暴露生成预期收益', note: '这里的系数表示控制其他特征后的收益关联，不解释为因果效应或严格经济风险溢价。正交化后按保存的基底变换回转到原标准化暴露口径。' });
+  return equationBlock(lines(...(exposure ? [exposure] : []), regression, basis, fit, backTransform, averaging, forecast), symbols, { label: '保留基底的逐期最小二乘估计，回转系数并作训练期平均，再预测收益', note: '这里的系数表示控制其他特征后的收益关联，不解释为因果效应或严格经济风险溢价。回归系数及基底变换在训练结束后冻结；截面缩尾和标准化仍按每期当时已知数据重新计算。' });
 }
 
 export function targetMath(config = {}) {

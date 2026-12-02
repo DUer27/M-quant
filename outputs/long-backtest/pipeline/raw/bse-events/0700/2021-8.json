@@ -1,0 +1,296 @@
+{
+  "source": "https://www.bse.cn/tradingtipsController/tradingtipsExPage.do",
+  "parameters": {
+    "xxfcbj[]": "2",
+    "label[]": [
+      "0",
+      "2"
+    ],
+    "typecode": "0700",
+    "companycode": "",
+    "publishDate": "",
+    "startTime": "2021-01-01",
+    "endTime": "2021-12-31",
+    "page": "8",
+    "needPublishDate": "true",
+    "isInit": "0",
+    "sortfield": "publish_date",
+    "sorttype": "asc"
+  },
+  "retrievedAt": "2026-12-01T08:19:55.129671+00:00",
+  "data": [
+    [
+      {
+        "content": [
+          {
+            "comments": "N广咨变更为广咨国际",
+            "companycode": "836892",
+            "companyname": "广咨国际",
+            "productType": "10",
+            "publishdate": "2021-10-29",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "838924",
+            "companyname": "N广脉",
+            "productType": "10",
+            "publishdate": "2021-11-03",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "广脉科技变更为N广脉",
+            "companycode": "838924",
+            "companyname": "N广脉",
+            "productType": "10",
+            "publishdate": "2021-11-03",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派2.000000元",
+            "companycode": "839946",
+            "companyname": "XD华阳变",
+            "productType": "10",
+            "publishdate": "2021-11-03",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "长期停牌",
+            "companycode": "833994",
+            "companyname": "翰博高新",
+            "productType": "10",
+            "publishdate": "2021-11-04",
+            "typecode": "0600",
+            "typename": "停牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N广脉变更为广脉科技",
+            "companycode": "838924",
+            "companyname": "广脉科技",
+            "productType": "10",
+            "publishdate": "2021-11-04",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "831305",
+            "companyname": "N海希",
+            "productType": "10",
+            "publishdate": "2021-11-05",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "海希通讯变更为N海希",
+            "companycode": "831305",
+            "companyname": "N海希",
+            "productType": "10",
+            "publishdate": "2021-11-05",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转4.999999股，派0.000000元",
+            "companycode": "834021",
+            "companyname": "XR流金岁",
+            "productType": "10",
+            "publishdate": "2021-11-05",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N海希变更为海希通讯",
+            "companycode": "831305",
+            "companyname": "海希通讯",
+            "productType": "10",
+            "publishdate": "2021-11-08",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "长期停牌",
+            "companycode": "833874",
+            "companyname": "泰祥股份",
+            "productType": "10",
+            "publishdate": "2021-11-08",
+            "typecode": "0600",
+            "typename": "停牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "832089",
+            "companyname": "N禾昌",
+            "productType": "10",
+            "publishdate": "2021-11-09",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "禾昌聚合变更为N禾昌",
+            "companycode": "832089",
+            "companyname": "N禾昌",
+            "productType": "10",
+            "publishdate": "2021-11-09",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N禾昌变更为禾昌聚合",
+            "companycode": "832089",
+            "companyname": "禾昌聚合",
+            "productType": "10",
+            "publishdate": "2021-11-10",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "831832",
+            "companyname": "N科达",
+            "productType": "10",
+            "publishdate": "2021-11-15",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "832145",
+            "companyname": "N恒合",
+            "productType": "10",
+            "publishdate": "2021-11-15",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "832171",
+            "companyname": "N志晟",
+            "productType": "10",
+            "publishdate": "2021-11-15",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "833454",
+            "companyname": "N同心",
+            "productType": "10",
+            "publishdate": "2021-11-15",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "833873",
+            "companyname": "N中设",
+            "productType": "10",
+            "publishdate": "2021-11-15",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "836260",
+            "companyname": "N中寰",
+            "productType": "10",
+            "publishdate": "2021-11-15",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          }
+        ],
+        "firstPage": false,
+        "lastPage": false,
+        "number": 8,
+        "numberOfElements": 20,
+        "size": 20,
+        "sort": null,
+        "totalElements": 227,
+        "totalPages": 12
+      }
+    ],
+    [
+      {
+        "typecode": "0101",
+        "num": 11,
+        "typename": "上市/挂牌"
+      },
+      {
+        "typecode": "0200",
+        "num": 37,
+        "typename": "增发上市"
+      },
+      {
+        "typecode": "0400",
+        "num": 61,
+        "typename": "除权除息"
+      },
+      {
+        "typecode": "0600",
+        "num": 5,
+        "typename": "停牌"
+      },
+      {
+        "typecode": "0700",
+        "num": 30,
+        "typename": "复牌"
+      },
+      {
+        "typecode": "1000",
+        "num": 62,
+        "typename": "简称变更"
+      },
+      {
+        "typecode": "9001",
+        "num": 21,
+        "typename": "盘中临停"
+      }
+    ],
+    "2021-01-01",
+    "2021-12-31"
+  ]
+}

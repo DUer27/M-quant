@@ -1,0 +1,313 @@
+import { DatabaseSync } from 'node:sqlite';
+import { createHash, randomUUID } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, unlinkSync, writeFileSync } from 'node:fs';
+import { extname, join } from 'node:path';
+
+const now = () => new Date().toISOString();
+const safeName = (value) => String(value || 'document').replace(/[^a-zA-Z0-9._\-\u4e00-\u9fff]+/g, '_').slice(0, 120) || 'document';
+const json = (value, fallback = null) => {
+  try { return value ? JSON.parse(value) : fallback; } catch { return fallback; }
+};
+const id = (prefix) => `${prefix}_${randomUUID()}`;
+
+export function createQuantEngineerDb({ platformRoot }) {
+  const dataRoot = join(platformRoot, 'data', 'quant-engineer');
+  const documentsRoot = join(dataRoot, 'documents');
+  const databasePath = join(dataRoot, 'quant-engineer.sqlite');
+  mkdirSync(documentsRoot, { recursive: true });
+
+  const db = new DatabaseSync(databasePath);
+  db.exec(`
+    PRAGMA foreign_keys = ON;
+    PRAGMA journal_mode = WAL;
+    CREATE TABLE IF NOT EXISTS documents (
+      id TEXT PRIMARY KEY,
+      original_name TEXT NOT NULL,
+      stored_name TEXT NOT NULL,
+      mime_type TEXT NOT NULL DEFAULT 'text/plain',
+      extension TEXT NOT NULL DEFAULT '.txt',
+      size_bytes INTEGER NOT NULL DEFAULT 0,
+      sha256 TEXT NOT NULL,
+      storage_path TEXT NOT NULL,
+      content_text TEXT,
+      source_kind TEXT NOT NULL DEFAULT 'upload',
+      status TEXT NOT NULL DEFAULT 'stored',
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_documents_created_at ON documents(created_at DESC);
+    CREATE INDEX IF NOT EXISTS idx_documents_sha256 ON documents(sha256);
+
+    CREATE TABLE IF NOT EXISTS analyses (
+      id TEXT PRIMARY KEY,
+      title TEXT NOT NULL,
+      goal TEXT,
+      market TEXT,
+      horizon TEXT,
+      risk TEXT,
+      input_chars INTEGER NOT NULL DEFAULT 0,
+      status TEXT NOT NULL DEFAULT 'completed',
+      result_json TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_analyses_created_at ON analyses(created_at DESC);
+
+    CREATE TABLE IF NOT EXISTS analysis_documents (
+      analysis_id TEXT NOT NULL REFERENCES analyses(id) ON DELETE CASCADE,
+      document_id TEXT NOT NULL REFERENCES documents(id) ON DELETE CASCADE,
+      PRIMARY KEY (analysis_id, document_id)
+    );
+
+    CREATE TABLE IF NOT EXISTS factors (
+      id TEXT PRIMARY KEY,
+      analysis_id TEXT REFERENCES analyses(id) ON DELETE SET NULL,
+      factor_key TEXT NOT NULL,
+      name TEXT NOT NULL,
+      formula TEXT,
+      direction TEXT,
+      source TEXT,
+      confidence REAL,
+      status TEXT NOT NULL DEFAULT 'candidate',
+      definition_json TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_factors_created_at ON factors(created_at DESC);
+    CREATE INDEX IF NOT EXISTS idx_factors_analysis_id ON factors(analysis_id);
+
+    CREATE TABLE IF NOT EXISTS strategies (
+      id TEXT PRIMARY KEY,
+      analysis_id TEXT REFERENCES analyses(id) ON DELETE SET NULL,
+      strategy_key TEXT NOT NULL,
+      name TEXT NOT NULL,
+      universe TEXT,
+      ranking TEXT,
+      rebalance TEXT,
+      risk_constraints TEXT,
+      status TEXT NOT NULL DEFAULT 'draft',
+      definition_json TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_strategies_created_at ON strategies(created_at DESC);
+    CREATE INDEX IF NOT EXISTS idx_strategies_analysis_id ON strategies(analysis_id);
+
+    CREATE TABLE IF NOT EXISTS validations (
+      id TEXT PRIMARY KEY,
+      analysis_id TEXT NOT NULL REFERENCES analyses(id) ON DELETE CASCADE,
+      category TEXT NOT NULL DEFAULT 'validation',
+      content TEXT NOT NULL,
+      priority INTEGER NOT NULL DEFAULT 0,
+      status TEXT NOT NULL DEFAULT 'pending',
+      created_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_validations_analysis_id ON validations(analysis_id);
+
+    CREATE TABLE IF NOT EXISTS api_settings (
+      key TEXT PRIMARY KEY,
+      value_text TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+  `);
+
+  function extractDocxText(filePath) {
+    const result = spawnSync('unzip', ['-p', filePath, 'word/document.xml'], { encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 });
+    if (result.status !== 0 || !result.stdout) return null;
+    return result.stdout
+      .replace(/<w:tab\s*\/>/g, '\t')
+      .replace(/<w:br\s*\/>/g, '\n')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+      .replace(/\s+/g, ' ')
+      .trim() || null;
+  }
+
+  function documentRow(row) {
+    if (!row) return null;
+    return {
+      id: row.id,
+      name: row.original_name,
+      storedName: row.stored_name,
+      mimeType: row.mime_type,
+      extension: row.extension,
+      sizeBytes: row.size_bytes,
+      sha256: row.sha256,
+      storagePath: row.storage_path,
+      sourceKind: row.source_kind,
+      status: row.status,
+      hasText: Boolean(row.content_text),
+      createdAt: row.created_at,
+      updatedAt: row.updated_at,
+    };
+  }
+
+  function saveDocument(input = {}) {
+    const documentId = input.id || id('doc');
+    const originalName = String(input.originalName || input.name || `资料-${documentId}.txt`);
+    const extension = extname(originalName).toLowerCase() || (input.contentBase64 ? '.bin' : '.txt');
+    const mimeType = String(input.mimeType || 'application/octet-stream');
+    const buffer = input.contentBase64
+      ? Buffer.from(String(input.contentBase64).replace(/^data:[^;]+;base64,/, ''), 'base64')
+      : Buffer.from(String(input.contentText || ''), 'utf8');
+    const contentText = input.contentText != null ? String(input.contentText) : null;
+    const sha256 = createHash('sha256').update(buffer).digest('hex');
+    const storedName = `${documentId}${extension}`;
+    const storagePath = join(documentsRoot, storedName);
+    const timestamp = now();
+
+    const existing = db.prepare('SELECT * FROM documents WHERE id = ?').get(documentId);
+    if (existing && input.contentBase64 == null && input.contentText == null) return { ...documentRow(existing), contentText: existing.content_text || null };
+    const finalStoredName = existing?.stored_name || storedName;
+    const finalStoragePath = existing?.storage_path || storagePath;
+    writeFileSync(finalStoragePath, buffer);
+    const extractedText = contentText || (extension === '.docx' ? extractDocxText(finalStoragePath) : null);
+    const finalContentText = extractedText || contentText;
+    if (existing) {
+      db.prepare(`UPDATE documents SET original_name = ?, mime_type = ?, extension = ?, size_bytes = ?, sha256 = ?, storage_path = ?, content_text = ?, source_kind = ?, status = 'stored', updated_at = ? WHERE id = ?`).run(
+        originalName,
+        mimeType,
+        extension,
+        buffer.length || Number(input.sizeBytes || 0),
+        sha256,
+        finalStoragePath,
+        finalContentText,
+        String(input.sourceKind || existing.source_kind || 'upload'),
+        timestamp,
+        documentId,
+      );
+    } else {
+      db.prepare(`
+        INSERT INTO documents (id, original_name, stored_name, mime_type, extension, size_bytes, sha256, storage_path, content_text, source_kind, status, created_at, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'stored', ?, ?)
+      `).run(
+        documentId,
+        originalName,
+        finalStoredName,
+        mimeType,
+        extension,
+        buffer.length || Number(input.sizeBytes || 0),
+        sha256,
+        finalStoragePath,
+        finalContentText,
+        String(input.sourceKind || 'upload'),
+        timestamp,
+        timestamp,
+      );
+    }
+    const savedRow = db.prepare('SELECT * FROM documents WHERE id = ?').get(documentId);
+    return { ...documentRow(savedRow), contentText: savedRow.content_text || null };
+  }
+
+  function saveAnalysis(input = {}) {
+    const result = input.result || {};
+    const analysisId = input.id || id('analysis');
+    const timestamp = now();
+    const strategy = result.strategy || {};
+    const title = String(input.title || strategy.name || '量化工程分析');
+    const options = input.options || {};
+    const factorRows = Array.isArray(result.factors) ? result.factors : [];
+    const validationRows = Array.isArray(result.validation) ? result.validation : [];
+    const documentIds = Array.isArray(input.documentIds) ? input.documentIds.filter(Boolean) : [];
+
+    db.exec('BEGIN');
+    try {
+      db.prepare(`INSERT INTO analyses (id, title, goal, market, horizon, risk, input_chars, status, result_json, created_at, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, 'completed', ?, ?, ?)`)
+        .run(analysisId, title, options.goal || null, options.market || null, options.horizon || null, options.risk || null, Number(result.meta?.chars || input.material?.length || 0), JSON.stringify(result), timestamp, timestamp);
+      const link = db.prepare('INSERT OR IGNORE INTO analysis_documents (analysis_id, document_id) VALUES (?, ?)');
+      for (const documentId of documentIds) link.run(analysisId, documentId);
+      const factorInsert = db.prepare(`INSERT INTO factors (id, analysis_id, factor_key, name, formula, direction, source, confidence, status, definition_json, created_at, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'candidate', ?, ?, ?)`);
+      for (const factor of factorRows) {
+        const factorId = id('factor');
+        factorInsert.run(factorId, analysisId, String(factor.id || factor.key || factor.name || factorId), String(factor.name || '未命名因子'), factor.formula || null, factor.direction || null, factor.source || null, factor.confidence == null ? null : Number(factor.confidence), JSON.stringify(factor), timestamp, timestamp);
+      }
+      if (strategy && Object.keys(strategy).length) {
+        const strategyId = id('strategy');
+        db.prepare(`INSERT INTO strategies (id, analysis_id, strategy_key, name, universe, ranking, rebalance, risk_constraints, status, definition_json, created_at, updated_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'draft', ?, ?, ?)`)
+          .run(strategyId, analysisId, String(strategy.id || strategy.key || strategy.name || strategyId), String(strategy.name || title), strategy.universe || null, strategy.ranking || null, strategy.rebalance || null, strategy.risk || null, JSON.stringify(strategy), timestamp, timestamp);
+      }
+      const validationInsert = db.prepare(`INSERT INTO validations (id, analysis_id, category, content, priority, status, created_at) VALUES (?, ?, ?, ?, ?, 'pending', ?)`);
+      validationRows.forEach((content, index) => validationInsert.run(id('validation'), analysisId, index < 2 ? 'data' : 'backtest', String(content), index, timestamp));
+      db.exec('COMMIT');
+    } catch (error) {
+      db.exec('ROLLBACK');
+      throw error;
+    }
+    return getAnalysis(analysisId);
+  }
+
+  function getAnalysis(analysisId) {
+    const row = db.prepare('SELECT * FROM analyses WHERE id = ?').get(analysisId);
+    if (!row) return null;
+    const factors = db.prepare('SELECT * FROM factors WHERE analysis_id = ? ORDER BY created_at, id').all(analysisId).map((item) => ({ ...item, definition: json(item.definition_json, {}) }));
+    const strategies = db.prepare('SELECT * FROM strategies WHERE analysis_id = ? ORDER BY created_at, id').all(analysisId).map((item) => ({ ...item, definition: json(item.definition_json, {}) }));
+    const validations = db.prepare('SELECT * FROM validations WHERE analysis_id = ? ORDER BY priority, created_at').all(analysisId);
+    const documents = db.prepare(`SELECT d.* FROM documents d JOIN analysis_documents ad ON ad.document_id = d.id WHERE ad.analysis_id = ? ORDER BY d.created_at`).all(analysisId).map(documentRow);
+    return { id: row.id, title: row.title, goal: row.goal, market: row.market, horizon: row.horizon, risk: row.risk, inputChars: row.input_chars, status: row.status, result: json(row.result_json, {}), createdAt: row.created_at, updatedAt: row.updated_at, documents, factors, strategies, validations };
+  }
+
+  function deleteDocument(documentId) {
+    const row = db.prepare('SELECT * FROM documents WHERE id = ?').get(documentId);
+    if (!row) return null;
+    db.prepare('DELETE FROM documents WHERE id = ?').run(documentId);
+    if (row.storage_path) {
+      try { if (existsSync(row.storage_path)) unlinkSync(row.storage_path); } catch { /* keep database deletion successful */ }
+    }
+    return documentRow(row);
+  }
+
+  function getFactor(factorId) {
+    const row = db.prepare('SELECT * FROM factors WHERE id = ?').get(factorId);
+    if (!row) return null;
+    return { ...row, definition: json(row.definition_json, {}) };
+  }
+
+  function getStrategy(strategyId) {
+    const row = db.prepare('SELECT * FROM strategies WHERE id = ?').get(strategyId);
+    if (!row) return null;
+    return { ...row, definition: json(row.definition_json, {}) };
+  }
+
+  function overview() {
+    const count = (table) => Number(db.prepare(`SELECT COUNT(*) AS count FROM ${table}`).get().count);
+    const documents = db.prepare('SELECT * FROM documents ORDER BY created_at DESC LIMIT 8').all().map(documentRow);
+    const analyses = db.prepare('SELECT id, title, input_chars, status, created_at, updated_at FROM analyses ORDER BY created_at DESC LIMIT 8').all().map((item) => ({ id: item.id, title: item.title, inputChars: item.input_chars, status: item.status, createdAt: item.created_at, updatedAt: item.updated_at }));
+    const factors = db.prepare('SELECT id, factor_key, name, formula, direction, source, confidence, status, analysis_id, created_at FROM factors ORDER BY created_at DESC LIMIT 100').all();
+    const strategies = db.prepare('SELECT id, strategy_key, name, universe, ranking, rebalance, risk_constraints, status, analysis_id, created_at FROM strategies ORDER BY created_at DESC LIMIT 100').all();
+    return {
+      database: { engine: 'SQLite', path: databasePath, documentsPath: documentsRoot, schemaVersion: 1 },
+      counts: { documents: count('documents'), analyses: count('analyses'), factors: count('factors'), strategies: count('strategies'), validations: count('validations') },
+      documents,
+      analyses,
+      factors,
+      strategies,
+    };
+  }
+
+  function list(kind, limit = 50) {
+    const safeLimit = Math.min(Math.max(Number(limit) || 50, 1), 200);
+    if (kind === 'documents') return db.prepare('SELECT * FROM documents ORDER BY created_at DESC LIMIT ?').all(safeLimit).map(documentRow);
+    if (kind === 'factors') return db.prepare('SELECT id, factor_key, name, formula, direction, source, confidence, status, analysis_id, created_at, updated_at FROM factors ORDER BY created_at DESC LIMIT ?').all(safeLimit);
+    if (kind === 'strategies') return db.prepare('SELECT id, strategy_key, name, universe, ranking, rebalance, risk_constraints, status, analysis_id, created_at, updated_at FROM strategies ORDER BY created_at DESC LIMIT ?').all(safeLimit);
+    if (kind === 'analyses') return db.prepare('SELECT id, title, goal, market, horizon, risk, input_chars, status, created_at, updated_at FROM analyses ORDER BY created_at DESC LIMIT ?').all(safeLimit);
+    return [];
+  }
+
+  return {
+    databasePath,
+    documentsRoot,
+    saveDocument,
+    deleteDocument,
+    getFactor,
+    getStrategy,
+    saveAnalysis,
+    getAnalysis,
+    overview,
+    list,
+    close: () => db.close(),
+  };
+}

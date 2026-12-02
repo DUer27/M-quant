@@ -1,0 +1,45 @@
+{
+  "schema": "annual-sh-st-policy.v1",
+  "scope": {
+    "exchange": "sh",
+    "boards": [
+      "main",
+      "star"
+    ],
+    "start": "2023-01-01",
+    "end": "2025-12-31",
+    "baseDate": "2022-12-30"
+  },
+  "baseline": "官方历史年末名称/状态加完整变更事件核验；不以当前名单回灌",
+  "states": [
+    "normal_verified",
+    "risk_warning_verified",
+    "unknown"
+  ],
+  "missingDefault": null,
+  "allowStateInterpolation": false,
+  "sourcePriority": [
+    "sse_official_history",
+    "issuer_formal_announcement",
+    "cross_source_check"
+  ],
+  "fields": [
+    "canonicalCode",
+    "sourceCode",
+    "riskType",
+    "announcedAt",
+    "effectiveDate",
+    "withdrawalEffectiveDate",
+    "source",
+    "sourceSha256",
+    "verificationState"
+  ],
+  "includeDelisted": true,
+  "eventTypesSeparated": [
+    "actual_implementation",
+    "actual_withdrawal",
+    "possible_future_risk",
+    "trading_phase_change"
+  ],
+  "stage": "source_collection"
+}
