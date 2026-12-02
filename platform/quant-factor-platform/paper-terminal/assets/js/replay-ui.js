@@ -3,6 +3,22 @@ const replayUI={active:false,busy:false,current:null,error:null,instructionPrevi
 const replaySourceIds=['sina-daily','tdx-history'];
 function selectedReplaySourceReady(){return replaySourceIds.includes(bridge.source)&&CFG?.meta?.mode===bridge.source&&!bootState.error;}
 function preferredReplaySource(){return bridge.source==='replay'?(replayUI.current?.sourceId||'sina-daily'):replaySourceIds.includes(bridge.source)?bridge.source:bridge.source==='tdx'?'tdx-history':'sina-daily';}
+function availableReplayCodes(){
+  if(!selectedReplaySourceReady())return [];
+  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(new Date());
+  return [...market.values()].filter(s=>/^(00|30|60)\d{4}$/.test(s.code)&&!/ST|退/i.test(s.name)&&s.bars.filter(b=>dayKey(b.date)<today).length>=25).map(s=>s.code);
+}
+async function exitReplayView(){
+  if(replayUI.busy)return false;
+  const active=isReplayActive(),source=bridge.source==='replay'?preferredReplaySource():bridge.source;
+  paperUX.intent='observe';replayUI.active=false;replayUI.error=null;replayUI.instructionPreview=null;replayUI.orderEditor=null;replayUI.selectedOrderIds=[];replayUI.batchPreview=null;
+  replayUI.portfolioSelection=[];replayUI.portfolioPickerKey=null;
+  document.getElementById('portfolioStockFilter').value='';document.getElementById('portfolioSetup').open=false;
+  bridge.source=source;bridge.generation++;document.getElementById('marketSource').value=source;document.getElementById('marketSource').disabled=false;
+  loadAcc();els.liveTag.textContent='行情观察 · 实时撮合未开放';renderReplayControls();
+  toast(active?'已退出账户；账户、持仓与挂单已保留，可稍后继续':'已取消新建账户，已清空本次选择');
+  await refreshSaved();return true;
+}
 function replayPosition(view,code=state.code) {return view.positions?.[code]||view.position;}
 async function replayRequest(path,body,{timeoutMs=0}={}) {
   const controller=timeoutMs?new AbortController():null,timer=controller?setTimeout(()=>controller.abort(),timeoutMs):null;
@@ -40,7 +56,7 @@ function renderReplayControls() {
   const active=replayUI.active&&replayUI.current&&CFG?.meta?.mode==='replay-'+replayUI.current.id;
   document.getElementById('marketSource').disabled=replayUI.busy||paperUX.acquiring;
   const v=replayUI.current,status=document.getElementById('replayStatus');
-  document.getElementById('replayBegin').disabled=paperAuth.required||replayUI.busy||paperUX.acquiring||!selectedReplaySourceReady();
+  document.getElementById('replayBegin').disabled=paperAuth.required||replayUI.busy||paperUX.acquiring||!availableReplayCodes().includes(state.code);
   document.getElementById('replayRestore').disabled=replayUI.busy;
   document.getElementById('replayStep').disabled=paperAuth.required||!active||replayUI.busy||!v.remaining;
   renderWorkspaceMode();
@@ -97,7 +113,7 @@ async function submitReplayOrder() {
 }
 function bindReplayUI() {
   document.getElementById('replayBegin').addEventListener('click',async()=>{
-    if(paperAuth.required||replayUI.busy||paperUX.acquiring||!selectedReplaySourceReady()||!market.has(state.code))return;
+    if(paperAuth.required||replayUI.busy||paperUX.acquiring||!availableReplayCodes().includes(state.code))return;
     replayUI.busy=true;document.getElementById('marketSource').disabled=true;renderReplayControls();
     try{
       // Existing sessions are kept as separate files; stale tabs cannot silently replace a newer session.
@@ -108,11 +124,14 @@ function bindReplayUI() {
   });
   document.getElementById('replayRestore').addEventListener('click',restoreReplay);
   document.getElementById('portfolioDefaults').addEventListener('click',()=>{
-    if(replayUI.busy)return;const available=[...market.keys()];const preferred=['000001','600519','600036'].filter(c=>available.includes(c));
+    if(replayUI.busy||paperUX.acquiring)return;const available=availableReplayCodes();const preferred=['000001','600519','600036'].filter(c=>available.includes(c));
     replayUI.portfolioSelection=preferred.length>=2?preferred:available.slice(0,3);renderPortfolioControls(false);
   });
+  document.getElementById('portfolioClearSelection').addEventListener('click',()=>{if(replayUI.busy||paperUX.acquiring)return;replayUI.portfolioSelection=[];renderPortfolioControls(false);});
+  document.getElementById('portfolioStockFilter').addEventListener('input',()=>renderPortfolioControls(false));
   document.getElementById('portfolioStockPicker').addEventListener('change',event=>{
-    const code=event.target?.dataset?.portfolioCode;if(!code||replayUI.busy)return;
+    const code=event.target?.dataset?.portfolioCode;if(!code||replayUI.busy||paperUX.acquiring||!availableReplayCodes().includes(code))return;
+    if(event.target.checked&&!replayUI.portfolioSelection.includes(code)&&replayUI.portfolioSelection.length>=10){event.target.checked=false;toast('一个组合最多选择10只股票，可先清空或取消部分选择');return;}
     replayUI.portfolioSelection=replayUI.portfolioSelection.filter(c=>c!==code);if(event.target.checked)replayUI.portfolioSelection.push(code);
     renderPortfolioControls(false);
   });
@@ -121,12 +140,9 @@ function bindReplayUI() {
   document.getElementById('replayStep').addEventListener('click',()=>replayAction({action:'step'}));
   document.getElementById('strategyToggle').addEventListener('click',()=>replayAction({action:'strategy-config',strategy_id:document.getElementById('replayStrategySelect').value,enabled:!replayUI.current?.strategy?.enabled}));
   document.getElementById('strategyEvaluate').addEventListener('click',()=>replayAction({action:'strategy-evaluate'}));
-  document.getElementById('replayLeave').addEventListener('click',()=>{
-    if(replayUI.busy||paperUX.acquiring)return;paperUX.intent='observe';replayUI.error=null;replayUI.active=false;bridge.source=replayUI.current?.sourceId||'sina-daily';bridge.generation++;document.getElementById('marketSource').value=bridge.source;
-    document.getElementById('marketSource').disabled=false;
-    loadAcc();els.liveTag.textContent='行情观察 · 实时撮合未开放';refreshSaved();renderReplayControls();
-  });
-  document.getElementById('modeObserve').addEventListener('click',()=>document.getElementById('replayLeave').click());
+  document.getElementById('replayLeave').addEventListener('click',exitReplayView);
+  document.getElementById('portfolioCancel').addEventListener('click',exitReplayView);
+  document.getElementById('modeObserve').addEventListener('click',exitReplayView);
   document.getElementById('modeReplay').addEventListener('click',()=>{
     if(replayUI.busy||paperUX.acquiring)return;
     paperUX.intent='replay';
@@ -326,13 +342,17 @@ function renderPortfolioControls(active) {
   document.getElementById('replayStep').textContent=multi?'推进组合下一日并撮合':'推进下一日并撮合';
   if(!active) {
     const supported=selectedReplaySourceReady()&&!paperAuth.required;
-    const codes=supported?[...market.keys()]:[],selected=replayUI.portfolioSelection.filter(c=>codes.includes(c));replayUI.portfolioSelection=selected;
-    const key=JSON.stringify([codes,selected,replayUI.busy,paperUX.acquiring]);
+    const codes=supported?availableReplayCodes():[],selected=replayUI.portfolioSelection.filter(c=>codes.includes(c));replayUI.portfolioSelection=selected;
+    const query=document.getElementById('portfolioStockFilter').value.trim().toLowerCase(),visible=codes.filter(c=>(c+' '+market.get(c).name).toLowerCase().includes(query));
+    const key=JSON.stringify([codes,selected,query,replayUI.busy,paperUX.acquiring]);
     if(replayUI.portfolioPickerKey!==key){
-      document.getElementById('portfolioStockPicker').innerHTML=supported?codes.map(code=>'<label><input type="checkbox" data-portfolio-code="'+esc(code)+'"'+(selected.includes(code)?' checked':'')+(replayUI.busy||paperUX.acquiring?' disabled':'')+'><span>'+esc(market.get(code).name)+'<small>'+esc(code)+'</small></span></label>').join(''):'<p>请选择“新浪独立历史日线”或“通达信历史日线”，获取该来源数据后再选择组合股票。其他来源失败不影响当前来源。</p>';
+      document.getElementById('portfolioStockPicker').innerHTML=supported?(visible.length?visible.map(code=>'<label><input type="checkbox" data-portfolio-code="'+esc(code)+'"'+(selected.includes(code)?' checked':'')+(replayUI.busy||paperUX.acquiring?' disabled':'')+'><span>'+esc(market.get(code).name)+'<small>'+esc(code)+'</small></span></label>').join(''):'<p>没有符合搜索条件且历史足够的股票。清除搜索或获取更多日线后重试。</p>'):'<p>请选择“新浪独立历史日线”或“通达信历史日线”，获取该来源数据后再选择组合股票。其他来源失败不影响当前来源。</p>';
       replayUI.portfolioPickerKey=key;
     }
     document.getElementById('portfolioSelectionStatus').textContent='已选 '+selected.length+' / 10 只 · 共用100万元模拟资金';
+    document.getElementById('portfolioPoolStatus').textContent=supported?'当前来源：'+codes.length+'只可开户 / '+(CFG.meta.requested||market.size)+'只配置股票；已读到'+market.size+'只历史。单个组合可选2—10只；“选用常见股票”只是快捷选择。':'准备所选来源的历史日线后，这里会显示可选股票数量；来源中至少25根过去日线的普通A股才可开户。';
+    document.getElementById('portfolioStockFilter').disabled=!supported||replayUI.busy||paperUX.acquiring;
+    document.getElementById('portfolioClearSelection').disabled=!selected.length||replayUI.busy||paperUX.acquiring;
     document.getElementById('portfolioDefaults').disabled=!supported||replayUI.busy||paperUX.acquiring;
     document.getElementById('portfolioBegin').disabled=!supported||replayUI.busy||paperUX.acquiring||selected.length<2||selected.length>10;
     document.getElementById('replaySourceHint').textContent='开户来源：'+(CFG?.meta?.mode===bridge.source?CFG.meta.source:bridge.source==='tdx-history'?'通达信历史日线':'新浪独立历史日线')+'；同一账户只使用该来源的不复权固定快照。选择2—10只共用100万元模拟资金，已有账户保留。';
@@ -342,7 +362,7 @@ function renderPortfolioControls(active) {
   document.getElementById('portfolioPositions').innerHTML='<table><thead><tr><th>股票 / 看图</th><th>持仓</th><th>当日可卖 / 次日可委托</th><th>持仓市值</th><th>估值日期 / 委托状态</th></tr></thead><tbody>'+v.valuations.map(stock=>{
     const p=v.positions[stock.code];return '<tr><td><button type="button" data-portfolio-select="'+esc(stock.code)+'" aria-pressed="'+String(stock.code===state.code)+'">'+esc(stock.name)+' '+esc(stock.code)+'</button></td><td>'+p.qty+'股</td><td>'+p.availableToday+' / '+p.nextDayOrderable+'股</td><td>¥'+fmt(p.marketValue)+'</td><td>'+esc(p.valuationDate)+(p.stale?' · 旧价估值 / 禁止委托':' · 当日数据')+'</td></tr>';
   }).join('')+'</tbody></table>';
-  document.getElementById('portfolioAccountHint').textContent='所有股票共用同一笔资金；支持手工委托与外部逐股指令，推进会处理整个账户。'+(v.valuations.some(i=>i.stale)?'当前存在行情缺口，相关股票禁止委托；持仓按标注日期估值，有持仓旧价时阻止新增策略买入。':'当前各股均有该组合日行情。');
+  document.getElementById('portfolioAccountHint').textContent='当前账户固定为'+v.codes.length+'只股票；需要更换或增加股票时，可点上方“退出当前账户”后重新选股开户。原账户、持仓与挂单保留。'+(v.valuations.some(i=>i.stale)?'当前存在行情缺口，相关股票禁止委托；持仓按标注日期估值，有持仓旧价时阻止新增策略买入。':'当前各股均有该组合日行情。');
 }
 async function beginPortfolioReplay() {
   if(paperAuth.required||replayUI.busy||paperUX.acquiring||!selectedReplaySourceReady()||replayUI.portfolioSelection.length<2||replayUI.portfolioSelection.length>10)return false;

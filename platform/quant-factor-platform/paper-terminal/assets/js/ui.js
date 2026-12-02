@@ -20,10 +20,12 @@ function renderWorkspaceMode() {
   app.classList.toggle('mode-observe', !active && !setup); app.classList.toggle('mode-setup', setup); app.classList.toggle('mode-replay', active);
   hide('accountSummary', !active); hide('executionDock', !active); hide('replayWorkflow', !active && !setup);
   hide('replayBegin', active); hide('replayStep', !active); hide('replayRestore', active || !paperUX.hasReplay);
+  hide('replayLeave',!active);hide('portfolioCancel',!setup);
   document.getElementById('modeObserve').setAttribute?.('aria-pressed', String(!active && !setup));
   document.getElementById('modeReplay').setAttribute?.('aria-pressed', String(active || setup));
   const locked=paperUX.acquiring || (typeof replayUI!=='undefined' && replayUI.busy);
   document.getElementById('modeObserve').disabled=locked;document.getElementById('modeReplay').disabled=locked;
+  document.getElementById('replayLeave').disabled=!!replayUI?.busy;document.getElementById('portfolioCancel').disabled=!!replayUI?.busy;
   document.getElementById('modeHint').textContent = active ? '历史模拟 · 固定开户来源 · 下一日开盘模型' : setup ? '选择独立历史来源，准备数据后选股开户；来源间不混用。' : '查看行情与图表，不生成成交。';
   if (active) { document.getElementById('marketSource').disabled = true; document.getElementById('refreshMarket').textContent = '同步回放进度'; }
   else document.getElementById('refreshMarket').textContent = '刷新显示';

@@ -4,3 +4,6 @@
 .source-guide a{color:var(--blue);margin-left:8px}
 .source-guide button{padding:6px 10px;border:1px solid var(--line2);border-radius:4px;background:var(--panel3);color:var(--text)}
 #paperLoginNotice:not([hidden]){border-color:#725d33;color:var(--gold)}
+#portfolioStockFilter{background:var(--panel3);color:var(--text);border:1px solid var(--line2);border-radius:4px;padding:7px 9px;min-width:140px;max-width:210px}
+#portfolioPoolStatus{font-size:12px;line-height:1.7;color:var(--text2)}
+#replayLeave{border-color:#725d33;color:var(--gold)}

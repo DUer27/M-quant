@@ -54,7 +54,7 @@
   </section>
 
   <section class="paper-overview panel" id="paperOverview" aria-label="模拟盘功能与账户概览">
-    <div class="overview-heading"><div><h2>模拟盘工作台</h2><p id="overviewScope">正在读取当前服务保存的账户；不会生成委托或成交。</p></div><div class="overview-heading-actions"><span class="overview-badge">历史模拟 · 实时成交未开放</span><button id="overviewNewPortfolio" type="button">选择来源并准备组合账户</button><button id="overviewRefresh" type="button">刷新账户状态</button></div></div>
+    <div class="overview-heading"><div><h2>模拟盘工作台</h2><p id="overviewScope">正在读取当前服务保存的账户；不会生成委托或成交。</p></div><div class="overview-heading-actions"><span class="overview-badge">历史模拟 · 实时成交未开放</span><button id="replayLeave" type="button" hidden title="关闭当前回放，保留账户、持仓与挂单，可稍后继续">退出当前账户</button><button id="portfolioCancel" type="button" hidden>取消新建账户</button><button id="overviewNewPortfolio" type="button">选择来源并准备组合账户</button><button id="overviewRefresh" type="button">刷新账户状态</button></div></div>
     <div class="overview-grid">
       <article class="overview-card" id="overviewAccountCard"><span>已保存账户</span><strong id="overviewAccount">正在读取</strong><p id="overviewAccountDetail">读取后显示股票和回放日期</p><button id="overviewContinue" type="button" disabled>继续该账户回放</button></article>
       <article class="overview-card" id="overviewOrderCard"><span>委托与成交</span><strong id="overviewOrders">—</strong><p id="overviewOrdersDetail">读取后显示挂单、成交与预留</p><button id="overviewViewOrders" type="button" disabled>查看委托与成交</button></article>
@@ -67,10 +67,11 @@
       <section class="replay-controls panel" id="replayWorkflow" aria-label="历史模拟成交">
         <div class="replay-workflow-heading"><h3>历史回放</h3><p>①选股并新建 → ②提交限价委托 → ③推进下一日撮合</p></div><div class="replay-workflow-actions">
         <button id="replayBegin" type="button">用所选股票新建回放</button><button id="replayRestore" type="button">继续上次回放</button>
-        <button id="replayStep" type="button" disabled>推进下一日并撮合</button><button id="replayLeave" type="button" hidden>返回行情观察</button>
+        <button id="replayStep" type="button" disabled>推进下一日并撮合</button>
         </div><details id="portfolioSetup"><summary>新建组合账户 · 2—10只股票共用资金</summary>
           <p id="replaySourceHint">从所选独立历史来源选择2—10只，新账户共用100万元模拟资金；开户后固定该来源及快照。已有账户与挂单保留，切换观察来源不会改写账户。</p>
-          <div class="strategy-toolbar"><button id="portfolioDefaults" type="button">选用三只常见股票</button><strong id="portfolioSelectionStatus">尚未选择股票</strong><button id="portfolioBegin" type="button" disabled>新建组合历史账户</button></div>
+          <p id="portfolioPoolStatus" role="status"></p>
+          <div class="strategy-toolbar"><label for="portfolioStockFilter">搜索股票</label><input id="portfolioStockFilter" type="search" placeholder="股票名称或代码" maxlength="40" /><button id="portfolioDefaults" type="button">选用常见股票</button><button id="portfolioClearSelection" type="button">清空已选股票</button><strong id="portfolioSelectionStatus">尚未选择股票</strong><button id="portfolioBegin" type="button" disabled>新建组合历史账户</button></div>
           <div id="portfolioStockPicker" class="portfolio-stock-picker" role="group" aria-label="选择组合股票"></div>
           <p>组合按已观测日期统一推进；某股缺少当天行情时禁止委托和成交，持仓沿用最近已知收盘估值并标注日期。支持手工委托或外部逐股指令；不自动运行组合策略源码。</p>
         </details><details><summary>成交模型与费用</summary><p>收盘后限价委托，下一已观测日开盘尝试，全额成交或失效。保留资金/股票，撤单释放；当日买入不能同日成交卖出。佣金万2.5、最低5元；过户费万0.1，卖出印花税万5。以上为模型默认参数。</p><p>不还原盘口排队、滑点、历史ST、真实涨跌停或分红送转；单一价、零成交或异常跳空保守跳过。单日成交量1%仅为模型容量上限。盈亏仅供练习。</p></details>
@@ -79,7 +80,7 @@
           <div class="strategy-toolbar"><label for="replayStrategySelect">历史策略</label><select id="replayStrategySelect"><option value="ma5-20.v1">MA5/MA20趋势示例</option></select><button id="strategyToggle" type="button">启用示例策略</button><button id="strategyEvaluate" type="button" disabled>评估当前日（不推进）</button><strong id="strategyState" role="status">未启用</strong></div>
           <p>仅历史回放：启用后，每次推进前评估当前收盘，委托在下一数据日尝试成交。单次入场预算上限为账户权益20%（含费用）；同日不重复发信号，有待成交委托时不叠加。暂停会撤销未成交策略委托，手工委托与持仓保留。</p>
           <details><summary>策略信号 → 风控 → 委托 → 成交日志</summary><div id="strategyLogs" class="strategy-log-table"></div></details>
-          <small>用于验证链路的内置示例，使用固定通达信不复权历史；未证明收益有效，不连接实时或真实交易。</small>
+          <small>用于验证链路的内置示例，使用开户来源的不复权固定历史；未证明收益有效，不连接实时或真实交易。</small>
         </section>
         <p id="replayStatus" role="status">观察模式：实时撮合仍关闭。历史模拟可单独启用。</p>
         <section id="orderBatchReview" class="order-batch-review" hidden aria-label="所选委托操作预览">
