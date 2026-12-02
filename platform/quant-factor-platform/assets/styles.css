@@ -2925,7 +2925,7 @@ meter {
 .quant-engineer-library-panel .quant-engineer-factor-card, .quant-engineer-library-panel .quant-engineer-strategy-card { cursor: pointer; }
 .quant-engineer-library-panel .quant-engineer-factor-card:hover, .quant-engineer-library-panel .quant-engineer-strategy-card:hover { border-color: var(--primary); box-shadow: 0 4px 14px rgba(20,110,180,.08); }
 .quant-engineer-library-panel .quant-engineer-factor-card { position: relative; }
-.quant-engineer-library-panel .quant-engineer-factor-card::after, .quant-engineer-library-panel .quant-engineer-strategy-card::after { color: var(--primary); content: '点击查看详情'; font-size: 10px; position: absolute; right: 12px; top: 12px; }
+.quant-engineer-library-panel .quant-engineer-strategy-card::after { color: var(--primary); content: '点击查看详情'; font-size: 10px; position: absolute; right: 12px; top: 12px; }
 .quant-engineer-library-panel .quant-engineer-factor-card, .quant-engineer-library-panel .quant-engineer-strategy-card { position: relative; }
 .quant-engineer-strategy-library-grid { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .quant-engineer-library-panel .quant-engineer-strategy-card dl { margin-top: 8px; }
@@ -2939,3 +2939,6 @@ meter {
 .quant-engineer-strategy-library-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 980px) { .quant-engineer-library-panel .quant-engineer-factor-grid, .quant-engineer-strategy-library-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .quant-engineer-library-heading { align-items: stretch; flex-direction: column; gap: 8px; } .quant-engineer-library-search { min-width: 0; width: 100%; } .quant-engineer-library-panel .quant-engineer-factor-grid, .quant-engineer-strategy-library-grid { grid-template-columns: 1fr; } }
+
+.mquant-logout { background: #f7fafc; border: 1px solid var(--border); border-radius: 6px; color: var(--muted); cursor: pointer; font-size: 12px; padding: 8px 10px; white-space: nowrap; }
+.mquant-logout:hover { border-color: var(--primary); color: var(--primary); }

@@ -49,6 +49,7 @@
               <span>开发环境</span>
               <strong id="api-url">/api</strong>
             </div>
+            <button id="mquant-logout" class="mquant-logout" type="button">退出登录</button>
           </div>
           <div class="load-strip" id="data-load-strip" hidden>
             <span class="load-spinner"></span>
@@ -1668,5 +1669,11 @@
     </script>
     <script type="module" src="/assets/data-backtest.js?v=20261129-strategy-adapter"></script>
     <script type="module" src="/assets/quant-engineer.js?v=20261201"></script>
+    <script>
+      document.querySelector('#mquant-logout')?.addEventListener('click', async () => {
+        await fetch('/auth/logout', { method: 'POST' });
+        location.href = '/login';
+      });
+    </script>
   </body>
 </html>

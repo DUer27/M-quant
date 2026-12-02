@@ -8,7 +8,7 @@ import {
   statSync,
   writeFileSync,
 } from 'node:fs';
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { createServer, request as httpRequest } from 'node:http';
 import { basename, extname, join, normalize } from 'node:path';
@@ -92,6 +92,11 @@ const quantEngineerApiConfigured = Boolean(quantEngineerApiKey && quantEngineerA
 const quantEngineerModel = process.env.QUANT_ENGINEER_MODEL || process.env.OPENAI_MODEL || 'gpt-4o-mini';
 const quantEngineerApiProtocol = (process.env.QUANT_ENGINEER_API_PROTOCOL || 'auto').toLowerCase();
 const quantEngineerApiTimeoutMs = Number(process.env.QUANT_ENGINEER_API_TIMEOUT_MS || 180000);
+const accessKey = process.env.MQUANT_ACCESS_KEY || 'MQ2727';
+const maxSessions = 5;
+const sessionIdleMs = 30 * 60 * 1000;
+const authSessions = new Map();
+const authCookieName = 'mquant_session';
 const quantEngineerMarket = '中国 A 股';
 const quantEngineerUniverse = '全部 A 股（沪市、深市、北交所）；排除 ST、退市风险股、上市不足一年';
 const quantEngineerConstraints = [
@@ -192,6 +197,38 @@ const requiredStrategyHorizons = [1, 5, 10, 20];
 const primaryStrategyHorizons = [5, 10, 20];
 const akshareLatestSignalTradeabilityReviewSource = 'joinquant_akshare_latest_signal_tradeability_review';
 const coreMediumSmallLatestSignalReviewSource = 'joinquant_core_medium_small_latest_signal_review';
+
+function parseCookies(req) {
+  const header = req.headers.cookie || '';
+  return Object.fromEntries(header.split(';').map((item) => item.trim()).filter(Boolean).map((item) => {
+    const index = item.indexOf('=');
+    return index > 0 ? [item.slice(0, index), decodeURIComponent(item.slice(index + 1))] : [item, ''];
+  }));
+}
+
+function pruneAuthSessions() {
+  const cutoff = Date.now() - sessionIdleMs;
+  for (const [token, session] of authSessions) if (session.lastSeen < cutoff) authSessions.delete(token);
+}
+
+function currentAuthSession(req) {
+  pruneAuthSessions();
+  const token = parseCookies(req)[authCookieName];
+  const session = token ? authSessions.get(token) : null;
+  if (!session) return null;
+  session.lastSeen = Date.now();
+  return { token, ...session };
+}
+
+function sendLoginPage(res) {
+  const loginPath = join(root, 'login.html');
+  res.writeHead(200, { 'Cache-Control': 'no-store', 'Content-Type': 'text/html; charset=utf-8' });
+  res.end(readFileSync(loginPath, 'utf8'));
+}
+
+function sendAuthCookie(res, token) {
+  res.setHeader('Set-Cookie', `${authCookieName}=${encodeURIComponent(token)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${Math.floor(sessionIdleMs / 1000)}`);
+}
 
 const contentTypes = {
   '.css': 'text/css; charset=utf-8',
@@ -9395,6 +9432,51 @@ function handlePaperRequest(req, res, pathname) {
 
 createServer(async (req, res) => {
   const { pathname } = new URL(req.url || '/', `http://localhost:${port}`);
+  if (req.method === 'GET' && (pathname === '/login' || pathname === '/login.html')) {
+    sendLoginPage(res);
+    return;
+  }
+  if (req.method === 'GET' && pathname === '/auth/status') {
+    pruneAuthSessions();
+    sendJson(res, { authenticated: Boolean(currentAuthSession(req)), activeCount: authSessions.size, maxSessions });
+    return;
+  }
+  if (req.method === 'POST' && pathname === '/auth/login') {
+    const body = await readJsonBody(req);
+    pruneAuthSessions();
+    const existing = currentAuthSession(req);
+    if (existing) {
+      sendJson(res, { authenticated: true, activeCount: authSessions.size, maxSessions });
+      return;
+    }
+    if (String(body.key || '') !== accessKey) {
+      sendError(res, '访问密钥不正确', 401);
+      return;
+    }
+    if (authSessions.size >= maxSessions) {
+      sendError(res, '当前在线人数已达到 5 人，请稍后再试', 429);
+      return;
+    }
+    const token = randomUUID();
+    authSessions.set(token, { createdAt: Date.now(), lastSeen: Date.now() });
+    sendAuthCookie(res, token);
+    sendJson(res, { authenticated: true, activeCount: authSessions.size, maxSessions });
+    return;
+  }
+  if (req.method === 'POST' && pathname === '/auth/logout') {
+    const token = parseCookies(req)[authCookieName];
+    if (token) authSessions.delete(token);
+    res.setHeader('Set-Cookie', `${authCookieName}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0`);
+    sendJson(res, { authenticated: false });
+    return;
+  }
+  if (!currentAuthSession(req)) {
+    if (req.method === 'GET' && (pathname === '/' || pathname === '/index.html')) { sendLoginPage(res); return; }
+    if (pathname.startsWith('/auth/')) { sendError(res, '未登录', 401); return; }
+    if (req.method === 'GET' && !pathname.startsWith('/api/') && !pathname.includes('-api/')) { sendLoginPage(res); return; }
+    sendError(res, '未登录', 401);
+    return;
+  }
   if (handlePaperRequest(req, res, pathname)) return;
   const isApiRequest = pathname.startsWith('/api/')
     || pathname.startsWith('/strategy-backtest-api/')

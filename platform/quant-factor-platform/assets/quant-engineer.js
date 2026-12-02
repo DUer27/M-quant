@@ -174,7 +174,7 @@ async function persistAnalysis(result, payload, documentIds) {
 }
 
 function renderFactorLibraryCard(item) {
-  return `<article class="quant-engineer-factor-card" data-quant-open-detail="factor" data-detail-id="${escapeHtml(item.id)}" tabindex="0" role="button" aria-label="查看因子${escapeHtml(item.name)}详情"><div class="quant-engineer-card-head"><span class="quant-engineer-factor-id">${escapeHtml(item.factor_key || item.id)}</span><span class="tag good">${escapeHtml(item.status || 'candidate')}</span></div><h3>${escapeHtml(item.name)}</h3><p><strong>计算表达：</strong>${escapeHtml(item.formula || '待补充计算表达式')}</p><p><strong>方向：</strong>${escapeHtml(item.direction || '待确认')}　<strong>来源：</strong>${escapeHtml(item.source || 'API / 研究资料')}</p><div class="quant-engineer-card-footer"><span>置信度 ${escapeHtml(item.confidence ?? '待评估')}</span><span>点击查看详情</span></div></article>`;
+  return `<article class="quant-engineer-factor-card" data-quant-open-detail="factor" data-detail-id="${escapeHtml(item.id)}" tabindex="0" role="button" aria-label="查看因子${escapeHtml(item.name)}详情"><div class="quant-engineer-card-head"><span class="quant-engineer-factor-id">${escapeHtml(item.factor_key || item.id)}</span><span class="tag good">${escapeHtml(item.status || 'candidate')}</span></div><h3>${escapeHtml(item.name)}</h3><p><strong>计算表达：</strong>${escapeHtml(item.formula || '待补充计算表达式')}</p><p><strong>方向：</strong>${escapeHtml(item.direction || '待确认')}　<strong>来源：</strong>${escapeHtml(item.source || 'API / 研究资料')}</p><div class="quant-engineer-card-footer"><span>置信度 ${escapeHtml(item.confidence ?? '待评估')}</span></div></article>`;
 }
 
 function renderStrategyLibraryCard(item) {
