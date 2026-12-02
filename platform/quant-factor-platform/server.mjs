@@ -124,6 +124,7 @@ const authSessions = new Map();
 const authCookieName = 'mquant_session';
 const quantEngineerMarket = '中国 A 股';
 const quantEngineerUniverse = '全部 A 股（沪市、深市、北交所）；排除 ST、退市风险股、上市不足一年';
+const quantEngineerContractVersion = 'quant-engineer.blueprint.v2';
 const quantEngineerConstraints = [
   '只研究中国 A 股；默认覆盖沪市、深市、北交所，排除 ST、退市风险股、上市不足一年。',
   '不编造收益、回测、实盘或未提供的数据。',
@@ -8277,6 +8278,11 @@ function quantEngineerValueText(value, fallback = '') {
   try { return JSON.stringify(value, null, 2); } catch { return String(value); }
 }
 
+function quantEngineerArray(value) {
+  if (Array.isArray(value)) return value.filter(Boolean).map((item) => quantEngineerValueText(item));
+  return value ? [quantEngineerValueText(value)] : [];
+}
+
 function normalizeQuantEngineerResult(raw, payload) {
   const result = raw && typeof raw === 'object' ? raw : {};
   const options = payload.options || {};
@@ -8285,33 +8291,70 @@ function normalizeQuantEngineerResult(raw, payload) {
   const rawStrategy = result.strategy || result.strategy_plan || result.strategy_draft || {};
   const rawValidation = result.validation || result.validations || result.next_steps || result.recommendations || [];
   const rawInsights = result.insights || result.key_insights || result.highlights || [];
+  const factors = (Array.isArray(rawFactors) ? rawFactors : []).map((factor, index) => {
+    const implementation = factor.implementation || factor.execution || {};
+    const dataRequirements = factor.data_requirements || factor.input_fields || factor.required_fields || [];
+    const code = quantEngineerValueText(implementation.code || factor.code, '');
+    const formula = quantEngineerValueText(factor.formula || factor.expression || factor.definition, '');
+    const executableStatus = code && formula && dataRequirements.length ? 'ready' : 'blocked';
+    return {
+      contract_version: quantEngineerContractVersion,
+      id: quantEngineerValueText(factor.id || factor.key || factor.factor_id, `API_${String(index + 1).padStart(2, '0')}`),
+      name: quantEngineerValueText(factor.name || factor.title, `候选因子 ${index + 1}`),
+      formula: formula || '待补充计算表达式',
+      expression: quantEngineerValueText(factor.expression || factor.formula, formula || '待补充计算表达式'),
+      direction: quantEngineerValueText(factor.direction || factor.sign, '待确认'),
+      source: quantEngineerValueText(factor.source || factor.evidence, 'API 返回'),
+      confidence: quantEngineerValueText(factor.confidence, '待评估'),
+      data_requirements: Array.isArray(dataRequirements) ? dataRequirements : [dataRequirements],
+      frequency: quantEngineerValueText(factor.frequency || factor.data_frequency, options.horizon || '日频'),
+      availability_lag: quantEngineerValueText(factor.availability_lag || factor.point_in_time_rule, '必须使用公告/披露可得时间'),
+      preprocessing: factor.preprocessing || factor.preprocess || { winsorize: '待定义', standardize: '待定义', neutralization: '待定义' },
+      missing_data_policy: quantEngineerValueText(factor.missing_data_policy || factor.missing, '缺失则剔除该样本，不插值'),
+      implementation: { language: implementation.language || 'python', function_name: implementation.function_name || `compute_${String(factor.id || factor.key || `factor_${index + 1}`).toLowerCase()}`, code },
+      executable_status: executableStatus,
+      validation_requirements: quantEngineerArray(factor.validation_requirements || factor.validation),
+    };
+  });
+  const strategyImplementation = rawStrategy.implementation || rawStrategy.execution || {};
+  const strategyCode = quantEngineerValueText(strategyImplementation.code || rawStrategy.code, '');
+  const strategyUniverse = `${quantEngineerUniverse}${rawStrategy.universe || rawStrategy.stock_scope ? `；API补充：${quantEngineerValueText(rawStrategy.universe || rawStrategy.stock_scope)}` : ''}`;
+  const strategy = {
+    contract_version: quantEngineerContractVersion,
+    id: quantEngineerValueText(rawStrategy.id || rawStrategy.key, 'strategy_draft'),
+    name: quantEngineerValueText(rawStrategy.name || rawStrategy.title, 'API 策略草案'),
+    universe: strategyUniverse,
+    frequency: quantEngineerValueText(rawStrategy.frequency || rawStrategy.data_frequency, options.horizon || '日频'),
+    ranking: quantEngineerValueText(rawStrategy.ranking || rawStrategy.selection || rawStrategy.logic, '待补充排序逻辑'),
+    factor_inputs: rawStrategy.factor_inputs || rawStrategy.factors || factors.map((factor) => factor.id),
+    filters: rawStrategy.filters || rawStrategy.selection_filters || ['排除 ST、退市风险股、上市不足一年'],
+    rebalance: quantEngineerValueText(rawStrategy.rebalance || rawStrategy.rebalance_rule, '待确定调仓周期'),
+    entry_rule: quantEngineerValueText(rawStrategy.entry_rule || rawStrategy.entry, '待补充入场规则'),
+    exit_rule: quantEngineerValueText(rawStrategy.exit_rule || rawStrategy.exit, '待补充退出规则'),
+    position_sizing: rawStrategy.position_sizing || rawStrategy.sizing || '待定义',
+    execution: rawStrategy.execution_rules || rawStrategy.execution || { price: 'next_open', limit_up_down: '不得假设必然成交', suspended: '延迟或保留旧仓' },
+    cost_model: rawStrategy.cost_model || { commission: '待配置', stamp_duty: '待配置', slippage: '待配置' },
+    risk: quantEngineerValueText(rawStrategy.risk || rawStrategy.risk_constraints || rawStrategy.constraints, '暂不约束'),
+    implementation: { language: strategyImplementation.language || 'python', function_name: strategyImplementation.function_name || 'build_strategy_signals', code: strategyCode },
+    executable_status: strategyCode && (rawStrategy.entry_rule || rawStrategy.entry) && (rawStrategy.exit_rule || rawStrategy.exit) ? 'ready' : 'blocked',
+    validation_requirements: quantEngineerArray(rawStrategy.validation_requirements || rawStrategy.validation),
+  };
   return {
+    contract_version: quantEngineerContractVersion,
     meta: {
       chars: Number(result.meta?.chars || material.length),
       words: Number(result.meta?.words || material.trim().split(/\s+/).filter(Boolean).length),
       sourceCount: Number(result.meta?.sourceCount || payload.files?.length || 1),
       market: result.meta?.market || options.market || '中国 A 股',
       universe: result.meta?.universe || options.universe || quantEngineerUniverse,
-      goal: result.meta?.goal || options.goal || 'factor_strategy',
+      goal: result.meta?.goal || options.goal || 'factor_then_strategy',
       horizon: result.meta?.horizon || options.horizon || '日频',
     },
-    insights: (Array.isArray(rawInsights) ? rawInsights : [rawInsights]).filter(Boolean).map((value) => quantEngineerValueText(value)).slice(0, 12),
-    factors: (Array.isArray(rawFactors) ? rawFactors : []).map((factor, index) => ({
-      id: String(factor.id || factor.key || factor.factor_id || `API_${String(index + 1).padStart(2, '0')}`),
-      name: quantEngineerValueText(factor.name || factor.title, `候选因子 ${index + 1}`),
-      formula: quantEngineerValueText(factor.formula || factor.expression || factor.definition, '待补充计算表达式'),
-      direction: quantEngineerValueText(factor.direction || factor.sign, '待确认'),
-      source: quantEngineerValueText(factor.source || factor.evidence, 'API 返回'),
-      confidence: quantEngineerValueText(factor.confidence, '待评估'),
-    })),
-    strategy: {
-      name: quantEngineerValueText(rawStrategy.name || rawStrategy.title, 'API 策略草案'),
-      universe: `${quantEngineerUniverse}${rawStrategy.universe || rawStrategy.stock_scope ? `；API补充：${quantEngineerValueText(rawStrategy.universe || rawStrategy.stock_scope)}` : ''}`,
-      ranking: quantEngineerValueText(rawStrategy.ranking || rawStrategy.selection || rawStrategy.logic, '待补充排序逻辑'),
-      rebalance: quantEngineerValueText(rawStrategy.rebalance || rawStrategy.frequency || options.horizon, '待确定调仓周期'),
-      risk: quantEngineerValueText(rawStrategy.risk || rawStrategy.risk_constraints || rawStrategy.constraints, '待补充风险约束'),
-    },
-    validation: (Array.isArray(rawValidation) ? rawValidation : [rawValidation]).filter(Boolean).map((value) => quantEngineerValueText(value)).slice(0, 12),
+    insights: quantEngineerArray(rawInsights).slice(0, 12),
+    factors,
+    strategy,
+    validation: quantEngineerArray(rawValidation).slice(0, 12),
+    execution_readiness: { factor_ready_count: factors.filter((factor) => factor.executable_status === 'ready').length, factor_blocked_count: factors.filter((factor) => factor.executable_status !== 'ready').length, strategy_status: strategy.executable_status, next_step: strategy.executable_status === 'ready' ? '可进入适配器和回测预检' : '补齐执行代码、入口/退出规则和数据字段后再进入回测' },
   };
 }
 
@@ -8386,7 +8429,7 @@ async function analyzeWithQuantEngineerApi(payload) {
     options: { ...(payload.options || {}), market: quantEngineerMarket, universe: quantEngineerUniverse },
     constraints: quantEngineerConstraints,
   };
-  const systemPrompt = `你是量化工程开发师。请把用户提供的策略资料、财报或研报转换成可验证的量化研究蓝图。只输出严格 JSON，不要 Markdown，不要额外解释。JSON 必须包含：meta（chars、words、sourceCount、market、universe、goal、horizon）、insights（字符串数组）、factors（对象数组，每项包含 id、name、formula、direction、source、confidence）、strategy（包含 name、universe、ranking、rebalance、risk）、validation（字符串数组）。必须严格遵守以下系统约束：${quantEngineerConstraints.join('；')} 严禁编造历史收益、回测结果或实盘结论；无法确认的数据请明确写入 validation。`;
+  const systemPrompt = `你是量化工程开发师。请把用户提供的策略资料、财报或研报转换成可验证的量化研究蓝图。只输出严格 JSON，不要 Markdown，不要额外解释。JSON 必须符合 quant-engineer.blueprint.v2：包含 contract_version、meta、insights、factors、strategy、validation、execution_readiness。每个 factor 必须包含 id、name、formula、expression、direction、data_requirements、frequency、availability_lag、preprocessing、missing_data_policy、implementation（language、function_name、code）、validation_requirements、executable_status；strategy 必须包含 id、name、universe、frequency、factor_inputs、filters、ranking、rebalance、entry_rule、exit_rule、position_sizing、execution、cost_model、risk、implementation（language、function_name、code）、validation_requirements、executable_status。必须严格遵守以下系统约束：${quantEngineerConstraints.join('；')} 严禁编造历史收益、回测结果或实盘结论；无法确认的数据请明确写入 validation。`;
   const userPrompt = JSON.stringify({ material: String(constrainedPayload.material || '').slice(0, 120000), files: constrainedPayload.files || [], options: constrainedPayload.options || {}, constraints: constrainedPayload.constraints });
   const endpoints = quantEngineerApiProtocol === 'responses'
     ? [`${quantEngineerApiBaseUrl}/responses`]
