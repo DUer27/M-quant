@@ -204,7 +204,8 @@ function boot() {
   } else {
     const rawSource = new URLSearchParams(location.search).get('source');
     const requested = ['network','history'].includes(rawSource) ? 'sina' : rawSource;
-    bridge.source = ['tdx-history','tdx','sina','sina-daily'].includes(requested) ? requested : 'sina';
+    const defaultSource=document.getElementById('paperApp').dataset.defaultSource==='sina-daily'?'sina-daily':'sina';
+    bridge.source = ['tdx-history','tdx','sina','sina-daily'].includes(requested) ? requested : defaultSource;
     document.getElementById('marketSource').value = bridge.source;
     hideLoader();document.getElementById('feedStatus').textContent='正在核对所选来源的已保存行情…';refreshSaved();
   }

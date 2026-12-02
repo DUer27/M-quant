@@ -68,6 +68,7 @@ export function createPaperMarket({ projectRoot, parseCsv, now = () => new Date(
   const json = path => JSON.parse(read(path));
   function getIndependentDaily() {
     const library=json(join(projectRoot,'platform/quant-factor-platform/config/stock-library.json')),stocks=library.stocks.filter(s=>s.daily);
+    let receipt=null;try{receipt=json(join(savedRoot,'providers/sina/daily-raw/bundled-history.json'));}catch{}
     const symbols=[],unavailable=[],today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(now());
     for(const stock of stocks) {
       try {
@@ -78,11 +79,12 @@ export function createPaperMarket({ projectRoot, parseCsv, now = () => new Date(
         const receivedAt=clock(saved.received_at);
         if(rows.length<25||rows.some(r=>r.d>=today||r.d>receivedAt.slice(0,10))||rows.at(-1).d!==day(saved.as_of))throw Error('独立日线数量或历史日期不符，请重新获取');
         const last=rows.at(-1),previous=rows.at(-2);
-        symbols.push({code:stock.code,name:stock.name,tag:'新浪不复权历史',type:'stock',prevClose:previous.c,quote:{last:last.c,open:last.o,high:last.h,low:last.l,volume:last.v,amount:last.amount,volRatio:null},day:rows,min:[],depth:{asks:[],bids:[]},provenance:{daily:'sina.daily.raw',quote:'historical.close',adjust:'none',sourceDate:last.d,sourceTime:null,receivedAt,strategyEligible:false,closureVerified:false}});
+        symbols.push({code:stock.code,name:stock.name,tag:'新浪不复权历史',type:'stock',prevClose:previous.c,quote:{last:last.c,open:last.o,high:last.h,low:last.l,volume:last.v,amount:last.amount,volRatio:null},day:rows,min:[],depth:{asks:[],bids:[]},provenance:{daily:'sina.daily.raw',quote:'historical.close',adjust:'none',sourceDate:last.d,sourceTime:null,receivedAt,strategyEligible:false,closureVerified:false,cacheOrigin:receipt?.source_run_id===saved.run_id&&(receipt?.seeded_codes||receipt?.imported_codes)?.includes(stock.code)?'bundled-history':'collection-cache'}});
       }catch(e){unavailable.push({code:stock.code,reason:e.code==='ENOENT'?'尚未获取该来源的历史数据':e.message});}
     }
     if(!symbols.length)throw notReady('sina-daily','尚无新浪独立历史日线。点击“获取最新数据”准备数据，无需安装通达信；至少25根过去日线后可新建回放。');
-    return {meta:{schema:'mquant.paper-market.v1',mode:'sina-daily',source:'新浪独立历史日线（不复权）',builtAt:now().toISOString(),poolVersion:library.version,available:symbols.length,requested:stocks.length,unavailable,executionAllowed:false,warnings:['独立获取并保存，不读取通达信或新浪前复权缓存。仅今天之前的历史日线，不含实时行情；来源有网络失败或缺口时可重试。','历史模拟使用固定快照，价格异常跳空保守跳过，未还原分红送转。']},defaultSymbol:symbols[0].code,watchlist:symbols.map(s=>s.code),ticker:[],symbols};
+    const bundledCount=symbols.filter(s=>s.provenance.cacheOrigin==='bundled-history').length;
+    return {meta:{schema:'mquant.paper-market.v1',mode:'sina-daily',source:'新浪独立历史日线（不复权）',builtAt:now().toISOString(),poolVersion:library.version,available:symbols.length,requested:stocks.length,unavailable,executionAllowed:false,bundledHistoryStocks:bundledCount,warnings:[...(bundledCount?['当前'+bundledCount+'只沿用随版本提供的历史包；日期以各股标示为准，不代表本轮联网取数或实时行情。']:[]),'独立获取并保存，不读取通达信或新浪前复权缓存。仅今天之前的历史日线，不含实时行情；来源有网络失败或缺口时可重试。','历史模拟使用固定快照，价格异常跳空保守跳过，未还原分红送转。']},defaultSymbol:symbols[0].code,watchlist:symbols.map(s=>s.code),ticker:[],symbols};
   }
   function getTdxHistory() {
     const library=json(join(projectRoot,'platform/quant-factor-platform/config/stock-library.json'));

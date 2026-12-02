@@ -1,9 +1,9 @@
 // Shared actions for the collection page and paper terminal. Sources remain separate.
-export function createSourceRefresh({library, sourceCatalog, tdx, tdxHistory, intraday, daily, independentDaily, market}) {
+export function createSourceRefresh({library, sourceCatalog, tdx, tdxHistory, intraday, daily, independentDaily, market,bundledHistory=null}) {
   const ids=['tdx-history','tdx','sina','sina-daily','network','history'];
   function options() {
     const lib=library();let catalog,tdxError=null;try{catalog=sourceCatalog.status();}catch(e){catalog={revision:null,tdx_codes:[]};tdxError='通达信分类配置不可用，请核查配置；公网历史来源仍可使用';}
-    return {pool_version:lib.version,source_revision:catalog.revision,tdx_error:tdxError,sources:[
+    return {pool_version:lib.version,source_revision:catalog.revision,tdx_error:tdxError,bundled_history:bundledHistory,sources:[
       {id:'tdx-history',name:'通达信 · 历史日线',count:lib.stocks.filter(s=>s.daily).length,note:'定向下载后读取，每股目标250根；不复权。'},
       {id:'tdx',name:'通达信 · 报价/权限试验',count:catalog.tdx_codes.length,note:'保留官方本地接口；分钟按实际权限返回，源时刻未知不用于实时成交。'},
       {id:'sina-daily',name:'新浪独立历史日线 · 不复权',group:'public',history_replay:true,count:lib.stocks.filter(s=>s.daily).length,note:'无需通达信。独立下载今天之前最多250根日线；可新建历史单股/组合账户，不使用前复权观察缓存。'},

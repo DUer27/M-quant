@@ -1,0 +1,16 @@
+{
+  "schema": "mquant.bundled-paper-history.v1",
+  "id": "sina-raw-50-20261202",
+  "archive": "sina-history-50-initial-cache-20261202.zip",
+  "sha256": "24dbbd2739eff1b1c5e3912674bfff3979798b22f97e7f3d9e544ad1fa2e3588",
+  "source": "sina.daily.raw",
+  "adjust": "none",
+  "library_version": 4,
+  "stock_count": 50,
+  "bar_count": 12500,
+  "as_of_dates": [
+    "2026-12-01"
+  ],
+  "max_uncompressed_bytes": 8388608,
+  "historical_only": true
+}

@@ -13,13 +13,14 @@ export function createIndependentDaily({projectRoot,python,now=()=>new Date(),sp
   const pool=()=>{const lib=read(join(projectRoot,'platform/quant-factor-platform/config/stock-library.json')),stocks=lib?.stocks?.filter(s=>s.daily).map(({code,name})=>({code,name}));if(!Number.isInteger(lib?.version)||!stocks?.length||stocks.length>50||stocks.some(s=>!/^(00|30|60)\d{4}$/.test(s.code)))throw Error('独立日线股票池无效');return {version:lib.version,stocks};};
   let active=null;
   function status() {
-    const cfg=pool(),control=read(join(runtime,'control.json')),saved=read(join(runtime,'latest.json'));
+    const cfg=pool(),control=read(join(runtime,'control.json')),saved=read(join(runtime,'latest.json'));let receipt=null;try{receipt=read(join(runtime,'bundled-history.json'));}catch{}
     const report=saved&&(!control||saved.request_id===control.request_id)?saved:null;
     const age=control?(now()-Date.parse(control.started_at))/1000:Infinity;
     const waiting=!!active||control?.state==='running'&&age>=0&&age<370;
-    return {source:'sina-daily',state:waiting?'running':control?.state==='failed'?'failed':control?.state==='running'?'interrupted':report?.state||'not_started',active:waiting,can_start:!waiting&&age>=5,
+    const bundled=!!report&&receipt?.schema==='mquant.bundled-history-receipt.v1'&&typeof report.run_id==='string'&&report.run_id===receipt.source_run_id&&!control;
+    return {source:'sina-daily',state:waiting?'running':control?.state==='failed'?'failed':control?.state==='running'?'interrupted':bundled?'bundled_history':report?.state||'not_started',active:waiting,can_start:!waiting&&age>=5,
       run:report?.run_id||null,coverage:report?.coverage||null,error:control?.error||report?.error||null,finished_at:report?.finished_at||null,pool_version:cfg.version,automatic_enabled:false,
-      note:'新浪不复权历史日线，独立缓存；无需通达信。仅手动获取今天之前的数据，最多50只、每股250根，2个并发，总时限6分钟。失败保留该来源上次成功数据。'};
+      note:(bundled?'已使用随版本提供的历史包，数据日期'+(receipt.as_of_dates||[]).join('、')+'；这不是本轮联网获取。':'')+'新浪不复权历史日线，独立缓存；无需通达信。仅手动获取今天之前的数据，最多50只、每股250根，2个并发，总时限6分钟。失败保留该来源上次成功数据。'};
   }
   function start({expected_library_version,codes}={}) {
     const cfg=pool();if(expected_library_version!==cfg.version)throw Error('股票库版本已变化，请刷新后重试');

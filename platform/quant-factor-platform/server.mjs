@@ -34,6 +34,7 @@ import { createSourceRefresh } from './source-refresh.mjs';
 import { createPaperReplay } from './paper-replay.mjs';
 import {createIndependentDaily} from './independent-daily.mjs';
 import {paperWriteAllowed} from './paper-request-policy.mjs';
+import {initializePaperHistoryBundle} from './paper-history-bootstrap.mjs';
 import { createPaperDesk } from './paper-desk.mjs';
 import { createPaperLiveFeed,quoteWorker } from './paper-live-feed.mjs';
 import { createMarketCenter } from './market-center.mjs';
@@ -81,6 +82,8 @@ const handleReturnMappingApi = createReturnMappingService({ root, projectRoot, p
 const handleFactorActivityApi = createFactorActivityService({ projectRoot, pythonExecutable, sendJson });
 const stockLibrary = createStockLibrary({projectRoot,platformRoot:root});
 stockLibrary.initialize();
+const bundledHistory=initializePaperHistoryBundle({projectRoot});
+console.log('[paper-history] '+bundledHistory.message);
 const sourceCatalog = createSourceCatalog({projectRoot});
 const tdxCollection = createTdxCollection({projectRoot,platformRoot:root,python:pythonExecutable,sourceCatalog,transport:'tq_local_http',configFile:'tdx-local.json'});
 const tdxHistory = createTdxHistory({projectRoot,python:pythonExecutable,busy:()=>tdxCollection.status().active});
@@ -94,7 +97,7 @@ const candleHistory=createCandleHistory({projectRoot,parseCsv:parseDelimitedCsv}
 const paperMarket = createPaperMarket({projectRoot, parseCsv:parseDelimitedCsv});
 const independentDaily=createIndependentDaily({projectRoot,python:pythonExecutable});
 const sourceRefresh = createSourceRefresh({library:()=>JSON.parse(readFileSync(join(root,'config/stock-library.json'),'utf8').replace(/^\uFEFF/,'')),
-  sourceCatalog,tdx:tdxCollection,tdxHistory,intraday:intradayTrial,daily:marketData,independentDaily,market:paperMarket});
+  sourceCatalog,tdx:tdxCollection,tdxHistory,intraday:intradayTrial,daily:marketData,independentDaily,market:paperMarket,bundledHistory});
 const paperReplay = createPaperReplay({projectRoot,market:paperMarket});
 const paperDesk = createPaperDesk({projectRoot});
 const marketCenter = (()=>{try{return createMarketCenter({projectRoot,library:()=>JSON.parse(readFileSync(join(root,'config/stock-library.json'),'utf8').replace(/^\uFEFF/,'')),fetchQuotes:codes=>quoteWorker({projectRoot,python:pythonExecutable,codes})});}catch(error){console.error('Market center unavailable:',error.message);const fail=()=>{throw Error('统一行情中心不可用，原账户与文件保留：'+error.message);};return Object.fromEntries(['status','master','security','upsertMaster','syncLibrary','latest','history','ingest','cachedBatch','start','pause','once','cycle','subscribe'].map(k=>[k,fail]));}})();
@@ -9467,7 +9470,7 @@ function sendPaperPage(res) {
     sendError(res, '模拟盘页面未找到，请检查内置模块。', 404);
     return;
   }
-  const html = readFileSync(paperExecutionIndexPath, 'utf8');
+  const html = readFileSync(paperExecutionIndexPath, 'utf8').replace('id="paperApp"','id="paperApp" data-default-source="'+(bundledHistory.seeded_history?'sina-daily':'sina')+'"');
   res.writeHead(200, { 'Cache-Control': 'no-store', 'Content-Type': 'text/html; charset=utf-8' });
   res.end(html);
 }
