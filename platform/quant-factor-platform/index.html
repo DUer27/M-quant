@@ -26,7 +26,6 @@
           <button data-view-target="data-collection" aria-controls="data-collection-view">数据采集中心</button>
           <button class="group-nav active" data-view-target="research-strategy" aria-controls="research-strategy-subnav">研究与策略</button>
           <button class="group-nav" data-view-target="evidence-retest" aria-controls="evidence-retest-subnav">证据与复测</button>
-          <button data-view-target="paper-watch">准模拟盘</button>
           <button data-view-target="position-stress">建仓压力测试</button>
           <button data-view-target="data-backtest" aria-controls="data-backtest-view">数据回测</button>
           <button type="button" data-view-target="model-explanation">模型解释</button>
@@ -506,76 +505,6 @@
               <div id="quant-engineer-detail-body" class="quant-engineer-detail-body"></div>
             </section>
           </div>
-        </div>
-
-        <div id="paper-watch-view" class="view">
-          <section class="panel">
-            <div class="panel-head">
-              <div>
-                <p class="eyebrow">Paper Watch</p>
-                <h2>准模拟盘观察台</h2>
-              </div>
-              <div class="paper-watch-head-actions">
-                <span class="tag neutral">策略由研究平台策略池管理</span>
-              </div>
-            </div>
-            <section class="paper-watch-console">
-              <div id="paper-watch-console-summary" class="paper-watch-console-summary"></div>
-              <div id="paper-watch-refresh-summary" class="paper-watch-refresh-summary"></div>
-              <details class="compact-details" open>
-                <summary>JoinQuant准模拟报告</summary>
-                <div id="paper-watch-joinquant-report" class="paper-watch-joinquant-report">
-                  <div class="paper-watch-note compact">
-                    <strong>策略由研究平台策略池管理</strong>
-                    <p>请在研究与策略页面的“模拟盘策略列表”中加入或移除策略；此处只展示模拟盘运行结果。</p>
-                  </div>
-                </div>
-              </details>
-              <details class="compact-details" open>
-                <summary>准模拟表现报告</summary>
-                <div id="paper-watch-performance-report" class="paper-watch-performance-report">
-                  <div class="paper-watch-note compact">
-                    <strong>等待真实观察收益</strong>
-                    <p>表现报告只使用账本中的真实收益字段；没有收益时不生成净值曲线。</p>
-                  </div>
-                </div>
-              </details>
-              <details class="compact-details" open>
-                <summary>BigQuant测试准备</summary>
-                <div id="paper-watch-bigquant-summary" class="paper-watch-bigquant-summary">
-                  <div class="paper-watch-note compact">
-                    <strong>待生成</strong>
-                    <p>生成包只包含准模拟盘真实证据和待测试输入，不包含 BigQuant 回测结论。</p>
-                  </div>
-                </div>
-                <div class="backtest-actions">
-                  <button id="build-bigquant-paper-watch-pack" type="button">生成BigQuant包</button>
-                  <a class="inline-link" href="/paper-watch-api/bigquant-test-pack.json">下载JSON包</a>
-                  <a class="inline-link" href="/paper-watch-api/bigquant-test-targets.csv">下载CSV清单</a>
-                  <a class="inline-link" href="/paper-watch-api/bigquant-test-guide.md">下载操作说明</a>
-                </div>
-              </details>
-              <div class="paper-watch-console-grid">
-                <article>
-                  <strong>最新信号</strong>
-                  <div id="paper-watch-signal-list" class="paper-watch-mini-list"></div>
-                </article>
-                <article>
-                  <strong>观察账本</strong>
-                  <div id="paper-watch-ledger-summary" class="paper-watch-mini-list"></div>
-                </article>
-                <article>
-                  <strong>升级/暂停判断</strong>
-                  <div id="paper-watch-upgrade-list" class="paper-watch-mini-list"></div>
-                </article>
-              </div>
-            </section>
-            <div id="paper-watch-list" class="paper-watch-list"></div>
-            <details class="compact-details">
-              <summary>运行约束</summary>
-              <ul id="paper-watch-controls" class="text-list"></ul>
-            </details>
-          </section>
         </div>
 
         <div id="research-agent-view" class="view active research-agent-page">
