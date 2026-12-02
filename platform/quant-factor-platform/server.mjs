@@ -8270,6 +8270,13 @@ function buildExecutionHealth() {
   };
 }
 
+function quantEngineerValueText(value, fallback = '') {
+  if (value == null || value === '') return fallback;
+  if (typeof value === 'string') return value;
+  if (typeof value === 'number' || typeof value === 'boolean') return String(value);
+  try { return JSON.stringify(value, null, 2); } catch { return String(value); }
+}
+
 function normalizeQuantEngineerResult(raw, payload) {
   const result = raw && typeof raw === 'object' ? raw : {};
   const options = payload.options || {};
@@ -8288,23 +8295,23 @@ function normalizeQuantEngineerResult(raw, payload) {
       goal: result.meta?.goal || options.goal || 'factor_strategy',
       horizon: result.meta?.horizon || options.horizon || '日频',
     },
-    insights: (Array.isArray(rawInsights) ? rawInsights : [rawInsights]).filter(Boolean).map(String).slice(0, 12),
+    insights: (Array.isArray(rawInsights) ? rawInsights : [rawInsights]).filter(Boolean).map((value) => quantEngineerValueText(value)).slice(0, 12),
     factors: (Array.isArray(rawFactors) ? rawFactors : []).map((factor, index) => ({
       id: String(factor.id || factor.key || factor.factor_id || `API_${String(index + 1).padStart(2, '0')}`),
-      name: String(factor.name || factor.title || `候选因子 ${index + 1}`),
-      formula: String(factor.formula || factor.expression || factor.definition || '待补充计算表达式'),
-      direction: String(factor.direction || factor.sign || '待确认'),
-      source: String(factor.source || factor.evidence || 'API 返回'),
-      confidence: factor.confidence == null ? '待评估' : String(factor.confidence),
+      name: quantEngineerValueText(factor.name || factor.title, `候选因子 ${index + 1}`),
+      formula: quantEngineerValueText(factor.formula || factor.expression || factor.definition, '待补充计算表达式'),
+      direction: quantEngineerValueText(factor.direction || factor.sign, '待确认'),
+      source: quantEngineerValueText(factor.source || factor.evidence, 'API 返回'),
+      confidence: quantEngineerValueText(factor.confidence, '待评估'),
     })),
     strategy: {
-      name: String(rawStrategy.name || rawStrategy.title || 'API 策略草案'),
-      universe: `${quantEngineerUniverse}${rawStrategy.universe || rawStrategy.stock_scope ? `；API补充：${String(rawStrategy.universe || rawStrategy.stock_scope)}` : ''}`,
-      ranking: String(rawStrategy.ranking || rawStrategy.selection || rawStrategy.logic || '待补充排序逻辑'),
-      rebalance: String(rawStrategy.rebalance || rawStrategy.frequency || options.horizon || '待确定调仓周期'),
-      risk: String(rawStrategy.risk || rawStrategy.risk_constraints || rawStrategy.constraints || '待补充风险约束'),
+      name: quantEngineerValueText(rawStrategy.name || rawStrategy.title, 'API 策略草案'),
+      universe: `${quantEngineerUniverse}${rawStrategy.universe || rawStrategy.stock_scope ? `；API补充：${quantEngineerValueText(rawStrategy.universe || rawStrategy.stock_scope)}` : ''}`,
+      ranking: quantEngineerValueText(rawStrategy.ranking || rawStrategy.selection || rawStrategy.logic, '待补充排序逻辑'),
+      rebalance: quantEngineerValueText(rawStrategy.rebalance || rawStrategy.frequency || options.horizon, '待确定调仓周期'),
+      risk: quantEngineerValueText(rawStrategy.risk || rawStrategy.risk_constraints || rawStrategy.constraints, '待补充风险约束'),
     },
-    validation: (Array.isArray(rawValidation) ? rawValidation : [rawValidation]).filter(Boolean).map(String).slice(0, 12),
+    validation: (Array.isArray(rawValidation) ? rawValidation : [rawValidation]).filter(Boolean).map((value) => quantEngineerValueText(value)).slice(0, 12),
   };
 }
 
