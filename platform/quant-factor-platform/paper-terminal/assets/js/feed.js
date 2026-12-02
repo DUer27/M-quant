@@ -1,0 +1,123 @@
+/* M-quant read-only feed. Missing values remain unknown; invalid packages are atomic rejects. */
+let CFG = null, ENGINE = null, DEFS = [], TICKER_CODES = [], WATCH_CODES = [];
+const market = new Map();
+const DEFAULT_ENGINE = { initialCash: 1000000, commission: .00025, minCommission: 5, stampTax: .0005, transferFee: .00001, lotSize: 100 };
+const FEED_LIMIT = { symbols: 200, bars: 20000, minutes: 60000 };
+const isText = v => typeof v === 'string' && v.trim().length > 0;
+function requiredNumber(v, label, positive = false) {
+  if (typeof v !== 'number' || !Number.isFinite(v) || (positive ? v <= 0 : v < 0)) throw new Error(label + '无效');
+  return v;
+}
+function optionalNumber(v, label, positive = false) { return v == null ? null : requiredNumber(v, label, positive); }
+function dayKey(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function parseDay(v) {
+  if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return null;
+  const a = v.split('-').map(Number), d = new Date(a[0], a[1] - 1, a[2]);
+  return dayKey(d) === v ? d : null;
+}
+function parseMinute(v) {
+  if (typeof v !== 'string') return null;
+  const m = /^(\d{4}-\d{2}-\d{2})[ T](\d{2}):(\d{2})(?::00(?:\.0+)?)?(?:\+08:00)?$/.exec(v);
+  if (!m || !parseDay(m[1]) || +m[2] > 23 || +m[3] > 59) return null;
+  return { date: parseDay(m[1]), day: m[1], hhmm: m[2] + ':' + m[3], key: m[1] + ' ' + m[2] + ':' + m[3] };
+}
+function validateFeed(raw) {
+  if (!raw || typeof raw !== 'object' || !Array.isArray(raw.symbols) || !raw.symbols.length || raw.symbols.length > FEED_LIMIT.symbols) return ['数据包必须有1—200只标的'];
+  const seen = new Set(), errors = [];
+  for (const s of raw.symbols) {
+    if (!s || !isText(s.code) || !/^[0-9A-Za-z._-]{2,16}$/.test(s.code) || seen.has(s.code) || !isText(s.name)) { errors.push('股票代码、名称无效或重复'); continue; }
+    seen.add(s.code);
+    if (!Array.isArray(s.day) || s.day.length > FEED_LIMIT.bars || (s.min != null && (!Array.isArray(s.min) || s.min.length > FEED_LIMIT.minutes))) errors.push(s.code + '行情行数无效');
+  }
+  return errors.slice(0, 6);
+}
+function normalizeOHLC(r) {
+  const o = requiredNumber(r.o ?? r.open, '开盘', true), h = requiredNumber(r.h ?? r.high, '最高', true);
+  const l = requiredNumber(r.l ?? r.low, '最低', true), c = requiredNumber(r.c ?? r.close, '收盘', true);
+  if (h < Math.max(o, c) - 1e-8 || l > Math.min(o, c) + 1e-8 || h < l) throw new Error('OHLC范围冲突');
+  return { o, h, l, c };
+}
+function uniqueSorted(rows, key) {
+  const map = new Map();
+  rows.forEach(r => { const k = key(r); if (map.has(k) && JSON.stringify(map.get(k)) !== JSON.stringify(r)) throw new Error('重复时间数据冲突'); map.set(k, r); });
+  return [...map.values()].sort((a, b) => key(a).localeCompare(key(b)));
+}
+function normalizeBars(list) {
+  return uniqueSorted(list.map(r => {
+    const date = parseDay(r.d ?? r.date); if (!date) throw new Error('日线日期无效');
+    return { date, ...normalizeOHLC(r), v: requiredNumber(r.v ?? r.volume, '日成交量'), amount: optionalNumber(r.amount, '日成交额') };
+  }), r => dayKey(r.date));
+}
+function normalizeMinutes(list) {
+  const out = uniqueSorted((list || []).map(r => {
+    const t = parseMinute(r.t ?? r.time); if (!t) throw new Error('分钟时刻无效');
+    const hasOHLC = [r.o ?? r.open, r.h ?? r.high, r.l ?? r.low, r.c ?? r.close].some(v => v != null);
+    const ohlc = hasOHLC ? normalizeOHLC(r) : null;
+    const p = requiredNumber(r.p ?? r.price ?? ohlc?.c, '分钟价格', true);
+    if (ohlc && p !== ohlc.c) throw new Error('分钟收盘与价格冲突');
+    return { date: t.date, day: t.day, hhmm: t.hhmm, key: t.key, p, v: requiredNumber(r.v ?? r.volume, '分钟成交量'), amount: optionalNumber(r.amount, '分钟成交额'), ohlc, closureVerified: false };
+  }), r => r.key);
+  let current, volume = 0, amount = 0, complete = true;
+  out.forEach(m => {
+    if (current !== m.day) { current = m.day; volume = 0; amount = 0; complete = true; }
+    volume += m.v * 100;
+    if (m.amount == null) complete = false; else amount += m.amount;
+    m.avg = complete && volume > 0 ? amount / volume : null;
+  });
+  return out;
+}
+function normalizeDepth(list) {
+  if (!Array.isArray(list || [])) throw new Error('盘口格式无效');
+  return (list || []).slice(0, 5).map(r => ({ p: requiredNumber(Array.isArray(r) ? r[0] : r.p, '盘口价', true), v: optionalNumber(Array.isArray(r) ? r[1] : r.v, '盘口量') }));
+}
+function buildSymbol(def) {
+  const bars = normalizeBars(def.day), mins = normalizeMinutes(def.min), q = def.quote;
+  if (!q || typeof q !== 'object') throw new Error(def.code + '缺少明确报价');
+  const last = requiredNumber(q.last, '最新价', true), prevClose = requiredNumber(def.prevClose ?? def.pc, '昨收', true);
+  const open = optionalNumber(q.open, '今开', true), high = optionalNumber(q.high, '最高', true), low = optionalNumber(q.low, '最低', true);
+  if (high != null && low != null && (high < low || high < last - 1e-8 || low > last + 1e-8 || (open != null && (high < open - 1e-8 || low > open + 1e-8)))) throw new Error('报价范围冲突');
+  return { code: def.code, name: def.name, tag: def.tag || '观察', dp: 2, tick: .01, isIndex: def.type === 'index', prevClose, last, open, high, low,
+    vol: optionalNumber(q.volume, '总成交量'), amount: optionalNumber(q.amount, '总成交额'), volRatio: optionalNumber(q.volRatio, '量比'), bars, mins,
+    asks: normalizeDepth(def.depth?.asks), bids: normalizeDepth(def.depth?.bids), flow: null, tape: [], provenance: def.provenance || {} };
+}
+function applyFeed(raw) {
+  const errors = validateFeed(raw); if (errors.length) return { ok: false, errors };
+  try {
+    raw.symbols.forEach(buildSymbol); // validate before JSON cloning can coerce nonfinite optional fields
+    const next = JSON.parse(JSON.stringify(raw));
+    const built = next.symbols.map(buildSymbol);
+    // A refresh cannot silently replace a newer quote/minute tail with an older one.
+    if (CFG?.meta?.mode === next.meta?.mode && CFG?.meta?.sourceRevision === next.meta?.sourceRevision && CFG?.meta?.poolVersion === next.meta?.poolVersion) {
+      built.forEach(s => {
+        const old = market.get(s.code); if (!old) return;
+        for (const k of ['sourceDate', 'sourceTime', 'receivedAt', 'minuteLastTime', 'minuteReceivedAt', 'dailyAsOf']) {
+          if (old.provenance[k] && (!s.provenance[k] || s.provenance[k] < old.provenance[k])) throw new Error(s.code + '行情时间倒退或分钟缺失，保留上次数据');
+        }
+      });
+    }
+    const defs = built.map(s => Object.freeze({ code: s.code, name: s.name, tag: s.tag, isIndex: s.isIndex }));
+    CFG = next; ENGINE = { ...DEFAULT_ENGINE }; // imported engine parameters never unlock matching
+    DEFS = defs;
+    const pick = a => Array.isArray(a) ? a.filter(c => built.some(s => s.code === c)) : null;
+    TICKER_CODES = pick(next.ticker) || []; WATCH_CODES = pick(next.watchlist) || built.map(s => s.code);
+    market.clear(); built.forEach(s => market.set(s.code, s));
+    return { ok: true, errors: [] };
+  } catch (e) { return { ok: false, errors: [e.message] }; }
+}
+function clearFeed() { CFG = null; DEFS = []; TICKER_CODES = []; WATCH_CODES = []; market.clear(); }
+async function loadFeedFromUrl(url) {
+  const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 12000);
+  try {
+    const r = await fetch(url, { cache: 'no-store', signal: controller.signal });
+    const json = await r.json(); if (!r.ok) throw new Error(json.error || json.message || 'HTTP ' + r.status);
+    return { ok: true, data: json };
+  } catch (e) { return { ok: false, errors: ['读取失败：' + e.message] }; }
+  finally { clearTimeout(timer); }
+}
+function loadFeedFromFile(file) {
+  return new Promise(resolve => {
+    const reader = new FileReader();
+    reader.onload = () => { try { resolve({ ok: true, data: JSON.parse(String(reader.result)) }); } catch (e) { resolve({ ok: false, errors: ['JSON解析失败'] }); } };
+    reader.onerror = () => resolve({ ok: false, errors: ['文件读取失败'] }); reader.readAsText(file, 'utf-8');
+  });
+}

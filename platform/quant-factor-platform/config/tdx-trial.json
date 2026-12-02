@@ -1,0 +1,11 @@
+{
+  "schema": "tdx-trial.v1",
+  "endpoints": [
+    { "host": "110.41.147.114", "port": 7709 },
+    { "host": "124.71.187.122", "port": 7709 },
+    { "host": "180.153.18.170", "port": 7709 }
+  ],
+  "socket_timeout_seconds": 2.5,
+  "deadline_seconds": 30,
+  "minute_count": 240
+}

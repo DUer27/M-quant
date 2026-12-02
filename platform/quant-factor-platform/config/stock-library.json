@@ -1,9 +1,9 @@
 {
   "schema": "stock-library.v1",
   "id": "9d7340ac-3fc8-4123-b1c4-00bb14c69fe5",
-  "version": 2,
-  "updated_at": "2026-11-25T07:58:28.303Z",
-  "reason": "常见股票替换示例：贵州茅台/招商银行替换万科A/新希望；原名单与缓存保留",
+  "version": 4,
+  "updated_at": "2026-12-02T08:48:31.072Z",
+  "reason": "用户修改采集股票池",
   "stocks": [
     {
       "code": "000001",
@@ -544,6 +544,546 @@
       "minute": false,
       "audit": false,
       "priority": 1
+    },
+    {
+      "code": "600000",
+      "name": "浦发银行",
+      "daily": false,
+      "quote": false,
+      "minute": false,
+      "audit": false,
+      "priority": 1
+    },
+    {
+      "code": "600009",
+      "name": "上海机场",
+      "daily": false,
+      "quote": false,
+      "minute": false,
+      "audit": false,
+      "priority": 1
+    },
+    {
+      "code": "600028",
+      "name": "中国石化",
+      "daily": false,
+      "quote": false,
+      "minute": false,
+      "audit": false,
+      "priority": 1
+    },
+    {
+      "code": "600031",
+      "name": "三一重工",
+      "daily": false,
+      "quote": false,
+      "minute": false,
+      "audit": false,
+      "priority": 1
+    },
+    {
+      "code": "600050",
+      "name": "中国联通",
+      "daily": false,
+      "quote": false,
+      "minute": false,
+      "audit": false,
+      "priority": 1
+    },
+    {
+      "code": "600104",
+      "name": "上汽集团",
+      "daily": false,
+      "quote": false,
+      "minute": false,
+      "audit": false,
+      "priority": 1
+    },
+    {
+      "code": "600309",
+      "name": "万华化学",
+      "daily": false,
+      "quote": false,
+      "minute": false,
+      "audit": false,
+      "priority": 1
+    },
+    {
+      "code": "601166",
+      "name": "兴业银行",
+      "daily": false,
+      "quote": false,
+      "minute": false,
+      "audit": false,
+      "priority": 1
+    },
+    {
+      "code": "601288",
+      "name": "农业银行",
+      "daily": false,
+      "quote": false,
+      "minute": false,
+      "audit": false,
+      "priority": 1
+    },
+    {
+      "code": "601857",
+      "name": "中国石油",
+      "daily": false,
+      "quote": false,
+      "minute": false,
+      "audit": false,
+      "priority": 1
+    },
+    {
+      "code": "600010",
+      "name": "包钢股份",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "600011",
+      "name": "华能国际",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "600015",
+      "name": "华夏银行",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "600016",
+      "name": "民生银行",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "600018",
+      "name": "上港集团",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "600019",
+      "name": "宝钢股份",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "600025",
+      "name": "华能水电",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "600029",
+      "name": "南方航空",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "600048",
+      "name": "保利发展",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "600066",
+      "name": "宇通客车",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "600089",
+      "name": "特变电工",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "600111",
+      "name": "北方稀土",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "600150",
+      "name": "中国船舶",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "600176",
+      "name": "中国巨石",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "000027",
+      "name": "深圳能源",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "000039",
+      "name": "中集集团",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "000050",
+      "name": "深天马Ａ",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "000060",
+      "name": "中金岭南",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "000066",
+      "name": "中国长城",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "000069",
+      "name": "华侨城Ａ",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "000089",
+      "name": "深圳机场",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "000402",
+      "name": "金 融 街",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "000423",
+      "name": "东阿阿胶",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "000513",
+      "name": "丽珠集团",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "000550",
+      "name": "江铃汽车",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "000630",
+      "name": "铜陵有色",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "000703",
+      "name": "恒逸石化",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "000709",
+      "name": "河钢股份",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "000733",
+      "name": "振华科技",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "000768",
+      "name": "中航西飞",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "000800",
+      "name": "一汽解放",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "000807",
+      "name": "云铝股份",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "000898",
+      "name": "鞍钢股份",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "000960",
+      "name": "锡业股份",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "300059",
+      "name": "东方财富",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "300122",
+      "name": "智飞生物",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "300124",
+      "name": "汇川技术",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "300274",
+      "name": "阳光电源",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "300308",
+      "name": "中际旭创",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "300347",
+      "name": "泰格医药",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "300408",
+      "name": "三环集团",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "300450",
+      "name": "先导智能",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "300750",
+      "name": "宁德时代",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "300760",
+      "name": "迈瑞医疗",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "600406",
+      "name": "国电南瑞",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "600690",
+      "name": "海尔智家",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "601328",
+      "name": "交通银行",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "601668",
+      "name": "中国建筑",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "601688",
+      "name": "华泰证券",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
+    },
+    {
+      "code": "601939",
+      "name": "建设银行",
+      "daily": false,
+      "quote": true,
+      "minute": false,
+      "audit": false,
+      "priority": 2
     }
   ]
 }

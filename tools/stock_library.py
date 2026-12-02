@@ -25,7 +25,8 @@ def apply_stock_library(config, kind, root):
                       priority_codes=[row['code'] for row in selected if row.get('priority')==0])
     else:
         codes=[row['code'] for row in ordered if row['quote']]
-        if not 1<=len(codes)<=50:raise ValueError('盘中股票池限定1—50只')
+        if not 1<=len(codes)<=100:raise ValueError('盘中报价池限定1—100只')
+        if sum(row['minute'] for row in ordered)>50:raise ValueError('分钟池暂限定最多50只')
         result.update(codes=codes,minute_codes=[row['code'] for row in ordered if row['minute']],
                       minute_audit_codes=[row['code'] for row in ordered if row['audit']],label=f'盘中股票池 · {len(codes)}只')
         if len(result['minute_audit_codes'])>3:raise ValueError('分钟核查最多3只')

@@ -1,0 +1,8 @@
+{
+  "schema": "tdx-local.v1",
+  "transport": "tq_local_http",
+  "request_timeout_seconds": 10,
+  "deadline_seconds": 30,
+  "minute_count": 240,
+  "daily_count": 5
+}

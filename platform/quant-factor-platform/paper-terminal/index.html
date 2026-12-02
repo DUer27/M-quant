@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>M-quant · 模拟盘工作台</title>
+<link rel="stylesheet" href="assets/css/main.css" />
+</head>
+<body>
+<div class="app mode-observe" id="paperApp">
+
+  <!-- ================= 顶栏 ================= -->
+  <header class="topbar">
+    <div class="brand">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+        <line x1="4.5" y1="3" x2="4.5" y2="19" stroke="#ff4d5e" stroke-width="1.1"/>
+        <rect x="2.6" y="7" width="3.8" height="8" rx=".6" fill="#ff4d5e"/>
+        <line x1="12" y1="1.5" x2="12" y2="17" stroke="#12c98c" stroke-width="1.1"/>
+        <rect x="10.1" y="3.5" width="3.8" height="10" rx=".6" fill="#12c98c"/>
+        <line x1="19.5" y1="7" x2="19.5" y2="21" stroke="#e3b25c" stroke-width="1.1"/>
+        <rect x="17.6" y="10" width="3.8" height="7" rx=".6" fill="#e3b25c"/>
+      </svg>
+      <div class="brand-t"><b>M-quant PAPER</b><span>模拟盘 · 行情观察</span></div>
+    </div>
+    <div class="acct" id="accountSummary">
+      <div class="acct-i"><label>总资产</label><b id="aTotal">1,000,000.00</b></div>
+      <div class="acct-i"><label>可用资金</label><b id="aCash">1,000,000.00</b></div>
+      <div class="acct-i"><label>持仓市值</label><b id="aMv">0.00</b></div>
+      <div class="acct-i"><label>浮动盈亏</label><b id="aFloat">0.00</b></div>
+      <div class="acct-i"><label>累计收益</label><b id="aPnl">0.00%</b></div>
+    </div>
+    <div class="top-r"><a class="back-link" href="/#data-collection">返回数据采集</a>
+      <div class="clock"><b id="clock">--:--:--</b><span id="clockDate">----</span></div>
+      <div class="live" id="liveTag"><i></i>行情观察 / 历史模拟</div>
+      <details class="terminal-more"><summary>更多</summary><button class="btn-ghost" id="btnPause">导入观察数据</button>
+      <button class="btn-ghost" id="btnSet">图表设置</button>
+      <button class="btn-ghost" id="btnData">数据与模型说明</button>
+      <button class="btn-ghost" id="btnReset" hidden>重置观察账户</button></details>
+    </div>
+  </header>
+
+  <!-- ================= 指数条 ================= -->
+  <section class="data-bridge" aria-label="模拟盘行情接入">
+    <div class="terminal-modebar" role="group" aria-label="工作模式"><button id="modeObserve" type="button" aria-pressed="true">行情观察</button><button id="modeReplay" type="button" aria-pressed="false">历史模拟</button><a class="back-link" href="/paper/continuous/">连续模拟盘 · 虚拟演练</a><span id="modeHint">查看行情与图表，不生成成交。</span></div>
+    <div class="bridge-controls"><label for="marketSource">行情来源</label>
+      <select id="marketSource"><option value="tdx-history">通达信历史日线 · 日线股票池</option><option value="tdx">通达信本地行情</option><option value="sina">新浪综合 · 分时与全周期K线</option><option value="replay" hidden disabled>历史模拟回放（固定快照）</option><option value="import" hidden disabled>导入观察数据</option></select>
+      <span id="paperSourceControls"><button class="btn-ghost primary-action" type="button" data-source-control="fetch" disabled>获取最新数据</button><button id="refreshMarket" class="btn-ghost" type="button" data-source-control="cache">刷新显示</button><span data-source-control="description" hidden></span><span data-source-control="status" role="status"></span></span>
+    </div><div id="feedStatus" class="terminal-data-status" role="status">正在连接本地数据…</div>
+    <details><summary>数据日期、覆盖与限制</summary><div id="feedDetails"></div></details>
+    <div class="ticker" id="ticker" hidden></div>
+  </section>
+
+  <section class="paper-overview panel" id="paperOverview" aria-label="模拟盘功能与账户概览">
+    <div class="overview-heading"><div><h2>模拟盘工作台</h2><p id="overviewScope">正在读取本机已保存账户；不会生成委托或成交。</p></div><div class="overview-heading-actions"><span class="overview-badge">历史模拟 · 实时成交未开放</span><button id="overviewNewPortfolio" type="button">新建组合账户</button><button id="overviewRefresh" type="button">刷新账户状态</button></div></div>
+    <div class="overview-grid">
+      <article class="overview-card" id="overviewAccountCard"><span>已保存账户</span><strong id="overviewAccount">正在读取</strong><p id="overviewAccountDetail">读取后显示股票和回放日期</p><button id="overviewContinue" type="button" disabled>继续该账户回放</button></article>
+      <article class="overview-card" id="overviewOrderCard"><span>委托与成交</span><strong id="overviewOrders">—</strong><p id="overviewOrdersDetail">读取后显示挂单、成交与预留</p><button id="overviewViewOrders" type="button" disabled>查看委托与成交</button></article>
+      <article class="overview-card" id="overviewInstructionCard"><span>外部策略接入</span><strong id="overviewInstructions">等待账户状态</strong><p id="overviewInstructionsDetail">预检 → 提交 → 模拟委托 → 成交回执</p><button id="overviewViewInstructions" type="button" disabled>查看指令接入</button></article>
+      <article class="overview-card" id="overviewIntegrityCard"><span>账本与账户管理</span><strong id="overviewIntegrity">尚未核对</strong><p id="overviewIntegrityDetail">核对余额、持仓、流水及固定快照</p><button id="overviewViewAccounts" type="button">历史账户与导出</button></article>
+    </div>
+    <p class="overview-notice" id="overviewNotice" role="status" hidden></p>
+  </section>
+
+      <section class="replay-controls panel" id="replayWorkflow" aria-label="历史模拟成交">
+        <div class="replay-workflow-heading"><h3>历史回放</h3><p>①选股并新建 → ②提交限价委托 → ③推进下一日撮合</p></div><div class="replay-workflow-actions">
+        <button id="replayBegin" type="button">用所选股票新建回放</button><button id="replayRestore" type="button">继续上次回放</button>
+        <button id="replayStep" type="button" disabled>推进下一日并撮合</button><button id="replayLeave" type="button" hidden>返回行情观察</button>
+        </div><details id="portfolioSetup"><summary>新建组合账户 · 2—10只股票共用资金</summary>
+          <p>从当前通达信历史股票池选择2—10只，新账户共用100万元模拟资金；原账户与挂单保留在历史账户中，不转移或合并资金。</p>
+          <div class="strategy-toolbar"><button id="portfolioDefaults" type="button">选用三只常见股票</button><strong id="portfolioSelectionStatus">尚未选择股票</strong><button id="portfolioBegin" type="button" disabled>新建组合历史账户</button></div>
+          <div id="portfolioStockPicker" class="portfolio-stock-picker" role="group" aria-label="选择组合股票"></div>
+          <p>组合按已观测日期统一推进；某股缺少当天行情时禁止委托和成交，持仓沿用最近已知收盘估值并标注日期。支持手工委托或外部逐股指令；不自动运行组合策略源码。</p>
+        </details><details><summary>成交模型与费用</summary><p>收盘后限价委托，下一已观测日开盘尝试，全额成交或失效。保留资金/股票，撤单释放；当日买入不能同日成交卖出。佣金万2.5、最低5元；过户费万0.1，卖出印花税万5。以上为模型默认参数。</p><p>不还原盘口排队、滑点、历史ST、真实涨跌停或分红送转；单一价、零成交或异常跳空保守跳过。单日成交量1%仅为模型容量上限。盈亏仅供练习。</p></details>
+        <section id="portfolioAccount" class="portfolio-account" hidden aria-label="组合账户持仓与行情状态"><div class="strategy-toolbar"><h3>组合账户</h3><strong id="portfolioAccountSummary"></strong></div><div id="portfolioPositions" class="strategy-log-table"></div><p id="portfolioAccountHint" role="status"></p></section>
+        <section class="strategy-workflow" id="replayStrategy" hidden aria-label="历史策略与风控">
+          <div class="strategy-toolbar"><label for="replayStrategySelect">历史策略</label><select id="replayStrategySelect"><option value="ma5-20.v1">MA5/MA20趋势示例</option></select><button id="strategyToggle" type="button">启用示例策略</button><button id="strategyEvaluate" type="button" disabled>评估当前日（不推进）</button><strong id="strategyState" role="status">未启用</strong></div>
+          <p>仅历史回放：启用后，每次推进前评估当前收盘，委托在下一数据日尝试成交。单次入场预算上限为账户权益20%（含费用）；同日不重复发信号，有待成交委托时不叠加。暂停会撤销未成交策略委托，手工委托与持仓保留。</p>
+          <details><summary>策略信号 → 风控 → 委托 → 成交日志</summary><div id="strategyLogs" class="strategy-log-table"></div></details>
+          <small>用于验证链路的内置示例，使用固定通达信不复权历史；未证明收益有效，不连接实时或真实交易。</small>
+        </section>
+        <p id="replayStatus" role="status">观察模式：实时撮合仍关闭。历史模拟可单独启用。</p>
+        <section id="orderBatchReview" class="order-batch-review" hidden aria-label="所选委托操作预览">
+          <div class="strategy-toolbar"><h3 id="orderBatchReviewTitle">批量操作预览</h3><span>预览不会撤单或修改账本</span></div><p id="orderBatchImpact" role="status"></p><div id="orderBatchPreviewRows" class="strategy-log-table"></div>
+          <div class="strategy-toolbar"><button id="orderBatchExecute" type="button" disabled>执行本批操作</button><button id="orderBatchDismiss" type="button">取消本次预览</button></div>
+        </section>
+        <details id="orderOperationsPanel"><summary id="orderOperationsSummary">委托操作记录 · 本版本开始记录</summary><p>记录本版本产生的新建、改单、撤单、删除与恢复；原有历史不补造。资金正数为释放预留，负数为新增预留。</p><div id="orderOperationsLog" class="strategy-log-table"></div></details>
+        <details id="orderDetailsPanel" hidden><summary id="orderDetailsTitle">委托详情与改单记录</summary><div id="orderDetailsContent" class="strategy-log-table"></div><p>原委托价量、改单、成交与删除状态分别保留；只读查看，不会改变挂单。</p></details>
+        <details id="externalInstructions" hidden><summary>外部策略指令 · 预检与回执</summary>
+          <p>接收当前单股或组合历史账户的限价买卖意图，不运行策略源码。单股需先暂停内置示例；组合逐股提交、共用资金。同一指令只消费一次，关闭接收会撤销该通道未成交委托。</p>
+          <p id="instructionRiskSummary" role="status"></p>
+          <div class="instruction-flow" aria-label="指令处理流程"><span>1 接收买卖意图</span><span>2 预检账户与风险</span><span>3 生成模拟委托</span><span>4 推进后核对成交</span></div>
+          <div class="strategy-toolbar"><button id="instructionToggle" type="button">开启外部指令接收</button><a href="/paper/api/replay/instruction-contract" target="_blank" rel="noopener">指令接口说明</a></div>
+          <details id="instructionAdvanced"><summary>手动测试与对接参数</summary><div class="strategy-toolbar"><label for="instructionSymbol">所选股票</label><select id="instructionSymbol"></select><button id="instructionTemplate" type="button">填入所选股票示例</button></div>
+          <label for="instructionInput">模拟指令 JSON（可替换为外部策略输出）</label><textarea id="instructionInput" rows="8" spellcheck="false" aria-label="外部模拟指令"></textarea>
+          <div class="strategy-toolbar"><button id="instructionPreview" type="button">预检（不下单）</button><button id="instructionSubmit" type="button" disabled>提交已预检指令</button></div>
+          </details>
+          <p id="instructionStatus" role="status">接收默认关闭；预检不会预留资金或生成委托。</p><div id="instructionReceipts" class="strategy-log-table"></div>
+        </details>
+        <details id="accountManagement"><summary>账户核对、历史账户与导出</summary>
+          <p id="accountIntegrity" role="status">进入回放后显示账本核对结果。</p>
+          <div class="strategy-toolbar"><button id="accountList" type="button">加载历史账户</button><label for="accountSelect">历史账户</label><select id="accountSelect"><option value="">先加载账户列表</option></select><button id="accountRestore" type="button" disabled>恢复所选账户并暂停策略</button><a id="accountExport" href="/paper/api/replay/export" download="paper-ledger.json" hidden>导出当前账本与净值记录</a></div>
+          <p id="accountManageStatus" role="status">恢复保留手工挂单，暂停两类自动通道并撤销其未成交委托。导出仅含已观测历史。</p>
+        </details>
+      </section>
+  <!-- ================= 主工作区 ================= -->
+  <div class="workspace">
+    <aside class="panel side">
+
+      <div class="side-head"><span>股 票</span><em id="wlCount">-- 只</em></div>
+      <label class="watch-search">筛选股票<input type="search" id="watchFilter" placeholder="名称 / 代码" autocomplete="off"></label><div class="wl" id="watchlist"></div>
+    </aside>
+
+    <section class="panel chart">
+      <div class="chart-head">
+        <div class="sym">
+          <div class="sym-name"><b id="sName">待载入</b><span id="sCode">--</span><em class="tag" id="sTag">观察</em></div>
+          <div class="sym-price"><b id="sLast">--</b><span id="sChg">--</span><span id="sPct">--</span></div>
+        </div>
+        <div class="head-right">
+          <div class="tf" id="tf"></div>
+          <div class="head-mini">
+            <span>最高 <b id="hHigh">--</b></span>
+            <span>最低 <b id="hLow">--</b></span>
+            <span>成交 <b id="hVol">--</b></span>
+          </div>
+        </div>
+      </div>
+      <div class="chart-body" id="chartBody">
+        <canvas id="chart"></canvas>
+        <div class="legend" id="legend"></div>
+        <div class="chart-badge" id="chartBadge">日K</div>
+        <div class="chart-basis" id="chartBasis" role="status"></div>
+        <div class="tip" id="tip"></div>
+      </div>
+      <div class="chart-foot">
+        <span class="ind-tab on" data-ind="MACD">MACD</span>
+        <span class="ind-tab" data-ind="KDJ">KDJ</span>
+        <span class="ind-tab" data-ind="RSI">RSI</span>
+        <span class="ind-tab" data-ind="BOLL">BOLL</span>
+        <span class="ind-tab" data-ind="WR">W&amp;R</span>
+        <span class="ind-tab" data-ind="DMI">DMI</span>
+        <span class="ind-tab" data-ind="OBV">OBV</span>
+        <button class="btn-ghost" id="openIntraday" type="button" title="查看当前股票最新数据日的分时线">分时弹窗</button>
+        <span class="hint">点击日K查看当日分时 · 滚轮缩放 · 拖动平移</span>
+      </div>
+    </section>
+
+    <aside class="panel quote"><h3 class="quote-title">标的概要</h3><p id="sourceCapability" class="capability-note"></p>
+      <div class="q-top">
+        <div class="q-name"><b id="qName">待载入</b><span id="qCode">--</span><em id="qTag">观察</em></div>
+        <div class="q-price"><b id="qLast">--</b></div>
+        <div class="q-chg"><span id="qChg">--</span><span id="qPct">--</span></div>
+      </div>
+      <div class="q-grid" id="qGrid"></div>
+    <section class="book" id="bookPanel">
+      <div class="book-head"><span>来源盘口（最多五档）</span><span id="bookSym">--</span></div>
+      <div class="book-body" id="bookBody"></div>
+    </section>
+      <details class="q-sec" id="flowSection"><summary>资金分析</summary>
+        <div class="sec-h"><span>资 金 分 析</span><em>单位：亿元</em></div>
+        <div class="fund">
+          <div class="donut" id="donut"><div class="donut-hole"><b id="fundMain">--</b><span>主力净额</span></div></div>
+          <div class="fund-legend" id="fundLegend"></div>
+        </div>
+        <div class="nets" id="nets"></div>
+      </details>
+      <details class="q-sec grow" id="tapeSection"><summary>逐笔成交</summary>
+        <div class="sec-h"><span>逐 笔 成 交</span><em>来源提供时显示</em></div>
+        <div class="tape" id="tape"></div>
+      </details>
+    </aside>
+  </div>
+
+  <!-- ================= 底部 ================= -->
+  <div class="dock" id="executionDock">
+
+
+    <section class="panel trade">
+      <div class="trade-tabs" id="tradeTabs">
+        <button class="on buy" data-side="buy">买 入</button>
+        <button class="sell" data-side="sell">卖 出</button>
+      </div>
+      <div class="trade-sym"><b id="tName">待载入</b><span id="tCode">--</span><em class="tag" id="tFlag">观察模式</em></div>
+      <div class="field">
+        <label>委托价</label>
+        <div class="stepper">
+          <button data-step="price" data-dir="-1">−</button>
+          <input id="inpPrice" type="number" step="0.01" value="0">
+          <button data-step="price" data-dir="1">+</button>
+        </div>
+      </div>
+      <div class="chips" id="priceChips">
+        <button data-p="last">最新</button>
+        <button data-p="ask" hidden>卖一</button>
+        <button data-p="bid" hidden>买一</button>
+        <button data-p="market" hidden>市价</button>
+      </div>
+      <div class="field">
+        <label>委托量</label>
+        <div class="stepper">
+          <button data-step="qty" data-dir="-1">−</button>
+          <input id="inpQty" type="number" step="100" value="100">
+          <button data-step="qty" data-dir="1">+</button>
+        </div>
+      </div>
+      <div class="chips" id="qtyChips">
+        <button data-q="0.25">1/4</button>
+        <button data-q="0.333">1/3</button>
+        <button data-q="0.5">1/2</button>
+        <button data-q="1">全部</button>
+      </div>
+      <div class="info" id="availLine">可买 -- 股 · 可用 --</div>
+      <div class="info" id="estLine">预估 -- · 费用 --</div>
+      <div class="order-editor" id="orderEditor"><span id="orderEditorStatus" role="status">新建挂单：提交后等待下一数据日撮合。</span><button id="orderEditCancel" class="mini" type="button" hidden>退出改单</button></div>
+      <button class="submit buy" id="btnSubmit" disabled>切至历史回放可模拟成交</button>
+    </section>
+
+    <section class="panel records">
+      <div class="rec-head">
+        <div class="rec-tabs" id="recTabs">
+          <button class="on" data-tab="pos">持仓<em id="posCount"></em></button>
+          <button data-tab="ord">委托</button>
+          <button data-tab="trade">成交</button>
+          <button data-tab="flow">资金流水</button>
+          <button data-tab="asset">资产</button>
+        </div>
+        <div class="rec-tools"><span id="recHint"></span><button class="mini" id="btnFlat" disabled hidden>一键平仓</button></div>
+      </div>
+      <div class="order-management" id="orderManagement" hidden>
+        <button id="orderNew" class="mini" type="button">新建挂单</button>
+        <label for="orderFilterStatus">状态<select id="orderFilterStatus"><option value="all">全部状态</option><option value="待成交">待成交</option><option value="已成交">已成交</option><option value="已撤单">已撤单</option><option value="已失效">已失效</option><option value="archived">仅已删除记录</option></select></label>
+        <label for="orderFilterSymbol">股票<select id="orderFilterSymbol"><option value="all">全部股票</option></select></label>
+        <label for="orderFilterSide">方向<select id="orderFilterSide"><option value="all">全部方向</option><option value="buy">买入</option><option value="sell">卖出</option></select></label>
+        <label for="orderFilterSource">来源<select id="orderFilterSource"><option value="all">全部来源</option><option value="manual">手工委托</option><option value="strategy">内置策略</option><option value="external">外部指令</option></select></label>
+        <label for="orderFilterFrom">委托日<input id="orderFilterFrom" type="date" aria-label="委托开始日期"></label><label for="orderFilterTo">至<input id="orderFilterTo" type="date" aria-label="委托结束日期"></label>
+        <label for="orderFilterQuery">查找<input id="orderFilterQuery" type="search" maxlength="96" placeholder="代码 / 名称 / 委托编号" autocomplete="off"></label>
+        <label><input id="orderShowRemoved" type="checkbox">显示已删除记录</label><button id="orderFilterReset" class="mini" type="button">重置筛选</button>
+        <button id="orderExportJson" class="mini" type="button">导出筛选JSON</button><button id="orderExportCsv" class="mini" type="button">导出筛选CSV</button>
+        <span id="orderManagementStatus" role="status">删除待成交挂单会先撤单释放预留；记录可恢复。</span>
+      </div>
+      <div class="order-batch-controls" id="orderBatchControls" hidden><label><input id="orderSelectVisible" type="checkbox">全选当前筛选</label><span id="orderSelectedCount">已选0笔</span><button id="orderSelectionClear" class="mini" type="button">清空选择</button><button id="orderBatchCancel" class="mini" type="button" disabled>预览批量撤单</button><button id="orderBatchArchive" class="mini" type="button" disabled>预览批量删除</button><button id="orderBatchRestore" class="mini" type="button" disabled>预览批量恢复</button></div>
+      <div class="table-wrap" id="tableWrap"></div>
+    </section>
+  </div>
+
+  <footer class="statusbar">
+    <div class="sb-l"><i></i><span><span id="sbIso">数据只读 · 账户独立存储 · 输入不回写</span></span></div>
+    <div class="sb-r" style="overflow:hidden;text-overflow:ellipsis"><span id="sbSource" title="行情数据不在源码内：M-quant已保存行情 / 本地JSON观察数据">数据源：未载入</span> · SIMUTRADE v2.0 · 仅供学习演示，不构成投资建议</div>
+  </footer>
+</div>
+
+<div class="mask" id="setMask">
+  <div class="modal">
+    <h3>图表设置</h3>
+    <div class="set-row"><span>均线显示</span>
+      <div class="set-chips" id="maChips">
+        <button data-ma="5">MA5</button><button data-ma="10">MA10</button><button data-ma="20">MA20</button><button data-ma="30">MA30</button><button data-ma="60">MA60</button>
+      </div>
+    </div>
+    <div class="set-row"><span>K 线样式</span>
+      <div class="set-chips" id="hollowChips">
+        <button data-hollow="0">实心</button><button data-hollow="1">空心阳线</button>
+      </div>
+    </div>
+    <div class="set-row"><span>十字光标</span>
+      <div class="set-chips" id="crossChips">
+        <button data-cross="1">显示</button><button data-cross="0">隐藏</button>
+      </div>
+    </div>
+    <p class="set-note">设置只保存在浏览器本地（simutrade.ui.v1），与行情数据层、账户账本分属不同存储，互不影响。</p>
+    <div class="modal-btns"><button class="btn-ghost" id="setClose">完成</button></div>
+  </div>
+</div>
+<div class="mask" id="dataMask">
+  <div class="modal wide">
+    <h3>数据接入与隔离说明</h3>
+    <p>源码中不含任何行情数据。行情、账户、输入分属三层，互不改写，也不会写回源码。</p>
+    <div class="spec">
+      <div class="spec-row"><b>装载方式</b><span>M-quant已保存行情（每30秒读取） · 本地JSON导入 / 拖拽</span></div>
+      <div class="spec-row"><b>装载校验</b><span>结构、字段类型、日期顺序、数值范围逐项校验，失败只在载入层提示</span></div>
+      <div class="spec-row"><b>账户账本</b><span>localStorage 独立命名空间 mquant.simutrade.ledger.observation.v1，读入时做 schema 与白名单校验</span></div>
+      <div class="spec-row"><b>输入通道</b><span>行情观察不成交；独立历史回放可提交下一日模拟委托，实时撮合与强制平仓关闭</span></div>
+      <div class="spec-row"><b>影响范围</b><span>不调用真实交易接口，不触发采集，不写回行情缓存</span></div>
+    </div>
+    <div class="modal-btns"><button class="btn-ghost" id="dmClose">知道了</button></div>
+  </div>
+</div>
+<dialog class="intraday-dialog" id="intradayDialog" aria-labelledby="intradayTitle" aria-describedby="intradayNote">
+  <div class="intraday-heading"><div><span class="intraday-eyebrow">单日行情 · 分时详情</span><h2 id="intradayTitle">当日分时</h2></div><button class="btn-ghost" id="closeIntraday" type="button" aria-label="关闭分时弹窗">关闭 ×</button></div>
+  <div class="intraday-toolbar"><label>查看日期 <input id="intradayDate" type="date"></label><button class="btn-ghost" id="latestIntraday" type="button">最近数据日</button><span id="intradaySource"></span></div>
+  <p class="intraday-note" id="intradayNote"></p>
+  <div class="intraday-metrics" id="intradayMetrics"></div>
+  <div class="intraday-plot" id="intradayPlot"><canvas id="intradayCanvas" role="img" aria-label="所选交易日分时价格和分钟成交量" tabindex="0"></canvas><p id="intradayEmpty" class="intraday-empty" hidden></p></div>
+  <p id="intradayPoint" class="intraday-point" aria-live="polite"></p>
+  <p class="intraday-legend">白线：分钟价格　金线：已提供样本的累计量额均价　柱形：分钟成交量（手）　移动鼠标或用左右方向键查看数据。</p>
+  <p id="intradayAvailable" class="intraday-note"></p>
+</dialog>
+<div class="toast" id="toast"></div>
+<div class="mask" id="mask">
+  <div class="modal">
+    <h3>重置模拟账户</h3>
+    <p>将清空全部持仓、委托与成交记录，资金恢复为该独立观察账户的初始值。该操作不可撤销。</p>
+    <div class="modal-btns">
+      <button class="btn-ghost" id="mCancel">取消</button>
+      <button class="btn-danger" id="mOk">确认重置</button>
+    </div>
+  </div>
+</div>
+<!-- 载入层：行情数据不在源码内，由外部注入或本地文件载入 -->
+<div class="loader show" id="loader">
+  <div class="ld-card">
+    <div class="ld-brand">SIMUTRADE<span>模拟盘 · 行情观察</span></div>
+    <h2>载入行情数据</h2>
+    <p>默认读取M-quant已保存的真实行情。也可导入观察数据包；这不会开启模拟成交。读取失败时可返回页面切换来源。</p>
+    <div class="ld-actions">
+      <label class="ld-btn primary">选择 JSON 文件<input type="file" id="ldFile" accept=".json,application/json" hidden /></label>
+      <button class="ld-btn" id="ldSchema">数据说明</button><button class="ld-btn" id="ldClose">返回页面 / 切换来源</button>
+    </div>
+    <p class="ld-hint">也可以把 .json 文件直接拖进窗口</p>
+    <p class="ld-msg" id="ldMsg"></p>
+    <p class="ld-err" id="ldErr"></p>
+  </div>
+</div>
+
+<script src="assets/js/utils.js"></script>
+<script src="assets/js/feed.js"></script>
+<script src="assets/js/indicators.js"></script>
+<script src="assets/js/series.js"></script>
+<script src="assets/js/chart.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/order-reports.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/intraday-dialog.js"></script>
+<script src="assets/js/events.js"></script>
+<script src="assets/js/boot.js"></script>
+<script src="assets/js/replay-ui.js"></script>
+</body>
+</html>

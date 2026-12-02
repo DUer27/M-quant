@@ -4,7 +4,7 @@ import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,existsSync} from 'node:
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {EventEmitter} from 'node:events';
-import {createStockLibrary,validateStocks,effectiveConfig,snapshotConfig,readLibrary} from '../stock-library.mjs';
+import {createStockLibrary,validateStocks,effectiveConfig,snapshotConfig,readLibrary,matchesHistoricalDailyPool} from '../stock-library.mjs';
 import {createIntradayTrial,recoveryQuality} from '../intraday-trial.mjs';
 import {createMarketDataController} from '../market-data.mjs';
 
@@ -39,7 +39,21 @@ test('validation checks supported codes, duplicates, dependent switches and capa
   assert.throws(()=>validateStocks(stocks.map((s,i)=>i? s:{...s,quote:false})),/分钟采集需要/);
   assert.throws(()=>validateStocks(stocks.map(s=>({...s,daily:false}))),/日线池至少/);
   const many=Array.from({length:51},(_,i)=>({code:String(i+1).padStart(6,'0'),name:'fixture',daily:true,quote:true,minute:true,audit:false,priority:1}));
-  assert.throws(()=>validateStocks(many),/1—50/);
+  assert.throws(()=>validateStocks(many),/分钟池/);
+});
+
+test('quote-only expansion accepts 100 quotes while preserving the separate 50-minute budget',()=>{
+  const stocks=Array.from({length:100},(_,i)=>({code:String(i+1).padStart(6,'0'),name:'fixture',daily:i<50,quote:true,minute:i<50,audit:false,priority:1}));
+  assert.equal(validateStocks(stocks).length,100);assert.throws(()=>validateStocks([...stocks,{...stocks[0],code:'000101',minute:false}]),/1—100/);
+  assert.throws(()=>validateStocks(stocks.map((s,i)=>i===50?{...s,minute:true}:s)),/分钟池/);
+});
+
+test('same-library archived version can prove unchanged daily targets after a quote-only expansion',()=>{
+  const f=fixture(),before=f.library.status(),draft=before.stocks.map(s=>s.code==='600519'?{...s,quote:true}:s);f.library.save(draft,before.version);
+  const current=readLibrary(f.root);assert.equal(matchesHistoricalDailyPool(f.root,current,before.version),true);
+  assert.equal(matchesHistoricalDailyPool(f.root,{...current,id:'different'},before.version),false);
+  assert.equal(matchesHistoricalDailyPool(f.root,{...current,stocks:current.stocks.map(s=>s.daily?{...s,name:'changed'}:s)},before.version),false);
+  assert.equal(matchesHistoricalDailyPool(f.root,current,0),false);assert.equal(matchesHistoricalDailyPool(f.root,current,999),false);
 });
 test('daily and intraday projections share a version and config snapshots are immutable and reused',()=>{
   const f=fixture(),lib=f.library.status();const base={enabled:true,automatic_enabled:true};

@@ -6,8 +6,8 @@ async function fixture(run){
   const fields=new Map(),calls=[],old={document:globalThis.document,fetch:globalThis.fetch,setInterval:globalThis.setInterval};
   const element=()=>({textContent:'',value:'',children:[],attrs:{},handlers:{},append(...nodes){this.children.push(...nodes);},replaceChildren(){this.children=[];},setAttribute(k,v){this.attrs[k]=v;},addEventListener(k,f){this.handlers[k]=f;}});
   const panel={querySelector(selector){const name=selector.match(/"([^"]+)"/)[1];if(!fields.has(name))fields.set(name,element());return fields.get(name);}};
-  const stocks=[{code:'000001',name:'平安银行',daily:true,quote:true,minute:true,audit:false,priority:1},
-    {code:'600519',name:'贵州茅台',daily:false,quote:false,minute:false,audit:false,priority:1}];
+  const stocks=[{code:'000001',name:'平安银行',daily:true,quote:true,minute:true,audit:false,priority:1,source_categories:['original','tdx']},
+    {code:'600519',name:'贵州茅台',daily:false,quote:false,minute:false,audit:false,priority:1,source_categories:['original']}];
   let version=1,preparation={state:'checked',enabled:true,quiet_time:true,coverage:{total:1,checked:1,failed:0,queued:0},message:'fixture'};
   stocks[0].availability={daily_cache:true,daily_history:{current:true,rows:700,as_of:'2026-11-23',fresh:false}};
   globalThis.document={querySelector:()=>panel,createElement:element};globalThis.setInterval=()=>0;
@@ -44,6 +44,14 @@ test('hidden stock manager does not fetch until selected',async()=>{
   globalThis.document={querySelector:()=>({querySelector:()=>node})};globalThis.setInterval=()=>0;globalThis.fetch=()=>{calls++;throw Error('unexpected');};
   try{mountStockLibrary({isVisible:()=>false});assert.equal(calls,0);}finally{globalThis.document=old;globalThis.setInterval=oldInterval;globalThis.fetch=oldFetch;}
 });
+
+test('library filters original and TDX memberships without replacing the master list',async()=>fixture(async({fields})=>{
+  fields.get('filter').value='tdx';fields.get('filter').handlers.change();
+  assert.equal(fields.get('rows').children.length,1);assert.equal(fields.get('rows').children[0].children[0].textContent,'000001');
+  assert.match(fields.get('rows').children[0].children[7].textContent,/通达信试验名单（结果见数据来源页）/);
+  fields.get('filter').value='original';fields.get('filter').handlers.change();assert.equal(fields.get('rows').children.length,2);
+  assert.match(fields.get('summary').textContent,/管理库2只/);
+}));
 test('history UI separates checked old history from up-to-date daily data',async()=>fixture(async({fields})=>{
   assert.match(fields.get('preparation').textContent,/已校验1\/1/);
   const status=fields.get('rows').children[0].children[7].textContent;

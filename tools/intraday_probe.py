@@ -186,13 +186,14 @@ def collect(config, runtime, rounds=1, session_factory=requests.Session, automat
         raise ValueError('采集类型应为combined、quote或minute')
     runtime = Path(runtime).resolve()
     codes = config["codes"]
-    if not codes or len(codes) > 50 or len(set(codes)) != len(codes):
-        raise ValueError("接入试验限定1—50只不重复股票")
+    if not codes or len(codes) > 100 or len(set(codes)) != len(codes):
+        raise ValueError("接入试验限定1—100只不重复报价股票")
     for code in codes:
         symbol(code)
-    minute_codes=config.get('minute_codes',codes)
+    minute_codes=config.get('minute_codes',[] if lane=='quote' else codes)
+    if len(minute_codes)>50:raise ValueError('分钟池暂限定最多50只')
     if len(set(minute_codes))!=len(minute_codes) or any(code not in codes for code in minute_codes): raise ValueError('分钟股票须属于报价股票池')
-    audit_codes = config.get('minute_audit_codes', codes[:3])
+    audit_codes = config.get('minute_audit_codes', minute_codes[:3])
     if len(audit_codes) > 3 or len(set(audit_codes)) != len(audit_codes) or any(code not in minute_codes for code in audit_codes):
         raise ValueError('分钟核查先限定不超过3只已配置股票')
     source_order = config.get("minute_source_order", ["eastmoney", "sina"])
@@ -291,7 +292,7 @@ def collect(config, runtime, rounds=1, session_factory=requests.Session, automat
         last_request = {}
         report["metrics"] = {"request_count": 0, "cooldown_skips": 0, "wait_seconds": 0.0}
         with session_factory() as session:
-            def request(source, kind, url, params=None, headers=None, parser=None, code=None, stage="initial"):
+            def request(source, kind, url, params=None, headers=None, parser=None, code=None, stage="initial", payload_tag=""):
                 tick = time.monotonic()
                 check = {"source": source, "kind": kind, "stage": stage, "started_at": datetime.now(CHINA).isoformat()}
                 if code:
@@ -327,7 +328,7 @@ def collect(config, runtime, rounds=1, session_factory=requests.Session, automat
                     phase = 'local'
                     # Keep source payloads local for schema review; never log environment/proxy credentials.
                     if not automatic:
-                        (directory / (str(len(report["rounds"])) + "-" + source + ("-" + code if code else "") + ('-recovery' if stage == 'recovery' else '') + ".txt")).write_bytes(response.content)
+                        (directory / (str(len(report["rounds"])) + "-" + source + ("-" + code if code else "") + ('-recovery' if stage == 'recovery' else '') + payload_tag + ".txt")).write_bytes(response.content)
                     phase = 'validation'
                     parsed = parser(response, received)
                     if kind == "quote":
@@ -390,6 +391,29 @@ def collect(config, runtime, rounds=1, session_factory=requests.Session, automat
                 check["seconds"] = round(time.monotonic() - network_started, 3)
                 check["total_seconds"] = round(time.monotonic() - tick, 3)
                 return check
+            def quote_request(source):
+                results=[]
+                for offset in range(0,len(codes),50):
+                    part=codes[offset:offset+50]
+                    result=request(source,'quote',('https://hq.sinajs.cn/list=' if source=='sina' else 'https://qt.gtimg.cn/q=')+','.join(map(symbol,part)),
+                        headers={'Referer':'https://finance.sina.com.cn/'} if source=='sina' else None,
+                        parser=lambda r,t,part=part:parse_quote_batch(parse_sina if source=='sina' else parse_tencent,r.content.decode('gb18030'),part,t),
+                        payload_tag=('-batch'+str(offset//50+1)) if len(codes)>50 else '')
+                    result['requested_codes']=part
+                    results.append(result)
+                    if result.get('failure_kind') in ('network','rate_limit','cooldown'):break
+                if len(codes)<=50:return results[0]
+                data=[row for result in results if result.get('ok') for row in result.get('data',[])]
+                failures=[result for result in results if not result.get('ok')]
+                return {**results[0],'ok':bool(data),'data':data,'requested_codes':codes,
+                    'received_at':max((r.get('received_at','') for r in results),default='') or None,
+                    'receipt_by_code':{row['code']:r.get('received_at') for r in results for row in r.get('data',[])},
+                    'validation_failures':[f for r in results for f in r.get('validation_failures',[])],
+                    'chunk_results':[{k:v for k,v in r.items() if k not in ('data','validation_failures')} for r in results],
+                    'unrequested_codes':codes[sum(len(r['requested_codes']) for r in results):],
+                    'seconds':round(sum(r.get('seconds',0) for r in results),3),'total_seconds':round(sum(r.get('total_seconds',0) for r in results),3),
+                    'error':'; '.join(r.get('error','请求失败') for r in failures) or None,
+                    'failure_kind':failures[-1].get('failure_kind') if failures else None}
             def minute_request(source, code, stage='initial'):
                 if source == 'eastmoney':
                     return request('eastmoney', 'minute', 'https://push2his.eastmoney.com/api/qt/stock/trends2/get',
@@ -403,13 +427,10 @@ def collect(config, runtime, rounds=1, session_factory=requests.Session, automat
                 checks = []
                 report["rounds"].append({"checks": checks})
                 if lane != 'minute':
-                    checks.append(request("sina", "quote", "https://hq.sinajs.cn/list=" + ",".join(map(symbol, codes)),
-                                      headers={"Referer": "https://finance.sina.com.cn/"},
-                                      parser=lambda r, t: parse_quote_batch(parse_sina, r.content.decode("gb18030"), codes, t)))
+                    checks.append(quote_request('sina'))
                     report['elapsed_seconds'] = round(time.monotonic()-started,3)
                     save_report()
-                    checks.append(request("tencent", "quote", "https://qt.gtimg.cn/q=" + ",".join(map(symbol, codes)),
-                                      parser=lambda r, t: parse_quote_batch(parse_tencent, r.content.decode("gb18030"), codes, t)))
+                    checks.append(quote_request('tencent'))
                 report["metrics"]["quote_batch_seconds"] = round(time.monotonic() - started, 3)
                 # Publish quotes immediately, independently of the slower per-symbol minute backfill.
                 save_report()

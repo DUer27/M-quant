@@ -1,6 +1,7 @@
 import { mountMarketDataPanel } from './market-data.js';
 import { mountIntradayTrial } from './intraday-trial.js';
 import { mountStockLibrary } from './stock-library.js';
+import { mountSourceCatalog } from './source-catalog.js';
 
 export function mountDataCollectionCenter({ mountDaily = mountMarketDataPanel, mountIntraday = mountIntradayTrial } = {}) {
   const root = document.querySelector('#data-collection-view');
@@ -12,13 +13,15 @@ export function mountDataCollectionCenter({ mountDaily = mountMarketDataPanel, m
   const visible = () => !document.hidden && root.classList.contains('active');
   const daily = mountDaily({ isVisible: () => visible() && selected === 'daily' });
   const stocks=mountStockLibrary({isVisible:()=>visible()&&selected==='stocks'});
-  const intraday = mountIntraday({ isVisible: () => visible() && !['daily','stocks'].includes(selected),
+  const sources=mountSourceCatalog({isVisible:()=>visible()&&selected==='sources'});
+  const intraday = mountIntraday({ isVisible: () => visible() && !['daily','stocks','sources'].includes(selected),
     isChartVisible: () => visible() && selected === 'charts', isQualityVisible:()=>visible()&&selected==='quality' });
 
   function refresh() {
     if (!visible()) return;
     if (selected === 'daily') daily?.refresh();
     else if(selected==='stocks')stocks?.refresh();
+    else if(selected==='sources')sources?.refresh();
     else intraday?.refresh();
   }
   function select(name) {
@@ -31,7 +34,7 @@ export function mountDataCollectionCenter({ mountDaily = mountMarketDataPanel, m
       button.tabIndex = active ? 0 : -1;
     }
     for (const pane of panes) pane.hidden = pane.dataset.collectionPane !== name;
-    intradayPanel.hidden = ['daily','stocks'].includes(name);
+    intradayPanel.hidden = ['daily','stocks','sources'].includes(name);
     refresh();
   }
   for (const [index, button] of buttons.entries()) {

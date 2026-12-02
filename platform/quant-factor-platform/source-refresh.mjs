@@ -1,0 +1,52 @@
+// Shared actions for the collection page and paper terminal. Sources remain separate.
+export function createSourceRefresh({library, sourceCatalog, tdx, tdxHistory, intraday, daily, market}) {
+  const ids=['tdx-history','tdx','sina','network','history'];
+  function options() {
+    const lib=library(), catalog=sourceCatalog.status();
+    return {pool_version:lib.version,source_revision:catalog.revision,sources:[
+      {id:'tdx-history',name:'通达信 · 历史日线',count:lib.stocks.filter(s=>s.daily).length,note:'定向下载后读取，每股目标250根；不复权。'},
+      {id:'tdx',name:'通达信 · 报价/权限试验',count:catalog.tdx_codes.length,note:'保留官方本地接口；分钟按实际权限返回，源时刻未知不用于实时成交。'},
+      {id:'sina',name:'新浪综合 · 分时与全周期K线',count:lib.stocks.filter(s=>s.quote||s.daily).length,targets:{quotes:lib.stocks.filter(s=>s.quote).length,minutes:lib.stocks.filter(s=>s.minute).length,daily:lib.stocks.filter(s=>s.daily).length},note:`配置报价${lib.stocks.filter(s=>s.quote).length}只、分钟${lib.stocks.filter(s=>s.minute).length}只、日线${lib.stocks.filter(s=>s.daily).length}只；新增报价不自动增加分钟下载。分时/1分不复权，长周期前复权；各类覆盖分别核对。`}]};
+  }
+  function status(source) {
+    if(!ids.includes(source))throw Error('不支持的数据来源');
+    if(source==='sina') {
+      const n=status('network'),d=status('history');
+      const active=n.active||d.active,failed=[n,d].filter(s=>s.error||s.state==='failed');
+      return {source,active,state:active?'running':failed.length===2?'failed':failed.length?'partial':'sample_available',can_start:!active,
+        run:JSON.stringify([n.run,d.run]),coverage:{quotes:n.coverage?.quotes??0,minutes:n.coverage?.minutes??0,daily:d.coverage?.completed??0},
+        error:failed.map(s=>s.error||s.state).join('；')||null,finished_at:[n.finished_at,d.finished_at].filter(Boolean).sort().at(-1)||null,
+        components:{network:n,history:d},note:'报价/分钟与日线分别更新，只有来源时间和覆盖通过检查才算可用；综合视图不用于实时撮合。'};
+    }
+    if(source==='tdx-history'||source==='tdx') {
+      const s=(source==='tdx-history'?tdxHistory:tdx).status();
+      return {source,active:!!s.active,state:s.state,can_start:!!s.can_start,run:s.report?.run_id||null,coverage:s.report?.coverage||null,
+        error:s.error||null,note:s.note,finished_at:s.report?.finished_at||null};
+    }
+    if(source==='network') {
+      const s=intraday.status({light:true}),lanes=Object.values(s.lanes||{});
+      return {source,active:s.state==='running'||lanes.some(l=>l.state==='running'||l.pending),state:s.state,can_start:s.state!=='running',
+        run:lanes.map(l=>l.run_id||'').join('|')||s.run_id||null,coverage:s.coverage,error:s.error||null,
+        finished_at:lanes.map(l=>l.finished_at).filter(Boolean).sort().at(-1)||s.finished_at||null,note:'请求完成不等于源时间推进；分钟闭合仍待验证。'};
+    }
+    const s=daily.status();
+    return {source,active:daily.isRunning()||s.state==='running',state:s.state,can_start:!daily.isRunning(),run:s.run_id||s.updated_at||null,coverage:s.coverage,
+      error:s.state==='failed'?s.message:null,finished_at:s.finished_at||s.updated_at||null,note:'既有网络日线任务，可能含失败补采，耗时取决于股票历史缺口。'};
+  }
+  function start(body) {
+    const cfg=options(),source=body?.source;
+    if(!ids.includes(source))throw Error('不支持的数据来源');
+    if(body.expected_pool_version!==cfg.pool_version || body.expected_source_revision!==cfg.source_revision)throw Error('股票池或来源名单版本变化，请刷新后重试');
+    let result;
+    if(source==='tdx-history')result=tdxHistory.start({expected_library_version:cfg.pool_version});
+    else if(source==='tdx')result=tdxHistory.isBusy()?{accepted:false,reason:'通达信日线同步中，请稍后取报价'}:tdx.start({expected_revision:cfg.source_revision,expected_library_version:cfg.pool_version});
+    else if(source==='network')result=intraday.start('manual','both');
+    else if(source==='sina') {
+      const network=intraday.start('manual','both'),history=daily.start();
+      result={accepted:!!network.accepted||!!history.accepted,components:{network,history},reason:`报价/分钟：${network.accepted?'已提交':network.reason||'已有任务或冷却'}；日线：${history.accepted?'已提交':history.reason||'已有任务或未接受'}。两类任务分别核对结果。`};
+    }
+    else result=daily.start();
+    return {...result,source,reason:result.reason|| (result.accepted?'已提交取数任务；请等待新轮次并核对来源时间和覆盖':'来源忙或未接受任务'),status:status(source)};
+  }
+  return {options,status,start,data:source=>{if(!ids.includes(source))throw Error('不支持的数据来源');return market.get(source);}};
+}

@@ -1,0 +1,205 @@
+/* =========================================================
+   9. 启动与数据装载
+   ---------------------------------------------------------
+   · 页面启动时先渲染空壳，数据到位后才初始化交易与图表；
+   · 数据来源：window.SIMUTRADE_DATA > ?data=URL > 本地文件；
+   · 装载失败只在载入层提示，不会污染账户与页面状态。
+   ========================================================= */
+
+const bootState = { started: false };
+
+function updateClock() {
+  const parts = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai', dateStyle: 'short', timeStyle: 'medium', hour12: false }).format(new Date()).split(' ');
+  els.clock.textContent = parts[1]; els.clockDate.textContent = parts[0] + ' 北京时间';
+  if (bootState.started) renderDataStatus();
+}
+
+/* ---------------- 载入层 ---------------- */
+
+function showLoader(msg) {
+  const box = document.getElementById('loader');
+  if (!box) return;
+  box.classList.add('show');
+  document.getElementById('ldMsg').textContent = msg || '';
+}
+
+function hideLoader() {
+  const box = document.getElementById('loader');
+  if (box) box.classList.remove('show');
+}
+
+function setLoaderError(errors) {
+  const el = document.getElementById('ldErr');
+  if (!el) return;
+  const list = Array.isArray(errors) ? errors : (errors ? [errors] : []);
+  el.textContent = list.join('；');
+  el.style.display = list.length ? 'block' : 'none';
+}
+
+/* ---------------- 数据装载 ---------------- */
+
+function importFile(file) {
+  if (!file) return;
+  if (!/\.json$/i.test(file.name) && file.type !== 'application/json') {
+    setLoaderError(['请选择 .json 文件']);
+    return;
+  }
+  if (file.size > 30 * 1024 * 1024) {
+    setLoaderError(['文件超过 30MB，请先在数据平台侧裁剪']);
+    return;
+  }
+  if(typeof replayUI !== 'undefined') { replayUI.active=false;replayUI.error=null;if(bootState.started)loadAcc(); }
+  bridge.source = 'import'; bridge.generation++; document.getElementById('marketSource').value = 'import';
+  setLoaderError([]);
+  showLoader('正在解析 ' + file.name + ' …');
+  loadFeedFromFile(file).then(res => {
+    if (!res.ok) { setLoaderError(res.errors); return; }
+    start(res.data, '本地文件 ' + file.name);
+  });
+}
+
+/**
+ * 装载数据并启动终端（可重复调用，用于切换数据源）。
+ * @param {object} raw 数据包
+ * @param {string} label 数据源描述，显示在状态栏
+ */
+function start(raw, label) {
+  const previousMode = CFG?.meta?.mode;
+  const res = applyFeed(raw);
+  if (!res.ok) {
+    if (!bootState.started) showLoader();
+    setLoaderError(res.errors); reportFeedError(res.errors.join('；')); return false;
+  }
+  hideLoader(); setLoaderError([]); bootState.error = null;
+  const firstStart = !bootState.started;
+  if (firstStart) {
+    bootState.started = true; loadAcc(); buildTimeframes(); bindEvents(); measure();
+  }
+  buildTicker(); buildWatchlist();
+  document.getElementById('sbSource').textContent = '数据源：' + (label || CFG.meta?.source || '导入数据');
+  document.getElementById('sbIso').textContent = typeof replayUI !== 'undefined' && replayUI.active ? '历史回放模拟 · 独立账户' : '行情观察 · 实时撮合未开放';
+  const current = state.code;
+  if (firstStart || !market.has(current)) {
+    state.tf = CFG.meta?.mode === 'network' ? '1分' : '日';
+    setSymbol(market.has(CFG.defaultSymbol) ? CFG.defaultSymbol : market.keys().next().value);
+    setTimeframe(state.tf);
+  } else {
+    state.hover = null;
+    if (previousMode !== CFG.meta?.mode) {
+      state.view.end = null;
+      buildChartData();
+      if (!state.data) state.tf = CFG.meta?.mode === 'network' ? '1分' : '日';
+      setTimeframe(state.tf);
+    } else buildChartData();
+  }
+  renderAll(); renderRecords(); refreshIntradayDialog(); return true;
+}
+
+// Poll saved results only: does not enable collection, request vendor data or change a ledger.
+const bridge = { source: 'tdx-history', busy: false, generation: 0 };
+function reportFeedError(message) {
+  bootState.error = message;
+  refreshIntradayDialog({error:message});
+  const el = document.getElementById('feedStatus');
+  el.textContent = '读取失败：' + message + (bootState.started ? '；当前仍显示上次成功数据。' : '；可切换其他来源重试。');
+  el.classList.add('error');
+}
+function renderDataStatus() {
+  const el = document.getElementById('feedStatus');
+  if (bootState.error) { reportFeedError(bootState.error); return; }
+  const s = market.get(state.code); if (!s) return;
+  const m = CFG.meta || {}, p = s.provenance;
+  const asOf = p.sourceTime || (p.sourceDate ? p.sourceDate + '（无源刷新时刻）' : '未知');
+  const age = p.sourceTime ? Math.max(0, Math.round((Date.now() - Date.parse(p.sourceTime)) / 1000)) : null;
+  const historical = !p.sourceTime;
+  const ageText = historical ? '数据日 ' + (p.sourceDate || '未知') : '源时间 ' + new Date(p.sourceTime).toLocaleString('zh-CN', {timeZone:'Asia/Shanghai',hour12:false}) + (age > 90 ? ' · 已滞后' : '');
+  el.classList.remove('error');
+  el.textContent = (m.source || '导入观察数据') + ' · ' + (m.available || market.size) + '/' + (m.requested || market.size) + '只' + (m.coverage?' · 可看报价'+m.coverage.quotes+'只 / 分时'+m.coverage.minutes+'只 / 日线'+m.coverage.daily+'只':'') + ' · ' + ageText + ' · ' + (p.adjust === 'qfq' ? '前复权' : p.adjust === 'none' ? '不复权' : p.adjust === 'by_series' ? '分时不复权 / 长周期前复权' : '口径待核实');
+  const summary = document.getElementById('feedDetails');
+  const rows = [...market.values()].map(v => {
+    const p = v.provenance;
+    return '<tr><td>' + esc(v.name + ' ' + v.code) + '</td><td>' + esc(p.sourceTime || p.sourceDate || '未知') + '</td><td>' + esc(p.receivedAt || '无接收时刻') + '</td><td>' + v.bars.length + '</td><td>' + v.mins.length + '</td><td>' + esc(p.adjust === 'by_series' ? '分钟不复权 / 日线前复权' : p.adjust || '未知') + '</td></tr>';
+  }).join('');
+  summary.innerHTML = '<p>页面每30秒读取已保存结果；采集开关由数据采集页控制。当前行情仅观察；历史模拟需单独启用。盘口量未知时显示 --，未提供资金流和逐笔数据。日线可能尚未收盘；分钟闭合均未验证。样本均价仅按已提供分钟的成交额/股数累计，缺口不计入，不代表官方全天均价。</p>' +
+    '<table><thead><tr><th>股票</th><th>源时间/日期</th><th>报价接收时刻</th><th>日线</th><th>分钟</th><th>复权</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+    '<p>' + esc((s.provenance.componentErrors || []).join('；')) + '</p><p>日线数据截至：' + esc(p.dailyAsOf || (s.bars.length ? dayKey(s.bars.at(-1).date) : '无日线')) + '</p><p>' + esc((m.warnings || []).join(' ')) + '</p>' +
+    (m.unavailable?.length ? '<p>未接入：' + esc(m.unavailable.map(v => v.code + ' ' + v.reason).join('；')) + '</p>' : '') +
+    '<p>当前标的：' + esc(p.minuteLastTime ? '分钟末标签 ' + p.minuteLastTime + '；分钟接收 ' + p.minuteReceivedAt + '；内部缺口 ' + p.gapCount + '处（不代表整日完整）' : '该来源没有分钟序列') + '。切换来源会改变图表口径，请核对复权说明。</p>';
+}
+async function refreshSaved() {
+  if (bridge.source === 'replay') { if(typeof restoreReplay === 'function') return restoreReplay(); return; }
+  if (bridge.source === 'import' || bridge.busy) return;
+  const generation = bridge.generation, source = bridge.source;
+  bridge.busy = true; document.getElementById('refreshMarket').disabled = true;
+  try {
+    const result = await loadFeedFromUrl('/paper/api/market?source=' + encodeURIComponent(source));
+    if (generation !== bridge.generation) return;
+    if (!result.ok) { reportFeedError(result.errors.join('；')); if (!bootState.started) setLoaderError(result.errors); return; }
+    start(result.data, result.data.meta?.source);
+  } finally {
+    bridge.busy = false; document.getElementById('refreshMarket').disabled = false;
+    if (generation !== bridge.generation && bridge.source !== 'import') refreshSaved();
+  }
+}
+
+/* ---------------- 空壳事件 ---------------- */
+
+function bindShellEvents() {
+  const file = document.getElementById('ldFile');
+  if (file) {
+    file.addEventListener('change', () => {
+      if (file.files && file.files[0]) importFile(file.files[0]);
+      file.value = '';
+    });
+  }
+
+  const schemaBtn = document.getElementById('ldSchema');
+  if (schemaBtn) {
+    schemaBtn.addEventListener('click', () => {
+      const mask = document.getElementById('dataMask');
+      if (mask) { hideLoader(); mask.classList.add('show'); }
+    });
+  }
+
+  /* 拖拽载入 */
+  window.addEventListener('dragover', e => { e.preventDefault(); });
+  window.addEventListener('drop', e => {
+    e.preventDefault();
+    const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) importFile(f);
+  });
+
+  /* 说明弹窗关闭（bindEvents 里还有一份，重复绑定无副作用） */
+  const dmClose = document.getElementById('dmClose');
+  const dm = document.getElementById('dataMask');
+  if (dmClose) dmClose.addEventListener('click', () => dm.classList.remove('show'));
+  if (dm) dm.addEventListener('click', e => { if (e.target === dm) dm.classList.remove('show'); });
+}
+
+/* ---------------- 启动 ---------------- */
+
+function boot() {
+  cacheEls(); loadUI(); bindShellEvents(); updateClock(); setInterval(updateClock, 1000);
+  if(typeof bindReplayUI === 'function')bindReplayUI();
+  import('/assets/source-refresh.js').then(({mountSourceRefresh})=>mountSourceRefresh({root:document.getElementById('paperSourceControls'),select:document.getElementById('marketSource'),onCache:()=>refreshSaved(),onBusy:busy=>{paperUX.acquiring=busy;renderReplayControls();},onData:data=>{if(bridge.source!=='replay'&&bridge.source!=='import')return start(data,data.meta.source);return false;}})).catch(e=>{document.querySelector('[data-source-control="status"]').textContent='取数控件载入失败：'+e.message;});
+  document.getElementById('ldClose').addEventListener('click', hideLoader);
+  document.getElementById('marketSource').addEventListener('change', e => {
+    paperUX.intent='observe';
+    bridge.source = e.target.value; bridge.generation++; bootState.error = null;
+    if(typeof replayUI !== 'undefined') { replayUI.active=false; replayUI.error=null; if(bootState.started)loadAcc(); els.liveTag.textContent='行情观察 · 实时撮合未开放'; }
+    if(bridge.source==='replay'){if(typeof restoreReplay === 'function')restoreReplay();return;}
+    if (bridge.source === 'import') { showLoader('请选择观察数据包'); return; }
+    hideLoader(); refreshSaved();
+  });
+  if (window.SIMUTRADE_DATA && typeof window.SIMUTRADE_DATA === 'object') {
+    bridge.source = 'import'; document.getElementById('marketSource').value = 'import'; start(window.SIMUTRADE_DATA, '导入观察数据');
+  } else {
+    const rawSource = new URLSearchParams(location.search).get('source');
+    const requested = ['network','history'].includes(rawSource) ? 'sina' : rawSource;
+    bridge.source = ['tdx-history','tdx','sina'].includes(requested) ? requested : 'tdx-history';
+    document.getElementById('marketSource').value = bridge.source;
+    showLoader('正在读取M-quant已保存行情…'); refreshSaved();
+  }
+  setInterval(() => { if (!document.hidden) refreshSaved(); }, 30000);
+}
+document.addEventListener('DOMContentLoaded', boot);

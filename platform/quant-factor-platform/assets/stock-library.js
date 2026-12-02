@@ -32,13 +32,15 @@ export function mountStockLibrary({isVisible=()=>true}={}) {
   }
   function render(){
     const count=key=>draft.filter(stock=>stock[key]).length;
-    field('summary').textContent=`当前版本 v${library.version} · 管理库${draft.length}只 · 日线${count('daily')}只 · 报价${count('quote')}/50只 · 分钟${count('minute')}只 · 核查${count('audit')}/3只${dirty?' · 草稿未保存':''}`;
+    field('summary').textContent=`当前版本 v${library.version} · 管理库${draft.length}只 · 日线${count('daily')}只 · 报价${count('quote')}/100只 · 分钟${count('minute')}/50只 · 核查${count('audit')}/3只 · 通达信独立试验名单${draft.filter(s=>s.source_categories?.includes('tdx')).length}只${dirty?' · 草稿未保存':''}${library.source_catalog_error?' · 来源分类暂不可用':''}`;
     renderPreparation();
     const query=field('search').value?.trim()||'',filter=field('filter').value||'all';
     const body=field('rows');body.replaceChildren();
     for(const stock of draft.filter(s=>!query||s.code.includes(query)||s.name.includes(query))){
       if(filter==='inactive'&&(stock.daily||stock.quote))continue;
       if(filter==='active'&&!stock.daily&&!stock.quote)continue;
+      if(filter==='tdx'&&!stock.source_categories?.includes('tdx'))continue;
+      if(filter==='original'&&!stock.source_categories?.includes('original'))continue;
       const tr=document.createElement('tr');
       const codeCell=document.createElement('td');codeCell.textContent=stock.code;tr.append(codeCell);
       const nameCell=document.createElement('td'),nameInput=document.createElement('input');nameInput.type='text';nameInput.value=stock.name;
@@ -57,6 +59,8 @@ export function mountStockLibrary({isVisible=()=>true}={}) {
       const history=info.daily_history;
       const dailyText=history?.current?`历史校验${history.rows}条 · 截至${history.as_of}${history.fresh?' · 日线日期已达标':' · 日线待更新'}${history.missing_sessions?' · '+history.missing_sessions+'个交易日待核查':''}`:history?.state==='failed'?`历史准备失败：${(history.reason||'需检查来源').slice(0,80)}`:info.daily_cache?'日线有历史缓存，待校验':'日线待准备';
       availability.textContent=[stock.daily?dailyText:'',stock.quote?(info.quote_time?'报价有缓存':'报价待首次采集'):'',stock.minute?(info.minute_time?'分钟有缓存':'分钟待首次采集'):''].filter(Boolean).join(' · ')||'管理库备用，未启用采集';
+      if(stock.source_categories?.includes('original'))availability.textContent+=' · 原股票库';
+      if(stock.source_categories?.includes('tdx'))availability.textContent+=' · 通达信试验名单（结果见数据来源页）';
       availability.title=`历史准备：${history?.reason||history?.source||'未检查'}；报价源时间：${info.quote_time||'无'}；分钟源时间：${info.minute_time||'无'}。缓存存在不代表最新、完整或已闭合。`;tr.append(availability);
       const action=document.createElement('td'),stop=document.createElement('button');stop.type='button';stop.textContent='停止采集';stop.addEventListener('click',()=>{for(const key of ['daily','quote','minute','audit'])stock[key]=false;changed();render();});action.append(stop);tr.append(action);body.append(tr);
     }

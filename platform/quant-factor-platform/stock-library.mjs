@@ -12,6 +12,15 @@ export function readLibrary(root) {
   const path=libraryPath(root);
   return existsSync(path) ? JSON.parse(readFileSync(path,'utf8').replace(/^\uFEFF/,'')) : null;
 }
+// Reuse old daily cache only with an immutable same-library version proving identical daily targets/names.
+export function matchesHistoricalDailyPool(root,current,version) {
+  if(version===current.version)return true;
+  if(!current.id||!Number.isInteger(version)||version<1||version>=current.version)return false;
+  try{const prior=JSON.parse(readFileSync(join(root,'outputs/live-market-data/stock-library-history',version+'.json'),'utf8').replace(/^\uFEFF/,''));
+    const selected=lib=>lib.stocks.filter(s=>s.daily).map(({code,name})=>({code,name}));
+    return prior.id===current.id&&prior.version===version&&JSON.stringify(selected(prior))===JSON.stringify(selected(current));
+  }catch{return false;}
+}
 export function validateStocks(stocks) {
   if (!Array.isArray(stocks) || !stocks.length || stocks.length>500) throw new Error('管理库限定1—500只股票');
   const seen=new Set();
@@ -27,7 +36,8 @@ export function validateStocks(stocks) {
     return {code,name,daily:stock.daily,quote:stock.quote,minute:stock.minute,audit:stock.audit,priority};
   });
   if(!result.some(s=>s.daily))throw new Error('日线池至少保留1只');
-  const live=result.filter(s=>s.quote).length;if(live<1||live>50)throw new Error('盘中报价池限定1—50只；请先停采其他股票再加入');
+  const live=result.filter(s=>s.quote).length;if(live<1||live>100)throw new Error('盘中报价池限定1—100只；请先停采其他股票再加入');
+  if(result.filter(s=>s.minute).length>50)throw new Error('分钟池暂限定最多50只；扩报价不会自动扩分钟下载');
   if(result.filter(s=>s.audit).length>3)throw new Error('分钟核查样本最多3只');
   return result;
 }

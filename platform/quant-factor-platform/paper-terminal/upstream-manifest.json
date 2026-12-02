@@ -1,0 +1,18 @@
+{
+  "origin": "C:\\Users\\34877\\Doubao\\chats\\2026-11-30\\new-chat\\模拟盘源码",
+  "files_sha256": {
+    "index.html": "ee4f671a7f0323e38e8447ae933cb634d041367809277706b0be861ebf4c463b",
+    "README.md": "e80cd749a0611c86e5a0553e2c913ff351bd04977b7e3ba9888be9e20792e4b7",
+    "assets/css/main.css": "359fa124450935df7de68a3cc976aa55ab26dfa27311536dea2a07f9fc35a1b3",
+    "assets/js/account.js": "125092af4ef88d70562ff26b6a02e8df9132910a87066b6c4e760c57d868418a",
+    "assets/js/boot.js": "303e315fe32ba14ad247655794228339157223d83552d2bd8fa2515f1b674bef",
+    "assets/js/chart.js": "594e1da2fc3557e1f4c4be3502afe34627209b201956e623d60290aad86e0953",
+    "assets/js/events.js": "343211778b402d63ea8a1fd7b66c56077e8d77764858913a363a11f6c6c11af9",
+    "assets/js/feed.js": "ae448abc873b9cf1040425301face87b9463e17c37185c7b80a6c7112caa8ad6",
+    "assets/js/indicators.js": "8a9019ed0c6d64efd76db061b0519c83ac375fb942aec75393cb3c6a659651d2",
+    "assets/js/series.js": "b70ea4ffcfd43b5aea008af276f3f8d90ac11334d9b9efc8ecfc3e9cac018a90",
+    "assets/js/ui.js": "ac9f601f182297648a2819378213102e7dc7438f56cfccea79a291a34f638fca",
+    "assets/js/utils.js": "27d0378259e273422344073e2c9d0cef44ab019722dc3a869149fbec5a836f76",
+    "data/market.schema.json": "a5cdf2aabccb14066125b0d0614d1d42162c9559656becc0c219f36305e902ef"
+  }
+}

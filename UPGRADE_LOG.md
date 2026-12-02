@@ -2,6 +2,13 @@
 
 > This file is the human-readable upgrade ledger. Every meaningful platform, data, factor, or strategy change should be recorded here with the matching local git commit.
 
+## 2026-12-02 · 模拟盘与行情中心阶段保存
+
+- 保存模拟盘独立账本、历史与组合回放、委托管理、策略指令回执、连续模拟盘及来源统一入口。
+- 新增单日分时弹窗、统一行情中心与可回退证券名录导入；报价扩至100只，分钟/日线各保留50只，管理库120条。
+- 本机盘后双源各返回100/100报价，worker约2.09秒、启动至轮询确认约3.36秒；不等于盘中稳定实时验收。494项Node和89项相关Python测试通过，未新增模拟委托或成交。
+- 阶段说明与未完成边界：[2026-12-02阶段版](docs/releases/20261202-paper-market-data.md)。本地行情与账本按原忽略规则保留，不上传为示例。
+
 ## 2026-11-27 · CC'text-version 分支整合
 
 - 将`v0.2.0`数据采集中心合入新分支，保留收益映射、模型解释、研究智能体默认首页和主线策略控制台。

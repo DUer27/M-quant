@@ -1,5 +1,7 @@
 # M-quant `signal.v1` 模拟盘信号合同
 
+本文为既有独立 `mquant-execution` 的目标持仓合同。网页新增的单股历史模拟买卖入口见 [paper.order.v1](paper-order-contract.md)，两种合同没有自动互转；目标组合不能直接提交到网页委托接口。
+
 ## 目的
 
 M-quant 只负责研究、策略状态和目标组合导出；独立的 `mquant-execution` 只消费这个合同，不读取 M-quant 内部文件、数据库或代码。

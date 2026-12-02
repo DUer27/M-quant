@@ -22,6 +22,16 @@ import { createMinuteReadiness } from './minute-readiness.mjs';
 import { createMinuteSourceVerification } from './minute-source-verification.mjs';
 import { createServiceHealth } from './service-health.mjs';
 import { createCandleHistory } from './candle-history.mjs';
+import { createSourceCatalog } from './source-catalog.mjs';
+import { createTdxCollection } from './tdx-collection.mjs';
+import { createPaperMarket } from './paper-market.mjs';
+import { createTdxHistory } from './tdx-history.mjs';
+import { createSourceRefresh } from './source-refresh.mjs';
+import { createPaperReplay } from './paper-replay.mjs';
+import { createPaperDesk } from './paper-desk.mjs';
+import { createPaperLiveFeed,quoteWorker } from './paper-live-feed.mjs';
+import { createMarketCenter } from './market-center.mjs';
+import { createMarketRegistry } from './market-registry.mjs';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 const host = process.env.HOST || '127.0.0.1';
@@ -40,20 +50,31 @@ const pythonExecutable = existsSync(bundledPythonPath) ? bundledPythonPath : (pr
 const handleReturnMappingApi = createReturnMappingService({ root, projectRoot, pythonExecutable, sendJson });
 const stockLibrary = createStockLibrary({projectRoot,platformRoot:root});
 stockLibrary.initialize();
+const sourceCatalog = createSourceCatalog({projectRoot});
+const tdxCollection = createTdxCollection({projectRoot,platformRoot:root,python:pythonExecutable,sourceCatalog,transport:'tq_local_http',configFile:'tdx-local.json'});
+const tdxHistory = createTdxHistory({projectRoot,python:pythonExecutable,busy:()=>tdxCollection.status().active});
 const marketData = createMarketDataController({ projectRoot, platformRoot: root, python: pythonExecutable });
 const intradayTrial = createIntradayTrial({ projectRoot, platformRoot: root, python: pythonExecutable });
 const minuteReadiness = createMinuteReadiness({projectRoot});
 const minuteSourceVerification=createMinuteSourceVerification({projectRoot});
 const serviceHealth=createServiceHealth({projectRoot,collector:()=>intradayTrial.health()});
 const candleHistory=createCandleHistory({projectRoot,parseCsv:parseDelimitedCsv});
+const paperMarket = createPaperMarket({projectRoot, parseCsv:parseDelimitedCsv});
+const sourceRefresh = createSourceRefresh({library:()=>JSON.parse(readFileSync(join(root,'config/stock-library.json'),'utf8').replace(/^\uFEFF/,'')),
+  sourceCatalog,tdx:tdxCollection,tdxHistory,intraday:intradayTrial,daily:marketData,market:paperMarket});
+const paperReplay = createPaperReplay({projectRoot,market:paperMarket});
+const paperDesk = createPaperDesk({projectRoot});
+const marketCenter = (()=>{try{return createMarketCenter({projectRoot,library:()=>JSON.parse(readFileSync(join(root,'config/stock-library.json'),'utf8').replace(/^\uFEFF/,'')),fetchQuotes:codes=>quoteWorker({projectRoot,python:pythonExecutable,codes})});}catch(error){console.error('Market center unavailable:',error.message);const fail=()=>{throw Error('统一行情中心不可用，原账户与文件保留：'+error.message);};return Object.fromEntries(['status','master','security','upsertMaster','syncLibrary','latest','history','ingest','cachedBatch','start','pause','once','cycle','subscribe'].map(k=>[k,fail]));}})();
+const marketRegistry = createMarketRegistry({projectRoot,python:pythonExecutable,marketCenter});
+const paperLiveFeed = createPaperLiveFeed({projectRoot,python:pythonExecutable,desk:paperDesk,marketCenter});
 const historyPreparation = createHistoryPreparation({projectRoot,platformRoot:root,python:pythonExecutable,
   busy:()=>marketData.isRunning()||intradayTrial.backgroundBusy()});
 const realFactorResultsPath = outputPath('real-factors', 'yiwan-real-factor-results.json');
 const realFactorSummaryPath = outputPath('real-factors', 'yiwan-real-factor-summary.json');
 const researchFactorResultsPath = outputPath('research-factor-pipeline', 'yiwan-research-factor-results.json');
 const researchFactorSummaryPath = outputPath('research-factor-pipeline', 'yiwan-research-factor-summary.json');
-const paperExecutionRoot = normalize(process.env.MQUANT_EXECUTION_ROOT || join(root, '..', '..', '..', 'mquant-execution'));
-const paperExecutionIndexPath = join(paperExecutionRoot, 'mquant_execution', 'web_static', 'index.html');
+const paperTerminalRoot = join(root, 'paper-terminal');
+const paperExecutionIndexPath = join(paperTerminalRoot, 'index.html');
 const capitalFactorResultsPath = outputPath('capital-flow-factors', 'yiwan-capital-factor-results.json');
 const capitalFactorSummaryPath = outputPath('capital-flow-factors', 'yiwan-capital-factor-summary.json');
 const strategyDefinitionsPath = join(dataDir, 'strategy-definitions.json');
@@ -8153,6 +8174,51 @@ function buildExecutionHealth() {
 }
 
 async function handleApi(req, res, pathname) {
+  if (pathname === '/market-data-api/source-options' || pathname === '/market-data-api/source-refresh' || pathname === '/market-data-api/source-data') {
+    try {
+      const url=new URL(req.url,'http://localhost');
+      if(req.method==='GET' && pathname.endsWith('source-options')){sendJson(res,sourceRefresh.options());return true;}
+      if(req.method==='GET' && pathname.endsWith('source-refresh')){sendJson(res,sourceRefresh.status(url.searchParams.get('source')));return true;}
+      if(req.method==='GET' && pathname.endsWith('source-data')){sendJson(res,sourceRefresh.data(url.searchParams.get('source')));return true;}
+      if(req.method==='POST' && pathname.endsWith('source-refresh')){
+        if(req.headers.origin && new URL(req.headers.origin).host!==req.headers.host){sendError(res,'只允许本平台手动取数',403);return true;}
+        const result=sourceRefresh.start(await readJsonBody(req));sendJson(res,result,result.accepted?202:409);return true;
+      }
+      sendError(res,'请求方式无效',405);return true;
+    }catch(e){sendError(res,e.message,400);return true;}
+  }
+  if (pathname === '/market-data-api/tdx/history/status' || pathname === '/market-data-api/tdx/history/sync') {
+    try {
+      if (req.method === 'GET' && pathname.endsWith('/status')) { sendJson(res,tdxHistory.status()); return true; }
+      if (req.method === 'POST' && pathname.endsWith('/sync')) {
+        if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) {sendError(res,'只允许本平台启动日线同步',403);return true;}
+        const result=tdxHistory.start(await readJsonBody(req));sendJson(res,result,result.accepted?202:409);return true;
+      }
+      sendError(res,'日线操作或请求方式无效',405);return true;
+    } catch(e) {sendError(res,e.message,400);return true;}
+  }
+  if (pathname === '/market-data-api/source-catalog') {
+    try {
+      if (req.method === 'GET') { sendJson(res, tdxCollection.enrich(sourceCatalog.status())); return true; }
+      if (req.method === 'POST') {
+        if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) { sendError(res, '只允许从本平台修改来源名单', 403); return true; }
+        const result = sourceCatalog.save(await readJsonBody(req));
+        sendJson(res, {...result,catalog:tdxCollection.enrich(result.catalog)}); return true;
+      }
+      sendError(res, '仅支持读取或保存来源名单', 405); return true;
+    } catch (error) { sendError(res, error.message, 400); return true; }
+  }
+  if (pathname === '/market-data-api/tdx/status' || pathname === '/market-data-api/tdx/probe') {
+    try {
+      if (req.method === 'GET' && pathname.endsWith('/status')) { sendJson(res, tdxCollection.status()); return true; }
+      if (req.method === 'POST' && pathname.endsWith('/probe')) {
+        if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) { sendError(res, '只允许从本平台启动通达信取数', 403); return true; }
+        if (tdxHistory.isBusy()) {sendJson(res,{accepted:false,reason:'通达信历史日线正在同步，请等待完成'},409);return true;}
+        const result = tdxCollection.start(await readJsonBody(req)); sendJson(res, result, result.accepted ? 202 : 409); return true;
+      }
+      sendError(res, '通达信操作或请求方式无效', 405); return true;
+    } catch (error) { sendError(res, error.message, 400); return true; }
+  }
   if (await handleReturnMappingApi(req, res, pathname)) return true;
   if(req.method==='GET'&&pathname==='/market-data-api/service/health'){sendJson(res,serviceHealth.probe());return true;}
   const state = readState();
@@ -8244,7 +8310,10 @@ async function handleApi(req, res, pathname) {
     try {
       if(req.method==='GET'){
         const library=stockLibrary.status(),preparation=historyPreparation.status(),byCode=new Map(preparation.stocks.map(s=>[s.code,s]));
-        sendJson(res,{...library,history_preparation:preparation,stocks:library.stocks.map(stock=>({...stock,availability:{...stock.availability,daily_history:byCode.get(stock.code)||null}}))});return true;
+        let sourceStatus=null,sourceError=null;
+        try {sourceStatus=sourceCatalog.status();} catch(error) {sourceError=error.message;}
+        const categories=new Map((sourceStatus?.stocks||[]).map(stock=>[stock.code,stock.source_categories]));
+        sendJson(res,{...library,source_catalog_error:sourceError,history_preparation:preparation,stocks:library.stocks.map(stock=>({...stock,source_categories:categories.get(stock.code)||[],availability:{...stock.availability,daily_history:byCode.get(stock.code)||null}}))});return true;
       }
       if(req.method==='POST'){
         if(req.headers.origin && new URL(req.headers.origin).host!==req.headers.host){sendError(res,'只允许从本平台修改股票池',403);return true;}
@@ -9038,12 +9107,10 @@ function resolvePath(url) {
 }
 function sendPaperPage(res) {
   if (!existsSync(paperExecutionIndexPath)) {
-    sendError(res, 'Paper 模拟盘页面未找到，请检查执行模块。', 404);
+    sendError(res, '模拟盘页面未找到，请检查内置模块。', 404);
     return;
   }
-  const html = readFileSync(paperExecutionIndexPath, 'utf8')
-    .replaceAll('href="/"', 'href="/paper/"')
-    .replaceAll("fetch('/api/v1/", "fetch('/paper/api/v1/");
+  const html = readFileSync(paperExecutionIndexPath, 'utf8');
   res.writeHead(200, { 'Cache-Control': 'no-store', 'Content-Type': 'text/html; charset=utf-8' });
   res.end(html);
 }
@@ -9074,7 +9141,99 @@ function proxyPaperApi(req, res) {
   req.pipe(upstream);
 }
 
+async function readPaperBody(req) {
+  if(!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type']||''))throw Error('请使用JSON提交模拟操作');
+  if(Number(req.headers['content-length'])>16384){req.resume();throw Error('模拟请求超过16KB上限');}
+  const chunks=[];let size=0;
+  for await(const chunk of req){size+=chunk.length;if(size<=16384)chunks.push(chunk);}
+  if(size>16384)throw Error('模拟请求超过16KB上限');
+  return JSON.parse(Buffer.concat(chunks).toString('utf8'));
+}
 function handlePaperRequest(req, res, pathname) {
+  const paperReads={
+    '/market-center/api/status':()=>marketCenter.status(),
+    '/market-center/api/registry':()=>marketRegistry.status(),
+    '/market-center/api/master':()=>marketCenter.master(Object.fromEntries(new URL(req.url,'http://localhost').searchParams)),
+    '/market-center/api/quotes':()=>marketCenter.latest(Object.fromEntries(new URL(req.url,'http://localhost').searchParams)),
+    '/market-center/api/history':()=>({batches:marketCenter.history()}),
+    '/paper/api/desk/state':()=>paperDesk.status(),
+    '/paper/api/desk/accounts':()=>paperDesk.accounts(),
+    '/paper/api/desk/export':()=>paperDesk.exportAccount(),
+    '/paper/api/desk/contract':()=>paperDesk.contract(),
+    '/paper/api/desk/selfcheck':()=>paperDesk.selfcheck(),
+    '/paper/api/desk/receipt':()=>paperDesk.receipt(Object.fromEntries(new URL(req.url,'http://localhost').searchParams)),
+    '/paper/api/desk/live-state':()=>paperLiveFeed.status(),
+    '/paper/api/desk/live-report':()=>paperLiveFeed.report(),
+    '/paper/api/replay/instruction-contract':()=>paperReplay.instructionContract(),
+    '/paper/api/replay/accounts':()=>paperReplay.accounts(),
+    '/paper/api/replay/export':()=>paperReplay.exportAccount(),
+  };
+  if(Object.hasOwn(paperReads,pathname)) {
+    if(req.method!=='GET'){sendError(res,'仅支持读取',405);return true;}
+    try{
+      if(pathname.endsWith('/export'))res.setHeader('Content-Disposition','attachment; filename="paper-ledger.json"');
+      sendJson(res,paperReads[pathname]());
+    }catch(e){sendError(res,e.message,400);}return true;
+  }
+  if(pathname==='/paper/api/replay/state') {
+    if(req.method!=='GET'){sendError(res,'仅支持读取',405);return true;}
+    try{sendJson(res,paperReplay.status());}catch(e){sendError(res,e.message,400);}return true;
+  }
+  const paperWrites={
+    '/market-center/api/start':body=>{if(body.expected_revision!==marketCenter.status().revision)throw Error('中心配置已变化，请刷新');return marketCenter.start(body);},
+    '/market-center/api/pause':()=>marketCenter.pause(),
+    '/market-center/api/once':body=>{if(body.expected_revision!==marketCenter.status().revision)throw Error('中心配置已变化，请刷新');return marketCenter.once(body);},
+    '/market-center/api/master-sync':()=>marketCenter.syncLibrary(),
+    '/market-center/api/registry-fetch':()=>marketRegistry.fetch(),
+    '/market-center/api/registry-import':body=>marketRegistry.importStaged(body),
+    '/market-center/api/registry-rollback':body=>marketRegistry.rollback(body),
+    '/market-center/api/master-upsert':body=>{if(body.expected_revision!==marketCenter.status().revision)throw Error('主表已变化，请刷新');return marketCenter.upsertMaster(body.records,{source:'manual-unverified'});},
+    '/paper/api/desk/begin':body=>paperDesk.begin(body),
+    '/paper/api/desk/action':body=>paperDesk.action(body),
+    '/paper/api/desk/restore':body=>paperDesk.restore(body),
+    '/paper/api/desk/preview':body=>paperDesk.preview(body),
+    '/paper/api/desk/live-start':body=>paperLiveFeed.start(body),
+    '/paper/api/desk/live-pause':()=>paperLiveFeed.pause(),
+    '/paper/api/desk/live-once':body=>paperLiveFeed.once(body),
+    '/paper/api/replay/begin':body=>paperReplay.begin(body),
+    '/paper/api/replay/action':body=>paperReplay.action(body),
+    '/paper/api/replay/instruction-preview':body=>paperReplay.previewInstruction(body),
+    '/paper/api/replay/instruction-submit':body=>paperReplay.submitInstruction(body),
+    '/paper/api/replay/restore':body=>paperReplay.restore(body),
+  };
+  if(Object.hasOwn(paperWrites,pathname)) {
+    if(req.method!=='POST'){sendError(res,'仅支持POST',405);return true;}
+    let sameOrigin=true;
+    try{if(req.headers.origin){const origin=new URL(req.headers.origin);sameOrigin=origin.host===req.headers.host&&origin.protocol==='http:';}}catch{sameOrigin=false;}
+    if(!sameOrigin||!['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress)){sendError(res,'只允许本机同站操作模拟账户',403);return true;}
+    readPaperBody(req).then(async body=>{
+      try{sendJson(res,await paperWrites[pathname](body));}catch(e){sendError(res,e.message,400);}
+    }).catch(e=>sendError(res,e.message,400));return true;
+  }
+  if (pathname === '/paper') {
+    res.writeHead(302, {Location:'/paper/'}); res.end(); return true;
+  }
+  if(pathname==='/market-center'||pathname==='/market-center/'){res.writeHead(200,{'Cache-Control':'no-store','Content-Type':'text/html; charset=utf-8'});createReadStream(join(root,'market-center/index.html')).pipe(res);return true;}
+  if (pathname === '/paper/api/market') {
+    if (req.method !== 'GET') { sendError(res, '行情接口只支持读取', 405); return true; }
+    const mode = new URL(req.url, 'http://localhost').searchParams.get('source') || 'tdx';
+    try { sendJson(res, paperMarket.get(mode)); }
+    catch (e) { sendError(res, e.message, ['tdx','network','history','tdx-history','sina'].includes(mode) ? 503 : 400); }
+    return true;
+  }
+  if (pathname.startsWith('/paper/assets/') || pathname === '/paper/data/market.schema.json') {
+    const relative = pathname.slice('/paper/'.length);
+    // Serve only bundled assets, never arbitrary project/runtime files.
+    if (!/^(?:assets\/(?:js|css)\/[A-Za-z0-9._-]+\.(?:js|css)|data\/market\.schema\.json)$/.test(relative)) { sendError(res, '资源不存在', 404); return true; }
+    const path = join(paperTerminalRoot, relative);
+    if (!existsSync(path) || !statSync(path).isFile()) { sendError(res, '资源不存在', 404); return true; }
+    res.writeHead(200, {'Cache-Control':'no-store', 'Content-Type':contentTypes[extname(path)] || 'application/json; charset=utf-8'});
+    createReadStream(path).pipe(res); return true;
+  }
+  if (pathname === '/paper/continuous/' || pathname === '/paper/continuous') {
+    res.writeHead(200, {'Cache-Control':'no-store', 'Content-Type':'text/html; charset=utf-8'});
+    createReadStream(join(paperTerminalRoot,'continuous.html')).pipe(res);return true;
+  }
   if (pathname === '/paper/' || pathname === '/paper/index.html') {
     sendPaperPage(res);
     return true;
