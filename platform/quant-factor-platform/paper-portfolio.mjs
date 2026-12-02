@@ -1,22 +1,24 @@
 // Historical multi-symbol account. Uses the existing single-symbol order and fill rules.
 import {createHash,randomUUID} from 'node:crypto';
 import {auditOrderManagement} from './paper-order-management.mjs';
+import {historyBinding,validHistoryBinding,historySnapshotHash} from './paper-history-sources.mjs';
 export const isPortfolio=s=>s?.schema==='paper-portfolio.v1';
 export const portfolioDate=s=>s.dates[s.cursor];
 const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
-export const portfolioHash=s=>hash({instruments:s.instruments,dates:s.dates});
+export const portfolioHash=s=>hash(s.source==='tdx.local.daily'?{instruments:s.instruments,dates:s.dates}:{source:s.source,adjust:s.adjust,instruments:s.instruments,dates:s.dates});
 export const portfolioInstrument=(s,code)=>s.instruments.find(i=>i.code===code);
 export const knownBar=(instrument,date)=>instrument.bars.findLast(b=>b.d<=date);
 
 export function newPortfolio(symbols,{today,startDate,id=randomUUID(),timestamp=new Date().toISOString(),validate,rules}) {
   if(!Array.isArray(symbols)||symbols.length<2||symbols.length>10||new Set(symbols.map(i=>i.code)).size!==symbols.length)throw Error('组合账户需选择2—10只不重复股票');
+  if(new Set(symbols.map(s=>s.provenance?.daily)).size!==1||symbols.some(s=>s.provenance?.adjust!=='none'))throw Error('组合必须使用同一来源的不复权日线，不得混用通达信与其他来源');
   const instruments=symbols.map(symbol=>({code:symbol.code,name:symbol.name,bars:validate(symbol,today)})).sort((a,b)=>a.code.localeCompare(b.code));
   const end=instruments.map(i=>i.bars.at(-1).d).sort()[0];
   const dates=[...new Set(instruments.flatMap(i=>i.bars.map(b=>b.d)))].filter(d=>d<=end).sort();
   const earliest=instruments.map(i=>i.bars[20].d).sort().at(-1),minimum=dates.findIndex(d=>d>=earliest);
   const cursor=startDate?dates.indexOf(startDate):Math.max(minimum,dates.length-61);
   if(minimum<0||cursor<minimum||cursor>=dates.length-1)throw Error('组合起始日须让每股具有20根预热历史，且后续有可推进的组合数据日');
-  const s={schema:'paper-portfolio.v1',id,revision:1,mode:'historical',source:'tdx.local.daily',adjust:'none',code:instruments[0].code,name:instruments.length+'股组合账户',
+  const s={schema:'paper-portfolio.v1',id,revision:1,mode:'historical',source:symbols[0].provenance.daily,adjust:'none',code:instruments[0].code,name:instruments.length+'股组合账户',
     instruments,dates,cursor,dataHash:null,initialCash:100000000,cash:100000000,positions:Object.fromEntries(instruments.map(i=>[i.code,{qty:0,cost:0,lots:[]}])) ,
     orders:[],trades:[],flows:[],rules:{...rules},strategy:{enabled:false,logs:[]},instructions:{enabled:false,receipts:[]},createdAt:timestamp,updatedAt:timestamp,lastAction:'已新建组合历史账户，共用100万元模拟资金',
     alignment:{policy:'observed-union.v1',calendarVerified:false,through:end}};
@@ -80,23 +82,23 @@ export function portfolioView(s,{audit,receipts}) {
     symbols.push({code:instrument.code,name:instrument.name,tag:stale?'历史估值待更新':'组合历史回放',type:'stock',prevClose:prev.c/100,
       quote:{last:b.c/100,open:b.o/100,high:b.h/100,low:b.l/100,volume:b.volumeShares/100,amount:b.amount,volRatio:null},
       day:visible.map(r=>({d:r.d,o:r.o/100,h:r.h/100,l:r.l/100,c:r.c/100,v:r.volumeShares/100,amount:r.amount})),min:[],depth:{asks:[],bids:[]},
-      provenance:{daily:'tdx.local.daily',quote:'historical.replay',adjust:'none',sourceDate:b.d,sourceTime:null,receivedAt:null,strategyEligible:false,valuationStale:stale}});
+      provenance:{daily:s.source,quote:'historical.replay',adjust:s.adjust,sourceDate:b.d,sourceTime:null,receivedAt:null,strategyEligible:false,valuationStale:stale}});
   }
-  return {available:true,mode:'historical',accountType:'portfolio',id:s.id,revision:s.revision,code:s.code,codes:s.instruments.map(i=>i.code),name:s.name,date,dataHash:s.dataHash,cursor:s.cursor,remaining:s.dates.length-s.cursor-1,liveExecutionAllowed:false,
+  return {available:true,mode:'historical',accountType:'portfolio',source:s.source,sourceId:historyBinding(s.source)?.id,adjust:s.adjust,id:s.id,revision:s.revision,code:s.code,codes:s.instruments.map(i=>i.code),name:s.name,date,dataHash:s.dataHash,cursor:s.cursor,remaining:s.dates.length-s.cursor-1,liveExecutionAllowed:false,
     cash:s.cash/100,availableCash:(s.cash-cashReserved)/100,reservedCash:cashReserved/100,initialCash:s.initialCash/100,positions,position:positions[s.code],valuations,
     total:(s.cash+mv)/100,mv:mv/100,pnl:(s.cash+mv-s.initialCash)/100,
     orders:s.orders.map(o=>({...o,price:o.price/100,reserve:o.reserve/100,fillPrice:o.fillPrice?o.fillPrice/100:null})),
     trades:s.trades.map(t=>({...t,price:t.price/100,amount:t.amount/100,fee:t.fee/100,fees:Object.fromEntries(Object.entries(t.fees).map(([k,v])=>[k,v/100]))})),flows:s.flows.map(f=>({...f,amount:f.amount/100,balance:f.balance/100})),
     lastAction:s.lastAction,rules:s.rules,updatedAt:s.updatedAt,orderOperations:s.orderOperations||[],integrity:audit(s),instructions:{enabled:!!s.instructions?.enabled,receipts:receipts(s)},strategy:{enabled:false,logs:[]},alignment:s.alignment,
     warning:'组合历史模拟：共用资金，各股T+1与预留独立；按已观测日期并集推进，缺行情的股票不委托、不成交，持仓用最近已知收盘估值并标日期。外部指令按股检查，每股同一时刻最多一笔待处理委托。未验证完整交易日历，不还原真实排队、滑点、分红送转与完整停牌/涨跌停规则；不运行组合策略源码或实时成交。',
-    feed:{meta:{mode:'replay-'+s.id,source:'通达信 · 组合历史模拟',available:symbols.length,requested:symbols.length,executionAllowed:false,warnings:['组合日期 '+date+'；历史估值不是实时行情。',...valuations.filter(v=>v.stale).map(v=>v.code+'缺少'+date+'行情，沿用'+v.date+'收盘估值并禁止委托。')]},defaultSymbol:s.code,watchlist:s.instruments.map(i=>i.code),ticker:[],symbols}};
+    feed:{meta:{mode:'replay-'+s.id,source:(historyBinding(s.source)?.name||s.source)+' · 组合历史模拟',available:symbols.length,requested:symbols.length,executionAllowed:false,warnings:['组合日期 '+date+'；历史估值不是实时行情。',...valuations.filter(v=>v.stale).map(v=>v.code+'缺少'+date+'行情，沿用'+v.date+'收盘估值并禁止委托。')]},defaultSymbol:s.code,watchlist:s.instruments.map(i=>i.code),ticker:[],symbols}};
 }
 
 export function auditPortfolio(s,{auditSingle}) {
   const errors=[],check=(ok,msg)=>{if(!ok)errors.push(msg);};
   try {
     const codes=s.instruments.map(i=>i.code),date=portfolioDate(s),integer=v=>Number.isSafeInteger(v)&&v>=0;
-    check(s.mode==='historical'&&s.source==='tdx.local.daily'&&s.adjust==='none','组合账户类型或来源无效');
+    check(s.mode==='historical'&&validHistoryBinding(s),'组合账户类型或来源无效');
     check(codes.length>=2&&codes.length<=10&&new Set(codes).size===codes.length&&Object.keys(s.positions).length===codes.length&&codes.every(c=>Object.hasOwn(s.positions,c)),'组合股票与持仓映射无效');
     check(s.code===codes[0],'组合默认标的与固定股票池不一致');
     check(Number.isInteger(s.cursor)&&s.cursor>=20&&s.cursor<s.dates.length,'组合回放游标无效');
@@ -132,7 +134,7 @@ export function auditPortfolio(s,{auditSingle}) {
       for(const t of [...stockTrades].reverse()){const delta=t.side==='buy'?-(t.amount+t.fee):t.amount-t.fee;virtualCash+=delta;virtualFlows.unshift({date:t.date,amount:delta,balance:virtualCash});}
       // Original instruction hashes bind to the complete portfolio snapshot and are checked above,
       // not against this virtual single-stock projection used solely for ledger arithmetic.
-      const result=auditSingle({...projection,dataHash:hash(projection.bars),initialCash:virtualInitial,cash:virtualCash,trades:stockTrades,orders:stockOrders,flows:virtualFlows},{instructionAudit:false});
+      const result=auditSingle({...projection,dataHash:historySnapshotHash(projection.bars,s.source),initialCash:virtualInitial,cash:virtualCash,trades:stockTrades,orders:stockOrders,flows:virtualFlows},{instructionAudit:false});
       for(const e of result.errors)errors.push(code+'：'+e);
       check(projection.bars[projection.cursor]?.d<=date,'组合估值日期无效');
     }

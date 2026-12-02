@@ -7,6 +7,7 @@ import {normalizeInstruction,instructionHash,instructionDecision,instructionRece
 import {auditReplay,accountSummary,exportReplay} from './paper-account.mjs';
 import {isPortfolio,newPortfolio,portfolioView,portfolioOrder,stepPortfolio,portfolioInstructionContext} from './paper-portfolio.mjs';
 import {manageReplayOrder,batchReplayOrders,orderOperationImpact,recordOrderOperation} from './paper-order-management.mjs';
+import {historySource,historyBinding,historySnapshotHash} from './paper-history-sources.mjs';
 
 const copy=v=>structuredClone(v);
 const money=v=>Math.round(v);
@@ -21,7 +22,7 @@ export function replayFee(side,amount) {
   return {commission,transfer,stamp,total:commission+transfer+stamp};
 }
 export function validateReplaySymbol(symbol,today) {
-  if(!symbol || !/^(00|30|60)\d{4}$/.test(symbol.code) || /ST|退/i.test(symbol.name) || symbol.provenance?.daily!=='tdx.local.daily' || symbol.provenance.adjust!=='none')throw Error('历史模拟仅支持通达信不复权沪深普通A股日线，ST/退市类暂不支持');
+  if(!symbol || !/^(00|30|60)\d{4}$/.test(symbol.code) || /ST|退/i.test(symbol.name) || !historyBinding(symbol.provenance?.daily) || symbol.provenance.adjust!=='none')throw Error('历史模拟仅支持已接入来源的不复权沪深普通A股日线，ST/退市类暂不支持；通达信与新浪数据分别保存');
   if(!Array.isArray(symbol.day)||symbol.day.length>20000)throw Error('回放历史无效');
   const bars=symbol.day.filter(b=>b.d<today).map(b=>{
     if(!/^\d{4}-\d{2}-\d{2}$/.test(b.d)||new Date(b.d).toISOString().slice(0,10)!==b.d)throw Error('回放日期无效');
@@ -36,8 +37,8 @@ export function newReplay(symbol,{today,startDate,id=randomUUID(),timestamp=new 
   const bars=validateReplaySymbol(symbol,today);
   const cursor=startDate?bars.findIndex(b=>b.d===startDate):Math.max(20,bars.length-61);
   if(cursor<20||cursor>=bars.length-1)throw Error('起始日需有20根预热历史，且后面至少有一根可推进日线');
-  return {schema:'paper-replay.v1',id,revision:1,mode:'historical',source:'tdx.local.daily',adjust:'none',code:symbol.code,name:symbol.name,
-    dataHash:createHash('sha256').update(JSON.stringify(bars)).digest('hex'),bars,cursor,initialCash:100000000,cash:100000000,position:{qty:0,cost:0,lots:[]},orders:[],trades:[],flows:[],
+  return {schema:'paper-replay.v1',id,revision:1,mode:'historical',source:symbol.provenance.daily,adjust:'none',code:symbol.code,name:symbol.name,
+    dataHash:historySnapshotHash(bars,symbol.provenance.daily),bars,cursor,initialCash:100000000,cash:100000000,position:{qty:0,cost:0,lots:[]},orders:[],trades:[],flows:[],
     createdAt:timestamp,updatedAt:timestamp,lastAction:'新建独立历史模拟账户',rules:{...REPLAY_RULES},strategy:{...EXAMPLE_STRATEGY,enabled:false,lastDate:null,logs:[]},instructions:{enabled:false,receipts:[]}};
 }
 export function reserved(s) {
@@ -96,9 +97,9 @@ export function replayView(s) {
   if(isPortfolio(s))return portfolioView(s,{audit:auditReplay,receipts:instructionReceipts});
   const b=s.bars[s.cursor],prev=s.bars[s.cursor-1],held=reserved(s),day=s.bars.slice(0,s.cursor+1).map(b=>({d:b.d,o:b.o/100,h:b.h/100,l:b.l/100,c:b.c/100,v:b.volumeShares/100,amount:b.amount}));
   const symbol={code:s.code,name:s.name,tag:'历史回放',type:'stock',prevClose:prev.c/100,quote:{last:b.c/100,open:b.o/100,high:b.h/100,low:b.l/100,volume:b.volumeShares/100,amount:b.amount,volRatio:null},day,min:[],depth:{asks:[],bids:[]},
-    provenance:{daily:'tdx.local.daily',quote:'historical.replay',adjust:'none',sourceDate:b.d,sourceTime:null,receivedAt:null,strategyEligible:false}};
+    provenance:{daily:s.source,quote:'historical.replay',adjust:s.adjust,sourceDate:b.d,sourceTime:null,receivedAt:null,strategyEligible:false}};
   const mv=b.c*s.position.qty,total=s.cash+mv;
-  return {available:true,mode:'historical',accountType:'single',id:s.id,revision:s.revision,code:s.code,codes:[s.code],name:s.name,date:b.d,dataHash:s.dataHash,cursor:s.cursor,remaining:s.bars.length-s.cursor-1,liveExecutionAllowed:false,
+  return {available:true,mode:'historical',accountType:'single',source:s.source,sourceId:historyBinding(s.source)?.id,adjust:s.adjust,id:s.id,revision:s.revision,code:s.code,codes:[s.code],name:s.name,date:b.d,dataHash:s.dataHash,cursor:s.cursor,remaining:s.bars.length-s.cursor-1,liveExecutionAllowed:false,
     cash:s.cash/100,availableCash:(s.cash-held.cash)/100,reservedCash:held.cash/100,initialCash:s.initialCash/100,position:{qty:s.position.qty,availableToday:s.position.lots.filter(l=>l.day<b.d).reduce((n,l)=>n+l.qty,0),reservedShares:held.shares,
       nextDayOrderable:s.position.qty-held.shares,cost:s.position.qty?s.position.cost/s.position.qty/100:0},total:total/100,mv:mv/100,pnl:(total-s.initialCash)/100,
     orders:s.orders.map(o=>({...o,price:o.price/100,reserve:o.reserve/100,fillPrice:o.fillPrice?o.fillPrice/100:null})),
@@ -110,7 +111,7 @@ export function replayView(s) {
       return {...log,orderStatus:o?.status||null,orderNote:o?.note||null,fillDate:t?.date||null,fillPrice:t?t.price/100:null};
     })}:{...EXAMPLE_STRATEGY,enabled:false,lastDate:null,logs:[]},
     warning:'单股历史回放：收盘后委托，下一已观测日开盘尝试，全额或失效；T+1、预留与费用已建模。交易日历、历史ST/涨跌停、真实盘口排队、滑点、分红送转尚未还原，盈亏仅供模型练习。未来K线不在此回放接口返回。',
-    feed:{meta:{mode:'replay-'+s.id,source:'通达信 · 历史回放（模拟成交）',poolVersion:null,sourceRevision:null,available:1,requested:1,executionAllowed:false,warnings:['当前历史回放使用固定快照，刷新采集不会改写该账户的历史路径。']},defaultSymbol:s.code,watchlist:[s.code],ticker:[],symbols:[symbol]}};
+    feed:{meta:{mode:'replay-'+s.id,source:(historyBinding(s.source)?.name||s.source)+' · 历史回放（模拟成交）',poolVersion:null,sourceRevision:null,available:1,requested:1,executionAllowed:false,warnings:['当前历史回放使用固定快照，刷新采集不会改写该账户的历史路径。']},defaultSymbol:s.code,watchlist:[s.code],ticker:[],symbols:[symbol]}};
 }
 
 export function createPaperReplay({projectRoot,market,now=()=>new Date()}) {
@@ -125,18 +126,20 @@ export function createPaperReplay({projectRoot,market,now=()=>new Date()}) {
   const requireHealthy=s=>{const audit=auditReplay(s);if(!audit.ok)throw Error('账本核对失败，已阻止操作：'+audit.errors.join('；'));};
   function status(){return replayView(load());}
   function begin(body) {
-    if(body.source!=='tdx-history')throw Error('先选择通达信历史日线，再新建历史模拟');
+    const source=historySource(body.source);
+    if(!source)throw Error('先选择独立历史日线来源（新浪或通达信），再新建历史模拟；综合观察数据不可直接成交');
     const previous=load();
     if(previous && (body.expected_revision!==previous.revision||body.expected_id!==previous.id))throw Error('已有回放状态变化，请刷新后新建；旧回放将保留');
-    const data=market.get('tdx-history');
+    const data=market.get(source.id);
+    const bound=symbol=>{if(symbol.provenance?.daily!==source.provider||symbol.provenance?.adjust!==source.adjust)throw Error('行情与所选来源或复权口径不一致，未创建账户');return symbol;};
     const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(now());
     let s;
     if(Object.hasOwn(body,'codes')) {
       if(!Array.isArray(body.codes)||body.codes.length<2||body.codes.length>10||new Set(body.codes).size!==body.codes.length||body.codes.some(c=>typeof c!=='string'||!/^\d{6}$/.test(c)))throw Error('组合需选择2—10只不重复的六位股票代码');
-      const symbols=body.codes.map(code=>{const found=data.symbols.find(i=>i.code===code);if(!found)throw Error(code+'尚无当前版本的通达信历史');return found;});
+      const symbols=body.codes.map(code=>{const found=data.symbols.find(i=>i.code===code);if(!found)throw Error(code+'尚无当前版本的'+source.name+'，请先获取该来源数据');return bound(found);});
       s=newPortfolio(symbols,{today,startDate:body.start_date,timestamp:now().toISOString(),validate:validateReplaySymbol,rules:REPLAY_RULES});
     }else {
-      const symbol=data.symbols.find(i=>i.code===body.code);if(!symbol)throw Error('所选股票尚无当前版本的通达信历史');
+      const symbol=data.symbols.find(i=>i.code===body.code);if(!symbol)throw Error('所选股票尚无当前版本的'+source.name+'，请先获取该来源数据');bound(symbol);
       s=newReplay(symbol,{today,startDate:body.start_date,timestamp:now().toISOString()});
     }
     requireHealthy(s);

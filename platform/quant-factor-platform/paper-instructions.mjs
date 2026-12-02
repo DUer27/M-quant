@@ -1,5 +1,6 @@
 // External callers supply order intent only. Prices for fills still come from the pinned replay.
 import {createHash} from 'node:crypto';
+import {validHistoryBinding} from './paper-history-sources.mjs';
 
 export const INSTRUCTION_SCHEMA='paper.order.v1';
 const fields=['schema','instruction_id','strategy_id','strategy_version','signal_id','mode','code','signal_date','data_hash','side','order_type','limit_price','quantity'];
@@ -28,7 +29,7 @@ export function configureInstructions(state,{enabled}) {
 export function instructionDecision(s,input,{order,reserved,fee,portfolioContext}) {
   const reject=(code,reason)=>({accepted:false,code,reason});
   if(!s.instructions?.enabled)return reject('channel_disabled','外部指令接收未开启');
-  if(s.mode!=='historical'||s.source!=='tdx.local.daily'||s.adjust!=='none')return reject('unsupported_account','只支持通达信不复权历史模拟账户');
+  if(s.mode!=='historical'||!validHistoryBinding(s))return reject('unsupported_account','只支持已绑定独立来源的不复权历史模拟账户');
   const context=portfolioContext?portfolioContext(s,input.code):{isPortfolio:false,date:s.bars[s.cursor].d,remaining:s.bars.length-s.cursor-1,symbolExists:input.code===s.code,bar:s.bars[s.cursor],position:s.position,held:reserved(s),equity:s.cash+s.bars[s.cursor].c*s.position.qty,staleHeldCodes:[]};
   if(!context.symbolExists)return reject('symbol_mismatch','指令股票不在当前账户股票池中');
   if(input.signal_date!==context.date)return reject('date_mismatch','信号日必须等于账户当前回放日，过期和未来信号均不执行');

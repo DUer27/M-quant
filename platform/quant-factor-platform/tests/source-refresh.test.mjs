@@ -9,7 +9,7 @@ function fixture() {
   return{api,calls,lib,cat,tdxHistory};
 }
 test('shared source options preserve TDX and specify exact providers and pool counts',()=>{
-  const {api}=fixture();assert.deepEqual(api.options().sources.map(s=>s.id),['tdx-history','tdx','sina']);assert.equal(api.options().pool_version,3);assert.equal(api.options().sources[2].count,1);
+  const {api}=fixture();assert.deepEqual(api.options().sources.map(s=>s.id),['tdx-history','tdx','sina-daily','sina']);assert.equal(api.options().pool_version,3);assert.equal(api.options().sources.find(s=>s.id==='sina').count,1);
 });
 test('refresh dispatches selected source to existing controller without changing automatic switches',()=>{
   const {api,calls}=fixture();for(const source of ['tdx-history','tdx','network','history'])assert.equal(api.start({source,expected_pool_version:3,expected_source_revision:2}).accepted,true);

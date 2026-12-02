@@ -13,7 +13,7 @@ try{
   const ids=[...index.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size,'duplicate HTML IDs after merge');
   const lib=await(await fetch(base+'/market-data-api/stock-library',{headers})).json();assert.equal(lib.stocks.filter(s=>s.quote).length,100);assert.equal(lib.stocks.filter(s=>s.minute).length,50);
   const script=await fetch(base+'/paper/assets/js/intraday-dialog.js',{headers});assert.equal(script.status,200);assert.match(await script.text(),/openIntradayDialog/);
-  const authBefore=await(await fetch(base+'/auth/status',{headers})).json();await fetch(base+'/market-data-api/service/health');const authAfter=await(await fetch(base+'/auth/status',{headers})).json();assert.equal(authAfter.activeCount,authBefore.activeCount);assert.equal(authAfter.maxSessions,5);
+  const authBefore=await(await fetch(base+'/auth/status',{headers})).json();await fetch(base+'/market-data-api/service/health');const authAfter=await(await fetch(base+'/auth/status',{headers})).json();assert.equal(authAfter.activeCount,authBefore.activeCount);assert.equal(authAfter.maxSessions,null);
   const report={ok:true,at:new Date().toISOString(),isolatedPort:5567,anonymousBusinessApisDenied:denied.length,authenticatedPagesAndSources:true,nativePaperLinkRetained:true,removedPaperWatchNotRestored:true,sourceAndHistoryTabsRetained:true,uniqueHtmlIds:ids.length,quoteTargets:100,minuteTargets:50,localHealthDoesNotConsumeSession:true};
   if(process.env.MQUANT_SYNC_REPORT)writeFileSync(process.env.MQUANT_SYNC_REPORT,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));
 }finally{child.kill();}

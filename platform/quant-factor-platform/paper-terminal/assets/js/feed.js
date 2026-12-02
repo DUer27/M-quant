@@ -1,6 +1,16 @@
 /* M-quant read-only feed. Missing values remain unknown; invalid packages are atomic rejects. */
 let CFG = null, ENGINE = null, DEFS = [], TICKER_CODES = [], WATCH_CODES = [];
 const market = new Map();
+const paperAuth={required:false};
+function paperAuthResponse(response) {
+  if(response.status===401){
+    paperAuth.required=true;
+    const box=document.getElementById('paperLoginNotice');if(box)box.hidden=false;
+    const link=document.getElementById('paperLoginLink');if(link)link.href='/login?returnTo='+encodeURIComponent('/paper/?source='+encodeURIComponent(typeof bridge!=='undefined'&&bridge.source!=='replay'?bridge.source:'sina-daily'));
+    throw Object.assign(new Error('登录已失效，请重新登录后继续；已保存账户未删除'),{code:'AUTH_REQUIRED'});
+  }
+  if(response.ok){paperAuth.required=false;const box=document.getElementById('paperLoginNotice');if(box)box.hidden=true;}
+}
 const DEFAULT_ENGINE = { initialCash: 1000000, commission: .00025, minCommission: 5, stampTax: .0005, transferFee: .00001, lotSize: 100 };
 const FEED_LIMIT = { symbols: 200, bars: 20000, minutes: 60000 };
 const isText = v => typeof v === 'string' && v.trim().length > 0;
@@ -109,6 +119,7 @@ async function loadFeedFromUrl(url) {
   const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 12000);
   try {
     const r = await fetch(url, { cache: 'no-store', signal: controller.signal });
+    paperAuthResponse(r);
     const json = await r.json(); if (!r.ok) throw new Error(json.error || json.message || 'HTTP ' + r.status);
     return { ok: true, data: json };
   } catch (e) { return { ok: false, errors: ['读取失败：' + e.message] }; }

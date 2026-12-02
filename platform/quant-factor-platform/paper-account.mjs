@@ -1,6 +1,7 @@
 import {createHash,randomUUID} from 'node:crypto';
 import {isPortfolio,auditPortfolio,portfolioDate,exportPortfolio} from './paper-portfolio.mjs';
 import {auditOrderManagement} from './paper-order-management.mjs';
+import {validHistoryBinding,historySnapshotHash} from './paper-history-sources.mjs';
 
 // Narrow recovery for the old account-ID-as-order-ID bug. Ambiguous execution history is refused.
 export function recoverLegacyPending(s,{id=randomUUID(),timestamp=new Date().toISOString()}={}) {
@@ -23,10 +24,11 @@ export function auditReplay(s,{instructionAudit=true}={}) {
   try {
     const integer=v=>Number.isSafeInteger(v)&&v>=0;
     check(s.schema==='paper-replay.v1'&&s.mode==='historical','账户类型无效');
+    check(validHistoryBinding(s),'账户来源或复权口径无效');
     check(typeof s.id==='string'&&/^[0-9a-f-]{36}$/.test(s.id),'账户标识无效');
     check(integer(s.initialCash)&&integer(s.cash)&&integer(s.revision)&&s.revision>0,'资金或版本格式无效');
     check(Array.isArray(s.bars)&&Number.isInteger(s.cursor)&&s.cursor>=20&&s.cursor<s.bars.length,'回放游标无效');
-    check(createHash('sha256').update(JSON.stringify(s.bars)).digest('hex')===s.dataHash,'固定行情快照校验失败');
+    check(historySnapshotHash(s.bars,s.source)===s.dataHash,'固定行情快照校验失败');
     check(new Set(s.orders.map(o=>o.id)).size===s.orders.length,'委托ID重复');
     for(const error of auditOrderManagement(s))errors.push(error);
     check(new Set(s.trades.map(t=>t.id)).size===s.trades.length,'成交ID重复');
