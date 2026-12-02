@@ -279,6 +279,12 @@ export function createQuantEngineerDb({ platformRoot }) {
     return documentRow(row);
   }
 
+  function getDocument(documentId) {
+    const row = db.prepare('SELECT * FROM documents WHERE id = ?').get(documentId);
+    if (!row) return null;
+    return { ...documentRow(row), contentText: row.content_text || null };
+  }
+
   function getFactor(factorId) {
     const row = db.prepare('SELECT * FROM factors WHERE id = ?').get(factorId);
     if (!row) return null;
@@ -321,6 +327,7 @@ export function createQuantEngineerDb({ platformRoot }) {
     documentsRoot,
     saveDocument,
     deleteDocument,
+    getDocument,
     getFactor,
     getStrategy,
     saveAnalysis,

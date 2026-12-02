@@ -8508,6 +8508,21 @@ async function handleApi(req, res, pathname) {
       sendJson(res, await analyzeWithQuantEngineerApi(body));
       return true;
     }
+    if (req.method === 'GET' && pathname.startsWith('/quant-engineer-api/documents/') && pathname.endsWith('/download')) {
+      const documentId = pathname.split('/').at(-2);
+      const document = quantEngineerDb.getDocument(documentId);
+      if (!document) { sendError(res, '资料记录不存在', 404); return true; }
+      if (!existsSync(document.storagePath)) { sendError(res, '资料文件不存在', 404); return true; }
+      res.writeHead(200, { 'Cache-Control': 'no-store', 'Content-Disposition': `attachment; filename*=UTF-8''${encodeURIComponent(document.name)}`, 'Content-Type': document.mimeType || 'application/octet-stream' });
+      createReadStream(document.storagePath).pipe(res);
+      return true;
+    }
+    if (req.method === 'GET' && pathname.startsWith('/quant-engineer-api/documents/')) {
+      const document = quantEngineerDb.getDocument(pathname.split('/').pop());
+      if (!document) { sendError(res, '资料记录不存在', 404); return true; }
+      sendJson(res, document);
+      return true;
+    }
     if (req.method === 'GET' && pathname.startsWith('/quant-engineer-api/factors/')) {
       const factor = quantEngineerDb.getFactor(pathname.split('/').pop());
       if (!factor) { sendError(res, '因子记录不存在', 404); return true; }

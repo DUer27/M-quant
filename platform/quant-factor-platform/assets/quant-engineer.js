@@ -212,7 +212,7 @@ function renderDatabaseOverview(overview) {
   const factors = overview.factors || [];
   const strategies = overview.strategies || [];
   renderPersistentLibraries(factors, strategies);
-  $('#quant-engineer-db-document-list').innerHTML = documents.length ? documents.map((item) => `<div class="quant-engineer-db-item"><strong class="quant-engineer-db-item-main" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}<small>${formatBytes(item.sizeBytes)}</small></strong><button type="button" class="quant-engineer-db-delete" data-quant-delete-document="${escapeHtml(item.id)}" aria-label="删除${escapeHtml(item.name)}" title="删除资料">×</button></div>`).join('') : '<span class="agent-empty-state">暂无资料</span>';
+  $('#quant-engineer-db-document-list').innerHTML = documents.length ? documents.map((item) => `<div class="quant-engineer-db-item"><button type="button" class="quant-engineer-db-item-main" data-quant-open-detail="document" data-detail-id="${escapeHtml(item.id)}" title="打开${escapeHtml(item.name)}"><strong>${escapeHtml(item.name)}</strong><small>${formatBytes(item.sizeBytes)}</small></button><a class="quant-engineer-db-download" href="/quant-engineer-api/documents/${encodeURIComponent(item.id)}/download" title="下载资料" aria-label="下载${escapeHtml(item.name)}">↓</a><button type="button" class="quant-engineer-db-delete" data-quant-delete-document="${escapeHtml(item.id)}" aria-label="删除${escapeHtml(item.name)}" title="删除资料">×</button></div>`).join('') : '<span class="agent-empty-state">暂无资料</span>';
   $('#quant-engineer-db-factor-list').innerHTML = factors.slice(0, 8).length ? factors.slice(0, 8).map((item) => `<div class="quant-engineer-db-item"><button type="button" class="quant-engineer-db-item-main" data-quant-open-detail="factor" data-detail-id="${escapeHtml(item.id)}"><strong title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</strong><small>${escapeHtml(item.status || 'candidate')}</small></button></div>`).join('') : '<span class="agent-empty-state">暂无因子</span>';
   $('#quant-engineer-db-strategy-list').innerHTML = strategies.slice(0, 8).length ? strategies.slice(0, 8).map((item) => `<div class="quant-engineer-db-item"><button type="button" class="quant-engineer-db-item-main" data-quant-open-detail="strategy" data-detail-id="${escapeHtml(item.id)}"><strong title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</strong><small>${escapeHtml(item.status || 'draft')}</small></button></div>`).join('') : '<span class="agent-empty-state">暂无策略</span>';
 }
@@ -435,14 +435,19 @@ function renderDetailRows(rows) {
 
 async function openDetail(kind, id) {
   try {
-    const item = await requestDatabase(`/${kind === 'factor' ? 'factors' : 'strategies'}/${encodeURIComponent(id)}`);
+    const endpoint = kind === 'factor' ? 'factors' : kind === 'strategy' ? 'strategies' : 'documents';
+    const item = await requestDatabase(`/${endpoint}/${encodeURIComponent(id)}`);
     const isFactor = kind === 'factor';
-    setText('#quant-engineer-detail-kind', isFactor ? 'Factor Detail' : 'Strategy Detail');
+    const isDocument = kind === 'document';
+    setText('#quant-engineer-detail-kind', isDocument ? 'Source Document' : isFactor ? 'Factor Detail' : 'Strategy Detail');
     setText('#quant-engineer-detail-title', item.name || item.definition?.name || '详细内容');
-    const rows = isFactor
-      ? [['因子编号', item.factor_key], ['名称', item.name], ['计算公式', item.formula], ['方向', item.direction], ['来源', item.source], ['置信度', item.confidence], ['状态', item.status], ['执行状态', item.executable_status], ['协议版本', item.contract_version], ['所属分析', item.analysis_id], ['完整定义', item.definition]]
-      : [['策略编号', item.strategy_key], ['名称', item.name], ['股票范围', item.universe], ['排序逻辑', item.ranking], ['调仓规则', item.rebalance], ['风险约束', item.risk_constraints], ['状态', item.status], ['执行状态', item.executable_status], ['协议版本', item.contract_version], ['所属分析', item.analysis_id], ['完整定义', item.definition]];
-    $('#quant-engineer-detail-body').innerHTML = renderDetailRows(rows);
+    const rows = isDocument
+      ? [['文件名', item.name], ['文件类型', item.mimeType], ['文件大小', formatBytes(item.sizeBytes)], ['来源', item.sourceKind], ['SHA256', item.sha256], ['保存时间', item.createdAt], ['正文', item.contentText || '该文件暂无可预览文本，请点击“下载原文件”。']]
+      : isFactor
+        ? [['因子编号', item.factor_key], ['名称', item.name], ['计算公式', item.formula], ['方向', item.direction], ['来源', item.source], ['置信度', item.confidence], ['状态', item.status], ['执行状态', item.executable_status], ['协议版本', item.contract_version], ['所属分析', item.analysis_id], ['完整定义', item.definition]]
+        : [['策略编号', item.strategy_key], ['名称', item.name], ['股票范围', item.universe], ['排序逻辑', item.ranking], ['调仓规则', item.rebalance], ['风险约束', item.risk_constraints], ['状态', item.status], ['执行状态', item.executable_status], ['协议版本', item.contract_version], ['所属分析', item.analysis_id], ['完整定义', item.definition]];
+    const download = isDocument ? `<div class="quant-engineer-detail-download"><a class="button-lite" href="/quant-engineer-api/documents/${encodeURIComponent(item.id)}/download">下载原文件</a></div>` : '';
+    $('#quant-engineer-detail-body').innerHTML = download + renderDetailRows(rows);
     $('#quant-engineer-detail-modal').hidden = false;
     $('#quant-engineer-detail-close')?.focus();
   } catch (error) {
@@ -488,7 +493,7 @@ function mount() {
   $('#quant-engineer-database-refresh')?.addEventListener('click', loadDatabaseOverview);
   $('#quant-engineer-factor-library-search')?.addEventListener('input', renderFilteredLibraries);
   $('#quant-engineer-strategy-library-search')?.addEventListener('input', renderFilteredLibraries);
-  $('#quant-engineer-db-document-list')?.addEventListener('click', (event) => { const button = event.target.closest('[data-quant-delete-document]'); if (button) deleteDocument(button.dataset.quantDeleteDocument); });
+  $('#quant-engineer-db-document-list')?.addEventListener('click', (event) => { const deleteButton = event.target.closest('[data-quant-delete-document]'); if (deleteButton) { deleteDocument(deleteButton.dataset.quantDeleteDocument); return; } const openButton = event.target.closest('[data-quant-open-detail="document"]'); if (openButton) openDetail('document', openButton.dataset.detailId); });
   $('#quant-engineer-db-factor-list')?.addEventListener('click', (event) => { const button = event.target.closest('[data-quant-open-detail="factor"]'); if (button) openDetail('factor', button.dataset.detailId); });
   $('#quant-engineer-db-strategy-list')?.addEventListener('click', (event) => { const button = event.target.closest('[data-quant-open-detail="strategy"]'); if (button) openDetail('strategy', button.dataset.detailId); });
   $('#quant-engineer-factor-library-grid')?.addEventListener('click', (event) => { const card = event.target.closest('[data-quant-open-detail="factor"]'); if (card) openDetail('factor', card.dataset.detailId); });
