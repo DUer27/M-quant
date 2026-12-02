@@ -112,6 +112,7 @@ export function optimizePortfolio(report, options = {}) {
   const variance = w.reduce((s, v, i) => s + v * cov[i].reduce((t, c, j) => t + c * w[j], 0), 0);
   if (variance < -1e-10) throw fail('风险协方差不满足有效方差要求。', 422);
   return { status: 'ok', modelId: report.modelId, configHash: report.configHash, asOf: report.data?.asOf || report.predictions?.[0]?.date, horizon: report.config.horizon,
+    ...(report.marketData ? { marketData: report.marketData } : {}),
     weights: picks.map((p, i) => ({ code: p.code, name: p.name, weight: w[i], expectedReturn: p.expectedReturn, contribution: w[i] * p.expectedReturn })),
     expectedReturn, risk: Math.sqrt(Math.max(0, variance)), variance,
     objective: 'max μᵀw − (γ/2)wᵀΣw，Σw=1，0≤w≤单股上限', objectiveValue: expectedReturn - policy.riskAversion / 2 * variance,
@@ -120,10 +121,12 @@ export function optimizePortfolio(report, options = {}) {
   };
 }
 
-export function createReturnMappingService({ root, projectRoot, pythonExecutable, sendJson }) {
+export function createReturnMappingService({ root, projectRoot, pythonExecutable, sendJson, researchData }) {
   const folder = join(root, 'data', 'return-mapping');
   const configPath = join(folder, 'config.json'); const latestPath = join(folder, 'latest.json'); const calibrationPath = join(folder, 'calibration.json');
   const engine = join(projectRoot, 'tools', 'factor_return_mapping.py');
+  const snapshotLoader = join(projectRoot, 'tools', 'research_data_snapshot.py');
+  const implementationHash = () => hash([engine, snapshotLoader].map(path => [path.slice(projectRoot.length), existsSync(path) ? hash(readFileSync(path, 'utf8')) : null]));
   const loadedServiceHash = hash(readFileSync(new URL(import.meta.url), 'utf8'));
   let fitting = false;
   const read = (path, fallback) => existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : fallback;
@@ -136,7 +139,7 @@ export function createReturnMappingService({ root, projectRoot, pythonExecutable
     const text = paths.length ? readFileSync(join(directory, paths[0]), 'utf8').trim().split(/\r?\n/) : [];
     return { cachedAssetFiles: paths.length, sampleStart: text[1]?.split(',')[0] || null, sampleEnd: text.at(-1)?.split(',')[0] || null, source: 'AkShare与后续腾讯补采的本地qfq日线缓存', policy: '静态中证500成分的代码序等间隔研究子样本；不是历史时点成分池。缺字段不补零、不跨日期填充。预测时点以数据日期为准。', riskFactorReturnsAvailable: existsSync(calibrationPath) };
   }
-  async function calculate(config, calibration) {
+  async function calculate(config, calibration, marketData) {
     if (!existsSync(engine)) throw fail('计算引擎尚未安装。', 503);
     return await new Promise((resolve, reject) => {
       const child = spawn(pythonExecutable, [engine], { cwd: projectRoot, env: { ...process.env, OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', VECLIB_MAXIMUM_THREADS: '1' }, stdio: ['pipe', 'pipe', 'pipe'] });
@@ -147,7 +150,7 @@ export function createReturnMappingService({ root, projectRoot, pythonExecutable
       child.on('error', (error) => { clearTimeout(timer); reject(fail(`无法启动数学引擎：${error.message}`, 503)); });
       child.on('close', (code) => { clearTimeout(timer); if (exceeded) return reject(fail('计算输出过大，请缩小研究范围。', 413)); try { const result = JSON.parse(output); if (code !== 0 && !result.status) throw Error(errors || `exit ${code}`); resolve(result); } catch { reject(fail(`数学引擎未返回有效结果：${errors.slice(-1500) || `exit ${code}`}`, 500)); } });
       child.stdin.on('error', () => {});
-      child.stdin.end(JSON.stringify({ action: 'fit', projectRoot, config, ...(calibration ? { factorReturns: calibration } : {}) }));
+      child.stdin.end(JSON.stringify({ action: 'fit', projectRoot, config, ...(calibration ? { factorReturns: calibration } : {}), ...(marketData ? { marketData } : {}) }));
     });
   }
   const getReport = (id) => {
@@ -166,9 +169,15 @@ export function createReturnMappingService({ root, projectRoot, pythonExecutable
     const reasons = [];
     if (report.configHash !== current().configHash) reasons.push('映射参数已变化');
     if (report.calibrationHash !== (existsSync(calibrationPath) ? hash(read(calibrationPath)) : null)) reasons.push('风险因子校准数据已变化');
-    if (!existsSync(engine) || report.engineHash !== hash(readFileSync(engine, 'utf8'))) reasons.push('计算引擎已变化');
+    if (!existsSync(engine) || report.engineHash !== implementationHash()) reasons.push('计算引擎已变化');
     if (report.serviceHash !== hash(readFileSync(new URL(import.meta.url), 'utf8'))) reasons.push('映射服务实现已变化');
-    if (report.data?.codes && report.sourceSignature !== sourceSignature(report.data)) reasons.push('行情或成分池数据已变化');
+    if (report.marketData) {
+      try {
+        if (!researchData) throw fail('真实行情快照服务不可用。');
+        const manifest = researchData.resolveInput('return-mapping', report.marketData, current().config);
+        if (report.sourceSignature !== researchData.signature(manifest)) reasons.push('所选行情快照内容已变化');
+      } catch { reasons.push('所选行情快照不可用或与当前股票池不一致'); }
+    } else if (report.data?.codes && report.sourceSignature !== sourceSignature(report.data)) reasons.push('行情或成分池数据已变化');
     return reasons;
   }
   return async (req, res, pathname) => {
@@ -210,13 +219,26 @@ export function createReturnMappingService({ root, projectRoot, pythonExecutable
         const input = await body(req); if (fitting) throw fail('已有模型正在估计，请等待完成。', 409); const state = current();
         if (input.config && hash(validateConfig(input.config)) !== state.configHash) throw fail('配置尚未保存，请先保存后再估计，确保各功能使用同一参数。', 409);
         if (input.revision !== undefined && input.revision !== state.revision) throw fail('参数版本已变化，请刷新后重新估计。', 409);
+        if (input.configHash !== undefined && input.configHash !== state.configHash) throw fail('参数指纹已变化，请重新保存后估计。', 409);
+        const explicitData = Object.hasOwn(input, 'marketData');
+        if (explicitData && !researchData) throw fail('真实行情快照服务不可用，请重启平台。', 503);
+        const marketData = explicitData ? researchData.resolveInput('return-mapping', input.marketData, state.config) : undefined;
         fitting = true;
         try {
-          const engineHash = existsSync(engine) ? hash(readFileSync(engine, 'utf8')) : null;
+          const engineHash = implementationHash();
+          const snapshotSignature = marketData ? researchData.signature(marketData) : null;
           if (loadedServiceHash !== hash(readFileSync(new URL(import.meta.url), 'utf8'))) throw fail('映射服务已更新，请重启服务后估计，避免代码版本混用。', 409);
-          const calibration = read(calibrationPath, null); const result = await calculate(state.config, calibration);
-          if (engineHash !== hash(readFileSync(engine, 'utf8'))) throw fail('计算期间引擎版本发生变化，请重新估计。', 409);
-          const report = { ...result, modelId: `rm_${randomUUID()}`, schemaVersion: SCHEMA_VERSION, config: state.config, configHash: state.configHash, revision: state.revision, createdAt: new Date().toISOString(), engineHash, serviceHash: loadedServiceHash, calibrationHash: calibration ? hash(calibration) : null, sourceSignature: sourceSignature(result.data) };
+          const calibration = read(calibrationPath, null); const result = await calculate(state.config, calibration, marketData);
+          if (result.status === 'error') throw fail(result.error || result.message || '所选真实行情估计失败。', 422);
+          const latest = current();
+          if (latest.revision !== state.revision || latest.configHash !== state.configHash) throw fail('计算期间映射参数发生变化，请重新估计。', 409);
+          if (marketData) {
+            try { researchData.resolveInput('return-mapping', marketData, latest.config); }
+            catch { throw fail('计算期间研究股票池或行情快照发生变化，请重新拉取并估计。', 409); }
+          }
+          if (engineHash !== implementationHash()) throw fail('计算期间引擎版本发生变化，请重新估计。', 409);
+          if (marketData && snapshotSignature !== researchData.signature(marketData)) throw fail('计算期间所选行情发生变化，请重新估计。', 409);
+          const report = { ...result, modelId: `rm_${randomUUID()}`, schemaVersion: SCHEMA_VERSION, config: state.config, configHash: state.configHash, revision: state.revision, createdAt: new Date().toISOString(), engineHash, serviceHash: loadedServiceHash, calibrationHash: calibration ? hash(calibration) : null, sourceSignature: marketData ? snapshotSignature : sourceSignature(result.data), ...(marketData ? { marketData } : {}) };
           const asOf = report.data?.asOf || report.data?.latestPredictionDate;
           if (asOf) report.warnings = [...(report.warnings || []), `预测依据截至${String(asOf).slice(0, 10)}的历史缓存；运行日期不代表实时行情日期。`];
           write(join(folder, `${report.modelId}.json`), report); write(latestPath, { modelId: report.modelId });
@@ -234,7 +256,7 @@ export function createReturnMappingService({ root, projectRoot, pythonExecutable
         if (!report || report.status !== 'ok') throw fail('请先估计可用的模型快照。', 422);
         const reasons = staleReasons(report);
         if (reasons.length) throw fail(`当前快照不可用于新的组合输入：${reasons.join('；')}。`, 409);
-        sendJson(res, { status: 'ok', modelId: report.modelId, configHash: report.configHash, asOf: report.data?.asOf, horizon: report.config.horizon, frequency: report.config.frequency, units: 'decimal_holding_period_return', mu: report.predictions, source: '冻结模型快照；预期收益、组合优化和归因共用该版本。' }); return true;
+        sendJson(res, { status: 'ok', modelId: report.modelId, configHash: report.configHash, asOf: report.data?.asOf, horizon: report.config.horizon, frequency: report.config.frequency, units: 'decimal_holding_period_return', mu: report.predictions, source: '冻结模型快照；预期收益、组合优化和归因共用该版本。', ...(report.marketData ? { marketData: report.marketData } : {}) }); return true;
       }
       if (['/return-mapping-api/portfolio', '/return-mapping-api/attribution'].includes(pathname) && req.method === 'POST') {
         const input = await body(req);
@@ -248,7 +270,11 @@ export function createReturnMappingService({ root, projectRoot, pythonExecutable
           for (const key of ['topN', 'riskAversion', 'maxWeight']) if (requested[key] !== undefined && requested[key] !== report.config.portfolio[key]) throw fail('组合约束须保存至同一套映射参数并重新估计，避免结果混用。', 409);
           sendJson(res, optimizePortfolio(report));
         } else {
-          sendJson(res, { ...(report.attribution || {}), status: 'ok', modelId: report.modelId, configHash: report.configHash, observations: report.backtest?.observations || [], summary: report.attribution?.summary || report.backtest?.metrics || {}, warnings: report.warnings || [], policy: '使用该快照冻结系数与预先确定的验证组合；截距+因子贡献+残差=实际毛收益。成本单列；累计归因仅使用链接后的贡献。' });
+          if (report.marketData) {
+            try { if (!researchData || report.sourceSignature !== researchData.signature(report.marketData)) throw Error(); }
+            catch { throw fail('所选行情快照内容已变化，不能核对该快照的收益分解。', 409); }
+          }
+          sendJson(res, { ...(report.attribution || {}), status: 'ok', modelId: report.modelId, configHash: report.configHash, observations: report.backtest?.observations || [], summary: report.attribution?.summary || report.backtest?.metrics || {}, warnings: report.warnings || [], policy: '使用该快照冻结系数与预先确定的验证组合；截距+因子贡献+残差=实际毛收益。成本单列；累计归因仅使用链接后的贡献。', ...(report.marketData ? { marketData: report.marketData } : {}) });
         }
         return true;
       }

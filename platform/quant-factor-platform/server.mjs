@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { createStrategyBacktestService } from "./backtest/service.mjs";
 import { createReturnMappingService } from './return-mapping-service.mjs';
 import { createFactorActivityService } from './factor-activity-service.mjs';
+import { createResearchMarketData } from './research-market-data.mjs';
 import { createMarketDataController } from './market-data.mjs';
 import { createAllMarketData } from './all-market-data.mjs';
 import { createIntradayTrial } from './intraday-trial.mjs';
@@ -75,8 +76,9 @@ const pythonExecutable = existsSync(bundledPythonPath) ? bundledPythonPath : (pr
 const handleStrategyBacktestApi = createStrategyBacktestService({ sendJson, readJsonBody,projectRoot,
   getLiveStrategies:()=>buildLiveStrategySignals().strategies,
   getDefinitions:()=>readJsonFile(strategyDefinitionsPath,[]) });
-const handleReturnMappingApi = createReturnMappingService({ root, projectRoot, pythonExecutable, sendJson });
-const handleFactorActivityApi = createFactorActivityService({ projectRoot, pythonExecutable, sendJson });
+const researchData = createResearchMarketData({ projectRoot, platformRoot: root, pythonExecutable, sendJson });
+const handleReturnMappingApi = createReturnMappingService({ root, projectRoot, pythonExecutable, sendJson, researchData });
+const handleFactorActivityApi = createFactorActivityService({ projectRoot, pythonExecutable, sendJson, researchData });
 const stockLibrary = createStockLibrary({projectRoot,platformRoot:root});
 stockLibrary.initialize();
 const sourceCatalog = createSourceCatalog({projectRoot});
@@ -8392,6 +8394,7 @@ async function analyzeWithQuantEngineerApi(payload) {
 }
 
 async function handleApi(req, res, pathname) {
+  if (await researchData.handle(req, res, pathname)) return true;
   if (pathname === '/market-data-api/source-options' || pathname === '/market-data-api/source-refresh' || pathname === '/market-data-api/source-data') {
     try {
       const url=new URL(req.url,'http://localhost');
@@ -9649,6 +9652,7 @@ createServer(async (req, res) => {
   if (handlePaperRequest(req, res, pathname)) return;
   const isApiRequest = pathname.startsWith('/api/')
     || pathname.startsWith('/factor-activity-api/')
+    || pathname.startsWith('/research-data-api/')
     || pathname.startsWith('/strategy-backtest-api/')
     || pathname.startsWith('/return-mapping-api/')
     || pathname.startsWith('/factor-api/')

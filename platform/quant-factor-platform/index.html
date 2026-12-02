@@ -14,6 +14,7 @@
     <script src="/config/app-config.js"></script>
     <link rel="stylesheet" href="/assets/return-mapping.css?v=20261130-collapsible-notes-v1" />
     <link rel="stylesheet" href="/assets/factor-activity-lab.css?v=20261130-summary-v1" />
+    <link rel="stylesheet" href="/assets/research-market-data.css?v=20261202" />
     <link rel="stylesheet" href="/assets/data-backtest.css?v=20261201-all-playback" />
     <link rel="stylesheet" href="/assets/backtest-database.css?v=20261201-strategy-pool" />
     <link rel="stylesheet" href="/assets/comparison-charts.css?v=20261201" />
@@ -1715,7 +1716,7 @@
     </script>
     <script type="module" src="/assets/app.js?v=20261130-direct-formula-v1"></script>
     <script type="module">
-      import('/assets/factor-activity-lab.js?v=20261130-summary-v1')
+      import('/assets/factor-activity-lab.js?v=20261202-report-provenance')
         .then(({ mountFactorActivityLab }) => mountFactorActivityLab({
           isVisible: () => document.getElementById('factor-activity-view')?.classList.contains('active'),
         }))
@@ -1725,7 +1726,7 @@
         });
     </script>
     <script type="module">
-      import('/assets/return-mapping.js?v=20261130-collapsible-notes-v1').catch((error) => {
+      import('/assets/return-mapping.js?v=20261202-report-provenance').catch((error) => {
         document.querySelectorAll('[data-rm-explanation-content], [data-rm-config-content]').forEach((element) => {
           element.textContent = `模型界面未能载入，请刷新页面重试。原因：${error.message}`;
         });
