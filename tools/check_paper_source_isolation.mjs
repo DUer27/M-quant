@@ -23,6 +23,7 @@ try {
   const get=async p=>{const r=await fetch(base+p,{headers:{cookie}});return {status:r.status,data:await r.json()};};
   const post=(p,body,extra={})=>new Promise((resolve,reject)=>{const r=httpRequest(base+p,{method:'POST',headers:{cookie,'Content-Type':'application/json',...extra}},response=>{let text='';response.on('data',s=>text+=s);response.on('end',()=>{try{resolve({status:response.statusCode,data:JSON.parse(text)});}catch(e){reject(e);}});});r.on('error',reject);r.end(JSON.stringify(body));});
   assert.equal((await get('/paper/api/replay/state')).data.available,false);
+  assert.equal((await get('/auth/status')).data.maxSessions,null,'Preserve the latest shared-login update');
   for(const source of ['tdx-history','sina-daily']){const missing=await get('/paper/api/market?source='+source);assert.equal(missing.status,409);assert.equal(missing.data.code,'SOURCE_NOT_READY');assert.doesNotMatch(missing.data.error,/ENOENT|stat /);}
   const options=(await get('/market-data-api/source-options')).data;assert.ok(options.sources.some(s=>s.id==='sina-daily'));
   const html=await(await fetch(base+'/paper/',{headers:{cookie}})).text();assert.match(html,/公网来源 · 无需通达信/);assert.match(html,/id="paperLoginNotice"/);assert.match(html,/id="paperDataGuide"/);const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size);
@@ -46,7 +47,7 @@ try {
     assert.ok(liveAcquisition,'Independent controller did not finish');assert.equal(liveAcquisition.coverage.ready,1);assert.equal(liveAcquisition.coverage.failed,0);
     assert.equal((await get('/paper/api/replay/state')).data.dataHash,view.dataHash,'Refreshing must not change pinned replay');
   }
-  const report={ok:true,at:new Date().toISOString(),isolatedPort:port,noProductionAccountsTouched:true,emptyInstallFriendly:true,sourceOptions:options.sources.map(s=>s.id),realData:!!liveDirectory,independentStocks:raw.data.meta.available,tdxBrokenButSinaPortfolioCreated:true,pinnedProvider:view.source,ledgerAfterOrderAndStepHealthy:true,httpsProxyPolicyPassed:true,crossOriginWriteDenied:true,liveControllerReady:liveAcquisition?.coverage.ready??null,uniqueHtmlIds:ids.length};
+  const report={ok:true,at:new Date().toISOString(),isolatedPort:port,noProductionAccountsTouched:true,emptyInstallFriendly:true,sharedLoginUnlimited:true,sourceOptions:options.sources.map(s=>s.id),realData:!!liveDirectory,independentStocks:raw.data.meta.available,tdxBrokenButSinaPortfolioCreated:true,pinnedProvider:view.source,ledgerAfterOrderAndStepHealthy:true,httpsProxyPolicyPassed:true,crossOriginWriteDenied:true,liveControllerReady:liveAcquisition?.coverage.ready??null,uniqueHtmlIds:ids.length};
   if(process.env.MQUANT_SOURCE_REPORT)writeFileSync(process.env.MQUANT_SOURCE_REPORT,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));
   if(preview){console.log('Isolated UI preview ready at '+base+'/paper/?source=sina-daily');await new Promise(resolve=>{const timer=setTimeout(resolve,600000);process.once('SIGINT',()=>{clearTimeout(timer);resolve();});process.once('SIGTERM',()=>{clearTimeout(timer);resolve();});});}
 } finally {
