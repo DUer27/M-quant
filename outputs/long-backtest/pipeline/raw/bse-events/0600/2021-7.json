@@ -1,0 +1,296 @@
+{
+  "source": "https://www.bse.cn/tradingtipsController/tradingtipsExPage.do",
+  "parameters": {
+    "xxfcbj[]": "2",
+    "label[]": [
+      "0",
+      "2"
+    ],
+    "typecode": "0600",
+    "companycode": "",
+    "publishDate": "",
+    "startTime": "2021-01-01",
+    "endTime": "2021-12-31",
+    "page": "7",
+    "needPublishDate": "true",
+    "isInit": "0",
+    "sortfield": "publish_date",
+    "sorttype": "asc"
+  },
+  "retrievedAt": "2026-12-01T08:19:21.784493+00:00",
+  "data": [
+    [
+      {
+        "content": [
+          {
+            "comments": "吉林碳谷变更为N碳谷",
+            "companycode": "836077",
+            "companyname": "N碳谷",
+            "productType": "10",
+            "publishdate": "2021-08-31",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N碳谷变更为吉林碳谷",
+            "companycode": "836077",
+            "companyname": "吉林碳谷",
+            "productType": "10",
+            "publishdate": "2021-09-01",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转8.000000股，派2.000000元",
+            "companycode": "834475",
+            "companyname": "DR三友科",
+            "productType": "10",
+            "publishdate": "2021-09-08",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "871553",
+            "companyname": "凯腾精工",
+            "productType": "10",
+            "publishdate": "2021-09-09",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "建邦股份变更为建邦科技",
+            "companycode": "837242",
+            "companyname": "建邦科技",
+            "productType": "10",
+            "publishdate": "2021-09-16",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派0.670992元",
+            "companycode": "838030",
+            "companyname": "XD德众汽",
+            "productType": "10",
+            "publishdate": "2021-09-22",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "871642",
+            "companyname": "通易航天",
+            "productType": "10",
+            "publishdate": "2021-09-22",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "831039",
+            "companyname": "国义招标",
+            "productType": "10",
+            "publishdate": "2021-09-24",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派1.500000元",
+            "companycode": "831445",
+            "companyname": "XD龙竹科",
+            "productType": "10",
+            "publishdate": "2021-09-24",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派0.999318元",
+            "companycode": "830799",
+            "companyname": "XD艾融软",
+            "productType": "10",
+            "publishdate": "2021-09-28",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "835174",
+            "companyname": "五新隧装",
+            "productType": "10",
+            "publishdate": "2021-09-28",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "836077",
+            "companyname": "吉林碳谷",
+            "productType": "10",
+            "publishdate": "2021-10-12",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派3.000000元",
+            "companycode": "832566",
+            "companyname": "XD梓橦宫",
+            "productType": "10",
+            "publishdate": "2021-10-14",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "长期停牌",
+            "companycode": "832317",
+            "companyname": "观典防务",
+            "productType": "10",
+            "publishdate": "2021-10-21",
+            "typecode": "0600",
+            "typename": "停牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派0.995191元",
+            "companycode": "837242",
+            "companyname": "XD建邦科",
+            "productType": "10",
+            "publishdate": "2021-10-21",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "872925",
+            "companyname": "N锦好",
+            "productType": "10",
+            "publishdate": "2021-10-25",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "锦好医疗变更为N锦好",
+            "companycode": "872925",
+            "companyname": "N锦好",
+            "productType": "10",
+            "publishdate": "2021-10-25",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N锦好变更为锦好医疗",
+            "companycode": "872925",
+            "companyname": "锦好医疗",
+            "productType": "10",
+            "publishdate": "2021-10-26",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "836892",
+            "companyname": "N广咨",
+            "productType": "10",
+            "publishdate": "2021-10-28",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "广咨国际变更为N广咨",
+            "companycode": "836892",
+            "companyname": "N广咨",
+            "productType": "10",
+            "publishdate": "2021-10-28",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          }
+        ],
+        "firstPage": false,
+        "lastPage": false,
+        "number": 7,
+        "numberOfElements": 20,
+        "size": 20,
+        "sort": null,
+        "totalElements": 227,
+        "totalPages": 12
+      }
+    ],
+    [
+      {
+        "typecode": "0101",
+        "num": 11,
+        "typename": "上市/挂牌"
+      },
+      {
+        "typecode": "0200",
+        "num": 37,
+        "typename": "增发上市"
+      },
+      {
+        "typecode": "0400",
+        "num": 61,
+        "typename": "除权除息"
+      },
+      {
+        "typecode": "0600",
+        "num": 5,
+        "typename": "停牌"
+      },
+      {
+        "typecode": "0700",
+        "num": 30,
+        "typename": "复牌"
+      },
+      {
+        "typecode": "1000",
+        "num": 62,
+        "typename": "简称变更"
+      },
+      {
+        "typecode": "9001",
+        "num": 21,
+        "typename": "盘中临停"
+      }
+    ],
+    "2021-01-01",
+    "2021-12-31"
+  ]
+}

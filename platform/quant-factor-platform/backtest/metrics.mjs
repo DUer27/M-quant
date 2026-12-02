@@ -176,10 +176,13 @@ export function calculateBacktestMetrics(input, statistics = {}) {
     set('profit_loss_ratio', wins.length && losses.length ? mean(wins.map((p) => p.netPnl)) / Math.abs(mean(losses.map((p) => p.netPnl))) : null, '需要同时存在盈利和亏损的已平仓周期');
   } else for (const id of ['winning_trades', 'losing_trades', 'trade_win_rate', 'profit_loss_ratio']) set(id, null, '未提供完整的已平仓持仓周期及扣费后盈亏');
   const feeKeys = ['commission', 'stampDuty', 'transferFee', 'slippageImpact', 'accountingFees'];
+  for (const key of ['dividendTax', 'totalCashCharges']) if (input.fees?.[key] !== undefined) feeKeys.push(key);
   const fees = Object.fromEntries(feeKeys.map((key) => [key, input.fees?.[key] ?? null]));
   if (Object.values(fees).some((v) => v !== null && (!finite(v) || v < 0))) throw fail('费用字段必须为非负数或null。');
   if ([fees.commission, fees.stampDuty, fees.transferFee, fees.accountingFees].every(finite)
       && Math.abs(fees.commission + fees.stampDuty + fees.transferFee - fees.accountingFees) > .02) throw fail('现金费用合计必须等于佣金、印花税与过户费之和；滑点不能重复计入。');
+  if ([fees.accountingFees, fees.dividendTax, fees.totalCashCharges].every(finite)
+      && Math.abs(fees.accountingFees + fees.dividendTax - fees.totalCashCharges) > .02) throw fail('现金扣费总额必须等于交易费用与红利税之和。');
   return {
     contractVersion: CONTRACT_VERSION, calculationVersion: METRIC_ENGINE_VERSION, status: 'metrics_calculated',
     name: String(input.name || '导入净值分析'), actualRange: { start: rows[0].date, end: rows.at(-1).date, baseDate: initial.date },

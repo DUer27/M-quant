@@ -1,0 +1,152 @@
+{
+  "source": "https://www.bse.cn/disclosureInfoController/companyAnnouncement.do",
+  "parameters": {
+    "siteId": "6",
+    "flag": "0",
+    "disclosureType[]": "5",
+    "page": "0",
+    "isNewThree": "1",
+    "xxfcbj[]": "2",
+    "needFields[]": [
+      "companyCd",
+      "xxfcbj",
+      "companyName",
+      "disclosureTitle",
+      "disclosurePostTitle",
+      "destFilePath",
+      "publishDate",
+      "fileExt"
+    ],
+    "companyCd": "872931",
+    "keyword": "",
+    "startTime": "2025-09-01",
+    "endTime": "2025-10-31"
+  },
+  "data": [
+    {
+      "listInfo": {
+        "content": [
+          {
+            "companyCd": "920931",
+            "companyName": "无锡鼎邦",
+            "destFilePath": "/disclosure/2025/2025-10-31/ebc0e57b833c491d8a69b0ef3c89d25f.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]无锡鼎邦:2025年第三次临时股东会法律意见书",
+            "fileExt": "pdf",
+            "publishDate": "2025-10-31",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920931",
+            "companyName": "无锡鼎邦",
+            "destFilePath": "/disclosure/2025/2025-10-31/5ccf8c8386d64e5f9a26ee17c72a6cd4.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]无锡鼎邦:2025年第三次临时股东会决议公告",
+            "fileExt": "pdf",
+            "publishDate": "2025-10-31",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920931",
+            "companyName": "无锡鼎邦",
+            "destFilePath": "/disclosure/2025/2025-10-28/60ca5f3a2193430a88f1f37d6491e938.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]无锡鼎邦:第三届董事会第十四次会议决议公告",
+            "fileExt": "pdf",
+            "publishDate": "2025-10-28",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920931",
+            "companyName": "无锡鼎邦",
+            "destFilePath": "/disclosure/2025/2025-10-28/1778d036c05c4de8bd3ea0b506ad7954.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[定期报告]无锡鼎邦:2025年三季度报告",
+            "fileExt": "pdf",
+            "publishDate": "2025-10-28",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920931",
+            "companyName": "无锡鼎邦",
+            "destFilePath": "/disclosure/2025/2025-10-13/f4adb3c666e940cf87146a5636a02a84.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]无锡鼎邦:2025年第一次职工代表大会决议公告",
+            "fileExt": "pdf",
+            "publishDate": "2025-10-13",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920931",
+            "companyName": "无锡鼎邦",
+            "destFilePath": "/disclosure/2025/2025-10-13/8fca06a6ba6b42638dc206258fabbbcf.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]无锡鼎邦:关于召开2025年第三次临时股东会通知公告（提供网络投票）",
+            "fileExt": "pdf",
+            "publishDate": "2025-10-13",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920931",
+            "companyName": "无锡鼎邦",
+            "destFilePath": "/disclosure/2025/2025-10-13/763eb5ba930c403f9e5925302dcce5db.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]无锡鼎邦:董事任命公告",
+            "fileExt": "pdf",
+            "publishDate": "2025-10-13",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920931",
+            "companyName": "无锡鼎邦",
+            "destFilePath": "/disclosure/2025/2025-10-13/ec01013ce3b64f8c8a39ac362ef97f3b.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]无锡鼎邦:第三届董事会第十三次会议决议公告",
+            "fileExt": "pdf",
+            "publishDate": "2025-10-13",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "872931",
+            "companyName": "无锡鼎邦",
+            "destFilePath": "/disclosure/2025/2025-09-24/285f5929cca64872a570c0b92aed6ccc.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]无锡鼎邦:关于完成工商变更登记并取得营业执照的公告",
+            "fileExt": "pdf",
+            "publishDate": "2025-09-24",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "872931",
+            "companyName": "无锡鼎邦",
+            "destFilePath": "/disclosure/2025/2025-09-11/249d167aa7824fdf938f8626d15171dc.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]无锡鼎邦:2025年第二次临时股东会之法律意见书",
+            "fileExt": "pdf",
+            "publishDate": "2025-09-11",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "872931",
+            "companyName": "无锡鼎邦",
+            "destFilePath": "/disclosure/2025/2025-09-11/1596e8f223cc4bb28a6f90f5cb62d01b.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]无锡鼎邦:2025年第二次临时股东会决议公告",
+            "fileExt": "pdf",
+            "publishDate": "2025-09-11",
+            "xxfcbj": "2"
+          }
+        ],
+        "firstPage": true,
+        "lastPage": true,
+        "number": 0,
+        "numberOfElements": 11,
+        "size": 20,
+        "sort": null,
+        "totalElements": 11,
+        "totalPages": 1
+      },
+      "status": 0
+    }
+  ]
+}

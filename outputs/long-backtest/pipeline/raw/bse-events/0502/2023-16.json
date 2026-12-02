@@ -1,0 +1,296 @@
+{
+  "source": "https://www.bse.cn/tradingtipsController/tradingtipsExPage.do",
+  "parameters": {
+    "xxfcbj[]": "2",
+    "label[]": [
+      "0",
+      "2"
+    ],
+    "typecode": "0502",
+    "companycode": "",
+    "publishDate": "",
+    "startTime": "2023-01-01",
+    "endTime": "2023-12-31",
+    "page": "16",
+    "needPublishDate": "true",
+    "isInit": "0",
+    "sortfield": "publish_date",
+    "sorttype": "asc"
+  },
+  "retrievedAt": "2026-12-01T08:19:11.802815+00:00",
+  "data": [
+    [
+      {
+        "content": [
+          {
+            "comments": "长期停牌",
+            "companycode": "831526",
+            "companyname": "凯华材料",
+            "productType": "10",
+            "publishdate": "2023-11-28",
+            "typecode": "0600",
+            "typename": "停牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "长期停牌",
+            "companycode": "832171",
+            "companyname": "志晟信息",
+            "productType": "10",
+            "publishdate": "2023-11-28",
+            "typecode": "0600",
+            "typename": "停牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派0.865453元",
+            "companycode": "873122",
+            "companyname": "XD中纺标",
+            "productType": "10",
+            "publishdate": "2023-11-29",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "835579",
+            "companyname": "N机科",
+            "productType": "10",
+            "publishdate": "2023-11-30",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "873693",
+            "companyname": "阿为特",
+            "productType": "10",
+            "publishdate": "2023-11-30",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "831526",
+            "companyname": "凯华材料",
+            "productType": "10",
+            "publishdate": "2023-12-01",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "832171",
+            "companyname": "志晟信息",
+            "productType": "10",
+            "publishdate": "2023-12-01",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "长期停牌",
+            "companycode": "430198",
+            "companyname": "微创光电",
+            "productType": "10",
+            "publishdate": "2023-12-04",
+            "typecode": "0600",
+            "typename": "停牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派2.000000元",
+            "companycode": "834033",
+            "companyname": "XD康普化",
+            "productType": "10",
+            "publishdate": "2023-12-04",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "873703",
+            "companyname": "N广厦",
+            "productType": "10",
+            "publishdate": "2023-12-05",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "自10时03分24秒起临时停牌，10时13分24秒复牌",
+            "companycode": "873703",
+            "companyname": "N广厦",
+            "productType": "10",
+            "publishdate": "2023-12-05",
+            "typecode": "9001",
+            "typename": "盘中临停",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "833030",
+            "companyname": "立方控股",
+            "productType": "10",
+            "publishdate": "2023-12-07",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "839493",
+            "companyname": "并行科技",
+            "productType": "10",
+            "publishdate": "2023-12-08",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "430198",
+            "companyname": "微创光电",
+            "productType": "10",
+            "publishdate": "2023-12-11",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派2.826432元",
+            "companycode": "832978",
+            "companyname": "XD开特股",
+            "productType": "10",
+            "publishdate": "2023-12-11",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派1.000000元",
+            "companycode": "836221",
+            "companyname": "XD易实精",
+            "productType": "10",
+            "publishdate": "2023-12-12",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "836547",
+            "companyname": "N晶海",
+            "productType": "10",
+            "publishdate": "2023-12-12",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "873679",
+            "companyname": "前进科技",
+            "productType": "10",
+            "publishdate": "2023-12-13",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "873833",
+            "companyname": "美心翼申",
+            "productType": "10",
+            "publishdate": "2023-12-13",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "831175",
+            "companyname": "N派诺",
+            "productType": "10",
+            "publishdate": "2023-12-14",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          }
+        ],
+        "firstPage": false,
+        "lastPage": false,
+        "number": 16,
+        "numberOfElements": 20,
+        "size": 20,
+        "sort": null,
+        "totalElements": 352,
+        "totalPages": 18
+      }
+    ],
+    [
+      {
+        "typecode": "0101",
+        "num": 77,
+        "typename": "上市/挂牌"
+      },
+      {
+        "typecode": "0200",
+        "num": 54,
+        "typename": "增发上市"
+      },
+      {
+        "typecode": "0400",
+        "num": 187,
+        "typename": "除权除息"
+      },
+      {
+        "typecode": "0600",
+        "num": 7,
+        "typename": "停牌"
+      },
+      {
+        "typecode": "0700",
+        "num": 7,
+        "typename": "复牌"
+      },
+      {
+        "typecode": "1000",
+        "num": 1,
+        "typename": "简称变更"
+      },
+      {
+        "typecode": "9001",
+        "num": 19,
+        "typename": "盘中临停"
+      }
+    ],
+    "2023-01-01",
+    "2023-12-31"
+  ]
+}

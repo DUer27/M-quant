@@ -15,6 +15,7 @@ import { basename, extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createStrategyBacktestService } from "./backtest/service.mjs";
 import { createReturnMappingService } from './return-mapping-service.mjs';
+import { createFactorActivityService } from './factor-activity-service.mjs';
 import { createMarketDataController } from './market-data.mjs';
 import { createAllMarketData } from './all-market-data.mjs';
 import { createIntradayTrial } from './intraday-trial.mjs';
@@ -64,6 +65,7 @@ const handleStrategyBacktestApi = createStrategyBacktestService({ sendJson, read
   getLiveStrategies:()=>buildLiveStrategySignals().strategies,
   getDefinitions:()=>readJsonFile(strategyDefinitionsPath,[]) });
 const handleReturnMappingApi = createReturnMappingService({ root, projectRoot, pythonExecutable, sendJson });
+const handleFactorActivityApi = createFactorActivityService({ projectRoot, pythonExecutable, sendJson });
 const stockLibrary = createStockLibrary({projectRoot,platformRoot:root});
 stockLibrary.initialize();
 const marketData = createMarketDataController({ projectRoot, platformRoot: root, python: pythonExecutable });
@@ -6744,8 +6746,9 @@ function buildAssistantResponse(message, factorId, direction, context = {}) {
     if (selected.dataGaps.length) bullets.push(`数据缺口：${selected.dataGaps.join('；')}`);
     bullets.push(`下一步：${selected.nextAction}`);
   } else if (direction === 'factor_quality_activity' || lower.includes('活性') || lower.includes('因子')) {
-    bullets.push(activity.summary?.headline || `因子流水线当前跟踪 ${pipeline.metrics.factorCount} 个因子，其中 ${pipeline.metrics.testedCount} 个已有真实回填结果。`);
-    bullets.push(`活跃 ${activity.metrics.activeCount} 个、观察 ${activity.metrics.watchCount} 个、待测/休眠 ${activity.metrics.dormantCount} 个、阻塞 ${activity.metrics.blockedCount} 个；没有真实证据的因子不作收益结论。`);
+    bullets.push('以下为历史结果与数据准备度评分；近期是否仍有效，请在“因子活性”页查看新增的滚动成熟标签证据。');
+    bullets.push(String(activity.summary?.headline || `因子流水线当前跟踪 ${pipeline.metrics.factorCount} 个因子，其中 ${pipeline.metrics.testedCount} 个已有真实回填结果。`).replaceAll('活性良好', '历史研究达标').replaceAll('因子活跃', '历史候选').replaceAll('活性', '历史表现'));
+    bullets.push(`历史候选 ${activity.metrics.activeCount} 个、历史观察 ${activity.metrics.watchCount} 个、待测 ${activity.metrics.dormantCount} 个、阻塞 ${activity.metrics.blockedCount} 个；历史候选不等于当前有效。`);
     bullets.push(activity.summary?.nextAction || '先补历史截面和真实回测结果。');
   } else if (direction === 'strategy_evidence_admission' || lower.includes('准入') || lower.includes('证据')) {
     const formal = signalPack.formalPolicy || {};
@@ -8452,6 +8455,7 @@ async function handleApi(req, res, pathname) {
     sendError(res, '量化工程数据库接口不存在', 404);
     return true;
   }
+  if (await handleFactorActivityApi(req, res, pathname)) return true;
   if (await handleStrategyBacktestApi(req, res, pathname)) return true;
   if (await handleReturnMappingApi(req, res, pathname)) return true;
   if(req.method==='GET'&&pathname==='/market-data-api/service/health'){sendJson(res,serviceHealth.probe());return true;}
@@ -9479,6 +9483,7 @@ createServer(async (req, res) => {
   }
   if (handlePaperRequest(req, res, pathname)) return;
   const isApiRequest = pathname.startsWith('/api/')
+    || pathname.startsWith('/factor-activity-api/')
     || pathname.startsWith('/strategy-backtest-api/')
     || pathname.startsWith('/return-mapping-api/')
     || pathname.startsWith('/factor-api/')

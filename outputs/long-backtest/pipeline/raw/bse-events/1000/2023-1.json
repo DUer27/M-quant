@@ -1,0 +1,296 @@
+{
+  "source": "https://www.bse.cn/tradingtipsController/tradingtipsExPage.do",
+  "parameters": {
+    "xxfcbj[]": "2",
+    "label[]": [
+      "0",
+      "2"
+    ],
+    "typecode": "1000",
+    "companycode": "",
+    "publishDate": "",
+    "startTime": "2023-01-01",
+    "endTime": "2023-12-31",
+    "page": "1",
+    "needPublishDate": "true",
+    "isInit": "0",
+    "sortfield": "publish_date",
+    "sorttype": "asc"
+  },
+  "retrievedAt": "2026-12-01T08:20:55.603701+00:00",
+  "data": [
+    [
+      {
+        "content": [
+          {
+            "comments": "",
+            "companycode": "834770",
+            "companyname": "N艾能聚",
+            "productType": "10",
+            "publishdate": "2023-02-28",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "长期停牌",
+            "companycode": "831039",
+            "companyname": "国义招标",
+            "productType": "10",
+            "publishdate": "2023-03-01",
+            "typecode": "0600",
+            "typename": "停牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "836422",
+            "companyname": "N润普",
+            "productType": "10",
+            "publishdate": "2023-03-01",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "835185",
+            "companyname": "贝特瑞",
+            "productType": "10",
+            "publishdate": "2023-03-03",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "430425",
+            "companyname": "乐创技术",
+            "productType": "10",
+            "publishdate": "2023-03-06",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "流金岁月变更为流金科技",
+            "companycode": "834021",
+            "companyname": "流金科技",
+            "productType": "10",
+            "publishdate": "2023-03-07",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "830974",
+            "companyname": "N凯大",
+            "productType": "10",
+            "publishdate": "2023-03-08",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "832023",
+            "companyname": "田野股份",
+            "productType": "10",
+            "publishdate": "2023-03-10",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "872541",
+            "companyname": "N铁大",
+            "productType": "10",
+            "publishdate": "2023-03-10",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "831039",
+            "companyname": "国义招标",
+            "productType": "10",
+            "publishdate": "2023-03-13",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "832802",
+            "companyname": "保丽洁",
+            "productType": "10",
+            "publishdate": "2023-03-13",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "835857",
+            "companyname": "N百甲",
+            "productType": "10",
+            "publishdate": "2023-03-14",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "833575",
+            "companyname": "N康乐",
+            "productType": "10",
+            "publishdate": "2023-03-15",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "837663",
+            "companyname": "N明阳",
+            "productType": "10",
+            "publishdate": "2023-03-15",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "873167",
+            "companyname": "新赣江",
+            "productType": "10",
+            "publishdate": "2023-03-16",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "430556",
+            "companyname": "N雅达",
+            "productType": "10",
+            "publishdate": "2023-03-17",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "830809",
+            "companyname": "N安达",
+            "productType": "10",
+            "publishdate": "2023-03-23",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "834407",
+            "companyname": "驰诚股份",
+            "productType": "10",
+            "publishdate": "2023-03-23",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "832149",
+            "companyname": "利尔达",
+            "productType": "10",
+            "publishdate": "2023-03-27",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "839273",
+            "companyname": "一致魔芋",
+            "productType": "10",
+            "publishdate": "2023-03-28",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          }
+        ],
+        "firstPage": false,
+        "lastPage": false,
+        "number": 1,
+        "numberOfElements": 20,
+        "size": 20,
+        "sort": null,
+        "totalElements": 352,
+        "totalPages": 18
+      }
+    ],
+    [
+      {
+        "typecode": "0101",
+        "num": 77,
+        "typename": "上市/挂牌"
+      },
+      {
+        "typecode": "0200",
+        "num": 54,
+        "typename": "增发上市"
+      },
+      {
+        "typecode": "0400",
+        "num": 187,
+        "typename": "除权除息"
+      },
+      {
+        "typecode": "0600",
+        "num": 7,
+        "typename": "停牌"
+      },
+      {
+        "typecode": "0700",
+        "num": 7,
+        "typename": "复牌"
+      },
+      {
+        "typecode": "1000",
+        "num": 1,
+        "typename": "简称变更"
+      },
+      {
+        "typecode": "9001",
+        "num": 19,
+        "typename": "盘中临停"
+      }
+    ],
+    "2023-01-01",
+    "2023-12-31"
+  ]
+}

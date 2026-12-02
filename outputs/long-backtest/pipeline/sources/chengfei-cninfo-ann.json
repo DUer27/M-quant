@@ -1,0 +1,40 @@
+{
+  "source": "https://www.cninfo.com.cn/new/hisAnnouncement/query",
+  "parameters": null,
+  "data": {
+    "classifiedAnnouncements": null,
+    "totalSecurities": 0,
+    "totalAnnouncement": 1,
+    "totalRecordNum": 1,
+    "announcements": [
+      {
+        "id": null,
+        "secCode": "300114",
+        "secName": "中航电测",
+        "orgId": "9900013408",
+        "announcementId": "1222544408",
+        "announcementTitle": "中航成飞股份有限公司关于变更公司证券简称及证券代码的实施公告",
+        "announcementTime": 1739548800000,
+        "adjunctUrl": "finalpage/2025-02-15/1222544408.PDF",
+        "adjunctSize": 362,
+        "adjunctType": "PDF",
+        "storageTime": null,
+        "columnId": "09020202||160203||250301||251302",
+        "pageColumn": "SZCY",
+        "announcementType": "01010503||010112||010115||012301",
+        "associateAnnouncement": null,
+        "important": null,
+        "batchNum": null,
+        "announcementContent": "",
+        "orgName": null,
+        "tileSecName": "中航电测",
+        "shortTitle": "中航成飞股份有限公司关于变更公司证券简称及证券代码的实施公告",
+        "announcementTypeName": null,
+        "secNameList": null
+      }
+    ],
+    "categoryList": null,
+    "hasMore": false,
+    "totalpages": 0
+  }
+}

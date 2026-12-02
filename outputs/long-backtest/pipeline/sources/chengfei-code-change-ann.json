@@ -1,0 +1,1558 @@
+{
+  "source": "https://np-anotice-stock.eastmoney.com/api/security/ann",
+  "parameters": {
+    "page_size": "100",
+    "page_index": "1",
+    "ann_type": "A",
+    "client_source": "web",
+    "stock_list": "300114,302132",
+    "begin_time": "2025-01-01",
+    "end_time": "2025-03-01"
+  },
+  "data": {
+    "data": {
+      "list": [
+        {
+          "art_code": "AN202502141643087427",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001002005001001",
+              "column_name": "证券简称变更"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-02-14 16:51:35:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-02-15 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-02-15 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:中航成飞股份有限公司关于变更公司证券简称及证券代码的实施公告",
+          "title_ch": "中航电测:中航成飞股份有限公司关于变更公司证券简称及证券代码的实施公告",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202502071642871606",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001002005001001",
+              "column_name": "证券简称变更"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-02-07 18:45:35:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-02-07 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-02-07 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:中航成飞股份有限公司关于拟变更证券简称、证券代码的第三次提示性公告",
+          "title_ch": "中航电测:中航成飞股份有限公司关于拟变更证券简称、证券代码的第三次提示性公告",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202502051642801566",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001002005001001",
+              "column_name": "证券简称变更"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-02-05 15:45:43:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-02-05 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-02-05 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:中航成飞股份有限公司关于拟变更证券简称、证券代码的第二次提示性公告",
+          "title_ch": "中航电测:中航成飞股份有限公司关于拟变更证券简称、证券代码的第二次提示性公告",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501231642492638",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001002005001001",
+              "column_name": "证券简称变更"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-23 19:45:43:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-23 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-23 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:中航成飞股份有限公司关于拟变更证券简称、证券代码的提示性公告",
+          "title_ch": "中航电测:中航成飞股份有限公司关于拟变更证券简称、证券代码的提示性公告",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501231642492641",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001002005001002",
+              "column_name": "公司名称变更"
+            },
+            {
+              "column_code": "001002005001004",
+              "column_name": "公司经营范围变更"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-23 19:45:43:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-23 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-23 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:中航成飞股份有限公司关于完成公司名称、经营范围工商变更登记并换发营业执照的公告",
+          "title_ch": "中航电测:中航成飞股份有限公司关于完成公司名称、经营范围工商变更登记并换发营业执照的公告",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501231642492640",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001002005001006",
+              "column_name": "公司办公地址变更"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-23 19:46:11:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-23 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-23 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:中航成飞股份有限公司关于主要办公地址和投资者联系方式变更的公告",
+          "title_ch": "中航电测:中航成飞股份有限公司关于主要办公地址和投资者联系方式变更的公告",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501221642458812",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001003002002",
+              "column_name": "法律意见书"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-22 20:00:32:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-22 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-22 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:北京市嘉源律师事务所关于中航电测仪器股份有限公司2025年第一次临时股东大会的法律意见书",
+          "title_ch": "中航电测:北京市嘉源律师事务所关于中航电测仪器股份有限公司2025年第一次临时股东大会的法律意见书",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501221642458810",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001002003003",
+              "column_name": "股东大会决议公告"
+            },
+            {
+              "column_code": "001002005002",
+              "column_name": "高管人员任职变动"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-22 19:57:42:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-22 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-22 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:2025年第一次临时股东大会决议公告",
+          "title_ch": "中航电测:2025年第一次临时股东大会决议公告",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501221642458818",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001002005002",
+              "column_name": "高管人员任职变动"
+            },
+            {
+              "column_code": "001002010",
+              "column_name": "监事会决议公告"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-22 19:57:42:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-22 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-22 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:第八届监事会第一次会议决议公告",
+          "title_ch": "中航电测:第八届监事会第一次会议决议公告",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501221642458817",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001002005002",
+              "column_name": "高管人员任职变动"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-22 19:57:42:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-22 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-22 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:关于完成董事会、监事会换届选举及聘任高级管理人员、证券事务代表的公告",
+          "title_ch": "中航电测:关于完成董事会、监事会换届选举及聘任高级管理人员、证券事务代表的公告",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501221642458816",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001002005002",
+              "column_name": "高管人员任职变动"
+            },
+            {
+              "column_code": "001002009",
+              "column_name": "董事会决议公告"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-22 19:58:18:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-22 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-22 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:第八届董事会第一次会议决议公告",
+          "title_ch": "中航电测:第八届董事会第一次会议决议公告",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501171642304528",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001003002001",
+              "column_name": "保荐/核查意见"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-17 22:53:33:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-17 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-17 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:中航证券有限公司关于中航电测仪器股份有限公司发行股份购买资产暨关联交易实施情况之财务顾问核查意见",
+          "title_ch": "中航电测:中航证券有限公司关于中航电测仪器股份有限公司发行股份购买资产暨关联交易实施情况之财务顾问核查意见",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501171642304531",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001003002001",
+              "column_name": "保荐/核查意见"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-17 22:53:33:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-17 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-17 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:中信证券股份有限公司关于中航电测仪器股份有限公司发行股份购买资产暨关联交易实施情况之独立财务顾问核查意见",
+          "title_ch": "中航电测:中信证券股份有限公司关于中航电测仪器股份有限公司发行股份购买资产暨关联交易实施情况之独立财务顾问核查意见",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501171642304526",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001003002002",
+              "column_name": "法律意见书"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-17 22:53:33:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-17 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-17 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:北京市嘉源律师事务所关于中航电测仪器股份有限公司发行股份购买资产暨关联交易之实施情况的法律意见书",
+          "title_ch": "中航电测:北京市嘉源律师事务所关于中航电测仪器股份有限公司发行股份购买资产暨关联交易之实施情况的法律意见书",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501171642304525",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001002001002006001",
+              "column_name": "增发上市公告书"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-17 22:53:33:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-17 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-17 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:上市公告书",
+          "title_ch": "中航电测:上市公告书",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501171642304532",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001003002001",
+              "column_name": "保荐/核查意见"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-17 22:53:33:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-17 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-17 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:中航电测仪器股份有限公司验资报告",
+          "title_ch": "中航电测:中航电测仪器股份有限公司验资报告",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501171642304524",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001002001002007002",
+              "column_name": "其他增发事项公告"
+            },
+            {
+              "column_code": "001002007003004",
+              "column_name": "收购出售资产/股权"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-17 22:53:33:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-17 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-17 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:中航电测仪器股份有限公司关于发行股份购买资产暨关联交易相关方承诺事项的公告",
+          "title_ch": "中航电测:中航电测仪器股份有限公司关于发行股份购买资产暨关联交易相关方承诺事项的公告",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501171642304530",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001002007005",
+              "column_name": "关联交易"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-17 22:53:33:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-17 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-17 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:中航电测仪器股份有限公司关于发行股份购买资产暨关联交易实施情况的公告",
+          "title_ch": "中航电测:中航电测仪器股份有限公司关于发行股份购买资产暨关联交易实施情况的公告",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501171642304529",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001002007004001",
+              "column_name": "高管人员持股变动"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-17 22:53:33:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-17 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-17 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:中航电测仪器股份有限公司关于董事、监事和高级管理人员持股情况变动的公告",
+          "title_ch": "中航电测:中航电测仪器股份有限公司关于董事、监事和高级管理人员持股情况变动的公告",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501171642304527",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001002001002006002",
+              "column_name": "增发上市公告书（摘要）"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-17 22:53:33:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-17 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-17 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:上市公告书(摘要)",
+          "title_ch": "中航电测:上市公告书(摘要)",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501171642304523",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001002002005",
+              "column_name": "权益变动报告书"
+            },
+            {
+              "column_code": "001002007004004",
+              "column_name": "股东/实际控制人变更"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-17 22:53:33:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-17 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-17 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:中航电测仪器股份有限公司关于公司实际控制人及其一致行动人权益变动暨控股股东变更的提示性公告",
+          "title_ch": "中航电测:中航电测仪器股份有限公司关于公司实际控制人及其一致行动人权益变动暨控股股东变更的提示性公告",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501171642216392",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001002007009",
+              "column_name": "员工持股计划"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-17 17:49:52:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-17 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-17 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:中航电测仪器股份有限公司关于第一期员工持股计划提前终止的公告",
+          "title_ch": "中航电测:中航电测仪器股份有限公司关于第一期员工持股计划提前终止的公告",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501161641954253",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001002002005",
+              "column_name": "权益变动报告书"
+            },
+            {
+              "column_code": "001002007003005",
+              "column_name": "股权转让"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-16 18:49:34:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-16 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-16 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:中航电测仪器股份有限公司关于同一控制下股东拟非公开协议转让公司股份暨权益变动的提示性公告",
+          "title_ch": "中航电测:中航电测仪器股份有限公司关于同一控制下股东拟非公开协议转让公司股份暨权益变动的提示性公告",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501131641906324",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001002005002",
+              "column_name": "高管人员任职变动"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-13 18:36:11:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-13 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-13 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:中航电测仪器股份有限公司关于选举第八届监事会职工代表监事的公告",
+          "title_ch": "中航电测:中航电测仪器股份有限公司关于选举第八届监事会职工代表监事的公告",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501131641906325",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001002005002",
+              "column_name": "高管人员任职变动"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-13 18:35:41:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-13 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-13 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:中航电测仪器股份有限公司关于选举第八届董事会职工代表董事的公告",
+          "title_ch": "中航电测:中航电测仪器股份有限公司关于选举第八届董事会职工代表董事的公告",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501101641884186",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001002009",
+              "column_name": "董事会决议公告"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-10 16:23:11:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-10 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-10 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:第七届董事会第三十五次会议决议公告",
+          "title_ch": "中航电测:第七届董事会第三十五次会议决议公告",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501101641884185",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001002003002001",
+              "column_name": "增加股东大会议案"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-10 16:22:35:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-10 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-10 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:关于2025年第一次临时股东大会增加临时提案暨股东大会补充通知的公告",
+          "title_ch": "中航电测:关于2025年第一次临时股东大会增加临时提案暨股东大会补充通知的公告",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501061641828497",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001003003002",
+              "column_name": "议事规则/实施细则"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-06 23:22:30:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-07 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-07 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:董事会议事规则(修订稿)",
+          "title_ch": "中航电测:董事会议事规则(修订稿)",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501061641828493",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001003001001003",
+              "column_name": "专项说明/独立意见"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-06 23:23:07:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-07 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-07 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:中航电测仪器股份有限公司第七届董事会独立董事专门会议2025年度第一次会议审核意见",
+          "title_ch": "中航电测:中航电测仪器股份有限公司第七届董事会独立董事专门会议2025年度第一次会议审核意见",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501061641828504",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001003003002",
+              "column_name": "议事规则/实施细则"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-06 23:22:30:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-07 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-07 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:监事会议事规则(修订稿)",
+          "title_ch": "中航电测:监事会议事规则(修订稿)",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501061641828499",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001003003002",
+              "column_name": "议事规则/实施细则"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-06 23:22:30:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-07 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-07 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:股东大会议事规则(修订稿)",
+          "title_ch": "中航电测:股东大会议事规则(修订稿)",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501061641828492",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001002005003",
+              "column_name": "公司章程修订"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-06 23:22:38:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-07 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-07 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:公司章程(修订稿)",
+          "title_ch": "中航电测:公司章程(修订稿)",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501061641828505",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001003002002",
+              "column_name": "法律意见书"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-06 23:26:25:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-07 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-07 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:北京市嘉源律师事务所关于中航电测仪器股份有限公司发行股份购买资产暨关联交易之资产交割情况的法律意见书",
+          "title_ch": "中航电测:北京市嘉源律师事务所关于中航电测仪器股份有限公司发行股份购买资产暨关联交易之资产交割情况的法律意见书",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501061641828508",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001003002001",
+              "column_name": "保荐/核查意见"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-06 23:22:30:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-07 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-07 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:中信证券股份有限公司关于中航电测仪器股份有限公司发行股份购买资产暨关联交易标的资产过户情况之独立财务顾问核查意见",
+          "title_ch": "中航电测:中信证券股份有限公司关于中航电测仪器股份有限公司发行股份购买资产暨关联交易标的资产过户情况之独立财务顾问核查意见",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501061641828494",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001003002001",
+              "column_name": "保荐/核查意见"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-06 23:22:30:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-07 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-07 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:中航证券有限公司关于中航电测仪器股份有限公司发行股份购买资产暨关联交易标的资产过户情况之财务顾问核查意见",
+          "title_ch": "中航电测:中航证券有限公司关于中航电测仪器股份有限公司发行股份购买资产暨关联交易标的资产过户情况之财务顾问核查意见",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501061641828507",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001002008",
+              "column_name": "其他"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-06 23:23:07:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-07 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-07 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:中航电测仪器股份有限公司关于全资子公司资产处置的公告",
+          "title_ch": "中航电测:中航电测仪器股份有限公司关于全资子公司资产处置的公告",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501061641828500",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001002005001001",
+              "column_name": "证券简称变更"
+            },
+            {
+              "column_code": "001002005001002",
+              "column_name": "公司名称变更"
+            },
+            {
+              "column_code": "001002005001004",
+              "column_name": "公司经营范围变更"
+            },
+            {
+              "column_code": "001002005003",
+              "column_name": "公司章程修订"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-06 23:22:38:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-07 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-07 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:中航电测仪器股份有限公司关于拟变更公司名称、证券简称、经营范围及修订《公司章程》的公告",
+          "title_ch": "中航电测:中航电测仪器股份有限公司关于拟变更公司名称、证券简称、经营范围及修订《公司章程》的公告",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501061641828506",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001003001001002",
+              "column_name": "独立董事提名人声明"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-06 23:22:30:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-07 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-07 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:独立董事提名人声明与承诺-李波",
+          "title_ch": "中航电测:独立董事提名人声明与承诺-李波",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501061641828489",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001003001001001",
+              "column_name": "独立董事候选人声明"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-06 23:22:30:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-07 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-07 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:独立董事候选人声明与承诺-李波",
+          "title_ch": "中航电测:独立董事候选人声明与承诺-李波",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501061641828496",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001003001001002",
+              "column_name": "独立董事提名人声明"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-06 23:22:30:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-07 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-07 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:独立董事提名人声明与承诺-刘哲玮",
+          "title_ch": "中航电测:独立董事提名人声明与承诺-刘哲玮",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501061641828502",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001003001001001",
+              "column_name": "独立董事候选人声明"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-06 23:22:30:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-07 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-07 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:独立董事候选人声明与承诺-刘哲玮",
+          "title_ch": "中航电测:独立董事候选人声明与承诺-刘哲玮",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501061641828503",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001002005002",
+              "column_name": "高管人员任职变动"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-06 23:22:30:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-07 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-07 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:中航电测仪器股份有限公司关于董事会、监事会换届选举的公告",
+          "title_ch": "中航电测:中航电测仪器股份有限公司关于董事会、监事会换届选举的公告",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501061641828486",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001003001001001",
+              "column_name": "独立董事候选人声明"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-06 23:22:30:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-07 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-07 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:独立董事候选人声明与承诺-叶忠明",
+          "title_ch": "中航电测:独立董事候选人声明与承诺-叶忠明",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501061641828487",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001003001001001",
+              "column_name": "独立董事候选人声明"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-06 23:22:30:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-07 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-07 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:独立董事候选人声明与承诺-郭剑锋",
+          "title_ch": "中航电测:独立董事候选人声明与承诺-郭剑锋",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501061641828498",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001003001001002",
+              "column_name": "独立董事提名人声明"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-06 23:22:30:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-07 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-07 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:独立董事提名人声明与承诺-郭剑锋",
+          "title_ch": "中航电测:独立董事提名人声明与承诺-郭剑锋",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501061641828488",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001003001001002",
+              "column_name": "独立董事提名人声明"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-06 23:22:30:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-07 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-07 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:独立董事提名人声明与承诺-叶忠明",
+          "title_ch": "中航电测:独立董事提名人声明与承诺-叶忠明",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501061641828485",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001002005002",
+              "column_name": "高管人员任职变动"
+            },
+            {
+              "column_code": "001002010",
+              "column_name": "监事会决议公告"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-06 23:22:30:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-07 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-07 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:第七届监事会第二十三次会议决议公告",
+          "title_ch": "中航电测:第七届监事会第二十三次会议决议公告",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501061641828501",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001002007005",
+              "column_name": "关联交易"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-06 23:22:30:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-07 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-07 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:中航电测仪器股份有限公司关于2025年度日常关联交易预计的公告",
+          "title_ch": "中航电测:中航电测仪器股份有限公司关于2025年度日常关联交易预计的公告",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501061641828491",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001002005002",
+              "column_name": "高管人员任职变动"
+            },
+            {
+              "column_code": "001002009",
+              "column_name": "董事会决议公告"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-06 23:22:38:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-07 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-07 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:第七届董事会第三十四次会议决议公告",
+          "title_ch": "中航电测:第七届董事会第三十四次会议决议公告",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501061641828490",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001002001002007002",
+              "column_name": "其他增发事项公告"
+            },
+            {
+              "column_code": "001002007003004",
+              "column_name": "收购出售资产/股权"
+            },
+            {
+              "column_code": "001002007005",
+              "column_name": "关联交易"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-06 23:22:30:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-07 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-07 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:中航电测仪器股份有限公司关于发行股份购买资产暨关联交易标的资产过户完成的公告",
+          "title_ch": "中航电测:中航电测仪器股份有限公司关于发行股份购买资产暨关联交易标的资产过户完成的公告",
+          "title_en": ""
+        },
+        {
+          "art_code": "AN202501061641828495",
+          "codes": [
+            {
+              "ann_type": "A",
+              "inner_code": "25287017701318",
+              "market_code": "0",
+              "short_name": "中航电测",
+              "stock_code": "300114"
+            }
+          ],
+          "columns": [
+            {
+              "column_code": "001002003001002",
+              "column_name": "召开股东大会通知"
+            }
+          ],
+          "display_time": "",
+          "eiTime": "2025-01-06 23:22:30:000",
+          "language": "0",
+          "listing_state": "10",
+          "notice_date": "2025-01-07 00:00:00",
+          "product_code": "",
+          "sort_date": "2025-01-07 12:00:00",
+          "source_type": "333",
+          "title": "中航电测:关于召开2025年第一次临时股东大会的通知",
+          "title_ch": "中航电测:关于召开2025年第一次临时股东大会的通知",
+          "title_en": ""
+        }
+      ],
+      "page_index": 1,
+      "page_size": 100,
+      "total_hits": 51
+    },
+    "error": "",
+    "success": 1
+  }
+}

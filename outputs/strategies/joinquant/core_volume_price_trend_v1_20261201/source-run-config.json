@@ -1,0 +1,75 @@
+{
+  "sourceRunId": "f0471b22-d8af-41fd-8533-ea43f04520d7",
+  "sourceConfigHash": "0a6c08d1eb99e0a5ac340fc64e5c7fcd66566a661a94459ed501c67b6c7d9804",
+  "sourceSnapshotId": "5ab3461985269e02f914cd33bb4abd113d5468214a168cc880ad8467563db813",
+  "sourceConfig": {
+    "contractVersion": "1.0.0",
+    "market": "CN_A",
+    "frequency": "1d",
+    "strategy": {
+      "id": "core_volume_price_trend_v1",
+      "version": "v1",
+      "variant": "historical_ohlcv_rank_v1"
+    },
+    "period": {
+      "start": "2026-11-02",
+      "end": "2026-11-13",
+      "endPolicy": "explicit"
+    },
+    "universe": {
+      "id": "csi300",
+      "membership": "point_in_time",
+      "includeDelisted": true,
+      "excludeST": true,
+      "minListedTradingDays": 60
+    },
+    "benchmark": {
+      "id": "000300.XSHG",
+      "returnType": "price"
+    },
+    "account": {
+      "initialCash": 1000000,
+      "currency": "CNY",
+      "externalCashFlows": false
+    },
+    "portfolio": {
+      "selectionCount": 30,
+      "maxHoldings": 30,
+      "targetExposure": 1,
+      "maxSingleWeight": 0.1,
+      "rebalanceEveryTradingDays": 5
+    },
+    "execution": {
+      "signalTime": "after_close",
+      "fillTime": "next_open",
+      "settlement": "T+1",
+      "priceBasis": "unadjusted",
+      "checkSuspension": true,
+      "checkPriceLimits": true,
+      "checkLiquidity": true,
+      "partialFillPolicy": "keep_unfilled",
+      "endPositionPolicy": "mark_to_market"
+    },
+    "costs": {
+      "model": "explicit",
+      "commissionRate": 0.00025,
+      "minimumCommission": 5,
+      "stampDutyMode": "effective_date",
+      "transferFeeMode": "effective_date",
+      "slippageBps": 5,
+      "legacyCostPolicy": "replace_never_add"
+    },
+    "statistics": {
+      "annualizationDays": 252,
+      "standardDeviationDof": 1,
+      "riskFree": {
+        "mode": "constant_annual",
+        "annualRate": 0,
+        "source": "user_assumption"
+      },
+      "excessMethod": "relative_nav",
+      "dailyWinBasis": "positive_strategy_return",
+      "tradeWinBasis": "closed_position_net_pnl"
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "url": "https://www.bse.cn/tradingtipsController/_typeCode.do",
+  "parameters": {
+    "label[]": [
+      "0",
+      "2"
+    ]
+  },
+  "status": 200,
+  "text": "null([{\"publishdate\":null,\"tradingtipsList\":[],\"typecode\":\"0101\",\"typename\":\"上市/挂牌\",\"typeorder\":0,\"xxfcbj\":\"\"},{\"publishdate\":null,\"tradingtipsList\":[],\"typecode\":\"0600\",\"typename\":\"停牌\",\"typeorder\":0,\"xxfcbj\":\"\"},{\"publishdate\":null,\"tradingtipsList\":[],\"typecode\":\"0700\",\"typename\":\"复牌\",\"typeorder\":0,\"xxfcbj\":\"\"},{\"publishdate\":null,\"tradingtipsList\":[],\"typecode\":\"9001\",\"typename\":\"盘中临停\",\"typeorder\":0,\"xxfcbj\":\"\"},{\"publishdate\":null,\"tradingtipsList\":[],\"typecode\":\"0400\",\"typename\":\"除权除息\",\"typeorder\":0,\"xxfcbj\":\"\"},{\"publishdate\":null,\"tradingtipsList\":[],\"typecode\":\"1000\",\"typename\":\"简称变更\",\"typeorder\":0,\"xxfcbj\":\"\"},{\"publishdate\":null,\"tradingtipsList\":[],\"typecode\":\"0200\",\"typename\":\"增发上市\",\"typeorder\":0,\"xxfcbj\":\"\"},{\"publishdate\":null,\"tradingtipsList\":[],\"typecode\":\"0501\",\"typename\":\"风险警示\",\"typeorder\":0,\"xxfcbj\":\"\"},{\"publishdate\":null,\"tradingtipsList\":[],\"typecode\":\"0502\",\"typename\":\"撤销风险警示\",\"typeorder\":0,\"xxfcbj\":\"\"},{\"publishdate\":null,\"tradingtipsList\":[],\"typecode\":\"3002\",\"typename\":\"开始回售\",\"typeorder\":0,\"xxfcbj\":\"\"},{\"publishdate\":null,\"tradingtipsList\":[],\"typecode\":\"3004\",\"typename\":\"暂停回售\",\"typeorder\":0,\"xxfcbj\":\"\"},{\"publishdate\":null,\"tradingtipsList\":[],\"typecode\":\"3001\",\"typename\":\"开始转股\",\"typeorder\":0,\"xxfcbj\":\"\"},{\"publishdate\":null,\"tradingtipsList\":[],\"typecode\":\"3003\",\"typename\":\"暂停转股\",\"typeorder\":0,\"xxfcbj\":\"\"},{\"publishdate\":null,\"tradingtipsList\":[],\"typecode\":\"1101\",\"typename\":\"退市/摘牌\",\"typeorder\":0,\"xxfcbj\":\"\"},{\"publishdate\":null,\"tradingtipsList\":[],\"typecode\":\"5001\",\"typename\":\"部分偿还\",\"typeorder\":0,\"xxfcbj\":\"\"}])",
+  "data": [
+    {
+      "publishdate": null,
+      "tradingtipsList": [],
+      "typecode": "0101",
+      "typename": "上市/挂牌",
+      "typeorder": 0,
+      "xxfcbj": ""
+    },
+    {
+      "publishdate": null,
+      "tradingtipsList": [],
+      "typecode": "0600",
+      "typename": "停牌",
+      "typeorder": 0,
+      "xxfcbj": ""
+    },
+    {
+      "publishdate": null,
+      "tradingtipsList": [],
+      "typecode": "0700",
+      "typename": "复牌",
+      "typeorder": 0,
+      "xxfcbj": ""
+    },
+    {
+      "publishdate": null,
+      "tradingtipsList": [],
+      "typecode": "9001",
+      "typename": "盘中临停",
+      "typeorder": 0,
+      "xxfcbj": ""
+    },
+    {
+      "publishdate": null,
+      "tradingtipsList": [],
+      "typecode": "0400",
+      "typename": "除权除息",
+      "typeorder": 0,
+      "xxfcbj": ""
+    },
+    {
+      "publishdate": null,
+      "tradingtipsList": [],
+      "typecode": "1000",
+      "typename": "简称变更",
+      "typeorder": 0,
+      "xxfcbj": ""
+    },
+    {
+      "publishdate": null,
+      "tradingtipsList": [],
+      "typecode": "0200",
+      "typename": "增发上市",
+      "typeorder": 0,
+      "xxfcbj": ""
+    },
+    {
+      "publishdate": null,
+      "tradingtipsList": [],
+      "typecode": "0501",
+      "typename": "风险警示",
+      "typeorder": 0,
+      "xxfcbj": ""
+    },
+    {
+      "publishdate": null,
+      "tradingtipsList": [],
+      "typecode": "0502",
+      "typename": "撤销风险警示",
+      "typeorder": 0,
+      "xxfcbj": ""
+    },
+    {
+      "publishdate": null,
+      "tradingtipsList": [],
+      "typecode": "3002",
+      "typename": "开始回售",
+      "typeorder": 0,
+      "xxfcbj": ""
+    },
+    {
+      "publishdate": null,
+      "tradingtipsList": [],
+      "typecode": "3004",
+      "typename": "暂停回售",
+      "typeorder": 0,
+      "xxfcbj": ""
+    },
+    {
+      "publishdate": null,
+      "tradingtipsList": [],
+      "typecode": "3001",
+      "typename": "开始转股",
+      "typeorder": 0,
+      "xxfcbj": ""
+    },
+    {
+      "publishdate": null,
+      "tradingtipsList": [],
+      "typecode": "3003",
+      "typename": "暂停转股",
+      "typeorder": 0,
+      "xxfcbj": ""
+    },
+    {
+      "publishdate": null,
+      "tradingtipsList": [],
+      "typecode": "1101",
+      "typename": "退市/摘牌",
+      "typeorder": 0,
+      "xxfcbj": ""
+    },
+    {
+      "publishdate": null,
+      "tradingtipsList": [],
+      "typecode": "5001",
+      "typename": "部分偿还",
+      "typeorder": 0,
+      "xxfcbj": ""
+    }
+  ]
+}

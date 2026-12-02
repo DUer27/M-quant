@@ -1,0 +1,291 @@
+[
+  {
+    "id": "bse-lookup-920680",
+    "url": "https://www.bse.cn/nqxxController/nqxxCnzq.do",
+    "retrievedAt": "2026-12-01T07:44:43.580443+00:00",
+    "status": 200,
+    "topKeys": [
+      "msg"
+    ],
+    "sample": []
+  },
+  {
+    "id": "bse-lookup-833874",
+    "url": "https://www.bse.cn/nqxxController/nqxxCnzq.do",
+    "retrievedAt": "2026-12-01T07:44:43.580627+00:00",
+    "status": 200,
+    "topKeys": [
+      "msg"
+    ],
+    "sample": []
+  },
+  {
+    "id": "bse-lookup-832317",
+    "url": "https://www.bse.cn/nqxxController/nqxxCnzq.do",
+    "retrievedAt": "2026-12-01T07:44:43.580549+00:00",
+    "status": 200,
+    "topKeys": [
+      "msg"
+    ],
+    "sample": []
+  },
+  {
+    "id": "bse-lookup-920305",
+    "url": "https://www.bse.cn/nqxxController/nqxxCnzq.do",
+    "retrievedAt": "2026-12-01T07:44:43.580155+00:00",
+    "status": 200,
+    "topKeys": [
+      "msg"
+    ],
+    "sample": []
+  },
+  {
+    "id": "bse-history-date-probe",
+    "url": "https://www.bse.cn/nqxxController/nqxxCnzq.do",
+    "retrievedAt": "2026-12-01T07:44:44.123105+00:00",
+    "status": 200,
+    "topKeys": [
+      "content",
+      "firstPage",
+      "lastPage",
+      "number",
+      "numberOfElements",
+      "size",
+      "sort",
+      "totalElements",
+      "totalPages"
+    ],
+    "sample": [
+      {
+        "fxssrq": "20201223",
+        "xxbldw": 1,
+        "xxbnsy": 0,
+        "xxcfgbz": "",
+        "xxcqcx": "N",
+        "xxcyhbjq": "",
+        "xxdqr": "",
+        "xxdtjg": 7.22,
+        "xxdzdtjg": 0,
+        "xxdzztjg": 99999.99,
+        "xxfcbj": "2",
+        "xxfxsgb": 57593925,
+        "xxghfl": 0,
+        "xxgprq": "20201223",
+        "xxgxsj": "83000",
+        "xxhbzl": "00",
+        "xxhxcs": 0,
+        "xxhyzl": "汽车制造业",
+        "xxisin": "CNE1000048X1",
+        "xxjczq": "",
+        "xxjgdw": 0.01,
+        "xxjsfl": 0.0005,
+        "xxjsrq": "20261201",
+        "xxmbxl": 1000000,
+        "xxmgmz": 1,
+        "xxqtyw": "FF  ",
+        "xxsbcs": 0,
+        "xxsldw": 1,
+        "xxsnsy": 0.7213,
+        "xxssdq": "安徽省",
+        "xxtpbz": "F",
+        "xxwltp": "",
+        "xxxjxz": 1,
+        "xxyhsl": 0.001,
+        "xxywjc": "ANHUI PHOENIX",
+        "xxzbqs": "国元证券股份有限公司",
+        "xxzgb": 91680000,
+        "xxzhbl": 0,
+        "xxzqdm": "920000",
+        "xxzqjb": "T",
+        "xxzqjc": "安徽凤凰",
+        "xxzqqxr": "",
+        "xxzrdw": 1,
+        "xxzrlx": "连续竞价",
+        "xxzrzt": "N",
+        "xxzsssl": 1,
+        "xxztjg": 13.4,
+        "xxzxsbsl": 100
+      }
+    ]
+  },
+  {
+    "id": "bse-lookup-833994",
+    "url": "https://www.bse.cn/nqxxController/nqxxCnzq.do",
+    "retrievedAt": "2026-12-01T07:44:44.118560+00:00",
+    "status": 200,
+    "topKeys": [
+      "msg"
+    ],
+    "sample": []
+  },
+  {
+    "id": "eastmoney-info-yunchuang",
+    "url": "https://push2.eastmoney.com/api/qt/stock/get",
+    "retrievedAt": "2026-12-01T07:44:44.132339+00:00",
+    "error": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+    "links": [],
+    "preview": ""
+  },
+  {
+    "id": "eastmoney-info-guangdao",
+    "url": "https://push2.eastmoney.com/api/qt/stock/get",
+    "retrievedAt": "2026-12-01T07:44:44.153606+00:00",
+    "error": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+    "links": [],
+    "preview": ""
+  },
+  {
+    "id": "cninfo-taixiang",
+    "url": "https://www.cninfo.com.cn/new/hisAnnouncement/query",
+    "retrievedAt": "2026-12-01T07:44:44.663453+00:00",
+    "status": 200,
+    "links": [],
+    "preview": ""
+  },
+  {
+    "id": "cninfo-guandian",
+    "url": "https://www.cninfo.com.cn/new/hisAnnouncement/query",
+    "retrievedAt": "2026-12-01T07:44:44.634628+00:00",
+    "status": 200,
+    "links": [],
+    "preview": ""
+  },
+  {
+    "id": "cninfo-hanbo",
+    "url": "https://www.cninfo.com.cn/new/hisAnnouncement/query",
+    "retrievedAt": "2026-12-01T07:44:44.766697+00:00",
+    "status": 200,
+    "links": [],
+    "preview": ""
+  },
+  {
+    "id": "cninfo-yunchuang",
+    "url": "https://www.cninfo.com.cn/new/hisAnnouncement/query",
+    "retrievedAt": "2026-12-01T07:44:44.780978+00:00",
+    "status": 200,
+    "links": [],
+    "preview": ""
+  },
+  {
+    "id": "em-ipo-yunchuang",
+    "url": "https://datacenter-web.eastmoney.com/api/data/v1/get",
+    "retrievedAt": "2026-12-01T07:44:45.167641+00:00",
+    "status": 200,
+    "keys": [
+      "version",
+      "result",
+      "success",
+      "message",
+      "code"
+    ]
+  },
+  {
+    "id": "cninfo-guangdao",
+    "url": "https://www.cninfo.com.cn/new/hisAnnouncement/query",
+    "retrievedAt": "2026-12-01T07:44:45.166671+00:00",
+    "status": 200,
+    "links": [],
+    "preview": ""
+  },
+  {
+    "id": "em-ann-guandian",
+    "url": "https://np-anotice-stock.eastmoney.com/api/security/ann",
+    "retrievedAt": "2026-12-01T07:44:45.313057+00:00",
+    "status": 567,
+    "links": [],
+    "preview": "<!doctype html><html lang=zh-CN><meta charset=UTF-8><meta content=\"width=device-width,initial-scale=1\" name=viewport><ti"
+  },
+  {
+    "id": "em-ipo-guangdao",
+    "url": "https://datacenter-web.eastmoney.com/api/data/v1/get",
+    "retrievedAt": "2026-12-01T07:44:45.284171+00:00",
+    "status": 200,
+    "keys": [
+      "version",
+      "result",
+      "success",
+      "message",
+      "code"
+    ]
+  },
+  {
+    "id": "em-ann-taixiang",
+    "url": "https://np-anotice-stock.eastmoney.com/api/security/ann",
+    "retrievedAt": "2026-12-01T07:44:45.651375+00:00",
+    "status": 567,
+    "links": [],
+    "preview": "<!doctype html><html lang=zh-CN><meta charset=UTF-8><meta content=\"width=device-width,initial-scale=1\" name=viewport><ti"
+  },
+  {
+    "id": "em-ann-hanbo",
+    "url": "https://np-anotice-stock.eastmoney.com/api/security/ann",
+    "retrievedAt": "2026-12-01T07:44:45.737758+00:00",
+    "status": 567,
+    "links": [],
+    "preview": "<!doctype html><html lang=zh-CN><meta charset=UTF-8><meta content=\"width=device-width,initial-scale=1\" name=viewport><ti"
+  },
+  {
+    "id": "em-ann-yunchuang",
+    "url": "https://np-anotice-stock.eastmoney.com/api/security/ann",
+    "retrievedAt": "2026-12-01T07:44:45.746228+00:00",
+    "status": 567,
+    "links": [],
+    "preview": "<!doctype html><html lang=zh-CN><meta charset=UTF-8><meta content=\"width=device-width,initial-scale=1\" name=viewport><ti"
+  },
+  {
+    "id": "em-ann-guangdao",
+    "url": "https://np-anotice-stock.eastmoney.com/api/security/ann",
+    "retrievedAt": "2026-12-01T07:44:45.815545+00:00",
+    "status": 567,
+    "links": [],
+    "preview": "<!doctype html><html lang=zh-CN><meta charset=UTF-8><meta content=\"width=device-width,initial-scale=1\" name=viewport><ti"
+  },
+  {
+    "id": "search-bse-map",
+    "url": "https://www.bing.com/search",
+    "retrievedAt": "2026-12-01T07:44:46.080920+00:00",
+    "status": 200,
+    "links": [],
+    "preview": "<!DOCTYPE html><html dir=\"ltr\" lang=\"zh\" xml:lang=\"zh\" xmlns=\"http://www.w3.org/1999/xhtml\" xmlns:Web=\"http://schemas.li"
+  },
+  {
+    "id": "search-yunchuang",
+    "url": "https://www.bing.com/search",
+    "retrievedAt": "2026-12-01T07:44:46.221177+00:00",
+    "status": 200,
+    "links": [],
+    "preview": "<!DOCTYPE html><html dir=\"ltr\" lang=\"zh\" xml:lang=\"zh\" xmlns=\"http://www.w3.org/1999/xhtml\" xmlns:Web=\"http://schemas.li"
+  },
+  {
+    "id": "search-guandian",
+    "url": "https://www.bing.com/search",
+    "retrievedAt": "2026-12-01T07:44:46.213372+00:00",
+    "status": 200,
+    "links": [],
+    "preview": "<!DOCTYPE html><html dir=\"ltr\" lang=\"zh\" xml:lang=\"zh\" xmlns=\"http://www.w3.org/1999/xhtml\" xmlns:Web=\"http://schemas.li"
+  },
+  {
+    "id": "bse-market-page",
+    "url": "https://www.bse.cn/market_data/stock_data.html",
+    "retrievedAt": "2026-12-01T07:44:47.642455+00:00",
+    "status": 404,
+    "links": [],
+    "preview": "<!DOCTYPE html>\r\n<html lang=\"zh-CN\">\r\n    <head><script>(function () { var exp = new Date(); exp.setTime(exp.getTime() +"
+  },
+  {
+    "id": "bse-news-page",
+    "url": "https://www.bse.cn/important_news.html",
+    "retrievedAt": "2026-12-01T07:44:47.772656+00:00",
+    "status": 404,
+    "links": [],
+    "preview": "<!DOCTYPE html>\r\n<html lang=\"zh-CN\">\r\n    <head><script>(function () { var exp = new Date(); exp.setTime(exp.getTime() +"
+  },
+  {
+    "id": "search-guangdao",
+    "url": "https://www.bing.com/search",
+    "retrievedAt": "2026-12-01T07:44:46.241268+00:00",
+    "status": 200,
+    "links": [],
+    "preview": "<!DOCTYPE html><html dir=\"ltr\" lang=\"zh\" xml:lang=\"zh\" xmlns=\"http://www.w3.org/1999/xhtml\" xmlns:Web=\"http://schemas.li"
+  }
+]

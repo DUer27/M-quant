@@ -9,7 +9,7 @@ import {METRIC_DEFINITIONS} from './spec.mjs';
 const read=path=>JSON.parse(readFileSync(path,'utf8'));
 const atomic=(path,value)=>{mkdirSync(join(path,'..'),{recursive:true});const tmp=path+'.'+randomUUID()+'.tmp';writeFileSync(tmp,JSON.stringify(value,null,2));renameSync(tmp,path);};
 const fail=(message,status=400)=>Object.assign(Error(message),{status});
-export function createShortBacktestService({projectRoot,now=()=>new Date(),workerFactory}={}){
+export function createShortBacktestService({projectRoot,now=()=>new Date(),workerFactory,onCompleted}={}){
   const root=join(projectRoot,'outputs/short-backtest'),runs=join(root,'runs');let active=null;
   mkdirSync(runs,{recursive:true});
   for(const name of readdirSync(runs)){
@@ -29,7 +29,7 @@ export function createShortBacktestService({projectRoot,now=()=>new Date(),worke
     if(active)throw fail('已有短区间任务正在运行，请等待或取消当前任务',409);
     const config=validateShortConfig(input),{snapshot,manifest}=readShortSnapshot(projectRoot),audit=validateShortData(snapshot,config).audit;
     const id=randomUUID(),directory=join(runs,id),jobPath=join(directory,'job.json');
-    const codeHashes=Object.fromEntries(['short-data.mjs','short-engine.mjs','short-worker.mjs','short-service.mjs','metrics.mjs','../assets/data-backtest-io.js'].map(name=>[name,createHash('sha256').update(readFileSync(fileURLToPath(new URL(name,import.meta.url)))).digest('hex')]));
+    const codeHashes=Object.fromEntries(['short-data.mjs','short-engine.mjs','account-engine.mjs','corporate-actions.mjs','short-worker.mjs','short-service.mjs','metrics.mjs','../assets/data-backtest-io.js'].map(name=>[name,createHash('sha256').update(readFileSync(fileURLToPath(new URL(name,import.meta.url)))).digest('hex')]));
     const job={runId:id,status:'queued',createdAt:now().toISOString(),config,snapshotId:manifest.snapshotId,progress:{processed:0,total:audit.tradingDays},codeHashes};atomic(jobPath,job);
     let worker;
     try{worker=workerFactory?workerFactory({id,config}):new Worker(new URL('./short-worker.mjs',import.meta.url),{execArgv:[],workerData:{projectRoot,runId:id,config,snapshotId:manifest.snapshotId,
@@ -51,6 +51,7 @@ export function createShortBacktestService({projectRoot,now=()=>new Date(),worke
           writeFileSync(join(directory,'REPORT.md'),`# 短区间完整回测\n\n运行ID：${id}\n\n策略：${report.strategy.name}\n\n区间：${report.actualRange.start} 至 ${report.actualRange.end}，${report.observations}个交易日；净值基点${report.initial.date}。\n\n- 初始资金：${report.config.initialCash}元\n- 期末资产：${report.finalAccount.equity}元\n- 策略收益：${(report.metrics.strategy_return*100).toFixed(4)}%\n- 沪深300收益：${(report.metrics.benchmark_return*100).toFixed(4)}%\n- 相对净值超额收益：${(report.metrics.excess_return*100).toFixed(4)}%\n- 日终最大回撤：${(report.metrics.max_drawdown*100).toFixed(4)}%\n- 成交：${report.fills.length}笔；现金费用${report.fees.accountingFees}元；滑点已进入成交价，影响金额${report.fees.slippageImpact}元。\n\n账户核验：现金流水、持仓估值、已实现及未实现盈亏、非负现金、信号早于成交均通过。期末持仓按市值保留，未虚构卖出。\n\n数据SHA-256：${report.provenance.snapshotId}\n\n${report.strategy.boundary}\n\n撮合：${report.provenance.executionModel}\n\n本次短窗口来源未返回公司行动且前收盘价连续性检查通过；公司行动、ST、缺失交易状态等情况在运行前阻断。短样本年化仅为公式外推，不作为长期收益预期。\n\n费用来源及假设详见result.json的feeRules；逐笔成交、委托、每日账户、事件和图表位于同一目录。\n`);
           atomic(join(directory,'result.json'),report);
           finish('succeeded',{progress:{processed:report.observations,total:report.observations},checks:report.checks});atomic(join(root,'latest-run.json'),{runId:id});
+          if(onCompleted)atomic(jobPath,{...get(id),database:onCompleted(get(id),report)});
         }else if(event.type==='failure')finish('failed',{error:event.message});
       }catch(e){finish('failed',{error:'结果保存失败：'+e.message});}
     });

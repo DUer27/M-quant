@@ -1,0 +1,675 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2025-06-01",
+    "END_DATE": "2025-06-30",
+    "SECURITY_CODE": "",
+    "TITLE": "退市整理",
+    "BULLETIN_TYPE": "",
+    "stockType": "1"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T10:00:31.142665+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2025-06-30\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2025-06-01\",\"TITLE\":\"退市整理\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8255343195665674\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600190\",\"SECURITY_NAME\":\"*ST锦港\",\"SSEDATE\":\"2025-06-28\",\"TITLE\":\"锦州港股份有限公司关于公司股票进入退市整理期交易首日的风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-28\\/600190_20250628_BNU1.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8455343201636221\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600387\",\"SECURITY_NAME\":\"退市海越\",\"SSEDATE\":\"2025-06-28\",\"TITLE\":\"海越能源关于公司股票进入退市整理期交易的第三次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-28\\/600387_20250628_PEHJ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8255343195593875\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600804\",\"SECURITY_NAME\":\"退市鹏博\",\"SSEDATE\":\"2025-06-28\",\"TITLE\":\"鹏博士关于公司股票进入退市整理期交易的第七次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-28\\/600804_20250628_OOS4.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8455343201622700\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603003\",\"SECURITY_NAME\":\"退市龙宇\",\"SSEDATE\":\"2025-06-28\",\"TITLE\":\"关于公司股票进入退市整理期交易的第七次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-28\\/603003_20250628_LOVY.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8455343201321348\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600804\",\"SECURITY_NAME\":\"退市鹏博\",\"SSEDATE\":\"2025-06-27\",\"TITLE\":\"鹏博士关于公司股票进入退市整理期交易的第六次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-27\\/600804_20250627_PGVY.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8455343201397900\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603003\",\"SECURITY_NAME\":\"退市龙宇\",\"SSEDATE\":\"2025-06-27\",\"TITLE\":\"关于公司股票进入退市整理期交易的第六次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-27\\/603003_20250627_9HNI.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8455343201200250\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600804\",\"SECURITY_NAME\":\"退市鹏博\",\"SSEDATE\":\"2025-06-26\",\"TITLE\":\"鹏博士关于公司股票进入退市整理期交易的第五次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-26\\/600804_20250626_JM40.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8255343195252183\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603003\",\"SECURITY_NAME\":\"退市龙宇\",\"SSEDATE\":\"2025-06-26\",\"TITLE\":\"关于公司股票进入退市整理期交易的第五次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-26\\/603003_20250626_DP2I.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8455343200992980\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600804\",\"SECURITY_NAME\":\"退市鹏博\",\"SSEDATE\":\"2025-06-25\",\"TITLE\":\"鹏博士关于公司股票进入退市整理期交易的第四次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-25\\/600804_20250625_SP91.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8455343200980630\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603003\",\"SECURITY_NAME\":\"退市龙宇\",\"SSEDATE\":\"2025-06-25\",\"TITLE\":\"关于公司股票进入退市整理期交易的第四次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-25\\/603003_20250625_NF3Z.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8255343194784910\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600462\",\"SECURITY_NAME\":\"*ST九有\",\"SSEDATE\":\"2025-06-24\",\"TITLE\":\"关于公司股票进入退市整理期交易首日的风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-24\\/600462_20250624_RY2E.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8255343194719317\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600804\",\"SECURITY_NAME\":\"退市鹏博\",\"SSEDATE\":\"2025-06-24\",\"TITLE\":\"鹏博士关于公司股票进入退市整理期交易的第三次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-24\\/600804_20250624_UHEV.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8255343194797378\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603003\",\"SECURITY_NAME\":\"退市龙宇\",\"SSEDATE\":\"2025-06-24\",\"TITLE\":\"关于公司股票进入退市整理期交易的第三次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-24\\/603003_20250624_IHTD.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8255282110440122\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600190\",\"SECURITY_NAME\":\"*ST锦港\",\"SSEDATE\":\"2025-06-21\",\"TITLE\":\"锦州港股份有限公司关于公司股票进入退市整理期交易的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-21\\/600190_20250621_3GL6.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8255282110567556\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600387\",\"SECURITY_NAME\":\"退市海越\",\"SSEDATE\":\"2025-06-21\",\"TITLE\":\"海越能源关于公司股票进入退市整理期交易的第二次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-21\\/600387_20250621_EIX9.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8155282115969613\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600462\",\"SECURITY_NAME\":\"*ST九有\",\"SSEDATE\":\"2025-06-17\",\"TITLE\":\"关于公司股票进入退市整理期交易的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-17\\/600462_20250617_IVSV.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8455282115857623\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600804\",\"SECURITY_NAME\":\"退市鹏博\",\"SSEDATE\":\"2025-06-17\",\"TITLE\":\"鹏博士关于公司股票进入退市整理期交易的第二次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-17\\/600804_20250617_5YM4.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8255282109845779\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603003\",\"SECURITY_NAME\":\"退市龙宇\",\"SSEDATE\":\"2025-06-17\",\"TITLE\":\"关于公司股票进入退市整理期交易的第二次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-17\\/603003_20250617_QGCX.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8455221031915913\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600387\",\"SECURITY_NAME\":\"*ST海越\",\"SSEDATE\":\"2025-06-14\",\"TITLE\":\"海越能源关于公司股票进入退市整理期交易首日的风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-14\\/600387_20250614_ZFCF.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8255221024890575\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600804\",\"SECURITY_NAME\":\"*ST鹏博\",\"SSEDATE\":\"2025-06-10\",\"TITLE\":\"鹏博士关于公司股票进入退市整理期交易的第一次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-10\\/600804_20250610_ETD2.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8255221025024109\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603003\",\"SECURITY_NAME\":\"*ST龙宇\",\"SSEDATE\":\"2025-06-10\",\"TITLE\":\"关于公司股票进入退市整理期交易首日的风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-10\\/603003_20250610_PD2M.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8255159940934340\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600387\",\"SECURITY_NAME\":\"*ST海越\",\"SSEDATE\":\"2025-06-07\",\"TITLE\":\"海越能源关于公司股票进入退市整理期交易的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-07\\/600387_20250607_VYAK.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":22},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8255343195665674\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600190\",\"SECURITY_NAME\":\"*ST锦港\",\"SSEDATE\":\"2025-06-28\",\"TITLE\":\"锦州港股份有限公司关于公司股票进入退市整理期交易首日的风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-28\\/600190_20250628_BNU1.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8455343201636221\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600387\",\"SECURITY_NAME\":\"退市海越\",\"SSEDATE\":\"2025-06-28\",\"TITLE\":\"海越能源关于公司股票进入退市整理期交易的第三次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-28\\/600387_20250628_PEHJ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8255343195593875\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600804\",\"SECURITY_NAME\":\"退市鹏博\",\"SSEDATE\":\"2025-06-28\",\"TITLE\":\"鹏博士关于公司股票进入退市整理期交易的第七次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-28\\/600804_20250628_OOS4.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8455343201622700\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603003\",\"SECURITY_NAME\":\"退市龙宇\",\"SSEDATE\":\"2025-06-28\",\"TITLE\":\"关于公司股票进入退市整理期交易的第七次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-28\\/603003_20250628_LOVY.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8455343201321348\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600804\",\"SECURITY_NAME\":\"退市鹏博\",\"SSEDATE\":\"2025-06-27\",\"TITLE\":\"鹏博士关于公司股票进入退市整理期交易的第六次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-27\\/600804_20250627_PGVY.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8455343201397900\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603003\",\"SECURITY_NAME\":\"退市龙宇\",\"SSEDATE\":\"2025-06-27\",\"TITLE\":\"关于公司股票进入退市整理期交易的第六次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-27\\/603003_20250627_9HNI.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8455343201200250\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600804\",\"SECURITY_NAME\":\"退市鹏博\",\"SSEDATE\":\"2025-06-26\",\"TITLE\":\"鹏博士关于公司股票进入退市整理期交易的第五次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-26\\/600804_20250626_JM40.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8255343195252183\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603003\",\"SECURITY_NAME\":\"退市龙宇\",\"SSEDATE\":\"2025-06-26\",\"TITLE\":\"关于公司股票进入退市整理期交易的第五次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-26\\/603003_20250626_DP2I.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8455343200992980\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600804\",\"SECURITY_NAME\":\"退市鹏博\",\"SSEDATE\":\"2025-06-25\",\"TITLE\":\"鹏博士关于公司股票进入退市整理期交易的第四次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-25\\/600804_20250625_SP91.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8455343200980630\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603003\",\"SECURITY_NAME\":\"退市龙宇\",\"SSEDATE\":\"2025-06-25\",\"TITLE\":\"关于公司股票进入退市整理期交易的第四次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-25\\/603003_20250625_NF3Z.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8255343194784910\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600462\",\"SECURITY_NAME\":\"*ST九有\",\"SSEDATE\":\"2025-06-24\",\"TITLE\":\"关于公司股票进入退市整理期交易首日的风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-24\\/600462_20250624_RY2E.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8255343194719317\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600804\",\"SECURITY_NAME\":\"退市鹏博\",\"SSEDATE\":\"2025-06-24\",\"TITLE\":\"鹏博士关于公司股票进入退市整理期交易的第三次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-24\\/600804_20250624_UHEV.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8255343194797378\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603003\",\"SECURITY_NAME\":\"退市龙宇\",\"SSEDATE\":\"2025-06-24\",\"TITLE\":\"关于公司股票进入退市整理期交易的第三次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-24\\/603003_20250624_IHTD.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8255282110440122\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600190\",\"SECURITY_NAME\":\"*ST锦港\",\"SSEDATE\":\"2025-06-21\",\"TITLE\":\"锦州港股份有限公司关于公司股票进入退市整理期交易的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-21\\/600190_20250621_3GL6.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8255282110567556\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600387\",\"SECURITY_NAME\":\"退市海越\",\"SSEDATE\":\"2025-06-21\",\"TITLE\":\"海越能源关于公司股票进入退市整理期交易的第二次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-21\\/600387_20250621_EIX9.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8155282115969613\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600462\",\"SECURITY_NAME\":\"*ST九有\",\"SSEDATE\":\"2025-06-17\",\"TITLE\":\"关于公司股票进入退市整理期交易的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-17\\/600462_20250617_IVSV.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8455282115857623\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600804\",\"SECURITY_NAME\":\"退市鹏博\",\"SSEDATE\":\"2025-06-17\",\"TITLE\":\"鹏博士关于公司股票进入退市整理期交易的第二次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-17\\/600804_20250617_5YM4.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8255282109845779\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603003\",\"SECURITY_NAME\":\"退市龙宇\",\"SSEDATE\":\"2025-06-17\",\"TITLE\":\"关于公司股票进入退市整理期交易的第二次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-17\\/603003_20250617_QGCX.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8455221031915913\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600387\",\"SECURITY_NAME\":\"*ST海越\",\"SSEDATE\":\"2025-06-14\",\"TITLE\":\"海越能源关于公司股票进入退市整理期交易首日的风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-14\\/600387_20250614_ZFCF.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8255221024890575\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600804\",\"SECURITY_NAME\":\"*ST鹏博\",\"SSEDATE\":\"2025-06-10\",\"TITLE\":\"鹏博士关于公司股票进入退市整理期交易的第一次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-10\\/600804_20250610_ETD2.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8255221025024109\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603003\",\"SECURITY_NAME\":\"*ST龙宇\",\"SSEDATE\":\"2025-06-10\",\"TITLE\":\"关于公司股票进入退市整理期交易首日的风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-10\\/603003_20250610_PD2M.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8255159940934340\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600387\",\"SECURITY_NAME\":\"*ST海越\",\"SSEDATE\":\"2025-06-07\",\"TITLE\":\"海越能源关于公司股票进入退市整理期交易的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-07\\/600387_20250607_VYAK.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"1\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2025-06-30",
+    "SECURITY_CODE": "",
+    "START_DATE": "2025-06-01",
+    "TITLE": "退市整理",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8255343195665674",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600190",
+            "SECURITY_NAME": "*ST锦港",
+            "SSEDATE": "2025-06-28",
+            "TITLE": "锦州港股份有限公司关于公司股票进入退市整理期交易首日的风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-28/600190_20250628_BNU1.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8455343201636221",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600387",
+            "SECURITY_NAME": "退市海越",
+            "SSEDATE": "2025-06-28",
+            "TITLE": "海越能源关于公司股票进入退市整理期交易的第三次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-28/600387_20250628_PEHJ.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8255343195593875",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600804",
+            "SECURITY_NAME": "退市鹏博",
+            "SSEDATE": "2025-06-28",
+            "TITLE": "鹏博士关于公司股票进入退市整理期交易的第七次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-28/600804_20250628_OOS4.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8455343201622700",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603003",
+            "SECURITY_NAME": "退市龙宇",
+            "SSEDATE": "2025-06-28",
+            "TITLE": "关于公司股票进入退市整理期交易的第七次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-28/603003_20250628_LOVY.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8455343201321348",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600804",
+            "SECURITY_NAME": "退市鹏博",
+            "SSEDATE": "2025-06-27",
+            "TITLE": "鹏博士关于公司股票进入退市整理期交易的第六次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-27/600804_20250627_PGVY.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8455343201397900",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603003",
+            "SECURITY_NAME": "退市龙宇",
+            "SSEDATE": "2025-06-27",
+            "TITLE": "关于公司股票进入退市整理期交易的第六次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-27/603003_20250627_9HNI.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8455343201200250",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600804",
+            "SECURITY_NAME": "退市鹏博",
+            "SSEDATE": "2025-06-26",
+            "TITLE": "鹏博士关于公司股票进入退市整理期交易的第五次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-26/600804_20250626_JM40.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8255343195252183",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603003",
+            "SECURITY_NAME": "退市龙宇",
+            "SSEDATE": "2025-06-26",
+            "TITLE": "关于公司股票进入退市整理期交易的第五次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-26/603003_20250626_DP2I.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8455343200992980",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600804",
+            "SECURITY_NAME": "退市鹏博",
+            "SSEDATE": "2025-06-25",
+            "TITLE": "鹏博士关于公司股票进入退市整理期交易的第四次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-25/600804_20250625_SP91.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8455343200980630",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603003",
+            "SECURITY_NAME": "退市龙宇",
+            "SSEDATE": "2025-06-25",
+            "TITLE": "关于公司股票进入退市整理期交易的第四次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-25/603003_20250625_NF3Z.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8255343194784910",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600462",
+            "SECURITY_NAME": "*ST九有",
+            "SSEDATE": "2025-06-24",
+            "TITLE": "关于公司股票进入退市整理期交易首日的风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-24/600462_20250624_RY2E.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8255343194719317",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600804",
+            "SECURITY_NAME": "退市鹏博",
+            "SSEDATE": "2025-06-24",
+            "TITLE": "鹏博士关于公司股票进入退市整理期交易的第三次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-24/600804_20250624_UHEV.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8255343194797378",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603003",
+            "SECURITY_NAME": "退市龙宇",
+            "SSEDATE": "2025-06-24",
+            "TITLE": "关于公司股票进入退市整理期交易的第三次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-24/603003_20250624_IHTD.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8255282110440122",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600190",
+            "SECURITY_NAME": "*ST锦港",
+            "SSEDATE": "2025-06-21",
+            "TITLE": "锦州港股份有限公司关于公司股票进入退市整理期交易的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-21/600190_20250621_3GL6.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8255282110567556",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600387",
+            "SECURITY_NAME": "退市海越",
+            "SSEDATE": "2025-06-21",
+            "TITLE": "海越能源关于公司股票进入退市整理期交易的第二次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-21/600387_20250621_EIX9.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8155282115969613",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600462",
+            "SECURITY_NAME": "*ST九有",
+            "SSEDATE": "2025-06-17",
+            "TITLE": "关于公司股票进入退市整理期交易的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-17/600462_20250617_IVSV.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8455282115857623",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600804",
+            "SECURITY_NAME": "退市鹏博",
+            "SSEDATE": "2025-06-17",
+            "TITLE": "鹏博士关于公司股票进入退市整理期交易的第二次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-17/600804_20250617_5YM4.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8255282109845779",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603003",
+            "SECURITY_NAME": "退市龙宇",
+            "SSEDATE": "2025-06-17",
+            "TITLE": "关于公司股票进入退市整理期交易的第二次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-17/603003_20250617_QGCX.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8455221031915913",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600387",
+            "SECURITY_NAME": "*ST海越",
+            "SSEDATE": "2025-06-14",
+            "TITLE": "海越能源关于公司股票进入退市整理期交易首日的风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-14/600387_20250614_ZFCF.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8255221024890575",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600804",
+            "SECURITY_NAME": "*ST鹏博",
+            "SSEDATE": "2025-06-10",
+            "TITLE": "鹏博士关于公司股票进入退市整理期交易的第一次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-10/600804_20250610_ETD2.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8255221025024109",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603003",
+            "SECURITY_NAME": "*ST龙宇",
+            "SSEDATE": "2025-06-10",
+            "TITLE": "关于公司股票进入退市整理期交易首日的风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-10/603003_20250610_PD2M.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8255159940934340",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600387",
+            "SECURITY_NAME": "*ST海越",
+            "SSEDATE": "2025-06-07",
+            "TITLE": "海越能源关于公司股票进入退市整理期交易的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-07/600387_20250607_VYAK.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 22
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8255343195665674",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600190",
+          "SECURITY_NAME": "*ST锦港",
+          "SSEDATE": "2025-06-28",
+          "TITLE": "锦州港股份有限公司关于公司股票进入退市整理期交易首日的风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-28/600190_20250628_BNU1.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8455343201636221",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600387",
+          "SECURITY_NAME": "退市海越",
+          "SSEDATE": "2025-06-28",
+          "TITLE": "海越能源关于公司股票进入退市整理期交易的第三次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-28/600387_20250628_PEHJ.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8255343195593875",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600804",
+          "SECURITY_NAME": "退市鹏博",
+          "SSEDATE": "2025-06-28",
+          "TITLE": "鹏博士关于公司股票进入退市整理期交易的第七次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-28/600804_20250628_OOS4.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8455343201622700",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603003",
+          "SECURITY_NAME": "退市龙宇",
+          "SSEDATE": "2025-06-28",
+          "TITLE": "关于公司股票进入退市整理期交易的第七次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-28/603003_20250628_LOVY.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8455343201321348",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600804",
+          "SECURITY_NAME": "退市鹏博",
+          "SSEDATE": "2025-06-27",
+          "TITLE": "鹏博士关于公司股票进入退市整理期交易的第六次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-27/600804_20250627_PGVY.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8455343201397900",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603003",
+          "SECURITY_NAME": "退市龙宇",
+          "SSEDATE": "2025-06-27",
+          "TITLE": "关于公司股票进入退市整理期交易的第六次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-27/603003_20250627_9HNI.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8455343201200250",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600804",
+          "SECURITY_NAME": "退市鹏博",
+          "SSEDATE": "2025-06-26",
+          "TITLE": "鹏博士关于公司股票进入退市整理期交易的第五次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-26/600804_20250626_JM40.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8255343195252183",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603003",
+          "SECURITY_NAME": "退市龙宇",
+          "SSEDATE": "2025-06-26",
+          "TITLE": "关于公司股票进入退市整理期交易的第五次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-26/603003_20250626_DP2I.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8455343200992980",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600804",
+          "SECURITY_NAME": "退市鹏博",
+          "SSEDATE": "2025-06-25",
+          "TITLE": "鹏博士关于公司股票进入退市整理期交易的第四次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-25/600804_20250625_SP91.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8455343200980630",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603003",
+          "SECURITY_NAME": "退市龙宇",
+          "SSEDATE": "2025-06-25",
+          "TITLE": "关于公司股票进入退市整理期交易的第四次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-25/603003_20250625_NF3Z.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8255343194784910",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600462",
+          "SECURITY_NAME": "*ST九有",
+          "SSEDATE": "2025-06-24",
+          "TITLE": "关于公司股票进入退市整理期交易首日的风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-24/600462_20250624_RY2E.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8255343194719317",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600804",
+          "SECURITY_NAME": "退市鹏博",
+          "SSEDATE": "2025-06-24",
+          "TITLE": "鹏博士关于公司股票进入退市整理期交易的第三次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-24/600804_20250624_UHEV.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8255343194797378",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603003",
+          "SECURITY_NAME": "退市龙宇",
+          "SSEDATE": "2025-06-24",
+          "TITLE": "关于公司股票进入退市整理期交易的第三次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-24/603003_20250624_IHTD.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8255282110440122",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600190",
+          "SECURITY_NAME": "*ST锦港",
+          "SSEDATE": "2025-06-21",
+          "TITLE": "锦州港股份有限公司关于公司股票进入退市整理期交易的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-21/600190_20250621_3GL6.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8255282110567556",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600387",
+          "SECURITY_NAME": "退市海越",
+          "SSEDATE": "2025-06-21",
+          "TITLE": "海越能源关于公司股票进入退市整理期交易的第二次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-21/600387_20250621_EIX9.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8155282115969613",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600462",
+          "SECURITY_NAME": "*ST九有",
+          "SSEDATE": "2025-06-17",
+          "TITLE": "关于公司股票进入退市整理期交易的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-17/600462_20250617_IVSV.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8455282115857623",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600804",
+          "SECURITY_NAME": "退市鹏博",
+          "SSEDATE": "2025-06-17",
+          "TITLE": "鹏博士关于公司股票进入退市整理期交易的第二次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-17/600804_20250617_5YM4.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8255282109845779",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603003",
+          "SECURITY_NAME": "退市龙宇",
+          "SSEDATE": "2025-06-17",
+          "TITLE": "关于公司股票进入退市整理期交易的第二次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-17/603003_20250617_QGCX.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8455221031915913",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600387",
+          "SECURITY_NAME": "*ST海越",
+          "SSEDATE": "2025-06-14",
+          "TITLE": "海越能源关于公司股票进入退市整理期交易首日的风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-14/600387_20250614_ZFCF.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8255221024890575",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600804",
+          "SECURITY_NAME": "*ST鹏博",
+          "SSEDATE": "2025-06-10",
+          "TITLE": "鹏博士关于公司股票进入退市整理期交易的第一次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-10/600804_20250610_ETD2.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8255221025024109",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603003",
+          "SECURITY_NAME": "*ST龙宇",
+          "SSEDATE": "2025-06-10",
+          "TITLE": "关于公司股票进入退市整理期交易首日的风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-10/603003_20250610_PD2M.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8255159940934340",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600387",
+          "SECURITY_NAME": "*ST海越",
+          "SSEDATE": "2025-06-07",
+          "TITLE": "海越能源关于公司股票进入退市整理期交易的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-07/600387_20250607_VYAK.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "1"
+  }
+}

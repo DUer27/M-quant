@@ -1,0 +1,219 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2024-04-01",
+    "END_DATE": "2024-04-30",
+    "SECURITY_CODE": "",
+    "TITLE": "风险警示",
+    "BULLETIN_TYPE": "",
+    "stockType": "2"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T09:58:46.713481+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2024-04-30\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2024-04-01\",\"TITLE\":\"风险警示\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451678113369139\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688282\",\"SECURITY_NAME\":\"理工导航\",\"SSEDATE\":\"2024-04-30\",\"TITLE\":\"北京理工导航控制科技股份有限公司关于股票实施退市风险警示暨停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-04-30\\/688282_20240430_SIEC.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8251617023907931\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688282\",\"SECURITY_NAME\":\"理工导航\",\"SSEDATE\":\"2024-04-27\",\"TITLE\":\"北京理工导航控制科技股份有限公司关于公司股票可能被实施退市风险警示的第三次风险提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-04-27\\/688282_20240427_4ZXL.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8251617023290503\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688500\",\"SECURITY_NAME\":\"*ST慧辰\",\"SSEDATE\":\"2024-04-26\",\"TITLE\":\"关于申请撤销公司股票退市风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-04-26\\/688500_20240426_RENX.pdf\"},{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8251617023290503\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"688500\",\"SECURITY_NAME\":\"*ST慧辰\",\"SSEDATE\":\"2024-04-26\",\"TITLE\":\"中信证券关于北京慧辰资道资讯股份有限公司申请撤销公司股票退市风险警示的核查意见\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-04-26\\/688500_20240426_V2GN.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8251617022375661\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688272\",\"SECURITY_NAME\":\"*ST富吉\",\"SSEDATE\":\"2024-04-25\",\"TITLE\":\"关于申请撤销公司股票退市风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-04-25\\/688272_20240425_BQ6P.pdf\"},{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8251617022375661\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"688272\",\"SECURITY_NAME\":\"*ST富吉\",\"SSEDATE\":\"2024-04-25\",\"TITLE\":\"华英证券有限责任公司关于北京富吉瑞光电科技股份有限公司申请撤销公司股票退市风险警示的核查意见\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-04-25\\/688272_20240425_Y149.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":4},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8451678113369139\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688282\",\"SECURITY_NAME\":\"理工导航\",\"SSEDATE\":\"2024-04-30\",\"TITLE\":\"北京理工导航控制科技股份有限公司关于股票实施退市风险警示暨停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-04-30\\/688282_20240430_SIEC.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8251617023907931\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688282\",\"SECURITY_NAME\":\"理工导航\",\"SSEDATE\":\"2024-04-27\",\"TITLE\":\"北京理工导航控制科技股份有限公司关于公司股票可能被实施退市风险警示的第三次风险提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-04-27\\/688282_20240427_4ZXL.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8251617023290503\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688500\",\"SECURITY_NAME\":\"*ST慧辰\",\"SSEDATE\":\"2024-04-26\",\"TITLE\":\"关于申请撤销公司股票退市风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-04-26\\/688500_20240426_RENX.pdf\"},{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8251617023290503\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"688500\",\"SECURITY_NAME\":\"*ST慧辰\",\"SSEDATE\":\"2024-04-26\",\"TITLE\":\"中信证券关于北京慧辰资道资讯股份有限公司申请撤销公司股票退市风险警示的核查意见\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-04-26\\/688500_20240426_V2GN.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8251617022375661\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688272\",\"SECURITY_NAME\":\"*ST富吉\",\"SSEDATE\":\"2024-04-25\",\"TITLE\":\"关于申请撤销公司股票退市风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-04-25\\/688272_20240425_BQ6P.pdf\"},{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2024\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8251617022375661\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"688272\",\"SECURITY_NAME\":\"*ST富吉\",\"SSEDATE\":\"2024-04-25\",\"TITLE\":\"华英证券有限责任公司关于北京富吉瑞光电科技股份有限公司申请撤销公司股票退市风险警示的核查意见\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2024-04-25\\/688272_20240425_Y149.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"2\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2024-04-30",
+    "SECURITY_CODE": "",
+    "START_DATE": "2024-04-01",
+    "TITLE": "风险警示",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8451678113369139",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688282",
+            "SECURITY_NAME": "理工导航",
+            "SSEDATE": "2024-04-30",
+            "TITLE": "北京理工导航控制科技股份有限公司关于股票实施退市风险警示暨停牌的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-04-30/688282_20240430_SIEC.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8251617023907931",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688282",
+            "SECURITY_NAME": "理工导航",
+            "SSEDATE": "2024-04-27",
+            "TITLE": "北京理工导航控制科技股份有限公司关于公司股票可能被实施退市风险警示的第三次风险提示性公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-04-27/688282_20240427_4ZXL.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8251617023290503",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688500",
+            "SECURITY_NAME": "*ST慧辰",
+            "SSEDATE": "2024-04-26",
+            "TITLE": "关于申请撤销公司股票退市风险警示的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-04-26/688500_20240426_RENX.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8251617023290503",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "688500",
+            "SECURITY_NAME": "*ST慧辰",
+            "SSEDATE": "2024-04-26",
+            "TITLE": "中信证券关于北京慧辰资道资讯股份有限公司申请撤销公司股票退市风险警示的核查意见",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-04-26/688500_20240426_V2GN.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8251617022375661",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688272",
+            "SECURITY_NAME": "*ST富吉",
+            "SSEDATE": "2024-04-25",
+            "TITLE": "关于申请撤销公司股票退市风险警示的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-04-25/688272_20240425_BQ6P.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2024",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8251617022375661",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "688272",
+            "SECURITY_NAME": "*ST富吉",
+            "SSEDATE": "2024-04-25",
+            "TITLE": "华英证券有限责任公司关于北京富吉瑞光电科技股份有限公司申请撤销公司股票退市风险警示的核查意见",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2024-04-25/688272_20240425_Y149.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 4
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8451678113369139",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688282",
+          "SECURITY_NAME": "理工导航",
+          "SSEDATE": "2024-04-30",
+          "TITLE": "北京理工导航控制科技股份有限公司关于股票实施退市风险警示暨停牌的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-04-30/688282_20240430_SIEC.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8251617023907931",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688282",
+          "SECURITY_NAME": "理工导航",
+          "SSEDATE": "2024-04-27",
+          "TITLE": "北京理工导航控制科技股份有限公司关于公司股票可能被实施退市风险警示的第三次风险提示性公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-04-27/688282_20240427_4ZXL.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8251617023290503",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688500",
+          "SECURITY_NAME": "*ST慧辰",
+          "SSEDATE": "2024-04-26",
+          "TITLE": "关于申请撤销公司股票退市风险警示的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-04-26/688500_20240426_RENX.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8251617023290503",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "688500",
+          "SECURITY_NAME": "*ST慧辰",
+          "SSEDATE": "2024-04-26",
+          "TITLE": "中信证券关于北京慧辰资道资讯股份有限公司申请撤销公司股票退市风险警示的核查意见",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-04-26/688500_20240426_V2GN.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8251617022375661",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688272",
+          "SECURITY_NAME": "*ST富吉",
+          "SSEDATE": "2024-04-25",
+          "TITLE": "关于申请撤销公司股票退市风险警示的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-04-25/688272_20240425_BQ6P.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2024",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8251617022375661",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "688272",
+          "SECURITY_NAME": "*ST富吉",
+          "SSEDATE": "2024-04-25",
+          "TITLE": "华英证券有限责任公司关于北京富吉瑞光电科技股份有限公司申请撤销公司股票退市风险警示的核查意见",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2024-04-25/688272_20240425_Y149.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "2"
+  }
+}

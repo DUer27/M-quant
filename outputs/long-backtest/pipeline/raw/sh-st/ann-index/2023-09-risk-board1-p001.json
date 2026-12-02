@@ -1,0 +1,591 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2023-09-01",
+    "END_DATE": "2023-09-30",
+    "SECURITY_CODE": "",
+    "TITLE": "风险警示",
+    "BULLETIN_TYPE": "",
+    "stockType": "1"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T09:57:55.101093+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2023-09-30\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2023-09-01\",\"TITLE\":\"风险警示\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8249784478084327\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600070\",\"SECURITY_NAME\":\"ST富润\",\"SSEDATE\":\"2023-09-29\",\"TITLE\":\"浙江富润关于公司股票被实施其他风险警示涉及事项的解决措施及进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-29\\/600070_20230929_5ONI.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8249784478191457\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600303\",\"SECURITY_NAME\":\"ST 曙光\",\"SSEDATE\":\"2023-09-29\",\"TITLE\":\"ST曙光关于公司股票被继续实施其他风险警示的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-29\\/600303_20230929_R0CI.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449784484346203\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600804\",\"SECURITY_NAME\":\"ST鹏博士\",\"SSEDATE\":\"2023-09-29\",\"TITLE\":\"鹏博士关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-29\\/600804_20230929_9S9V.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8249784478168846\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603555\",\"SECURITY_NAME\":\"ST贵人\",\"SSEDATE\":\"2023-09-29\",\"TITLE\":\"贵人鸟股份有限公司关于股票被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-29\\/603555_20230929_WZFP.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449784484251444\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603559\",\"SECURITY_NAME\":\"ST通脉\",\"SSEDATE\":\"2023-09-29\",\"TITLE\":\"中通国脉通信股份有限公司关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-29\\/603559_20230929_KEJ2.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449784484165102\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600112\",\"SECURITY_NAME\":\"ST天成\",\"SSEDATE\":\"2023-09-28\",\"TITLE\":\"关于公司股票触及其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-28\\/600112_20230928_ZY03.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449784484088478\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600387\",\"SECURITY_NAME\":\"ST海越\",\"SSEDATE\":\"2023-09-28\",\"TITLE\":\"海越能源关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-28\\/600387_20230928_ACTG.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449784484164668\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600530\",\"SECURITY_NAME\":\"*ST交昂\",\"SSEDATE\":\"2023-09-28\",\"TITLE\":\"关于撤销退市风险警示并实施其他风险警示暨停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-28\\/600530_20230928_8RDS.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8249784478022706\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603007\",\"SECURITY_NAME\":\"ST花王\",\"SSEDATE\":\"2023-09-28\",\"TITLE\":\"关于公司股票实施其他风险警示相关事项进展情况的提示性公告 \",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-28\\/603007_20230928_UQD3.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8249784477902828\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603557\",\"SECURITY_NAME\":\"ST起步\",\"SSEDATE\":\"2023-09-28\",\"TITLE\":\"ST起步：关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-28\\/603557_20230928_4JYN.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449784483937614\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600589\",\"SECURITY_NAME\":\"*ST榕泰\",\"SSEDATE\":\"2023-09-27\",\"TITLE\":\"关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-27\\/600589_20230927_B3P6.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449784483911715\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603880\",\"SECURITY_NAME\":\"ST南卫\",\"SSEDATE\":\"2023-09-27\",\"TITLE\":\"南卫股份关于股票被实施其他风险警示相关事项的进展公告 \",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-27\\/603880_20230927_OWRY.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449784483726618\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603001\",\"SECURITY_NAME\":\"ST奥康\",\"SSEDATE\":\"2023-09-26\",\"TITLE\":\"关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-26\\/603001_20230926_24A0.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449723399471442\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600759\",\"SECURITY_NAME\":\"ST洲际\",\"SSEDATE\":\"2023-09-21\",\"TITLE\":\"洲际油气股份有限公司关于实施退市风险警示并继续实施其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-21\\/600759_20230921_4330.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他重大事项\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449662314882994\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600804\",\"SECURITY_NAME\":\"ST鹏博士\",\"SSEDATE\":\"2023-09-16\",\"TITLE\":\"鹏博士关于公司及实际控制人立案调查进展暨风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-16\\/600804_20230916_2X93.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8249662308679327\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603117\",\"SECURITY_NAME\":\"ST万林\",\"SSEDATE\":\"2023-09-16\",\"TITLE\":\"江苏万林现代物流股份有限公司关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-16\\/603117_20230916_Z2Q5.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449540146066143\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603559\",\"SECURITY_NAME\":\"ST通脉\",\"SSEDATE\":\"2023-09-02\",\"TITLE\":\"中通国脉通信股份有限公司关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-02\\/603559_20230902_FSBQ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他重大事项\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8249540139732236\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600289\",\"SECURITY_NAME\":\"ST信通\",\"SSEDATE\":\"2023-09-01\",\"TITLE\":\"亿阳信通关于公司股票交易继续被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-01\\/600289_20230901_W7Q5.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449540145872686\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600387\",\"SECURITY_NAME\":\"ST海越\",\"SSEDATE\":\"2023-09-01\",\"TITLE\":\"海越能源关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-01\\/600387_20230901_DI86.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":19},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8249784478084327\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600070\",\"SECURITY_NAME\":\"ST富润\",\"SSEDATE\":\"2023-09-29\",\"TITLE\":\"浙江富润关于公司股票被实施其他风险警示涉及事项的解决措施及进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-29\\/600070_20230929_5ONI.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8249784478191457\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600303\",\"SECURITY_NAME\":\"ST 曙光\",\"SSEDATE\":\"2023-09-29\",\"TITLE\":\"ST曙光关于公司股票被继续实施其他风险警示的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-29\\/600303_20230929_R0CI.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449784484346203\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600804\",\"SECURITY_NAME\":\"ST鹏博士\",\"SSEDATE\":\"2023-09-29\",\"TITLE\":\"鹏博士关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-29\\/600804_20230929_9S9V.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8249784478168846\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603555\",\"SECURITY_NAME\":\"ST贵人\",\"SSEDATE\":\"2023-09-29\",\"TITLE\":\"贵人鸟股份有限公司关于股票被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-29\\/603555_20230929_WZFP.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449784484251444\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603559\",\"SECURITY_NAME\":\"ST通脉\",\"SSEDATE\":\"2023-09-29\",\"TITLE\":\"中通国脉通信股份有限公司关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-29\\/603559_20230929_KEJ2.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449784484165102\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600112\",\"SECURITY_NAME\":\"ST天成\",\"SSEDATE\":\"2023-09-28\",\"TITLE\":\"关于公司股票触及其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-28\\/600112_20230928_ZY03.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449784484088478\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600387\",\"SECURITY_NAME\":\"ST海越\",\"SSEDATE\":\"2023-09-28\",\"TITLE\":\"海越能源关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-28\\/600387_20230928_ACTG.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449784484164668\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600530\",\"SECURITY_NAME\":\"*ST交昂\",\"SSEDATE\":\"2023-09-28\",\"TITLE\":\"关于撤销退市风险警示并实施其他风险警示暨停牌的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-28\\/600530_20230928_8RDS.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8249784478022706\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603007\",\"SECURITY_NAME\":\"ST花王\",\"SSEDATE\":\"2023-09-28\",\"TITLE\":\"关于公司股票实施其他风险警示相关事项进展情况的提示性公告 \",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-28\\/603007_20230928_UQD3.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8249784477902828\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603557\",\"SECURITY_NAME\":\"ST起步\",\"SSEDATE\":\"2023-09-28\",\"TITLE\":\"ST起步：关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-28\\/603557_20230928_4JYN.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449784483937614\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600589\",\"SECURITY_NAME\":\"*ST榕泰\",\"SSEDATE\":\"2023-09-27\",\"TITLE\":\"关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-27\\/600589_20230927_B3P6.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449784483911715\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603880\",\"SECURITY_NAME\":\"ST南卫\",\"SSEDATE\":\"2023-09-27\",\"TITLE\":\"南卫股份关于股票被实施其他风险警示相关事项的进展公告 \",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-27\\/603880_20230927_OWRY.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449784483726618\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603001\",\"SECURITY_NAME\":\"ST奥康\",\"SSEDATE\":\"2023-09-26\",\"TITLE\":\"关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-26\\/603001_20230926_24A0.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449723399471442\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600759\",\"SECURITY_NAME\":\"ST洲际\",\"SSEDATE\":\"2023-09-21\",\"TITLE\":\"洲际油气股份有限公司关于实施退市风险警示并继续实施其他风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-21\\/600759_20230921_4330.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他重大事项\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449662314882994\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600804\",\"SECURITY_NAME\":\"ST鹏博士\",\"SSEDATE\":\"2023-09-16\",\"TITLE\":\"鹏博士关于公司及实际控制人立案调查进展暨风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-16\\/600804_20230916_2X93.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8249662308679327\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603117\",\"SECURITY_NAME\":\"ST万林\",\"SSEDATE\":\"2023-09-16\",\"TITLE\":\"江苏万林现代物流股份有限公司关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-16\\/603117_20230916_Z2Q5.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449540146066143\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603559\",\"SECURITY_NAME\":\"ST通脉\",\"SSEDATE\":\"2023-09-02\",\"TITLE\":\"中通国脉通信股份有限公司关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-02\\/603559_20230902_FSBQ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他重大事项\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8249540139732236\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600289\",\"SECURITY_NAME\":\"ST信通\",\"SSEDATE\":\"2023-09-01\",\"TITLE\":\"亿阳信通关于公司股票交易继续被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-01\\/600289_20230901_W7Q5.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449540145872686\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600387\",\"SECURITY_NAME\":\"ST海越\",\"SSEDATE\":\"2023-09-01\",\"TITLE\":\"海越能源关于股票交易被实施其他风险警示相关事项的进展公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-09-01\\/600387_20230901_DI86.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"1\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2023-09-30",
+    "SECURITY_CODE": "",
+    "START_DATE": "2023-09-01",
+    "TITLE": "风险警示",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8249784478084327",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600070",
+            "SECURITY_NAME": "ST富润",
+            "SSEDATE": "2023-09-29",
+            "TITLE": "浙江富润关于公司股票被实施其他风险警示涉及事项的解决措施及进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-29/600070_20230929_5ONI.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8249784478191457",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600303",
+            "SECURITY_NAME": "ST 曙光",
+            "SSEDATE": "2023-09-29",
+            "TITLE": "ST曙光关于公司股票被继续实施其他风险警示的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-29/600303_20230929_R0CI.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8449784484346203",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600804",
+            "SECURITY_NAME": "ST鹏博士",
+            "SSEDATE": "2023-09-29",
+            "TITLE": "鹏博士关于股票交易被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-29/600804_20230929_9S9V.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8249784478168846",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603555",
+            "SECURITY_NAME": "ST贵人",
+            "SSEDATE": "2023-09-29",
+            "TITLE": "贵人鸟股份有限公司关于股票被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-29/603555_20230929_WZFP.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8449784484251444",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603559",
+            "SECURITY_NAME": "ST通脉",
+            "SSEDATE": "2023-09-29",
+            "TITLE": "中通国脉通信股份有限公司关于股票交易被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-29/603559_20230929_KEJ2.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8449784484165102",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600112",
+            "SECURITY_NAME": "ST天成",
+            "SSEDATE": "2023-09-28",
+            "TITLE": "关于公司股票触及其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-28/600112_20230928_ZY03.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8449784484088478",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600387",
+            "SECURITY_NAME": "ST海越",
+            "SSEDATE": "2023-09-28",
+            "TITLE": "海越能源关于股票交易被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-28/600387_20230928_ACTG.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8449784484164668",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600530",
+            "SECURITY_NAME": "*ST交昂",
+            "SSEDATE": "2023-09-28",
+            "TITLE": "关于撤销退市风险警示并实施其他风险警示暨停牌的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-28/600530_20230928_8RDS.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8249784478022706",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603007",
+            "SECURITY_NAME": "ST花王",
+            "SSEDATE": "2023-09-28",
+            "TITLE": "关于公司股票实施其他风险警示相关事项进展情况的提示性公告 ",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-28/603007_20230928_UQD3.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8249784477902828",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603557",
+            "SECURITY_NAME": "ST起步",
+            "SSEDATE": "2023-09-28",
+            "TITLE": "ST起步：关于股票交易被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-28/603557_20230928_4JYN.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8449784483937614",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600589",
+            "SECURITY_NAME": "*ST榕泰",
+            "SSEDATE": "2023-09-27",
+            "TITLE": "关于股票交易被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-27/600589_20230927_B3P6.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8449784483911715",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603880",
+            "SECURITY_NAME": "ST南卫",
+            "SSEDATE": "2023-09-27",
+            "TITLE": "南卫股份关于股票被实施其他风险警示相关事项的进展公告 ",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-27/603880_20230927_OWRY.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8449784483726618",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603001",
+            "SECURITY_NAME": "ST奥康",
+            "SSEDATE": "2023-09-26",
+            "TITLE": "关于股票交易被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-26/603001_20230926_24A0.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8449723399471442",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600759",
+            "SECURITY_NAME": "ST洲际",
+            "SSEDATE": "2023-09-21",
+            "TITLE": "洲际油气股份有限公司关于实施退市风险警示并继续实施其他风险警示的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-21/600759_20230921_4330.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "其他重大事项",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8449662314882994",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600804",
+            "SECURITY_NAME": "ST鹏博士",
+            "SSEDATE": "2023-09-16",
+            "TITLE": "鹏博士关于公司及实际控制人立案调查进展暨风险警示的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-16/600804_20230916_2X93.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8249662308679327",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603117",
+            "SECURITY_NAME": "ST万林",
+            "SSEDATE": "2023-09-16",
+            "TITLE": "江苏万林现代物流股份有限公司关于股票交易被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-16/603117_20230916_Z2Q5.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8449540146066143",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603559",
+            "SECURITY_NAME": "ST通脉",
+            "SSEDATE": "2023-09-02",
+            "TITLE": "中通国脉通信股份有限公司关于股票交易被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-02/603559_20230902_FSBQ.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "其他重大事项",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8249540139732236",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600289",
+            "SECURITY_NAME": "ST信通",
+            "SSEDATE": "2023-09-01",
+            "TITLE": "亿阳信通关于公司股票交易继续被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-01/600289_20230901_W7Q5.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8449540145872686",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600387",
+            "SECURITY_NAME": "ST海越",
+            "SSEDATE": "2023-09-01",
+            "TITLE": "海越能源关于股票交易被实施其他风险警示相关事项的进展公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-01/600387_20230901_DI86.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 19
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8249784478084327",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600070",
+          "SECURITY_NAME": "ST富润",
+          "SSEDATE": "2023-09-29",
+          "TITLE": "浙江富润关于公司股票被实施其他风险警示涉及事项的解决措施及进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-29/600070_20230929_5ONI.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8249784478191457",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600303",
+          "SECURITY_NAME": "ST 曙光",
+          "SSEDATE": "2023-09-29",
+          "TITLE": "ST曙光关于公司股票被继续实施其他风险警示的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-29/600303_20230929_R0CI.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8449784484346203",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600804",
+          "SECURITY_NAME": "ST鹏博士",
+          "SSEDATE": "2023-09-29",
+          "TITLE": "鹏博士关于股票交易被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-29/600804_20230929_9S9V.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8249784478168846",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603555",
+          "SECURITY_NAME": "ST贵人",
+          "SSEDATE": "2023-09-29",
+          "TITLE": "贵人鸟股份有限公司关于股票被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-29/603555_20230929_WZFP.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8449784484251444",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603559",
+          "SECURITY_NAME": "ST通脉",
+          "SSEDATE": "2023-09-29",
+          "TITLE": "中通国脉通信股份有限公司关于股票交易被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-29/603559_20230929_KEJ2.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8449784484165102",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600112",
+          "SECURITY_NAME": "ST天成",
+          "SSEDATE": "2023-09-28",
+          "TITLE": "关于公司股票触及其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-28/600112_20230928_ZY03.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8449784484088478",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600387",
+          "SECURITY_NAME": "ST海越",
+          "SSEDATE": "2023-09-28",
+          "TITLE": "海越能源关于股票交易被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-28/600387_20230928_ACTG.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8449784484164668",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600530",
+          "SECURITY_NAME": "*ST交昂",
+          "SSEDATE": "2023-09-28",
+          "TITLE": "关于撤销退市风险警示并实施其他风险警示暨停牌的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-28/600530_20230928_8RDS.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8249784478022706",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603007",
+          "SECURITY_NAME": "ST花王",
+          "SSEDATE": "2023-09-28",
+          "TITLE": "关于公司股票实施其他风险警示相关事项进展情况的提示性公告 ",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-28/603007_20230928_UQD3.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8249784477902828",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603557",
+          "SECURITY_NAME": "ST起步",
+          "SSEDATE": "2023-09-28",
+          "TITLE": "ST起步：关于股票交易被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-28/603557_20230928_4JYN.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8449784483937614",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600589",
+          "SECURITY_NAME": "*ST榕泰",
+          "SSEDATE": "2023-09-27",
+          "TITLE": "关于股票交易被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-27/600589_20230927_B3P6.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8449784483911715",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603880",
+          "SECURITY_NAME": "ST南卫",
+          "SSEDATE": "2023-09-27",
+          "TITLE": "南卫股份关于股票被实施其他风险警示相关事项的进展公告 ",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-27/603880_20230927_OWRY.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8449784483726618",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603001",
+          "SECURITY_NAME": "ST奥康",
+          "SSEDATE": "2023-09-26",
+          "TITLE": "关于股票交易被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-26/603001_20230926_24A0.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8449723399471442",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600759",
+          "SECURITY_NAME": "ST洲际",
+          "SSEDATE": "2023-09-21",
+          "TITLE": "洲际油气股份有限公司关于实施退市风险警示并继续实施其他风险警示的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-21/600759_20230921_4330.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "其他重大事项",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8449662314882994",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600804",
+          "SECURITY_NAME": "ST鹏博士",
+          "SSEDATE": "2023-09-16",
+          "TITLE": "鹏博士关于公司及实际控制人立案调查进展暨风险警示的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-16/600804_20230916_2X93.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8249662308679327",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603117",
+          "SECURITY_NAME": "ST万林",
+          "SSEDATE": "2023-09-16",
+          "TITLE": "江苏万林现代物流股份有限公司关于股票交易被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-16/603117_20230916_Z2Q5.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8449540146066143",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603559",
+          "SECURITY_NAME": "ST通脉",
+          "SSEDATE": "2023-09-02",
+          "TITLE": "中通国脉通信股份有限公司关于股票交易被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-02/603559_20230902_FSBQ.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "其他重大事项",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8249540139732236",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600289",
+          "SECURITY_NAME": "ST信通",
+          "SSEDATE": "2023-09-01",
+          "TITLE": "亿阳信通关于公司股票交易继续被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-01/600289_20230901_W7Q5.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8449540145872686",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600387",
+          "SECURITY_NAME": "ST海越",
+          "SSEDATE": "2023-09-01",
+          "TITLE": "海越能源关于股票交易被实施其他风险警示相关事项的进展公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-09-01/600387_20230901_DI86.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "1"
+  }
+}

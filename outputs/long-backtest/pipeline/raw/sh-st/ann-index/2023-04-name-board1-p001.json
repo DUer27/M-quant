@@ -1,0 +1,199 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2023-04-01",
+    "END_DATE": "2023-04-30",
+    "SECURITY_CODE": "",
+    "TITLE": "简称",
+    "BULLETIN_TYPE": "",
+    "stockType": "1"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T09:57:21.493200+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2023-04-30\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2023-04-01\",\"TITLE\":\"简称\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"其他重大事项\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440620280808\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600155\",\"SECURITY_NAME\":\"华创阳安\",\"SSEDATE\":\"2023-04-28\",\"TITLE\":\"华创阳安股份有限公司关于拟变更公司名称、证券简称及修订《公司章程》的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-28\\/600155_20230428_1MSV.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440612310395\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603399\",\"SECURITY_NAME\":\"吉翔股份\",\"SSEDATE\":\"2023-04-25\",\"TITLE\":\"吉翔股份关于暂缓变更证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-25\\/603399_20230425_GBJJ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448379534730367\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603185\",\"SECURITY_NAME\":\"上机数控\",\"SSEDATE\":\"2023-04-22\",\"TITLE\":\"公司证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-22\\/603185_20230422_C620.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248379528139593\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603399\",\"SECURITY_NAME\":\"吉翔股份\",\"SSEDATE\":\"2023-04-21\",\"TITLE\":\"吉翔股份公司证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-21\\/603399_20230421_8RSC.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248318443236050\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603185\",\"SECURITY_NAME\":\"上机数控\",\"SSEDATE\":\"2023-04-15\",\"TITLE\":\"关于变更公司证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-15\\/603185_20230415_SQN0.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":5},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"其他重大事项\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440620280808\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600155\",\"SECURITY_NAME\":\"华创阳安\",\"SSEDATE\":\"2023-04-28\",\"TITLE\":\"华创阳安股份有限公司关于拟变更公司名称、证券简称及修订《公司章程》的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-28\\/600155_20230428_1MSV.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440612310395\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603399\",\"SECURITY_NAME\":\"吉翔股份\",\"SSEDATE\":\"2023-04-25\",\"TITLE\":\"吉翔股份关于暂缓变更证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-25\\/603399_20230425_GBJJ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448379534730367\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603185\",\"SECURITY_NAME\":\"上机数控\",\"SSEDATE\":\"2023-04-22\",\"TITLE\":\"公司证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-22\\/603185_20230422_C620.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248379528139593\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603399\",\"SECURITY_NAME\":\"吉翔股份\",\"SSEDATE\":\"2023-04-21\",\"TITLE\":\"吉翔股份公司证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-21\\/603399_20230421_8RSC.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248318443236050\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603185\",\"SECURITY_NAME\":\"上机数控\",\"SSEDATE\":\"2023-04-15\",\"TITLE\":\"关于变更公司证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-15\\/603185_20230415_SQN0.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"1\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2023-04-30",
+    "SECURITY_CODE": "",
+    "START_DATE": "2023-04-01",
+    "TITLE": "简称",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "其他重大事项",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448440620280808",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600155",
+            "SECURITY_NAME": "华创阳安",
+            "SSEDATE": "2023-04-28",
+            "TITLE": "华创阳安股份有限公司关于拟变更公司名称、证券简称及修订《公司章程》的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-28/600155_20230428_1MSV.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440612310395",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603399",
+            "SECURITY_NAME": "吉翔股份",
+            "SSEDATE": "2023-04-25",
+            "TITLE": "吉翔股份关于暂缓变更证券简称的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-25/603399_20230425_GBJJ.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448379534730367",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603185",
+            "SECURITY_NAME": "上机数控",
+            "SSEDATE": "2023-04-22",
+            "TITLE": "公司证券简称变更实施公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-22/603185_20230422_C620.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248379528139593",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603399",
+            "SECURITY_NAME": "吉翔股份",
+            "SSEDATE": "2023-04-21",
+            "TITLE": "吉翔股份公司证券简称变更实施公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-21/603399_20230421_8RSC.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "董事会和监事会",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248318443236050",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603185",
+            "SECURITY_NAME": "上机数控",
+            "SSEDATE": "2023-04-15",
+            "TITLE": "关于变更公司证券简称的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-15/603185_20230415_SQN0.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 5
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "其他重大事项",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448440620280808",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600155",
+          "SECURITY_NAME": "华创阳安",
+          "SSEDATE": "2023-04-28",
+          "TITLE": "华创阳安股份有限公司关于拟变更公司名称、证券简称及修订《公司章程》的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-28/600155_20230428_1MSV.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440612310395",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603399",
+          "SECURITY_NAME": "吉翔股份",
+          "SSEDATE": "2023-04-25",
+          "TITLE": "吉翔股份关于暂缓变更证券简称的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-25/603399_20230425_GBJJ.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448379534730367",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603185",
+          "SECURITY_NAME": "上机数控",
+          "SSEDATE": "2023-04-22",
+          "TITLE": "公司证券简称变更实施公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-22/603185_20230422_C620.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248379528139593",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603399",
+          "SECURITY_NAME": "吉翔股份",
+          "SSEDATE": "2023-04-21",
+          "TITLE": "吉翔股份公司证券简称变更实施公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-21/603399_20230421_8RSC.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "董事会和监事会",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248318443236050",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603185",
+          "SECURITY_NAME": "上机数控",
+          "SSEDATE": "2023-04-15",
+          "TITLE": "关于变更公司证券简称的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-15/603185_20230415_SQN0.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "1"
+  }
+}

@@ -1,0 +1,372 @@
+{
+  "source": "https://www.szse.cn/api/report/ShowReport/data",
+  "parameters": {
+    "SHOWTYPE": "JSON",
+    "CATALOGID": "SSGSGMXX",
+    "TABKEY": "tab2",
+    "PAGENO": "1"
+  },
+  "data": [
+    {
+      "metadata": {
+        "catalogid": "SSGSGMXX",
+        "name": "全称变更",
+        "excel": "xlsx",
+        "pagetype": "tabs",
+        "subname": "",
+        "tabkey": "tab1",
+        "pagesize": 20,
+        "pageno": 1,
+        "pagecount": 0,
+        "recordcount": 0,
+        "showrecordcount": false,
+        "header": "",
+        "footer": "",
+        "reporttype": null,
+        "tabcss": null,
+        "conditions": [
+          {
+            "label": "证券代码或简称",
+            "name": "txtZqdm",
+            "hidden": "0",
+            "defaultValue": "",
+            "labelstyle": "1",
+            "required": "false",
+            "inputType": "text",
+            "typeAhead": "/shortname/gethangqing?dataType=XA%7c%7cZA%7c%7cDM%7c%7cEB%7c%7cCY%7c%7cBG&input=",
+            "options": null,
+            "property": null,
+            "maxlength": null,
+            "otherProperties": null,
+            "clientvalidate": ""
+          },
+          {
+            "label": "起始日期",
+            "name": "txtKsrq",
+            "hidden": "0",
+            "defaultValue": "",
+            "labelstyle": "1",
+            "required": "false",
+            "inputType": "date",
+            "typeAhead": "",
+            "options": null,
+            "property": null,
+            "maxlength": null,
+            "otherProperties": null,
+            "clientvalidate": ""
+          },
+          {
+            "label": "终止日期",
+            "name": "txtZzrq",
+            "hidden": "0",
+            "defaultValue": "",
+            "labelstyle": "1",
+            "required": "false",
+            "inputType": "date",
+            "typeAhead": "",
+            "options": null,
+            "property": null,
+            "maxlength": null,
+            "otherProperties": null,
+            "clientvalidate": ""
+          }
+        ],
+        "colStyle": {
+          "bgrq": {
+            "width": "30px",
+            "align": "center",
+            "group": "false",
+            "hidden": "0"
+          },
+          "zqdm": {
+            "width": "35px",
+            "align": "center",
+            "group": "false",
+            "hidden": "0"
+          },
+          "zqjc": {
+            "width": "45px",
+            "align": "center",
+            "group": "false",
+            "hidden": "0"
+          },
+          "bgqgsqc": {
+            "align": "left",
+            "group": "false",
+            "hidden": "0"
+          },
+          "bghgsqc": {
+            "align": "left",
+            "group": "false",
+            "hidden": "0"
+          }
+        },
+        "cols": {
+          "bgrq": "变更日期",
+          "zqdm": "证券代码",
+          "zqjc": "证券简称",
+          "bgqgsqc": "变更前全称",
+          "bghgsqc": "变更后全称"
+        },
+        "colspan": 0,
+        "notes": null,
+        "topHeader": "",
+        "hidden": "0",
+        "tablestyle": "main",
+        "refreshCondition": false
+      },
+      "data": [],
+      "error": null
+    },
+    {
+      "metadata": {
+        "catalogid": "SSGSGMXX",
+        "name": "简称变更",
+        "excel": "xlsx",
+        "pagetype": "tabs",
+        "subname": "2026-12-01",
+        "tabkey": "tab2",
+        "pagesize": 20,
+        "pageno": 1,
+        "pagecount": 376,
+        "recordcount": 7513,
+        "showrecordcount": false,
+        "header": "",
+        "footer": "",
+        "reporttype": null,
+        "tabcss": null,
+        "conditions": [
+          {
+            "label": "证券代码或简称",
+            "name": "txtZqdm",
+            "hidden": "0",
+            "defaultValue": "",
+            "labelstyle": "1",
+            "required": "false",
+            "inputType": "text",
+            "typeAhead": "/shortname/gethangqing?dataType=XA%7c%7cZA%7c%7cDM%7c%7cEB%7c%7cCY%7c%7cBG&input=",
+            "options": null,
+            "property": null,
+            "maxlength": null,
+            "otherProperties": null,
+            "clientvalidate": ""
+          },
+          {
+            "label": "起始日期",
+            "name": "txtKsrq",
+            "hidden": "0",
+            "defaultValue": "",
+            "labelstyle": "1",
+            "required": "false",
+            "inputType": "date",
+            "typeAhead": "",
+            "options": null,
+            "property": null,
+            "maxlength": null,
+            "otherProperties": null,
+            "clientvalidate": ""
+          },
+          {
+            "label": "终止日期",
+            "name": "txtZzrq",
+            "hidden": "0",
+            "defaultValue": "",
+            "labelstyle": "1",
+            "required": "false",
+            "inputType": "date",
+            "typeAhead": "",
+            "options": null,
+            "property": null,
+            "maxlength": null,
+            "otherProperties": null,
+            "clientvalidate": ""
+          }
+        ],
+        "colStyle": {
+          "bgrq": {
+            "align": "center",
+            "group": "false",
+            "hidden": "0"
+          },
+          "zqdm": {
+            "style": "msonumberformat\\\\@",
+            "align": "center",
+            "group": "false",
+            "hidden": "0"
+          },
+          "zqjc": {
+            "align": "center",
+            "group": "false",
+            "hidden": "0"
+          },
+          "bgqzqjc": {
+            "align": "center",
+            "group": "false",
+            "hidden": "0"
+          },
+          "bghzqjc": {
+            "align": "center",
+            "group": "false",
+            "hidden": "0"
+          }
+        },
+        "cols": {
+          "bgrq": "变更日期",
+          "zqdm": "证券代码",
+          "zqjc": "证券简称",
+          "bgqzqjc": "变更前简称",
+          "bghzqjc": "变更后简称"
+        },
+        "colspan": 0,
+        "notes": null,
+        "topHeader": "",
+        "hidden": "0",
+        "tablestyle": "main",
+        "refreshCondition": false
+      },
+      "data": [
+        {
+          "bgrq": "2026-11-26",
+          "zqdm": "000820",
+          "zqjc": "ST节能",
+          "bgqzqjc": "神雾节能",
+          "bghzqjc": "ST节能"
+        },
+        {
+          "bgrq": "2026-11-26",
+          "zqdm": "300492",
+          "zqjc": "华图科技",
+          "bgqzqjc": "华图山鼎",
+          "bghzqjc": "华图科技"
+        },
+        {
+          "bgrq": "2026-11-26",
+          "zqdm": "300670",
+          "zqjc": "ST大烨",
+          "bgqzqjc": "大烨智能",
+          "bghzqjc": "ST大烨"
+        },
+        {
+          "bgrq": "2026-11-24",
+          "zqdm": "000892",
+          "zqjc": "ST欢瑞",
+          "bgqzqjc": "欢瑞世纪",
+          "bghzqjc": "ST欢瑞"
+        },
+        {
+          "bgrq": "2026-11-24",
+          "zqdm": "002872",
+          "zqjc": "天圣制药",
+          "bgqzqjc": "ST天圣",
+          "bghzqjc": "天圣制药"
+        },
+        {
+          "bgrq": "2026-11-24",
+          "zqdm": "300500",
+          "zqjc": "ST启设",
+          "bgqzqjc": "启迪设计",
+          "bghzqjc": "ST启设"
+        },
+        {
+          "bgrq": "2026-11-23",
+          "zqdm": "002122",
+          "zqjc": "汇洲智能",
+          "bgqzqjc": "ST汇洲",
+          "bghzqjc": "汇洲智能"
+        },
+        {
+          "bgrq": "2026-11-23",
+          "zqdm": "300351",
+          "zqjc": "永贵智能",
+          "bgqzqjc": "永贵电器",
+          "bghzqjc": "永贵智能"
+        },
+        {
+          "bgrq": "2026-11-12",
+          "zqdm": "300901",
+          "zqjc": "中胤科技",
+          "bgqzqjc": "中胤时尚",
+          "bghzqjc": "中胤科技"
+        },
+        {
+          "bgrq": "2026-11-12",
+          "zqdm": "301015",
+          "zqjc": "百洋制药",
+          "bgqzqjc": "百洋医药",
+          "bghzqjc": "百洋制药"
+        },
+        {
+          "bgrq": "2026-11-10",
+          "zqdm": "001381",
+          "zqjc": "皇冠新材",
+          "bgqzqjc": "C皇冠新材",
+          "bghzqjc": "皇冠新材"
+        },
+        {
+          "bgrq": "2026-11-06",
+          "zqdm": "300237",
+          "zqjc": "美晨科技",
+          "bgqzqjc": "ST美晨",
+          "bghzqjc": "美晨科技"
+        },
+        {
+          "bgrq": "2026-11-04",
+          "zqdm": "000972",
+          "zqjc": "*ST中基",
+          "bgqzqjc": "中基健康",
+          "bghzqjc": "*ST中基"
+        },
+        {
+          "bgrq": "2026-11-04",
+          "zqdm": "001381",
+          "zqjc": "皇冠新材",
+          "bgqzqjc": "N皇冠新材",
+          "bghzqjc": "C皇冠新材"
+        },
+        {
+          "bgrq": "2026-10-29",
+          "zqdm": "301718",
+          "zqjc": "通则康威",
+          "bgqzqjc": "C通则康威",
+          "bghzqjc": "通则康威"
+        },
+        {
+          "bgrq": "2026-10-23",
+          "zqdm": "002731",
+          "zqjc": "萃华退",
+          "bgqzqjc": "*ST萃华",
+          "bghzqjc": "萃华退"
+        },
+        {
+          "bgrq": "2026-10-23",
+          "zqdm": "301718",
+          "zqjc": "通则康威",
+          "bgqzqjc": "N通则康威",
+          "bghzqjc": "C通则康威"
+        },
+        {
+          "bgrq": "2026-10-22",
+          "zqdm": "301569",
+          "zqjc": "联亚药业",
+          "bgqzqjc": "C联亚药业",
+          "bghzqjc": "联亚药业"
+        },
+        {
+          "bgrq": "2026-10-20",
+          "zqdm": "301660",
+          "zqjc": "粤芯半导体-U",
+          "bgqzqjc": "C粤芯半导体-U",
+          "bghzqjc": "粤芯半导体-U"
+        },
+        {
+          "bgrq": "2026-10-16",
+          "zqdm": "301569",
+          "zqjc": "联亚药业",
+          "bgqzqjc": "N联亚药业",
+          "bghzqjc": "C联亚药业"
+        }
+      ],
+      "error": null
+    }
+  ]
+}

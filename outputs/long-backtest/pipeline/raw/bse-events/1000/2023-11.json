@@ -1,0 +1,296 @@
+{
+  "source": "https://www.bse.cn/tradingtipsController/tradingtipsExPage.do",
+  "parameters": {
+    "xxfcbj[]": "2",
+    "label[]": [
+      "0",
+      "2"
+    ],
+    "typecode": "1000",
+    "companycode": "",
+    "publishDate": "",
+    "startTime": "2023-01-01",
+    "endTime": "2023-12-31",
+    "page": "11",
+    "needPublishDate": "true",
+    "isInit": "0",
+    "sortfield": "publish_date",
+    "sorttype": "asc"
+  },
+  "retrievedAt": "2026-12-01T08:21:06.962056+00:00",
+  "data": [
+    [
+      {
+        "content": [
+          {
+            "comments": "每10股，送转0.000000股，派1.000000元",
+            "companycode": "430718",
+            "companyname": "XD合肥高",
+            "productType": "10",
+            "publishdate": "2023-07-07",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派0.425443元",
+            "companycode": "831961",
+            "companyname": "XD创远信",
+            "productType": "10",
+            "publishdate": "2023-07-07",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派3.977386元",
+            "companycode": "834261",
+            "companyname": "XD一诺威",
+            "productType": "10",
+            "publishdate": "2023-07-07",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派2.000000元",
+            "companycode": "835368",
+            "companyname": "XD连城数",
+            "productType": "10",
+            "publishdate": "2023-07-07",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派5.000000元",
+            "companycode": "831641",
+            "companyname": "XD格利尔",
+            "productType": "10",
+            "publishdate": "2023-07-10",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "837592",
+            "companyname": "N永道",
+            "productType": "10",
+            "publishdate": "2023-07-10",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派1.500000元",
+            "companycode": "837821",
+            "companyname": "XD则成电",
+            "productType": "10",
+            "publishdate": "2023-07-10",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派0.580516元",
+            "companycode": "834415",
+            "companyname": "XD恒拓开",
+            "productType": "10",
+            "publishdate": "2023-07-11",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派1.443629元",
+            "companycode": "835207",
+            "companyname": "XD众诚科",
+            "productType": "10",
+            "publishdate": "2023-07-11",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派1.500000元",
+            "companycode": "873169",
+            "companyname": "XD七丰精",
+            "productType": "10",
+            "publishdate": "2023-07-11",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "430047",
+            "companyname": "诺思兰德",
+            "productType": "10",
+            "publishdate": "2023-07-12",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派1.996691元",
+            "companycode": "831832",
+            "companyname": "XD科达自",
+            "productType": "10",
+            "publishdate": "2023-07-12",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "836221",
+            "companyname": "易实精密",
+            "productType": "10",
+            "publishdate": "2023-07-12",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "873576",
+            "companyname": "N天力",
+            "productType": "10",
+            "publishdate": "2023-07-12",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派1.220000元",
+            "companycode": "839792",
+            "companyname": "XD东和新",
+            "productType": "10",
+            "publishdate": "2023-07-13",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派2.938592元",
+            "companycode": "832566",
+            "companyname": "XD梓橦宫",
+            "productType": "10",
+            "publishdate": "2023-07-14",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派1.000000元",
+            "companycode": "839790",
+            "companyname": "XD联迪信",
+            "productType": "10",
+            "publishdate": "2023-07-14",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "430047",
+            "companyname": "诺思兰德",
+            "productType": "10",
+            "publishdate": "2023-07-17",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "833751",
+            "companyname": "N惠同",
+            "productType": "10",
+            "publishdate": "2023-07-17",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派16.000000元",
+            "companycode": "836208",
+            "companyname": "XD青矩技",
+            "productType": "10",
+            "publishdate": "2023-07-17",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          }
+        ],
+        "firstPage": false,
+        "lastPage": false,
+        "number": 11,
+        "numberOfElements": 20,
+        "size": 20,
+        "sort": null,
+        "totalElements": 352,
+        "totalPages": 18
+      }
+    ],
+    [
+      {
+        "typecode": "0101",
+        "num": 77,
+        "typename": "上市/挂牌"
+      },
+      {
+        "typecode": "0200",
+        "num": 54,
+        "typename": "增发上市"
+      },
+      {
+        "typecode": "0400",
+        "num": 187,
+        "typename": "除权除息"
+      },
+      {
+        "typecode": "0600",
+        "num": 7,
+        "typename": "停牌"
+      },
+      {
+        "typecode": "0700",
+        "num": 7,
+        "typename": "复牌"
+      },
+      {
+        "typecode": "1000",
+        "num": 1,
+        "typename": "简称变更"
+      },
+      {
+        "typecode": "9001",
+        "num": 19,
+        "typename": "盘中临停"
+      }
+    ],
+    "2023-01-01",
+    "2023-12-31"
+  ]
+}

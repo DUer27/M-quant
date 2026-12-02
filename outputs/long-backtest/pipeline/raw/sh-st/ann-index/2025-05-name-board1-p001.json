@@ -1,0 +1,251 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2025-05-01",
+    "END_DATE": "2025-05-31",
+    "SECURITY_CODE": "",
+    "TITLE": "简称",
+    "BULLETIN_TYPE": "",
+    "stockType": "1"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T10:00:21.539917+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2025-05-31\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2025-05-01\",\"TITLE\":\"简称\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8455098862374396\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600753\",\"SECURITY_NAME\":\"*ST庚星\",\"SSEDATE\":\"2025-05-31\",\"TITLE\":\"海钦股份关于公司证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-05-31\\/600753_20250531_ZM9D.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8455098862024853\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600743\",\"SECURITY_NAME\":\"华远地产\",\"SSEDATE\":\"2025-05-30\",\"TITLE\":\"关于公司名称完成工商变更登记暨变更证券简称的实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-05-30\\/600743_20250530_CVZV.pdf\"},{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8455098862024853\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600743\",\"SECURITY_NAME\":\"华远地产\",\"SSEDATE\":\"2025-05-30\",\"TITLE\":\"北京华远新航控股股份有限公司公司章程\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-05-30\\/600743_20250530_X448.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8255037771465965\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600753\",\"SECURITY_NAME\":\"*ST庚星\",\"SSEDATE\":\"2025-05-24\",\"TITLE\":\"海钦股份关于拟变更公司证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-05-24\\/600753_20250524_53WZ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8255037770488805\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603501\",\"SECURITY_NAME\":\"韦尔股份\",\"SSEDATE\":\"2025-05-20\",\"TITLE\":\"关于拟变更公司名称、证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-05-20\\/603501_20250520_L0SP.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254915602215052\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600173\",\"SECURITY_NAME\":\"卧龙地产\",\"SSEDATE\":\"2025-05-10\",\"TITLE\":\"卧龙新能源集团股份有限公司证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-05-10\\/600173_20250510_OHWY.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8454854524683178\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600173\",\"SECURITY_NAME\":\"卧龙地产\",\"SSEDATE\":\"2025-05-01\",\"TITLE\":\"卧龙新能源集团股份有限公司关于拟变更公司证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-05-01\\/600173_20250501_9UJZ.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":6},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8455098862374396\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600753\",\"SECURITY_NAME\":\"*ST庚星\",\"SSEDATE\":\"2025-05-31\",\"TITLE\":\"海钦股份关于公司证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-05-31\\/600753_20250531_ZM9D.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8455098862024853\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600743\",\"SECURITY_NAME\":\"华远地产\",\"SSEDATE\":\"2025-05-30\",\"TITLE\":\"关于公司名称完成工商变更登记暨变更证券简称的实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-05-30\\/600743_20250530_CVZV.pdf\"},{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8455098862024853\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"600743\",\"SECURITY_NAME\":\"华远地产\",\"SSEDATE\":\"2025-05-30\",\"TITLE\":\"北京华远新航控股股份有限公司公司章程\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-05-30\\/600743_20250530_X448.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8255037771465965\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600753\",\"SECURITY_NAME\":\"*ST庚星\",\"SSEDATE\":\"2025-05-24\",\"TITLE\":\"海钦股份关于拟变更公司证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-05-24\\/600753_20250524_53WZ.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8255037770488805\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603501\",\"SECURITY_NAME\":\"韦尔股份\",\"SSEDATE\":\"2025-05-20\",\"TITLE\":\"关于拟变更公司名称、证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-05-20\\/603501_20250520_L0SP.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254915602215052\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600173\",\"SECURITY_NAME\":\"卧龙地产\",\"SSEDATE\":\"2025-05-10\",\"TITLE\":\"卧龙新能源集团股份有限公司证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-05-10\\/600173_20250510_OHWY.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8454854524683178\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600173\",\"SECURITY_NAME\":\"卧龙地产\",\"SSEDATE\":\"2025-05-01\",\"TITLE\":\"卧龙新能源集团股份有限公司关于拟变更公司证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-05-01\\/600173_20250501_9UJZ.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"1\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2025-05-31",
+    "SECURITY_CODE": "",
+    "START_DATE": "2025-05-01",
+    "TITLE": "简称",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8455098862374396",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600753",
+            "SECURITY_NAME": "*ST庚星",
+            "SSEDATE": "2025-05-31",
+            "TITLE": "海钦股份关于公司证券简称变更实施公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-05-31/600753_20250531_ZM9D.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8455098862024853",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600743",
+            "SECURITY_NAME": "华远地产",
+            "SSEDATE": "2025-05-30",
+            "TITLE": "关于公司名称完成工商变更登记暨变更证券简称的实施公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-05-30/600743_20250530_CVZV.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8455098862024853",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "600743",
+            "SECURITY_NAME": "华远地产",
+            "SSEDATE": "2025-05-30",
+            "TITLE": "北京华远新航控股股份有限公司公司章程",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-05-30/600743_20250530_X448.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "董事会和监事会",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8255037771465965",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600753",
+            "SECURITY_NAME": "*ST庚星",
+            "SSEDATE": "2025-05-24",
+            "TITLE": "海钦股份关于拟变更公司证券简称的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-05-24/600753_20250524_53WZ.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "董事会和监事会",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8255037770488805",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603501",
+            "SECURITY_NAME": "韦尔股份",
+            "SSEDATE": "2025-05-20",
+            "TITLE": "关于拟变更公司名称、证券简称的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-05-20/603501_20250520_L0SP.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8254915602215052",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600173",
+            "SECURITY_NAME": "卧龙地产",
+            "SSEDATE": "2025-05-10",
+            "TITLE": "卧龙新能源集团股份有限公司证券简称变更实施公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-05-10/600173_20250510_OHWY.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "董事会和监事会",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8454854524683178",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600173",
+            "SECURITY_NAME": "卧龙地产",
+            "SSEDATE": "2025-05-01",
+            "TITLE": "卧龙新能源集团股份有限公司关于拟变更公司证券简称的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-05-01/600173_20250501_9UJZ.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 6
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8455098862374396",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600753",
+          "SECURITY_NAME": "*ST庚星",
+          "SSEDATE": "2025-05-31",
+          "TITLE": "海钦股份关于公司证券简称变更实施公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-05-31/600753_20250531_ZM9D.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8455098862024853",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600743",
+          "SECURITY_NAME": "华远地产",
+          "SSEDATE": "2025-05-30",
+          "TITLE": "关于公司名称完成工商变更登记暨变更证券简称的实施公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-05-30/600743_20250530_CVZV.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8455098862024853",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "600743",
+          "SECURITY_NAME": "华远地产",
+          "SSEDATE": "2025-05-30",
+          "TITLE": "北京华远新航控股股份有限公司公司章程",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-05-30/600743_20250530_X448.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "董事会和监事会",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8255037771465965",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600753",
+          "SECURITY_NAME": "*ST庚星",
+          "SSEDATE": "2025-05-24",
+          "TITLE": "海钦股份关于拟变更公司证券简称的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-05-24/600753_20250524_53WZ.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "董事会和监事会",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8255037770488805",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603501",
+          "SECURITY_NAME": "韦尔股份",
+          "SSEDATE": "2025-05-20",
+          "TITLE": "关于拟变更公司名称、证券简称的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-05-20/603501_20250520_L0SP.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8254915602215052",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600173",
+          "SECURITY_NAME": "卧龙地产",
+          "SSEDATE": "2025-05-10",
+          "TITLE": "卧龙新能源集团股份有限公司证券简称变更实施公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-05-10/600173_20250510_OHWY.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "董事会和监事会",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8454854524683178",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600173",
+          "SECURITY_NAME": "卧龙地产",
+          "SSEDATE": "2025-05-01",
+          "TITLE": "卧龙新能源集团股份有限公司关于拟变更公司证券简称的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-05-01/600173_20250501_9UJZ.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "1"
+  }
+}

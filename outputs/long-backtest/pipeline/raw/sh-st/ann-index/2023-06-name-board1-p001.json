@@ -1,0 +1,283 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2023-06-01",
+    "END_DATE": "2023-06-30",
+    "SECURITY_CODE": "",
+    "TITLE": "简称",
+    "BULLETIN_TYPE": "",
+    "stockType": "1"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T09:57:35.896529+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2023-06-30\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2023-06-01\",\"TITLE\":\"简称\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248990375535655\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600816\",\"SECURITY_NAME\":\"ST安信\",\"SSEDATE\":\"2023-06-29\",\"TITLE\":\"关于变更公司证券简称的实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-29\\/600816_20230629_IF8Z.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248990375297211\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600310\",\"SECURITY_NAME\":\"桂东电力\",\"SSEDATE\":\"2023-06-27\",\"TITLE\":\"广西能源股份有限公司关于变更证券简称的实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-27\\/600310_20230627_9X2R.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248929291049993\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600310\",\"SECURITY_NAME\":\"桂东电力\",\"SSEDATE\":\"2023-06-22\",\"TITLE\":\"广西能源股份有限公司关于拟变更证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-22\\/600310_20230622_Q225.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248868205963308\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600248\",\"SECURITY_NAME\":\"陕西建工\",\"SSEDATE\":\"2023-06-15\",\"TITLE\":\"陕西建工集团股份有限公司公司证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-15\\/600248_20230615_HXG6.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448807127304958\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600248\",\"SECURITY_NAME\":\"陕西建工\",\"SSEDATE\":\"2023-06-08\",\"TITLE\":\"陕西建工集团股份有限公司关于拟变更公司证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-08\\/600248_20230608_Q4RP.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248807121133164\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"601633\",\"SECURITY_NAME\":\"长城汽车\",\"SSEDATE\":\"2023-06-07\",\"TITLE\":\"H股公告-港币柜台英文股份简称变更及推出人民币柜台\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-07\\/601633_20230607_1Y9N.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448746042757869\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600227\",\"SECURITY_NAME\":\"圣济堂\",\"SSEDATE\":\"2023-06-02\",\"TITLE\":\"贵州赤天化股份有限公司证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-02\\/600227_20230602_DYAU.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248746036434726\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600301\",\"SECURITY_NAME\":\"南化股份\",\"SSEDATE\":\"2023-06-01\",\"TITLE\":\"广西华锡有色金属股份有限公司关于变更公司证券简称的实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-01\\/600301_20230601_A622.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":8},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248990375535655\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600816\",\"SECURITY_NAME\":\"ST安信\",\"SSEDATE\":\"2023-06-29\",\"TITLE\":\"关于变更公司证券简称的实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-29\\/600816_20230629_IF8Z.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248990375297211\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600310\",\"SECURITY_NAME\":\"桂东电力\",\"SSEDATE\":\"2023-06-27\",\"TITLE\":\"广西能源股份有限公司关于变更证券简称的实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-27\\/600310_20230627_9X2R.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248929291049993\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600310\",\"SECURITY_NAME\":\"桂东电力\",\"SSEDATE\":\"2023-06-22\",\"TITLE\":\"广西能源股份有限公司关于拟变更证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-22\\/600310_20230622_Q225.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248868205963308\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600248\",\"SECURITY_NAME\":\"陕西建工\",\"SSEDATE\":\"2023-06-15\",\"TITLE\":\"陕西建工集团股份有限公司公司证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-15\\/600248_20230615_HXG6.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448807127304958\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600248\",\"SECURITY_NAME\":\"陕西建工\",\"SSEDATE\":\"2023-06-08\",\"TITLE\":\"陕西建工集团股份有限公司关于拟变更公司证券简称的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-08\\/600248_20230608_Q4RP.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248807121133164\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"601633\",\"SECURITY_NAME\":\"长城汽车\",\"SSEDATE\":\"2023-06-07\",\"TITLE\":\"H股公告-港币柜台英文股份简称变更及推出人民币柜台\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-07\\/601633_20230607_1Y9N.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448746042757869\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600227\",\"SECURITY_NAME\":\"圣济堂\",\"SSEDATE\":\"2023-06-02\",\"TITLE\":\"贵州赤天化股份有限公司证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-02\\/600227_20230602_DYAU.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248746036434726\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600301\",\"SECURITY_NAME\":\"南化股份\",\"SSEDATE\":\"2023-06-01\",\"TITLE\":\"广西华锡有色金属股份有限公司关于变更公司证券简称的实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-01\\/600301_20230601_A622.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"1\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2023-06-30",
+    "SECURITY_CODE": "",
+    "START_DATE": "2023-06-01",
+    "TITLE": "简称",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248990375535655",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600816",
+            "SECURITY_NAME": "ST安信",
+            "SSEDATE": "2023-06-29",
+            "TITLE": "关于变更公司证券简称的实施公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-29/600816_20230629_IF8Z.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248990375297211",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600310",
+            "SECURITY_NAME": "桂东电力",
+            "SSEDATE": "2023-06-27",
+            "TITLE": "广西能源股份有限公司关于变更证券简称的实施公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-27/600310_20230627_9X2R.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "董事会和监事会",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248929291049993",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600310",
+            "SECURITY_NAME": "桂东电力",
+            "SSEDATE": "2023-06-22",
+            "TITLE": "广西能源股份有限公司关于拟变更证券简称的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-22/600310_20230622_Q225.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248868205963308",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600248",
+            "SECURITY_NAME": "陕西建工",
+            "SSEDATE": "2023-06-15",
+            "TITLE": "陕西建工集团股份有限公司公司证券简称变更实施公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-15/600248_20230615_HXG6.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "董事会和监事会",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448807127304958",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600248",
+            "SECURITY_NAME": "陕西建工",
+            "SSEDATE": "2023-06-08",
+            "TITLE": "陕西建工集团股份有限公司关于拟变更公司证券简称的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-08/600248_20230608_Q4RP.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "其他",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248807121133164",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "601633",
+            "SECURITY_NAME": "长城汽车",
+            "SSEDATE": "2023-06-07",
+            "TITLE": "H股公告-港币柜台英文股份简称变更及推出人民币柜台",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-07/601633_20230607_1Y9N.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448746042757869",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600227",
+            "SECURITY_NAME": "圣济堂",
+            "SSEDATE": "2023-06-02",
+            "TITLE": "贵州赤天化股份有限公司证券简称变更实施公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-02/600227_20230602_DYAU.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248746036434726",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600301",
+            "SECURITY_NAME": "南化股份",
+            "SSEDATE": "2023-06-01",
+            "TITLE": "广西华锡有色金属股份有限公司关于变更公司证券简称的实施公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-01/600301_20230601_A622.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 8
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248990375535655",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600816",
+          "SECURITY_NAME": "ST安信",
+          "SSEDATE": "2023-06-29",
+          "TITLE": "关于变更公司证券简称的实施公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-29/600816_20230629_IF8Z.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248990375297211",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600310",
+          "SECURITY_NAME": "桂东电力",
+          "SSEDATE": "2023-06-27",
+          "TITLE": "广西能源股份有限公司关于变更证券简称的实施公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-27/600310_20230627_9X2R.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "董事会和监事会",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248929291049993",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600310",
+          "SECURITY_NAME": "桂东电力",
+          "SSEDATE": "2023-06-22",
+          "TITLE": "广西能源股份有限公司关于拟变更证券简称的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-22/600310_20230622_Q225.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248868205963308",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600248",
+          "SECURITY_NAME": "陕西建工",
+          "SSEDATE": "2023-06-15",
+          "TITLE": "陕西建工集团股份有限公司公司证券简称变更实施公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-15/600248_20230615_HXG6.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "董事会和监事会",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448807127304958",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600248",
+          "SECURITY_NAME": "陕西建工",
+          "SSEDATE": "2023-06-08",
+          "TITLE": "陕西建工集团股份有限公司关于拟变更公司证券简称的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-08/600248_20230608_Q4RP.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "其他",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248807121133164",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "601633",
+          "SECURITY_NAME": "长城汽车",
+          "SSEDATE": "2023-06-07",
+          "TITLE": "H股公告-港币柜台英文股份简称变更及推出人民币柜台",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-07/601633_20230607_1Y9N.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448746042757869",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600227",
+          "SECURITY_NAME": "圣济堂",
+          "SSEDATE": "2023-06-02",
+          "TITLE": "贵州赤天化股份有限公司证券简称变更实施公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-02/600227_20230602_DYAU.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248746036434726",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600301",
+          "SECURITY_NAME": "南化股份",
+          "SSEDATE": "2023-06-01",
+          "TITLE": "广西华锡有色金属股份有限公司关于变更公司证券简称的实施公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-01/600301_20230601_A622.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "1"
+  }
+}

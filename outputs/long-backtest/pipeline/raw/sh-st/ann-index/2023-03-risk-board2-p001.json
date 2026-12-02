@@ -1,0 +1,143 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2023-03-01",
+    "END_DATE": "2023-03-31",
+    "SECURITY_CODE": "",
+    "TITLE": "风险警示",
+    "BULLETIN_TYPE": "",
+    "stockType": "2"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T09:57:13.090457+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2023-03-31\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2023-03-01\",\"TITLE\":\"风险警示\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248196273389752\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688309\",\"SECURITY_NAME\":\"*ST恒誉\",\"SSEDATE\":\"2023-03-30\",\"TITLE\":\"关于申请撤销公司股票退市风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-03-30\\/688309_20230330_QZDA.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448196279461272\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688309\",\"SECURITY_NAME\":\"*ST恒誉\",\"SSEDATE\":\"2023-03-30\",\"TITLE\":\"方正证券承销保荐有限责任公司关于济南恒誉环保科技股份有限公司申请撤销公司股票退市风险警示的核查意见\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-03-30\\/688309_20230330_1G18.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248135188284237\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688272\",\"SECURITY_NAME\":\"富吉瑞\",\"SSEDATE\":\"2023-03-22\",\"TITLE\":\"关于公司股票可能被实施退市风险警示的第一次提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-03-22\\/688272_20230322_N0CH.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":3},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248196273389752\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688309\",\"SECURITY_NAME\":\"*ST恒誉\",\"SSEDATE\":\"2023-03-30\",\"TITLE\":\"关于申请撤销公司股票退市风险警示的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-03-30\\/688309_20230330_QZDA.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"其他\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448196279461272\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688309\",\"SECURITY_NAME\":\"*ST恒誉\",\"SSEDATE\":\"2023-03-30\",\"TITLE\":\"方正证券承销保荐有限责任公司关于济南恒誉环保科技股份有限公司申请撤销公司股票退市风险警示的核查意见\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-03-30\\/688309_20230330_1G18.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248135188284237\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688272\",\"SECURITY_NAME\":\"富吉瑞\",\"SSEDATE\":\"2023-03-22\",\"TITLE\":\"关于公司股票可能被实施退市风险警示的第一次提示性公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-03-22\\/688272_20230322_N0CH.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"2\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2023-03-31",
+    "SECURITY_CODE": "",
+    "START_DATE": "2023-03-01",
+    "TITLE": "风险警示",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248196273389752",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688309",
+            "SECURITY_NAME": "*ST恒誉",
+            "SSEDATE": "2023-03-30",
+            "TITLE": "关于申请撤销公司股票退市风险警示的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-03-30/688309_20230330_QZDA.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "其他",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448196279461272",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688309",
+            "SECURITY_NAME": "*ST恒誉",
+            "SSEDATE": "2023-03-30",
+            "TITLE": "方正证券承销保荐有限责任公司关于济南恒誉环保科技股份有限公司申请撤销公司股票退市风险警示的核查意见",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-03-30/688309_20230330_1G18.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248135188284237",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688272",
+            "SECURITY_NAME": "富吉瑞",
+            "SSEDATE": "2023-03-22",
+            "TITLE": "关于公司股票可能被实施退市风险警示的第一次提示性公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-03-22/688272_20230322_N0CH.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 3
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248196273389752",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688309",
+          "SECURITY_NAME": "*ST恒誉",
+          "SSEDATE": "2023-03-30",
+          "TITLE": "关于申请撤销公司股票退市风险警示的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-03-30/688309_20230330_QZDA.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "其他",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448196279461272",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688309",
+          "SECURITY_NAME": "*ST恒誉",
+          "SSEDATE": "2023-03-30",
+          "TITLE": "方正证券承销保荐有限责任公司关于济南恒誉环保科技股份有限公司申请撤销公司股票退市风险警示的核查意见",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-03-30/688309_20230330_1G18.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248135188284237",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688272",
+          "SECURITY_NAME": "富吉瑞",
+          "SSEDATE": "2023-03-22",
+          "TITLE": "关于公司股票可能被实施退市风险警示的第一次提示性公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-03-22/688272_20230322_N0CH.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "2"
+  }
+}

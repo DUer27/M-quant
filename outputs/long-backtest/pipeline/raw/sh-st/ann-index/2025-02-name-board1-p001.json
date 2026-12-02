@@ -1,0 +1,115 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2025-02-01",
+    "END_DATE": "2025-02-28",
+    "SECURITY_CODE": "",
+    "TITLE": "简称",
+    "BULLETIN_TYPE": "",
+    "stockType": "1"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T09:59:59.934152+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2025-02-28\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2025-02-01\",\"TITLE\":\"简称\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254182583638799\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"601777\",\"SECURITY_NAME\":\"力帆科技\",\"SSEDATE\":\"2025-02-13\",\"TITLE\":\"重庆千里科技股份有限公司关于公司名称变更完成工商变更登记暨证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-02-13\\/601777_20250213_7KA9.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254182583351489\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"601456\",\"SECURITY_NAME\":\"国联证券\",\"SSEDATE\":\"2025-02-11\",\"TITLE\":\"国联民生证券股份有限公司关于公司A股证券简称变更实施的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-02-11\\/601456_20250211_P1CW.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":2},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254182583638799\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"601777\",\"SECURITY_NAME\":\"力帆科技\",\"SSEDATE\":\"2025-02-13\",\"TITLE\":\"重庆千里科技股份有限公司关于公司名称变更完成工商变更登记暨证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-02-13\\/601777_20250213_7KA9.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8254182583351489\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"601456\",\"SECURITY_NAME\":\"国联证券\",\"SSEDATE\":\"2025-02-11\",\"TITLE\":\"国联民生证券股份有限公司关于公司A股证券简称变更实施的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-02-11\\/601456_20250211_P1CW.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"1\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2025-02-28",
+    "SECURITY_CODE": "",
+    "START_DATE": "2025-02-01",
+    "TITLE": "简称",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8254182583638799",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "601777",
+            "SECURITY_NAME": "力帆科技",
+            "SSEDATE": "2025-02-13",
+            "TITLE": "重庆千里科技股份有限公司关于公司名称变更完成工商变更登记暨证券简称变更实施公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-02-13/601777_20250213_7KA9.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8254182583351489",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "601456",
+            "SECURITY_NAME": "国联证券",
+            "SSEDATE": "2025-02-11",
+            "TITLE": "国联民生证券股份有限公司关于公司A股证券简称变更实施的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-02-11/601456_20250211_P1CW.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 2
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8254182583638799",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "601777",
+          "SECURITY_NAME": "力帆科技",
+          "SSEDATE": "2025-02-13",
+          "TITLE": "重庆千里科技股份有限公司关于公司名称变更完成工商变更登记暨证券简称变更实施公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-02-13/601777_20250213_7KA9.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8254182583351489",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "601456",
+          "SECURITY_NAME": "国联证券",
+          "SSEDATE": "2025-02-11",
+          "TITLE": "国联民生证券股份有限公司关于公司A股证券简称变更实施的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-02-11/601456_20250211_P1CW.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "1"
+  }
+}

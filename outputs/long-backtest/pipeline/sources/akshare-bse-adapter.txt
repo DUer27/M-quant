@@ -1,0 +1,100 @@
+@lru_cache()
+def stock_info_bj_name_code() -> pd.DataFrame:
+    """
+    北京证券交易所-股票列表
+    https://www.bse.cn/nq/listedcompany.html
+    :return: 股票列表
+    :rtype: pandas.DataFrame
+    """
+    url = "https://www.bse.cn/nqxxController/nqxxCnzq.do"
+    payload = {
+        "page": "0",
+        "typejb": "T",
+        "xxfcbj[]": "2",
+        "xxzqdm": "",
+        "sortfield": "xxzqdm",
+        "sorttype": "asc",
+    }
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/110.0.0.0 Safari/537.36"
+    }
+    r = requests.post(url, data=payload, headers=headers)
+    data_text = r.text
+    data_json = json.loads(data_text[data_text.find("[") : -1])
+    total_page = data_json[0]["totalPages"]
+    big_df = pd.DataFrame()
+    tqdm = get_tqdm()
+    for page in tqdm(range(total_page), leave=False):
+        payload.update({"page": page})
+        r = requests.post(url, data=payload, headers=headers)
+        data_text = r.text
+        data_json = json.loads(data_text[data_text.find("[") : -1])
+        temp_df = data_json[0]["content"]
+        temp_df = pd.DataFrame(temp_df)
+        big_df = pd.concat([big_df, temp_df], ignore_index=True)
+    big_df.columns = [
+        "上市日期",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "流通股本",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "所属行业",
+        "-",
+        "-",
+        "-",
+        "-",
+        "报告日期",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "地区",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "券商",
+        "总股本",
+        "-",
+        "证券代码",
+        "-",
+        "证券简称",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+    ]
+    big_df = big_df[
+        [
+            "证券代码",
+            "证券简称",
+            "总股本",
+            "流通股本",
+            "上市日期",
+            "所属行业",
+            "地区",
+            "报告日期",
+        ]
+    ]
+    big_df["报告日期"] = pd.to_datetime(big_df["报告日期"], errors="coerce").dt.date
+    big_df["上市日期"] = pd.to_datetime(big_df["上市日期"], errors="coerce").dt.date
+    return big_df

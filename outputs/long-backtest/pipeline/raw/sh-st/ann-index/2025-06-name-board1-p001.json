@@ -1,0 +1,143 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2025-06-01",
+    "END_DATE": "2025-06-30",
+    "SECURITY_CODE": "",
+    "TITLE": "简称",
+    "BULLETIN_TYPE": "",
+    "stockType": "1"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T10:00:28.742455+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2025-06-30\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2025-06-01\",\"TITLE\":\"简称\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8455343201040404\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600691\",\"SECURITY_NAME\":\"阳煤化工\",\"SSEDATE\":\"2025-06-25\",\"TITLE\":\"阳煤化工股份有限公司关于董事会审议变更公司名称和证券简称的公告 \",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-25\\/600691_20250625_0Z3C.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8255282109749404\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603501\",\"SECURITY_NAME\":\"韦尔股份\",\"SSEDATE\":\"2025-06-17\",\"TITLE\":\"公司证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-17\\/603501_20250617_BFWE.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8255159940524725\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600742\",\"SECURITY_NAME\":\"一汽富维\",\"SSEDATE\":\"2025-06-06\",\"TITLE\":\"证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-06\\/600742_20250606_K5YU.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":3},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"董事会和监事会\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8455343201040404\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600691\",\"SECURITY_NAME\":\"阳煤化工\",\"SSEDATE\":\"2025-06-25\",\"TITLE\":\"阳煤化工股份有限公司关于董事会审议变更公司名称和证券简称的公告 \",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-25\\/600691_20250625_0Z3C.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8255282109749404\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"603501\",\"SECURITY_NAME\":\"韦尔股份\",\"SSEDATE\":\"2025-06-17\",\"TITLE\":\"公司证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-17\\/603501_20250617_BFWE.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2025\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8255159940524725\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600742\",\"SECURITY_NAME\":\"一汽富维\",\"SSEDATE\":\"2025-06-06\",\"TITLE\":\"证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2025-06-06\\/600742_20250606_K5YU.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"1\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2025-06-30",
+    "SECURITY_CODE": "",
+    "START_DATE": "2025-06-01",
+    "TITLE": "简称",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "董事会和监事会",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8455343201040404",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600691",
+            "SECURITY_NAME": "阳煤化工",
+            "SSEDATE": "2025-06-25",
+            "TITLE": "阳煤化工股份有限公司关于董事会审议变更公司名称和证券简称的公告 ",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-25/600691_20250625_0Z3C.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8255282109749404",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "603501",
+            "SECURITY_NAME": "韦尔股份",
+            "SSEDATE": "2025-06-17",
+            "TITLE": "公司证券简称变更实施公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-17/603501_20250617_BFWE.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2025",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8255159940524725",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600742",
+            "SECURITY_NAME": "一汽富维",
+            "SSEDATE": "2025-06-06",
+            "TITLE": "证券简称变更实施公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-06/600742_20250606_K5YU.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 3
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "董事会和监事会",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8455343201040404",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600691",
+          "SECURITY_NAME": "阳煤化工",
+          "SSEDATE": "2025-06-25",
+          "TITLE": "阳煤化工股份有限公司关于董事会审议变更公司名称和证券简称的公告 ",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-25/600691_20250625_0Z3C.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8255282109749404",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "603501",
+          "SECURITY_NAME": "韦尔股份",
+          "SSEDATE": "2025-06-17",
+          "TITLE": "公司证券简称变更实施公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-17/603501_20250617_BFWE.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2025",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8255159940524725",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600742",
+          "SECURITY_NAME": "一汽富维",
+          "SSEDATE": "2025-06-06",
+          "TITLE": "证券简称变更实施公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2025-06-06/600742_20250606_K5YU.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "1"
+  }
+}

@@ -36,13 +36,14 @@ export function createCorePriceAdapter({config={},dataAccess}={}){
       visibleAt(universe.availableAt,context.asOf,'历史成分');
       if(context.heldCodes!==undefined&&!Array.isArray(context.heldCodes))throw fail('已有持仓代码必须为数组');
       const members=codesOf(universe.codes),held=context.heldCodes?.length?codesOf(context.heldCodes):[];
+      const memberSet=new Set(members);
       const base={strategyId:CORE_PRICE_ADAPTER.id,adapterVersion:CORE_PRICE_ADAPTER.version,variant:CORE_PRICE_ADAPTER.variant,dataSnapshotId:snapshotId,configHash:prepared.configHash,asOf:context.asOf,executionNotBefore:context.nextSessionOpen,requiresExecutionEngine:true,targetWeights:null,orders:null,fills:null,dailyNav:null};
       if(context.tradingDayIndex%settings.portfolio.rebalanceEveryTradingDays!==0)return {...base,status:'not_due',rankedCandidates:[],rebalanceSignals:null};
       const snapshot=await dataAccess.getFactorsAsOf({strategyId:CORE_PRICE_ADAPTER.id,variant:CORE_PRICE_ADAPTER.variant,asOf:context.asOf,sessionDate:context.sessionDate,universeId:universe.id,codes:members,dataSnapshotId:snapshotId});
       if(!snapshot||snapshot.dataSnapshotId!==snapshotId||snapshot.variant!==CORE_PRICE_ADAPTER.variant||snapshot.sessionDate!==context.sessionDate||snapshot.universeId!==universe.id||typeof snapshot.sourceVersion!=='string'||!snapshot.sourceVersion||!Array.isArray(snapshot.rows))throw fail('因子快照版本、策略口径、历史成分或数据日期不匹配');
       visibleAt(snapshot.asOf,context.asOf,'因子快照');
       const seen=new Set();for(const row of snapshot.rows){
-        if(!members.includes(row.code)||seen.has(row.code))throw fail('因子快照包含股票池外代码或重复代码');seen.add(row.code);
+        if(!memberSet.has(row.code)||seen.has(row.code))throw fail('因子快照包含股票池外代码或重复代码');seen.add(row.code);
         visibleAt(row.dataAsOf,context.asOf,'因子数据');visibleAt(row.availableAt,context.asOf,'因子版本');
         visibleAt(row.availableAt,snapshot.asOf,'因子记录相对快照');
         if(dayAt(timestamp(row.dataAsOf))!==context.sessionDate||timestamp(row.dataAsOf)<close||timestamp(row.availableAt)<timestamp(row.dataAsOf))throw fail('因子日期过期、未覆盖当日收盘或可见时间早于数据时间');

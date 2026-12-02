@@ -1,0 +1,296 @@
+{
+  "source": "https://www.bse.cn/tradingtipsController/tradingtipsExPage.do",
+  "parameters": {
+    "xxfcbj[]": "2",
+    "label[]": [
+      "0",
+      "2"
+    ],
+    "typecode": "0501",
+    "companycode": "",
+    "publishDate": "",
+    "startTime": "2021-01-01",
+    "endTime": "2021-12-31",
+    "page": "4",
+    "needPublishDate": "true",
+    "isInit": "0",
+    "sortfield": "publish_date",
+    "sorttype": "asc"
+  },
+  "retrievedAt": "2026-12-01T08:18:26.915710+00:00",
+  "data": [
+    [
+      {
+        "content": [
+          {
+            "comments": "",
+            "companycode": "833523",
+            "companyname": "N德瑞",
+            "productType": "10",
+            "publishdate": "2021-06-03",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "德瑞锂电变更为N德瑞",
+            "companycode": "833523",
+            "companyname": "N德瑞",
+            "productType": "10",
+            "publishdate": "2021-06-03",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派2.700000元",
+            "companycode": "832735",
+            "companyname": "XD德源药",
+            "productType": "10",
+            "publishdate": "2021-06-04",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N德瑞变更为德瑞锂电",
+            "companycode": "833523",
+            "companyname": "德瑞锂电",
+            "productType": "10",
+            "publishdate": "2021-06-04",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转5.000000股，派2.000000元",
+            "companycode": "832317",
+            "companyname": "DR观典防",
+            "productType": "10",
+            "publishdate": "2021-06-08",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "837212",
+            "companyname": "N智新",
+            "productType": "10",
+            "publishdate": "2021-06-08",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "智新电子变更为N智新",
+            "companycode": "837212",
+            "companyname": "N智新",
+            "productType": "10",
+            "publishdate": "2021-06-08",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派1.000000元",
+            "companycode": "830832",
+            "companyname": "XD齐鲁华",
+            "productType": "10",
+            "publishdate": "2021-06-09",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转2.000000股，派1.000000元",
+            "companycode": "836675",
+            "companyname": "DR秉扬科",
+            "productType": "10",
+            "publishdate": "2021-06-09",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N智新变更为智新电子",
+            "companycode": "837212",
+            "companyname": "智新电子",
+            "productType": "10",
+            "publishdate": "2021-06-09",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派1.500000元",
+            "companycode": "833819",
+            "companyname": "XD颖泰生",
+            "productType": "10",
+            "publishdate": "2021-06-11",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转2.000000股，派1.300000元",
+            "companycode": "832000",
+            "companyname": "DR安徽凤",
+            "productType": "10",
+            "publishdate": "2021-06-17",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派1.000000元",
+            "companycode": "831856",
+            "companyname": "XD浩淼科",
+            "productType": "10",
+            "publishdate": "2021-06-18",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派6.000000元",
+            "companycode": "836239",
+            "companyname": "XD长虹能",
+            "productType": "10",
+            "publishdate": "2021-06-18",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转2.000000股，派0.550000元",
+            "companycode": "832225",
+            "companyname": "DR利通科",
+            "productType": "10",
+            "publishdate": "2021-06-21",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转9.000000股，派2.000000元",
+            "companycode": "836149",
+            "companyname": "DR旭杰科",
+            "productType": "10",
+            "publishdate": "2021-06-22",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派2.700000元",
+            "companycode": "838163",
+            "companyname": "XD方大股",
+            "productType": "10",
+            "publishdate": "2021-06-23",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "831768",
+            "companyname": "N拾比佰",
+            "productType": "10",
+            "publishdate": "2021-06-28",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "拾比佰变更为N拾比佰",
+            "companycode": "831768",
+            "companyname": "N拾比佰",
+            "productType": "10",
+            "publishdate": "2021-06-28",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派0.160000元",
+            "companycode": "834415",
+            "companyname": "XD恒拓开",
+            "productType": "10",
+            "publishdate": "2021-06-28",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          }
+        ],
+        "firstPage": false,
+        "lastPage": false,
+        "number": 4,
+        "numberOfElements": 20,
+        "size": 20,
+        "sort": null,
+        "totalElements": 227,
+        "totalPages": 12
+      }
+    ],
+    [
+      {
+        "typecode": "0101",
+        "num": 11,
+        "typename": "上市/挂牌"
+      },
+      {
+        "typecode": "0200",
+        "num": 37,
+        "typename": "增发上市"
+      },
+      {
+        "typecode": "0400",
+        "num": 61,
+        "typename": "除权除息"
+      },
+      {
+        "typecode": "0600",
+        "num": 5,
+        "typename": "停牌"
+      },
+      {
+        "typecode": "0700",
+        "num": 30,
+        "typename": "复牌"
+      },
+      {
+        "typecode": "1000",
+        "num": 62,
+        "typename": "简称变更"
+      },
+      {
+        "typecode": "9001",
+        "num": 21,
+        "typename": "盘中临停"
+      }
+    ],
+    "2021-01-01",
+    "2021-12-31"
+  ]
+}

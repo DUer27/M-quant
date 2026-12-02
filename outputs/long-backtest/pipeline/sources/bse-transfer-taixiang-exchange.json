@@ -1,0 +1,53 @@
+{
+  "url": "https://www.bse.cn/disclosureInfoController/stockInfoResult.do",
+  "parameters": {
+    "page": "0",
+    "companyCd": "833874",
+    "keyword": "终止上市",
+    "startTime": "2022-01-01",
+    "endTime": "2022-12-31",
+    "xxfcbj[]": "2",
+    "siteId": "6",
+    "isNewThree": "1",
+    "needFields[]": [
+      "companyCd",
+      "xxfcbj",
+      "companyName",
+      "disclosureTitle",
+      "disclosurePostTitle",
+      "destFilePath",
+      "publishDate",
+      "fileExt"
+    ],
+    "disclosureType": "9506"
+  },
+  "status": 200,
+  "text": "null([{\"listInfo\":{\"content\":[{\"companyCd\":\"833874\",\"companyName\":\"泰祥股份\",\"destFilePath\":\"/disclosure/2022/2022-07-15/1657873668_989344.pdf\",\"disclosurePostTitle\":\"\",\"disclosureTitle\":\"关于十堰市泰祥实业股份有限公司股票终止上市的公告\",\"fileExt\":\"pdf\",\"publishDate\":\"2022-07-15\",\"xxfcbj\":\"2\"}],\"firstPage\":true,\"lastPage\":true,\"number\":0,\"numberOfElements\":1,\"size\":20,\"sort\":null,\"totalElements\":1,\"totalPages\":1},\"status\":0}])",
+  "data": [
+    {
+      "listInfo": {
+        "content": [
+          {
+            "companyCd": "833874",
+            "companyName": "泰祥股份",
+            "destFilePath": "/disclosure/2022/2022-07-15/1657873668_989344.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "关于十堰市泰祥实业股份有限公司股票终止上市的公告",
+            "fileExt": "pdf",
+            "publishDate": "2022-07-15",
+            "xxfcbj": "2"
+          }
+        ],
+        "firstPage": true,
+        "lastPage": true,
+        "number": 0,
+        "numberOfElements": 1,
+        "size": 20,
+        "sort": null,
+        "totalElements": 1,
+        "totalPages": 1
+      },
+      "status": 0
+    }
+  ]
+}

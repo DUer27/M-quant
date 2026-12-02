@@ -1,0 +1,22 @@
+{
+  "url": "https://www.bse.cn/tradingtipsController/tradingtipsExPage.do",
+  "parameters": {
+    "xxfcbj[]": "2",
+    "label[]": [
+      "0",
+      "2"
+    ],
+    "companycode": "",
+    "publishDate": "2023-01-03",
+    "startTime": "2023-01-03",
+    "endTime": "2023-01-03",
+    "page": "0",
+    "needPublishDate": "true",
+    "isInit": "0",
+    "sortfield": "publish_date",
+    "sorttype": "asc"
+  },
+  "status": 200,
+  "text": "null([[{\"content\":[],\"firstPage\":true,\"lastPage\":true,\"number\":0,\"numberOfElements\":0,\"size\":20,\"sort\":null,\"totalElements\":0,\"totalPages\":0}], [], '2023-01-03','2023-01-03'])",
+  "error": "Expecting value: line 1 column 144 (char 143)"
+}

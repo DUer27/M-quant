@@ -1,0 +1,83 @@
+{
+  "schema": "long-backtest-readiness.v1",
+  "checkedAt": "2026-12-01T07:21:36.579445+00:00",
+  "state": "blocked",
+  "universe": "all_a",
+  "requestedRange": {
+    "start": "2023-01-01",
+    "end": "2025-12-31"
+  },
+  "targetStocks": 5600,
+  "filesWithRangeData": 5596,
+  "rows": 3866038,
+  "years": {
+    "2023": {
+      "rows": 1258502,
+      "stocks": 5380,
+      "complete": false
+    },
+    "2024": {
+      "rows": 1293651,
+      "stocks": 5432,
+      "complete": false
+    },
+    "2025": {
+      "rows": 1313885,
+      "stocks": 5499,
+      "complete": false
+    }
+  },
+  "calendarSessionsObserved": 727,
+  "stocksWithUnexplainedDateGaps": 864,
+  "blockers": [
+    {
+      "code": "historicalMembership",
+      "message": "需要当时有效的沪深北每日成员，含历史退市与代码沿革；不能用当前名单回灌"
+    },
+    {
+      "code": "delistedCoverage",
+      "message": "需要核对2023—2025期间退市、终止上市和现金/股份退出处理"
+    },
+    {
+      "code": "symbolHistory",
+      "message": "北交所等代码变更需要历史映射和有效日期"
+    },
+    {
+      "code": "corporateActions",
+      "message": "需要三年及跨期登记/派发的分红送转、复权因子与未知事件明细"
+    },
+    {
+      "code": "tradingStatus",
+      "message": "原价CSV没有逐日历史ST及停牌状态，不能凭缺行推断"
+    },
+    {
+      "code": "dailyPriceLimits",
+      "message": "需要当日价格限制或特殊交易阶段证据，含北交所与新股"
+    },
+    {
+      "code": "factorWarmup",
+      "message": "需要2023年前至少126交易日预热及新池完整截面重算，不能复用沪深300分数"
+    },
+    {
+      "code": "benchmark",
+      "message": "需要完整三年及起点前一交易日的沪深300基准"
+    },
+    {
+      "code": "lifecycleDatesMissing",
+      "count": 6,
+      "examples": [
+        "600849",
+        "832317",
+        "833874",
+        "833994",
+        "920305",
+        "920680"
+      ],
+      "message": "证券上市日期缺失"
+    }
+  ],
+  "canRunBacktest": false,
+  "sourceUniverse": "C:\\Users\\20298\\Documents\\GitHub\\M-quant\\outputs\\live-market-data\\history-backfill\\universe.json",
+  "note": "库存统计不运行策略、不产生收益；缺失与停牌分别核验，不静默缩池。",
+  "nextCommand": "python tools/prepare_long_backtest.py --bundle outputs/long-backtest/bundle"
+}

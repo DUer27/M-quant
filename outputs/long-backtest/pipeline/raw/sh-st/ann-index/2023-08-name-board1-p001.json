@@ -1,0 +1,139 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2023-08-01",
+    "END_DATE": "2023-08-31",
+    "SECURITY_CODE": "",
+    "TITLE": "简称",
+    "BULLETIN_TYPE": "",
+    "stockType": "1"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T09:57:50.300007+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2023-08-31\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2023-08-01\",\"TITLE\":\"简称\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8249540139336028\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600372\",\"SECURITY_NAME\":\"中航电子\",\"SSEDATE\":\"2023-08-31\",\"TITLE\":\"中航机载系统股份有限公司公司证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-08-31\\/600372_20230831_CJIH.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449540144510240\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"605068\",\"SECURITY_NAME\":\"明新旭腾\",\"SSEDATE\":\"2023-08-29\",\"TITLE\":\"明新旭腾关于变更英文名称、英文简称并修订《公司章程》的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-08-29\\/605068_20230829_ZRPY.pdf\"},{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449540144510240\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"605068\",\"SECURITY_NAME\":\"明新旭腾\",\"SSEDATE\":\"2023-08-29\",\"TITLE\":\"《明新旭腾新材料股份有限公司章程》（2023.8修订）\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-08-29\\/605068_20230829_X8JM.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":2},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8249540139336028\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"600372\",\"SECURITY_NAME\":\"中航电子\",\"SSEDATE\":\"2023-08-31\",\"TITLE\":\"中航机载系统股份有限公司公司证券简称变更实施公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-08-31\\/600372_20230831_CJIH.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449540144510240\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"605068\",\"SECURITY_NAME\":\"明新旭腾\",\"SSEDATE\":\"2023-08-29\",\"TITLE\":\"明新旭腾关于变更英文名称、英文简称并修订《公司章程》的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-08-29\\/605068_20230829_ZRPY.pdf\"},{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8449540144510240\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"605068\",\"SECURITY_NAME\":\"明新旭腾\",\"SSEDATE\":\"2023-08-29\",\"TITLE\":\"《明新旭腾新材料股份有限公司章程》（2023.8修订）\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-08-29\\/605068_20230829_X8JM.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"1\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2023-08-31",
+    "SECURITY_CODE": "",
+    "START_DATE": "2023-08-01",
+    "TITLE": "简称",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8249540139336028",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "600372",
+            "SECURITY_NAME": "中航电子",
+            "SSEDATE": "2023-08-31",
+            "TITLE": "中航机载系统股份有限公司公司证券简称变更实施公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-08-31/600372_20230831_CJIH.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8449540144510240",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "605068",
+            "SECURITY_NAME": "明新旭腾",
+            "SSEDATE": "2023-08-29",
+            "TITLE": "明新旭腾关于变更英文名称、英文简称并修订《公司章程》的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-08-29/605068_20230829_ZRPY.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8449540144510240",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "605068",
+            "SECURITY_NAME": "明新旭腾",
+            "SSEDATE": "2023-08-29",
+            "TITLE": "《明新旭腾新材料股份有限公司章程》（2023.8修订）",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-08-29/605068_20230829_X8JM.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 2
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8249540139336028",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "600372",
+          "SECURITY_NAME": "中航电子",
+          "SSEDATE": "2023-08-31",
+          "TITLE": "中航机载系统股份有限公司公司证券简称变更实施公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-08-31/600372_20230831_CJIH.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8449540144510240",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "605068",
+          "SECURITY_NAME": "明新旭腾",
+          "SSEDATE": "2023-08-29",
+          "TITLE": "明新旭腾关于变更英文名称、英文简称并修订《公司章程》的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-08-29/605068_20230829_ZRPY.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8449540144510240",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "605068",
+          "SECURITY_NAME": "明新旭腾",
+          "SSEDATE": "2023-08-29",
+          "TITLE": "《明新旭腾新材料股份有限公司章程》（2023.8修订）",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-08-29/605068_20230829_X8JM.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "1"
+  }
+}

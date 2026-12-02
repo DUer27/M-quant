@@ -1,0 +1,301 @@
+{
+  "source": "https://www.bse.cn/tradingtipsController/tradingtipsExPage.do",
+  "parameters": {
+    "xxfcbj[]": "2",
+    "label[]": [
+      "0",
+      "2"
+    ],
+    "typecode": "0600",
+    "companycode": "",
+    "publishDate": "",
+    "startTime": "2022-01-01",
+    "endTime": "2022-12-31",
+    "page": "5",
+    "needPublishDate": "true",
+    "isInit": "0",
+    "sortfield": "publish_date",
+    "sorttype": "asc"
+  },
+  "retrievedAt": "2026-12-01T08:19:19.440439+00:00",
+  "data": [
+    [
+      {
+        "content": [
+          {
+            "comments": "每10股，送转0.000000股，派1.300000元",
+            "companycode": "833346",
+            "companyname": "XD威贸电",
+            "productType": "10",
+            "publishdate": "2022-07-01",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派0.354014元",
+            "companycode": "831370",
+            "companyname": "XD新安洁",
+            "productType": "10",
+            "publishdate": "2022-07-05",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "838670",
+            "companyname": "N恒进",
+            "productType": "10",
+            "publishdate": "2022-07-05",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派0.600000元",
+            "companycode": "839167",
+            "companyname": "XD同享科",
+            "productType": "10",
+            "publishdate": "2022-07-05",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派1.500000元",
+            "companycode": "835368",
+            "companyname": "XD连城数",
+            "productType": "10",
+            "publishdate": "2022-07-06",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "837821",
+            "companyname": "N则成",
+            "productType": "10",
+            "publishdate": "2022-07-06",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派0.494809元",
+            "companycode": "838924",
+            "companyname": "XD广脉科",
+            "productType": "10",
+            "publishdate": "2022-07-06",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转3.000000股，派0.500000元",
+            "companycode": "430090",
+            "companyname": "DR同辉信",
+            "productType": "10",
+            "publishdate": "2022-07-07",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转5.000000股，派2.000000元",
+            "companycode": "870204",
+            "companyname": "DR沪江材",
+            "productType": "10",
+            "publishdate": "2022-07-07",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派0.500000元",
+            "companycode": "836149",
+            "companyname": "XD旭杰科",
+            "productType": "10",
+            "publishdate": "2022-07-11",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "834639",
+            "companyname": "N晨光",
+            "productType": "10",
+            "publishdate": "2022-07-12",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派1.000000元",
+            "companycode": "830832",
+            "companyname": "XD齐鲁华",
+            "productType": "10",
+            "publishdate": "2022-07-13",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "834062",
+            "companyname": "N科润",
+            "productType": "10",
+            "publishdate": "2022-07-13",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "873223",
+            "companyname": "荣亿精密",
+            "productType": "10",
+            "publishdate": "2022-07-14",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "833874",
+            "companyname": "泰祥股份",
+            "productType": "10",
+            "publishdate": "2022-07-18",
+            "typecode": "1101",
+            "typename": "退市/摘牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "839725",
+            "companyname": "N惠丰",
+            "productType": "10",
+            "publishdate": "2022-07-18",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "836871",
+            "companyname": "N派特尔",
+            "productType": "10",
+            "publishdate": "2022-07-22",
+            "typecode": "0101",
+            "typename": "上市/挂牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "833994",
+            "companyname": "翰博高新",
+            "productType": "10",
+            "publishdate": "2022-07-25",
+            "typecode": "1101",
+            "typename": "退市/摘牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "长期停牌",
+            "companycode": "834415",
+            "companyname": "恒拓开源",
+            "productType": "10",
+            "publishdate": "2022-07-25",
+            "typecode": "0600",
+            "typename": "停牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "833943",
+            "companyname": "优机股份",
+            "productType": "10",
+            "publishdate": "2022-07-29",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          }
+        ],
+        "firstPage": false,
+        "lastPage": false,
+        "number": 5,
+        "numberOfElements": 20,
+        "size": 20,
+        "sort": null,
+        "totalElements": 218,
+        "totalPages": 11
+      }
+    ],
+    [
+      {
+        "typecode": "0101",
+        "num": 83,
+        "typename": "上市/挂牌"
+      },
+      {
+        "typecode": "0200",
+        "num": 25,
+        "typename": "增发上市"
+      },
+      {
+        "typecode": "0400",
+        "num": 91,
+        "typename": "除权除息"
+      },
+      {
+        "typecode": "0600",
+        "num": 2,
+        "typename": "停牌"
+      },
+      {
+        "typecode": "0700",
+        "num": 4,
+        "typename": "复牌"
+      },
+      {
+        "typecode": "1000",
+        "num": 3,
+        "typename": "简称变更"
+      },
+      {
+        "typecode": "1101",
+        "num": 3,
+        "typename": "退市/摘牌"
+      },
+      {
+        "typecode": "9001",
+        "num": 7,
+        "typename": "盘中临停"
+      }
+    ],
+    "2022-01-01",
+    "2022-12-31"
+  ]
+}

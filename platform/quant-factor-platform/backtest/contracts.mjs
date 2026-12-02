@@ -70,6 +70,10 @@ export function validateBacktestConfig(input = {}, { asOfDate = shanghaiDate() }
   range(c.account.initialCash, '初始资金', 1, 1e12);
   oneOf(c.account.currency, ['CNY'], '账户币种');
   if (c.account.externalCashFlows !== false) throw fail('第一版不支持回测期间追加或提取资金。');
+  oneOf(c.corporateActions.taxModel, ['fixed_rate_assumption'], '红利税模型');
+  range(c.corporateActions.cashTaxRate, '模拟红利税率', 0, 1);
+  oneOf(c.corporateActions.fractionalSharePolicy, ['block'], '零碎送转股处理');
+  oneOf(c.corporateActions.unknownActionPolicy, ['block'], '未知公司行动处理');
   range(c.portfolio.selectionCount, '选股数量', 1, 6000, true);
   range(c.portfolio.maxHoldings, '最大持仓数量', 1, 6000, true);
   range(c.portfolio.targetExposure, '目标仓位', 0, 1);

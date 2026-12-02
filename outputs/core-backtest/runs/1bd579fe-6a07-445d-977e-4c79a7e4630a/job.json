@@ -1,0 +1,103 @@
+{
+  "runId": "1bd579fe-6a07-445d-977e-4c79a7e4630a",
+  "status": "succeeded",
+  "createdAt": "2026-11-29T10:50:44.298Z",
+  "strategyId": "core_volume_price_trend_v1",
+  "config": {
+    "contractVersion": "1.0.0",
+    "market": "CN_A",
+    "frequency": "1d",
+    "strategy": {
+      "id": "core_volume_price_trend_v1",
+      "version": "v1",
+      "variant": "historical_ohlcv_rank_v1"
+    },
+    "period": {
+      "start": "2026-11-02",
+      "end": "2026-11-13",
+      "endPolicy": "explicit"
+    },
+    "universe": {
+      "id": "csi300",
+      "membership": "point_in_time",
+      "includeDelisted": true,
+      "excludeST": true,
+      "minListedTradingDays": 60
+    },
+    "benchmark": {
+      "id": "000300.XSHG",
+      "returnType": "price"
+    },
+    "account": {
+      "initialCash": 1000000,
+      "currency": "CNY",
+      "externalCashFlows": false
+    },
+    "portfolio": {
+      "selectionCount": 30,
+      "maxHoldings": 30,
+      "targetExposure": 1,
+      "maxSingleWeight": 0.1,
+      "rebalanceEveryTradingDays": 5
+    },
+    "execution": {
+      "signalTime": "after_close",
+      "fillTime": "next_open",
+      "settlement": "T+1",
+      "priceBasis": "unadjusted",
+      "checkSuspension": true,
+      "checkPriceLimits": true,
+      "checkLiquidity": true,
+      "partialFillPolicy": "keep_unfilled",
+      "endPositionPolicy": "mark_to_market"
+    },
+    "costs": {
+      "model": "explicit",
+      "commissionRate": 0.00025,
+      "minimumCommission": 5,
+      "stampDutyMode": "effective_date",
+      "transferFeeMode": "effective_date",
+      "slippageBps": 5,
+      "legacyCostPolicy": "replace_never_add"
+    },
+    "statistics": {
+      "annualizationDays": 252,
+      "standardDeviationDof": 1,
+      "riskFree": {
+        "mode": "constant_annual",
+        "annualRate": 0,
+        "source": "user_assumption"
+      },
+      "excessMethod": "relative_nav",
+      "dailyWinBasis": "positive_strategy_return",
+      "tradeWinBasis": "closed_position_net_pnl"
+    }
+  },
+  "configHash": "0a6c08d1eb99e0a5ac340fc64e5c7fcd66566a661a94459ed501c67b6c7d9804",
+  "snapshotId": "5ab3461985269e02f914cd33bb4abd113d5468214a168cc880ad8467563db813",
+  "codeHashes": {
+    "core-data.mjs": "c4cd2b324fc28ce392a67584b26bcb13b4a12ab22db3de41e85c643493f28fe5",
+    "core-engine.mjs": "ef65b2db87d0b22be457be7f61620fa3d7c23828e37fd46177544fc671ac4a3d",
+    "core-worker.mjs": "d4bfa8b51c76df2063e10e1e5495b0cddcd6d6d5ae75366984a7a920be189428",
+    "core-service.mjs": "aadb415d4ac998426a1146d4b2bfdfc36e4106115bec6c3c2054e59ac7323221",
+    "account-engine.mjs": "43504b7abe920035305a1eb00a482960221575734c212cd18bc168ae0912627b",
+    "metrics.mjs": "40ef804e66751808fbe5663b26fe55a8e25d483f2d82e4ee605e54eafbb6023d",
+    "adapters/core-volume-price.mjs": "73381c2d948294ba88aa7e2ba69ce087721a66e6e0620481979f8a9b0e917a90",
+    "adapters/data-access.mjs": "e856e572bd6b6eb0978c74778f7ce19c470bf1cbc9746f3efe099552a8adad40",
+    "spec.mjs": "d75139560c28a3ef32496c57713b4773b7a641f3bf09121593b0584123b4eccc"
+  },
+  "progress": {
+    "processed": 10,
+    "total": 10
+  },
+  "startedAt": "2026-11-29T10:50:44.301Z",
+  "checks": {
+    "cashLedger": true,
+    "portfolioValuation": true,
+    "realizedAndOpenPnl": true,
+    "nonnegativeCash": true,
+    "quantitySettlement": "T+1",
+    "allSignalsBeforeFills": true
+  },
+  "finishedAt": "2026-11-29T10:50:44.695Z"
+}

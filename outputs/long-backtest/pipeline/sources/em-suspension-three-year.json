@@ -1,0 +1,24 @@
+{
+  "id": "em-suspension-three-year",
+  "source": "https://datacenter-web.eastmoney.com/api/data/v1/get",
+  "parameters": {
+    "reportName": "RPT_CUSTOM_SUSPEND_DATA_INTERFACE",
+    "columns": "ALL",
+    "pageSize": "3",
+    "pageNumber": "1",
+    "sortColumns": "DATETIME,SECURITY_CODE",
+    "sortTypes": "1,1",
+    "source": "WEB",
+    "client": "WEB",
+    "filter": "(MARKET=\"全部\")(DATETIME>='2023-01-01')(DATETIME<='2025-12-31')"
+  },
+  "retrievedAt": "2026-12-01T08:37:26.684559+00:00",
+  "httpStatus": 200,
+  "data": {
+    "version": null,
+    "result": null,
+    "success": false,
+    "message": "参数格式错误：筛选条件填写错误",
+    "code": 9501
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "id": "eastmoney-info-guangdao",
+  "url": "https://push2.eastmoney.com/api/qt/stock/get",
+  "retrievedAt": "2026-12-01T07:44:44.153606+00:00",
+  "error": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+}

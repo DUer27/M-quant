@@ -1,0 +1,17 @@
+{
+  "source": "https://www.bse.cn/index/searchByCate.do",
+  "parameters": {
+    "keyword": "证券代码",
+    "pageSize": "20",
+    "page": "0",
+    "relevancy": "0",
+    "precise": "0",
+    "sortType": "0",
+    "siteId": "6"
+  },
+  "data": [
+    {
+      "msg": "请求参数异常"
+    }
+  ]
+}

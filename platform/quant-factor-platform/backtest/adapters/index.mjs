@@ -28,4 +28,4 @@ export function createProjectStrategyAdapter(id,options){
   const description=describeProjectAdapter(id);
   throw Object.assign(Error(description.family==='financial'?'财报型策略已保留，首版暂不创建财报策略适配器':'该策略具体适配规则尚未实现，不套用其他策略'),{code:'ADAPTER_NOT_IMPLEMENTED',status:409});
 }
-export function describeStrategyAdapterContract(){return {version:'1.0.0',scope:'market_daily_first',methods:['describe','initialize','onBar'],firstAdapter:CORE_PRICE_ADAPTER,dataAccess:DATA_ACCESS_CONTRACT,executionScope:'project_strategy_pool',executionEngineImplemented:false,marketDataProviderConnected:false,canRunBacktest:false};}
+export function describeStrategyAdapterContract(execution={}){return {version:'1.1.0',scope:'market_daily_first',methods:['describe','initialize','onBar'],firstAdapter:CORE_PRICE_ADAPTER,dataAccess:DATA_ACCESS_CONTRACT,executionScope:'project_strategy_pool',executionEngineImplemented:true,marketDataProviderImplemented:true,marketDataProviderConnected:!!execution.canRun,canRunBacktest:!!execution.canRun,availableRange:execution.canRun?execution.availableRange:null};}

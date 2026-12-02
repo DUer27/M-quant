@@ -1,0 +1,244 @@
+{
+  "url": "https://www.bse.cn/disclosureInfoController/companyAnnouncement.do",
+  "parameters": {
+    "siteId": "6",
+    "flag": "0",
+    "disclosureType[]": "5",
+    "page": "0",
+    "isNewThree": "1",
+    "xxfcbj[]": "2",
+    "needFields[]": [
+      "companyCd",
+      "xxfcbj",
+      "companyName",
+      "disclosureTitle",
+      "disclosurePostTitle",
+      "destFilePath",
+      "publishDate",
+      "fileExt"
+    ],
+    "companyCd": "",
+    "keyword": "风险警示",
+    "startTime": "2021-01-01",
+    "endTime": "2025-12-31"
+  },
+  "status": 200,
+  "text": "null([{\"listInfo\":{\"content\":[{\"companyCd\":\"920023\",\"companyName\":\"田野股份\",\"destFilePath\":\"/disclosure/2025/2025-12-31/3e00b9b84fe141d0b76d24aca8ff73c5.pdf\",\"disclosurePostTitle\":\"\",\"disclosureTitle\":\"[临时公告]田野股份:内部控制整改进展暨股票可能被实施退市风险警示的风险提示公告\",\"fileExt\":\"pdf\",\"publishDate\":\"2025-12-31\",\"xxfcbj\":\"2\"},{\"companyCd\":\"920670\",\"companyName\":\"数字人\",\"destFilePath\":\"/disclosure/2025/2025-12-31/84ea924dfc9e4a5488b049667d2714e2.pdf\",\"disclosurePostTitle\":\"\",\"disclosureTitle\":\"[临时公告]数字人:内部控制整改进展暨股票可能被实施退市风险警示的风险提示公告\",\"fileExt\":\"pdf\",\"publishDate\":\"2025-12-31\",\"xxfcbj\":\"2\"},{\"companyCd\":\"920023\",\"companyName\":\"田野股份\",\"destFilePath\":\"/disclosure/2025/2025-11-28/93723b78eb574c50b792a943fef4561b.pdf\",\"disclosurePostTitle\":\"\",\"disclosureTitle\":\"[临时公告]田野股份:内部控制整改进展暨股票可能被实施退市风险警示的风险提示公告\",\"fileExt\":\"pdf\",\"publishDate\":\"2025-11-28\",\"xxfcbj\":\"2\"},{\"companyCd\":\"920670\",\"companyName\":\"数字人\",\"destFilePath\":\"/disclosure/2025/2025-11-28/7586e3a6824849698a431fd0b906b533.pdf\",\"disclosurePostTitle\":\"\",\"disclosureTitle\":\"[临时公告]数字人:内部控制整改进展暨股票可能被实施退市风险警示的风险提示公告\",\"fileExt\":\"pdf\",\"publishDate\":\"2025-11-28\",\"xxfcbj\":\"2\"},{\"companyCd\":\"920670\",\"companyName\":\"数字人\",\"destFilePath\":\"/disclosure/2025/2025-10-31/086a436248d946c4a8e1beb9a13b6fe3.pdf\",\"disclosurePostTitle\":\"\",\"disclosureTitle\":\"[临时公告]数字人:内部控制整改进展暨股票可能被实施退市风险警示的风险提示公告\",\"fileExt\":\"pdf\",\"publishDate\":\"2025-10-31\",\"xxfcbj\":\"2\"},{\"companyCd\":\"920023\",\"companyName\":\"田野股份\",\"destFilePath\":\"/disclosure/2025/2025-10-31/647d0a5eac3145f0b12191078e1d6b80.pdf\",\"disclosurePostTitle\":\"\",\"disclosureTitle\":\"[临时公告]田野股份:内部控制整改进展暨股票可能被实施退市风险警示的风险提示公告\",\"fileExt\":\"pdf\",\"publishDate\":\"2025-10-31\",\"xxfcbj\":\"2\"},{\"companyCd\":\"832023\",\"companyName\":\"田野股份\",\"destFilePath\":\"/disclosure/2025/2025-09-30/b7a64bf609f84d16abccde5e1e60242d.pdf\",\"disclosurePostTitle\":\"\",\"disclosureTitle\":\"[临时公告]田野股份:内部控制整改进展暨股票可能被实施退市风险警示的风险提示公告\",\"fileExt\":\"pdf\",\"publishDate\":\"2025-09-30\",\"xxfcbj\":\"2\"},{\"companyCd\":\"835670\",\"companyName\":\"数字人\",\"destFilePath\":\"/disclosure/2025/2025-09-30/a68e564d1a724e7c8d1bd8086b4afd31.pdf\",\"disclosurePostTitle\":\"\",\"disclosureTitle\":\"[临时公告]数字人:内部控制整改进展暨股票可能被实施退市风险警示的风险提示公告\",\"fileExt\":\"pdf\",\"publishDate\":\"2025-09-30\",\"xxfcbj\":\"2\"},{\"companyCd\":\"832023\",\"companyName\":\"田野股份\",\"destFilePath\":\"/disclosure/2025/2025-08-29/2b2e709f47c74c9a9977d21deb9ac4c3.pdf\",\"disclosurePostTitle\":\"\",\"disclosureTitle\":\"[临时公告]田野股份:内部控制整改进展暨股票可能被实施退市风险警示的风险提示公告\",\"fileExt\":\"pdf\",\"publishDate\":\"2025-08-29\",\"xxfcbj\":\"2\"},{\"companyCd\":\"835670\",\"companyName\":\"数字人\",\"destFilePath\":\"/disclosure/2025/2025-08-29/51bafbc7c80b4fe883171b095146903c.pdf\",\"disclosurePostTitle\":\"\",\"disclosureTitle\":\"[临时公告]数字人:内部控制整改进展暨股票可能被实施退市风险警示的风险提示公告\",\"fileExt\":\"pdf\",\"publishDate\":\"2025-08-29\",\"xxfcbj\":\"2\"},{\"companyCd\":\"832023\",\"companyName\":\"田野股份\",\"destFilePath\":\"/disclosure/2025/2025-07-31/68454b72baf74c59bdcb15e850d409d3.pdf\",\"disclosurePostTitle\":\"\",\"disclosureTitle\":\"[临时公告]田野股份:内部控制整改进展暨股票可能被实施退市风险警示的风险提示公告\",\"fileExt\":\"pdf\",\"publishDate\":\"2025-07-31\",\"xxfcbj\":\"2\"},{\"companyCd\":\"835670\",\"companyName\":\"数字人\",\"destFilePath\":\"/disclosure/2025/2025-07-31/bb0a3f1e4e194b1b803aa9f49d2898b7.pdf\",\"disclosurePostTitle\":\"\",\"disclosureTitle\":\"[临时公告]数字人:内部控制整改进展暨股票可能被实施退市风险警示的风险提示公告\",\"fileExt\":\"pdf\",\"publishDate\":\"2025-07-31\",\"xxfcbj\":\"2\"},{\"companyCd\":\"835670\",\"companyName\":\"数字人\",\"destFilePath\":\"/disclosure/2025/2025-06-30/1eeb5f2e9ca345fdaa3897fac00e1a82.pdf\",\"disclosurePostTitle\":\"\",\"disclosureTitle\":\"[临时公告]数字人:内部控制整改进展暨股票可能被实施退市风险警示的风险提示公告\",\"fileExt\":\"pdf\",\"publishDate\":\"2025-06-30\",\"xxfcbj\":\"2\"},{\"companyCd\":\"832023\",\"companyName\":\"田野股份\",\"destFilePath\":\"/disclosure/2025/2025-06-30/851329f815734560a8967e4c7e6da5b6.pdf\",\"disclosurePostTitle\":\"\",\"disclosureTitle\":\"[临时公告]田野股份:内部控制整改进展暨股票可能被实施退市风险警示的风险提示公告\",\"fileExt\":\"pdf\",\"publishDate\":\"2025-06-30\",\"xxfcbj\":\"2\"},{\"companyCd\":\"839680\",\"companyName\":\"*ST广道\",\"destFilePath\":\"/disclosure/2025/2025-06-13/4cb8c684c10241cca8e3c5fa618989ec.pdf\",\"disclosurePostTitle\":\"\",\"disclosureTitle\":\"[临时公告]*ST广道:关于公司股票被继续实施退市风险警示的公告\",\"fileExt\":\"pdf\",\"publishDate\":\"2025-06-13\",\"xxfcbj\":\"2\"},{\"companyCd\":\"835670\",\"companyName\":\"数字人\",\"destFilePath\":\"/disclosure/2025/2025-05-30/309be3b1854747c89ca445f896fd7b61.pdf\",\"disclosurePostTitle\":\"\",\"disclosureTitle\":\"[临时公告]数字人:内部控制整改进展暨股票可能被实施退市风险警示的风险提示公告\",\"fileExt\":\"pdf\",\"publishDate\":\"2025-05-30\",\"xxfcbj\":\"2\"},{\"companyCd\":\"832023\",\"companyName\":\"田野股份\",\"destFilePath\":\"/disclosure/2025/2025-05-30/ede8b07b71e7412f958cf749232d3e8e.pdf\",\"disclosurePostTitle\":\"\",\"disclosureTitle\":\"[临时公告]田野股份:内部控制整改进展暨股票可能被实施退市风险警示的风险提示公告\",\"fileExt\":\"pdf\",\"publishDate\":\"2025-05-30\",\"xxfcbj\":\"2\"},{\"companyCd\":\"832023\",\"companyName\":\"田野股份\",\"destFilePath\":\"/disclosure/2025/2025-04-29/d49109a06e1746e4a3b91e6d4f9ddb1d.pdf\",\"disclosurePostTitle\":\"\",\"disclosureTitle\":\"[临时公告]田野股份:公司股票可能被实施退市风险警示的风险提示公告\",\"fileExt\":\"pdf\",\"publishDate\":\"2025-04-29\",\"xxfcbj\":\"2\"},{\"companyCd\":\"839680\",\"companyName\":\"广道数字\",\"destFilePath\":\"/disclosure/2025/2025-04-29/a541aced276b466bb9fe7b73e9283e22.pdf\",\"disclosurePostTitle\":\"\",\"disclosureTitle\":\"[临时公告]广道数字:关于公司股票被实施退市风险警示的公告\",\"fileExt\":\"pdf\",\"publishDate\":\"2025-04-29\",\"xxfcbj\":\"2\"},{\"companyCd\":\"835305\",\"companyName\":\"云创数据\",\"destFilePath\":\"/disclosure/2025/2025-04-29/9177c3a7d0bf4c0c861ffb63ae2e7691.pdf\",\"disclosurePostTitle\":\"\",\"disclosureTitle\":\"[临时公告]云创数据:关于公司股票交易被实施退市风险警示的提示性公告\",\"fileExt\":\"pdf\",\"publishDate\":\"2025-04-29\",\"xxfcbj\":\"2\"}],\"firstPage\":true,\"lastPage\":false,\"number\":0,\"numberOfElements\":20,\"size\":20,\"sort\":null,\"totalElements\":25,\"totalPages\":2},\"status\":0}])",
+  "data": [
+    {
+      "listInfo": {
+        "content": [
+          {
+            "companyCd": "920023",
+            "companyName": "田野股份",
+            "destFilePath": "/disclosure/2025/2025-12-31/3e00b9b84fe141d0b76d24aca8ff73c5.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]田野股份:内部控制整改进展暨股票可能被实施退市风险警示的风险提示公告",
+            "fileExt": "pdf",
+            "publishDate": "2025-12-31",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920670",
+            "companyName": "数字人",
+            "destFilePath": "/disclosure/2025/2025-12-31/84ea924dfc9e4a5488b049667d2714e2.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]数字人:内部控制整改进展暨股票可能被实施退市风险警示的风险提示公告",
+            "fileExt": "pdf",
+            "publishDate": "2025-12-31",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920023",
+            "companyName": "田野股份",
+            "destFilePath": "/disclosure/2025/2025-11-28/93723b78eb574c50b792a943fef4561b.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]田野股份:内部控制整改进展暨股票可能被实施退市风险警示的风险提示公告",
+            "fileExt": "pdf",
+            "publishDate": "2025-11-28",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920670",
+            "companyName": "数字人",
+            "destFilePath": "/disclosure/2025/2025-11-28/7586e3a6824849698a431fd0b906b533.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]数字人:内部控制整改进展暨股票可能被实施退市风险警示的风险提示公告",
+            "fileExt": "pdf",
+            "publishDate": "2025-11-28",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920670",
+            "companyName": "数字人",
+            "destFilePath": "/disclosure/2025/2025-10-31/086a436248d946c4a8e1beb9a13b6fe3.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]数字人:内部控制整改进展暨股票可能被实施退市风险警示的风险提示公告",
+            "fileExt": "pdf",
+            "publishDate": "2025-10-31",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "920023",
+            "companyName": "田野股份",
+            "destFilePath": "/disclosure/2025/2025-10-31/647d0a5eac3145f0b12191078e1d6b80.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]田野股份:内部控制整改进展暨股票可能被实施退市风险警示的风险提示公告",
+            "fileExt": "pdf",
+            "publishDate": "2025-10-31",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "832023",
+            "companyName": "田野股份",
+            "destFilePath": "/disclosure/2025/2025-09-30/b7a64bf609f84d16abccde5e1e60242d.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]田野股份:内部控制整改进展暨股票可能被实施退市风险警示的风险提示公告",
+            "fileExt": "pdf",
+            "publishDate": "2025-09-30",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "835670",
+            "companyName": "数字人",
+            "destFilePath": "/disclosure/2025/2025-09-30/a68e564d1a724e7c8d1bd8086b4afd31.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]数字人:内部控制整改进展暨股票可能被实施退市风险警示的风险提示公告",
+            "fileExt": "pdf",
+            "publishDate": "2025-09-30",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "832023",
+            "companyName": "田野股份",
+            "destFilePath": "/disclosure/2025/2025-08-29/2b2e709f47c74c9a9977d21deb9ac4c3.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]田野股份:内部控制整改进展暨股票可能被实施退市风险警示的风险提示公告",
+            "fileExt": "pdf",
+            "publishDate": "2025-08-29",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "835670",
+            "companyName": "数字人",
+            "destFilePath": "/disclosure/2025/2025-08-29/51bafbc7c80b4fe883171b095146903c.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]数字人:内部控制整改进展暨股票可能被实施退市风险警示的风险提示公告",
+            "fileExt": "pdf",
+            "publishDate": "2025-08-29",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "832023",
+            "companyName": "田野股份",
+            "destFilePath": "/disclosure/2025/2025-07-31/68454b72baf74c59bdcb15e850d409d3.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]田野股份:内部控制整改进展暨股票可能被实施退市风险警示的风险提示公告",
+            "fileExt": "pdf",
+            "publishDate": "2025-07-31",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "835670",
+            "companyName": "数字人",
+            "destFilePath": "/disclosure/2025/2025-07-31/bb0a3f1e4e194b1b803aa9f49d2898b7.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]数字人:内部控制整改进展暨股票可能被实施退市风险警示的风险提示公告",
+            "fileExt": "pdf",
+            "publishDate": "2025-07-31",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "835670",
+            "companyName": "数字人",
+            "destFilePath": "/disclosure/2025/2025-06-30/1eeb5f2e9ca345fdaa3897fac00e1a82.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]数字人:内部控制整改进展暨股票可能被实施退市风险警示的风险提示公告",
+            "fileExt": "pdf",
+            "publishDate": "2025-06-30",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "832023",
+            "companyName": "田野股份",
+            "destFilePath": "/disclosure/2025/2025-06-30/851329f815734560a8967e4c7e6da5b6.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]田野股份:内部控制整改进展暨股票可能被实施退市风险警示的风险提示公告",
+            "fileExt": "pdf",
+            "publishDate": "2025-06-30",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "839680",
+            "companyName": "*ST广道",
+            "destFilePath": "/disclosure/2025/2025-06-13/4cb8c684c10241cca8e3c5fa618989ec.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]*ST广道:关于公司股票被继续实施退市风险警示的公告",
+            "fileExt": "pdf",
+            "publishDate": "2025-06-13",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "835670",
+            "companyName": "数字人",
+            "destFilePath": "/disclosure/2025/2025-05-30/309be3b1854747c89ca445f896fd7b61.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]数字人:内部控制整改进展暨股票可能被实施退市风险警示的风险提示公告",
+            "fileExt": "pdf",
+            "publishDate": "2025-05-30",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "832023",
+            "companyName": "田野股份",
+            "destFilePath": "/disclosure/2025/2025-05-30/ede8b07b71e7412f958cf749232d3e8e.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]田野股份:内部控制整改进展暨股票可能被实施退市风险警示的风险提示公告",
+            "fileExt": "pdf",
+            "publishDate": "2025-05-30",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "832023",
+            "companyName": "田野股份",
+            "destFilePath": "/disclosure/2025/2025-04-29/d49109a06e1746e4a3b91e6d4f9ddb1d.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]田野股份:公司股票可能被实施退市风险警示的风险提示公告",
+            "fileExt": "pdf",
+            "publishDate": "2025-04-29",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "839680",
+            "companyName": "广道数字",
+            "destFilePath": "/disclosure/2025/2025-04-29/a541aced276b466bb9fe7b73e9283e22.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]广道数字:关于公司股票被实施退市风险警示的公告",
+            "fileExt": "pdf",
+            "publishDate": "2025-04-29",
+            "xxfcbj": "2"
+          },
+          {
+            "companyCd": "835305",
+            "companyName": "云创数据",
+            "destFilePath": "/disclosure/2025/2025-04-29/9177c3a7d0bf4c0c861ffb63ae2e7691.pdf",
+            "disclosurePostTitle": "",
+            "disclosureTitle": "[临时公告]云创数据:关于公司股票交易被实施退市风险警示的提示性公告",
+            "fileExt": "pdf",
+            "publishDate": "2025-04-29",
+            "xxfcbj": "2"
+          }
+        ],
+        "firstPage": true,
+        "lastPage": false,
+        "number": 0,
+        "numberOfElements": 20,
+        "size": 20,
+        "sort": null,
+        "totalElements": 25,
+        "totalPages": 2
+      },
+      "status": 0
+    }
+  ]
+}

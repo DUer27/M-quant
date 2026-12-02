@@ -1,0 +1,15 @@
+{
+  "state": "completed",
+  "phase": "coverage_audit",
+  "processed": 5596,
+  "total": 5596,
+  "updatedAt": "2026-12-01T09:04:15.294820+00:00",
+  "expectedRows": 3880107,
+  "observedTradingRows": 3871086,
+  "resolvedStatusRows": 2208726,
+  "confirmedSuspendedRows": 6729,
+  "missingTradeStatusRows": 2294,
+  "conflicts": 2,
+  "missingStRows": 1669391,
+  "unexplainedPriceRows": 2292
+}

@@ -1,0 +1,563 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2023-06-01",
+    "END_DATE": "2023-06-30",
+    "SECURITY_CODE": "",
+    "TITLE": "退市整理",
+    "BULLETIN_TYPE": "",
+    "stockType": "2"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T09:57:39.497659+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2023-06-30\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2023-06-01\",\"TITLE\":\"退市整理\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448990382178631\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688086\",\"SECURITY_NAME\":\"退市紫晶\",\"SSEDATE\":\"2023-06-30\",\"TITLE\":\"关于公司股票进入退市整理期交易的第八次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-30\\/688086_20230630_CYWB.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248990376010687\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688555\",\"SECURITY_NAME\":\"退市泽达\",\"SSEDATE\":\"2023-06-30\",\"TITLE\":\"关于公司股票进入退市整理期交易的第八次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-30\\/688555_20230630_LVQ6.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248990375800392\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688086\",\"SECURITY_NAME\":\"退市紫晶\",\"SSEDATE\":\"2023-06-29\",\"TITLE\":\"关于公司股票进入退市整理期交易的第七次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-29\\/688086_20230629_XHT4.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448990381988345\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688555\",\"SECURITY_NAME\":\"退市泽达\",\"SSEDATE\":\"2023-06-29\",\"TITLE\":\"关于公司股票进入退市整理期交易的第七次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-29\\/688555_20230629_Z4TM.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248990375618298\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688086\",\"SECURITY_NAME\":\"退市紫晶\",\"SSEDATE\":\"2023-06-28\",\"TITLE\":\"关于公司股票进入退市整理期交易的第六次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-28\\/688086_20230628_7TP1.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248990375625114\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688555\",\"SECURITY_NAME\":\"退市泽达\",\"SSEDATE\":\"2023-06-28\",\"TITLE\":\"关于公司股票进入退市整理期交易的第六次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-28\\/688555_20230628_XZ7B.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248990375420319\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688086\",\"SECURITY_NAME\":\"退市紫晶\",\"SSEDATE\":\"2023-06-27\",\"TITLE\":\"关于公司股票进入退市整理期交易的第五次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-27\\/688086_20230627_N5IB.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248990375342658\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688555\",\"SECURITY_NAME\":\"退市泽达\",\"SSEDATE\":\"2023-06-27\",\"TITLE\":\"关于公司股票进入退市整理期交易的第五次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-27\\/688555_20230627_ZFBA.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248929291020528\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688086\",\"SECURITY_NAME\":\"退市紫晶\",\"SSEDATE\":\"2023-06-22\",\"TITLE\":\"关于公司股票进入退市整理期交易的第四次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-22\\/688086_20230622_P66R.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248929291010822\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688555\",\"SECURITY_NAME\":\"退市泽达\",\"SSEDATE\":\"2023-06-22\",\"TITLE\":\"关于公司股票进入退市整理期交易的第四次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-22\\/688555_20230622_GF6K.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248929290773052\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688086\",\"SECURITY_NAME\":\"退市紫晶\",\"SSEDATE\":\"2023-06-21\",\"TITLE\":\"关于公司股票进入退市整理期交易的第三次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-21\\/688086_20230621_DBFC.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448929296992526\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688555\",\"SECURITY_NAME\":\"退市泽达\",\"SSEDATE\":\"2023-06-21\",\"TITLE\":\" 关于公司股票进入退市整理期交易的第三次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-21\\/688555_20230621_BQLW.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248868205939655\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688086\",\"SECURITY_NAME\":\"退市紫晶\",\"SSEDATE\":\"2023-06-14\",\"TITLE\":\"关于公司股票进入退市整理期交易的第二次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-14\\/688086_20230614_746M.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248868205907940\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688555\",\"SECURITY_NAME\":\"退市泽达\",\"SSEDATE\":\"2023-06-14\",\"TITLE\":\"关于公司股票进入退市整理期交易的第二次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-14\\/688555_20230614_30PY.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248807121319031\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688086\",\"SECURITY_NAME\":\"*ST紫晶\",\"SSEDATE\":\"2023-06-08\",\"TITLE\":\"关于公司股票进入退市整理期交易的第一次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-08\\/688086_20230608_EQT3.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248807121313087\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688555\",\"SECURITY_NAME\":\"*ST泽达\",\"SSEDATE\":\"2023-06-08\",\"TITLE\":\"关于公司股票进入退市整理期交易的第一次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-08\\/688555_20230608_JYYP.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448746042637664\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688086\",\"SECURITY_NAME\":\"*ST紫晶\",\"SSEDATE\":\"2023-06-01\",\"TITLE\":\"关于公司股票进入退市整理期交易的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-01\\/688086_20230601_8EU4.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248746036487878\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688555\",\"SECURITY_NAME\":\"*ST泽达\",\"SSEDATE\":\"2023-06-01\",\"TITLE\":\"关于公司股票进入退市整理期交易的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-01\\/688555_20230601_3BCG.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":18},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448990382178631\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688086\",\"SECURITY_NAME\":\"退市紫晶\",\"SSEDATE\":\"2023-06-30\",\"TITLE\":\"关于公司股票进入退市整理期交易的第八次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-30\\/688086_20230630_CYWB.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248990376010687\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688555\",\"SECURITY_NAME\":\"退市泽达\",\"SSEDATE\":\"2023-06-30\",\"TITLE\":\"关于公司股票进入退市整理期交易的第八次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-30\\/688555_20230630_LVQ6.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248990375800392\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688086\",\"SECURITY_NAME\":\"退市紫晶\",\"SSEDATE\":\"2023-06-29\",\"TITLE\":\"关于公司股票进入退市整理期交易的第七次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-29\\/688086_20230629_XHT4.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448990381988345\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688555\",\"SECURITY_NAME\":\"退市泽达\",\"SSEDATE\":\"2023-06-29\",\"TITLE\":\"关于公司股票进入退市整理期交易的第七次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-29\\/688555_20230629_Z4TM.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248990375618298\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688086\",\"SECURITY_NAME\":\"退市紫晶\",\"SSEDATE\":\"2023-06-28\",\"TITLE\":\"关于公司股票进入退市整理期交易的第六次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-28\\/688086_20230628_7TP1.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248990375625114\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688555\",\"SECURITY_NAME\":\"退市泽达\",\"SSEDATE\":\"2023-06-28\",\"TITLE\":\"关于公司股票进入退市整理期交易的第六次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-28\\/688555_20230628_XZ7B.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248990375420319\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688086\",\"SECURITY_NAME\":\"退市紫晶\",\"SSEDATE\":\"2023-06-27\",\"TITLE\":\"关于公司股票进入退市整理期交易的第五次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-27\\/688086_20230627_N5IB.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248990375342658\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688555\",\"SECURITY_NAME\":\"退市泽达\",\"SSEDATE\":\"2023-06-27\",\"TITLE\":\"关于公司股票进入退市整理期交易的第五次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-27\\/688555_20230627_ZFBA.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248929291020528\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688086\",\"SECURITY_NAME\":\"退市紫晶\",\"SSEDATE\":\"2023-06-22\",\"TITLE\":\"关于公司股票进入退市整理期交易的第四次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-22\\/688086_20230622_P66R.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248929291010822\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688555\",\"SECURITY_NAME\":\"退市泽达\",\"SSEDATE\":\"2023-06-22\",\"TITLE\":\"关于公司股票进入退市整理期交易的第四次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-22\\/688555_20230622_GF6K.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248929290773052\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688086\",\"SECURITY_NAME\":\"退市紫晶\",\"SSEDATE\":\"2023-06-21\",\"TITLE\":\"关于公司股票进入退市整理期交易的第三次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-21\\/688086_20230621_DBFC.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448929296992526\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688555\",\"SECURITY_NAME\":\"退市泽达\",\"SSEDATE\":\"2023-06-21\",\"TITLE\":\" 关于公司股票进入退市整理期交易的第三次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-21\\/688555_20230621_BQLW.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"风险警示\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248868205939655\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688086\",\"SECURITY_NAME\":\"退市紫晶\",\"SSEDATE\":\"2023-06-14\",\"TITLE\":\"关于公司股票进入退市整理期交易的第二次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-14\\/688086_20230614_746M.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248868205907940\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688555\",\"SECURITY_NAME\":\"退市泽达\",\"SSEDATE\":\"2023-06-14\",\"TITLE\":\"关于公司股票进入退市整理期交易的第二次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-14\\/688555_20230614_30PY.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248807121319031\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688086\",\"SECURITY_NAME\":\"*ST紫晶\",\"SSEDATE\":\"2023-06-08\",\"TITLE\":\"关于公司股票进入退市整理期交易的第一次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-08\\/688086_20230608_EQT3.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248807121313087\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688555\",\"SECURITY_NAME\":\"*ST泽达\",\"SSEDATE\":\"2023-06-08\",\"TITLE\":\"关于公司股票进入退市整理期交易的第一次风险提示公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-08\\/688555_20230608_JYYP.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448746042637664\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688086\",\"SECURITY_NAME\":\"*ST紫晶\",\"SSEDATE\":\"2023-06-01\",\"TITLE\":\"关于公司股票进入退市整理期交易的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-01\\/688086_20230601_8EU4.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"暂停、恢复和终止上市\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248746036487878\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688555\",\"SECURITY_NAME\":\"*ST泽达\",\"SSEDATE\":\"2023-06-01\",\"TITLE\":\"关于公司股票进入退市整理期交易的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-06-01\\/688555_20230601_3BCG.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"2\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2023-06-30",
+    "SECURITY_CODE": "",
+    "START_DATE": "2023-06-01",
+    "TITLE": "退市整理",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448990382178631",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688086",
+            "SECURITY_NAME": "退市紫晶",
+            "SSEDATE": "2023-06-30",
+            "TITLE": "关于公司股票进入退市整理期交易的第八次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-30/688086_20230630_CYWB.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248990376010687",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688555",
+            "SECURITY_NAME": "退市泽达",
+            "SSEDATE": "2023-06-30",
+            "TITLE": "关于公司股票进入退市整理期交易的第八次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-30/688555_20230630_LVQ6.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248990375800392",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688086",
+            "SECURITY_NAME": "退市紫晶",
+            "SSEDATE": "2023-06-29",
+            "TITLE": "关于公司股票进入退市整理期交易的第七次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-29/688086_20230629_XHT4.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448990381988345",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688555",
+            "SECURITY_NAME": "退市泽达",
+            "SSEDATE": "2023-06-29",
+            "TITLE": "关于公司股票进入退市整理期交易的第七次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-29/688555_20230629_Z4TM.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248990375618298",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688086",
+            "SECURITY_NAME": "退市紫晶",
+            "SSEDATE": "2023-06-28",
+            "TITLE": "关于公司股票进入退市整理期交易的第六次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-28/688086_20230628_7TP1.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248990375625114",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688555",
+            "SECURITY_NAME": "退市泽达",
+            "SSEDATE": "2023-06-28",
+            "TITLE": "关于公司股票进入退市整理期交易的第六次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-28/688555_20230628_XZ7B.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248990375420319",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688086",
+            "SECURITY_NAME": "退市紫晶",
+            "SSEDATE": "2023-06-27",
+            "TITLE": "关于公司股票进入退市整理期交易的第五次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-27/688086_20230627_N5IB.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248990375342658",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688555",
+            "SECURITY_NAME": "退市泽达",
+            "SSEDATE": "2023-06-27",
+            "TITLE": "关于公司股票进入退市整理期交易的第五次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-27/688555_20230627_ZFBA.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248929291020528",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688086",
+            "SECURITY_NAME": "退市紫晶",
+            "SSEDATE": "2023-06-22",
+            "TITLE": "关于公司股票进入退市整理期交易的第四次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-22/688086_20230622_P66R.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248929291010822",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688555",
+            "SECURITY_NAME": "退市泽达",
+            "SSEDATE": "2023-06-22",
+            "TITLE": "关于公司股票进入退市整理期交易的第四次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-22/688555_20230622_GF6K.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248929290773052",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688086",
+            "SECURITY_NAME": "退市紫晶",
+            "SSEDATE": "2023-06-21",
+            "TITLE": "关于公司股票进入退市整理期交易的第三次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-21/688086_20230621_DBFC.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448929296992526",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688555",
+            "SECURITY_NAME": "退市泽达",
+            "SSEDATE": "2023-06-21",
+            "TITLE": " 关于公司股票进入退市整理期交易的第三次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-21/688555_20230621_BQLW.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "风险警示",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248868205939655",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688086",
+            "SECURITY_NAME": "退市紫晶",
+            "SSEDATE": "2023-06-14",
+            "TITLE": "关于公司股票进入退市整理期交易的第二次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-14/688086_20230614_746M.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248868205907940",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688555",
+            "SECURITY_NAME": "退市泽达",
+            "SSEDATE": "2023-06-14",
+            "TITLE": "关于公司股票进入退市整理期交易的第二次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-14/688555_20230614_30PY.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248807121319031",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688086",
+            "SECURITY_NAME": "*ST紫晶",
+            "SSEDATE": "2023-06-08",
+            "TITLE": "关于公司股票进入退市整理期交易的第一次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-08/688086_20230608_EQT3.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248807121313087",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688555",
+            "SECURITY_NAME": "*ST泽达",
+            "SSEDATE": "2023-06-08",
+            "TITLE": "关于公司股票进入退市整理期交易的第一次风险提示公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-08/688555_20230608_JYYP.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448746042637664",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688086",
+            "SECURITY_NAME": "*ST紫晶",
+            "SSEDATE": "2023-06-01",
+            "TITLE": "关于公司股票进入退市整理期交易的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-01/688086_20230601_8EU4.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248746036487878",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688555",
+            "SECURITY_NAME": "*ST泽达",
+            "SSEDATE": "2023-06-01",
+            "TITLE": "关于公司股票进入退市整理期交易的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-01/688555_20230601_3BCG.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 18
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448990382178631",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688086",
+          "SECURITY_NAME": "退市紫晶",
+          "SSEDATE": "2023-06-30",
+          "TITLE": "关于公司股票进入退市整理期交易的第八次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-30/688086_20230630_CYWB.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248990376010687",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688555",
+          "SECURITY_NAME": "退市泽达",
+          "SSEDATE": "2023-06-30",
+          "TITLE": "关于公司股票进入退市整理期交易的第八次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-30/688555_20230630_LVQ6.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248990375800392",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688086",
+          "SECURITY_NAME": "退市紫晶",
+          "SSEDATE": "2023-06-29",
+          "TITLE": "关于公司股票进入退市整理期交易的第七次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-29/688086_20230629_XHT4.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448990381988345",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688555",
+          "SECURITY_NAME": "退市泽达",
+          "SSEDATE": "2023-06-29",
+          "TITLE": "关于公司股票进入退市整理期交易的第七次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-29/688555_20230629_Z4TM.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248990375618298",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688086",
+          "SECURITY_NAME": "退市紫晶",
+          "SSEDATE": "2023-06-28",
+          "TITLE": "关于公司股票进入退市整理期交易的第六次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-28/688086_20230628_7TP1.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248990375625114",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688555",
+          "SECURITY_NAME": "退市泽达",
+          "SSEDATE": "2023-06-28",
+          "TITLE": "关于公司股票进入退市整理期交易的第六次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-28/688555_20230628_XZ7B.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248990375420319",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688086",
+          "SECURITY_NAME": "退市紫晶",
+          "SSEDATE": "2023-06-27",
+          "TITLE": "关于公司股票进入退市整理期交易的第五次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-27/688086_20230627_N5IB.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248990375342658",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688555",
+          "SECURITY_NAME": "退市泽达",
+          "SSEDATE": "2023-06-27",
+          "TITLE": "关于公司股票进入退市整理期交易的第五次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-27/688555_20230627_ZFBA.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248929291020528",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688086",
+          "SECURITY_NAME": "退市紫晶",
+          "SSEDATE": "2023-06-22",
+          "TITLE": "关于公司股票进入退市整理期交易的第四次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-22/688086_20230622_P66R.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248929291010822",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688555",
+          "SECURITY_NAME": "退市泽达",
+          "SSEDATE": "2023-06-22",
+          "TITLE": "关于公司股票进入退市整理期交易的第四次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-22/688555_20230622_GF6K.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248929290773052",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688086",
+          "SECURITY_NAME": "退市紫晶",
+          "SSEDATE": "2023-06-21",
+          "TITLE": "关于公司股票进入退市整理期交易的第三次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-21/688086_20230621_DBFC.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448929296992526",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688555",
+          "SECURITY_NAME": "退市泽达",
+          "SSEDATE": "2023-06-21",
+          "TITLE": " 关于公司股票进入退市整理期交易的第三次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-21/688555_20230621_BQLW.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "风险警示",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248868205939655",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688086",
+          "SECURITY_NAME": "退市紫晶",
+          "SSEDATE": "2023-06-14",
+          "TITLE": "关于公司股票进入退市整理期交易的第二次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-14/688086_20230614_746M.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248868205907940",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688555",
+          "SECURITY_NAME": "退市泽达",
+          "SSEDATE": "2023-06-14",
+          "TITLE": "关于公司股票进入退市整理期交易的第二次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-14/688555_20230614_30PY.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248807121319031",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688086",
+          "SECURITY_NAME": "*ST紫晶",
+          "SSEDATE": "2023-06-08",
+          "TITLE": "关于公司股票进入退市整理期交易的第一次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-08/688086_20230608_EQT3.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248807121313087",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688555",
+          "SECURITY_NAME": "*ST泽达",
+          "SSEDATE": "2023-06-08",
+          "TITLE": "关于公司股票进入退市整理期交易的第一次风险提示公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-08/688555_20230608_JYYP.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448746042637664",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688086",
+          "SECURITY_NAME": "*ST紫晶",
+          "SSEDATE": "2023-06-01",
+          "TITLE": "关于公司股票进入退市整理期交易的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-01/688086_20230601_8EU4.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "暂停、恢复和终止上市",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248746036487878",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688555",
+          "SECURITY_NAME": "*ST泽达",
+          "SSEDATE": "2023-06-01",
+          "TITLE": "关于公司股票进入退市整理期交易的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-06-01/688555_20230601_3BCG.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "2"
+  }
+}

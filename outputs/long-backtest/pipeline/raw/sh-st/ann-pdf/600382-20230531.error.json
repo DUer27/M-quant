@@ -1,0 +1,9 @@
+{
+  "source": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2023-05-31/600382_20230531_8GMY.pdf",
+  "parameters": null,
+  "method": "GET",
+  "retrievedAt": "2026-12-01T09:57:22.103952+00:00",
+  "httpStatus": 200,
+  "error": "公开PDF地址未返回PDF，未作为年鉴采用",
+  "sourceDisabled": false
+}

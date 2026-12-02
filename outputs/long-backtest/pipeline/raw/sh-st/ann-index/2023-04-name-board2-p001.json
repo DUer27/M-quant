@@ -1,0 +1,279 @@
+{
+  "source": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+  "parameters": {
+    "isPagination": "true",
+    "pageHelp.pageSize": "100",
+    "pageHelp.pageNo": "1",
+    "pageHelp.cacheSize": "1",
+    "pageHelp.beginPage": "1",
+    "pageHelp.endPage": "1",
+    "START_DATE": "2023-04-01",
+    "END_DATE": "2023-04-30",
+    "SECURITY_CODE": "",
+    "TITLE": "简称",
+    "BULLETIN_TYPE": "",
+    "stockType": "2"
+  },
+  "method": "GET",
+  "retrievedAt": "2026-12-01T09:57:22.693724+00:00",
+  "httpStatus": 200,
+  "text": "{\"BULLETIN_TYPE\":\"\",\"END_DATE\":\"2023-04-30\",\"SECURITY_CODE\":\"\",\"START_DATE\":\"2023-04-01\",\"TITLE\":\"简称\",\"beginDate\":\"\",\"endDate\":\"\",\"isNew\":null,\"isPagination\":\"true\",\"jsonCallBack\":null,\"keyWord\":null,\"pageHelp\":{\"beginPage\":1,\"cacheSize\":1,\"data\":[[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440621155478\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688349\",\"SECURITY_NAME\":\"三一重能\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"三一重能关于变更公司英文名称、英文简称并修订《公司章程》的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/688349_20230429_5EHI.pdf\"},{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440621155478\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"688349\",\"SECURITY_NAME\":\"三一重能\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"三一重能股份有限公司章程（2023年4月）\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/688349_20230429_RJ0H.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440612911149\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688153\",\"SECURITY_NAME\":\"唯捷创芯\",\"SSEDATE\":\"2023-04-27\",\"TITLE\":\"关于首次实现盈利暨取消股票简称标识U的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-27\\/688153_20230427_WTO5.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440612916584\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688578\",\"SECURITY_NAME\":\"艾力斯\",\"SSEDATE\":\"2023-04-27\",\"TITLE\":\"上海艾力斯医药科技股份有限公司关于首次实现盈利暨取消股票简称标识U的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-27\\/688578_20230427_W03R.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440618378800\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688107\",\"SECURITY_NAME\":\"安路科技\",\"SSEDATE\":\"2023-04-25\",\"TITLE\":\"安路科技关于首次实现盈利暨取消股票简称标识U的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-25\\/688107_20230425_2Z3N.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448379533963314\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688207\",\"SECURITY_NAME\":\"格灵深瞳\",\"SSEDATE\":\"2023-04-20\",\"TITLE\":\"格灵深瞳关于首次实现盈利暨取消股票简称标识U的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-20\\/688207_20230420_VV7B.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448379533633123\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688072\",\"SECURITY_NAME\":\"拓荆科技\",\"SSEDATE\":\"2023-04-18\",\"TITLE\":\"关于首次实现盈利暨取消股票简称标识U的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-18\\/688072_20230418_9KK7.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248318442482142\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688126\",\"SECURITY_NAME\":\"沪硅产业\",\"SSEDATE\":\"2023-04-11\",\"TITLE\":\"沪硅产业关于首次实现盈利暨取消股票简称标识U的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-11\\/688126_20230411_37W7.pdf\"}]],\"endDate\":null,\"endPage\":1,\"objectResult\":null,\"pageCount\":1,\"pageNo\":1,\"pageSize\":100,\"pageSizeWithOutLimit\":100,\"searchDate\":null,\"sort\":null,\"startDate\":null,\"total\":7},\"productId\":null,\"reportType\":null,\"reportType2\":null,\"result\":[[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440621155478\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688349\",\"SECURITY_NAME\":\"三一重能\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"三一重能关于变更公司英文名称、英文简称并修订《公司章程》的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/688349_20230429_5EHI.pdf\"},{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440621155478\",\"ORG_FILE_TYPE\":1,\"SECURITY_CODE\":\"688349\",\"SECURITY_NAME\":\"三一重能\",\"SSEDATE\":\"2023-04-29\",\"TITLE\":\"三一重能股份有限公司章程（2023年4月）\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-29\\/688349_20230429_RJ0H.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440612911149\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688153\",\"SECURITY_NAME\":\"唯捷创芯\",\"SSEDATE\":\"2023-04-27\",\"TITLE\":\"关于首次实现盈利暨取消股票简称标识U的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-27\\/688153_20230427_WTO5.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248440612916584\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688578\",\"SECURITY_NAME\":\"艾力斯\",\"SSEDATE\":\"2023-04-27\",\"TITLE\":\"上海艾力斯医药科技股份有限公司关于首次实现盈利暨取消股票简称标识U的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-27\\/688578_20230427_W03R.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448440618378800\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688107\",\"SECURITY_NAME\":\"安路科技\",\"SSEDATE\":\"2023-04-25\",\"TITLE\":\"安路科技关于首次实现盈利暨取消股票简称标识U的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-25\\/688107_20230425_2Z3N.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448379533963314\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688207\",\"SECURITY_NAME\":\"格灵深瞳\",\"SSEDATE\":\"2023-04-20\",\"TITLE\":\"格灵深瞳关于首次实现盈利暨取消股票简称标识U的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-20\\/688207_20230420_VV7B.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8448379533633123\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688072\",\"SECURITY_NAME\":\"拓荆科技\",\"SSEDATE\":\"2023-04-18\",\"TITLE\":\"关于首次实现盈利暨取消股票简称标识U的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-18\\/688072_20230418_9KK7.pdf\"}],[{\"BULLETIN_TYPE_DESC\":\"公司重要基本信息变化\",\"BULLETIN_YEAR\":\"2023\",\"IS_HOLDER_DISCLOSE\":\"0\",\"ORG_BULLETIN_ID\":\"8248318442482142\",\"ORG_FILE_TYPE\":0,\"SECURITY_CODE\":\"688126\",\"SECURITY_NAME\":\"沪硅产业\",\"SSEDATE\":\"2023-04-11\",\"TITLE\":\"沪硅产业关于首次实现盈利暨取消股票简称标识U的公告\",\"URL\":\"\\/disclosure\\/listedinfo\\/announcement\\/c\\/new\\/2023-04-11\\/688126_20230411_37W7.pdf\"}]],\"secCodes\":null,\"securityType\":\"0001\",\"stockType\":\"2\"}",
+  "data": {
+    "BULLETIN_TYPE": "",
+    "END_DATE": "2023-04-30",
+    "SECURITY_CODE": "",
+    "START_DATE": "2023-04-01",
+    "TITLE": "简称",
+    "beginDate": "",
+    "endDate": "",
+    "isNew": null,
+    "isPagination": "true",
+    "jsonCallBack": null,
+    "keyWord": null,
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448440621155478",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688349",
+            "SECURITY_NAME": "三一重能",
+            "SSEDATE": "2023-04-29",
+            "TITLE": "三一重能关于变更公司英文名称、英文简称并修订《公司章程》的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/688349_20230429_5EHI.pdf"
+          },
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448440621155478",
+            "ORG_FILE_TYPE": 1,
+            "SECURITY_CODE": "688349",
+            "SECURITY_NAME": "三一重能",
+            "SSEDATE": "2023-04-29",
+            "TITLE": "三一重能股份有限公司章程（2023年4月）",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/688349_20230429_RJ0H.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440612911149",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688153",
+            "SECURITY_NAME": "唯捷创芯",
+            "SSEDATE": "2023-04-27",
+            "TITLE": "关于首次实现盈利暨取消股票简称标识U的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-27/688153_20230427_WTO5.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248440612916584",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688578",
+            "SECURITY_NAME": "艾力斯",
+            "SSEDATE": "2023-04-27",
+            "TITLE": "上海艾力斯医药科技股份有限公司关于首次实现盈利暨取消股票简称标识U的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-27/688578_20230427_W03R.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448440618378800",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688107",
+            "SECURITY_NAME": "安路科技",
+            "SSEDATE": "2023-04-25",
+            "TITLE": "安路科技关于首次实现盈利暨取消股票简称标识U的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-25/688107_20230425_2Z3N.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448379533963314",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688207",
+            "SECURITY_NAME": "格灵深瞳",
+            "SSEDATE": "2023-04-20",
+            "TITLE": "格灵深瞳关于首次实现盈利暨取消股票简称标识U的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-20/688207_20230420_VV7B.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8448379533633123",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688072",
+            "SECURITY_NAME": "拓荆科技",
+            "SSEDATE": "2023-04-18",
+            "TITLE": "关于首次实现盈利暨取消股票简称标识U的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-18/688072_20230418_9KK7.pdf"
+          }
+        ],
+        [
+          {
+            "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+            "BULLETIN_YEAR": "2023",
+            "IS_HOLDER_DISCLOSE": "0",
+            "ORG_BULLETIN_ID": "8248318442482142",
+            "ORG_FILE_TYPE": 0,
+            "SECURITY_CODE": "688126",
+            "SECURITY_NAME": "沪硅产业",
+            "SSEDATE": "2023-04-11",
+            "TITLE": "沪硅产业关于首次实现盈利暨取消股票简称标识U的公告",
+            "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-11/688126_20230411_37W7.pdf"
+          }
+        ]
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 1,
+      "pageNo": 1,
+      "pageSize": 100,
+      "pageSizeWithOutLimit": 100,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 7
+    },
+    "productId": null,
+    "reportType": null,
+    "reportType2": null,
+    "result": [
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448440621155478",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688349",
+          "SECURITY_NAME": "三一重能",
+          "SSEDATE": "2023-04-29",
+          "TITLE": "三一重能关于变更公司英文名称、英文简称并修订《公司章程》的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/688349_20230429_5EHI.pdf"
+        },
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448440621155478",
+          "ORG_FILE_TYPE": 1,
+          "SECURITY_CODE": "688349",
+          "SECURITY_NAME": "三一重能",
+          "SSEDATE": "2023-04-29",
+          "TITLE": "三一重能股份有限公司章程（2023年4月）",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-29/688349_20230429_RJ0H.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440612911149",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688153",
+          "SECURITY_NAME": "唯捷创芯",
+          "SSEDATE": "2023-04-27",
+          "TITLE": "关于首次实现盈利暨取消股票简称标识U的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-27/688153_20230427_WTO5.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248440612916584",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688578",
+          "SECURITY_NAME": "艾力斯",
+          "SSEDATE": "2023-04-27",
+          "TITLE": "上海艾力斯医药科技股份有限公司关于首次实现盈利暨取消股票简称标识U的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-27/688578_20230427_W03R.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448440618378800",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688107",
+          "SECURITY_NAME": "安路科技",
+          "SSEDATE": "2023-04-25",
+          "TITLE": "安路科技关于首次实现盈利暨取消股票简称标识U的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-25/688107_20230425_2Z3N.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448379533963314",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688207",
+          "SECURITY_NAME": "格灵深瞳",
+          "SSEDATE": "2023-04-20",
+          "TITLE": "格灵深瞳关于首次实现盈利暨取消股票简称标识U的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-20/688207_20230420_VV7B.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8448379533633123",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688072",
+          "SECURITY_NAME": "拓荆科技",
+          "SSEDATE": "2023-04-18",
+          "TITLE": "关于首次实现盈利暨取消股票简称标识U的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-18/688072_20230418_9KK7.pdf"
+        }
+      ],
+      [
+        {
+          "BULLETIN_TYPE_DESC": "公司重要基本信息变化",
+          "BULLETIN_YEAR": "2023",
+          "IS_HOLDER_DISCLOSE": "0",
+          "ORG_BULLETIN_ID": "8248318442482142",
+          "ORG_FILE_TYPE": 0,
+          "SECURITY_CODE": "688126",
+          "SECURITY_NAME": "沪硅产业",
+          "SSEDATE": "2023-04-11",
+          "TITLE": "沪硅产业关于首次实现盈利暨取消股票简称标识U的公告",
+          "URL": "/disclosure/listedinfo/announcement/c/new/2023-04-11/688126_20230411_37W7.pdf"
+        }
+      ]
+    ],
+    "secCodes": null,
+    "securityType": "0001",
+    "stockType": "2"
+  }
+}

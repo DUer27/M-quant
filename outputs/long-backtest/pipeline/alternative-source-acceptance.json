@@ -1,0 +1,85 @@
+{
+  "schema": "annual-alternative-sources-acceptance.v1",
+  "asOf": "2026-12-01",
+  "requestedRange": {
+    "start": "2023-01-01",
+    "end": "2025-12-31"
+  },
+  "targetStocks": 5596,
+  "statusCoverage": {
+    "expectedRows": 3880107,
+    "observedTradingRows": 3871086,
+    "resolvedStatusRows": 2208726,
+    "confirmedSuspendedRows": 6729,
+    "missingTradeStatusRows": 2294,
+    "conflicts": 2,
+    "missingStRows": 1669391,
+    "unexplainedPriceRows": 2292
+  },
+  "byExchange": {
+    "sz": {
+      "expectedRows": 2062301,
+      "observedTradingRows": 2056725,
+      "resolvedStatusRows": 2057216,
+      "confirmedSuspendedRows": 3588,
+      "missingTradeStatusRows": 1990,
+      "conflicts": 2,
+      "missingStRows": 3095,
+      "unexplainedPriceRows": 1988
+    },
+    "sh": {
+      "expectedRows": 1642231,
+      "observedTradingRows": 1638952,
+      "missingStRows": 1642231,
+      "confirmedSuspendedRows": 2975,
+      "missingTradeStatusRows": 304,
+      "unexplainedPriceRows": 304
+    },
+    "bj": {
+      "expectedRows": 175575,
+      "observedTradingRows": 175409,
+      "missingStRows": 24065,
+      "resolvedStatusRows": 151510,
+      "confirmedSuspendedRows": 166
+    }
+  },
+  "sources": {
+    "szseShortNameChanges": 7513,
+    "szseStocksWithHistoricalStIntervals": 2949,
+    "szseCrossCheckRows": 1011629,
+    "szseCrossCheckConflicts": 0,
+    "sseSuspensionRawRecords2021to2025": 2852,
+    "baostockSuccessfulCaches": 1451,
+    "baostockAccess": "disabled_no_retry"
+  },
+  "validation": {
+    "pythonUnitTests": 26,
+    "nodeAnnualAndPipelineTests": 13,
+    "desktop": "passed",
+    "mobile": "passed",
+    "realLocalService": "passed",
+    "realThreeYearBacktest": "not_run"
+  },
+  "identityCorrection": {
+    "oldCode": "300114",
+    "canonicalCode": "302132",
+    "effectiveDate": "2025-02-17",
+    "countBefore": 5597,
+    "countAfter": 5596
+  },
+  "stage1": "identity_checked_symbol_dates_incomplete",
+  "stage2": "partial_alternative_sources_connected",
+  "stages3to5": "not_started",
+  "canRunBacktest": false,
+  "blockers": [
+    "历史代码切换生效日期仍有248组待核验",
+    "历史ST状态仍有未知日期，主要集中于沪市",
+    "停复牌交易状态仍有未知日期",
+    "2条交易状态来源冲突尚未裁定",
+    "公司行动派息日和送转上市日尚有缺口",
+    "每日涨跌停价格及特殊交易阶段证据尚未核齐",
+    "足够的前置预热和全A截面因子重算尚未验收",
+    "完整三年的沪深300基准尚未通过年度准入核验",
+    "冻结快照与2023—2025整段真实验收尚未完成"
+  ]
+}

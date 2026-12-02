@@ -1,0 +1,68 @@
+{
+  "results": [
+    {
+      "id": "szse-short-name-history",
+      "rows": 7513,
+      "columns": [
+        "变更日期",
+        "证券代码",
+        "证券简称",
+        "变更前简称",
+        "变更后简称"
+      ],
+      "sample": [
+        {
+          "变更日期": "2026-11-26",
+          "证券代码": "000820",
+          "证券简称": "ST节能",
+          "变更前简称": "神雾节能",
+          "变更后简称": "ST节能"
+        },
+        {
+          "变更日期": "2026-11-26",
+          "证券代码": "300492",
+          "证券简称": "华图科技",
+          "变更前简称": "华图山鼎",
+          "变更后简称": "华图科技"
+        },
+        {
+          "变更日期": "2026-11-26",
+          "证券代码": "300670",
+          "证券简称": "ST大烨",
+          "变更前简称": "大烨智能",
+          "变更后简称": "ST大烨"
+        }
+      ]
+    },
+    {
+      "id": "em-suspension-20230103",
+      "success": false,
+      "message": "DATETIME排序列不存在",
+      "count": null,
+      "pages": null,
+      "sample": []
+    },
+    {
+      "id": "em-suspension-20250506",
+      "success": false,
+      "message": "DATETIME排序列不存在",
+      "count": null,
+      "pages": null,
+      "sample": []
+    },
+    {
+      "id": "em-suspension-three-year",
+      "success": false,
+      "message": "参数格式错误：筛选条件填写错误",
+      "count": null,
+      "pages": null,
+      "sample": []
+    },
+    {
+      "id": "sse-name-history-page",
+      "error": "404 Client Error: Not Found for url: https://www.sse.com.cn/assortment/stock/list/name/"
+    }
+  ],
+  "complete": false,
+  "note": "探测结果不代表全量历史状态已完整"
+}

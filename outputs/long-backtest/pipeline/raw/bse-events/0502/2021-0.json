@@ -1,0 +1,296 @@
+{
+  "source": "https://www.bse.cn/tradingtipsController/tradingtipsExPage.do",
+  "parameters": {
+    "xxfcbj[]": "2",
+    "label[]": [
+      "0",
+      "2"
+    ],
+    "typecode": "0502",
+    "companycode": "",
+    "publishDate": "",
+    "startTime": "2021-01-01",
+    "endTime": "2021-12-31",
+    "page": "0",
+    "needPublishDate": "true",
+    "isInit": "0",
+    "sortfield": "publish_date",
+    "sorttype": "asc"
+  },
+  "retrievedAt": "2026-12-01T08:18:44.148215+00:00",
+  "data": [
+    [
+      {
+        "content": [
+          {
+            "comments": "",
+            "companycode": "837344",
+            "companyname": "N三元",
+            "productType": "10",
+            "publishdate": "2021-01-08",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "三元基因变更为N三元",
+            "companycode": "837344",
+            "companyname": "N三元",
+            "productType": "10",
+            "publishdate": "2021-01-08",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "833509",
+            "companyname": "N同惠",
+            "productType": "10",
+            "publishdate": "2021-01-11",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "同惠电子变更为N同惠",
+            "companycode": "833509",
+            "companyname": "N同惠",
+            "productType": "10",
+            "publishdate": "2021-01-11",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N三元变更为三元基因",
+            "companycode": "837344",
+            "companyname": "三元基因",
+            "productType": "10",
+            "publishdate": "2021-01-11",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N同惠变更为同惠电子",
+            "companycode": "833509",
+            "companyname": "同惠电子",
+            "productType": "10",
+            "publishdate": "2021-01-12",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "836826",
+            "companyname": "N盖世",
+            "productType": "10",
+            "publishdate": "2021-01-12",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "盖世食品变更为N盖世",
+            "companycode": "836826",
+            "companyname": "N盖世",
+            "productType": "10",
+            "publishdate": "2021-01-12",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "自09时46分07秒起临时停牌，09时56分07秒复牌",
+            "companycode": "836826",
+            "companyname": "N盖世",
+            "productType": "10",
+            "publishdate": "2021-01-12",
+            "typecode": "9001",
+            "typename": "盘中临停",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "835670",
+            "companyname": "数字人",
+            "productType": "10",
+            "publishdate": "2021-01-13",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N盖世变更为盖世食品",
+            "companycode": "836826",
+            "companyname": "盖世食品",
+            "productType": "10",
+            "publishdate": "2021-01-13",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "838275",
+            "companyname": "N驱动力",
+            "productType": "10",
+            "publishdate": "2021-01-25",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "驱动力变更为N驱动力",
+            "companycode": "838275",
+            "companyname": "N驱动力",
+            "productType": "10",
+            "publishdate": "2021-01-25",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派0.670992元",
+            "companycode": "838030",
+            "companyname": "XD德众股",
+            "productType": "10",
+            "publishdate": "2021-01-26",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N驱动力变更为驱动力",
+            "companycode": "838275",
+            "companyname": "驱动力",
+            "productType": "10",
+            "publishdate": "2021-01-26",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "831856",
+            "companyname": "浩淼科技",
+            "productType": "10",
+            "publishdate": "2021-01-29",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "832000",
+            "companyname": "安徽凤凰",
+            "productType": "10",
+            "publishdate": "2021-01-29",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "833427",
+            "companyname": "N华维",
+            "productType": "10",
+            "publishdate": "2021-02-05",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "华维设计变更为N华维",
+            "companycode": "833427",
+            "companyname": "N华维",
+            "productType": "10",
+            "publishdate": "2021-02-05",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N华维变更为华维设计",
+            "companycode": "833427",
+            "companyname": "华维设计",
+            "productType": "10",
+            "publishdate": "2021-02-08",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          }
+        ],
+        "firstPage": true,
+        "lastPage": false,
+        "number": 0,
+        "numberOfElements": 20,
+        "size": 20,
+        "sort": null,
+        "totalElements": 227,
+        "totalPages": 12
+      }
+    ],
+    [
+      {
+        "typecode": "0101",
+        "num": 11,
+        "typename": "上市/挂牌"
+      },
+      {
+        "typecode": "0200",
+        "num": 37,
+        "typename": "增发上市"
+      },
+      {
+        "typecode": "0400",
+        "num": 61,
+        "typename": "除权除息"
+      },
+      {
+        "typecode": "0600",
+        "num": 5,
+        "typename": "停牌"
+      },
+      {
+        "typecode": "0700",
+        "num": 30,
+        "typename": "复牌"
+      },
+      {
+        "typecode": "1000",
+        "num": 62,
+        "typename": "简称变更"
+      },
+      {
+        "typecode": "9001",
+        "num": 21,
+        "typename": "盘中临停"
+      }
+    ],
+    "2021-01-01",
+    "2021-12-31"
+  ]
+}
