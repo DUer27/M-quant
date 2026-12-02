@@ -1,0 +1,6 @@
+.source-guide:not([hidden]){margin-top:10px;padding:12px;border:1px solid var(--line2);border-radius:6px;background:var(--panel2);color:var(--text2);font-size:12px;line-height:1.7}
+.source-guide strong{color:var(--gold)}
+.source-guide p{margin:5px 0 9px}
+.source-guide a{color:var(--blue);margin-left:8px}
+.source-guide button{padding:6px 10px;border:1px solid var(--line2);border-radius:4px;background:var(--panel3);color:var(--text)}
+#paperLoginNotice:not([hidden]){border-color:#725d33;color:var(--gold)}

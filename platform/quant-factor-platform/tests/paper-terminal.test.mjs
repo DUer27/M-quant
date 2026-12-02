@@ -39,7 +39,7 @@ test('refresh and source switches retain account and view; regression is rejecte
 });
 test('saved data refresh reads only local GET endpoint and leaves ledger unchanged',async()=>{
   const t=terminal(),requests=[];t.context.fetch=async(url,opt)=>{requests.push({url,opt});return{ok:true,json:async()=>feed()};};
-  await t.run('refreshSaved()');assert.equal(requests.length,1);assert.equal(requests[0].url,'/paper/api/market?source=tdx-history');assert.equal(requests[0].opt.method,undefined);assert.equal(t.stored.size,0);
+  await t.run('refreshSaved()');assert.equal(requests.length,1);assert.equal(requests[0].url,'/paper/api/market?source=sina');assert.equal(requests[0].opt.method,undefined);assert.equal(t.stored.size,0);
   t.context.fetch=async()=>{throw Error('offline');};await t.run('refreshSaved()');assert.equal(t.run('market.size'),1);assert.match(t.nodes.get('feedStatus').textContent,/上次成功数据/);
 });
 test('HTML and script asset names exist and do not include external dependencies',()=>{

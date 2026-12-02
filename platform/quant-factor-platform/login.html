@@ -67,7 +67,9 @@
         const data = await response.json();
         if (!response.ok) throw new Error(data.error || '登录失败');
         status.className = 'status ok'; status.textContent = '登录成功，正在进入平台…';
-        location.href = '/';
+        const requested=new URLSearchParams(location.search).get('returnTo');
+        const target=new URL(requested||'/',location.origin);
+        location.href=target.origin===location.origin?target.pathname+target.search+target.hash:'/';
       } catch (error) {
         status.className = 'status error'; status.textContent = error.message;
         button.disabled = false; key.focus(); key.select(); await refreshCapacity();

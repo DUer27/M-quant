@@ -32,6 +32,8 @@ import { createPaperMarket } from './paper-market.mjs';
 import { createTdxHistory } from './tdx-history.mjs';
 import { createSourceRefresh } from './source-refresh.mjs';
 import { createPaperReplay } from './paper-replay.mjs';
+import {createIndependentDaily} from './independent-daily.mjs';
+import {paperWriteAllowed} from './paper-request-policy.mjs';
 import { createPaperDesk } from './paper-desk.mjs';
 import { createPaperLiveFeed,quoteWorker } from './paper-live-feed.mjs';
 import { createMarketCenter } from './market-center.mjs';
@@ -90,8 +92,9 @@ const minuteSourceVerification=createMinuteSourceVerification({projectRoot});
 const serviceHealth=createServiceHealth({projectRoot,collector:()=>intradayTrial.health()});
 const candleHistory=createCandleHistory({projectRoot,parseCsv:parseDelimitedCsv});
 const paperMarket = createPaperMarket({projectRoot, parseCsv:parseDelimitedCsv});
+const independentDaily=createIndependentDaily({projectRoot,python:pythonExecutable});
 const sourceRefresh = createSourceRefresh({library:()=>JSON.parse(readFileSync(join(root,'config/stock-library.json'),'utf8').replace(/^\uFEFF/,'')),
-  sourceCatalog,tdx:tdxCollection,tdxHistory,intraday:intradayTrial,daily:marketData,market:paperMarket});
+  sourceCatalog,tdx:tdxCollection,tdxHistory,intraday:intradayTrial,daily:marketData,independentDaily,market:paperMarket});
 const paperReplay = createPaperReplay({projectRoot,market:paperMarket});
 const paperDesk = createPaperDesk({projectRoot});
 const marketCenter = (()=>{try{return createMarketCenter({projectRoot,library:()=>JSON.parse(readFileSync(join(root,'config/stock-library.json'),'utf8').replace(/^\uFEFF/,'')),fetchQuotes:codes=>quoteWorker({projectRoot,python:pythonExecutable,codes})});}catch(error){console.error('Market center unavailable:',error.message);const fail=()=>{throw Error('统一行情中心不可用，原账户与文件保留：'+error.message);};return Object.fromEntries(['status','master','security','upsertMaster','syncLibrary','latest','history','ingest','cachedBatch','start','pause','once','cycle','subscribe'].map(k=>[k,fail]));}})();
@@ -8403,7 +8406,7 @@ async function handleApi(req, res, pathname) {
         const result=sourceRefresh.start(await readJsonBody(req));sendJson(res,result,result.accepted?202:409);return true;
       }
       sendError(res,'请求方式无效',405);return true;
-    }catch(e){sendError(res,e.message,400);return true;}
+    }catch(e){sendJson(res,{error:e.message,code:e.code==='SOURCE_NOT_READY'?e.code:undefined,source:e.source},e.status||400);return true;}
   }
   if (pathname === '/market-data-api/tdx/history/status' || pathname === '/market-data-api/tdx/history/sync') {
     try {
@@ -9551,9 +9554,7 @@ function handlePaperRequest(req, res, pathname) {
   };
   if(Object.hasOwn(paperWrites,pathname)) {
     if(req.method!=='POST'){sendError(res,'仅支持POST',405);return true;}
-    let sameOrigin=true;
-    try{if(req.headers.origin){const origin=new URL(req.headers.origin);sameOrigin=origin.host===req.headers.host&&origin.protocol==='http:';}}catch{sameOrigin=false;}
-    if(!sameOrigin||!['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress)){sendError(res,'只允许本机同站操作模拟账户',403);return true;}
+    if(!paperWriteAllowed(req,{remoteEnabled:process.env.MQUANT_PAPER_REMOTE==='1',publicOrigin:process.env.MQUANT_PUBLIC_ORIGIN||''})){sendError(res,'当前部署未开放此地址的模拟账户操作；服务端可配置 MQUANT_PAPER_REMOTE 与 MQUANT_PUBLIC_ORIGIN。已保存账户保留。',403);return true;}
     readPaperBody(req).then(async body=>{
       try{sendJson(res,await paperWrites[pathname](body));}catch(e){sendError(res,e.message,400);}
     }).catch(e=>sendError(res,e.message,400));return true;
@@ -9566,7 +9567,7 @@ function handlePaperRequest(req, res, pathname) {
     if (req.method !== 'GET') { sendError(res, '行情接口只支持读取', 405); return true; }
     const mode = new URL(req.url, 'http://localhost').searchParams.get('source') || 'tdx';
     try { sendJson(res, paperMarket.get(mode)); }
-    catch (e) { sendError(res, e.message, ['tdx','network','history','tdx-history','sina'].includes(mode) ? 503 : 400); }
+    catch (e) { sendJson(res,{error:e.message,code:e.code==='SOURCE_NOT_READY'?e.code:undefined,source:e.source},e.status||(['tdx','network','history','tdx-history','sina','sina-daily'].includes(mode)?503:400)); }
     return true;
   }
   if (pathname.startsWith('/paper/assets/') || pathname === '/paper/data/market.schema.json') {

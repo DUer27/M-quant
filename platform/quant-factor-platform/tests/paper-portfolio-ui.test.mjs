@@ -17,7 +17,7 @@ async function fixture(fn,{missing=false}={}) {
     try{const value=path==='state'?api.status():path==='begin'?api.begin({...body,start_date:'2026-10-21'}):path==='accounts'?api.accounts():path==='action'?api.action(body):api.restore(body);return{ok:true,json:async()=>value};}
     catch(e){return{ok:false,json:async()=>({error:e.message})};}
   };
-  t.load({meta:{mode:'tdx-history'},defaultSymbol:'000001',symbols:data});t.run('bindReplayUI()');await new Promise(r=>setImmediate(r));
+  t.run("bridge.source='tdx-history'");t.load({meta:{mode:'tdx-history'},defaultSymbol:'000001',symbols:data});t.run('bindReplayUI()');await new Promise(r=>setImmediate(r));
   const create=async()=>{t.run("paperUX.intent='replay';replayUI.portfolioSelection=['000001','600036','600519'];renderReplayControls()");assert.equal(await t.run('beginPortfolioReplay()'),true);};
   try{await fn({...t,api,old,requests,create,original,oldPath});}finally{rmSync(root,{recursive:true,force:true});}
 }

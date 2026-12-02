@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>M-quant · 模拟盘工作台</title>
 <link rel="stylesheet" href="assets/css/main.css" />
+<link rel="stylesheet" href="assets/css/source-guide.css" />
 </head>
 <body>
 <div class="app mode-observe" id="paperApp">
@@ -43,15 +44,17 @@
   <section class="data-bridge" aria-label="模拟盘行情接入">
     <div class="terminal-modebar" role="group" aria-label="工作模式"><button id="modeObserve" type="button" aria-pressed="true">行情观察</button><button id="modeReplay" type="button" aria-pressed="false">历史模拟</button><a class="back-link" href="/paper/continuous/">连续模拟盘 · 虚拟演练</a><span id="modeHint">查看行情与图表，不生成成交。</span></div>
     <div class="bridge-controls"><label for="marketSource">行情来源</label>
-      <select id="marketSource"><option value="tdx-history">通达信历史日线 · 日线股票池</option><option value="tdx">通达信本地行情</option><option value="sina">新浪综合 · 分时与全周期K线</option><option value="replay" hidden disabled>历史模拟回放（固定快照）</option><option value="import" hidden disabled>导入观察数据</option></select>
+      <select id="marketSource"><optgroup label="公网来源 · 无需通达信"><option value="sina">新浪综合 · 行情观察</option><option value="sina-daily">新浪独立历史日线 · 不复权</option></optgroup><optgroup label="通达信 · 需后端本机客户端"><option value="tdx-history">通达信历史日线 · 日线股票池</option><option value="tdx">通达信本地行情</option></optgroup><option value="replay" hidden disabled>历史模拟回放（固定快照）</option><option value="import" hidden disabled>导入观察数据</option></select>
       <span id="paperSourceControls"><button class="btn-ghost primary-action" type="button" data-source-control="fetch" disabled>获取最新数据</button><button id="refreshMarket" class="btn-ghost" type="button" data-source-control="cache">刷新显示</button><span data-source-control="description" hidden></span><span data-source-control="status" role="status"></span></span>
     </div><div id="feedStatus" class="terminal-data-status" role="status">正在连接本地数据…</div>
+    <div id="paperLoginNotice" class="source-guide" role="alert" hidden>登录已失效，账户操作已暂停。<a id="paperLoginLink" href="/login?returnTo=%2Fpaper%2F">重新登录并返回模拟盘</a></div>
+    <div id="paperDataGuide" class="source-guide" role="status" hidden><strong>先准备所选来源的数据</strong><p>首次使用没有行情缓存属于正常状态。请选择来源，再点“获取最新数据”；历史模拟可选新浪独立日线，无需安装通达信。各来源独立保存，失败时不会用其他来源冒充成功。</p><button id="paperPrepareHistory" type="button">选择新浪独立历史日线</button></div>
     <details><summary>数据日期、覆盖与限制</summary><div id="feedDetails"></div></details>
     <div class="ticker" id="ticker" hidden></div>
   </section>
 
   <section class="paper-overview panel" id="paperOverview" aria-label="模拟盘功能与账户概览">
-    <div class="overview-heading"><div><h2>模拟盘工作台</h2><p id="overviewScope">正在读取本机已保存账户；不会生成委托或成交。</p></div><div class="overview-heading-actions"><span class="overview-badge">历史模拟 · 实时成交未开放</span><button id="overviewNewPortfolio" type="button">新建组合账户</button><button id="overviewRefresh" type="button">刷新账户状态</button></div></div>
+    <div class="overview-heading"><div><h2>模拟盘工作台</h2><p id="overviewScope">正在读取当前服务保存的账户；不会生成委托或成交。</p></div><div class="overview-heading-actions"><span class="overview-badge">历史模拟 · 实时成交未开放</span><button id="overviewNewPortfolio" type="button">选择来源并准备组合账户</button><button id="overviewRefresh" type="button">刷新账户状态</button></div></div>
     <div class="overview-grid">
       <article class="overview-card" id="overviewAccountCard"><span>已保存账户</span><strong id="overviewAccount">正在读取</strong><p id="overviewAccountDetail">读取后显示股票和回放日期</p><button id="overviewContinue" type="button" disabled>继续该账户回放</button></article>
       <article class="overview-card" id="overviewOrderCard"><span>委托与成交</span><strong id="overviewOrders">—</strong><p id="overviewOrdersDetail">读取后显示挂单、成交与预留</p><button id="overviewViewOrders" type="button" disabled>查看委托与成交</button></article>
@@ -66,7 +69,7 @@
         <button id="replayBegin" type="button">用所选股票新建回放</button><button id="replayRestore" type="button">继续上次回放</button>
         <button id="replayStep" type="button" disabled>推进下一日并撮合</button><button id="replayLeave" type="button" hidden>返回行情观察</button>
         </div><details id="portfolioSetup"><summary>新建组合账户 · 2—10只股票共用资金</summary>
-          <p>从当前通达信历史股票池选择2—10只，新账户共用100万元模拟资金；原账户与挂单保留在历史账户中，不转移或合并资金。</p>
+          <p id="replaySourceHint">从所选独立历史来源选择2—10只，新账户共用100万元模拟资金；开户后固定该来源及快照。已有账户与挂单保留，切换观察来源不会改写账户。</p>
           <div class="strategy-toolbar"><button id="portfolioDefaults" type="button">选用三只常见股票</button><strong id="portfolioSelectionStatus">尚未选择股票</strong><button id="portfolioBegin" type="button" disabled>新建组合历史账户</button></div>
           <div id="portfolioStockPicker" class="portfolio-stock-picker" role="group" aria-label="选择组合股票"></div>
           <p>组合按已观测日期统一推进；某股缺少当天行情时禁止委托和成交，持仓沿用最近已知收盘估值并标注日期。支持手工委托或外部逐股指令；不自动运行组合策略源码。</p>

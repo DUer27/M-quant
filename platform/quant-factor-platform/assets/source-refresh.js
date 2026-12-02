@@ -1,11 +1,11 @@
 // Both screens use these exact source actions. Cache reads never trigger collection.
-export function mountSourceRefresh({root,select:externalSelect,onData,onCache,onBusy=()=>{},isVisible=()=>true,fetcher=fetch,setTimer=setTimeout,now=()=>Date.now()}={}) {
+export function mountSourceRefresh({root,select:externalSelect,onData,onCache,onBusy=()=>{},onAuthRequired=()=>{},isVisible=()=>true,fetcher=fetch,setTimer=setTimeout,now=()=>Date.now()}={}) {
   if(!root)return;
   const field=name=>root.querySelector(`[data-source-control="${name}"]`),select=externalSelect||field('select');
   const status=field('status'),fetchButton=field('fetch'),cacheButton=field('cache');
   let config=null,busy=false,generation=0,latest=null;
   const request=async(url,options)=>{
-    const r=await fetcher(url,options),v=await r.json();if(!r.ok)throw Error(v.error||v.reason||'请求失败');return v;
+    const r=await fetcher(url,options);if(r.status===401){onAuthRequired();throw Error('登录已失效，请重新登录后重试');}const v=await r.json();if(!r.ok)throw Error(v.error||v.reason||'请求失败');return v;
   };
   const describe=()=>{
     const item=config?.sources.find(s=>s.id===select.value);
@@ -74,7 +74,7 @@ export function mountSourceRefresh({root,select:externalSelect,onData,onCache,on
   async function initialize() {
     try{
       config=await request('/market-data-api/source-options',{cache:'no-store'});
-      if(!externalSelect){select.replaceChildren();for(const source of config.sources){const o=document.createElement('option');o.value=source.id;o.textContent=source.name;select.append(o);}select.value='tdx-history';}
+      if(!externalSelect){select.replaceChildren();const groups=new Map();for(const source of config.sources){const group=source.id.startsWith('tdx')?'通达信 · 需后端本机客户端':'公网来源 · 无需通达信';if(!groups.has(group)){const node=document.createElement('optgroup');node.label=group;groups.set(group,node);select.append(node);}const o=document.createElement('option');o.value=source.id;o.textContent=source.name;groups.get(group).append(o);}select.value=config.sources.some(s=>s.id==='sina')?'sina':config.sources[0]?.id;}
       else for(const source of config.sources){const option=[...select.options].find(o=>o.value===source.id);if(option)option.textContent=source.name;}
       describe();if(!externalSelect&&isVisible())await cache();
     }catch(e){status.textContent='来源列表读取失败：'+e.message;fetchButton.disabled=true;}

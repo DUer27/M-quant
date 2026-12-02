@@ -96,13 +96,16 @@ function start(raw, label) {
 }
 
 // Poll saved results only: does not enable collection, request vendor data or change a ledger.
-const bridge = { source: 'tdx-history', busy: false, generation: 0 };
+const bridge = { source: 'sina', busy: false, generation: 0 };
 function reportFeedError(message) {
+  message=String(message).replace(/^读取失败：/,'').replace(/[。；]+$/,'');
   bootState.error = message;
   refreshIntradayDialog({error:message});
   const el = document.getElementById('feedStatus');
-  el.textContent = '读取失败：' + message + (bootState.started ? '；当前仍显示上次成功数据。' : '；可切换其他来源重试。');
+  el.textContent = '读取失败：' + message + (bootState.started ? '；当前仍显示「'+(CFG?.meta?.source||'上次来源')+'」的上次成功数据，所选来源未加载成功。' : '；可切换其他来源重试。');
   el.classList.add('error');
+  const guide=document.getElementById('paperDataGuide');if(guide)guide.hidden=paperAuth.required;
+  if(!bootState.started)hideLoader();
 }
 function renderDataStatus() {
   const el = document.getElementById('feedStatus');
@@ -135,11 +138,18 @@ async function refreshSaved() {
     const result = await loadFeedFromUrl('/paper/api/market?source=' + encodeURIComponent(source));
     if (generation !== bridge.generation) return;
     if (!result.ok) { reportFeedError(result.errors.join('；')); if (!bootState.started) setLoaderError(result.errors); return; }
-    start(result.data, result.data.meta?.source);
+    if(start(result.data, result.data.meta?.source))document.getElementById('paperDataGuide').hidden=true;
   } finally {
     bridge.busy = false; document.getElementById('refreshMarket').disabled = false;
     if (generation !== bridge.generation && bridge.source !== 'import') refreshSaved();
   }
+}
+
+function selectPaperSource(source) {
+  paperUX.intent='observe';bridge.source=source;bridge.generation++;bootState.error=null;
+  document.getElementById('marketSource').value=source;
+  if(typeof replayUI!=='undefined'){replayUI.active=false;replayUI.error=null;if(bootState.started)loadAcc();}
+  hideLoader();renderReplayControls();return refreshSaved();
 }
 
 /* ---------------- 空壳事件 ---------------- */
@@ -181,24 +191,22 @@ function bindShellEvents() {
 function boot() {
   cacheEls(); loadUI(); bindShellEvents(); updateClock(); setInterval(updateClock, 1000);
   if(typeof bindReplayUI === 'function')bindReplayUI();
-  import('/assets/source-refresh.js').then(({mountSourceRefresh})=>mountSourceRefresh({root:document.getElementById('paperSourceControls'),select:document.getElementById('marketSource'),onCache:()=>refreshSaved(),onBusy:busy=>{paperUX.acquiring=busy;renderReplayControls();},onData:data=>{if(bridge.source!=='replay'&&bridge.source!=='import')return start(data,data.meta.source);return false;}})).catch(e=>{document.querySelector('[data-source-control="status"]').textContent='取数控件载入失败：'+e.message;});
+  import('/assets/source-refresh.js').then(({mountSourceRefresh})=>mountSourceRefresh({root:document.getElementById('paperSourceControls'),select:document.getElementById('marketSource'),onAuthRequired:()=>{try{paperAuthResponse({status:401});}finally{renderReplayControls();}},onCache:()=>refreshSaved(),onBusy:busy=>{paperUX.acquiring=busy;renderReplayControls();},onData:data=>{if(bridge.source!=='replay'&&bridge.source!=='import'){const ok=start(data,data.meta.source);if(ok)document.getElementById('paperDataGuide').hidden=true;return ok;}return false;}})).catch(e=>{document.querySelector('[data-source-control="status"]').textContent='取数控件载入失败：'+e.message;});
+  document.getElementById('paperPrepareHistory').addEventListener('click',()=>selectPaperSource('sina-daily'));
   document.getElementById('ldClose').addEventListener('click', hideLoader);
   document.getElementById('marketSource').addEventListener('change', e => {
-    paperUX.intent='observe';
-    bridge.source = e.target.value; bridge.generation++; bootState.error = null;
-    if(typeof replayUI !== 'undefined') { replayUI.active=false; replayUI.error=null; if(bootState.started)loadAcc(); els.liveTag.textContent='行情观察 · 实时撮合未开放'; }
-    if(bridge.source==='replay'){if(typeof restoreReplay === 'function')restoreReplay();return;}
-    if (bridge.source === 'import') { showLoader('请选择观察数据包'); return; }
-    hideLoader(); refreshSaved();
+    if(e.target.value==='replay'){restoreReplay();return;}
+    if(e.target.value==='import'){bridge.source='import';showLoader('请选择观察数据包');return;}
+    selectPaperSource(e.target.value);
   });
   if (window.SIMUTRADE_DATA && typeof window.SIMUTRADE_DATA === 'object') {
     bridge.source = 'import'; document.getElementById('marketSource').value = 'import'; start(window.SIMUTRADE_DATA, '导入观察数据');
   } else {
     const rawSource = new URLSearchParams(location.search).get('source');
     const requested = ['network','history'].includes(rawSource) ? 'sina' : rawSource;
-    bridge.source = ['tdx-history','tdx','sina'].includes(requested) ? requested : 'tdx-history';
+    bridge.source = ['tdx-history','tdx','sina','sina-daily'].includes(requested) ? requested : 'sina';
     document.getElementById('marketSource').value = bridge.source;
-    showLoader('正在读取M-quant已保存行情…'); refreshSaved();
+    hideLoader();document.getElementById('feedStatus').textContent='正在核对所选来源的已保存行情…';refreshSaved();
   }
   setInterval(() => { if (!document.hidden) refreshSaved(); }, 30000);
 }
