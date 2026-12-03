@@ -3,16 +3,27 @@ export function createQuantEngineerPoolApi({ database, sendJson, readJsonBody })
     if (req.method === 'GET' && pathname === '/quant-engineer-api/strategy-pool-contract') {
       sendJson(res, {
         version: 'quant-engineer-product-pool.v1',
-        publish: { method: 'POST', path: '/quant-engineer-api/strategy-products/{productId}/publish', body: { confirmed: true } },
-        inputKind: 'assembled_strategy',
+        publish: { method: 'POST', path: '/quant-engineer-api/strategies/{strategyId}/publish', body: { confirmed: true } },
+        inputKind: 'engineer_strategy_or_assembled_strategy',
         lists: ['/strategy-api/definitions', '/strategy-backtest-api/strategies', '/strategy-backtest-api/database'],
         idempotent: true,
-        note: '工程师先组合因子与骨架，生成并保存策略成品；确认后才发布成品。骨架与单独因子没有入池接口。',
+        note: '工程师生成并保存策略后可直接确认入池；组合成品仍支持单独确认发布。',
       });
       return true;
     }
     if (req.method === 'GET' && pathname === '/quant-engineer-api/strategy-products') {
       sendJson(res, database.listStrategyProducts());
+      return true;
+    }
+    const direct = pathname.match(/^\/quant-engineer-api\/strategies\/([^/]+)\/publish$/);
+    if (direct && req.method === 'POST') {
+      try {
+        if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) { sendJson(res, { error: '只允许从本平台确认策略入池' }, 403); return true; }
+        const body = await readJsonBody(req);
+        if (!body || body.confirmed !== true || Object.keys(body).some(key => key !== 'confirmed')) { sendJson(res, { error: '仅接受 { confirmed: true }' }, 400); return true; }
+        const result = database.publishStrategyDraft(decodeURIComponent(direct[1]));
+        sendJson(res, result, result.created ? 201 : 200);
+      } catch (error) { sendJson(res, { error: error.message || '策略入池失败' }, error.status || 500); }
       return true;
     }
     const match = pathname.match(/^\/quant-engineer-api\/strategy-products\/([^/]+)(\/publish)?$/);
