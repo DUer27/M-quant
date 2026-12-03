@@ -123,12 +123,24 @@ class FrozenModelIntegrationTests(unittest.TestCase):
                            {'id':'volatility','enabled':True,'lookback':10,'direction':-1}],
                 'portfolio':{'topN':5,'maxWeight':.3}}
 
+    def test_fit_and_risk_fit_reject_explicit_invalid_input_even_with_valid_legacy_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _, imported, _ = self.make_market(root)
+            for method in ('characteristic_fmb', 'risk_premium_fmb'):
+                for market_data in ({}, None):
+                    request = {'projectRoot':str(root), 'marketData':market_data, 'factorReturns':imported,
+                               'config':{**self.config(), 'method':method}}
+                    with self.subTest(method=method, market_data=market_data), self.assertRaisesRegex(ValueError, '快照'):
+                        fit_model(request)
+
     def test_frozen_holdout_and_attribution_are_consistent(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             self.make_market(root)
             result=fit_model({'projectRoot':str(root),'config':self.config()})
             self.assertEqual(result['status'],'ok')
+            self.assertTrue(any('混合AkShare和腾讯补采' in note for note in result['warnings']))
             self.assertTrue(result['diagnostics']['noLookAhead'])
             self.assertLess(result['data']['trainLabelEnd'],result['data']['holdoutStart'])
             self.assertTrue(result['backtest']['outOfSample'])
@@ -165,6 +177,10 @@ class FrozenModelIntegrationTests(unittest.TestCase):
             for row in result['predictions']:
                 self.assertAlmostEqual(row['expectedReturn'],row['expectedExcessReturn']+row['riskFreeForecast'],13)
             self.assertLess(result['attribution']['maxAbsoluteReconciliationError'],1e-12)
+
+    def test_explicit_invalid_market_data_fails_even_if_factor_returns_are_missing(self):
+        with self.assertRaisesRegex(ValueError, '快照'):
+            fit_model({'projectRoot':'.','config':{'method':'risk_premium_fmb'}, 'marketData':None})
 
     def test_risk_missing_rf_is_explicitly_blocked(self):
         result=fit_model({'projectRoot':'.','config':{'method':'risk_premium_fmb'}})

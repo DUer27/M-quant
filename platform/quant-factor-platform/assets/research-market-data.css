@@ -1,0 +1,44 @@
+.research-market-data {
+  border: 1px solid var(--border, #d7e0ea);
+  border-radius: 6px;
+  margin: 14px 0;
+  min-width: 0;
+  padding: 14px 16px;
+}
+.research-market-data h3,
+#factor-activity-lab .research-market-data h3 { font-size: 16px; margin: 0 0 12px; }
+.research-market-data-controls { align-items: end; display: flex; flex-wrap: wrap; gap: 8px 12px; }
+.research-market-data-controls label { display: grid; font-size: 13px; gap: 5px; }
+.research-market-data-controls :is(select, button) {
+  background: var(--panel, #fff);
+  border: 1px solid var(--border, #d7e0ea);
+  border-radius: 5px;
+  color: var(--text, #162033);
+  font: inherit;
+  font-size: 13px;
+  min-height: 38px;
+  padding: 7px 11px;
+}
+.research-market-data-controls button { cursor: pointer; }
+.research-market-data-controls button.primary {
+  background: var(--primary, #146eb4);
+  border-color: var(--primary, #146eb4);
+  color: #fff;
+  font-weight: 600;
+}
+.research-market-data-controls button:disabled { cursor: default; opacity: .55; }
+.research-market-data-controls [hidden], .research-market-data-failures[hidden] { display: none; }
+.research-market-data-facts { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 12px 0 0; }
+.research-market-data-facts dt,
+.research-market-data-note,
+.research-market-data-report { color: var(--muted, #607086); font-size: 12px; }
+.research-market-data-facts dd { font-size: 14px; font-weight: 600; margin: 3px 0 0; }
+.research-market-data-note,
+.research-market-data-report,
+.research-market-data-status { line-height: 1.6; margin: 8px 0 0; overflow-wrap: anywhere; }
+.research-market-data-status,
+.research-market-data-failures { font-size: 13px; }
+.research-market-data-status[data-tone="error"], .research-market-data-failures { color: #963a35; }
+.research-market-data-failures { line-height: 1.6; margin: 6px 0 0; overflow-wrap: anywhere; }
+.research-market-data-failures summary { cursor: pointer; }
+.research-market-data-failures ul { margin: 6px 0 0; padding-left: 20px; }

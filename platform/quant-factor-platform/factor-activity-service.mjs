@@ -97,13 +97,14 @@ async function body(req) {
   try { return object(result ? JSON.parse(result) : {}, '请求'); } catch (e) { if (e.status) throw e; throw fail('请求须为有效 JSON 对象。'); }
 }
 
-export function createFactorActivityService({ projectRoot, pythonExecutable, sendJson }) {
+export function createFactorActivityService({ projectRoot, pythonExecutable, sendJson, researchData }) {
   const runtime = join(projectRoot, 'outputs', 'live-market-data');
   const folder = join(runtime, 'factor-activity');
   const configPath = join(folder, 'config.json'); const latestPath = join(folder, 'latest.json');
   const enginePath = join(projectRoot, 'tools', 'factor_activity_engine.py');
   const simulationPath = join(projectRoot, 'tools', 'factor_activity_simulation.py');
   const evidencePath = join(projectRoot, 'tools', 'factor_strategy_evidence.py');
+  const snapshotLoaderPath = join(projectRoot, 'tools', 'research_data_snapshot.py');
   const serviceHash = hash(readFileSync(new URL(import.meta.url)));
   let running = false;
   function current() {
@@ -120,13 +121,17 @@ export function createFactorActivityService({ projectRoot, pythonExecutable, sen
     if (!contained(outputs, full) || (existsSync(full) && !contained(realpathSync(outputs), realpathSync(full)))) throw fail('行情快照须位于本项目 outputs 目录内。');
     return full;
   }
-  function dataSignature() {
+  function dataSignature(marketData) {
+    if (marketData) {
+      if (!researchData) throw fail('真实行情快照服务不可用。', 503);
+      return researchData.signature(marketData);
+    }
     const path = snapshotPath();
     const calendar = join(runtime, 'calendar.json');
     return hash({ path, data: path && existsSync(path) ? hash(readFileSync(path)) : null, calendar: existsSync(calendar) ? hash(readFileSync(calendar)) : null });
   }
   function engineHash() {
-    return hash([enginePath, simulationPath, evidencePath].map((p) => [relative(projectRoot, p), existsSync(p) ? hash(readFileSync(p)) : null]));
+    return hash([enginePath, simulationPath, evidencePath, snapshotLoaderPath].map((p) => [relative(projectRoot, p), existsSync(p) ? hash(readFileSync(p)) : null]));
   }
   function dataSummary() {
     const last = read(join(runtime, 'status.json'), {})?.last_success || {};
@@ -148,12 +153,16 @@ export function createFactorActivityService({ projectRoot, pythonExecutable, sen
     if (!report) return { report: null, stale: false, staleReasons: [], running };
     const reasons = [];
     if (report.configHash !== current().configHash) reasons.push('研究参数已变化');
-    try { if (report.sourceSignature !== dataSignature()) reasons.push('行情或交易日历已变化'); } catch { reasons.push('行情快照不可用'); }
+    try {
+      const marketData = report.marketData ? researchData?.resolveInput('factor-activity', report.marketData, current().config) : undefined;
+      if (report.marketData && !marketData) throw fail('真实行情快照服务不可用。');
+      if (report.sourceSignature !== dataSignature(marketData)) reasons.push('行情或交易日历已变化');
+    } catch { reasons.push('行情快照不可用或与当前股票池不一致'); }
     if (report.engineHash !== engineHash()) reasons.push('计算引擎已变化');
     if (report.serviceHash !== hash(readFileSync(new URL(import.meta.url)))) reasons.push('研究服务已变化，需要重启后重算');
     return { report, stale: Boolean(reasons.length), staleReasons: reasons, running };
   }
-  async function calculate(config) {
+  async function calculate(config, marketData) {
     if (!existsSync(enginePath)) throw fail('活性计算模块尚未安装。', 503);
     return new Promise((resolveResult, reject) => {
       const child = spawn(pythonExecutable, [enginePath], { cwd: projectRoot, env: { ...process.env, OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', VECLIB_MAXIMUM_THREADS: '1' }, stdio: ['pipe', 'pipe', 'pipe'] });
@@ -166,7 +175,13 @@ export function createFactorActivityService({ projectRoot, pythonExecutable, sen
         clearTimeout(timer);
         if (timedOut) return reject(fail('计算超时，请缩小研究范围。', 504));
         if (exceeded) return reject(fail('研究结果过大。', 413));
-        if (code !== 0) return reject(fail(`活性计算失败：${stderr.trim().slice(-800) || '请检查数据和配置。'}`, 500));
+        if (code !== 0) {
+          try {
+            const failure = JSON.parse(stdout);
+            if (failure?.status === 'error' && typeof failure.error === 'string') return reject(fail(`活性计算失败：${failure.error.slice(0, 800)}`, 422));
+          } catch { /* Malformed output is an execution failure, not a validated data error. */ }
+          return reject(fail(`活性计算失败：${stderr.trim().slice(-800) || '请检查数据和配置。'}`, 500));
+        }
         try {
           const value = JSON.parse(stdout);
           const plain = (v) => Boolean(v && typeof v === 'object' && !Array.isArray(v));
@@ -178,7 +193,7 @@ export function createFactorActivityService({ projectRoot, pythonExecutable, sen
         } catch { reject(fail('活性计算未返回完整的研究结果。', 500)); }
       });
       child.stdin.on('error', () => {});
-      child.stdin.end(JSON.stringify({ action: 'analyze', projectRoot, config }));
+      child.stdin.end(JSON.stringify({ action: 'analyze', projectRoot, config, ...(marketData ? { marketData } : {}) }));
     });
   }
   return async (req, res, pathname) => {
@@ -221,14 +236,25 @@ export function createFactorActivityService({ projectRoot, pythonExecutable, sen
         if (running) throw fail('已有活性研究正在计算。', 409);
         const state = current();
         if (input.revision !== state.revision) throw fail('参数版本已变化，请重新读取后计算。', 409);
+        if (input.configHash !== undefined && input.configHash !== state.configHash) throw fail('参数指纹已变化，请重新保存后计算。', 409);
+        const explicitData = Object.hasOwn(input, 'marketData');
+        if (explicitData && !researchData) throw fail('真实行情快照服务不可用，请重启平台。', 503);
+        const marketData = explicitData ? researchData.resolveInput('factor-activity', input.marketData, state.config) : undefined;
         if (serviceHash !== hash(readFileSync(new URL(import.meta.url)))) throw fail('服务代码已更新，请重启后计算。', 409);
         running = true;
         try {
-          const sourceSignature = dataSignature(); const implementation = engineHash();
-          const result = await calculate(state.config);
-          if (sourceSignature !== dataSignature() || implementation !== engineHash()) throw fail('计算期间行情或引擎发生变化，请重新计算。', 409);
+          const sourceSignature = dataSignature(marketData); const implementation = engineHash();
+          const result = await calculate(state.config, marketData);
+          const latest = current();
+          if (latest.revision !== state.revision || latest.configHash !== state.configHash) throw fail('计算期间研究参数发生变化，请重新计算。', 409);
+          if (marketData) {
+            try { researchData.resolveInput('factor-activity', marketData, latest.config); }
+            catch { throw fail('计算期间研究股票池或行情快照发生变化，请重新拉取并计算。', 409); }
+          }
+          if (sourceSignature !== dataSignature(marketData) || implementation !== engineHash()) throw fail('计算期间行情或引擎发生变化，请重新计算。', 409);
           const report = { ...result, runId: `fa_${randomUUID()}`, schemaVersion: SCHEMA_VERSION, config: state.config,
-            configHash: state.configHash, revision: state.revision, createdAt: new Date().toISOString(), sourceSignature, engineHash: implementation, serviceHash };
+            configHash: state.configHash, revision: state.revision, createdAt: new Date().toISOString(), sourceSignature, engineHash: implementation, serviceHash,
+            ...(marketData ? { marketData } : {}) };
           mkdirSync(folder, { recursive: true }); write(join(folder, `${report.runId}.json`), report); write(latestPath, { runId: report.runId });
           sendJson(res, { report, stale: false, staleReasons: [], running: false });
         } finally { running = false; }

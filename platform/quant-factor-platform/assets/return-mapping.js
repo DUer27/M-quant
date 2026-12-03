@@ -1,5 +1,6 @@
 import { renderModelExplanation } from './return-mapping-explanation.js';
 import { renderEstimationModel, replaceMathContent } from './return-mapping-math.js';
+import { createResearchMarketDataController, mountResearchMarketDataPanel, researchDataFacts, researchReportData } from './research-market-data.js?v=20261202-report-provenance';
 
 const API = '/return-mapping-api';
 const roots = {
@@ -16,6 +17,13 @@ const state = {
   explanationSection: 'factor', explanationSource: 'draft', explanationFactorId: null,
   explanationOrigin: null, openingExplanation: false,
 };
+let renderMarketPanel;
+const market = createResearchMarketDataController({
+  scope: 'return-mapping',
+  save: saveConfig,
+  run: fitModel,
+  onChange: renderBusy,
+});
 
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -103,17 +111,25 @@ function status(message, tone = '') {
 
 function busy(value) {
   state.busy = value;
-  document.querySelectorAll('[data-rm-action]').forEach((button) => { button.disabled = value; });
+  renderBusy();
+}
+
+const isBusy = () => state.busy || market.getState().busy;
+
+function renderBusy() {
+  const locked = isBusy();
+  document.querySelectorAll('[data-rm-action]').forEach((button) => { button.disabled = locked; });
   const form = document.querySelector('#rm-mapping-form');
-  form?.setAttribute('aria-busy', String(value));
-  if (form) form.inert = value;
+  form?.setAttribute('aria-busy', String(locked));
+  if (form) form.inert = locked;
+  renderMarketPanel?.();
 }
 
 function jump(view, anchor) {
   const direct = document.querySelector(`[data-view-target="${view}"]`);
   if (direct) direct.click();
   else {
-    const group = ['backtest-center', 'validated-results', 'factor-activity', 'strategy-results'].includes(view) ? 'evidence-retest' : 'research-strategy';
+    const group = ['backtest-center', 'factor-activity'].includes(view) ? 'evidence-retest' : 'research-strategy';
     document.querySelector(`[data-view-target="${group}"]`)?.click();
     document.querySelector(`[data-subview-target="${view}"]`)?.click();
   }
@@ -128,7 +144,7 @@ function renderConfig() {
   const data = state.schema.dataSummary || {};
   const sourceSummary = data.policy || data.message || data.description || data.note;
   roots.config.innerHTML = `
-    ${keyValues([['本地行情范围（示例文件）', [data.sampleStart, data.sampleEnd].filter(Boolean).join(' 至 ')], ['本地日线文件数', data.cachedAssetFiles], ['数据来源', data.source]])}
+    <div data-rm-market-data></div>
     <div id="rm-direct-model-formula"></div>
     <form id="rm-mapping-form">
       <div class="rm-form-grid">
@@ -177,16 +193,29 @@ function renderConfig() {
         <p id="rm-calibration-status" class="rm-status" role="status">尚未读取校准数据状态。</p>
       </details>
       <div id="rm-data-requirements">${sourceSummary ? notice(sourceSummary) : ''}${method.requires ? warningsHtml(Array.isArray(method.requires) ? method.requires : [method.requires]) : ''}</div>
-      <div class="rm-actions"><button data-rm-action="save" type="button">保存映射参数</button><button class="primary" data-rm-action="fit" type="submit">保存并估计模型</button><button data-rm-action="reload" type="button">读取已保存参数</button><span id="rm-operation-status" class="rm-status" role="status" aria-live="polite">${esc(state.revision ? `参数版本 ${state.revision}` : '参数待保存')}</span></div>
+      <div class="rm-actions"><button data-rm-action="save" type="submit">保存映射参数</button><button data-rm-action="reload" type="button">读取已保存参数</button><span id="rm-operation-status" class="rm-status" role="status" aria-live="polite">${esc(state.revision ? `参数版本 ${state.revision}` : '参数待保存')}</span></div>
     </form>
     <div id="rm-model-result"></div>`;
   const form = document.querySelector('#rm-mapping-form');
   form.addEventListener('input', handleConfigChange);
   form.addEventListener('change', handleConfigChange);
-  form.addEventListener('submit', (event) => { event.preventDefault(); fitModel(); });
-  form.querySelector('[data-rm-action="save"]').addEventListener('click', saveClicked);
+  form.addEventListener('submit', (event) => { event.preventDefault(); saveClicked(); });
   form.querySelector('[data-rm-action="reload"]').addEventListener('click', reloadConfig);
   form.querySelector('[data-rm-action="calibration"]').addEventListener('click', importCalibration);
+  renderMarketPanel = mountResearchMarketDataPanel(roots.config.querySelector('[data-rm-market-data]'), {
+    controller: market,
+    isModelBusy: () => state.busy,
+    canCalculate: () => state.revision !== null,
+    prepare: validateForm,
+    getLegacyData: () => {
+      const data = researchReportData(state.report);
+      return data?.source === 'legacy' ? data : null;
+    },
+    getReportData: () => researchReportData(state.report),
+    calculationStatus: () => state.report?.status === 'ok'
+      ? '估计完成，模型结果已更新。' : '估计已返回，请查看阻塞原因。',
+  });
+  renderBusy();
   readCalibrationStatus();
   renderModelResult();
   renderVersions();
@@ -257,7 +286,6 @@ function validateForm() {
 }
 
 async function saveConfig() {
-  if (!validateForm()) return false;
   const oldHash = state.configHash;
   const response = await request('/config', { method: 'PUT', body: JSON.stringify({ config: readForm(), revision: state.revision }) });
   state.config = response.config;
@@ -268,17 +296,17 @@ async function saveConfig() {
   if (oldHash !== state.configHash) { state.portfolio = null; state.attribution = null; }
   renderVersions(); renderPortfolio(); renderAttribution(); renderFactorSummary();
   status(state.stale ? '参数已保存。请重新估计，使回测、μ 和归因使用同一版本。' : '映射参数已保存。');
-  return true;
+  return { revision: state.revision, configHash: state.configHash };
 }
 
 async function saveClicked() {
-  if (state.busy) return;
+  if (isBusy() || !validateForm()) return;
   busy(true);
   try { await saveConfig(); } catch (error) { status(error.message, 'error'); } finally { busy(false); }
 }
 
 async function reloadConfig() {
-  if (state.busy) return;
+  if (isBusy()) return;
   busy(true);
   try {
     const response = await request('/config');
@@ -286,22 +314,20 @@ async function reloadConfig() {
     state.dirty = false; state.stale = Boolean(state.report && (state.report.stale || state.report.configHash !== state.configHash));
     renderConfig(); renderPortfolio(); renderAttribution(); renderFactorSummary();
     status('已读取保存的参数。');
-  } catch (error) { status(error.message, 'error'); } finally { busy(false); }
+  } catch (error) { status(error.message, 'error'); } finally {
+    busy(false);
+    void market.refreshStatus();
+  }
 }
 
-async function fitModel() {
-  if (state.busy || !validateForm()) return;
-  busy(true);
-  try {
-    if (!await saveConfig()) return;
-    status('正在使用真实历史数据估计并进行留出检验，请稍候。');
-    const report = await request('/fit', { method: 'POST', body: JSON.stringify({ revision: state.revision }) });
-    state.report = report; state.portfolio = null; state.attribution = null;
-    state.stale = Boolean(report.stale || report.configHash !== state.configHash);
-    renderModelResult(); renderPortfolio(); renderAttribution(); renderFactorSummary(); renderVersions();
-    if (report.status === 'ok') status('估计完成。参数快照已连接预期收益、组合与归因。');
-    else status(report.message || report.reason || '当前数据或模型条件不满足，已阻塞计算。', 'error');
-  } catch (error) { status(error.message, 'error'); } finally { busy(false); }
+async function fitModel(input) {
+  const report = await request('/fit', { method: 'POST', body: JSON.stringify(input) });
+  state.report = report; state.portfolio = null; state.attribution = null;
+  state.stale = Boolean(report.stale || report.configHash !== state.configHash);
+  renderModelResult(); renderPortfolio(); renderAttribution(); renderFactorSummary(); renderVersions();
+  if (report.status === 'ok') status('估计完成。参数快照已连接预期收益、组合与归因。');
+  else status(report.message || report.reason || '当前数据或模型条件不满足，已阻塞计算。', 'error');
+  return report;
 }
 
 async function readCalibrationStatus() {
@@ -316,7 +342,7 @@ async function readCalibrationStatus() {
 }
 
 async function importCalibration() {
-  if (state.busy) return;
+  if (isBusy()) return;
   const element = document.querySelector('#rm-calibration-status');
   const file = document.querySelector('#rm-calibration-file')?.files?.[0];
   if (!file) { element.textContent = '请先选择真实校准数据 JSON 文件。'; return; }
@@ -333,6 +359,10 @@ async function importCalibration() {
   } catch (error) { element.textContent = error.message; } finally { busy(false); }
 }
 
+function reportMarketData(report) {
+  return keyValues(researchDataFacts(researchReportData(report)));
+}
+
 function renderModelResult() {
   const root = document.querySelector('#rm-model-result');
   if (!root) return;
@@ -342,7 +372,7 @@ function renderModelResult() {
     return;
   }
   if (report.status !== 'ok') {
-    root.innerHTML = notice(report.message || report.reason || '当前模型条件不满足。补齐所需数据后重新估计。', 'warning') + warningsHtml(report.warnings) + diagnosticHtml(report);
+    root.innerHTML = reportMarketData(report) + notice(report.message || report.reason || '当前模型条件不满足。补齐所需数据后重新估计。', 'warning') + warningsHtml(report.warnings) + diagnosticHtml(report);
     return;
   }
   const model = report.model || {};
@@ -351,6 +381,7 @@ function renderModelResult() {
   const isLocal = model.method === 'local_surrogate';
   const local = model.localExplanation || {};
   root.innerHTML = `
+    ${reportMarketData(report)}
     ${report.data?.asOf ? notice(`历史时点研究：当前暴露日期为 ${report.data.asOf}，行情截止 ${report.data.rawEnd || report.data.asOf}。以下 μ 属于该数据时点，不是运行当日的收益预测。`) : ''}
     <h3 class="rm-section-title">映射系数与经济含义</h3>
     <button class="rm-context-link" type="button" data-rm-explain="mapping" data-rm-explanation-source="snapshot">查看这份模型快照的数学解释</button>
@@ -366,7 +397,7 @@ function renderModelResult() {
     ${warningsHtml(report.warnings)}
     <div class="rm-actions"><button type="button" data-rm-jump="portfolio">查看预期收益与组合</button><button type="button" data-rm-jump="attribution">查看收益分解</button></div>`;
   root.querySelector('[data-rm-jump="portfolio"]').addEventListener('click', () => jump('strategy-library', 'return-mapping-portfolio'));
-  root.querySelector('[data-rm-jump="attribution"]').addEventListener('click', () => jump('validated-results', 'return-mapping-attribution'));
+  root.querySelector('[data-rm-jump="attribution"]').addEventListener('click', () => jump('backtest-center', 'return-mapping-attribution'));
 }
 
 function collinearityHtml(transform) {
@@ -422,6 +453,7 @@ function renderPortfolio() {
   const portfolio = state.portfolio;
   const isRisk = report.model?.method === 'risk_premium_fmb';
   roots.portfolio.innerHTML = `
+    ${reportMarketData(report)}
     ${report.data?.asOf ? notice(`预期收益的暴露时点：${report.data.asOf}；请与运行日期区分。`) : ''}
     <p class="rm-help">先按 μ 取 TopN 候选，再在候选内求解均值方差权重。协方差按收益期限缩放，属于风险近似；权重与约束使用同一模型快照。</p>
     ${keyValues([['模型', report.modelId], ['收益期限', `${report.config?.horizon ?? state.config.horizon} ${report.config?.frequency === 'monthly' ? '个月度观测期' : '个交易日'}`], ['暴露时点', predictions[0]?.date ?? report.data?.asOf], ['有效 μ 数', predictions.length], ['未来无风险收益假设', isRisk ? '最近已知 rf 持平并按持有期复合；并非未来已知值' : undefined]])}
@@ -431,7 +463,7 @@ function renderPortfolio() {
     <div id="rm-portfolio-result">${portfolioHtml(portfolio)}</div>`;
   roots.portfolio.querySelector('#rm-portfolio-form').addEventListener('submit', runPortfolio);
   roots.portfolio.querySelector('[data-rm-change-constraints]').addEventListener('click', () => jump('backtest-center', 'rm-config-top-n'));
-  busy(state.busy);
+  renderBusy();
 }
 
 function portfolioHtml(portfolio) {
@@ -443,7 +475,7 @@ function portfolioHtml(portfolio) {
 
 async function runPortfolio(event) {
   event.preventDefault();
-  if (state.busy || !activeReport()) return;
+  if (isBusy() || !activeReport()) return;
   const form = event.currentTarget;
   if (!form.reportValidity()) return;
   busy(true);
@@ -474,17 +506,18 @@ function renderAttribution() {
     return [row.date, percent(row.intercept, 3), ...factorIds.map((id) => percent(factorValues[id], 3)), percent(row.residual, 3), percent(row.realizedReturn, 3), percent(row.cost, 3), percent(row.netReturn, 3), difference === null ? '缺字段' : Math.abs(difference) < 1e-8 ? '通过' : `差额 ${number(difference, 8)}`];
   });
   roots.attribution.innerHTML = `
+    ${reportMarketData(state.report)}
     <p class="rm-help">这里核对冻结模型的预期收益组成与实现误差：因子列是预测贡献，残差包含未预期的市场变化。它不等同于用实际风险因子收益乘β的传统业绩归因，也不构成因果解释。交易费用单列核对；加总通过仅说明口径一致，不证明预测有效。</p>
     ${keyValues([['模型版本', state.report.modelId], ['参数指纹', state.report.configHash], ['留出观测数', observations.length], ['收益口径', report.summary?.returnBasis || report.returnBasis || report.basis || '逐期收益；不将重叠期限简单累加']])}
     <div class="rm-actions"><button data-rm-action="attribution" type="button">核对收益分解</button><span id="rm-attribution-status" class="rm-status" role="status">${esc(report.message || '从模型快照读取留出记录。')}</span></div>
     ${observations.length ? table(['日期', '截距', ...factorIds.map(factorName), '残差', '实际毛收益', '成本', '净收益', '加总校验'], rows, '最近 15 条留出记录；所有贡献均为收益率单位。') : notice('该模型尚无已成熟的留出收益标签，暂不能做后验分解。', 'warning')}
     ${warningsHtml(report.warnings)}`;
   roots.attribution.querySelector('[data-rm-action="attribution"]').addEventListener('click', runAttribution);
-  busy(state.busy);
+  renderBusy();
 }
 
 async function runAttribution() {
-  if (state.busy || !activeReport()) return;
+  if (isBusy() || !activeReport()) return;
   busy(true);
   const message = document.querySelector('#rm-attribution-status');
   if (message) message.textContent = '正在核对同一模型快照的收益分解。';
@@ -621,6 +654,7 @@ async function initialize() {
     state.report = report.status === 'needs_run' ? null : report;
     state.stale = Boolean(state.report && (state.report.stale || state.report.configHash !== state.configHash));
     renderConfig(); renderPortfolio(); renderAttribution(); renderFactorSummary(); renderVersions();
+    void market.refreshStatus();
   } catch (error) {
     roots.config.innerHTML = notice(`收益映射服务尚未就绪：${error.message}`, 'warning') + '<div class="rm-actions"><button type="button" data-rm-retry>重新连接</button></div>';
     roots.config.querySelector('[data-rm-retry]').addEventListener('click', initialize);

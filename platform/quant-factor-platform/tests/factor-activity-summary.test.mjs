@@ -54,3 +54,24 @@ test('a selected candidate is pending review and real zero returns remain numeri
   assert.match(html, /候选待复核/); assert.match(html, /0.00%/);
   assert.doesNotMatch(html, /策略成功|<img/);
 });
+
+test('legacy parameter trial selection cannot determine the verdict of a sourced report', () => {
+  const value = state();
+  value.report.marketData = { source: 'sina', snapshotId: 'md_sina' };
+  value.parameterTrials.report.sourcePath = 'outputs/live-market-data/legacy.csv';
+  const html = renderActivitySummary(value);
+  assert.match(html, /策略处于风险暂停状态/);
+  assert.match(html, /旧缓存参数试验[^<]*历史记录/);
+  assert.doesNotMatch(html, /本轮未通过，保留原参数|0 \/ 9/);
+  const group = value.report.simulation.groups[0];
+  group.requiresReview = false;
+  group.strategyEvidence.paused = false;
+  group.strategyEvidence.status = 'active';
+  group.metrics.riskBudgetBreached = false;
+  group.metrics.maxDrawdown = .02;
+  value.parameterTrials.report.candidates[0].development.eligible = true;
+  value.parameterTrials.report.selection = { status: 'selected' };
+  const selected = renderActivitySummary(value);
+  assert.match(selected, /研究结果可读，仍需继续验证/);
+  assert.doesNotMatch(selected, /候选待复核/);
+});

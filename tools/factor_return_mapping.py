@@ -17,6 +17,8 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from research_data_snapshot import CALENDAR_SOURCE, NO_MARKET_DATA, load_research_snapshot
+
 VERSION = "return-mapping.v1"
 
 
@@ -267,10 +269,20 @@ def validated_config(config: dict[str, Any]) -> dict[str, Any]:
     return result
 
 
-def load_market_data(project_root: Path, config: dict[str, Any]) -> tuple[dict[str, pd.DataFrame], dict[str, Any]]:
+def _sample_description(project_root, pool_file, universe, chosen):
+    return {"universe":universe, "universeFile":str(pool_file.relative_to(project_root)),
+            "subsetPolicy":f"静态{universe}成分按代码序等间隔取{len(chosen)}只研究子样本；非历史PIT成分、非全市场检验。",
+            "codes":chosen, "sampling":"static_pool_code_order_evenly_spaced", "requestedAssets":len(chosen)}
+
+
+def load_market_data(project_root: Path, config: dict[str, Any], market_data=NO_MARKET_DATA) -> tuple[dict[str, pd.DataFrame], dict[str, Any]]:
     universe = config["universe"]
     if universe not in {"csi500", "csi300"}:
         raise ValueError("当前只支持明确登记的csi500/csi300静态成分研究子样本。")
+    selected_snapshot = market_data is not NO_MARKET_DATA
+    if selected_snapshot:
+        require_amount = any(f["id"] == "liquidity" and f.get("enabled", True) for f in config["factors"])
+        long, calendar, manifest = load_research_snapshot(project_root, market_data, "return-mapping", require_amount)
     pool_file = project_root / f"outputs/sources/akshare/index_enhancement/processed/{universe}_pool.csv"
     raw_dir = project_root / "outputs/sources/akshare/raw/a_share_daily"
     pool = pd.read_csv(pool_file, encoding="utf-8-sig", dtype={"code":str})
@@ -278,6 +290,29 @@ def load_market_data(project_root: Path, config: dict[str, Any]) -> tuple[dict[s
     ordered_codes = sorted(set(pool["code"]))
     indices = np.unique(np.linspace(0, len(ordered_codes)-1, min(config["maxAssets"],len(ordered_codes)),dtype=int))
     chosen = [ordered_codes[index] for index in indices]
+    if selected_snapshot:
+        names = {stock["code"]:stock["name"] for stock in manifest["stocks"]}
+        if set(chosen) != set(names):
+            raise ValueError("研究快照股票与当前静态成分等间距子样本不匹配。")
+        if len(chosen) < config["minCrossSection"]:
+            raise ValueError("真实日线文件不足最小截面要求。")
+        if config.get("asOf"):
+            cutoff = pd.Timestamp(config["asOf"])
+            calendar = calendar[calendar <= cutoff]
+            if not (long["date"] <= cutoff).any():
+                raise ValueError("所选asOf早于全部真实行情日期。")
+        fields = {}
+        for field in ("open","close","volume","amount"):
+            values = long.pivot(index="date", columns="code", values=field).reindex(index=calendar, columns=chosen)
+            fields[field] = values.where(values > 0)
+        data = {**_sample_description(project_root, pool_file, universe, chosen),
+                "loadedAssets":len(names), "missingCodes":[], "assetNames":names,
+                "rawStart":calendar.min(), "rawEnd":calendar.max(), "rawTradingDates":len(calendar),
+                "sourceFiles":1, "dataFingerprint":manifest["dataHash"], "sources":[manifest["source"]],
+                "snapshotId":manifest["snapshotId"], "adjustment":manifest["adjustment"],
+                "volumeUnit":manifest["volumeUnit"], "calendarSource":CALENDAR_SOURCE}
+        return fields, data
+
     frames=[]
     fingerprint=hashlib.sha256()
     missing=[]
@@ -314,9 +349,8 @@ def load_market_data(project_root: Path, config: dict[str, Any]) -> tuple[dict[s
         raise ValueError("所选asOf早于全部真实行情日期。")
     fields={field:long.pivot(index="date",columns="code",values=field).reindex(calendar).sort_index(axis=1)
             for field in ["open","close","volume","amount"]}
-    data={"universe":universe,"universeFile":str(pool_file.relative_to(project_root)),
-          "subsetPolicy":f"静态{universe}成分按代码序等间隔取{len(chosen)}只研究子样本；非历史PIT成分、非全市场检验。",
-          "codes":chosen,"sampling":"static_pool_code_order_evenly_spaced","requestedAssets":len(chosen),"loadedAssets":len(frames),"missingCodes":missing,"assetNames":names,
+    data={**_sample_description(project_root, pool_file, universe, chosen),
+          "loadedAssets":len(frames),"missingCodes":missing,"assetNames":names,
           "rawStart":calendar.min(),"rawEnd":calendar.max(),"rawTradingDates":len(calendar),
           "sourceFiles":len(frames),"dataFingerprint":fingerprint.hexdigest(),
           "sources":sorted(source_types),"adjustment":"原始缓存标记qfq；回溯前复权不是严格时点数据。"}
@@ -506,6 +540,8 @@ def fit_model(request:dict[str,Any])->dict[str,Any]:
     if config["method"]=="risk_premium_fmb":
         if request.get("factorReturns"):
             return fit_risk_model(request,config)
+        if "marketData" in request:
+            load_market_data(Path(request["projectRoot"]).resolve(), config, request["marketData"])
         return {"status":"blocked","message":"严格风险溢价Fama–MacBeth需要真实因子收益与逐期无风险收益。当前未执行β第一步估计，不能把特征排序系数冒充风险价格。",
                 "requiredInput":{"factorReturns":{"factorIds":["market","size","value"],"rows":[{"date":"YYYY-MM-DD","rf":"必填，decimal","market":"decimal","size":"decimal","value":"decimal"}],"units":"decimal","frequency":config["frequency"]},
                                  "riskWindow":"至少120个训练期估计每只股票收益对因子收益的β；输入时间范围须覆盖因子暴露估计和未来标签。"},
@@ -513,7 +549,7 @@ def fit_model(request:dict[str,Any])->dict[str,Any]:
                          "interpretation":"在明确风险因子和模型假设下解释β对应的风险补偿；当前数据不足，未校准。","coefficients":[]},
                 "warnings":["无风险收益不能默认为0；股票特征暴露不能冒充第一步回归的风险β。"],"predictions":[],"backtest":{"observations":[],"metrics":{}},"attribution":{},"risk":{}}
     project_root=Path(request["projectRoot"]).resolve()
-    fields,data=load_market_data(project_root,config)
+    fields,data=load_market_data(project_root,config,request.get("marketData", NO_MARKET_DATA))
     records,dates=build_panel(fields,config)
     if not records:
         raise ValueError("没有满足完整字段和截面股票数的真实因子暴露；缺失不会被补0。")
@@ -545,8 +581,13 @@ def fit_model(request:dict[str,Any])->dict[str,Any]:
     original_intercept=float(original_intercepts.mean())
     requested_lags=int(config["nwLags"])
     effective_lags=max(requested_lags,config["horizon"]-1)
+    if "marketData" in request:
+        source_note = (f"本次股票日线全部取自{request['marketData']['sourceLabel']}。快照采用 qfq 回溯复权，"
+                       "历史价格可能包含后来发生的公司行动影响，限制了严格的时点（PIT）检验。")
+    else:
+        source_note = "行情缓存为qfq回溯复权，部分日期混合AkShare和腾讯补采；不是严格PIT经济研究数据库。"
     warnings=["使用当前静态指数成分的确定性子样本，存在成分存续与样本选择偏差；不代表历史时点全市场。",
-              "行情缓存为qfq回溯复权，部分日期混合AkShare和腾讯补采；不是严格PIT经济研究数据库。",
+              source_note,
               "训练估计一次冻结后再验证；当前μ和历史归因复用相同参数，不用验证期结果反向调参。",
               "统计显著性不等于因果解释；多因子与多参数试验未做多重检验校正。"]
     if config["method"]=="parametric_operator":
@@ -715,7 +756,7 @@ def fit_risk_model(request:dict[str,Any],config:dict[str,Any])->dict[str,Any]:
         raise ValueError('无风险收益不能小于等于−100%。')
     frame=frame.set_index('date').sort_index()
     project_root=Path(request['projectRoot']).resolve()
-    fields,data=load_market_data(project_root,config)
+    fields,data=load_market_data(project_root,config,request.get("marketData", NO_MARKET_DATA))
     dates=fields['close'].index
     daily_returns=fields['close'].pct_change(fill_method=None)
     common=dates.intersection(frame.index)

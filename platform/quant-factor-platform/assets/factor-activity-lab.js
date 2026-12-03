@@ -2,7 +2,8 @@ import { explainFactorMath, explainSimulationMath, renderMathExplanation } from 
 import { activityModelMath } from './factor-activity-math.js';
 import { replaceMathContent } from './return-mapping-math.js';
 import { renderStrategyEvidence, renderParameterTrials } from './strategy-evidence-view.js';
-import { renderActivitySummary } from './factor-activity-summary.js';
+import { renderActivitySummary } from './factor-activity-summary.js?v=20261202-report-provenance';
+import { createResearchMarketDataController, mountResearchMarketDataPanel, researchDataFacts, researchReportData } from './research-market-data.js?v=20261202-report-provenance';
 
 const API = '/factor-activity-api';
 const list = value => Array.isArray(value) ? value : [];
@@ -56,9 +57,10 @@ export function createFactorActivityController({ fetchImpl = globalThis.fetch, o
     report: null, stale: false, staleReasons: [], parameterTrials: null, dirty: false, busy: false,
     revisionConflict: false, editorError: '', error: '', message: '正在读取本地参数与结果。',
   };
+  const differentConfig = report => Boolean(report?.configHash && state.configHash && report.configHash !== state.configHash);
   const snapshot = () => {
     const value = clone(state);
-    if (value.report?.configHash && value.configHash && value.report.configHash !== value.configHash) {
+    if (differentConfig(state.report)) {
       value.stale = true;
       if (!value.staleReasons.includes('报告参数与当前已保存参数不同')) value.staleReasons.push('报告参数与当前已保存参数不同');
     }
@@ -73,10 +75,13 @@ export function createFactorActivityController({ fetchImpl = globalThis.fetch, o
     if (!response.ok) throw new Error(value.error || value.message || `请求失败（${response.status}）`);
     return value;
   }
-  const applyResult = wrapper => {
-    state.report = wrapper?.report ?? null;
+  const applyStaleness = wrapper => {
     state.stale = Boolean(wrapper?.stale);
     state.staleReasons = list(wrapper?.staleReasons).map(String);
+  };
+  const applyResult = wrapper => {
+    state.report = wrapper?.report ?? null;
+    applyStaleness(wrapper);
   };
   const applyConfig = response => {
     state.savedConfig = clone(response.config); state.draft = clone(response.config);
@@ -117,17 +122,18 @@ export function createFactorActivityController({ fetchImpl = globalThis.fetch, o
       if (!state.draft || state.revision === null) throw fail('请先读取已保存参数。');
       if (state.revisionConflict) throw fail('参数版本已变化，当前草稿保留；请先核对其他页面的参数。');
       return operation('正在保存参数。', async () => {
+        const beforeHash = state.configHash;
         const response = await request('/config', { method: 'PUT', body: JSON.stringify({ config: state.draft, revision: state.revision }) });
         applyConfig(response); state.message = `已保存参数版本 ${state.revision}。可以运行此版本。`;
-        if (state.report) { state.stale = true; state.staleReasons = ['参数已保存，报告需重新运行']; }
+        if (state.report && beforeHash !== state.configHash) { state.stale = true; state.staleReasons = ['参数已保存，报告需重新运行']; }
         return snapshot();
       });
     },
-    async run() {
+    async run({ marketData, revision = state.revision } = {}) {
       if (state.dirty) throw fail('有未保存的参数，请先保存再运行。');
-      if (state.revision === null || state.revisionConflict) throw fail('请先读取当前参数版本。');
+      if (revision === null || revision !== state.revision || state.revisionConflict) throw fail('请先读取当前参数版本。');
       return operation('正在计算成熟标签、每周调权与研究模拟，请稍候。', async () => {
-        applyResult(await request('/run', { method: 'POST', body: JSON.stringify({ revision: state.revision }) }));
+        applyResult(await request('/run', { method: 'POST', body: JSON.stringify({ revision, marketData }) }));
         const flags = simulationFlags(state.report?.simulation);
         state.message = flags.incomplete || flags.review || flags.breached ? '计算已返回；模拟数据或风险状态需要核查，请查看模拟诊断。'
           : state.report?.status === 'ok' ? '研究计算完成。请结合成熟日期、留出表现与数据限制阅读。' : '计算已返回，请查看数据门槛与不足原因。';
@@ -137,13 +143,15 @@ export function createFactorActivityController({ fetchImpl = globalThis.fetch, o
     async download() {
       if (state.dirty) throw fail('草稿未保存，请先保存并运行后下载当前报告。');
       return operation('正在核对可下载的报告。', async () => {
-        applyResult(await request('/result'));
-        const current = snapshot();
-        if (!current.report) throw new Error('暂无可下载报告，请先运行。');
-        if (current.stale || current.revisionConflict) throw new Error('报告已过期，请重新运行后下载。');
-        const runId = current.report.runId;
+        if (!state.report) throw new Error('暂无可下载报告，请先运行。');
+        const runId = state.report.runId;
         if (typeof runId !== 'string' || !runId) throw new Error('报告缺少快照标识，请重新运行后下载。');
-        const report = await request(`/download?runId=${encodeURIComponent(runId)}`);
+        const query = `?runId=${encodeURIComponent(runId)}`;
+        const verification = await request('/result' + query, { cache: 'no-store' });
+        if (verification?.report?.runId !== runId) throw new Error('校验结果与当前报告快照不一致，请刷新后重试。');
+        applyStaleness(verification);
+        if (state.stale || state.revisionConflict || differentConfig(state.report)) throw new Error('报告已过期，请重新运行后下载。');
+        const report = await request('/download' + query, { cache: 'no-store' });
         if (report?.runId !== runId) throw new Error('下载快照与已核对报告不一致，请刷新后重试。');
         state.message = '研究报告已准备下载。'; return report;
       });
@@ -240,6 +248,13 @@ function simulationHtml(simulation = {}, report = {}) {
   return body;
 }
 
+export function renderActivityParameterTrials({ report, parameterTrials } = {}) {
+  const html = renderParameterTrials(parameterTrials || {});
+  return report?.marketData && parameterTrials?.report
+    ? `<details class="fa-detail"><summary>查看旧缓存参数试验（历史记录）</summary>${html}</details>`
+    : html;
+}
+
 export function renderFactorActivityReport({ report, stale = false, staleReasons = [], dirty = false } = {}) {
   if (!report) return notice('尚无研究报告。先保存参数，再运行成熟标签与研究模拟。');
   const data = report.data || {}, training = report.training || {}, factors = list(report.factors);
@@ -249,6 +264,7 @@ export function renderFactorActivityReport({ report, stale = false, staleReasons
   let html = stale ? notice('报告已过期：当前展示旧快照，请重新运行后使用。', 'warning') + warnings(staleReasons) : '';
   if (dirty) html += notice('存在未保存草稿。下方报告属于原已保存参数，草稿尚未参与计算。', 'warning');
   if (report.status !== 'ok') html += notice(`研究状态：${labelState(report.status)}。数据不足或受限项见下方诊断；未以零值代替。`, 'warning');
+  html += keyValues(researchDataFacts(researchReportData(report)));
   html += keyValues([['报告时点', report.asOf], ['行情日期范围', [data.firstDate, data.lastDate].filter(Boolean).join(' 至 ')], ['股票 / 日线记录', `${number(data.assets, 0)} / ${number(data.rows, 0)}`], ['最后成熟信号日', matureDates.at(-1)], ['成熟标签结束日', labelEndDates.at(-1)], ['训练截止 / 标签截止', [training.end, training.labelEnd].filter(Boolean).join(' / ')], ['留出开始', training.holdoutStart]]);
   html += warnings(data.limitations) + warnings(report.warnings);
   html += '<h3>为什么没过：数学判据解释</h3><p class="fa-help">逐项代入实际记录的条件，区分训练资格、近期证据和账户收益。未达到某项门槛，不等于数学证明因子永久无效；RankIC 也不是收益率。</p>';
@@ -289,41 +305,67 @@ function configHtml(config, schema) {
   <h4>研究模拟费用与风险假设</h4><p class="fa-help">比例用小数：0.0005 = 0.05%。复权价格只用于研究单位模拟，不能代表真实股数或可成交性。</p><div class="fa-form-grid">${[
     ['commissionRate', '单边佣金率', '0.00001'], ['minCommission', '每笔最低佣金（元）', '0.01'], ['sellTaxRate', '卖出税率', '0.00001'], ['slippageRate', '单边滑点率', '0.00001'], ['riskBudget', '最大回撤设计预算', '0.01'], ['riskReduceAt', '减仓回撤阈值', '0.01'], ['riskExitAt', '退出回撤阈值', '0.01'], ['recoveryStep', '每周恢复仓位步幅', '0.01'],
   ].map(([key, label, step]) => inputField(key, label, simulation[key], { min: 0, step })).join('')}</div></details>
-  <div class="fa-actions"><button type="submit" data-fa-action="save">保存参数</button><button type="button" class="primary" data-fa-action="run">运行研究</button><button type="button" data-fa-action="refresh">刷新数据与状态</button><button type="button" data-fa-action="download">下载报告 JSON</button></div><p class="fa-help">刷新会保留未保存草稿。保存与计算失败时，草稿也会保留。</p></fieldset></form>`;
+  <div class="fa-actions"><button type="submit" data-fa-action="save">保存参数</button><button type="button" data-fa-action="refresh">刷新本地状态</button><button type="button" data-fa-action="download">下载报告 JSON</button></div><p class="fa-help">刷新状态会保留未保存草稿。</p></fieldset></form>`;
 }
 
 export function mountFactorActivityLab({ root = globalThis.document?.querySelector('#factor-activity-lab'), fetchImpl = globalThis.fetch, isVisible = () => true } = {}) {
   if (!root) return null;
-  root.innerHTML = `<section class="panel fa-lab" aria-label="因子活性与模拟验证"><div class="fa-heading"><div><h2>因子活性与模拟验证</h2><p class="fa-help">训练筛选 → 成熟标签证据 → 每周渐进调权 → 四组研究对照</p></div><span class="fa-badge" data-fa-version>等待本地参数</span></div><div data-fa-summary></div><div data-fa-data></div><div data-fa-model></div><div data-fa-config></div><p class="fa-status" data-fa-status role="status" aria-live="polite"></p><button type="button" data-fa-action="reload" hidden>载入已保存参数（替换当前草稿）</button><div data-fa-trials></div><div data-fa-report></div></section>`;
+  root.innerHTML = `<section class="panel fa-lab" aria-label="因子活性与模拟验证"><div class="fa-heading"><div><h2>因子活性与模拟验证</h2><p class="fa-help">训练筛选 → 成熟标签证据 → 每周渐进调权 → 四组研究对照</p></div><span class="fa-badge" data-fa-version>等待本地参数</span></div><div data-fa-market-data></div><div data-fa-summary></div><div data-fa-data hidden></div><div data-fa-model></div><div data-fa-config></div><p class="fa-status" data-fa-status role="status" aria-live="polite"></p><button type="button" data-fa-action="reload" hidden>载入已保存参数（替换当前草稿）</button><div data-fa-trials></div><div data-fa-report></div></section>`;
   const field = name => root.querySelector(`[data-fa-${name}]`);
-  let renderedConfig = null, renderedReport = null, renderedSummary = null, formError = '', started = false;
+  let renderedConfig = null, renderedReport = null, renderedSummary = null, renderedTrials = null, formError = '', started = false;
   const controller = createFactorActivityController({ fetchImpl, onChange: render });
+  let activityState = controller.getState();
+  const market = createResearchMarketDataController({
+    scope: 'factor-activity', fetchImpl, save: controller.save, run: controller.run,
+    onChange() { renderMarketPanel(); renderControls(activityState); },
+  });
+  const renderMarketPanel = mountResearchMarketDataPanel(field('market-data'), {
+    controller: market,
+    isModelBusy: () => activityState.busy,
+    canCalculate: () => Boolean(activityState.draft && !activityState.revisionConflict && !formError),
+    prepare: () => {
+      if (!root.querySelector('[data-fa-form]')?.reportValidity()) return false;
+      try { formError = ''; controller.setDraft(readForm()); return true; }
+      catch (error) { formError = error.message; render(controller.getState()); return false; }
+    },
+    getLegacyData: () => activityState.schema?.dataSummary,
+    getReportData: () => researchReportData(activityState.report),
+    calculationStatus: () => activityState.message,
+  });
   function readForm() {
-    const current = controller.getState(), fields = Object.fromEntries(new FormData(root.querySelector('[data-fa-form]')));
-    fields.factors = list(current.draft.factors).map((factor, index) => ({ ...factor, enabled: Object.hasOwn(fields, `factor-${index}-enabled`), lookback: fields[`factor-${index}-lookback`], direction: fields[`factor-${index}-direction`] }));
-    return parseFactorActivityDraft(current.draft, fields);
+    const fields = Object.fromEntries(new FormData(root.querySelector('[data-fa-form]')));
+    fields.factors = list(activityState.draft.factors).map((factor, index) => ({ ...factor, enabled: Object.hasOwn(fields, `factor-${index}-enabled`), lookback: fields[`factor-${index}-lookback`], direction: fields[`factor-${index}-direction`] }));
+    return parseFactorActivityDraft(activityState.draft, fields);
+  }
+  function renderControls(state) {
+    const busy = state.busy || market.getState().busy;
+    const editor = root.querySelector('.fa-editor'); if (editor) editor.disabled = busy;
+    for (const button of root.querySelectorAll('[data-fa-action]')) {
+      const action = button.dataset.faAction;
+      button.disabled = busy || action === 'download' && (!state.report || state.stale || state.dirty || Boolean(formError)) || action === 'save' && state.revisionConflict;
+    }
+    field('data').hidden = market.getState().source !== 'legacy';
+    root.querySelector('[data-fa-action="reload"]').hidden = !state.revisionConflict;
   }
   function render(state) {
+    activityState = state;
     const data = state.schema?.dataSummary || {};
     const summaryHtml = renderActivitySummary(state);
     if (summaryHtml !== renderedSummary) { field('summary').innerHTML = summaryHtml; renderedSummary = summaryHtml; }
     field('version').textContent = state.dirty ? `草稿未保存 · 基于版本 ${state.revision}` : state.stale ? '旧报告已过期' : state.revision !== null ? `参数版本 ${state.revision}` : '等待本地参数';
-    field('data').innerHTML = keyValues([['本地数据范围', [data.firstDate, data.lastDate].filter(Boolean).join(' 至 ')], ['股票 / 日线记录', `${number(data.assets, 0)} / ${number(data.rows, 0)}`], ['交易日历', data.calendarAvailable === true ? '已提供' : '待检查'], ['当前数据源', data.path || data.source]]) + (state.schema && data.available === false ? notice('当前行情不可用，运行将返回不足原因。', 'warning') : '') + warnings(data.limitations);
+    field('data').innerHTML = keyValues([['旧缓存日线记录', number(data.rows, 0)], ['交易日历', data.calendarAvailable === true ? '已提供' : '待检查'], ['旧缓存路径', data.path || data.source]]) + (state.schema && data.available === false ? notice('旧缓存行情不可用，运行将返回不足原因。', 'warning') : '') + warnings(data.limitations);
     const configKey = JSON.stringify(state.draft);
     if (state.draft) replaceMathContent(field('model'), renderActivityModelFormula(state.draft, { dirty: state.dirty }));
-    field('trials').innerHTML = renderParameterTrials(state.parameterTrials || {});
+    const trialsHtml = renderActivityParameterTrials(state);
+    if (trialsHtml !== renderedTrials) { field('trials').innerHTML = trialsHtml; renderedTrials = trialsHtml; }
     if (state.draft && (!renderedConfig || !state.dirty && (configKey !== renderedConfig || Boolean(formError)))) {
       formError = '';
       const advancedOpen = root.querySelector('[data-fa-advanced]')?.open;
       field('config').innerHTML = configHtml(state.draft, state.schema); renderedConfig = configKey;
       if (advancedOpen) root.querySelector('[data-fa-advanced]').open = true;
     }
-    const editor = root.querySelector('.fa-editor'); if (editor) editor.disabled = state.busy;
-    for (const button of root.querySelectorAll('[data-fa-action]')) {
-      const action = button.dataset.faAction;
-      button.disabled = state.busy || action === 'run' && (state.dirty || state.revision === null || state.revisionConflict || Boolean(formError)) || action === 'download' && (!state.report || state.stale || state.dirty || Boolean(formError)) || action === 'save' && state.revisionConflict;
-    }
-    root.querySelector('[data-fa-action="reload"]').hidden = !state.revisionConflict;
+    renderControls(state);
+    renderMarketPanel();
     const status = field('status'); status.textContent = formError || state.error || state.message; status.dataset.tone = formError || state.error ? 'error' : '';
     root.querySelector('.fa-lab')?.setAttribute('aria-busy', String(state.busy));
     const reportKey = JSON.stringify([state.report, state.stale, state.staleReasons, state.dirty]);
@@ -359,16 +401,23 @@ export function mountFactorActivityLab({ root = globalThis.document?.querySelect
       return;
     }
     const button = event.target.closest('[data-fa-action]'); if (!button || button.disabled) return;
-    if (button.dataset.faAction === 'refresh') execute(() => controller.refresh());
+    if (button.dataset.faAction === 'refresh') {
+      execute(() => controller.refresh());
+      void market.refreshStatus();
+    }
     if (button.dataset.faAction === 'reload') execute(() => controller.refresh({ discardDraft: true }));
-    if (button.dataset.faAction === 'run') execute(() => controller.run());
     if (button.dataset.faAction === 'download') execute(async () => {
       const report = await controller.download();
       const url = URL.createObjectURL(new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' }));
       const anchor = root.ownerDocument.createElement('a'); anchor.href = url; anchor.download = 'factor-activity-report.json'; anchor.click(); URL.revokeObjectURL(url);
     });
   });
-  function start() { if (!started && isVisible()) { started = true; execute(() => controller.refresh()); } }
+  function start() {
+    if (started || !isVisible()) return;
+    started = true;
+    execute(() => controller.refresh());
+    void market.refreshStatus();
+  }
   start();
   // Navigation changes may reveal a lazily mounted panel.
   if (!started && globalThis.MutationObserver) {
@@ -378,7 +427,7 @@ export function mountFactorActivityLab({ root = globalThis.document?.querySelect
   // Recheck signatures while the panel is visible, without interrupting an active edit.
   const timer = globalThis.setInterval?.(() => {
     if (root.isConnected === false) { globalThis.clearInterval(timer); return; }
-    if (!started || root.ownerDocument.hidden || !isVisible() || controller.getState().busy) return;
+    if (!started || root.ownerDocument.hidden || !isVisible() || activityState.busy || market.getState().busy) return;
     const focused = root.ownerDocument.activeElement;
     if (focused?.closest?.('[data-fa-form]')) return;
     execute(() => controller.refresh());

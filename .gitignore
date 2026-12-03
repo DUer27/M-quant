@@ -5,6 +5,7 @@ platform/quant-factor-platform/data/return-mapping/
 node_modules/
 outputs/backtest-database/
 outputs/live-market-data/
+outputs/research-market-data/
 tools/windows/deployment.json
 tools/windows/logs/
 .env.local

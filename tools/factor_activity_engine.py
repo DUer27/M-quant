@@ -18,6 +18,8 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from research_data_snapshot import CALENDAR_SOURCE, NO_MARKET_DATA, load_research_snapshot
+
 HORIZON = 10
 AUXILIARY_HORIZONS = (5, 20)
 MAX_HORIZON = 20
@@ -160,7 +162,7 @@ def _json_safe(value):
     return value
 
 
-def _load_source(project_root: Path, config: dict):
+def _load_legacy_source(project_root: Path, config: dict):
     runtime = project_root / 'outputs/live-market-data'
     try:
         status = json.loads((runtime / 'status.json').read_text(encoding='utf-8'))
@@ -217,6 +219,27 @@ def _load_source(project_root: Path, config: dict):
         frame.loc[~np.isfinite(frame[field]) | (frame[field] <= 0), field] = np.nan
     frame = frame.sort_values(['date', 'code']).reset_index(drop=True)
     sources = sorted(frame['source'].dropna().astype(str).unique().tolist()) if 'source' in frame else []
+    data = {'source': ', '.join(sources) or 'status.last_success.snapshot', 'path': str(path.relative_to(project_root)),
+            'calendarSource': calendar_raw.get('source', 'local calendar.json'),
+            'adjustment': success.get('adjust', 'unknown'), 'volumeUnit': success.get('volume_unit', 'unknown')}
+    return frame, calendar, data
+
+
+def _load_source(project_root: Path, config: dict, market_data=NO_MARKET_DATA):
+    if market_data is NO_MARKET_DATA:
+        frame, calendar, data = _load_legacy_source(project_root, config)
+    else:
+        require_amount = any(f['enabled'] and f['id'] == 'liquidity' for f in config['factors'])
+        frame, calendar, m = load_research_snapshot(project_root, market_data, 'factor-activity', require_amount)
+        if config['asOf']:
+            cutoff = pd.Timestamp(config['asOf'])
+            frame = frame.loc[frame['date'] <= cutoff].copy()
+            calendar = calendar[calendar <= cutoff]
+            if frame.empty:
+                raise ValueError('asOf之前没有实际行情。')
+        data = {'source':m['source'], 'snapshotId':m['snapshotId'],
+                'path':f"outputs/research-market-data/snapshots/{m['snapshotId']}/{m['dataPath']}",
+                'calendarSource':CALENDAR_SOURCE, 'adjustment':m['adjustment'], 'volumeUnit':m['volumeUnit']}
     limitations = [
         '仅使用快照内的静态当前跟踪成分；缺少历史时点成分、退市及成分进出记录，存在存活和选择偏差。',
         '价格为回溯复权研究口径，非历史时点复权数据；复权因子可能含事后公司行动信息。',
@@ -225,12 +248,9 @@ def _load_source(project_root: Path, config: dict):
     ]
     if len(calendar) and _iso(frame['date'].max()) < (config['asOf'] or _iso(frame['date'].max())):
         limitations.append('所选截止日晚于快照最后行情；报告以实际最后行情为截止，不延长日历或补价格。')
-    data = {'source': ', '.join(sources) or 'status.last_success.snapshot', 'path': str(path.relative_to(project_root)),
-            'firstDate': _iso(frame['date'].min()), 'lastDate': _iso(frame['date'].max()),
-            'assets': int(frame['code'].nunique()), 'rows': int(len(frame)), 'limitations': limitations,
-            'calendarSource': calendar_raw.get('source', 'local calendar.json'),
-            'adjustment': success.get('adjust', 'unknown'),
-            'volumeUnit': success.get('volume_unit', 'unknown'), 'missingPricePolicy': '真实日历对齐，缺失价格保留缺失，不前向填充。'}
+    data.update(firstDate=_iso(frame['date'].min()), lastDate=_iso(frame['date'].max()),
+                assets=int(frame['code'].nunique()), rows=len(frame), limitations=limitations,
+                missingPricePolicy='真实日历对齐，缺失价格保留缺失，不前向填充。')
     return frame, calendar, data
 
 
@@ -490,10 +510,10 @@ def _simulation(frame, exposures, weights_by_date, base_weights, config, calenda
     return simulation
 
 
-def analyze(project_root, config=None) -> dict:
+def analyze(project_root, config=None, market_data=NO_MARKET_DATA) -> dict:
     config = validated_config(config)
     root = Path(project_root).resolve()
-    frame, calendar, data = _load_source(root, config)
+    frame, calendar, data = _load_source(root, config, market_data)
     fields = _aligned_fields(frame, calendar)
     exposures = _factor_exposures(fields, config)
     labels = {h: _forward_labels(fields, h) for h in (5, HORIZON, 20)}
@@ -576,11 +596,11 @@ def analyze(project_root, config=None) -> dict:
 def main():
     try:
         request = json.load(sys.stdin)
-        if not isinstance(request, dict) or set(request) - {'projectRoot', 'config', 'action'} or request.get('action', 'analyze') != 'analyze':
+        if not isinstance(request, dict) or set(request) - {'projectRoot', 'config', 'action', 'marketData'} or request.get('action', 'analyze') != 'analyze':
             raise ValueError('仅接受analyze请求。')
         if not isinstance(request.get('projectRoot'), str):
             raise ValueError('projectRoot须为项目路径。')
-        report = analyze(request['projectRoot'], request.get('config'))
+        report = analyze(request['projectRoot'], request.get('config'), request.get('marketData', NO_MARKET_DATA))
         json.dump(report, sys.stdout, ensure_ascii=False, allow_nan=False)
         sys.stdout.write('\n')
     except (ValueError, OSError, KeyError, TypeError) as exc:
