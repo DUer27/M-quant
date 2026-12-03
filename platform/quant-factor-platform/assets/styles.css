@@ -2953,7 +2953,7 @@ meter {
 .quant-engineer-library-panel .quant-engineer-factor-card, .quant-engineer-library-panel .quant-engineer-strategy-card { cursor: pointer; }
 .quant-engineer-library-panel .quant-engineer-factor-card:hover, .quant-engineer-library-panel .quant-engineer-strategy-card:hover { border-color: var(--primary); box-shadow: 0 4px 14px rgba(20,110,180,.08); }
 .quant-engineer-library-panel .quant-engineer-factor-card { position: relative; }
-.quant-engineer-library-panel .quant-engineer-strategy-card::after { color: var(--primary); content: '点击查看详情'; font-size: 10px; position: absolute; right: 12px; top: 12px; }
+
 .quant-engineer-library-panel .quant-engineer-factor-card, .quant-engineer-library-panel .quant-engineer-strategy-card { position: relative; }
 .quant-engineer-strategy-library-grid { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .quant-engineer-library-panel .quant-engineer-strategy-card dl { margin-top: 8px; }
