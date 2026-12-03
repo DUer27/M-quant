@@ -338,8 +338,8 @@ function renderResult(result) {
 
 async function persistResult(result, payload, text) {
   const documentIds = await persistMaterials(text);
-  const saved = await persistAnalysis(result, payload, documentIds);
-  window.dispatchEvent(new CustomEvent('quant-engineer:analysis-saved', { detail: { analysisId: saved.id } }));
+  const saved = result.duplicate ? null : await persistAnalysis(result, payload, documentIds);
+  if (saved) window.dispatchEvent(new CustomEvent('quant-engineer:analysis-saved', { detail: { analysisId: saved.id } }));
   await loadDatabaseOverview();
   return documentIds;
 }
@@ -378,8 +378,13 @@ async function analyze() {
     setSignal('engine', usingExternalApi || usingServerApi ? 'good' : 'local', usingExternalApi || usingServerApi ? 'API 分析完成' : '本地演示完成');
     try {
       const documentIds = await persistResult(result, payload, text);
-      setSignal('storage', 'good', `已保存 ${documentIds.length} 份资料`);
-      setText('#quant-engineer-input-status', `分析结果已保存到数据库，关联 ${documentIds.length} 份资料。`);
+      if (result.duplicate) {
+        setSignal('storage', 'watch', `已保存 ${documentIds.length} 份资料，结果未重复写入`);
+        setText('#quant-engineer-input-status', `因子和策略已生成；本次结果与历史分析相同，已展示并保存资料，但未重复写入分析记录。关联 ${documentIds.length} 份资料。`);
+      } else {
+        setSignal('storage', 'good', `已保存 ${documentIds.length} 份资料`);
+        setText('#quant-engineer-input-status', `分析结果已保存到数据库，关联 ${documentIds.length} 份资料。`);
+      }
     } catch (storageError) {
       setSignal('storage', 'error', '保存失败');
       setText('#quant-engineer-input-status', `分析完成，但数据库保存失败：${storageError.message}`);

@@ -95,6 +95,23 @@ position-stress-selection.json
 
 因子、策略、短回测、核心回测、压力测试、审计和模拟观察结果都可能写入该目录。行情原始数据通常比代码大很多，并且会随着自动更新继续增长。
 
+## 3. 文件解析运行依赖
+
+量化工程师的文件分析依赖服务器上的格式解析工具。生产服务器应安装：
+
+```bash
+sudo apt-get install -y poppler-utils unzip antiword
+```
+
+对应关系：
+
+- `poppler-utils` 提供 `pdftotext`，用于 PDF；
+- `unzip` 用于 DOCX 的 Word XML；
+- `antiword` 用于旧版 `.doc`；
+- XLS/XLSX/PPTX 等 OOXML 文件由项目内的 `tools/extract_document_text.py` 提取文本。
+
+如果只上传文件但服务器缺少这些依赖，文件可能仍会保存到数据库，但正文为空，模型就无法从文件中产生因子。升级或迁移服务器后必须重新检查这些依赖。
+
 ## 3. 共享范围
 
 ### 通过服务器域名访问

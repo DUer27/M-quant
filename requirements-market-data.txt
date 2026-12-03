@@ -7,3 +7,6 @@ tzdata==2026.6
 pytdx==1.72
 # 短区间真实日线、交易状态及公司行动查询。
 baostock==0.9.3
+# Optional document readers used by the Quant Engineer file parser.
+openpyxl==3.1.5
+xlrd==2.0.2

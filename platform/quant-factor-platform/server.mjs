@@ -8484,11 +8484,13 @@ async function analyzeWithQuantEngineerApi(payload) {
       ? [`${quantEngineerApiBaseUrl}/chat/completions`]
       : [`${quantEngineerApiBaseUrl}/chat/completions`, `${quantEngineerApiBaseUrl}/responses`];
   let lastError = null;
+  let lastNormalized = null;
   for (let attempt = 0; attempt < 3; attempt += 1) {
     const variation = attempt === 0 ? '' : `\n\n这是第 ${attempt + 1} 次独立拆解。上一轮结果与历史结果重复，请换一个不重叠的研究角度：重新阅读全文，拆分不同的经济机制；不要复述已有因子或策略；只有原文有依据的内容才能输出。`;
     for (const endpoint of endpoints) {
       try {
         const normalized = normalizeQuantEngineerResult(await callQuantEngineerEndpoint(endpoint, constrainedPayload, systemPrompt + productCompositionPrompt, userPrompt + variation), constrainedPayload);
+        lastNormalized = normalized;
         if (!quantEngineerDb.hasAnalysisHash(quantEngineerResultHash(normalized))) return normalized;
         lastError = new Error('模型返回了与历史分析完全相同的结果');
       } catch (error) {
@@ -8496,8 +8498,11 @@ async function analyzeWithQuantEngineerApi(payload) {
       }
     }
   }
+  if (lastNormalized) {
+    return { ...lastNormalized, duplicate: true, duplicateReason: '模型结果与历史分析相同；已展示本次结果，但未重复写入分析记录。' };
+  }
   const duplicateError = lastError || new Error('量化工程 API 调用失败');
-  duplicateError.status = duplicateError.status || 409;
+  duplicateError.status = duplicateError.status || 502;
   throw duplicateError;
 }
 

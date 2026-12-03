@@ -2,7 +2,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { createHash, randomUUID } from 'node:crypto';
 import { inflateSync } from 'node:zlib';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, unlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { createStrategyProductStore } from './quant-engineer-product-store.mjs';
 
@@ -193,6 +193,36 @@ export function createQuantEngineerDb({ platformRoot }) {
       .trim() || null;
   }
 
+  function extractLegacyDocText(filePath) {
+    const candidates = [process.env.ANTIWORD_PATH, 'antiword'].filter(Boolean);
+    for (const executable of candidates) {
+      const result = spawnSync(executable, [filePath], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
+      if (result.status === 0 && result.stdout?.trim()) return result.stdout.replace(/\u0000/g, '').trim();
+    }
+    return null;
+  }
+
+  function extractWithPython(filePath) {
+    const helper = join(platformRoot, '..', '..', 'tools', 'extract_document_text.py');
+    if (!existsSync(helper)) return null;
+    const executable = process.env.PYTHON || 'python3';
+    const result = spawnSync(executable, [helper, filePath], { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
+    if (result.status === 0 && result.stdout?.trim()) return result.stdout.replace(/\u0000/g, '').trim();
+    return null;
+  }
+
+  function extractDocumentText(filePath, extension) {
+    const normalized = String(extension || extname(filePath)).toLowerCase();
+    if (normalized === '.pdf') return extractPdfText(filePath);
+    if (normalized === '.docx') return extractDocxText(filePath);
+    if (normalized === '.doc') return extractLegacyDocText(filePath) || extractWithPython(filePath);
+    if (['.xlsx', '.xls', '.pptx', '.ppt'].includes(normalized)) return extractWithPython(filePath);
+    if (['.txt', '.md', '.csv', '.json', '.log'].includes(normalized)) {
+      try { return readFileSync(filePath, 'utf8').replace(/^\uFEFF/, '').trim() || null; } catch { return null; }
+    }
+    return null;
+  }
+
   function resultHash(result) {
     return createHash('sha256').update(JSON.stringify(result || {})).digest('hex');
   }
@@ -243,7 +273,7 @@ export function createQuantEngineerDb({ platformRoot }) {
     const finalStoredName = existing?.stored_name || storedName;
     const finalStoragePath = existing?.storage_path || storagePath;
     writeFileSync(finalStoragePath, buffer);
-    const extractedText = contentText || (extension === '.docx' ? extractDocxText(finalStoragePath) : extension === '.pdf' ? extractPdfText(finalStoragePath) : null);
+    const extractedText = contentText || extractDocumentText(finalStoragePath, extension);
     const finalContentText = extractedText || contentText;
     if (existing) {
       db.prepare(`UPDATE documents SET original_name = ?, mime_type = ?, extension = ?, size_bytes = ?, sha256 = ?, storage_path = ?, content_text = ?, source_kind = ?, status = 'stored', updated_at = ? WHERE id = ?`).run(
@@ -432,9 +462,16 @@ export function createQuantEngineerDb({ platformRoot }) {
     return [];
   }
 
-  for (const row of db.prepare("SELECT id, storage_path, extension FROM documents WHERE content_text IS NULL AND extension IN ('.pdf', '.docx')").all()) {
+  // Older local uploads may contain an absolute workstation path. Rebind them to
+  // the server's document directory before extracting text or serving downloads.
+  for (const row of db.prepare('SELECT id, stored_name, storage_path FROM documents').all()) {
+    if (row.storage_path && existsSync(row.storage_path)) continue;
+    const rebound = row.stored_name ? join(documentsRoot, row.stored_name) : null;
+    if (rebound && existsSync(rebound)) db.prepare('UPDATE documents SET storage_path = ?, updated_at = ? WHERE id = ?').run(rebound, now(), row.id);
+  }
+  for (const row of db.prepare("SELECT id, storage_path, extension FROM documents WHERE content_text IS NULL OR TRIM(content_text) = ''").all()) {
     if (!row.storage_path || !existsSync(row.storage_path)) continue;
-    const extracted = row.extension === '.pdf' ? extractPdfText(row.storage_path) : extractDocxText(row.storage_path);
+    const extracted = extractDocumentText(row.storage_path, row.extension);
     if (extracted) db.prepare('UPDATE documents SET content_text = ?, updated_at = ? WHERE id = ?').run(extracted, now(), row.id);
   }
 
