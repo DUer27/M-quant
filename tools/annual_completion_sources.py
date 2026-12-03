@@ -21,14 +21,15 @@ class Sources:
         self.last = 0.
         self.failures = {}
 
-    def fetch(self, name, url, params=None, referer=None):
+    def fetch(self, name, url, params=None, referer=None, binary=False):
         host = urlsplit(url).hostname
         policy = read(WORK/'source-policy.json', {'disabledHosts': {}})
         if host in policy['disabledHosts'] or host == 'static.sse.com.cn' or 'baostock' in host:
             raise ValueError('来源已禁用，禁止重试：'+host)
         path = WORK/'sources'/(name+'.json')
         existing = read(path)
-        if existing and existing.get('parameters') == (params or {}) and existing.get('httpStatus') == 200:
+        if (existing and existing.get('parameters') == (params or {}) and existing.get('httpStatus') == 200
+                and (not binary or existing.get('binaryFile') and (WORK/existing['binaryFile']).exists())):
             return existing
         delay = 1.2-(time.monotonic()-self.last)
         if delay > 0:
@@ -38,18 +39,27 @@ class Sources:
         try:
             response = self.session.get(url, params=params, headers={'User-Agent': 'Mozilla/5.0',
                 'Referer': referer or 'https://'+host+'/'}, timeout=(6, 20))
-            value.update(source=response.url, httpStatus=response.status_code, text=response.text,
+            value.update(source=response.url, httpStatus=response.status_code,
                          sha256=hashlib.sha256(response.content).hexdigest())
-            try:
-                value['data'] = response.json()
-            except ValueError:
-                pass
+            if binary and response.status_code == 200 and response.content.startswith((b'PK', b'\xd0\xcf\x11\xe0')):
+                target = path.with_suffix('.xlsx' if response.content.startswith(b'PK') else '.xls')
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(response.content)
+                value['binaryFile'] = str(target.relative_to(WORK)).replace('\\', '/')
+            else:
+                value['text'] = response.text
+                try:
+                    value['data'] = response.json()
+                except ValueError:
+                    pass
             atomic(path, value)
             if response.status_code in (401, 403, 429):
                 policy['disabledHosts'][host] = {'httpStatus': response.status_code, 'retryAllowed': False,
                     'detectedAt': value['retrievedAt']}
                 atomic(WORK/'source-policy.json', policy)
             response.raise_for_status()
+            if binary and not value.get('binaryFile'):
+                raise ValueError('来源没有返回Excel文件，禁止把错误页作为证据')
             self.failures[host] = 0
         except requests.RequestException as error:
             self.failures[host] = self.failures.get(host, 0)+1
@@ -242,6 +252,23 @@ def szse_halts(probe_only=False):
         'parameters': common, 'rows': rows, 'total': total, 'receipts': receipts})
 
 
+def szse_halts_export():
+    import pandas as pd
+    sources = Sources()
+    params = {'SHOWTYPE': 'xlsx', 'CATALOGID': '1798', 'TABKEY': 'tab1',
+              'txtKsrq': '2009-01-01', 'txtZzrq': '2025-12-31'}
+    value = sources.fetch('szse-halts-export', 'https://www.szse.cn/api/report/ShowReport', params,
+        'https://www.szse.cn/disclosure/memo/index.html', binary=True)
+    path = WORK/value['binaryFile']
+    frame = pd.read_excel(path, dtype=str).fillna('')
+    print(json.dumps({'rows': len(frame), 'columns': list(frame.columns), 'sample': frame.head(3).to_dict('records')}, ensure_ascii=True))
+    expected = read(WORK/'sources/szse-halts/p1.json')['data'][0]['metadata']['recordcount']
+    if len(frame) != expected:
+        raise ValueError('深交所导出行数与JSON报告计数不一致')
+    atomic(WORK/'szse-halts-export.json', {'source': value['source'], 'sourceSha256': value['sha256'],
+        'columns': list(frame.columns), 'rows': frame.to_dict('records'), 'expectedRows': expected, 'complete': True})
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--extended', action='store_true')
@@ -251,6 +278,7 @@ if __name__ == '__main__':
     parser.add_argument('--bonus-listings', action='store_true')
     parser.add_argument('--szse-halts', action='store_true')
     parser.add_argument('--szse-probe', action='store_true')
+    parser.add_argument('--szse-export', action='store_true')
     args = parser.parse_args()
     if args.dividends:
         dividend_main()
@@ -260,5 +288,7 @@ if __name__ == '__main__':
         bonus_listings()
     elif args.szse_halts or args.szse_probe:
         szse_halts(args.szse_probe)
+    elif args.szse_export:
+        szse_halts_export()
     else:
         probe(args.extended, args.discover)
