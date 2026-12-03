@@ -1,6 +1,6 @@
 import {readFileSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
-import {DEFAULT_BACKTEST_CONFIG} from './spec.mjs';
+import {DEFAULT_BACKTEST_CONFIG,dailyStrategySpec} from './spec.mjs';
 import {describeProjectAdapter} from './adapters/index.mjs';
 
 const read=(path,fallback)=>{try{return JSON.parse(readFileSync(path,'utf8').replace(/^\uFEFF/,''));}catch{return fallback;}};
@@ -38,9 +38,9 @@ export function createProjectStrategyCatalog({projectRoot,getLiveStrategies=()=>
       if(!row?.id||typeof row.name!=='string')return;
       const previous=byId.get(row.id),sources=[...(previous?.sources||[]),origin];
       byId.set(row.id,{id:row.id,name:row.name,status:row.status||previous?.status||'unknown',sources,
-        implementation:row.id==='core_volume_price_trend_v1'?'backtest/adapters/core-volume-price.mjs:createCorePriceAdapter':'项目内定义/信号路线，执行入口待逐项适配',
+        implementation:row.id==='core_volume_price_trend_v1'?'backtest/adapters/core-volume-price.mjs:createCorePriceAdapter':row.id==='kline_assisted_confirmation'?'backtest/adapters/kline-confirmation.mjs:createKlineConfirmationAdapter':'项目内定义/信号路线，执行入口待逐项适配',
         adaptation:describeProjectAdapter(row.id),
-        canConfigure:row.id===DEFAULT_BACKTEST_CONFIG.strategy.id,canRunBacktest:false,
+        canConfigure:!!dailyStrategySpec(row.id),canRunBacktest:false,
         requirements:needs[row.id]||['strategy_adapter','historical_universe',...defaultNeeds]});
     };
     for(const row of getLiveStrategies()||[])add(row,'platform/quant-factor-platform/server.mjs:buildLiveStrategySignals');

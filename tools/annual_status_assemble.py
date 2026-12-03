@@ -56,6 +56,9 @@ def build():
     sessions=sorted(d for d in calendar if '2022-12-30'<=d<='2025-12-31')
     if not sessions or sessions[0]!='2022-12-30':raise ValueError('缺少回测起点前一交易日')
     names=json.loads((BASE/'szse-name-intervals.json').read_text(encoding='utf-8'))['intervals']
+    from annual_st_overlay import load_sh_evidence,load_cross_evidence
+    sh_names,sh_anchors=load_sh_evidence()
+    cross_st=load_cross_evidence()
     sse=json.loads((BASE/'sse-suspensions.json').read_text(encoding='utf-8'))
     suspensions=defaultdict(list)
     for row in sse['rows']:
@@ -93,6 +96,7 @@ def build():
             for session in sessions:
                 if session<stock['listed_date'] or stock.get('delisted_date') and session>=stock['delisted_date']:continue
                 observed=positive_bar(raw.get(session));interval=state_at(names.get(code,[]),session)
+                if stock['exchange']=='sh':interval=state_at(sh_names.get(code,[]),session) or sh_anchors.get((code,session))
                 suspended=any(suspension_on(e,session) for e in suspensions[code])
                 if stock['exchange']=='bj':
                     # 北交所上市提示提供初始简称；之后只使用明确风险警示/简称变更事件。
@@ -107,6 +111,7 @@ def build():
                         elif kind=='0700':halted=False
                     if st_value is not None:interval={'isST':st_value,'source':'bse.official_events','effectiveDate':st_origin}
                     suspended=halted is True
+                if interval is None:interval=cross_st.get((code,session))
                 st,trade,ss,ts,problems=combine(cache.get(session,{}),interval,observed,suspended)
                 counts['expectedRows']+=1
                 if observed:counts['observedTradingRows']+=1
@@ -132,6 +137,9 @@ def build():
     destination=folder/'status-evidence.sqlite';temporary.replace(destination)
     out={'schema':'annual-status-coverage.v1','updatedAt':datetime.now(timezone.utc).isoformat(),'state':'partial','requestedRange':{'start':'2023-01-01','end':'2025-12-31'},'includesBaseDate':'2022-12-30','targetStocks':len(stocks),'counts':dict(totals),'byExchange':{k:dict(v) for k,v in by_exchange.items()},'sources':{'baostock':'成功缓存，仅离线复用，拒绝访问后未重试','szse':'官方历史简称变更，仅生效区间内识别ST','sse':'官方历史停复牌记录，排除转债转股，未确认的终止日边界保留未知','bse':'官方股票上市、简称、风险警示及停复牌提示','observedBars':'真实正成交量和成交额日线可确认当日有交易，缺K线不推断停牌'},'issueExamples':issue_examples,'database':str(destination.relative_to(ROOT)).replace('\\','/'),'databaseKind':'mutable_stage2_evidence_not_frozen_backtest_snapshot','stocks':per_stock,'canRunBacktest':False,'blockers':['历史ST状态仍有未知日期，主要集中于沪市', '停复牌交易状态仍有未知日期', '2条交易状态来源冲突尚未裁定', '公司行动派息日和送转上市日尚有缺口', '每日涨跌停价格及特殊交易阶段证据尚未核齐', '足够的前置预热和全A截面因子重算尚未验收', '完整三年的沪深300基准尚未通过年度准入核验', '冻结快照与2023—2025整段真实验收尚未完成']}
     if not master.get('symbolEffectiveDatesComplete'):out['blockers'].insert(0,'历史代码切换生效日期尚待核验')
+    if not totals['missingStRows']:out['blockers']=[b for b in out['blockers'] if not b.startswith('历史ST状态仍有未知日期')]
+    out['sources']['sseSt']='官方历史年末锚点、双源完整公告索引与正式正文生效日、IPO上市起点核验；保留退市整理阶段'
+    out['sources']['crossMarketSt']='深市IPO首日及四只历史未变更简称证券专项证据，北交所2020年初始交易提示；只补有来源的ST事实'
     atomic(BASE/'status-coverage.json',out)
     atomic(BASE/'collection-status.json',{'phase':'status_actions_gaps','state':'partial_alternative_sources_connected','updatedAt':out['updatedAt'],'targetStocks':len(stocks),'sourceStates':{'baostock':{'state':'disabled_access_denied'},'szse':{'state':'connected'},'sse':{'state':'connected'},'bse':{'state':'connected'}},'coverage':dict(totals),'canRunBacktest':False})
     atomic(BASE/'status-assembly-progress.json',{'state':'completed','phase':'coverage_audit','processed':len(stocks),'total':len(stocks),'updatedAt':out['updatedAt'],**dict(totals)})

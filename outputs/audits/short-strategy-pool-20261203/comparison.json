@@ -1,0 +1,522 @@
+{
+  "groupBy": "same_period",
+  "rows": [
+    {
+      "id": "core:7d6f43c7-d1ec-4b58-8882-15c4279a4162",
+      "runId": "7d6f43c7-d1ec-4b58-8882-15c4279a4162",
+      "engine": "core",
+      "engineLabel": "项目策略",
+      "validationOnly": false,
+      "strategyId": "core_volume_price_trend_v1",
+      "strategyName": "核心量价趋势策略 v1 · 历史OHLCV重建版",
+      "strategyVersion": "v1",
+      "variant": "historical_ohlcv_rank_v1",
+      "universeId": "csi300",
+      "benchmarkId": "000300.XSHG",
+      "benchmarkType": "price",
+      "start": "2026-11-02",
+      "end": "2026-11-27",
+      "baseDate": "2026-10-30",
+      "requestedStart": "2026-11-02",
+      "requestedEnd": "2026-11-27",
+      "observations": 20,
+      "initialCash": 1000000,
+      "currency": "CNY",
+      "createdAt": "2026-12-03T09:41:36.901Z",
+      "finishedAt": "2026-12-03T09:41:39.622Z",
+      "archivedAt": "2026-12-03T09:41:39.837Z",
+      "snapshotId": "5ab3461985269e02f914cd33bb4abd113d5468214a168cc880ad8467563db813",
+      "configHash": "3b552722c7436c7f48ea29817c9ceac9fe2e945aad309963f31d56dfd732fd82",
+      "comparisonKey": "622e492e246377bdd0dd39196cb776dcf2771065637af21c7dec774d5b0d63fa",
+      "reportHash": "e2a2a25e69cac3f31e85ecb55c8c1049f34704252d7ec66719297ba8df69c18c",
+      "artifactDir": "outputs/core-backtest/runs/7d6f43c7-d1ec-4b58-8882-15c4279a4162",
+      "metrics": {
+        "strategy_return": 0.01819750000000009,
+        "strategy_annual_return": 0.25511503575510863,
+        "excess_return": -0.0012396668013350265,
+        "benchmark_return": 0.019461292319334467,
+        "alpha": 0.2543846280222532,
+        "beta": -0.07080636476091125,
+        "sharpe": 1.7605846528454654,
+        "trade_win_rate": 0.5964912280701754,
+        "profit_loss_ratio": 1.2942587190525257,
+        "max_drawdown": 0.03499698117597294,
+        "sortino": 3.0601891624671005,
+        "daily_excess_return": 0.00005765628993052996,
+        "excess_max_drawdown": 0.05211152270541963,
+        "excess_sharpe": 0.0577343297361064,
+        "daily_win_rate": 0.45,
+        "winning_trades": 34,
+        "losing_trades": 23,
+        "information_ratio": -0.10326141007713142,
+        "strategy_volatility": 0.1339496156902933,
+        "benchmark_volatility": 0.2019225470512627,
+        "max_drawdown_interval": {
+          "start": "2026-11-20",
+          "end": "2026-11-26",
+          "recovery": null,
+          "peakValue": 1.04548989,
+          "troughValue": 1.0089009
+        }
+      },
+      "metricAvailability": {
+        "strategy_return": {
+          "status": "available",
+          "reason": null
+        },
+        "strategy_annual_return": {
+          "status": "available",
+          "reason": null
+        },
+        "excess_return": {
+          "status": "available",
+          "reason": null
+        },
+        "benchmark_return": {
+          "status": "available",
+          "reason": null
+        },
+        "alpha": {
+          "status": "available",
+          "reason": null
+        },
+        "beta": {
+          "status": "available",
+          "reason": null
+        },
+        "sharpe": {
+          "status": "available",
+          "reason": null
+        },
+        "trade_win_rate": {
+          "status": "available",
+          "reason": null
+        },
+        "profit_loss_ratio": {
+          "status": "available",
+          "reason": null
+        },
+        "max_drawdown": {
+          "status": "available",
+          "reason": null
+        },
+        "sortino": {
+          "status": "available",
+          "reason": null
+        },
+        "daily_excess_return": {
+          "status": "available",
+          "reason": null
+        },
+        "excess_max_drawdown": {
+          "status": "available",
+          "reason": null
+        },
+        "excess_sharpe": {
+          "status": "available",
+          "reason": null
+        },
+        "daily_win_rate": {
+          "status": "available",
+          "reason": null
+        },
+        "winning_trades": {
+          "status": "available",
+          "reason": null
+        },
+        "losing_trades": {
+          "status": "available",
+          "reason": null
+        },
+        "information_ratio": {
+          "status": "available",
+          "reason": null
+        },
+        "strategy_volatility": {
+          "status": "available",
+          "reason": null
+        },
+        "benchmark_volatility": {
+          "status": "available",
+          "reason": null
+        },
+        "max_drawdown_interval": {
+          "status": "available",
+          "reason": null
+        }
+      },
+      "grain": "full",
+      "period": "全区间",
+      "partial": false
+    },
+    {
+      "id": "core:a6a8c9ce-37f7-47e1-9581-44f12935ef90",
+      "runId": "a6a8c9ce-37f7-47e1-9581-44f12935ef90",
+      "engine": "core",
+      "engineLabel": "项目策略",
+      "validationOnly": false,
+      "strategyId": "kline_assisted_confirmation",
+      "strategyName": "K线辅助确认策略 · 历史OHLCV重建版",
+      "strategyVersion": "v1",
+      "variant": "historical_ohlcv_kline_240_v1",
+      "universeId": "csi300",
+      "benchmarkId": "000300.XSHG",
+      "benchmarkType": "price",
+      "start": "2026-11-02",
+      "end": "2026-11-27",
+      "baseDate": "2026-10-30",
+      "requestedStart": "2026-11-02",
+      "requestedEnd": "2026-11-27",
+      "observations": 20,
+      "initialCash": 1000000,
+      "currency": "CNY",
+      "createdAt": "2026-12-03T09:41:51.456Z",
+      "finishedAt": "2026-12-03T09:41:58.405Z",
+      "archivedAt": "2026-12-03T09:41:58.449Z",
+      "snapshotId": "5ab3461985269e02f914cd33bb4abd113d5468214a168cc880ad8467563db813",
+      "configHash": "fa808bffad1e4d8b7751aceffce0bf5d3c2a73b23a557c11eb30fa372534c37d",
+      "comparisonKey": "1b7ea7e5f7b709e1f737700811b7d6922b6d5e35f0a624dccd473c6bfd3e5680",
+      "reportHash": "106247c23312c3f9d4a3d505410a025f8d002c604baac8a45427ebcc06d0a744",
+      "artifactDir": "outputs/core-backtest/runs/a6a8c9ce-37f7-47e1-9581-44f12935ef90",
+      "metrics": {
+        "strategy_return": 0.019587770000000004,
+        "strategy_annual_return": 0.27688028003471077,
+        "excess_return": 0.00012406324950098302,
+        "benchmark_return": 0.019461292319334467,
+        "alpha": 0.25136769906654977,
+        "beta": 0.0034951721215572963,
+        "sharpe": 1.9729875986789736,
+        "trade_win_rate": 0.639344262295082,
+        "profit_loss_ratio": 1.0934242919548995,
+        "max_drawdown": 0.03206173051683603,
+        "sortino": 3.487885578310792,
+        "daily_excess_return": 0.00011166165622604196,
+        "excess_max_drawdown": 0.04762759110671555,
+        "excess_sharpe": 0.11906568557727869,
+        "daily_win_rate": 0.5,
+        "winning_trades": 39,
+        "losing_trades": 22,
+        "information_ratio": -0.040975889408168,
+        "strategy_volatility": 0.12786883105522323,
+        "benchmark_volatility": 0.2019225470512627,
+        "max_drawdown_interval": {
+          "start": "2026-11-20",
+          "end": "2026-11-26",
+          "recovery": null,
+          "peakValue": 1.04198836,
+          "troughValue": 1.00858041
+        }
+      },
+      "metricAvailability": {
+        "strategy_return": {
+          "status": "available",
+          "reason": null
+        },
+        "strategy_annual_return": {
+          "status": "available",
+          "reason": null
+        },
+        "excess_return": {
+          "status": "available",
+          "reason": null
+        },
+        "benchmark_return": {
+          "status": "available",
+          "reason": null
+        },
+        "alpha": {
+          "status": "available",
+          "reason": null
+        },
+        "beta": {
+          "status": "available",
+          "reason": null
+        },
+        "sharpe": {
+          "status": "available",
+          "reason": null
+        },
+        "trade_win_rate": {
+          "status": "available",
+          "reason": null
+        },
+        "profit_loss_ratio": {
+          "status": "available",
+          "reason": null
+        },
+        "max_drawdown": {
+          "status": "available",
+          "reason": null
+        },
+        "sortino": {
+          "status": "available",
+          "reason": null
+        },
+        "daily_excess_return": {
+          "status": "available",
+          "reason": null
+        },
+        "excess_max_drawdown": {
+          "status": "available",
+          "reason": null
+        },
+        "excess_sharpe": {
+          "status": "available",
+          "reason": null
+        },
+        "daily_win_rate": {
+          "status": "available",
+          "reason": null
+        },
+        "winning_trades": {
+          "status": "available",
+          "reason": null
+        },
+        "losing_trades": {
+          "status": "available",
+          "reason": null
+        },
+        "information_ratio": {
+          "status": "available",
+          "reason": null
+        },
+        "strategy_volatility": {
+          "status": "available",
+          "reason": null
+        },
+        "benchmark_volatility": {
+          "status": "available",
+          "reason": null
+        },
+        "max_drawdown_interval": {
+          "status": "available",
+          "reason": null
+        }
+      },
+      "grain": "full",
+      "period": "全区间",
+      "partial": false
+    }
+  ],
+  "warnings": [
+    "所选回测的策略、股票池、参数、费用、统计口径或代码版本存在差异；请结合详情判断可比性。",
+    "少于252个交易日的年化指标是公式外推，不能据此推断长期回报。"
+  ],
+  "metrics": [
+    {
+      "id": "strategy_return",
+      "label": "策略收益",
+      "unit": "percent",
+      "inputs": [
+        "daily_nav"
+      ],
+      "formula": "P_end - 1"
+    },
+    {
+      "id": "strategy_annual_return",
+      "label": "策略年化收益",
+      "unit": "percent",
+      "inputs": [
+        "daily_nav"
+      ],
+      "formula": "P_end^(N/n) - 1；P_end=0 时为 -1"
+    },
+    {
+      "id": "excess_return",
+      "label": "超额收益",
+      "unit": "percent",
+      "inputs": [
+        "daily_nav",
+        "benchmark_nav"
+      ],
+      "formula": "P_end / B_end - 1"
+    },
+    {
+      "id": "benchmark_return",
+      "label": "基准收益",
+      "unit": "percent",
+      "inputs": [
+        "benchmark_nav"
+      ],
+      "formula": "B_end - 1"
+    },
+    {
+      "id": "alpha",
+      "label": "阿尔法",
+      "unit": "percent",
+      "inputs": [
+        "daily_returns",
+        "benchmark_returns",
+        "risk_free_returns"
+      ],
+      "formula": "N × [mean(r_p-r_f) - beta × mean(r_b-r_f)]"
+    },
+    {
+      "id": "beta",
+      "label": "贝塔",
+      "unit": "ratio",
+      "inputs": [
+        "daily_returns",
+        "benchmark_returns",
+        "risk_free_returns"
+      ],
+      "formula": "cov(r_p-r_f, r_b-r_f) / var(r_b-r_f)"
+    },
+    {
+      "id": "sharpe",
+      "label": "夏普比率",
+      "unit": "ratio",
+      "inputs": [
+        "daily_returns",
+        "risk_free_returns"
+      ],
+      "formula": "sqrt(N) × mean(x) / std(x, ddof=1)"
+    },
+    {
+      "id": "trade_win_rate",
+      "label": "胜率",
+      "unit": "percent",
+      "inputs": [
+        "closed_positions"
+      ],
+      "formula": "盈利的已平仓持仓周期数 / 全部已平仓持仓周期数；保本计入分母"
+    },
+    {
+      "id": "profit_loss_ratio",
+      "label": "盈亏比",
+      "unit": "ratio",
+      "inputs": [
+        "closed_positions"
+      ],
+      "formula": "mean(盈利周期净盈亏金额) / abs(mean(亏损周期净盈亏金额))"
+    },
+    {
+      "id": "max_drawdown",
+      "label": "最大回撤",
+      "unit": "percent",
+      "inputs": [
+        "daily_nav"
+      ],
+      "formula": "max_t[1 - P_t / max_{s<=t}(P_s)]；显示正数幅度"
+    },
+    {
+      "id": "sortino",
+      "label": "索提诺比率",
+      "unit": "ratio",
+      "inputs": [
+        "daily_returns",
+        "risk_free_returns"
+      ],
+      "formula": "sqrt(N) × mean(x) / sqrt(mean(min(x,0)^2))；分母使用全部观测"
+    },
+    {
+      "id": "daily_excess_return",
+      "label": "日均超额收益",
+      "unit": "percent",
+      "inputs": [
+        "daily_returns",
+        "benchmark_returns"
+      ],
+      "formula": "mean(a)"
+    },
+    {
+      "id": "excess_max_drawdown",
+      "label": "超额收益最大回撤",
+      "unit": "percent",
+      "inputs": [
+        "daily_nav",
+        "benchmark_nav"
+      ],
+      "formula": "令 E=P/B；max_t[1 - E_t / max_{s<=t}(E_s)]"
+    },
+    {
+      "id": "excess_sharpe",
+      "label": "超额收益夏普比率",
+      "unit": "ratio",
+      "inputs": [
+        "daily_returns",
+        "benchmark_returns"
+      ],
+      "formula": "sqrt(N) × mean(a) / std(a, ddof=1)；相对净值的门槛为 0"
+    },
+    {
+      "id": "daily_win_rate",
+      "label": "日胜率",
+      "unit": "percent",
+      "inputs": [
+        "daily_returns"
+      ],
+      "formula": "策略日收益大于 0 的交易日数 / 全部交易日数；空仓零收益日计入分母"
+    },
+    {
+      "id": "winning_trades",
+      "label": "盈利次数",
+      "unit": "count",
+      "inputs": [
+        "closed_positions"
+      ],
+      "formula": "净盈亏金额大于 0 的已平仓持仓周期数"
+    },
+    {
+      "id": "losing_trades",
+      "label": "亏损次数",
+      "unit": "count",
+      "inputs": [
+        "closed_positions"
+      ],
+      "formula": "净盈亏金额小于 0 的已平仓持仓周期数"
+    },
+    {
+      "id": "information_ratio",
+      "label": "信息比率",
+      "unit": "ratio",
+      "inputs": [
+        "daily_returns",
+        "benchmark_returns"
+      ],
+      "formula": "sqrt(N) × mean(d) / std(d, ddof=1)"
+    },
+    {
+      "id": "strategy_volatility",
+      "label": "策略波动率",
+      "unit": "percent",
+      "inputs": [
+        "daily_returns"
+      ],
+      "formula": "sqrt(N) × std(r_p, ddof=1)"
+    },
+    {
+      "id": "benchmark_volatility",
+      "label": "基准波动率",
+      "unit": "percent",
+      "inputs": [
+        "benchmark_returns"
+      ],
+      "formula": "sqrt(N) × std(r_b, ddof=1)"
+    },
+    {
+      "id": "max_drawdown_interval",
+      "label": "最大回撤区间",
+      "unit": "date_interval",
+      "inputs": [
+        "daily_nav"
+      ],
+      "formula": "最大回撤对应的峰值日期至谷值日期；相同最大幅度取首次，恢复日另记"
+    }
+  ],
+  "note": "区间收益由该区间前一个已保存净值基点计算；最大回撤在该区间重新计算。已平仓胜率按区间内退出的完整持仓周期统计，盈亏可能跨越区间起点。各次运行独立展示，不拼接净值、不相加年度收益。",
+  "reference": {
+    "referenceId": "core:7d6f43c7-d1ec-4b58-8882-15c4279a4162",
+    "requestedStart": "2026-11-02",
+    "requestedEnd": "2026-11-27",
+    "start": "2026-11-02",
+    "end": "2026-11-27",
+    "baseDate": "2026-10-30",
+    "initialTime": null,
+    "observations": 20,
+    "calendarHash": "bff1fe3507caf8aecfa122cebe544af5cdff15312642a5736bf0c55ae2d5cb49",
+    "signature": "7505d3f228640ad6c4e12ddda0a630e6d825c6348b59f0c677b5276db52176d9"
+  },
+  "unavailable": [],
+  "selectionNote": "同区间对比仅接纳请求起止日、实际全部交易日期和净值基点均一致的已保存回测；参数和费用差异另行提示。"
+}

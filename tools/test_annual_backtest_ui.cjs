@@ -30,12 +30,22 @@ const {chromium}=require(path.join(os.homedir(),'.cache/codex-runtimes/codex-pri
     assert.match(await page.locator('[data-annual="pipeline"]').textContent(),/新旧代码核验完成/);
     assert.match(await page.locator('[data-annual="pipeline"]').textContent(),/未确认生效日0组/);
     assert.ok(!(await page.locator('[data-annual="blockers"]').textContent()).includes('248组待核验'));
-    assert.ok(await page.locator('[data-annual="blockers"] li').count()>=8);
+    assert.ok(await page.locator('[data-annual="blockers"] li').count()>0);
+    if((await page.request.get(url+'/strategy-backtest-api/annual/spec')).ok()){
+      const current=await (await page.request.get(url+'/strategy-backtest-api/annual/spec')).json();
+      if(current.pipeline?.stVerification?.status==='passed')assert.match(await page.locator('[data-annual="pipeline"]').textContent(),/历史ST专项验收通过/);
+      if(current.pipeline?.components?.results?.benchmark?.status==='passed'){
+        assert.match(await page.locator('[data-annual="pipeline"]').textContent(),/三组件复用进度/);
+        assert.match(await page.locator('[data-annual="pipeline"]').textContent(),/728条双源逐日核验/);
+        assert.ok(!(await page.locator('[data-annual="blockers"]').textContent()).includes('完整三年的沪深300基准尚未通过'));
+      }
+
+    }
     const blocked=await page.request.post(url+'/strategy-backtest-api/annual/runs',{data:{}});assert.equal(blocked.status(),409);
     assert.match((await blocked.json()).error,/年度数据未就绪/);
     const rejected=await page.request.post(url+'/strategy-backtest-api/annual/prepare',{data:{startYear:2025,endYear:2023}});assert.equal(rejected.status(),409);
     const cross=await page.request.post(url+'/strategy-backtest-api/annual/runs',{data:{},headers:{Origin:'https://outside.invalid'}});assert.equal(cross.status(),403);
-    const folder=path.join(root,'outputs/audits/annual-engine-20261130');fs.mkdirSync(folder,{recursive:true});
+    const folder=path.join(root,'outputs/audits/annual-components-20261203');fs.mkdirSync(folder,{recursive:true});
     await page.locator('#annual-backtest-panel').screenshot({path:path.join(folder,'desktop.png')});
     await page.setViewportSize({width:390,height:844});await page.locator('#annual-backtest-panel').screenshot({path:path.join(folder,'mobile.png')});
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);assert.equal(overflow,false);assert.deepEqual(errors,[]);

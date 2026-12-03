@@ -1,0 +1,283 @@
+{
+  "source": "https://www.bse.cn/tradingtipsController/tradingtipsExPage.do",
+  "parameters": {
+    "xxfcbj[]": "2",
+    "label[]": [
+      "0",
+      "2"
+    ],
+    "typecode": "1000",
+    "companycode": "",
+    "publishDate": "",
+    "startTime": "2020-01-01",
+    "endTime": "2020-12-31",
+    "page": "5",
+    "needPublishDate": "true",
+    "isInit": "0",
+    "sortfield": "publish_date",
+    "sorttype": "asc"
+  },
+  "httpStatus": 200,
+  "text": "null([[{\"content\":[{\"comments\":\"每10股，送转0.000000股，派1.500000元\",\"companycode\":\"837242\",\"companyname\":\"XD建邦股\",\"productType\":\"10\",\"publishdate\":\"2020-09-24\",\"typecode\":\"0400\",\"typename\":\"除权除息\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"每10股，送转0.000000股，派3.000000元\",\"companycode\":\"830799\",\"companyname\":\"XD艾融软\",\"productType\":\"10\",\"publishdate\":\"2020-09-25\",\"typecode\":\"0400\",\"typename\":\"除权除息\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"每10股，送转0.000000股，派2.000000元\",\"companycode\":\"832278\",\"companyname\":\"XD鹿得医\",\"productType\":\"10\",\"publishdate\":\"2020-09-28\",\"typecode\":\"0400\",\"typename\":\"除权除息\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"\",\"companycode\":\"830839\",\"companyname\":\"N万通\",\"productType\":\"10\",\"publishdate\":\"2020-11-09\",\"typecode\":\"0700\",\"typename\":\"复牌\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"万通液压变更为N万通\",\"companycode\":\"830839\",\"companyname\":\"N万通\",\"productType\":\"10\",\"publishdate\":\"2020-11-09\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N万通变更为万通液压\",\"companycode\":\"830839\",\"companyname\":\"万通液压\",\"productType\":\"10\",\"publishdate\":\"2020-11-10\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"\",\"companycode\":\"871396\",\"companyname\":\"N常辅\",\"productType\":\"10\",\"publishdate\":\"2020-11-18\",\"typecode\":\"0700\",\"typename\":\"复牌\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"常辅股份变更为N常辅\",\"companycode\":\"871396\",\"companyname\":\"N常辅\",\"productType\":\"10\",\"publishdate\":\"2020-11-18\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N常辅变更为常辅股份\",\"companycode\":\"871396\",\"companyname\":\"常辅股份\",\"productType\":\"10\",\"publishdate\":\"2020-11-19\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"\",\"companycode\":\"430047\",\"companyname\":\"N诺思\",\"productType\":\"10\",\"publishdate\":\"2020-11-24\",\"typecode\":\"0700\",\"typename\":\"复牌\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"诺思兰德变更为N诺思\",\"companycode\":\"430047\",\"companyname\":\"N诺思\",\"productType\":\"10\",\"publishdate\":\"2020-11-24\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N诺思变更为诺思兰德\",\"companycode\":\"430047\",\"companyname\":\"诺思兰德\",\"productType\":\"10\",\"publishdate\":\"2020-11-25\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"\",\"companycode\":\"838030\",\"companyname\":\"N德众\",\"productType\":\"10\",\"publishdate\":\"2020-11-27\",\"typecode\":\"0700\",\"typename\":\"复牌\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"德众股份变更为N德众\",\"companycode\":\"838030\",\"companyname\":\"N德众\",\"productType\":\"10\",\"publishdate\":\"2020-11-27\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"每10股，送转0.000000股，派1.429000元\",\"companycode\":\"836263\",\"companyname\":\"XD中航泰\",\"productType\":\"10\",\"publishdate\":\"2020-11-30\",\"typecode\":\"0400\",\"typename\":\"除权除息\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N德众变更为德众股份\",\"companycode\":\"838030\",\"companyname\":\"德众股份\",\"productType\":\"10\",\"publishdate\":\"2020-11-30\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"龙泰家居变更为龙竹科技\",\"companycode\":\"831445\",\"companyname\":\"龙竹科技\",\"productType\":\"10\",\"publishdate\":\"2020-12-04\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"\",\"companycode\":\"835670\",\"companyname\":\"N数字人\",\"productType\":\"10\",\"publishdate\":\"2020-12-08\",\"typecode\":\"0700\",\"typename\":\"复牌\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"数字人变更为N数字人\",\"companycode\":\"835670\",\"companyname\":\"N数字人\",\"productType\":\"10\",\"publishdate\":\"2020-12-08\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N数字人变更为数字人\",\"companycode\":\"835670\",\"companyname\":\"数字人\",\"productType\":\"10\",\"publishdate\":\"2020-12-09\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"}],\"firstPage\":false,\"lastPage\":false,\"number\":5,\"numberOfElements\":20,\"size\":20,\"sort\":null,\"totalElements\":136,\"totalPages\":7}], [{\"typecode\":\"0200\",\"num\":3,\"typename\":\"增发上市\"},{\"typecode\":\"0400\",\"num\":9,\"typename\":\"除权除息\"},{\"typecode\":\"0700\",\"num\":41,\"typename\":\"复牌\"},{\"typecode\":\"1000\",\"num\":83,\"typename\":\"简称变更\"}], '2020-01-01','2020-12-31'])",
+  "retrievedAt": "2026-12-01T10:45:39.780223+00:00",
+  "data": [
+    [
+      {
+        "content": [
+          {
+            "comments": "每10股，送转0.000000股，派1.500000元",
+            "companycode": "837242",
+            "companyname": "XD建邦股",
+            "productType": "10",
+            "publishdate": "2020-09-24",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派3.000000元",
+            "companycode": "830799",
+            "companyname": "XD艾融软",
+            "productType": "10",
+            "publishdate": "2020-09-25",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派2.000000元",
+            "companycode": "832278",
+            "companyname": "XD鹿得医",
+            "productType": "10",
+            "publishdate": "2020-09-28",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "830839",
+            "companyname": "N万通",
+            "productType": "10",
+            "publishdate": "2020-11-09",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "万通液压变更为N万通",
+            "companycode": "830839",
+            "companyname": "N万通",
+            "productType": "10",
+            "publishdate": "2020-11-09",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N万通变更为万通液压",
+            "companycode": "830839",
+            "companyname": "万通液压",
+            "productType": "10",
+            "publishdate": "2020-11-10",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "871396",
+            "companyname": "N常辅",
+            "productType": "10",
+            "publishdate": "2020-11-18",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "常辅股份变更为N常辅",
+            "companycode": "871396",
+            "companyname": "N常辅",
+            "productType": "10",
+            "publishdate": "2020-11-18",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N常辅变更为常辅股份",
+            "companycode": "871396",
+            "companyname": "常辅股份",
+            "productType": "10",
+            "publishdate": "2020-11-19",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "430047",
+            "companyname": "N诺思",
+            "productType": "10",
+            "publishdate": "2020-11-24",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "诺思兰德变更为N诺思",
+            "companycode": "430047",
+            "companyname": "N诺思",
+            "productType": "10",
+            "publishdate": "2020-11-24",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N诺思变更为诺思兰德",
+            "companycode": "430047",
+            "companyname": "诺思兰德",
+            "productType": "10",
+            "publishdate": "2020-11-25",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "838030",
+            "companyname": "N德众",
+            "productType": "10",
+            "publishdate": "2020-11-27",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "德众股份变更为N德众",
+            "companycode": "838030",
+            "companyname": "N德众",
+            "productType": "10",
+            "publishdate": "2020-11-27",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派1.429000元",
+            "companycode": "836263",
+            "companyname": "XD中航泰",
+            "productType": "10",
+            "publishdate": "2020-11-30",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N德众变更为德众股份",
+            "companycode": "838030",
+            "companyname": "德众股份",
+            "productType": "10",
+            "publishdate": "2020-11-30",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "龙泰家居变更为龙竹科技",
+            "companycode": "831445",
+            "companyname": "龙竹科技",
+            "productType": "10",
+            "publishdate": "2020-12-04",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "835670",
+            "companyname": "N数字人",
+            "productType": "10",
+            "publishdate": "2020-12-08",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "数字人变更为N数字人",
+            "companycode": "835670",
+            "companyname": "N数字人",
+            "productType": "10",
+            "publishdate": "2020-12-08",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N数字人变更为数字人",
+            "companycode": "835670",
+            "companyname": "数字人",
+            "productType": "10",
+            "publishdate": "2020-12-09",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          }
+        ],
+        "firstPage": false,
+        "lastPage": false,
+        "number": 5,
+        "numberOfElements": 20,
+        "size": 20,
+        "sort": null,
+        "totalElements": 136,
+        "totalPages": 7
+      }
+    ],
+    [
+      {
+        "typecode": "0200",
+        "num": 3,
+        "typename": "增发上市"
+      },
+      {
+        "typecode": "0400",
+        "num": 9,
+        "typename": "除权除息"
+      },
+      {
+        "typecode": "0700",
+        "num": 41,
+        "typename": "复牌"
+      },
+      {
+        "typecode": "1000",
+        "num": 83,
+        "typename": "简称变更"
+      }
+    ],
+    "2020-01-01",
+    "2020-12-31"
+  ]
+}

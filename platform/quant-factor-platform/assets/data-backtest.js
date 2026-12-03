@@ -1,5 +1,5 @@
 import {mountShortBacktest} from './short-backtest.js?v=20261201-all-playback';
-import {mountCoreBacktest} from './core-backtest.js?v=20261201-all-playback';
+import {mountCoreBacktest} from './core-backtest.js?v=20261203-strategy-pool';
 import {strategySelectionName} from './strategy-labels.js';
 const root = document.querySelector('#data-backtest-view');
 mountShortBacktest();
@@ -40,7 +40,7 @@ function updateStrategyState(){
   const adaptation=strategy?.adaptation;
   field('strategy-adaptation').textContent=adaptation?`类型：${adaptation.familyLabel}；${adaptation.statusLabel}。${strategy.canRunBacktest?'当前已接通原公式因子、逐日历史成分与共用账户；当前连接的是已核验快照区间；三年全A任务请使用上方年度入口。':adaptation.requiresFinancials?'财报策略定义已保留；后续经独立财报接口接入。':adaptation.localAdapterReady?'信号适配已实现；本策略仍需对应数据快照通过检查。':'本路线仍需独立实现策略规则和数据提供者。'}`:'正在读取策略适配状态';
   field('validate').disabled=!strategy?.canConfigure;
-  field('config-help').textContent=strategy?.canRunBacktest?`已接通核心量价策略。可运行${strategy.availableRange.start}至${strategy.availableRange.end}内的交易日区间；其他股票池、日期和策略仍按数据条件阻断。`:strategy?.canConfigure?'已连接项目策略定义，可先检查所选历史范围和配置。':'该策略的执行接口和专属参数尚未适配；可先检查数据。';
+  field('config-help').textContent=strategy?.canRunBacktest?`已接通${strategy.name}。可运行${strategy.availableRange.start}至${strategy.availableRange.end}，可单独运行或批量运行全部已接通策略。`:strategy?.canConfigure?'已连接项目策略定义，可先检查所选历史范围和配置。':'该策略的执行接口和专属参数尚未适配；可先检查数据。';
   coreExecution?.updateAvailability(strategy);
   field('preflight').hidden=true;state.preflightRevision++;
 }
@@ -71,7 +71,7 @@ function setForm(config) {
 
 function readForm() {
   const c = clone(state.spec.defaultConfig);
-  c.strategy.id = field('strategy').value;
+  c.strategy = { ...(state.catalog.find(strategy=>strategy.id===field('strategy').value)?.defaultConfig?.strategy||c.strategy), id:field('strategy').value };
   c.universe.id = field('universe').value;
   c.benchmark.id = field('benchmark').value;
   c.period.start = field('start').value;
@@ -116,7 +116,7 @@ async function load() {
     field('secondary-metrics').innerHTML = spec.metrics.filter((m) => !primaryIds.includes(m.id)).map((m) => `<article class="db-secondary-metric" data-db-metric="${esc(m.id)}" title="${esc(m.formula)}"><span>${esc(m.label)}</span><strong>--</strong></article>`).join('');
     field('formulas').innerHTML = spec.metrics.map((m) => `<div><dt>${esc(m.label)}</dt><dd>${esc(m.formula)}</dd></div>`).join('');
     field('fields').disabled = false;
-    message(`已读取项目内 ${state.catalog.length} 条策略/模块路线。${spec.canRunBacktest?'核心量价策略已接通已验收短区间，其他路线保留独立准入。':'可先检查策略数据和配置。'}`);
+    message(`已读取项目内 ${state.catalog.length} 条策略/模块路线。${spec.canRunBacktest?`已有${state.catalog.filter(strategy=>strategy.canRunBacktest).length}条策略接通短期真实回测，可批量运行并按相同区间对比。`:'可先检查策略数据和配置。'}`);
     coreExecution?.refresh();
   } catch (error) {
     state.spec = null;

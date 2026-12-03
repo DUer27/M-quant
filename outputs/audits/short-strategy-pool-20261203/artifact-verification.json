@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-12-03T09:42:05.991Z",
+  "verified": [
+    {
+      "strategyId": "kline_assisted_confirmation",
+      "runId": "a6a8c9ce-37f7-47e1-9581-44f12935ef90",
+      "artifacts": 12,
+      "codeHashesVerified": true,
+      "databaseVerified": true
+    },
+    {
+      "strategyId": "core_volume_price_trend_v1",
+      "runId": "7d6f43c7-d1ec-4b58-8882-15c4279a4162",
+      "artifacts": 12,
+      "codeHashesVerified": true,
+      "databaseVerified": true
+    }
+  ]
+}

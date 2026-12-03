@@ -1035,7 +1035,8 @@
               </form>
               <p id="db-message" class="db-message" role="status" aria-live="polite">首次进入时加载参数配置。</p>
               <button id="db-retry" type="button" class="db-button" hidden>重新加载</button>
-              <div class="db-footer-actions"><button id="db-export" type="button" class="db-button" disabled>导出参数</button><button id="db-run" type="button" class="db-button db-button-primary" disabled>运行所选策略</button><button id="db-cancel" type="button" class="db-button" disabled>取消任务</button></div>
+              <div class="db-footer-actions"><button id="db-export" type="button" class="db-button" disabled>导出参数</button><button id="db-run" type="button" class="db-button db-button-primary" disabled>运行所选策略</button><button id="db-run-all" type="button" class="db-button" disabled>批量回测已接通策略</button><button id="db-cancel" type="button" class="db-button" disabled>取消任务</button></div>
+              <p id="db-batch-status" class="db-help" role="status" aria-live="polite" hidden></p>
               <label class="db-help">原策略运行记录<select id="db-history"><option value="">尚无记录</option></select></label>
             </section>
 
@@ -1738,7 +1739,7 @@
         console.error('Return mapping interface failed to load', error);
       });
     </script>
-    <script type="module" src="/assets/data-backtest.js?v=20261201-all-playback"></script>
+    <script type="module" src="/assets/data-backtest.js?v=20261203-strategy-pool"></script>
     <script type="module" src="/assets/annual-backtest.js?v=20261201-symbol-verified"></script>
     <script type="module" src="/assets/backtest-database.js?v=20261201-comparison-bars"></script>
     <script type="module" src="/assets/quant-engineer.js?v=20261201"></script>

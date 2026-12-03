@@ -1,0 +1,170 @@
+{
+  "schema": "annual-components-status.v1",
+  "updatedAt": "2026-12-03T09:37:20.837750+00:00",
+  "requestedRange": {
+    "start": "2023-01-01",
+    "end": "2025-12-31"
+  },
+  "universe": "historical_all_a",
+  "canRunBacktest": false,
+  "implementations": {
+    "factors": "annual_factor_batch + pandas + SQLite流式适配",
+    "snapshot": "prepare_long_backtest.build_bundle + SQLite + SHA-256",
+    "benchmark": "项目腾讯raw适配器 + 已安装AKShare新浪解码器 + 逐日双源核验"
+  },
+  "components": {
+    "benchmark": {
+      "schema": "annual-benchmark-verification.v1",
+      "status": "passed",
+      "verifiedAt": "2026-12-03T09:37:08.161975+00:00",
+      "benchmarkId": "000300.XSHG",
+      "symbol": "sh000300",
+      "returnType": "price",
+      "requestedRange": {
+        "start": "2023-01-01",
+        "end": "2025-12-31"
+      },
+      "baseDate": "2022-12-30",
+      "expectedRows": 728,
+      "primaryRows": 728,
+      "secondaryRows": 728,
+      "missingPrimary": [],
+      "missingSecondary": [],
+      "unexpectedDates": [],
+      "mismatchCount": 0,
+      "mismatches": [],
+      "absoluteTolerance": 0.011,
+      "years": {
+        "2023": 242,
+        "2024": 242,
+        "2025": 243
+      },
+      "usesFutureData": false,
+      "imputedRows": 0,
+      "sources": [
+        {
+          "file": "outputs/long-backtest/pipeline/benchmark/raw/tencent-2022.json",
+          "sha256": "055ffb30157713d53db60fb239942a0eed56246085591d441386e6cf9c7a2c09",
+          "source": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000300%2Cday%2C2022-01-01%2C2022-12-31%2C320%2C"
+        },
+        {
+          "file": "outputs/long-backtest/pipeline/benchmark/raw/tencent-2023.json",
+          "sha256": "38df95d3bccf79ff00d2766acd3d38105bf0d0135867673cbd6cf86a6e797440",
+          "source": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000300%2Cday%2C2023-01-01%2C2023-12-31%2C320%2C"
+        },
+        {
+          "file": "outputs/long-backtest/pipeline/benchmark/raw/tencent-2024.json",
+          "sha256": "361dd70de0afee69e22395dba6fd713265d3ee8cc4d8b57f2017809eb4e496e2",
+          "source": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000300%2Cday%2C2024-01-01%2C2024-12-31%2C320%2C"
+        },
+        {
+          "file": "outputs/long-backtest/pipeline/benchmark/raw/tencent-2025.json",
+          "sha256": "7152c77c3b68cf3ab234b0224704d06c9735e2134501b7cff5c38d8243d9f459",
+          "source": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000300%2Cday%2C2025-01-01%2C2025-12-31%2C320%2C"
+        },
+        {
+          "file": "outputs/long-backtest/pipeline/benchmark/raw/sina.json",
+          "sha256": "e9bbae4142b5a6bab37e4349c20609e6d4ae7b1c65a2dc720493fce082c112ac",
+          "source": "https://finance.sina.com.cn/realstock/company/sh000300/hisdata/klc_kl.js"
+        }
+      ],
+      "errors": [],
+      "calendarSha256": "77af65673375895e0ba5abadc241febca12c050ce36da05354affd84aab7eb6c",
+      "calendarSource": "sina.trade_calendar.via_akshare",
+      "method": "腾讯原始day与新浪指数逐日核对；涵盖基准日、全部年度交易日，不补值",
+      "output": "outputs/long-backtest/pipeline/benchmark/benchmark.jsonl",
+      "sha256": "3bb958c5c6f140a2db4ad77754f6e855383dccc63d1a6be7e53936030213c44a"
+    },
+    "formulaValidation": {
+      "schema": "annual-component-formula-validation.v1",
+      "status": "passed",
+      "verifiedAt": "2026-12-03T09:37:20.773893+00:00",
+      "maximumDifference": 3.1710745140856034e-15,
+      "changedValuesAbove1e8": 0,
+      "comparedValues": 6300,
+      "sampleDates": [
+        "2026-11-02",
+        "2026-11-13",
+        "2026-11-27"
+      ],
+      "sourceSnapshotId": "5ab3461985269e02f914cd33bb4abd113d5468214a168cc880ad8467563db813",
+      "sourceScriptSha256": "8425fde7b7ed6389d957465e6a8a24d2ca841e37333be41304a9f296d8e3e0e1",
+      "batchMaximumDifference": 3.1710745140856034e-15,
+      "formula": {
+        "formulaSha256": "54ca6046567a40ad03179f030fb4fcfea17c1fada565af89917eb886d473f4b4",
+        "sourceScriptSha256": "28f2d146dde4d36d45633dbb04ab0524856a6619b512b7c75e48a434497e51dc",
+        "source": "server.mjs:buildJoinQuantStrategyHistoricalScript",
+        "factorWeights": {
+          "volume_price_confirmation": 0.35,
+          "trend_alignment": 0.3,
+          "technical_composite": 0.15,
+          "kline_event_score": 0.1,
+          "crowding_risk": -0.2,
+          "volume_price_divergence_risk": -0.15,
+          "trend_extension_risk": -0.1
+        },
+        "transform": "仅抽取因子计算，删除未来收益研究列；门槛与权重由现有核心策略适配器执行",
+        "batchExecutionSha256": "394d1ec9a5e1f9fe1b49e979ca8ce86a3520e9a461580c81fe493be2cbde1414",
+        "numericBoundaryPolicy": "接近比较边界的证券逐日按原归一化顺序重算，禁止由缩放舍入改变K线和均线信号",
+        "batchMethod": "因子表达式不变；按日期索引选择截面，输入使用历史生效因子的后复权单位",
+        "streamExecutionSha256": "3753866dfb9fb7cdc869f19a0e9d4da014519cbce0685a52d2ab166538ef4c3c",
+        "componentSha256": "e32fcec0feb512a217d5db0b8a709e668ee2e3d0c8982bb1bc42b10eac824cb9",
+        "dependenciesSha256": {
+          "annual_factor_batch.py": "1d5bbcc9db6b5dfe301263b3e71f789d8283915d6956b72f480bca8809fb4d8c",
+          "core_backtest_factors.py": "b09d3989f6e12a429794501532e465004dfe75623ee74f9055d268ca45383d3a"
+        }
+      },
+      "scope": "真实核心样本的原公式等价性验证；不是全A2023—2025重算结果"
+    },
+    "factors": {
+      "status": "blocked",
+      "error": "尚无通过第二阶段的标准输入：meta.json,calendar.jsonl,securities.jsonl,bars.jsonl,memberships.jsonl,actions.jsonl"
+    },
+    "snapshot": {
+      "status": "blocked",
+      "error": "本次全A实际因子重算未通过，快照保持阻断"
+    }
+  },
+  "blockers": [
+    {
+      "component": "factors",
+      "message": "尚无通过第二阶段的标准输入：meta.json,calendar.jsonl,securities.jsonl,bars.jsonl,memberships.jsonl,actions.jsonl"
+    },
+    {
+      "component": "snapshot",
+      "message": "本次全A实际因子重算未通过，快照保持阻断"
+    },
+    {
+      "component": "upstream",
+      "message": "第二阶段标准输入尚未装配",
+      "files": [
+        "meta.json",
+        "calendar.jsonl",
+        "securities.jsonl",
+        "bars.jsonl",
+        "memberships.jsonl",
+        "actions.jsonl"
+      ]
+    }
+  ],
+  "upstreamCounts": {
+    "expectedRows": 3880107,
+    "observedTradingRows": 3871086,
+    "resolvedStatusRows": 3877813,
+    "missingStRows": 0,
+    "missingTradeStatusRows": 2294,
+    "confirmedSuspendedRows": 6729,
+    "unexplainedPriceRows": 2292,
+    "conflicts": 2
+  },
+  "targetStocks": 5596,
+  "missingBundleInputs": [
+    "meta.json",
+    "calendar.jsonl",
+    "securities.jsonl",
+    "bars.jsonl",
+    "memberships.jsonl",
+    "actions.jsonl"
+  ],
+  "status": "blocked"
+}

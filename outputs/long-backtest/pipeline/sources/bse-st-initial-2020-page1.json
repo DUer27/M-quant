@@ -1,0 +1,283 @@
+{
+  "source": "https://www.bse.cn/tradingtipsController/tradingtipsExPage.do",
+  "parameters": {
+    "xxfcbj[]": "2",
+    "label[]": [
+      "0",
+      "2"
+    ],
+    "typecode": "1000",
+    "companycode": "",
+    "publishDate": "",
+    "startTime": "2020-01-01",
+    "endTime": "2020-12-31",
+    "page": "1",
+    "needPublishDate": "true",
+    "isInit": "0",
+    "sortfield": "publish_date",
+    "sorttype": "asc"
+  },
+  "httpStatus": 200,
+  "text": "null([[{\"content\":[{\"comments\":\"\",\"companycode\":\"832278\",\"companyname\":\"N鹿得\",\"productType\":\"10\",\"publishdate\":\"2020-07-27\",\"typecode\":\"0700\",\"typename\":\"复牌\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"鹿得医疗变更为N鹿得\",\"companycode\":\"832278\",\"companyname\":\"N鹿得\",\"productType\":\"10\",\"publishdate\":\"2020-07-27\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"\",\"companycode\":\"832317\",\"companyname\":\"N观典\",\"productType\":\"10\",\"publishdate\":\"2020-07-27\",\"typecode\":\"0700\",\"typename\":\"复牌\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"观典防务变更为N观典\",\"companycode\":\"832317\",\"companyname\":\"N观典\",\"productType\":\"10\",\"publishdate\":\"2020-07-27\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"\",\"companycode\":\"833266\",\"companyname\":\"N生物谷\",\"productType\":\"10\",\"publishdate\":\"2020-07-27\",\"typecode\":\"0700\",\"typename\":\"复牌\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"生物谷变更为N生物谷\",\"companycode\":\"833266\",\"companyname\":\"N生物谷\",\"productType\":\"10\",\"publishdate\":\"2020-07-27\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"\",\"companycode\":\"833819\",\"companyname\":\"N颖泰\",\"productType\":\"10\",\"publishdate\":\"2020-07-27\",\"typecode\":\"0700\",\"typename\":\"复牌\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"颖泰生物变更为N颖泰\",\"companycode\":\"833819\",\"companyname\":\"N颖泰\",\"productType\":\"10\",\"publishdate\":\"2020-07-27\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"\",\"companycode\":\"833874\",\"companyname\":\"N泰祥\",\"productType\":\"10\",\"publishdate\":\"2020-07-27\",\"typecode\":\"0700\",\"typename\":\"复牌\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"泰祥股份变更为N泰祥\",\"companycode\":\"833874\",\"companyname\":\"N泰祥\",\"productType\":\"10\",\"publishdate\":\"2020-07-27\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"\",\"companycode\":\"833994\",\"companyname\":\"N翰博\",\"productType\":\"10\",\"publishdate\":\"2020-07-27\",\"typecode\":\"0700\",\"typename\":\"复牌\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"翰博高新变更为N翰博\",\"companycode\":\"833994\",\"companyname\":\"N翰博\",\"productType\":\"10\",\"publishdate\":\"2020-07-27\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"\",\"companycode\":\"834021\",\"companyname\":\"N流金\",\"productType\":\"10\",\"publishdate\":\"2020-07-27\",\"typecode\":\"0700\",\"typename\":\"复牌\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"流金岁月变更为N流金\",\"companycode\":\"834021\",\"companyname\":\"N流金\",\"productType\":\"10\",\"publishdate\":\"2020-07-27\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"\",\"companycode\":\"834415\",\"companyname\":\"N恒拓\",\"productType\":\"10\",\"publishdate\":\"2020-07-27\",\"typecode\":\"0700\",\"typename\":\"复牌\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"恒拓开源变更为N恒拓\",\"companycode\":\"834415\",\"companyname\":\"N恒拓\",\"productType\":\"10\",\"publishdate\":\"2020-07-27\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"\",\"companycode\":\"834475\",\"companyname\":\"N三友\",\"productType\":\"10\",\"publishdate\":\"2020-07-27\",\"typecode\":\"0700\",\"typename\":\"复牌\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"三友科技变更为N三友\",\"companycode\":\"834475\",\"companyname\":\"N三友\",\"productType\":\"10\",\"publishdate\":\"2020-07-27\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"\",\"companycode\":\"834682\",\"companyname\":\"N球冠\",\"productType\":\"10\",\"publishdate\":\"2020-07-27\",\"typecode\":\"0700\",\"typename\":\"复牌\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"球冠电缆变更为N球冠\",\"companycode\":\"834682\",\"companyname\":\"N球冠\",\"productType\":\"10\",\"publishdate\":\"2020-07-27\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"}],\"firstPage\":false,\"lastPage\":false,\"number\":1,\"numberOfElements\":20,\"size\":20,\"sort\":null,\"totalElements\":136,\"totalPages\":7}], [{\"typecode\":\"0200\",\"num\":3,\"typename\":\"增发上市\"},{\"typecode\":\"0400\",\"num\":9,\"typename\":\"除权除息\"},{\"typecode\":\"0700\",\"num\":41,\"typename\":\"复牌\"},{\"typecode\":\"1000\",\"num\":83,\"typename\":\"简称变更\"}], '2020-01-01','2020-12-31'])",
+  "retrievedAt": "2026-12-01T10:45:32.465035+00:00",
+  "data": [
+    [
+      {
+        "content": [
+          {
+            "comments": "",
+            "companycode": "832278",
+            "companyname": "N鹿得",
+            "productType": "10",
+            "publishdate": "2020-07-27",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "鹿得医疗变更为N鹿得",
+            "companycode": "832278",
+            "companyname": "N鹿得",
+            "productType": "10",
+            "publishdate": "2020-07-27",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "832317",
+            "companyname": "N观典",
+            "productType": "10",
+            "publishdate": "2020-07-27",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "观典防务变更为N观典",
+            "companycode": "832317",
+            "companyname": "N观典",
+            "productType": "10",
+            "publishdate": "2020-07-27",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "833266",
+            "companyname": "N生物谷",
+            "productType": "10",
+            "publishdate": "2020-07-27",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "生物谷变更为N生物谷",
+            "companycode": "833266",
+            "companyname": "N生物谷",
+            "productType": "10",
+            "publishdate": "2020-07-27",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "833819",
+            "companyname": "N颖泰",
+            "productType": "10",
+            "publishdate": "2020-07-27",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "颖泰生物变更为N颖泰",
+            "companycode": "833819",
+            "companyname": "N颖泰",
+            "productType": "10",
+            "publishdate": "2020-07-27",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "833874",
+            "companyname": "N泰祥",
+            "productType": "10",
+            "publishdate": "2020-07-27",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "泰祥股份变更为N泰祥",
+            "companycode": "833874",
+            "companyname": "N泰祥",
+            "productType": "10",
+            "publishdate": "2020-07-27",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "833994",
+            "companyname": "N翰博",
+            "productType": "10",
+            "publishdate": "2020-07-27",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "翰博高新变更为N翰博",
+            "companycode": "833994",
+            "companyname": "N翰博",
+            "productType": "10",
+            "publishdate": "2020-07-27",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "834021",
+            "companyname": "N流金",
+            "productType": "10",
+            "publishdate": "2020-07-27",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "流金岁月变更为N流金",
+            "companycode": "834021",
+            "companyname": "N流金",
+            "productType": "10",
+            "publishdate": "2020-07-27",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "834415",
+            "companyname": "N恒拓",
+            "productType": "10",
+            "publishdate": "2020-07-27",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "恒拓开源变更为N恒拓",
+            "companycode": "834415",
+            "companyname": "N恒拓",
+            "productType": "10",
+            "publishdate": "2020-07-27",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "834475",
+            "companyname": "N三友",
+            "productType": "10",
+            "publishdate": "2020-07-27",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "三友科技变更为N三友",
+            "companycode": "834475",
+            "companyname": "N三友",
+            "productType": "10",
+            "publishdate": "2020-07-27",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "834682",
+            "companyname": "N球冠",
+            "productType": "10",
+            "publishdate": "2020-07-27",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "球冠电缆变更为N球冠",
+            "companycode": "834682",
+            "companyname": "N球冠",
+            "productType": "10",
+            "publishdate": "2020-07-27",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          }
+        ],
+        "firstPage": false,
+        "lastPage": false,
+        "number": 1,
+        "numberOfElements": 20,
+        "size": 20,
+        "sort": null,
+        "totalElements": 136,
+        "totalPages": 7
+      }
+    ],
+    [
+      {
+        "typecode": "0200",
+        "num": 3,
+        "typename": "增发上市"
+      },
+      {
+        "typecode": "0400",
+        "num": 9,
+        "typename": "除权除息"
+      },
+      {
+        "typecode": "0700",
+        "num": 41,
+        "typename": "复牌"
+      },
+      {
+        "typecode": "1000",
+        "num": 83,
+        "typename": "简称变更"
+      }
+    ],
+    "2020-01-01",
+    "2020-12-31"
+  ]
+}

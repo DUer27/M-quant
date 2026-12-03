@@ -10,7 +10,7 @@ RAW=BASE/'raw/sh-st'
 
 def normalize(name):return re.sub(r'\s+','',unicodedata.normalize('NFKC',name)).upper().translate(str.maketrans({'∗':'*','⋆':'*','﹡':'*'}))
 def classify(name):
-    n=normalize(name)
+    n=re.sub(r'^(?:(?:XD|XR|DR))+','',normalize(name))
     if not n or n.startswith('退市') or n.endswith('退'):return None,'trading_phase_requires_verification'
     if re.match(r'^(?:S|G)?\*ST',n):return '1','delisting_risk_warning_other_risk_unspecified'
     if re.match(r'^(?:S|G)?ST',n):return '1','other_risk_warning'
@@ -54,8 +54,14 @@ def extract(volume_year,render=False):
     return result
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--render',action='store_true');a=p.parse_args()
-    results=[extract(y,a.render) for y in (2023,2024,2025)]
+    p=argparse.ArgumentParser();p.add_argument('--render',action='store_true');p.add_argument('--reclassify',action='store_true');a=p.parse_args()
+    if a.reclassify:
+        results=[]
+        for y in (2022,2023,2024):
+            path=BASE/('sh-st-anchors-'+str(y)+'.json');result=json.loads(path.read_text(encoding='utf-8'))
+            for row in result['records']:row['isST'],row['riskHint']=classify(row['securityName'])
+            result['counts']=dict(Counter(str(r['isST']) for r in result['records']));atomic(path,result);results.append(result)
+    else:results=[extract(y,a.render) for y in (2023,2024,2025)]
     master=json.loads((BASE/'security-master.json').read_text(encoding='utf-8'));targets=set(master['targetCodes']);stocks={s['code']:s for s in master['records'] if s['code'] in targets and s['exchange']=='sh'}
     calendar=json.loads((ROOT/'outputs/live-market-data/history-backfill/calendar.json').read_text(encoding='utf-8'))['dates'];anchors=[]
     for result in results:

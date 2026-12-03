@@ -33,3 +33,17 @@ test('代码沿革已验收时展示批次日期，其他数据缺口仍阻断�
   f.put('status-coverage.json',{state:'partial',counts:{missingStRows:1669391},canRunBacktest:false});
   const spec=createLongBacktestService({projectRoot:f.project}).spec();assert.equal(spec.pipeline.masterSummary.unresolvedSymbolEffectiveDates,0);assert.equal(spec.pipeline.symbolHistory.structure.allAliases,249);assert.equal(spec.pipeline.symbolHistory.pilotDate,'2025-05-06');assert.equal(spec.pipeline.stages[0].status,'completed');assert.equal(spec.canSubmit,false);assert.ok(!JSON.stringify(spec.pipeline).includes('large-detail-not-returned'));
 });
+
+test('三组件通过情况与整体可运行状态分开，已完成ST和基准不展示陈旧缺口',t=>{
+  const f=fixture(t);f.put('policy.json',{masterSummary:{targetStocks:5596},stages:[{id:'all_a_factors',status:'pending'}]});
+  f.put('status-coverage.json',{counts:{missingStRows:0},blockers:['历史ST状态仍有327个证券日待核验','完整三年的沪深300基准尚未通过年度准入核验','停复牌交易状态仍有未知日期'],canRunBacktest:false});
+  f.put('st-acceptance.json',{status:'passed'});
+  f.put('components-status.json',{status:'blocked',components:{benchmark:{status:'passed',expectedRows:728},formulaValidation:{status:'passed',comparedValues:6300},factors:{status:'blocked',error:'缺少标准输入'},snapshot:{status:'blocked'}}});
+  const value=readAnnualPipeline(f.root);
+  assert.equal(value.components.results.benchmark.expectedRows,728);
+  assert.equal(value.components.results.formulaValidation.comparedValues,6300);
+  assert.equal(value.components.results.factors.status,'blocked');
+  assert.deepEqual(value.coverage.blockers,['停复牌交易状态仍有未知日期']);
+  assert.equal(value.canRunBacktest,false);
+  assert.equal(createLongBacktestService({projectRoot:f.project}).spec().canSubmit,false);
+});

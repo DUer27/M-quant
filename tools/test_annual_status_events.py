@@ -17,7 +17,7 @@ class HistoricalStatusTests(unittest.TestCase):
         event={'effectiveDate':'2023-01-03','before':'A','after':'STB'}
         rows,bad=name_intervals([event,event],'2000-01-01','2023-01-01','2025-12-31');self.assertEqual(len(rows),1);self.assertFalse(bad)
     def test_flags(self):
-        for name in ('ST 国华','*ST中安','S*ST测试','G*ST测试','∗ST博信','S∗ST佳通','⋆ST测试'):self.assertEqual(st_flag(name),'1')
+        for name in ('ST 国华','*ST中安','S*ST测试','G*ST测试','∗ST博信','S∗ST佳通','⋆ST测试','XR∗ST榕','XDST测试','DR*ST测试'):self.assertEqual(st_flag(name),'1')
         self.assertEqual(st_flag('国华网安'),'0');self.assertIsNone(st_flag(''))
     def test_delisting_name_is_not_normal(self):
         self.assertIsNone(st_flag('退市泽达'));self.assertIsNone(st_flag('泽达退'))

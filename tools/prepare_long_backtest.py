@@ -135,6 +135,9 @@ def build_bundle(bundle, output):
                or not meta['evidence'][k].get('source')]
     if missing:
         raise ValueError('来源证据缺失：' + ','.join(missing))
+    source_hashes = {name: digest(bundle / name) for name in
+                     ['meta.json', *(table + '.jsonl' for table in
+                       ('calendar', 'securities', 'bars', 'memberships', 'factors', 'actions', 'benchmark'))]}
     # 流式导入，避免把全A三年数百万行一次装入JSON内存。
     folder = output / 'building' / uuid.uuid4().hex
     folder.mkdir(parents=True)
@@ -179,16 +182,30 @@ def build_bundle(bundle, output):
             raise ValueError('SQLite完整性校验失败')
     finally:
         conn.close()
+    if any(digest(bundle / name) != checksum for name, checksum in source_hashes.items()):
+        raise ValueError('构建期间输入发生变化，拒绝冻结混合版本')
     sha = digest(db_path)
     destination = output / 'snapshots' / sha
     destination.mkdir(parents=True, exist_ok=True)
     final = destination / 'data.sqlite'
-    if not final.exists():
+    if final.exists():
+        if digest(final) != sha:
+            raise ValueError('已有同名快照被篡改，拒绝覆盖或继续发布')
+        db_path.unlink()
+    else:
         db_path.replace(final)
     manifest = {'snapshotId': sha, 'sha256': sha, 'file': 'data.sqlite', 'counts': counts,
                 'period': meta.get('period'), 'universe': meta.get('universe'),
+                'inputSha256': source_hashes, 'formula': meta.get('formula'),
+                'builderSha256': digest(Path(__file__)),
                 'createdAt': datetime.now(timezone.utc).isoformat(), 'status': 'awaiting_engine_audit'}
-    atomic(destination / 'manifest.json', manifest)
+    existing = read(destination / 'manifest.json')
+    if existing:
+        if existing.get('sha256') != sha or existing.get('counts') != counts:
+            raise ValueError('已有快照清单不一致，拒绝覆盖')
+        manifest = existing
+    else:
+        atomic(destination / 'manifest.json', manifest)
     # 仅发布待执行审计快照；引擎仍必须逐日检查成员、因子、状态和规则，不信任此标记。
     atomic(output / 'latest-snapshot.json', manifest)
     atomic(output / 'preparation-status.json', {'state': 'completed', 'phase': 'building', 'snapshotId': sha, 'counts': counts})

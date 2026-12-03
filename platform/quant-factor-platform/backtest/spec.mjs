@@ -68,6 +68,22 @@ export const FIRST_STRATEGY_SPEC = deepFreeze({
   dataBoundary: '历史OHLCV重建版独立标识，不与Yiwan原始截面或其他代理压测混用业绩',
 });
 
+export const KLINE_STRATEGY_SPEC = deepFreeze({
+  id: 'kline_assisted_confirmation', version: 'v1', variant: 'historical_ohlcv_kline_240_v1',
+  name: 'K线辅助确认策略 · 历史OHLCV重建版',
+  source: 'outputs/sources/joinquant/scripts/m_quant_emotion_weighted_kline_strategy_backtest.py',
+  sourceScriptSha256: '3cc0adfc81c1853239f22262750a729427b00aeeb605fc5e916fb373bee5b8b2',
+  entryThresholds: { weighted_kline_score_min: 0.62, trend_context_min: 0.45, distribution_risk_max: 0.62 },
+  factorWeights: { weighted_kline_score: 0.48, emotion_coefficient_240d: 0.24, trend_context: 0.18, distribution_risk: -0.18 },
+  ranking: '原K线脚本：过滤后平均百分位秩加权求和；风险项直接减去0.18倍秩，同分按证券代码排序',
+  missingFactorPolicy: 'block_run', tieBreak: 'security_ascending',
+  allocation: 'equal_weight_with_cap_and_cash_remainder',
+  sellRule: FIRST_STRATEGY_SPEC.sellRule,
+  dataBoundary: '保留原K线240日窗口和120日最少观测规则；BaoStock历史OHLCV独立重建，非JoinQuant原始结果；账户调仓默认5日，可在配置中调整',
+});
+export const DAILY_STRATEGY_SPECS = deepFreeze([FIRST_STRATEGY_SPEC, KLINE_STRATEGY_SPEC]);
+export const dailyStrategySpec = id => DAILY_STRATEGY_SPECS.find(strategy => strategy.id === id);
+
 // P、B 为含起始点 1 的策略/基准净值；n 为实际日收益观测数，N 为年化日数。
 // x=r_p-r_f；a=(1+r_p)/(1+r_b)-1；d=r_p-r_b。
 export const METRIC_DEFINITIONS = deepFreeze([

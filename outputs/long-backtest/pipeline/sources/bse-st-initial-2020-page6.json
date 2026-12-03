@@ -1,0 +1,239 @@
+{
+  "source": "https://www.bse.cn/tradingtipsController/tradingtipsExPage.do",
+  "parameters": {
+    "xxfcbj[]": "2",
+    "label[]": [
+      "0",
+      "2"
+    ],
+    "typecode": "1000",
+    "companycode": "",
+    "publishDate": "",
+    "startTime": "2020-01-01",
+    "endTime": "2020-12-31",
+    "page": "6",
+    "needPublishDate": "true",
+    "isInit": "0",
+    "sortfield": "publish_date",
+    "sorttype": "asc"
+  },
+  "httpStatus": 200,
+  "text": "null([[{\"content\":[{\"comments\":\"\",\"companycode\":\"830839\",\"companyname\":\"万通液压\",\"productType\":\"10\",\"publishdate\":\"2020-12-14\",\"typecode\":\"0200\",\"typename\":\"增发上市\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"每10股，送转0.000000股，派2.987030元\",\"companycode\":\"831445\",\"companyname\":\"XD龙竹科\",\"productType\":\"10\",\"publishdate\":\"2020-12-23\",\"typecode\":\"0400\",\"typename\":\"除权除息\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"\",\"companycode\":\"832000\",\"companyname\":\"N凤凰\",\"productType\":\"10\",\"publishdate\":\"2020-12-23\",\"typecode\":\"0700\",\"typename\":\"复牌\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"安徽凤凰变更为N凤凰\",\"companycode\":\"832000\",\"companyname\":\"N凤凰\",\"productType\":\"10\",\"publishdate\":\"2020-12-23\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N凤凰变更为安徽凤凰\",\"companycode\":\"832000\",\"companyname\":\"安徽凤凰\",\"productType\":\"10\",\"publishdate\":\"2020-12-24\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"\",\"companycode\":\"831856\",\"companyname\":\"N浩淼\",\"productType\":\"10\",\"publishdate\":\"2020-12-25\",\"typecode\":\"0700\",\"typename\":\"复牌\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"浩淼科技变更为N浩淼\",\"companycode\":\"831856\",\"companyname\":\"N浩淼\",\"productType\":\"10\",\"publishdate\":\"2020-12-25\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"\",\"companycode\":\"430510\",\"companyname\":\"N丰光\",\"productType\":\"10\",\"publishdate\":\"2020-12-28\",\"typecode\":\"0700\",\"typename\":\"复牌\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"丰光精密变更为N丰光\",\"companycode\":\"430510\",\"companyname\":\"N丰光\",\"productType\":\"10\",\"publishdate\":\"2020-12-28\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N浩淼变更为浩淼科技\",\"companycode\":\"831856\",\"companyname\":\"浩淼科技\",\"productType\":\"10\",\"publishdate\":\"2020-12-28\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"\",\"companycode\":\"835185\",\"companyname\":\"贝特瑞\",\"productType\":\"10\",\"publishdate\":\"2020-12-28\",\"typecode\":\"0200\",\"typename\":\"增发上市\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"\",\"companycode\":\"836675\",\"companyname\":\"N秉扬\",\"productType\":\"10\",\"publishdate\":\"2020-12-28\",\"typecode\":\"0700\",\"typename\":\"复牌\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"秉扬科技变更为N秉扬\",\"companycode\":\"836675\",\"companyname\":\"N秉扬\",\"productType\":\"10\",\"publishdate\":\"2020-12-28\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N丰光变更为丰光精密\",\"companycode\":\"430510\",\"companyname\":\"丰光精密\",\"productType\":\"10\",\"publishdate\":\"2020-12-29\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N秉扬变更为秉扬科技\",\"companycode\":\"836675\",\"companyname\":\"秉扬科技\",\"productType\":\"10\",\"publishdate\":\"2020-12-29\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"\",\"companycode\":\"430047\",\"companyname\":\"诺思兰德\",\"productType\":\"10\",\"publishdate\":\"2020-12-31\",\"typecode\":\"0200\",\"typename\":\"增发上市\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"}],\"firstPage\":false,\"lastPage\":true,\"number\":6,\"numberOfElements\":16,\"size\":20,\"sort\":null,\"totalElements\":136,\"totalPages\":7}], [{\"typecode\":\"0200\",\"num\":3,\"typename\":\"增发上市\"},{\"typecode\":\"0400\",\"num\":9,\"typename\":\"除权除息\"},{\"typecode\":\"0700\",\"num\":41,\"typename\":\"复牌\"},{\"typecode\":\"1000\",\"num\":83,\"typename\":\"简称变更\"}], '2020-01-01','2020-12-31'])",
+  "retrievedAt": "2026-12-01T10:45:41.569942+00:00",
+  "data": [
+    [
+      {
+        "content": [
+          {
+            "comments": "",
+            "companycode": "830839",
+            "companyname": "万通液压",
+            "productType": "10",
+            "publishdate": "2020-12-14",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派2.987030元",
+            "companycode": "831445",
+            "companyname": "XD龙竹科",
+            "productType": "10",
+            "publishdate": "2020-12-23",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "832000",
+            "companyname": "N凤凰",
+            "productType": "10",
+            "publishdate": "2020-12-23",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "安徽凤凰变更为N凤凰",
+            "companycode": "832000",
+            "companyname": "N凤凰",
+            "productType": "10",
+            "publishdate": "2020-12-23",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N凤凰变更为安徽凤凰",
+            "companycode": "832000",
+            "companyname": "安徽凤凰",
+            "productType": "10",
+            "publishdate": "2020-12-24",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "831856",
+            "companyname": "N浩淼",
+            "productType": "10",
+            "publishdate": "2020-12-25",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "浩淼科技变更为N浩淼",
+            "companycode": "831856",
+            "companyname": "N浩淼",
+            "productType": "10",
+            "publishdate": "2020-12-25",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "430510",
+            "companyname": "N丰光",
+            "productType": "10",
+            "publishdate": "2020-12-28",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "丰光精密变更为N丰光",
+            "companycode": "430510",
+            "companyname": "N丰光",
+            "productType": "10",
+            "publishdate": "2020-12-28",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N浩淼变更为浩淼科技",
+            "companycode": "831856",
+            "companyname": "浩淼科技",
+            "productType": "10",
+            "publishdate": "2020-12-28",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "835185",
+            "companyname": "贝特瑞",
+            "productType": "10",
+            "publishdate": "2020-12-28",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "836675",
+            "companyname": "N秉扬",
+            "productType": "10",
+            "publishdate": "2020-12-28",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "秉扬科技变更为N秉扬",
+            "companycode": "836675",
+            "companyname": "N秉扬",
+            "productType": "10",
+            "publishdate": "2020-12-28",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N丰光变更为丰光精密",
+            "companycode": "430510",
+            "companyname": "丰光精密",
+            "productType": "10",
+            "publishdate": "2020-12-29",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N秉扬变更为秉扬科技",
+            "companycode": "836675",
+            "companyname": "秉扬科技",
+            "productType": "10",
+            "publishdate": "2020-12-29",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "430047",
+            "companyname": "诺思兰德",
+            "productType": "10",
+            "publishdate": "2020-12-31",
+            "typecode": "0200",
+            "typename": "增发上市",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          }
+        ],
+        "firstPage": false,
+        "lastPage": true,
+        "number": 6,
+        "numberOfElements": 16,
+        "size": 20,
+        "sort": null,
+        "totalElements": 136,
+        "totalPages": 7
+      }
+    ],
+    [
+      {
+        "typecode": "0200",
+        "num": 3,
+        "typename": "增发上市"
+      },
+      {
+        "typecode": "0400",
+        "num": 9,
+        "typename": "除权除息"
+      },
+      {
+        "typecode": "0700",
+        "num": 41,
+        "typename": "复牌"
+      },
+      {
+        "typecode": "1000",
+        "num": 83,
+        "typename": "简称变更"
+      }
+    ],
+    "2020-01-01",
+    "2020-12-31"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "checkedAt": "2026-12-03T09:14:44.622Z",
+  "runId": "a3ff028c-4952-4d0a-9acb-3fc12d525f25",
+  "status": "succeeded",
+  "strategy": "core_volume_price_trend_v1",
+  "range": {
+    "start": "2026-11-02",
+    "end": "2026-11-27",
+    "baseDate": "2026-10-30",
+    "requestedStart": "2026-11-02",
+    "requestedEnd": "2026-11-27"
+  },
+  "stocks": 300,
+  "fills": 164,
+  "metrics": {
+    "strategy_return": 0.01819750000000009,
+    "strategy_annual_return": 0.25511503575510863,
+    "excess_return": -0.0012396668013350265,
+    "benchmark_return": 0.019461292319334467,
+    "alpha": 0.2543846280222532,
+    "beta": -0.07080636476091125,
+    "sharpe": 1.7605846528454654,
+    "trade_win_rate": 0.5964912280701754,
+    "profit_loss_ratio": 1.2942587190525257,
+    "max_drawdown": 0.03499698117597294,
+    "sortino": 3.0601891624671005,
+    "daily_excess_return": 0.00005765628993052996,
+    "excess_max_drawdown": 0.05211152270541963,
+    "excess_sharpe": 0.0577343297361064,
+    "daily_win_rate": 0.45,
+    "winning_trades": 34,
+    "losing_trades": 23,
+    "information_ratio": -0.10326141007713142,
+    "strategy_volatility": 0.1339496156902933,
+    "benchmark_volatility": 0.2019225470512627,
+    "max_drawdown_interval": {
+      "start": "2026-11-20",
+      "end": "2026-11-26",
+      "recovery": null,
+      "peakValue": 1.04548989,
+      "troughValue": 1.0089009
+    }
+  },
+  "fees": {
+    "commission": 1323.79,
+    "stampDuty": 1011.43,
+    "transferFee": 49.84,
+    "slippageImpact": 1471.04,
+    "accountingFees": 2385.06,
+    "dividendTax": 0,
+    "totalCashCharges": 2385.06
+  },
+  "finalAccount": {
+    "cash": 55688.3,
+    "marketValue": 962509.2,
+    "dividendsReceivable": 0,
+    "equity": 1018197.5,
+    "realizedPnl": 18923.44,
+    "tradingRealizedPnl": 17364.59,
+    "dividendIncome": 1558.85,
+    "unrealizedPnl": -725.94,
+    "closedCyclePnl": 16384.07,
+    "openCyclePnl": 1813.43
+  },
+  "checks": {
+    "cashLedger": true,
+    "portfolioValuation": true,
+    "realizedAndOpenPnl": true,
+    "corporateActionLedger": true,
+    "dailyPnlBalance": true,
+    "nonnegativeCash": true,
+    "quantitySettlement": "T+1",
+    "allSignalsBeforeFills": true
+  },
+  "browser": {
+    "exports": [
+      "JSON",
+      "CSV",
+      "SVG",
+      "PNG",
+      "metricsCSV"
+    ],
+    "logs": true,
+    "parameterInvalidation": true,
+    "otherStrategiesBlocked": true,
+    "unverifiedDatesBlocked": true,
+    "desktop": true,
+    "mobile": true,
+    "overflow": false,
+    "errors": []
+  }
+}

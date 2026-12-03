@@ -1,15 +1,16 @@
 {
   "state": "completed",
-  "phase": "coverage_audit",
+  "phase": "st_reconstruction_verification",
   "processed": 5596,
   "total": 5596,
-  "updatedAt": "2026-12-01T09:04:15.294820+00:00",
+  "updatedAt": "2026-12-02T12:59:10.819811+00:00",
   "expectedRows": 3880107,
   "observedTradingRows": 3871086,
-  "resolvedStatusRows": 2208726,
-  "confirmedSuspendedRows": 6729,
+  "resolvedStatusRows": 3877813,
+  "missingStRows": 0,
   "missingTradeStatusRows": 2294,
+  "confirmedSuspendedRows": 6729,
+  "unexplainedPriceRows": 2292,
   "conflicts": 2,
-  "missingStRows": 1669391,
-  "unexplainedPriceRows": 2292
+  "scope": "仅历史ST证据的只读逐日重放验收；其余第二阶段数据仍待核验。"
 }

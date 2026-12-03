@@ -1,0 +1,26 @@
+{
+  "schema": "annual-st-phase-evidence.v1",
+  "records": [
+    {
+      "officialEvent": {
+        "comments": "*ST广道变更为广道退",
+        "companycode": "920680",
+        "companyname": "广道退",
+        "productType": "10",
+        "publishdate": "2025-12-11",
+        "typecode": "1000",
+        "typename": "简称变更",
+        "xxfcbj": "2",
+        "xxzqjb": "T"
+      },
+      "source": "https://www.bse.cn/tradingtipsController/tradingtipsExPage.do",
+      "sourceArchive": "bse-events.json",
+      "meaning": "正式证券简称由*ST广道变更为广道退；ST前缀标记为0，独立保留退市相关名称阶段，不视为正常股；精确交易阶段规则另行验收。",
+      "evidenceId": "ffd986db692737aef931b02016112c6aef4ba4a25aeb3459a41c6e884448cbf5",
+      "code": "920680",
+      "start": "2025-12-11",
+      "end": "2025-12-31",
+      "securityDays": 15
+    }
+  ]
+}

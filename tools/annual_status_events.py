@@ -11,6 +11,7 @@ def normalized_name(name):
 
 def st_flag(name):
     value=normalized_name(name)
+    value=re.sub(r'^(?:(?:XD|XR|DR))+','',value)
     if not value or value in ('-','--','NONE','NAN'): return None
     if value.startswith(('PT','退市')) or value.endswith('退'): return None
     return '1' if re.match(r'^(?:S|G)?\*?ST',value) else '0'

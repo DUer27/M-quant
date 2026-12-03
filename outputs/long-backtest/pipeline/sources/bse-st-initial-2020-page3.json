@@ -1,0 +1,283 @@
+{
+  "source": "https://www.bse.cn/tradingtipsController/tradingtipsExPage.do",
+  "parameters": {
+    "xxfcbj[]": "2",
+    "label[]": [
+      "0",
+      "2"
+    ],
+    "typecode": "1000",
+    "companycode": "",
+    "publishDate": "",
+    "startTime": "2020-01-01",
+    "endTime": "2020-12-31",
+    "page": "3",
+    "needPublishDate": "true",
+    "isInit": "0",
+    "sortfield": "publish_date",
+    "sorttype": "asc"
+  },
+  "httpStatus": 200,
+  "text": "null([[{\"content\":[{\"comments\":\"\",\"companycode\":\"839167\",\"companyname\":\"N同享\",\"productType\":\"10\",\"publishdate\":\"2020-07-27\",\"typecode\":\"0700\",\"typename\":\"复牌\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"同享科技变更为N同享\",\"companycode\":\"839167\",\"companyname\":\"N同享\",\"productType\":\"10\",\"publishdate\":\"2020-07-27\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"\",\"companycode\":\"839729\",\"companyname\":\"N永顺\",\"productType\":\"10\",\"publishdate\":\"2020-07-27\",\"typecode\":\"0700\",\"typename\":\"复牌\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"永顺生物变更为N永顺\",\"companycode\":\"839729\",\"companyname\":\"N永顺\",\"productType\":\"10\",\"publishdate\":\"2020-07-27\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N微创变更为微创光电\",\"companycode\":\"430198\",\"companyname\":\"微创光电\",\"productType\":\"10\",\"publishdate\":\"2020-07-28\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N苏轴变更为苏轴股份\",\"companycode\":\"430418\",\"companyname\":\"苏轴股份\",\"productType\":\"10\",\"publishdate\":\"2020-07-28\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N佳先变更为佳先股份\",\"companycode\":\"430489\",\"companyname\":\"佳先股份\",\"productType\":\"10\",\"publishdate\":\"2020-07-28\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N艾融变更为艾融软件\",\"companycode\":\"830799\",\"companyname\":\"艾融软件\",\"productType\":\"10\",\"publishdate\":\"2020-07-28\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N森萱变更为森萱医药\",\"companycode\":\"830946\",\"companyname\":\"森萱医药\",\"productType\":\"10\",\"publishdate\":\"2020-07-28\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N润农变更为润农节水\",\"companycode\":\"830964\",\"companyname\":\"润农节水\",\"productType\":\"10\",\"publishdate\":\"2020-07-28\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N凯添变更为凯添燃气\",\"companycode\":\"831010\",\"companyname\":\"凯添燃气\",\"productType\":\"10\",\"publishdate\":\"2020-07-28\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N新安洁变更为新安洁\",\"companycode\":\"831370\",\"companyname\":\"新安洁\",\"productType\":\"10\",\"publishdate\":\"2020-07-28\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N龙泰变更为龙泰家居\",\"companycode\":\"831445\",\"companyname\":\"龙泰家居\",\"productType\":\"10\",\"publishdate\":\"2020-07-28\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N创远变更为创远仪器\",\"companycode\":\"831961\",\"companyname\":\"创远仪器\",\"productType\":\"10\",\"publishdate\":\"2020-07-28\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N鹿得变更为鹿得医疗\",\"companycode\":\"832278\",\"companyname\":\"鹿得医疗\",\"productType\":\"10\",\"publishdate\":\"2020-07-28\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N观典变更为观典防务\",\"companycode\":\"832317\",\"companyname\":\"观典防务\",\"productType\":\"10\",\"publishdate\":\"2020-07-28\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N生物谷变更为生物谷\",\"companycode\":\"833266\",\"companyname\":\"生物谷\",\"productType\":\"10\",\"publishdate\":\"2020-07-28\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N颖泰变更为颖泰生物\",\"companycode\":\"833819\",\"companyname\":\"颖泰生物\",\"productType\":\"10\",\"publishdate\":\"2020-07-28\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N泰祥变更为泰祥股份\",\"companycode\":\"833874\",\"companyname\":\"泰祥股份\",\"productType\":\"10\",\"publishdate\":\"2020-07-28\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N翰博变更为翰博高新\",\"companycode\":\"833994\",\"companyname\":\"翰博高新\",\"productType\":\"10\",\"publishdate\":\"2020-07-28\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"}],\"firstPage\":false,\"lastPage\":false,\"number\":3,\"numberOfElements\":20,\"size\":20,\"sort\":null,\"totalElements\":136,\"totalPages\":7}], [{\"typecode\":\"0200\",\"num\":3,\"typename\":\"增发上市\"},{\"typecode\":\"0400\",\"num\":9,\"typename\":\"除权除息\"},{\"typecode\":\"0700\",\"num\":41,\"typename\":\"复牌\"},{\"typecode\":\"1000\",\"num\":83,\"typename\":\"简称变更\"}], '2020-01-01','2020-12-31'])",
+  "retrievedAt": "2026-12-01T10:45:36.130894+00:00",
+  "data": [
+    [
+      {
+        "content": [
+          {
+            "comments": "",
+            "companycode": "839167",
+            "companyname": "N同享",
+            "productType": "10",
+            "publishdate": "2020-07-27",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "同享科技变更为N同享",
+            "companycode": "839167",
+            "companyname": "N同享",
+            "productType": "10",
+            "publishdate": "2020-07-27",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "",
+            "companycode": "839729",
+            "companyname": "N永顺",
+            "productType": "10",
+            "publishdate": "2020-07-27",
+            "typecode": "0700",
+            "typename": "复牌",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "永顺生物变更为N永顺",
+            "companycode": "839729",
+            "companyname": "N永顺",
+            "productType": "10",
+            "publishdate": "2020-07-27",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N微创变更为微创光电",
+            "companycode": "430198",
+            "companyname": "微创光电",
+            "productType": "10",
+            "publishdate": "2020-07-28",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N苏轴变更为苏轴股份",
+            "companycode": "430418",
+            "companyname": "苏轴股份",
+            "productType": "10",
+            "publishdate": "2020-07-28",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N佳先变更为佳先股份",
+            "companycode": "430489",
+            "companyname": "佳先股份",
+            "productType": "10",
+            "publishdate": "2020-07-28",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N艾融变更为艾融软件",
+            "companycode": "830799",
+            "companyname": "艾融软件",
+            "productType": "10",
+            "publishdate": "2020-07-28",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N森萱变更为森萱医药",
+            "companycode": "830946",
+            "companyname": "森萱医药",
+            "productType": "10",
+            "publishdate": "2020-07-28",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N润农变更为润农节水",
+            "companycode": "830964",
+            "companyname": "润农节水",
+            "productType": "10",
+            "publishdate": "2020-07-28",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N凯添变更为凯添燃气",
+            "companycode": "831010",
+            "companyname": "凯添燃气",
+            "productType": "10",
+            "publishdate": "2020-07-28",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N新安洁变更为新安洁",
+            "companycode": "831370",
+            "companyname": "新安洁",
+            "productType": "10",
+            "publishdate": "2020-07-28",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N龙泰变更为龙泰家居",
+            "companycode": "831445",
+            "companyname": "龙泰家居",
+            "productType": "10",
+            "publishdate": "2020-07-28",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N创远变更为创远仪器",
+            "companycode": "831961",
+            "companyname": "创远仪器",
+            "productType": "10",
+            "publishdate": "2020-07-28",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N鹿得变更为鹿得医疗",
+            "companycode": "832278",
+            "companyname": "鹿得医疗",
+            "productType": "10",
+            "publishdate": "2020-07-28",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N观典变更为观典防务",
+            "companycode": "832317",
+            "companyname": "观典防务",
+            "productType": "10",
+            "publishdate": "2020-07-28",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N生物谷变更为生物谷",
+            "companycode": "833266",
+            "companyname": "生物谷",
+            "productType": "10",
+            "publishdate": "2020-07-28",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N颖泰变更为颖泰生物",
+            "companycode": "833819",
+            "companyname": "颖泰生物",
+            "productType": "10",
+            "publishdate": "2020-07-28",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N泰祥变更为泰祥股份",
+            "companycode": "833874",
+            "companyname": "泰祥股份",
+            "productType": "10",
+            "publishdate": "2020-07-28",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N翰博变更为翰博高新",
+            "companycode": "833994",
+            "companyname": "翰博高新",
+            "productType": "10",
+            "publishdate": "2020-07-28",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          }
+        ],
+        "firstPage": false,
+        "lastPage": false,
+        "number": 3,
+        "numberOfElements": 20,
+        "size": 20,
+        "sort": null,
+        "totalElements": 136,
+        "totalPages": 7
+      }
+    ],
+    [
+      {
+        "typecode": "0200",
+        "num": 3,
+        "typename": "增发上市"
+      },
+      {
+        "typecode": "0400",
+        "num": 9,
+        "typename": "除权除息"
+      },
+      {
+        "typecode": "0700",
+        "num": 41,
+        "typename": "复牌"
+      },
+      {
+        "typecode": "1000",
+        "num": 83,
+        "typename": "简称变更"
+      }
+    ],
+    "2020-01-01",
+    "2020-12-31"
+  ]
+}

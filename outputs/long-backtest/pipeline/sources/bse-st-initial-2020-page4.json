@@ -1,0 +1,283 @@
+{
+  "source": "https://www.bse.cn/tradingtipsController/tradingtipsExPage.do",
+  "parameters": {
+    "xxfcbj[]": "2",
+    "label[]": [
+      "0",
+      "2"
+    ],
+    "typecode": "1000",
+    "companycode": "",
+    "publishDate": "",
+    "startTime": "2020-01-01",
+    "endTime": "2020-12-31",
+    "page": "4",
+    "needPublishDate": "true",
+    "isInit": "0",
+    "sortfield": "publish_date",
+    "sorttype": "asc"
+  },
+  "httpStatus": 200,
+  "text": "null([[{\"content\":[{\"comments\":\"N流金变更为流金岁月\",\"companycode\":\"834021\",\"companyname\":\"流金岁月\",\"productType\":\"10\",\"publishdate\":\"2020-07-28\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N恒拓变更为恒拓开源\",\"companycode\":\"834415\",\"companyname\":\"恒拓开源\",\"productType\":\"10\",\"publishdate\":\"2020-07-28\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N三友变更为三友科技\",\"companycode\":\"834475\",\"companyname\":\"三友科技\",\"productType\":\"10\",\"publishdate\":\"2020-07-28\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N球冠变更为球冠电缆\",\"companycode\":\"834682\",\"companyname\":\"球冠电缆\",\"productType\":\"10\",\"publishdate\":\"2020-07-28\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N国源变更为国源科技\",\"companycode\":\"835184\",\"companyname\":\"国源科技\",\"productType\":\"10\",\"publishdate\":\"2020-07-28\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N贝特瑞变更为贝特瑞\",\"companycode\":\"835185\",\"companyname\":\"贝特瑞\",\"productType\":\"10\",\"publishdate\":\"2020-07-28\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N连城变更为连城数控\",\"companycode\":\"835368\",\"companyname\":\"连城数控\",\"productType\":\"10\",\"publishdate\":\"2020-07-28\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N殷图变更为殷图网联\",\"companycode\":\"835508\",\"companyname\":\"殷图网联\",\"productType\":\"10\",\"publishdate\":\"2020-07-28\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N富士达变更为富士达\",\"companycode\":\"835640\",\"companyname\":\"富士达\",\"productType\":\"10\",\"publishdate\":\"2020-07-28\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N旭杰变更为旭杰科技\",\"companycode\":\"836149\",\"companyname\":\"旭杰科技\",\"productType\":\"10\",\"publishdate\":\"2020-07-28\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N泰达变更为中航泰达\",\"companycode\":\"836263\",\"companyname\":\"中航泰达\",\"productType\":\"10\",\"publishdate\":\"2020-07-28\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N大唐变更为大唐药业\",\"companycode\":\"836433\",\"companyname\":\"大唐药业\",\"productType\":\"10\",\"publishdate\":\"2020-07-28\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N建邦变更为建邦股份\",\"companycode\":\"837242\",\"companyname\":\"建邦股份\",\"productType\":\"10\",\"publishdate\":\"2020-07-28\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N方大变更为方大股份\",\"companycode\":\"838163\",\"companyname\":\"方大股份\",\"productType\":\"10\",\"publishdate\":\"2020-07-28\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N同享变更为同享科技\",\"companycode\":\"839167\",\"companyname\":\"同享科技\",\"productType\":\"10\",\"publishdate\":\"2020-07-28\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"N永顺变更为永顺生物\",\"companycode\":\"839729\",\"companyname\":\"永顺生物\",\"productType\":\"10\",\"publishdate\":\"2020-07-28\",\"typecode\":\"1000\",\"typename\":\"简称变更\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"每10股，送转0.000000股，派1.982531元\",\"companycode\":\"831445\",\"companyname\":\"XD龙泰家\",\"productType\":\"10\",\"publishdate\":\"2020-08-27\",\"typecode\":\"0400\",\"typename\":\"除权除息\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"每10股，送转0.000000股，派2.000000元\",\"companycode\":\"834475\",\"companyname\":\"XD三友科\",\"productType\":\"10\",\"publishdate\":\"2020-09-18\",\"typecode\":\"0400\",\"typename\":\"除权除息\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"每10股，送转0.000000股，派2.000000元\",\"companycode\":\"834682\",\"companyname\":\"XD球冠电\",\"productType\":\"10\",\"publishdate\":\"2020-09-24\",\"typecode\":\"0400\",\"typename\":\"除权除息\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"},{\"comments\":\"每10股，送转0.000000股，派2.000000元\",\"companycode\":\"835184\",\"companyname\":\"XD国源科\",\"productType\":\"10\",\"publishdate\":\"2020-09-24\",\"typecode\":\"0400\",\"typename\":\"除权除息\",\"xxfcbj\":\"2\",\"xxzqjb\":\"T\"}],\"firstPage\":false,\"lastPage\":false,\"number\":4,\"numberOfElements\":20,\"size\":20,\"sort\":null,\"totalElements\":136,\"totalPages\":7}], [{\"typecode\":\"0200\",\"num\":3,\"typename\":\"增发上市\"},{\"typecode\":\"0400\",\"num\":9,\"typename\":\"除权除息\"},{\"typecode\":\"0700\",\"num\":41,\"typename\":\"复牌\"},{\"typecode\":\"1000\",\"num\":83,\"typename\":\"简称变更\"}], '2020-01-01','2020-12-31'])",
+  "retrievedAt": "2026-12-01T10:45:37.957169+00:00",
+  "data": [
+    [
+      {
+        "content": [
+          {
+            "comments": "N流金变更为流金岁月",
+            "companycode": "834021",
+            "companyname": "流金岁月",
+            "productType": "10",
+            "publishdate": "2020-07-28",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N恒拓变更为恒拓开源",
+            "companycode": "834415",
+            "companyname": "恒拓开源",
+            "productType": "10",
+            "publishdate": "2020-07-28",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N三友变更为三友科技",
+            "companycode": "834475",
+            "companyname": "三友科技",
+            "productType": "10",
+            "publishdate": "2020-07-28",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N球冠变更为球冠电缆",
+            "companycode": "834682",
+            "companyname": "球冠电缆",
+            "productType": "10",
+            "publishdate": "2020-07-28",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N国源变更为国源科技",
+            "companycode": "835184",
+            "companyname": "国源科技",
+            "productType": "10",
+            "publishdate": "2020-07-28",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N贝特瑞变更为贝特瑞",
+            "companycode": "835185",
+            "companyname": "贝特瑞",
+            "productType": "10",
+            "publishdate": "2020-07-28",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N连城变更为连城数控",
+            "companycode": "835368",
+            "companyname": "连城数控",
+            "productType": "10",
+            "publishdate": "2020-07-28",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N殷图变更为殷图网联",
+            "companycode": "835508",
+            "companyname": "殷图网联",
+            "productType": "10",
+            "publishdate": "2020-07-28",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N富士达变更为富士达",
+            "companycode": "835640",
+            "companyname": "富士达",
+            "productType": "10",
+            "publishdate": "2020-07-28",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N旭杰变更为旭杰科技",
+            "companycode": "836149",
+            "companyname": "旭杰科技",
+            "productType": "10",
+            "publishdate": "2020-07-28",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N泰达变更为中航泰达",
+            "companycode": "836263",
+            "companyname": "中航泰达",
+            "productType": "10",
+            "publishdate": "2020-07-28",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N大唐变更为大唐药业",
+            "companycode": "836433",
+            "companyname": "大唐药业",
+            "productType": "10",
+            "publishdate": "2020-07-28",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N建邦变更为建邦股份",
+            "companycode": "837242",
+            "companyname": "建邦股份",
+            "productType": "10",
+            "publishdate": "2020-07-28",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N方大变更为方大股份",
+            "companycode": "838163",
+            "companyname": "方大股份",
+            "productType": "10",
+            "publishdate": "2020-07-28",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N同享变更为同享科技",
+            "companycode": "839167",
+            "companyname": "同享科技",
+            "productType": "10",
+            "publishdate": "2020-07-28",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "N永顺变更为永顺生物",
+            "companycode": "839729",
+            "companyname": "永顺生物",
+            "productType": "10",
+            "publishdate": "2020-07-28",
+            "typecode": "1000",
+            "typename": "简称变更",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派1.982531元",
+            "companycode": "831445",
+            "companyname": "XD龙泰家",
+            "productType": "10",
+            "publishdate": "2020-08-27",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派2.000000元",
+            "companycode": "834475",
+            "companyname": "XD三友科",
+            "productType": "10",
+            "publishdate": "2020-09-18",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派2.000000元",
+            "companycode": "834682",
+            "companyname": "XD球冠电",
+            "productType": "10",
+            "publishdate": "2020-09-24",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          },
+          {
+            "comments": "每10股，送转0.000000股，派2.000000元",
+            "companycode": "835184",
+            "companyname": "XD国源科",
+            "productType": "10",
+            "publishdate": "2020-09-24",
+            "typecode": "0400",
+            "typename": "除权除息",
+            "xxfcbj": "2",
+            "xxzqjb": "T"
+          }
+        ],
+        "firstPage": false,
+        "lastPage": false,
+        "number": 4,
+        "numberOfElements": 20,
+        "size": 20,
+        "sort": null,
+        "totalElements": 136,
+        "totalPages": 7
+      }
+    ],
+    [
+      {
+        "typecode": "0200",
+        "num": 3,
+        "typename": "增发上市"
+      },
+      {
+        "typecode": "0400",
+        "num": 9,
+        "typename": "除权除息"
+      },
+      {
+        "typecode": "0700",
+        "num": 41,
+        "typename": "复牌"
+      },
+      {
+        "typecode": "1000",
+        "num": 83,
+        "typename": "简称变更"
+      }
+    ],
+    "2020-01-01",
+    "2020-12-31"
+  ]
+}

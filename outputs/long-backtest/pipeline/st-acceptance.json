@@ -1,0 +1,75 @@
+{
+  "schema": "annual-st-acceptance.v1",
+  "status": "passed",
+  "verifiedAt": "2026-12-02T12:59:10.819811+00:00",
+  "targetStocks": 5596,
+  "requestedRange": {
+    "start": "2023-01-01",
+    "end": "2025-12-31"
+  },
+  "includesBaseDate": "2022-12-30",
+  "expectedRows": 3880107,
+  "knownStRows": 3880107,
+  "missingStRows": 0,
+  "invalidStRows": 0,
+  "stSourceConflicts": 0,
+  "rebuildVerified": true,
+  "rebuildDefinition": "只读按原装配逻辑重放全市场ST列并逐证券日比对；未重新计算行情、交易状态或因子。",
+  "checks": {
+    "sourceReplayMatches": true,
+    "sourceReplayComplete": true,
+    "databaseIntegrity": true,
+    "noUnknownST": true,
+    "noInvalidST": true,
+    "targetStocksMatch": true,
+    "everyKnownFlagHasSource": true,
+    "noSTSourceConflicts": true,
+    "shIntervalsComplete": true,
+    "officialAnnouncementIndexComplete": true,
+    "crossSourceIndexComplete": true,
+    "candidatePdfsComplete": true,
+    "listingOriginsComplete": true,
+    "noUnreviewedCandidates": true,
+    "crossMarketBoundariesComplete": true
+  },
+  "replayCounts": {
+    "rows": 3880107
+  },
+  "mismatches": [],
+  "byExchange": {
+    "sz": {
+      "expectedRows": 2062301,
+      "knownStRows": 2062301,
+      "missingStRows": 0
+    },
+    "sh": {
+      "expectedRows": 1642231,
+      "knownStRows": 1642231,
+      "missingStRows": 0
+    },
+    "bj": {
+      "expectedRows": 175575,
+      "knownStRows": 175575,
+      "missingStRows": 0
+    }
+  },
+  "sources": {
+    "sseIndexBatches": 216,
+    "cninfoIndexBatches": 108,
+    "issuerCandidatePdfs": 398,
+    "reviewedEventClassifications": {
+      "verified_transition": 287,
+      "verified_continuation": 68,
+      "verified_non_effective": 42,
+      "verified_correction": 1
+    },
+    "listingAnchors": 181,
+    "yearEndAnchors": 6701
+  },
+  "canRunBacktest": false,
+  "limitations": [
+    "此项仅验收历史ST标记，未完成的停复牌、公司行动、特殊交易阶段、因子和冻结快照仍阻断正式回测。",
+    "退市整理区间必须保留独立tradingPhase，isST=0不能解释为普通正常股票。",
+    "公告正文只核实发布日期时不捏造精确发布时间。"
+  ]
+}

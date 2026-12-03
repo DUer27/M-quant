@@ -1,0 +1,23 @@
+{
+  "maximumDifference": 3.1710745140856034e-15,
+  "changedValuesAbove1e8": 0,
+  "samples": [],
+  "version": {
+    "formulaSha256": "54ca6046567a40ad03179f030fb4fcfea17c1fada565af89917eb886d473f4b4",
+    "sourceScriptSha256": "28f2d146dde4d36d45633dbb04ab0524856a6619b512b7c75e48a434497e51dc",
+    "source": "server.mjs:buildJoinQuantStrategyHistoricalScript",
+    "factorWeights": {
+      "volume_price_confirmation": 0.35,
+      "trend_alignment": 0.3,
+      "technical_composite": 0.15,
+      "kline_event_score": 0.1,
+      "crowding_risk": -0.2,
+      "volume_price_divergence_risk": -0.15,
+      "trend_extension_risk": -0.1
+    },
+    "transform": "仅抽取因子计算，删除未来收益研究列；门槛与权重由现有核心策略适配器执行",
+    "batchExecutionSha256": "394d1ec9a5e1f9fe1b49e979ca8ce86a3520e9a461580c81fe493be2cbde1414",
+    "numericBoundaryPolicy": "接近比较边界的证券逐日按原归一化顺序重算，禁止由缩放舍入改变K线和均线信号",
+    "batchMethod": "因子表达式不变；按日期索引选择截面，输入使用历史生效因子的后复权单位"
+  }
+}

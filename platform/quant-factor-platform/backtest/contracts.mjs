@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { CONTRACT_VERSION, DEFAULT_BACKTEST_CONFIG, METRIC_DEFINITIONS, deepFreeze } from './spec.mjs';
+import { CONTRACT_VERSION, DEFAULT_BACKTEST_CONFIG, METRIC_DEFINITIONS, DAILY_STRATEGY_SPECS, deepFreeze } from './spec.mjs';
 
 const fail = (message) => Object.assign(new Error(message), { status: 400 });
 const plain = (value) => value !== null && typeof value === 'object' && !Array.isArray(value)
@@ -47,9 +47,11 @@ export function validateBacktestConfig(input = {}, { asOfDate = shanghaiDate() }
   oneOf(c.contractVersion, [CONTRACT_VERSION], '契约版本');
   oneOf(c.market, ['CN_A'], '市场');
   oneOf(c.frequency, ['1d'], '第一版频率');
-  oneOf(c.strategy.id, ['core_volume_price_trend_v1'], '第一版策略');
-  oneOf(c.strategy.version, ['v1'], '第一版策略版本');
-  oneOf(c.strategy.variant, ['historical_ohlcv_rank_v1'], '第一版策略重建口径');
+  oneOf(c.strategy.id, DAILY_STRATEGY_SPECS.map(strategy => strategy.id), '已接通日线策略');
+  const strategySpec = DAILY_STRATEGY_SPECS.find(strategy => strategy.id === c.strategy.id);
+  oneOf(c.strategy.version, ['v1'], '策略版本');
+  if (input.strategy?.variant === undefined) c.strategy.variant = strategySpec.variant;
+  oneOf(c.strategy.variant, [strategySpec.variant], '策略重建口径');
   isoDate(c.period.start, '开始日期');
   if (c.period.start < '2009-01-01' || c.period.start > asOfDate) throw fail('开始日期必须在 2009-01-01 至校验当日之间。');
   oneOf(c.period.endPolicy, ['previous_trading_day', 'explicit'], '结束日期规则');

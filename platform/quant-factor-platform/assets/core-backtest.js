@@ -8,11 +8,11 @@ const clock=value=>new Date(value).toLocaleString('zh-CN',{timeZone:'Asia/Shangh
 export function mountCoreBacktest({root,field,request,message,readForm,setForm,getState}){
   const playback=mountChartPlayback({container:field('chart')});
   const saving=mountBacktestResultSave({button:field('save-result'),compareButton:field('compare-result'),status:field('save-status'),engine:'core'});
-  let report=null,selected=null,status=null,activeId=null,revision=0,chartMode='return',detailMode='year',loading=false,loaded=false;
+  let report=null,selected=null,status=null,activeId=null,revision=0,chartMode='return',detailMode='year',loading=false,loaded=false,batchActive=false,batchCancelled=false;
   const states={queued:'排队',running:'运行中',succeeded:'已完成',failed:'失败',cancelled:'已取消',cancelling:'正在取消',interrupted:'中断'};
   const logBody=document.createElement('div');logBody.className='db-execution-log';field('log-dialog').append(logBody);
   const exports=['export-svg','export-png','export-metrics','export-report','export-trades'];
-  function busy(value){field('run').disabled=value||!selected?.canRunBacktest;field('cancel').disabled=!value;field('fields').disabled=value;field('history').disabled=value;}
+  function busy(value){const blocked=value||batchActive;field('run').disabled=blocked||!selected?.canRunBacktest;const batch=field('run-all');if(batch)batch.disabled=blocked||!getState().catalog.some(strategy=>strategy.canRunBacktest);field('cancel').disabled=!blocked;field('fields').disabled=blocked;field('history').disabled=blocked;}
   function invalidate(){revision++;report=null;saving.reset();playback.clear();field('execution-summary').hidden=true;exports.forEach(id=>{field(id).disabled=true;});root.querySelectorAll('#db-primary-metrics article>strong,#db-secondary-metrics article>strong').forEach(e=>e.textContent='--');field('chart').hidden=true;root.querySelector('.db-chart-empty').hidden=false;field('detail-table').hidden=true;field('detail-empty').hidden=false;field('actual-range').textContent='待运行';field('run-status').textContent='参数已变更';logBody.replaceChildren();root.querySelector('.db-log-empty').hidden=false;}
   function table(headers,rows){return `<table><thead><tr>${headers.map(v=>`<th>${esc(v)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;}
   function draw({restart=false}={}){if(!report)return;field('chart').hidden=false;root.querySelector('.db-chart-empty').hidden=true;if(restart)playback.setReport(report,chartMode);else playback.setMode(chartMode);}
@@ -30,27 +30,28 @@ export function mountCoreBacktest({root,field,request,message,readForm,setForm,g
     field('actual-range').textContent=`${result.actualRange.start}—${result.actualRange.end}（${result.observations}交易日）`;
     field('run-status').textContent=`已完成 · ${result.fills.length}笔成交`;
     const corporate=result.corporateActions;
-    field('execution-summary').textContent=`运行ID ${result.runId}；核心策略原门槛与权重、逐日历史股票池${result.config.universe.id}。期末资产¥${num(result.finalAccount.equity)}，交易费用¥${num(result.fees.accountingFees)}；账户对账通过。${corporate?`税前红利¥${num(corporate.grossDividends)}，模拟红利税¥${num(corporate.dividendTax)}，应收红利¥${num(corporate.dividendsReceivable)}。${corporate.taxNotice}`:''}数据SHA-256 ${result.provenance.snapshotId}。`;
+    field('execution-summary').textContent=`运行ID ${result.runId}；${result.strategy.name}原门槛与权重、逐日历史股票池${result.config.universe.id}。期末资产¥${num(result.finalAccount.equity)}，交易费用¥${num(result.fees.accountingFees)}；账户对账通过。${corporate?`税前红利¥${num(corporate.grossDividends)}，模拟红利税¥${num(corporate.dividendTax)}，应收红利¥${num(corporate.dividendsReceivable)}。${corporate.taxNotice}`:''}数据SHA-256 ${result.provenance.snapshotId}。`;
     field('execution-summary').hidden=false;
     logBody.innerHTML=result.events.map(e=>`<p><time>${esc(e.date)}</time> <strong>${esc(({signal:'信号',order:'委托',fill:'成交',cancel:'撤单',unfilled:'未成交',valuation:'估值',expired:'到期',corporate_action:'公司行动',quantity_constraint:'交易单位约束'})[e.type]||e.type)}</strong> ${esc(e.message)}</p>`).join('');
     root.querySelector('.db-log-empty').hidden=true;draw({restart:true});details();exports.forEach(id=>{field(id).disabled=false;});
   }
-  async function history(){const data=await request('runs');field('history').innerHTML='<option value="">选择已归档的原策略运行</option>'+data.runs.map(r=>`<option value="${esc(r.runId)}">${esc(clock(r.createdAt))} · ${esc(states[r.status]||r.status)} · ${esc(r.config.period.start)}—${esc(r.config.period.end)} · ¥${num(r.config.account.initialCash)}</option>`).join('');}
+  async function history(){const data=await request('runs');field('history').innerHTML='<option value="">选择已归档的原策略运行</option>'+data.runs.filter(r=>!selected||r.strategyId===selected.id).map(r=>`<option value="${esc(r.runId)}">${esc(clock(r.createdAt))} · ${esc(states[r.status]||r.status)} · ${esc(r.config.period.start)}—${esc(r.config.period.end)} · ¥${num(r.config.account.initialCash)}</option>`).join('');}
   async function poll(id,token){
     try{const job=await request('runs/'+id);if(token!==revision)return;
       field('run-status').textContent=states[job.status]||job.status;message(`${states[job.status]||job.status} · ${job.progress?.processed||0}/${job.progress?.total||0}个交易日${job.error?' · '+job.error:''}`);
-      if(['queued','running','cancelling'].includes(job.status)){setTimeout(()=>poll(id,token),500);return;}
+      if(['queued','running','cancelling'].includes(job.status)){await new Promise(resolve=>setTimeout(resolve,500));return poll(id,token);}
       activeId=null;busy(false);await history();
-      if(job.status==='succeeded'){const result=await request('runs/'+id+'/result');if(token!==revision)return;render(result);field('history').value=id;document.dispatchEvent(new Event('backtest-results-updated'));message('核心量价策略本次重新执行完成；信号、成交、账户与费用已归档。','success');}
+      if(job.status==='succeeded'){const result=await request('runs/'+id+'/result');if(token!==revision)return;render(result);field('history').value=id;document.dispatchEvent(new Event('backtest-results-updated'));message(result.strategy.name+'本次重新执行完成；信号、成交、账户与费用已归档。','success');}
       else{report=null;field('execution-summary').hidden=true;message(job.error||'本次任务没有成功结果','error');}
-    }catch(e){if(token!==revision)return;message('任务状态暂不可读：'+e.message,'error');setTimeout(()=>poll(id,token),2000);}
+      return job;
+    }catch(e){if(token!==revision)return;message('任务状态暂不可读：'+e.message,'error');await new Promise(resolve=>setTimeout(resolve,2000));return poll(id,token);}
   }
-  function updateAvailability(strategy){selected=strategy;busy(!!activeId);field('run').title=strategy?.canRunBacktest?'在已验收历史快照上重新运行此策略':'本策略或所选范围尚未接通，先检查数据';if(strategy?.id!==report?.strategy.id&&report)invalidate();}
+  function updateAvailability(strategy){selected=strategy;busy(!!activeId);field('run').title=strategy?.canRunBacktest?'在已验收历史快照上重新运行此策略':'本策略或所选范围尚未接通，先检查数据';if(strategy?.id!==report?.strategy.id&&report)invalidate();if(loaded&&!activeId)history().catch(error=>message(error.message,'error'));}
   async function refresh(){
     if(loading||loaded)return;loading=true;
     try{status=await request('execution-status');await history();loaded=true;
       if(status.activeRunId){activeId=status.activeRunId;const job=await request('runs/'+activeId);setForm(job.config);updateAvailability(getState().catalog.find(s=>s.id===job.strategyId));busy(true);poll(activeId,++revision);}
-      else{const recent=status.recentRuns.find(r=>r.status==='succeeded');if(recent&&selected?.id===recent.strategyId){setForm(recent.config);render(await request('runs/'+recent.runId+'/result'));field('history').value=recent.runId;message('已恢复原策略已归档结果；点击运行会重新计算并生成新任务。');}}
+      else{const recent=status.recentRuns.find(r=>r.status==='succeeded'&&r.strategyId===selected?.id);if(recent&&selected?.id===recent.strategyId){setForm(recent.config);render(await request('runs/'+recent.runId+'/result'));field('history').value=recent.runId;message('已恢复原策略已归档结果；点击运行会重新计算并生成新任务。');}}
     }catch(e){message('原策略任务读取失败：'+e.message,'error');}finally{loading=false;}
   }
   field('run').addEventListener('click',async()=>{
@@ -58,7 +59,23 @@ export function mountCoreBacktest({root,field,request,message,readForm,setForm,g
     invalidate();const token=revision;busy(true);field('execution-summary').hidden=true;message('正在检查历史成分、因子版本与数据快照…');
     try{const job=await request('runs',{method:'POST',body:JSON.stringify(readForm())});activeId=job.runId;poll(job.runId,token);}catch(e){busy(false);message('运行未开始：'+e.message,'error');}
   });
-  field('cancel').addEventListener('click',async()=>{if(!activeId)return;try{await request('runs/'+activeId+'/cancel',{method:'POST',body:'{}'});}catch(e){message(e.message,'error');}});
+  field('run-all')?.addEventListener('click',async()=>{
+    if(batchActive||activeId||!field('form').reportValidity())return;
+    const strategies=getState().catalog.filter(strategy=>strategy.canRunBacktest),base=readForm(),completed=[];if(!strategies.length)return;
+    batchActive=true;batchCancelled=false;busy(true);const output=field('batch-status');output.hidden=false;output.textContent='正在按同一组区间和费用参数逐个运行，共'+strategies.length+'条策略。';
+    try{for(const strategy of strategies){
+      if(batchCancelled)break;const config={...structuredClone(base),strategy:{...strategy.defaultConfig.strategy}};
+      setForm(config);updateAvailability(strategy);invalidate();const token=revision;busy(true);
+      output.textContent='正在运行 '+(completed.length+1)+'/'+strategies.length+'：'+strategy.name+'。';
+      const job=await request('runs',{method:'POST',body:JSON.stringify(config)});activeId=job.runId;if(batchCancelled)await request('runs/'+job.runId+'/cancel',{method:'POST',body:'{}'});const terminal=await poll(job.runId,token);
+      completed.push({name:strategy.name,status:terminal?.status||'interrupted',error:terminal?.error});
+      if(terminal?.status==='cancelled')break;
+    }
+    output.textContent=(batchCancelled?'批量任务已停止。':'批量回测结束。')+completed.map(item=>item.name+'：'+(item.status==='succeeded'?'已完成并归档':item.error||item.status)).join('；')+'。可在上方策略回测数据库勾选这些策略，选择相同回测区间进行对比。';
+    }catch(error){output.textContent='批量回测停止：'+error.message+'。已完成的任务保留在数据库中。';}
+    finally{batchActive=false;busy(!!activeId);document.dispatchEvent(new Event('backtest-results-updated'));}
+  });
+  field('cancel').addEventListener('click',async()=>{if(batchActive)batchCancelled=true;if(!activeId)return;try{await request('runs/'+activeId+'/cancel',{method:'POST',body:'{}'});}catch(e){message(e.message,'error');}});
   field('history').addEventListener('change',async()=>{const id=field('history').value;if(!id)return;invalidate();const token=revision;try{const job=await request('runs/'+id);if(token!==revision)return;setForm(job.config);updateAvailability(getState().catalog.find(s=>s.id===job.strategyId));if(job.status!=='succeeded'){message(job.error||states[job.status],'error');return;}const result=await request('runs/'+id+'/result');if(token!==revision)return;render(result);message('正在查看原策略历史运行 '+id);}catch(e){message(e.message,'error');}});
   root.querySelectorAll('[data-db-chart]').forEach(button=>button.addEventListener('click',()=>{chartMode=button.dataset.dbChart;draw();}));
   root.querySelectorAll('[data-db-detail]').forEach(button=>button.addEventListener('click',()=>{detailMode=button.dataset.dbDetail;details();}));

@@ -26,6 +26,14 @@ function renderPipeline(p){
   const details=[`已核实目标池：${p.targetStocks??'--'}只；${p.requestedRange.start}—${p.requestedRange.end}。`,progress];
   if(p.symbolHistory?.status==='passed')details.push(`新旧代码核验完成：北交所${p.symbolHistory.structure.bseAliases}组（${p.symbolHistory.structure.pilotAliases}组于${p.symbolHistory.pilotDate}试点切换，${p.symbolHistory.structure.batchAliases}组于${p.symbolHistory.batchDate}批量切换）；连同中航更码共${p.symbolHistory.structure.allAliases}组，未确认生效日0组。`);
   if(source)details.push(`深交所官方简称变更${source.records.toLocaleString('zh-CN')}条，已生成${source.stocksWithIntervals.toLocaleString('zh-CN')}只股票的历史ST区间；与缓存对照冲突${source.crossCheck?.conflictingRows??'--'}条。`);
+  if(p.stVerification?.status==='passed')details.push(`历史ST专项验收通过：${p.stVerification.targetStocks.toLocaleString('zh-CN')}只目标证券，${p.stVerification.knownStRows.toLocaleString('zh-CN')}个证券日ST标记有证据，未知0条（含${p.stVerification.includesBaseDate}基准日）；停复牌、公司行动等其余准入检查继续单独验收。`);
+  const components=p.components?.results;
+  if(components){
+    const benchmark=components.benchmark?.status==='passed'?`沪深300价格基准已通过${components.benchmark.expectedRows??'--'}条双源逐日核验`:'基准待核验';
+    const factors=components.factors?.status==='passed'?`全A因子已生成${components.factors.rows??'--'}条`:components.formulaValidation?.status==='passed'?'因子执行器已通过原公式对照，全A实际计算等待数据准入':'因子执行器待核验';
+    const snapshot=components.snapshot?.snapshotId?'冻结快照已生成，等待引擎逐日审计':'冻结快照等待完整输入';
+    details.push(`三组件复用进度：${benchmark}；${factors}；${snapshot}。`);
+  }
   if(counts)details.push(`逐日状态：${(counts.resolvedStatusRows||0).toLocaleString('zh-CN')}/${(counts.expectedRows||0).toLocaleString('zh-CN')}条同时具备ST与交易状态；未知ST ${(counts.missingStRows||0).toLocaleString('zh-CN')}条，未知交易状态 ${(counts.missingTradeStatusRows||0).toLocaleString('zh-CN')}条，来源冲突 ${(counts.conflicts||0).toLocaleString('zh-CN')}条。`);
   if(p.collection?.sourceStates?.baostock?.state==='disabled_access_denied')details.push('BaoStock因来源拒绝访问已停用，仅离线复用成功缓存；已接入交易所替代资料。');
   details.push('前后均值只适用于找不到的数值行情；不生成ST或停牌状态。含未来观测插值的结果须标记为探索性回测。');

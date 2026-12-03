@@ -1,7 +1,7 @@
 {
   "phase": "status_actions_gaps",
-  "state": "partial_alternative_sources_connected",
-  "updatedAt": "2026-12-01T09:04:15.294820+00:00",
+  "state": "st_verified_other_stage2_evidence_pending",
+  "updatedAt": "2026-12-02T12:59:10.819811+00:00",
   "targetStocks": 5596,
   "sourceStates": {
     "baostock": {
@@ -20,12 +20,12 @@
   "coverage": {
     "expectedRows": 3880107,
     "observedTradingRows": 3871086,
-    "resolvedStatusRows": 2208726,
-    "confirmedSuspendedRows": 6729,
+    "resolvedStatusRows": 3877813,
+    "missingStRows": 0,
     "missingTradeStatusRows": 2294,
-    "conflicts": 2,
-    "missingStRows": 1669391,
-    "unexplainedPriceRows": 2292
+    "confirmedSuspendedRows": 6729,
+    "unexplainedPriceRows": 2292,
+    "conflicts": 2
   },
   "canRunBacktest": false
 }

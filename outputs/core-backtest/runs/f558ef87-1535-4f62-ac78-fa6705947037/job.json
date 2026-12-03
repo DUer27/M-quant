@@ -1,0 +1,119 @@
+{
+  "runId": "f558ef87-1535-4f62-ac78-fa6705947037",
+  "status": "succeeded",
+  "createdAt": "2026-12-03T09:12:54.237Z",
+  "strategyId": "core_volume_price_trend_v1",
+  "config": {
+    "contractVersion": "1.0.0",
+    "market": "CN_A",
+    "frequency": "1d",
+    "strategy": {
+      "id": "core_volume_price_trend_v1",
+      "version": "v1",
+      "variant": "historical_ohlcv_rank_v1"
+    },
+    "period": {
+      "start": "2026-11-02",
+      "end": "2026-11-27",
+      "endPolicy": "explicit"
+    },
+    "universe": {
+      "id": "csi300",
+      "membership": "point_in_time",
+      "includeDelisted": true,
+      "excludeST": true,
+      "minListedTradingDays": 60
+    },
+    "benchmark": {
+      "id": "000300.XSHG",
+      "returnType": "price"
+    },
+    "account": {
+      "initialCash": 1000000,
+      "currency": "CNY",
+      "externalCashFlows": false
+    },
+    "corporateActions": {
+      "taxModel": "fixed_rate_assumption",
+      "cashTaxRate": 0,
+      "fractionalSharePolicy": "block",
+      "unknownActionPolicy": "block"
+    },
+    "portfolio": {
+      "selectionCount": 30,
+      "maxHoldings": 30,
+      "targetExposure": 1,
+      "maxSingleWeight": 0.1,
+      "rebalanceEveryTradingDays": 5
+    },
+    "execution": {
+      "signalTime": "after_close",
+      "fillTime": "next_open",
+      "settlement": "T+1",
+      "priceBasis": "unadjusted",
+      "checkSuspension": true,
+      "checkPriceLimits": true,
+      "checkLiquidity": true,
+      "partialFillPolicy": "keep_unfilled",
+      "endPositionPolicy": "mark_to_market"
+    },
+    "costs": {
+      "model": "explicit",
+      "commissionRate": 0.00025,
+      "minimumCommission": 5,
+      "stampDutyMode": "effective_date",
+      "transferFeeMode": "effective_date",
+      "slippageBps": 5,
+      "legacyCostPolicy": "replace_never_add"
+    },
+    "statistics": {
+      "annualizationDays": 252,
+      "standardDeviationDof": 1,
+      "riskFree": {
+        "mode": "constant_annual",
+        "annualRate": 0,
+        "source": "user_assumption"
+      },
+      "excessMethod": "relative_nav",
+      "dailyWinBasis": "positive_strategy_return",
+      "tradeWinBasis": "closed_position_net_pnl"
+    }
+  },
+  "configHash": "3b552722c7436c7f48ea29817c9ceac9fe2e945aad309963f31d56dfd732fd82",
+  "snapshotId": "5ab3461985269e02f914cd33bb4abd113d5468214a168cc880ad8467563db813",
+  "codeHashes": {
+    "core-data.mjs": "536a2a59f0bc5b9b315e3cc3c78dcd879a4cc2462bbd9f87c656b264c7bf5571",
+    "core-engine.mjs": "d573e767efd41f5b81a272751966b21b08b439262e82b2829a7d3bf1829148de",
+    "core-worker.mjs": "94235c274fd3715614276be6776665d2f81f1f419245eacdc0b8c6a0206e4331",
+    "core-service.mjs": "b3c03a734d9742481d9ec477fa594dbcbbcb8070fa75835379641b6c6ffedcdb",
+    "account-engine.mjs": "77e57fada31881bee0cddd3d8b6454bb6cbc97a16f63dca117edf4bbaccac28e",
+    "corporate-actions.mjs": "86ce6d0d382a6b8918f063e832aa1310616844f6b080eda26c44ed84b99ff05e",
+    "metrics.mjs": "2e3f9849bdd90b72e5ae0295ce383285eadbe9824b59bd44a20c4ced3aeed0ff",
+    "contracts.mjs": "c385a51d6b22b0d2ad13d93edc8d7b15a515e3f351908f8f0aef3607ee143809",
+    "short-data.mjs": "4f46b544d5e8adfa22f6c999e5aff77d893a3acd6ba1df13aa65d6867aaefec4",
+    "adapters/core-volume-price.mjs": "efc9f88dc8d83cdb66ab226a561e6d02526d1a1d0aca5743443470d4b17d3574",
+    "adapters/data-access.mjs": "e856e572bd6b6eb0978c74778f7ce19c470bf1cbc9746f3efe099552a8adad40",
+    "spec.mjs": "3c0d2cb5dd4f16cd6aa584e4d5361659f9c70849d8108d4cd0cb1af34e45ab96"
+  },
+  "progress": {
+    "processed": 20,
+    "total": 20
+  },
+  "startedAt": "2026-12-03T09:12:54.241Z",
+  "checks": {
+    "cashLedger": true,
+    "portfolioValuation": true,
+    "realizedAndOpenPnl": true,
+    "corporateActionLedger": true,
+    "dailyPnlBalance": true,
+    "nonnegativeCash": true,
+    "quantitySettlement": "T+1",
+    "allSignalsBeforeFills": true
+  },
+  "finishedAt": "2026-12-03T09:12:54.755Z",
+  "database": {
+    "status": "saved",
+    "id": "core:f558ef87-1535-4f62-ac78-fa6705947037",
+    "added": true
+  }
+}

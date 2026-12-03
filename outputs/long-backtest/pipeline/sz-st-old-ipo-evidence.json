@@ -1,0 +1,349 @@
+{
+  "schema": "annual-sz-st-old-ipo-evidence.v1",
+  "records": [
+    {
+      "id": null,
+      "secCode": "002945",
+      "secName": "华林证券",
+      "orgId": "qsgn0000869",
+      "announcementId": "1205773700",
+      "announcementTitle": "首次公开发行股票上市公告书",
+      "announcementTime": 1547568000000,
+      "adjunctUrl": "finalpage/2019-01-16/1205773700.PDF",
+      "adjunctSize": 864,
+      "adjunctType": "PDF",
+      "storageTime": null,
+      "columnId": "01010301||01010302||01010411||09020202||250201||251302||251307||2516||2705",
+      "pageColumn": "SZZX",
+      "announcementType": "01010501||01010701||010112||010114||010213",
+      "associateAnnouncement": null,
+      "important": null,
+      "batchNum": null,
+      "announcementContent": "",
+      "orgName": null,
+      "tileSecName": "华林证券",
+      "shortTitle": "首次公开发行股票上市公告书",
+      "announcementTypeName": null,
+      "secNameList": null,
+      "listedDate": "2019-01-17",
+      "exchange": "sz",
+      "receipt": {
+        "source": "https://static.cninfo.com.cn/finalpage/2019-01-16/1205773700.PDF",
+        "parameters": null,
+        "method": "GET",
+        "retrievedAt": "2026-12-01T10:45:46.456589+00:00",
+        "httpStatus": 200,
+        "sha256": "899362375ce9ed6902915706fb1b59fa2f9b6ceee69571cf8648020df6557fa3",
+        "bytes": 1114726
+      },
+      "localPdf": "raw/sh-st/listing-pdf/1205773700.pdf",
+      "riskCatalog": [
+        {
+          "year": 2023,
+          "records": [],
+          "pages": [
+            {
+              "file": "raw/sh-st/cninfo-windows/risk-sz-002945-2023-01-01-2023-12-31-p001.json",
+              "sha256": "c2a890bbf3a6a53ab02ddc6c1794bf1c72ba45799fe9f59dcc5ba2cc18467114",
+              "rows": 0,
+              "reportedTotal": 0
+            }
+          ],
+          "complete": true
+        },
+        {
+          "year": 2024,
+          "records": [],
+          "pages": [
+            {
+              "file": "raw/sh-st/cninfo-windows/risk-sz-002945-2024-01-01-2024-12-31-p001.json",
+              "sha256": "c2a890bbf3a6a53ab02ddc6c1794bf1c72ba45799fe9f59dcc5ba2cc18467114",
+              "rows": 0,
+              "reportedTotal": 0
+            }
+          ],
+          "complete": true
+        },
+        {
+          "year": 2025,
+          "records": [],
+          "pages": [
+            {
+              "file": "raw/sh-st/cninfo-windows/risk-sz-002945-2025-01-01-2025-12-31-p001.json",
+              "sha256": "c2a890bbf3a6a53ab02ddc6c1794bf1c72ba45799fe9f59dcc5ba2cc18467114",
+              "rows": 0,
+              "reportedTotal": 0
+            }
+          ],
+          "complete": true
+        }
+      ],
+      "listingIndexPages": [
+        {
+          "file": "raw/sh-st/cninfo-windows/old-listing-sz-002945-2018-12-28-2019-01-17-p001.json",
+          "sha256": "3597073e282edbc9e327bc1ae159626bedcbe5899429c7d94856d4f7cf3c7cb1",
+          "rows": 1,
+          "reportedTotal": 1
+        }
+      ]
+    },
+    {
+      "id": null,
+      "secCode": "002946",
+      "secName": "新乳业",
+      "orgId": "9900035998",
+      "announcementId": "1205795851",
+      "announcementTitle": "首次公开发行A股股票之上市公告书",
+      "announcementTime": 1548259200000,
+      "adjunctUrl": "finalpage/2019-01-24/1205795851.PDF",
+      "adjunctSize": 947,
+      "adjunctType": "PDF",
+      "storageTime": null,
+      "columnId": "01010301||01010302||01010411||09020202||250201||251302||251307||2516||2705",
+      "pageColumn": "SZZX",
+      "announcementType": "01010501||01010701||010112||010114||010213",
+      "associateAnnouncement": null,
+      "important": null,
+      "batchNum": null,
+      "announcementContent": "",
+      "orgName": null,
+      "tileSecName": "新乳业",
+      "shortTitle": "首次公开发行A股股票之上市公告书",
+      "announcementTypeName": null,
+      "secNameList": null,
+      "listedDate": "2019-01-25",
+      "exchange": "sz",
+      "receipt": {
+        "source": "https://static.cninfo.com.cn/finalpage/2019-01-24/1205795851.PDF",
+        "parameters": null,
+        "method": "GET",
+        "retrievedAt": "2026-12-01T10:45:52.458540+00:00",
+        "httpStatus": 200,
+        "sha256": "80b7974c20a2f0ac145973681325edf60303682e051e0d1b1a2296d20d267398",
+        "bytes": 1467478
+      },
+      "localPdf": "raw/sh-st/listing-pdf/1205795851.pdf",
+      "riskCatalog": [
+        {
+          "year": 2023,
+          "records": [],
+          "pages": [
+            {
+              "file": "raw/sh-st/cninfo-windows/risk-sz-002946-2023-01-01-2023-12-31-p001.json",
+              "sha256": "c2a890bbf3a6a53ab02ddc6c1794bf1c72ba45799fe9f59dcc5ba2cc18467114",
+              "rows": 0,
+              "reportedTotal": 0
+            }
+          ],
+          "complete": true
+        },
+        {
+          "year": 2024,
+          "records": [],
+          "pages": [
+            {
+              "file": "raw/sh-st/cninfo-windows/risk-sz-002946-2024-01-01-2024-12-31-p001.json",
+              "sha256": "c2a890bbf3a6a53ab02ddc6c1794bf1c72ba45799fe9f59dcc5ba2cc18467114",
+              "rows": 0,
+              "reportedTotal": 0
+            }
+          ],
+          "complete": true
+        },
+        {
+          "year": 2025,
+          "records": [],
+          "pages": [
+            {
+              "file": "raw/sh-st/cninfo-windows/risk-sz-002946-2025-01-01-2025-12-31-p001.json",
+              "sha256": "c2a890bbf3a6a53ab02ddc6c1794bf1c72ba45799fe9f59dcc5ba2cc18467114",
+              "rows": 0,
+              "reportedTotal": 0
+            }
+          ],
+          "complete": true
+        }
+      ],
+      "listingIndexPages": [
+        {
+          "file": "raw/sh-st/cninfo-windows/old-listing-sz-002946-2019-01-05-2019-01-25-p001.json",
+          "sha256": "882bb9e128770e24d05bcc698a87553ebd07d7148168aa73cb5afa35382ae478",
+          "rows": 1,
+          "reportedTotal": 1
+        }
+      ]
+    },
+    {
+      "id": null,
+      "secCode": "002952",
+      "secName": "亚世光电",
+      "orgId": "gfbj0832840",
+      "announcementId": "1205941983",
+      "announcementTitle": "首次公开发行股票上市公告书",
+      "announcementTime": 1553616000000,
+      "adjunctUrl": "finalpage/2019-03-27/1205941983.PDF",
+      "adjunctSize": 471,
+      "adjunctType": "PDF",
+      "storageTime": null,
+      "columnId": "01010301||01010302||01010411||09020202||250201||251302||251307||2516||2705",
+      "pageColumn": "SZZX",
+      "announcementType": "01010501||01010701||010112||010114||010213",
+      "associateAnnouncement": null,
+      "important": null,
+      "batchNum": null,
+      "announcementContent": "",
+      "orgName": null,
+      "tileSecName": "亚世光电",
+      "shortTitle": "首次公开发行股票上市公告书",
+      "announcementTypeName": null,
+      "secNameList": null,
+      "listedDate": "2019-03-28",
+      "exchange": "sz",
+      "receipt": {
+        "source": "https://static.cninfo.com.cn/finalpage/2019-03-27/1205941983.PDF",
+        "parameters": null,
+        "method": "GET",
+        "retrievedAt": "2026-12-01T10:45:58.460020+00:00",
+        "httpStatus": 200,
+        "sha256": "a7405aef2b0d31d4b75a2dd317ddd74b5334078177ef65642779df4f563105d7",
+        "bytes": 506237
+      },
+      "localPdf": "raw/sh-st/listing-pdf/1205941983.pdf",
+      "riskCatalog": [
+        {
+          "year": 2023,
+          "records": [],
+          "pages": [
+            {
+              "file": "raw/sh-st/cninfo-windows/risk-sz-002952-2023-01-01-2023-12-31-p001.json",
+              "sha256": "c2a890bbf3a6a53ab02ddc6c1794bf1c72ba45799fe9f59dcc5ba2cc18467114",
+              "rows": 0,
+              "reportedTotal": 0
+            }
+          ],
+          "complete": true
+        },
+        {
+          "year": 2024,
+          "records": [],
+          "pages": [
+            {
+              "file": "raw/sh-st/cninfo-windows/risk-sz-002952-2024-01-01-2024-12-31-p001.json",
+              "sha256": "c2a890bbf3a6a53ab02ddc6c1794bf1c72ba45799fe9f59dcc5ba2cc18467114",
+              "rows": 0,
+              "reportedTotal": 0
+            }
+          ],
+          "complete": true
+        },
+        {
+          "year": 2025,
+          "records": [],
+          "pages": [
+            {
+              "file": "raw/sh-st/cninfo-windows/risk-sz-002952-2025-01-01-2025-12-31-p001.json",
+              "sha256": "c2a890bbf3a6a53ab02ddc6c1794bf1c72ba45799fe9f59dcc5ba2cc18467114",
+              "rows": 0,
+              "reportedTotal": 0
+            }
+          ],
+          "complete": true
+        }
+      ],
+      "listingIndexPages": [
+        {
+          "file": "raw/sh-st/cninfo-windows/old-listing-sz-002952-2019-03-08-2019-03-28-p001.json",
+          "sha256": "b21cad2f4205d3b06ce8311378611c0d76d7411b4651ffd57f723e1007dbaed7",
+          "rows": 1,
+          "reportedTotal": 1
+        }
+      ]
+    },
+    {
+      "id": null,
+      "secCode": "300498",
+      "secName": "温氏股份",
+      "orgId": "9900009247",
+      "announcementId": "1201740783",
+      "announcementTitle": "换股吸收合并广东大华农动物保健品股份有限公司并在创业板上市之上市公告书提示性公告",
+      "announcementTime": 1446114000000,
+      "adjunctUrl": "finalpage/2015-10-29/1201740783.PDF",
+      "adjunctSize": 167,
+      "adjunctType": "PDF",
+      "storageTime": null,
+      "columnId": "250301||251302",
+      "pageColumn": "SZCY",
+      "announcementType": "01010503||010112||010115||01151130",
+      "associateAnnouncement": null,
+      "important": null,
+      "batchNum": null,
+      "announcementContent": "",
+      "orgName": null,
+      "tileSecName": "温氏股份",
+      "shortTitle": "换股吸收合并广东大华农动物保健品股份有限公司并在创业板上市之上市公告书提示性公告",
+      "announcementTypeName": null,
+      "secNameList": null,
+      "listedDate": "2015-11-02",
+      "exchange": "sz",
+      "receipt": {
+        "source": "https://static.cninfo.com.cn/finalpage/2015-10-29/1201740783.PDF",
+        "parameters": null,
+        "method": "GET",
+        "retrievedAt": "2026-12-01T10:46:04.461175+00:00",
+        "httpStatus": 200,
+        "sha256": "fbfba2e17f1173c73bf0fc6878465262053a10526fac12c509dbe7737951c0a7",
+        "bytes": 169626
+      },
+      "localPdf": "raw/sh-st/listing-pdf/1201740783.pdf",
+      "riskCatalog": [
+        {
+          "year": 2023,
+          "records": [],
+          "pages": [
+            {
+              "file": "raw/sh-st/cninfo-windows/risk-sz-300498-2023-01-01-2023-12-31-p001.json",
+              "sha256": "c2a890bbf3a6a53ab02ddc6c1794bf1c72ba45799fe9f59dcc5ba2cc18467114",
+              "rows": 0,
+              "reportedTotal": 0
+            }
+          ],
+          "complete": true
+        },
+        {
+          "year": 2024,
+          "records": [],
+          "pages": [
+            {
+              "file": "raw/sh-st/cninfo-windows/risk-sz-300498-2024-01-01-2024-12-31-p001.json",
+              "sha256": "c2a890bbf3a6a53ab02ddc6c1794bf1c72ba45799fe9f59dcc5ba2cc18467114",
+              "rows": 0,
+              "reportedTotal": 0
+            }
+          ],
+          "complete": true
+        },
+        {
+          "year": 2025,
+          "records": [],
+          "pages": [
+            {
+              "file": "raw/sh-st/cninfo-windows/risk-sz-300498-2025-01-01-2025-12-31-p001.json",
+              "sha256": "c2a890bbf3a6a53ab02ddc6c1794bf1c72ba45799fe9f59dcc5ba2cc18467114",
+              "rows": 0,
+              "reportedTotal": 0
+            }
+          ],
+          "complete": true
+        }
+      ],
+      "listingIndexPages": [
+        {
+          "file": "raw/sh-st/cninfo-windows/old-listing-sz-300498-2015-10-13-2015-11-02-p001.json",
+          "sha256": "df8d4819f01253d75c3e10cb1489ada15b07fcfce64f96d8160a88bcd28837ac",
+          "rows": 2,
+          "reportedTotal": 2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "annual-st-overlay-audit.v1",
+  "updatedAt": "2026-12-01T10:50:54.685015+00:00",
+  "appliedRowsIncludingAnchorOverlap": 1648932,
+  "anchorFacts": 6701,
+  "intervalStocks": 2346,
+  "sourceConflicts": [],
+  "tradeStatusUnchanged": true,
+  "counts": {
+    "expectedRows": 3880107,
+    "observedTradingRows": 3871086,
+    "resolvedStatusRows": 3877813,
+    "missingStRows": 0,
+    "missingTradeStatusRows": 2294,
+    "confirmedSuspendedRows": 6729,
+    "unexplainedPriceRows": 2292,
+    "conflicts": 2
+  },
+  "shCounts": {
+    "expectedRows": 1642231,
+    "observedTradingRows": 1638952,
+    "resolvedStatusRows": 1641927,
+    "missingStRows": 0,
+    "missingTradeStatusRows": 304,
+    "confirmedSuspendedRows": 2975,
+    "unexplainedPriceRows": 304,
+    "conflicts": 0
+  },
+  "canRunBacktest": false
+}

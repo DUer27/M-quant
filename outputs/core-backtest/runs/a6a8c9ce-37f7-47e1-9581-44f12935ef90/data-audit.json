@@ -1,0 +1,41 @@
+{
+  "status": "passed_for_core_snapshot",
+  "strategyId": "kline_assisted_confirmation",
+  "variant": "historical_ohlcv_kline_240_v1",
+  "source": "baostock",
+  "universe": "csi300",
+  "membershipEvidence": "供应商逐日历史成分查询，成员唯一且版本日不晚于决策日；按当日ST和上市天数过滤",
+  "tradingDays": 20,
+  "symbols": 300,
+  "factorNames": [
+    "weighted_kline_score",
+    "emotion_coefficient_240d",
+    "trend_context",
+    "distribution_risk"
+  ],
+  "formula": {
+    "formulaSha256": "5735c3e303b785a22aff14eba1f6c5a49ffb8323ee5d07c5a950750aa8099154",
+    "sourceScriptSha256": "3cc0adfc81c1853239f22262750a729427b00aeeb605fc5e916fb373bee5b8b2",
+    "source": "outputs/sources/joinquant/scripts/m_quant_emotion_weighted_kline_strategy_backtest.py",
+    "window": 240,
+    "minPeriods": 120
+  },
+  "corporateActions": {
+    "version": "1.0.0",
+    "actions": 14,
+    "duplicatesRemoved": 69,
+    "unsupported": [
+      {
+        "code": "601618",
+        "date": "2026-11-27",
+        "reason": "存在来源除权因子事件，但缺少可核对的完整分红送转明细"
+      }
+    ],
+    "taxNotice": "现金红利采用显式固定税率模拟；默认0%为税前口径，不代表自然人差别化红利税已结清，未实现按持有期补税。"
+  },
+  "limitations": [
+    "日线收盘后18:30重建可见；只取决策日及以前的量价和除权因子。成分来源版本日不得晚于决策日。未证明供应商原始逐条发布时间。",
+    "历史OHLCV重建版；数据供应商替换为BaoStock，不冒充聚宽或Yiwan原始数据结果",
+    "日线开盘成交为显式模拟，不能复现真实队列"
+  ]
+}

@@ -1,4 +1,4 @@
-import { CONTRACT_VERSION, DEFAULT_BACKTEST_CONFIG, FIRST_STRATEGY_SPEC, METRIC_DEFINITIONS, MODULE_INTERFACES, IMPLEMENTATION_PHASES, FRAMEWORK_PLAN } from './spec.mjs';
+import { CONTRACT_VERSION, DEFAULT_BACKTEST_CONFIG, FIRST_STRATEGY_SPEC, METRIC_DEFINITIONS, MODULE_INTERFACES, IMPLEMENTATION_PHASES, FRAMEWORK_PLAN, dailyStrategySpec } from './spec.mjs';
 import { prepareBacktestConfig, createResultContract } from './contracts.mjs';
 import { createProjectStrategyCatalog } from './strategy-catalog.mjs';
 import { describeStrategyAdapterContract } from './adapters/index.mjs';
@@ -68,18 +68,19 @@ export function createStrategyBacktestService({ sendJson, readJsonBody, projectR
       }
       if(req.method==='GET'&&pathname==='/strategy-backtest-api/strategies'){
         const list=catalog?catalog.list():{strategies:[],canRunBacktest:false};const status=core?.spec();
-        if(status?.canRun){list.canRunBacktest=true;list.strategies=list.strategies.map(row=>row.id===FIRST_STRATEGY_SPEC.id?{...row,canRunBacktest:true,availableRange:status.availableRange,adaptation:{...row.adaptation,stage:'execution_connected',statusLabel:'原公式因子与共用账户引擎已接通；仅已验收短区间'}}:row);}
+        list.canRunBacktest=!!status?.strategies?.some(strategy=>strategy.canRunBacktest);
+        list.strategies=list.strategies.map(row=>{const execution=status?.strategies?.find(strategy=>strategy.id===row.id);return execution?{...row,canConfigure:true,canRunBacktest:execution.canRunBacktest,availableRange:execution.availableRange,defaultConfig:execution.defaultConfig,executionReason:execution.reason,adaptation:{...row.adaptation,canRunBacktest:execution.canRunBacktest,stage:execution.canRunBacktest?'execution_connected':'awaiting_data',statusLabel:execution.canRunBacktest?'本策略原公式与共用账户引擎已接通；已核验短期数据':execution.reason}}:row;});
         sendJson(res,list);return true;
       }
       if(req.method==='POST'&&pathname==='/strategy-backtest-api/preflight'){
         if(req.headers.origin&&new URL(req.headers.origin).host!==req.headers.host){sendJson(res,{error:'只允许从本平台检查策略数据'},403);return true;}
         if(!catalog){sendJson(res,{error:'项目策略池尚未连接'},503);return true;}
-        const body=await readJsonBody(req);sendJson(res,core&&body.strategyId===FIRST_STRATEGY_SPEC.id?core.preflight(body):catalog.preflight(body));return true;
+        const body=await readJsonBody(req);sendJson(res,core&&dailyStrategySpec(body.strategyId)?core.preflight(body):catalog.preflight(body));return true;
       }
       if (req.method === 'GET' && pathname === '/strategy-backtest-api/spec') {
         const execution=core?.spec();
         sendJson(res, {
-          contractVersion: CONTRACT_VERSION, completedStage: 1, canRunBacktest:!!execution?.canRun,execution:execution?{availableRange:execution.availableRange,strategyIds:execution.canRun?[FIRST_STRATEGY_SPEC.id]:[],scope:execution.scope}:null,
+          contractVersion: CONTRACT_VERSION, completedStage: 1, canRunBacktest:!!execution?.canRun,execution:execution?{availableRange:execution.availableRange,strategyIds:execution.strategies.filter(strategy=>strategy.canRunBacktest).map(strategy=>strategy.id),scope:execution.scope}:null,
           canInspectStrategies:!!catalog,canCheckHistoryData:!!catalog,
           canCalculateMetrics: false, resultSource: 'strategy_execution_only',
           workMode: 'framework_first',

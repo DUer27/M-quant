@@ -85,8 +85,9 @@ test('财报接口拒绝不明来源、池外记录、错误可见时间、缺�
 test('策略池分类不把财报、资金、分钟路线标为量价已适配',()=>{
   const contract=describeStrategyAdapterContract();assert.equal(contract.canRunBacktest,false);assert.equal(contract.firstAdapter.requiresFinancials,false);assert.equal(contract.dataAccess.financials.method,'getFinancialsAsOf');
   assert.equal(describeProjectAdapter('core_volume_price_trend_v1').localAdapterReady,true);
+  assert.equal(describeProjectAdapter('kline_assisted_confirmation').localAdapterReady,true);
   const financial=describeProjectAdapter('jq_quality_profit_liquidity_v1');assert.equal(financial.requiresFinancials,true);assert.equal(financial.stage,'deferred_financial');
-  for(const id of ['jq_quality_profit_liquidity_v1','capital_follow_v0','structured_reversal_csi500_v1','kline_assisted_confirmation','unknown']){
+  for(const id of ['jq_quality_profit_liquidity_v1','capital_follow_v0','structured_reversal_csi500_v1','unknown']){
     assert.equal(describeProjectAdapter(id).localAdapterReady,false);assert.throws(()=>createProjectStrategyAdapter(id),{code:'ADAPTER_NOT_IMPLEMENTED'});
   }
 });

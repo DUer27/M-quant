@@ -19,7 +19,8 @@ class Client:
         if self.disabled:raise RuntimeError('当前来源拒绝访问或连续失败，已停止本轮请求')
         time.sleep(max(0,1.2-(time.monotonic()-self.last)));self.last=time.monotonic();meta={'source':url,'parameters':params,'method':method,'retrievedAt':datetime.now(timezone.utc).isoformat()}
         try:
-            r=self.session.request(method,url,params=params if method=='GET' else None,data=params if method=='POST' else None,headers={'User-Agent':'Mozilla/5.0','Referer':'https://www.sse.com.cn/'},timeout=(7,30));meta['httpStatus']=r.status_code
+            referer='https://www.cninfo.com.cn/' if host.endswith('cninfo.com.cn') else 'https://www.sse.com.cn/'
+            r=self.session.request(method,url,params=params if method=='GET' else None,data=params if method=='POST' else None,headers={'User-Agent':'Mozilla/5.0','Referer':referer},timeout=(7,30));meta['httpStatus']=r.status_code
             if r.status_code in (401,403,429) or 'denied' in r.headers.get('X-Tengine-Error','').lower():
                 self.disabled=True;policies['disabledHosts'][host]={'reason':r.headers.get('X-Tengine-Error') or 'HTTP '+str(r.status_code),'retryAllowed':False,'detectedAt':meta['retrievedAt']};atomic(access,policies)
                 atomic(RAW/(name+'.blocked-response.json'),{**meta,'responseHeaders':dict(r.headers),'bodyPreview':r.text[:500]})

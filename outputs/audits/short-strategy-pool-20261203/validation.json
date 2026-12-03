@@ -1,0 +1,164 @@
+{
+  "checkedAt": "2026-12-03T09:42:05.991Z",
+  "status": "passed",
+  "liveApplication": true,
+  "batchSubmitted": [
+    {
+      "id": "core_volume_price_trend_v1",
+      "version": "v1",
+      "variant": "historical_ohlcv_rank_v1"
+    },
+    {
+      "id": "kline_assisted_confirmation",
+      "version": "v1",
+      "variant": "historical_ohlcv_kline_240_v1"
+    }
+  ],
+  "samePeriodComparison": true,
+  "comparisonRows": 2,
+  "desktop": true,
+  "mobileNoOverflow": true,
+  "logs": true,
+  "jsonExportMatches": true,
+  "unsupportedStrategyBlocked": true,
+  "errors": [],
+  "reports": [
+    {
+      "runId": "a6a8c9ce-37f7-47e1-9581-44f12935ef90",
+      "strategyId": "kline_assisted_confirmation",
+      "strategyName": "K线辅助确认策略 · 历史OHLCV重建版",
+      "variant": "historical_ohlcv_kline_240_v1",
+      "range": {
+        "start": "2026-11-02",
+        "end": "2026-11-27",
+        "baseDate": "2026-10-30",
+        "requestedStart": "2026-11-02",
+        "requestedEnd": "2026-11-27"
+      },
+      "observations": 20,
+      "fills": 159,
+      "metrics": {
+        "strategy_return": 0.019587770000000004,
+        "strategy_annual_return": 0.27688028003471077,
+        "excess_return": 0.00012406324950098302,
+        "benchmark_return": 0.019461292319334467,
+        "alpha": 0.25136769906654977,
+        "beta": 0.0034951721215572963,
+        "sharpe": 1.9729875986789736,
+        "trade_win_rate": 0.639344262295082,
+        "profit_loss_ratio": 1.0934242919548995,
+        "max_drawdown": 0.03206173051683603,
+        "sortino": 3.487885578310792,
+        "daily_excess_return": 0.00011166165622604196,
+        "excess_max_drawdown": 0.04762759110671555,
+        "excess_sharpe": 0.11906568557727869,
+        "daily_win_rate": 0.5,
+        "winning_trades": 39,
+        "losing_trades": 22,
+        "information_ratio": -0.040975889408168,
+        "strategy_volatility": 0.12786883105522323,
+        "benchmark_volatility": 0.2019225470512627,
+        "max_drawdown_interval": {
+          "start": "2026-11-20",
+          "end": "2026-11-26",
+          "recovery": null,
+          "peakValue": 1.04198836,
+          "troughValue": 1.00858041
+        }
+      },
+      "finalAccount": {
+        "cash": 119948.91,
+        "marketValue": 899638.86,
+        "dividendsReceivable": 0,
+        "equity": 1019587.77,
+        "realizedPnl": 19676.2,
+        "tradingRealizedPnl": 18848.15,
+        "dividendIncome": 828.05,
+        "unrealizedPnl": -88.43,
+        "closedCyclePnl": 18690.33,
+        "openCyclePnl": 897.44
+      },
+      "checks": {
+        "cashLedger": true,
+        "portfolioValuation": true,
+        "realizedAndOpenPnl": true,
+        "corporateActionLedger": true,
+        "dailyPnlBalance": true,
+        "nonnegativeCash": true,
+        "quantitySettlement": "T+1",
+        "allSignalsBeforeFills": true
+      },
+      "formulaSha256": "5735c3e303b785a22aff14eba1f6c5a49ffb8323ee5d07c5a950750aa8099154",
+      "reportPath": "outputs\\core-backtest\\runs\\a6a8c9ce-37f7-47e1-9581-44f12935ef90\\REPORT.md"
+    },
+    {
+      "runId": "7d6f43c7-d1ec-4b58-8882-15c4279a4162",
+      "strategyId": "core_volume_price_trend_v1",
+      "strategyName": "核心量价趋势策略 v1 · 历史OHLCV重建版",
+      "variant": "historical_ohlcv_rank_v1",
+      "range": {
+        "start": "2026-11-02",
+        "end": "2026-11-27",
+        "baseDate": "2026-10-30",
+        "requestedStart": "2026-11-02",
+        "requestedEnd": "2026-11-27"
+      },
+      "observations": 20,
+      "fills": 164,
+      "metrics": {
+        "strategy_return": 0.01819750000000009,
+        "strategy_annual_return": 0.25511503575510863,
+        "excess_return": -0.0012396668013350265,
+        "benchmark_return": 0.019461292319334467,
+        "alpha": 0.2543846280222532,
+        "beta": -0.07080636476091125,
+        "sharpe": 1.7605846528454654,
+        "trade_win_rate": 0.5964912280701754,
+        "profit_loss_ratio": 1.2942587190525257,
+        "max_drawdown": 0.03499698117597294,
+        "sortino": 3.0601891624671005,
+        "daily_excess_return": 0.00005765628993052996,
+        "excess_max_drawdown": 0.05211152270541963,
+        "excess_sharpe": 0.0577343297361064,
+        "daily_win_rate": 0.45,
+        "winning_trades": 34,
+        "losing_trades": 23,
+        "information_ratio": -0.10326141007713142,
+        "strategy_volatility": 0.1339496156902933,
+        "benchmark_volatility": 0.2019225470512627,
+        "max_drawdown_interval": {
+          "start": "2026-11-20",
+          "end": "2026-11-26",
+          "recovery": null,
+          "peakValue": 1.04548989,
+          "troughValue": 1.0089009
+        }
+      },
+      "finalAccount": {
+        "cash": 55688.3,
+        "marketValue": 962509.2,
+        "dividendsReceivable": 0,
+        "equity": 1018197.5,
+        "realizedPnl": 18923.44,
+        "tradingRealizedPnl": 17364.59,
+        "dividendIncome": 1558.85,
+        "unrealizedPnl": -725.94,
+        "closedCyclePnl": 16384.07,
+        "openCyclePnl": 1813.43
+      },
+      "checks": {
+        "cashLedger": true,
+        "portfolioValuation": true,
+        "realizedAndOpenPnl": true,
+        "corporateActionLedger": true,
+        "dailyPnlBalance": true,
+        "nonnegativeCash": true,
+        "quantitySettlement": "T+1",
+        "allSignalsBeforeFills": true
+      },
+      "formulaSha256": "54ca6046567a40ad03179f030fb4fcfea17c1fada565af89917eb886d473f4b4",
+      "reportPath": "outputs\\core-backtest\\runs\\7d6f43c7-d1ec-4b58-8882-15c4279a4162\\REPORT.md"
+    }
+  ],
+  "screenshotsSettled": true
+}

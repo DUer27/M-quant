@@ -1,0 +1,3640 @@
+{
+  "schema": "annual-st-listing-anchors.v1",
+  "rows": [
+    {
+      "code": "601059",
+      "date": "2023-02-01",
+      "name": "信达证券",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：信达证券                               ",
+        "listingDate": [
+          "十一日特别提示信达证券股份有限公司(以下简称“信达证券”、“发行人”、“本公司”或“公司”)股票将于2023年2月1日在上海证券交易所上市。本公司提醒投资者应充分了解股票市场风险及本公司披露的风险因素,在新股上市初期切"
+        ],
+        "securityCode": "股票代码：601059"
+      },
+      "issues": [],
+      "announcementId": "1215725945",
+      "publishedDate": "2023-01-31",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-01-31/1215725945.PDF",
+      "sourceSha256": "7c09705f9d2478e9b2a4f92a307633ee0bb1463bf5427074c84c8d4c3c2462ec",
+      "localPdf": "raw/sh-st/listing-pdf/1215725945.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603173",
+      "date": "2023-01-30",
+      "name": "福斯达",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：福斯达                          股票代码",
+        "listingDate": [
+          "别提示杭州福斯达深冷装备股份有限公司(以下简称“福斯达”、“发行人”、“公司”或“本公司”)股票将于2023年1月30日在上海证券交易所上市。本公司提醒投资者应充分了解股票市场风险及本公司披露的风险因素,在新股上市初期切"
+        ],
+        "securityCode": "股票代码：603173"
+      },
+      "issues": [],
+      "announcementId": "1215668152",
+      "publishedDate": "2023-01-20",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-01-20/1215668152.PDF",
+      "sourceSha256": "437f45f7e8e8931fb56cc5fc396507b20fbba291347a5c700e4d15ba61850300",
+      "localPdf": "raw/sh-st/listing-pdf/1215668152.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603281",
+      "date": "2023-01-31",
+      "name": "江瀚新材",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：江瀚新材 股票代码",
+        "listingDate": [
+          "二三年一月2特别提示湖北江瀚新材料股份有限公司(以下简称“江瀚新材”、“本公司”或“公司”)股票将于2023年1月31日在上海证券交易所上市。本公司提醒投资者应充分了解股票市场风险及本公司披露的风险因素,在新股上市初期切"
+        ],
+        "securityCode": "股票代码：603281"
+      },
+      "issues": [],
+      "announcementId": "1215711482",
+      "publishedDate": "2023-01-30",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-01-30/1215711482.PDF",
+      "sourceSha256": "7f8dbf6ed6917a288efdc5b9b9716a9bb01e6dd0803f5d36c7f3db94b72c9fc5",
+      "localPdf": "raw/sh-st/listing-pdf/1215711482.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688435",
+      "date": "2023-01-19",
+      "name": "英方软件",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：英方软件          股票代码",
+        "listingDate": [
+          "2特别提示上海英方软件股份有限公司(以下简称“英方软件”、“本公司”、“发行人”或“公司”)股票将于2023年1月19日在上海证券交易所科创板上市。本公司提醒投资者应充分了解股票市场风险及本公司披露的风险因素,在新股上市"
+        ],
+        "securityCode": "股票代码：688435"
+      },
+      "issues": [],
+      "announcementId": "1215640730",
+      "publishedDate": "2023-01-18",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-01-18/1215640730.PDF",
+      "sourceSha256": "6520bface69d242ed1be8f6ff7715e7f6a8bbea1ed06c5c33ac0a85438bf83e5",
+      "localPdf": "raw/sh-st/listing-pdf/1215640730.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688485",
+      "date": "2023-01-18",
+      "name": "九州一轨",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：九州一轨 股票代码",
+        "listingDate": [
+          "示北京九州一轨环境科技股份有限公司(以下简称“九州一轨”、“本公司”、“发行人”或“公司”)股票将于2023年1月18日在上海证券交易所科创板上市。本公司提醒投资者应充分了解股票市场风险及本公司披露的风险因素,在新股上市",
+          "发行后公司总股本为150,292,062股(每股面值1.00元),其中32,004,297股股票将于2023年1月18日起上市交易。证券简称为“九州一轨”,证券代码为“688485”。二、股票上市相关信息(一)上市地点及"
+        ],
+        "securityCode": "股票代码：688485"
+      },
+      "issues": [],
+      "announcementId": "1215628265",
+      "publishedDate": "2023-01-17",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-01-17/1215628265.PDF",
+      "sourceSha256": "2d1ca64cab1e4bee80d25feff7b37decf2a13c989d48edbafb5d4b5ab16da682",
+      "localPdf": "raw/sh-st/listing-pdf/1215628265.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688506",
+      "date": "2023-01-06",
+      "name": "百利天恒",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：百利天恒 股票代码",
+        "listingDate": [
+          "别提示四川百利天恒药业股份有限公司(以下简称“百利天恒”、“发行人”、“公司”或“本公司”)股票将于2023年1月6日在上海证券交易所科创板上市。本公司提醒投资者应充分了解股票市场风险及本公司披露的风险因素,在新股上市"
+        ],
+        "securityCode": "股票代码：688506"
+      },
+      "issues": [],
+      "announcementId": "1215526936",
+      "publishedDate": "2023-01-05",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-01-05/1215526936.PDF",
+      "sourceSha256": "64d73985f6b038299d2ff388faa113aa3d2bbb2dcb0872d7fdefc09b322db72e",
+      "localPdf": "raw/sh-st/listing-pdf/1215526936.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603190",
+      "date": "2023-02-17",
+      "name": "亚通精工",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：亚通精工                               ",
+        "listingDate": [
+          "别提示烟台亚通精工机械股份有限公司(以下简称“亚通精工”、“发行人”、“公司”或“本公司”)股票将于2023年2月17日在上海证券交易所上市。本公司提醒投资者应充分了解股票市场风险及本公司披露的风险因素,在新股上市初期切"
+        ],
+        "securityCode": "股票代码：603190"
+      },
+      "issues": [],
+      "announcementId": "1215872862",
+      "publishedDate": "2023-02-16",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-02-16/1215872862.PDF",
+      "sourceSha256": "ca985fa59a37a835f7767ea2087e4f63a7d77cf08d4aa78b21fed7881f85551a",
+      "localPdf": "raw/sh-st/listing-pdf/1215872862.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603307",
+      "date": "2023-02-16",
+      "name": "扬州金泉",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：扬州金泉 股票代码",
+        "listingDate": [
+          "别提示扬州金泉旅游用品股份有限公司(以下简称“扬州金泉”、“公司”、“本公司”、“发行人”)股票将于2023年2月16日在上海证券交易所上市。本公司提醒投资者应充分了解股票市场风险及本公司披露的风险因素,在新股上市初期切"
+        ],
+        "securityCode": "股票代码：603307"
+      },
+      "issues": [],
+      "announcementId": "1215864249",
+      "publishedDate": "2023-02-15",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-02-15/1215864249.PDF",
+      "sourceSha256": "33e2dcda0b0a2c334a8fe1be1f45febc3fa5f84f9a4dd506e7a00737555c5778",
+      "localPdf": "raw/sh-st/listing-pdf/1215864249.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688307",
+      "date": "2023-02-16",
+      "name": "中润光学",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：中润光学         股票代码",
+        "listingDate": [
+          "及承诺嘉兴中润光学科技股份有限公司(以下简称“中润光学”、“发行人”、“公司”或“本公司”)股票将于2023年2月16日在上海证券交易所科创板上市。本公司提醒投资者应充分了解股票市场风险及本公司披露的风险因素,在新股上市",
+          "科创板上市。公司A股股本为8,800万股(每股面值1.00元),其中1,824.8620万股股票将于2023年2月16日起上市交易。证券简称“中润光学”,证券代码“688307”。二、股票上市的相关信息(一)上市地点及上"
+        ],
+        "securityCode": "股票代码：688307"
+      },
+      "issues": [],
+      "announcementId": "1215864301",
+      "publishedDate": "2023-02-15",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-02-15/1215864301.PDF",
+      "sourceSha256": "7f016115f0a0723c4dfeffd7fc8aa4485fcacb378dc1ffbf625c9b34c5c92c15",
+      "localPdf": "raw/sh-st/listing-pdf/1215864301.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688486",
+      "date": "2023-02-21",
+      "name": "龙迅股份",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：龙迅股份                              股",
+        "listingDate": [
+          "提示龙迅半导体(合肥)股份有限公司(以下简称“龙迅股份”、“本公司”、“发行人”或“公司”)股票将于2023年2月21日在上海证券交易所上市。本公司提醒投资者应充分了解股票市场风险及本公司披露的风险因素,在新股上市初期切",
+          "交易,本公司A股股本为6,925.8862万股(每股面值1.00元),其中1,487.2695万股于2023年2月21日起上市交易,证券简称为“龙迅股份”,证券代码为“688486”。二、股票上市相关信息(一)上市地点及"
+        ],
+        "securityCode": "股票代码：688486"
+      },
+      "issues": [],
+      "announcementId": "1215896051",
+      "publishedDate": "2023-02-20",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-02-20/1215896051.PDF",
+      "sourceSha256": "8a170ea779ead60d4f2664acb39b43b959ea3ad8546c04e1597ab96a194ddd79",
+      "localPdf": "raw/sh-st/listing-pdf/1215896051.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688515",
+      "date": "2023-02-10",
+      "name": "裕太微",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：裕太微                                ",
+        "listingDate": [
+          "第I条特别提示裕太微电子股份有限公司(以下简称“裕太微”、“发行人”、“公司”、“本公司”)股票将于2023年2月10日在上海证券交易所科创板上市。本公司提醒投资者应充分了解股票市场风险及本公司披露的风险因素,在新股上市",
+          "易所科创板上市。公司A股股本为8,000万股(每股面值1.00元),其中1,821.8892万股将于2023年2月10日起上市交易。证券简称为“裕太微”,证券代码为“688515”。二、股票上市的相关信息(一)上市地点及"
+        ],
+        "securityCode": "股票代码：688515"
+      },
+      "issues": [],
+      "announcementId": "1215804479",
+      "publishedDate": "2023-02-09",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-02-09/1215804479.PDF",
+      "sourceSha256": "aa169e2658050f29eeee6fad8cde69b3d6c678a7a32a48a901094c814a5be007",
+      "localPdf": "raw/sh-st/listing-pdf/1215804479.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688522",
+      "date": "2023-03-01",
+      "name": "纳睿雷达",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称： 纳睿雷达                               ",
+        "listingDate": [
+          "别提示广东纳睿雷达科技股份有限公司(以下简称“纳睿雷达”、“本公司”、“发行人”或“公司”)股票将于2023年3月1日在上海证券交易所科创板上市。本公司提醒投资者应充分了解股票市场风险及本公司披露的风险因素,在新股上市",
+          "投资风险,广大投资者应充分了解风险、理性参与新股交易。二、新股上市初期投资风险特别提示本公司股票将于2023年3月1日在上海证券交易所科创板上市。本公司提醒投资者应充分了解股票市场风险及本公司披露的风险因素,在新股上市"
+        ],
+        "securityCode": "股票代码： 688522"
+      },
+      "issues": [],
+      "announcementId": "1215990435",
+      "publishedDate": "2023-02-28",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-02-28/1215990435.PDF",
+      "sourceSha256": "cfcdece311fc957f867c849003411f4a6e30a4f177b5c659c3e7ffdebebf1491",
+      "localPdf": "raw/sh-st/listing-pdf/1215990435.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "600925",
+      "date": "2023-03-29",
+      "name": "苏能股份",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：苏能股份 股票代码",
+        "listingDate": [
+          "2特别提示江苏徐矿能源股份有限公司(以下简称“苏能股份”、“本公司”、“公司”、“发行人”)股票将于2023年3月29日在上海证券交易所上市。本公司提醒投资者应充分了解股票市场风险及本公司披露的风险因素,在新股上市初期切"
+        ],
+        "securityCode": "股票代码：600925"
+      },
+      "issues": [],
+      "announcementId": "1216238109",
+      "publishedDate": "2023-03-28",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-03-28/1216238109.PDF",
+      "sourceSha256": "fea6da1435647e5c549827404747bce99ff1e7faa2fc1ae52a6068b3a7db02ee",
+      "localPdf": "raw/sh-st/listing-pdf/1216238109.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "601121",
+      "date": "2023-03-10",
+      "name": "宝地矿业",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：宝地矿业",
+        "listingDate": [
+          "二三年三月九日特别提示新疆宝地矿业股份有限公司(以下简称“宝地矿业”、“本公司”、“公司”)股票将于2023年3月10日在上海证券交易所上市。本公司提醒投资者应充分了解股票市场风险及本公司披露的风险因素,在新股上市初期切",
+          "所“自律监管决定书[2023]36号”文批准。二、股票上市相关信息上市地点:上海证券交易所上市时间:2023年3月10日股票简称:宝地矿业;股票扩位简称:宝地矿业股票代码:601121本次公开发行后的总股本:800,00"
+        ],
+        "securityCode": "股票代码：601121"
+      },
+      "issues": [],
+      "announcementId": "1216074143",
+      "publishedDate": "2023-03-09",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-03-09/1216074143.PDF",
+      "sourceSha256": "20eeb5fc62b18967a85f3fb71500ef177e9d2fde640c5c8d73ed35c58d17bd4d",
+      "localPdf": "raw/sh-st/listing-pdf/1216074143.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603061",
+      "date": "2023-03-03",
+      "name": "金海通",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：金海通                                ",
+        "listingDate": [
+          "广东路689号)二〇二三年三月二日天津金海通半导体设备股份有限公司上市公告书1特别提示本公司股票将于2023年3月3日在上海证券交易所上市。本公司提醒投资者应充分了解股票市场风险及本公司披露的风险因素,在新股上市初期切"
+        ],
+        "securityCode": "股票代码：603061"
+      },
+      "issues": [],
+      "announcementId": "1216025716",
+      "publishedDate": "2023-03-02",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-03-02/1216025716.PDF",
+      "sourceSha256": "952fe45a21b3d5d3b5b6a3e03c479223eed7b0937ea1f6c62dd86d24680015ef",
+      "localPdf": "raw/sh-st/listing-pdf/1216025716.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603065",
+      "date": "2023-03-21",
+      "name": "宿迁联盛",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：宿迁联盛                               ",
+        "listingDate": [
+          "1特别提示宿迁联盛科技股份有限公司(以下简称“宿迁联盛”、“本公司”、“公司”、“发行人”)股票将于2023年3月21日在上海证券交易所上市。本公司提醒投资者应充分了解股票市场风险及本公司披露的风险因素,在新股上市初期切"
+        ],
+        "securityCode": "股票代码：603065"
+      },
+      "issues": [],
+      "announcementId": "1216156700",
+      "publishedDate": "2023-03-20",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-03-20/1216156700.PDF",
+      "sourceSha256": "4497731716f4951d975a94b02db334a692f0c07703fb425dd74bcc865ae58ed1",
+      "localPdf": "raw/sh-st/listing-pdf/1216156700.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603073",
+      "date": "2023-03-16",
+      "name": "彩蝶实业",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：彩蝶实业                               ",
+        "listingDate": [
+          "圳市罗湖区红岭中路1012号国信证券大厦十六层至二十六层)二〇二三年三月十五日特别提示本公司股票将于2023年3月16日在上海证券交易所上市。本公司提醒投资者应充分了解股票市场风险及本公司披露的风险因素,在新股上市初期切"
+        ],
+        "securityCode": "股票代码：603073"
+      },
+      "issues": [],
+      "announcementId": "1216116709",
+      "publishedDate": "2023-03-15",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-03-15/1216116709.PDF",
+      "sourceSha256": "9a3deac7f297ea9cc1ec0b38f05ff5c3ac5f4d2233e242eb691cd6ef1a87b4f6",
+      "localPdf": "raw/sh-st/listing-pdf/1216116709.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603153",
+      "date": "2023-03-13",
+      "name": "上海建科",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：上海建科                               ",
+        "listingDate": [
+          "1特别提示上海建科集团股份有限公司(以下简称“上海建科”、“发行人”、“本公司”或“公司”)股票将于2023年3月13日在上海证券交易所上市。本公司提醒投资者应充分了解股票市场风险及本公司披露的风险因素,在新股上市初期切"
+        ],
+        "securityCode": "股票代码：603153"
+      },
+      "issues": [],
+      "announcementId": "1216083787",
+      "publishedDate": "2023-03-10",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-03-10/1216083787.PDF",
+      "sourceSha256": "509e09379eeb69de013f671c0cdb1987d0e47ff155546bfbbfa12cb248b47eae",
+      "localPdf": "raw/sh-st/listing-pdf/1216083787.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603162",
+      "date": "2023-03-29",
+      "name": "海通发展",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：海通发展 股票代码",
+        "listingDate": [
+          "年3月28日2特别提示福建海通发展股份有限公司(以下简称“海通发展”、“本公司”或“公司”)股票将于2023年3月29日在上海证券交易所上市。本公司提醒投资者应充分了解股票市场风险及本公司披露的风险因素,在新股上市初期切"
+        ],
+        "securityCode": "股票代码：603162"
+      },
+      "issues": [],
+      "announcementId": "1216236801",
+      "publishedDate": "2023-03-28",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-03-28/1216236801.PDF",
+      "sourceSha256": "4b5b9b0bf202deebcf24668aec329c83c588bb624067839c303812f6026959de",
+      "localPdf": "raw/sh-st/listing-pdf/1216236801.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603282",
+      "date": "2023-03-15",
+      "name": "亚光股份",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：亚光股份 股票代码",
+        "listingDate": [
+          "2特别提示浙江亚光科技股份有限公司(以下简称“亚光股份”、“公司”、“本公司”、“发行人”)股票将于2023年3月15日在上海证券交易所上市。本公司提醒投资者应充分了解股票市场风险及本公司披露的风险因素,在新股上市初期切"
+        ],
+        "securityCode": "股票代码：603282"
+      },
+      "issues": [],
+      "announcementId": "1216110281",
+      "publishedDate": "2023-03-14",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-03-14/1216110281.PDF",
+      "sourceSha256": "ad33ea103e1ad49f39261006529452770fe8d8e43500156f3396ae095454e13c",
+      "localPdf": "raw/sh-st/listing-pdf/1216110281.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603291",
+      "date": "2023-03-27",
+      "name": "联合水务",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：联合水务                               ",
+        "listingDate": [
+          ":2023年3月24日江苏联合水务科技股份有限公司首次公开发行股票上市公告书1特别提示本公司股票将于2023年3月27日在上海证券交易所上市。本公司提醒投资者应充分了解股票市场风险及本公司披露的风险因素,在新股上市初期切"
+        ],
+        "securityCode": "股票代码：603291"
+      },
+      "issues": [],
+      "announcementId": "1216203042",
+      "publishedDate": "2023-03-24",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-03-24/1216203042.PDF",
+      "sourceSha256": "97211c51bf2124572938322dd596f9f57ae00bb694ac593fed2ab041a1292db9",
+      "localPdf": "raw/sh-st/listing-pdf/1216203042.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688502",
+      "date": "2023-03-09",
+      "name": "茂莱光学",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：茂莱光学                              股",
+        "listingDate": [
+          "别提示南京茂莱光学科技股份有限公司(以下简称“茂莱光学”、“本公司”、“发行人”或“公司”)股票将于2023年3月9日在上海证券交易所上市。本公司提醒投资者应充分了解股票市场风险及本公司披露的风险因素,在新股上市初期切",
+          "交易,本公司A股股本为5,280.0000万股(每股面值1.00元),其中1,206.1430万股于2023年3月9日起上市交易,证券简称为“茂莱光学”,证券代码为“688502”。二、股票上市相关信息(一)上市地点及"
+        ],
+        "securityCode": "股票代码：688502"
+      },
+      "issues": [],
+      "announcementId": "1216064278",
+      "publishedDate": "2023-03-08",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-03-08/1216064278.PDF",
+      "sourceSha256": "51c0dcc65bed83db4e353fab6b0100b0b0e436237bfcf1809b1d99bb1f9864ed",
+      "localPdf": "raw/sh-st/listing-pdf/1216064278.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688531",
+      "date": "2023-03-31",
+      "name": "日联科技",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：日联科技 ",
+        "listingDate": [
+          "遗漏。经上海证券交易所同意,无锡日联科技股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2023年3月31日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码：688531"
+      },
+      "issues": [],
+      "announcementId": "1216260518",
+      "publishedDate": "2023-03-30",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-03-30/1216260518.PDF",
+      "sourceSha256": "33f711de4aa2583cab28bc2f3c71bbf0e29fa34cdf56f83550905b8a020bebe7",
+      "localPdf": "raw/sh-st/listing-pdf/1216260518.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "601061",
+      "date": "2023-04-10",
+      "name": "中信金属",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：中信金属 ",
+        "listingDate": [
+          "所审核同意,中信金属股份有限公司(以下简称“中信金属”、“发行人”或“本公司”)人民币普通股股票将于2023年4月10日在上海证券交易所主板上市。上市公告书全文和首次公开发行股票并在主板上市的招股说明书全文披露于上海证券"
+        ],
+        "securityCode": "股票代码：601061"
+      },
+      "issues": [],
+      "announcementId": "1216345524",
+      "publishedDate": "2023-04-07",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-04-07/1216345524.PDF",
+      "sourceSha256": "65bdcf1e62f95ceb67bc32ff324f77ed086e3008a135aeda8a16a4d114025554",
+      "localPdf": "raw/sh-st/listing-pdf/1216345524.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "601065",
+      "date": "2023-04-10",
+      "name": "江盐集团",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：江盐集团",
+        "listingDate": [
+          "经上海证券交易所审核同意,江西省盐业集团股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2023年4月10日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：601065"
+      },
+      "issues": [],
+      "announcementId": "1216345239",
+      "publishedDate": "2023-04-07",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-04-07/1216345239.PDF",
+      "sourceSha256": "e6c02421e7dc7130a3b3e4f67cafd36c37dda2801c4be69ee4eb273735d404d6",
+      "localPdf": "raw/sh-st/listing-pdf/1216345239.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "601133",
+      "date": "2023-04-10",
+      "name": "柏诚股份",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：柏诚股份 ",
+        "listingDate": [
+          "。经上海证券交易所审核同意,柏诚系统科技股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2023年4月10日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：601133"
+      },
+      "issues": [],
+      "announcementId": "1216345240",
+      "publishedDate": "2023-04-07",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-04-07/1216345240.PDF",
+      "sourceSha256": "7baabbb78bf11fc22e6b6b4eea6b5397b427ced199fe2df7bf47f89d718b8a85",
+      "localPdf": "raw/sh-st/listing-pdf/1216345240.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603125",
+      "date": "2023-04-10",
+      "name": "常青科技",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：常青科技 ",
+        "listingDate": [
+          "证券交易所审核同意,江苏常青树新材料科技股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2023年4月10日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文于披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码：603125"
+      },
+      "issues": [],
+      "announcementId": "1216345263",
+      "publishedDate": "2023-04-07",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-04-07/1216345263.PDF",
+      "sourceSha256": "b04dadb692a4c68ba757d3e625be248b8478f3b0153695eec6d7d5725ca8fe54",
+      "localPdf": "raw/sh-st/listing-pdf/1216345263.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603135",
+      "date": "2023-04-10",
+      "name": "中重科技",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：中重科技 ",
+        "listingDate": [
+          "所审核同意,中重科技(天津)股份有限公司(以下简称“中重科技”或“公司”)发行的人民币普通股股票将于2023年4月10日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603135"
+      },
+      "issues": [],
+      "announcementId": "1216345265",
+      "publishedDate": "2023-04-07",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-04-07/1216345265.PDF",
+      "sourceSha256": "01f9872fae6abe26dc8a470496c5fbfbba78c8eaf0a3f5833f0e5b53672cabe6",
+      "localPdf": "raw/sh-st/listing-pdf/1216345265.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688343",
+      "date": "2023-04-04",
+      "name": "云天励飞",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：云天励飞",
+        "listingDate": [
+          "圳云天励飞技术股份有限公司(以下简称“云天励飞”、“发行人”或“本公司”)发行的人民币普通股股票将于2023年4月4日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码：688343"
+      },
+      "issues": [],
+      "announcementId": "1216306726",
+      "publishedDate": "2023-04-03",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-04-03/1216306726.PDF",
+      "sourceSha256": "55a83d1ee7242e96fc2ffd7d2442e37c345b3ceffeeacb0d4a8702fbc199db44",
+      "localPdf": "raw/sh-st/listing-pdf/1216306726.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688433",
+      "date": "2023-04-17",
+      "name": "华曙高科",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：华曙高科 ",
+        "listingDate": [
+          "湖南华曙高科技股份有限公司(以下简称“本公司”、“华曙高科”或“发行人”)发行的人民币普通股股票将于2023年4月17日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码：688433"
+      },
+      "issues": [],
+      "announcementId": "1216405248",
+      "publishedDate": "2023-04-14",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-04-14/1216405248.PDF",
+      "sourceSha256": "133e7759cb7d0a497889c991356269bd9cef6e4225318b75b6b7f84b7f67369a",
+      "localPdf": "raw/sh-st/listing-pdf/1216405248.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688484",
+      "date": "2023-04-07",
+      "name": "南芯科技",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：南芯科技 ",
+        "listingDate": [
+          "海证券交易所审核同意,上海南芯半导体科技股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2023年4月7日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码：688484"
+      },
+      "issues": [],
+      "announcementId": "1216336141",
+      "publishedDate": "2023-04-06",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-04-06/1216336141.PDF",
+      "sourceSha256": "468a8efb16861ca62495fd1dc9c5baa88b458d7567260dec2c7d05e3201a25d9",
+      "localPdf": "raw/sh-st/listing-pdf/1216336141.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688535",
+      "date": "2023-04-04",
+      "name": "华海诚科",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：华海诚科 ",
+        "listingDate": [
+          "海证券交易所审核同意,江苏华海诚科新材料股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2023年4月4日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码：688535"
+      },
+      "issues": [],
+      "announcementId": "1216306759",
+      "publishedDate": "2023-04-03",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-04-03/1216306759.PDF",
+      "sourceSha256": "ff3ee6743847b866fad18198aa8d40b0d9671f5df85d0c3b2da38e864d103e60",
+      "localPdf": "raw/sh-st/listing-pdf/1216306759.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603137",
+      "date": "2023-04-19",
+      "name": "恒尚节能",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：恒尚节能",
+        "listingDate": [
+          "苏恒尚节能科技股份有限公司(以下简称“恒尚节能”、“发行人”或“本公司”)发行的人民币普通股股票将于2023年4月19日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603137"
+      },
+      "issues": [],
+      "announcementId": "1216441651",
+      "publishedDate": "2023-04-18",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-04-18/1216441651.PDF",
+      "sourceSha256": "35f7623857470f5da20f185967c1bb2f588d9fd8fb37e8a2ddd3632dd6eb1cfa",
+      "localPdf": "raw/sh-st/listing-pdf/1216441651.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688146",
+      "date": "2023-04-21",
+      "name": "中船特气",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：中船特气 ",
+        "listingDate": [
+          "交易所审核同意,中船(邯郸)派瑞特种气体股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2023年4月21日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码：688146"
+      },
+      "issues": [],
+      "announcementId": "1216476541",
+      "publishedDate": "2023-04-20",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-04-20/1216476541.PDF",
+      "sourceSha256": "5a87655cf2aae381191c940f01ca66d8505ded3679bf03d187a0b2672c04d419",
+      "localPdf": "raw/sh-st/listing-pdf/1216476541.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688352",
+      "date": "2023-04-20",
+      "name": "颀中科技",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：颀中科技 ",
+        "listingDate": [
+          "。经上海证券交易所审核同意,合肥颀中科技股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2023年4月20日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码：688352"
+      },
+      "issues": [],
+      "announcementId": "1216456552",
+      "publishedDate": "2023-04-19",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-04-19/1216456552.PDF",
+      "sourceSha256": "0a84e66e15175c5f892920c70ecc39a39a104c67e9dfebe7ff60d64bcc8f4f5d",
+      "localPdf": "raw/sh-st/listing-pdf/1216456552.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688478",
+      "date": "2023-04-24",
+      "name": "晶升股份",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：晶升股份 ",
+        "listingDate": [
+          ",南京晶升装备股份有限公司(以下简称“本公司”、“晶升股份”或“发行人”)发行的人民币普通股股票将于2023年4月24日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(htt"
+        ],
+        "securityCode": "股票代码：688478"
+      },
+      "issues": [],
+      "announcementId": "1216496261",
+      "publishedDate": "2023-04-21",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-04-21/1216496261.PDF",
+      "sourceSha256": "75b1511a68b405559b258b19536e69226eebe18ed450e8bae4f3893c409d88dd",
+      "localPdf": "raw/sh-st/listing-pdf/1216496261.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688507",
+      "date": "2023-04-18",
+      "name": "索辰科技",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：索辰科技 ",
+        "listingDate": [
+          "上海证券交易所审核同意,上海索辰信息科技股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2023年4月18日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文在上海证券交易所网站(h"
+        ],
+        "securityCode": "股票代码：688507"
+      },
+      "issues": [],
+      "announcementId": "1216427865",
+      "publishedDate": "2023-04-17",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-04-17/1216427865.PDF",
+      "sourceSha256": "3e5553ce2086d4e5123ae41da8d80de0ae9740dcc9227f6825af40bd3b666506",
+      "localPdf": "raw/sh-st/listing-pdf/1216427865.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688539",
+      "date": "2023-04-18",
+      "name": "高华科技",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：高华科技 ",
+        "listingDate": [
+          ",南京高华科技股份有限公司(以下简称“高华科技”、“发行人”或“本公司”)发行的人民币普通股股票将于2023年4月18日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码：688539"
+      },
+      "issues": [],
+      "announcementId": "1216427866",
+      "publishedDate": "2023-04-17",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-04-17/1216427866.PDF",
+      "sourceSha256": "cca2b6e6eaca48024f0f707651c72123e43797f384084836134396f8299c7862",
+      "localPdf": "raw/sh-st/listing-pdf/1216427866.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603172",
+      "date": "2023-05-10",
+      "name": "万丰股份",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：万丰股份 ",
+        "listingDate": [
+          "。经上海证券交易所审核同意,浙江万丰化工股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2023年5月10日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603172"
+      },
+      "issues": [],
+      "announcementId": "1216767639",
+      "publishedDate": "2023-05-09",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-05-09/1216767639.PDF",
+      "sourceSha256": "54c2f67dca3ce46fd405d28e3c9619930d68d81012640d11aa916af0679d4db4",
+      "localPdf": "raw/sh-st/listing-pdf/1216767639.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688249",
+      "date": "2023-05-05",
+      "name": "晶合集成",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：晶合集成 ",
+        "listingDate": [
+          "肥晶合集成电路股份有限公司(以下简称“本公司”、“晶合集成”或“发行人”)发行的人民币普通股股票将于2023年5月5日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(htt"
+        ],
+        "securityCode": "股票代码：688249"
+      },
+      "issues": [],
+      "announcementId": "1216740650",
+      "publishedDate": "2023-05-04",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-05-04/1216740650.PDF",
+      "sourceSha256": "c2ab6f690aedf0a4512c5db5ebcc43ea7ae4390145255f72cb0833662997bb42",
+      "localPdf": "raw/sh-st/listing-pdf/1216740650.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688469",
+      "date": "2023-05-10",
+      "name": "中芯集成",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：中芯集成 ",
+        "listingDate": [
+          "证券交易所审核同意,绍兴中芯集成电路制造股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2023年5月10日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文在上海证券交易所网站(h"
+        ],
+        "securityCode": "股票代码：688469"
+      },
+      "issues": [],
+      "announcementId": "1216768300",
+      "publishedDate": "2023-05-09",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-05-09/1216768300.PDF",
+      "sourceSha256": "0752d5e9ee762c0cdb36498227f00cbf93515bfc2fd06ac3a0ef6fd753d42a2c",
+      "localPdf": "raw/sh-st/listing-pdf/1216768300.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688479",
+      "date": "2023-05-11",
+      "name": "友车科技",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：友车科技 ",
+        "listingDate": [
+          "海)股份有限公司(以下简称“本公司”、“发行人”、“公司”、“友车科技”)发行的人民币普通股股票将于2023年5月11日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码：688479"
+      },
+      "issues": [],
+      "announcementId": "1216782347",
+      "publishedDate": "2023-05-10",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-05-10/1216782347.PDF",
+      "sourceSha256": "345ec31888f7ac33aa22491e5c28985e6713cab7049760bd0a0cf51fae73de78",
+      "localPdf": "raw/sh-st/listing-pdf/1216782347.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688512",
+      "date": "2023-05-16",
+      "name": "慧智微",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：慧智微 ",
+        "listingDate": [
+          ",广州慧智微电子股份有限公司(以下简称“慧智微”、“发行人”或“本公司”)发行的人民币普通股股票将于2023年5月16日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(htt"
+        ],
+        "securityCode": "股票代码：688512"
+      },
+      "issues": [],
+      "announcementId": "1216814082",
+      "publishedDate": "2023-05-15",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-05-15/1216814082.PDF",
+      "sourceSha256": "cec82094b901530ebb8f64ffee9aadd0d1eebf4dab0013891553f0fa2ab88c48",
+      "localPdf": "raw/sh-st/listing-pdf/1216814082.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688361",
+      "date": "2023-05-19",
+      "name": "中科飞测",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：中科飞测 ",
+        "listingDate": [
+          "所审核同意,深圳中科飞测科技股份有限公司(以下简称“中科飞测”或“公司”)发行的人民币普通股股票将于2023年5月19日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文在上海证券交易所网站(h"
+        ],
+        "securityCode": "股票代码：688361"
+      },
+      "issues": [],
+      "announcementId": "1216844835",
+      "publishedDate": "2023-05-18",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-05-18/1216844835.PDF",
+      "sourceSha256": "282f932e2b6b0992791a28627b2c62d81b27dfb636808b4674338494dc7bc94b",
+      "localPdf": "raw/sh-st/listing-pdf/1216844835.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688458",
+      "date": "2023-05-22",
+      "name": "美芯晟",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：美芯晟 ",
+        "listingDate": [
+          "海证券交易所审核同意,美芯晟科技(北京)股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2023年5月22日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码：688458"
+      },
+      "issues": [],
+      "announcementId": "1216854316",
+      "publishedDate": "2023-05-19",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-05-19/1216854316.PDF",
+      "sourceSha256": "caffac1c484a4741a0da4a51b30825410e7e20abfff13624ae4f542e6eaff9cc",
+      "localPdf": "raw/sh-st/listing-pdf/1216854316.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688552",
+      "date": "2023-05-18",
+      "name": "航天南湖",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：航天南湖 ",
+        "listingDate": [
+          "证券交易所审核同意,航天南湖电子信息技术股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2023年5月18日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码：688552"
+      },
+      "issues": [],
+      "announcementId": "1216831255",
+      "publishedDate": "2023-05-17",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-05-17/1216831255.PDF",
+      "sourceSha256": "9d83a3fa03e52a7b2e3e81d7e88cb2b3d8a576f0b234dea1f42a71308fe3200e",
+      "localPdf": "raw/sh-st/listing-pdf/1216831255.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688562",
+      "date": "2023-05-24",
+      "name": "航天软件",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：航天软件 ",
+        "listingDate": [
+          "舟航天软件技术股份有限公司(以下简称“本公司”、“航天软件”或“发行人”)发行的人民币普通股股票将于2023年5月24日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(htt"
+        ],
+        "securityCode": "股票代码：688562"
+      },
+      "issues": [],
+      "announcementId": "1216875567",
+      "publishedDate": "2023-05-23",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-05-23/1216875567.PDF",
+      "sourceSha256": "9387813919f68c395c7d27c76f70cad49299ba0ee984e7648ddb289a0ebbbdc9",
+      "localPdf": "raw/sh-st/listing-pdf/1216875567.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688581",
+      "date": "2023-05-19",
+      "name": "安杰思",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：安杰思 ",
+        "listingDate": [
+          "杭州安杰思医学科技股份有限公司(以下简称“安杰思”、“发行人”或“公司”)发行的人民币普通股股票将于2023年5月19日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码：688581"
+      },
+      "issues": [],
+      "announcementId": "1216843461",
+      "publishedDate": "2023-05-18",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-05-18/1216843461.PDF",
+      "sourceSha256": "ed2bb57286950515ee38783d3f638b8f5dd0a30de71cd32df6a0785dad0b6ab3",
+      "localPdf": "raw/sh-st/listing-pdf/1216843461.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688593",
+      "date": "2023-06-01",
+      "name": "新相微",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：新相微 ",
+        "listingDate": [
+          ",上海新相微电子股份有限公司(以下简称“本公司”、“新相微”或“发行人”)发行的人民币普通股股票将于2023年6月1日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(htt"
+        ],
+        "securityCode": "股票代码：688593"
+      },
+      "issues": [],
+      "announcementId": "1216945574",
+      "publishedDate": "2023-05-31",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-05-31/1216945574.PDF",
+      "sourceSha256": "66a2785e5c899cbc398120eab974efc12e39e01641a28fd59c6e2f270d0985ba",
+      "localPdf": "raw/sh-st/listing-pdf/1216945574.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688472",
+      "date": "2023-06-09",
+      "name": "阿特斯",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：阿特斯 ",
+        "listingDate": [
+          "特斯阳光电力集团股份有限公司(以下简称“本公司”、“阿特斯”或“发行人”)发行的人民币普通股股票将于2023年6月9日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(htt"
+        ],
+        "securityCode": "股票代码：688472"
+      },
+      "issues": [],
+      "announcementId": "1217012715",
+      "publishedDate": "2023-06-08",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-06-08/1217012715.PDF",
+      "sourceSha256": "3fd69fb378d3ae5f7ac0efefd8f304819812dcfddb452b9daf13f645076a9660",
+      "localPdf": "raw/sh-st/listing-pdf/1217012715.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688523",
+      "date": "2023-06-02",
+      "name": "航天环宇",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：航天环宇 ",
+        "listingDate": [
+          "航天环宇通信科技股份有限公司(以下简称“航天环宇”、“发行人”或“公司”)发行的人民币普通股股票将于2023年6月2日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码：688523"
+      },
+      "issues": [],
+      "announcementId": "1216958558",
+      "publishedDate": "2023-06-01",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-06-01/1216958558.PDF",
+      "sourceSha256": "3e83bc26b2cac744d929a97064171fb6bd0091f110603cfd9908bcf4ef5452e8",
+      "localPdf": "raw/sh-st/listing-pdf/1216958558.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688570",
+      "date": "2023-06-05",
+      "name": "天玛智控",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：天玛智控 ",
+        "listingDate": [
+          "上海证券交易所审核同意,北京天玛智控科技股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2023年6月5日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码：688570"
+      },
+      "issues": [],
+      "announcementId": "1216967569",
+      "publishedDate": "2023-06-02",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-06-02/1216967569.PDF",
+      "sourceSha256": "e7ce61545569df0e4aef3bf3d7e8b752bef14ff46d41057d2f32b117caae5027",
+      "localPdf": "raw/sh-st/listing-pdf/1216967569.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688576",
+      "date": "2023-06-06",
+      "name": "西山科技",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：西山科技 ",
+        "listingDate": [
+          "。经上海证券交易所审核同意,重庆西山科技股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2023年6月6日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码：688576"
+      },
+      "issues": [],
+      "announcementId": "1216985573",
+      "publishedDate": "2023-06-05",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-06-05/1216985573.PDF",
+      "sourceSha256": "285f18506ac62076b4b17d0a59f83ae7faca8505a81b7328d73cfd22f17c1c64",
+      "localPdf": "raw/sh-st/listing-pdf/1216985573.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688623",
+      "date": "2023-06-08",
+      "name": "双元科技",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：双元科技 ",
+        "listingDate": [
+          "科技股份有限公司(以下简称“本公司”、“发行人”、“公司”、“双元科技”)发行的人民币普通股股票将于2023年6月8日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码：688623"
+      },
+      "issues": [],
+      "announcementId": "1217002903",
+      "publishedDate": "2023-06-07",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-06-07/1217002903.PDF",
+      "sourceSha256": "b7daedc313ac58cb41504d36fae079b1bab4cf1c94e06e73ab5a4b1100cbb442",
+      "localPdf": "raw/sh-st/listing-pdf/1217002903.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688334",
+      "date": "2023-06-19",
+      "name": "西高院",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：西高院 ",
+        "listingDate": [
+          "安高压电器研究院股份有限公司(以下简称“本公司”、“西高院”或“发行人”)发行的人民币普通股股票将于2023年6月19日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(htt"
+        ],
+        "securityCode": "股票代码：688334"
+      },
+      "issues": [],
+      "announcementId": "1217075573",
+      "publishedDate": "2023-06-16",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-06-16/1217075573.PDF",
+      "sourceSha256": "6d74e7803be667d5a7035f66f7e63f68f251c784882e53fece8e2b6c5d55a95c",
+      "localPdf": "raw/sh-st/listing-pdf/1217075573.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688429",
+      "date": "2023-06-29",
+      "name": "时创能源",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：时创能源 ",
+        "listingDate": [
+          "意,常州时创能源股份有限公司(以下简称“时创能源”、“发行人”或“公司”)发行的人民币普通股股票将于2023年6月29日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(htt"
+        ],
+        "securityCode": "股票代码：688429"
+      },
+      "issues": [],
+      "announcementId": "1217146989",
+      "publishedDate": "2023-06-28",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-06-28/1217146989.PDF",
+      "sourceSha256": "3f53785d49ab82f1e3deb822c35c6e525cd3e1eb77d97b0314bcdb4c3bbea66e",
+      "localPdf": "raw/sh-st/listing-pdf/1217146989.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688443",
+      "date": "2023-06-20",
+      "name": "智翔金泰",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：智翔金泰 ",
+        "listingDate": [
+          "证券交易所审核同意,重庆智翔金泰生物制药股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2023年6月20日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文在上海证券交易所网站(h"
+        ],
+        "securityCode": "股票代码：688443"
+      },
+      "issues": [],
+      "announcementId": "1217090142",
+      "publishedDate": "2023-06-19",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-06-19/1217090142.PDF",
+      "sourceSha256": "d9c368dab0a517b1c9557b406bd03c913597adc0cf2b797deddded6f00d16b07",
+      "localPdf": "raw/sh-st/listing-pdf/1217090142.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688543",
+      "date": "2023-06-21",
+      "name": "国科军工",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：国科军工 ",
+        "listingDate": [
+          "所审核同意,江西国科军工集团股份有限公司(以下简称“国科军工”或“公司”)发行的人民币普通股股票将于2023年6月21日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码：688543"
+      },
+      "issues": [],
+      "announcementId": "1217100339",
+      "publishedDate": "2023-06-20",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-06-20/1217100339.PDF",
+      "sourceSha256": "584486858e75be843e785810472b05bd5f1d19262492265e3bbcd71bb82ff103",
+      "localPdf": "raw/sh-st/listing-pdf/1217100339.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688582",
+      "date": "2023-06-30",
+      "name": "芯动联科",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：芯动联科 ",
+        "listingDate": [
+          "海证券交易所审核同意,安徽芯动联科微系统股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2023年6月30日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码：688582"
+      },
+      "issues": [],
+      "announcementId": "1217156289",
+      "publishedDate": "2023-06-29",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-06-29/1217156289.PDF",
+      "sourceSha256": "048f6579a11efaee6e4f50962ea8772ee7ed8213a77d328e2c8db22da79c552f",
+      "localPdf": "raw/sh-st/listing-pdf/1217156289.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688620",
+      "date": "2023-06-27",
+      "name": "安凯微",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：安凯微 ",
+        "listingDate": [
+          "经上海证券交易所审核同意,广州安凯微电子股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2023年6月27日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文在上海证券交易所网站(h"
+        ],
+        "securityCode": "股票代码：688620"
+      },
+      "issues": [],
+      "announcementId": "1217133015",
+      "publishedDate": "2023-06-26",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-06-26/1217133015.PDF",
+      "sourceSha256": "9b3f930f3043dbdeef796d47b8cde97be375db8c750eb8a53326d7d86fe12745",
+      "localPdf": "raw/sh-st/listing-pdf/1217133015.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688629",
+      "date": "2023-06-27",
+      "name": "华丰科技",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：华丰科技 ",
+        "listingDate": [
+          "。经上海证券交易所审核同意,四川华丰科技股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2023年6月27日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文在上海在上海证券交易所网"
+        ],
+        "securityCode": "股票代码：688629"
+      },
+      "issues": [],
+      "announcementId": "1217133018",
+      "publishedDate": "2023-06-26",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-06-26/1217133018.PDF",
+      "sourceSha256": "501fd852f7ba3e92611d405292d60bfd7fc716d541e72abd9a78e12cc1c17321",
+      "localPdf": "raw/sh-st/listing-pdf/1217133018.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688631",
+      "date": "2023-06-28",
+      "name": "莱斯信息",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：莱斯信息 ",
+        "listingDate": [
+          "京莱斯信息技术股份有限公司(以下简称“莱斯信息”、“发行人”或“本公司”)发行的人民币普通股股票将于2023年6月28日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码：688631"
+      },
+      "issues": [],
+      "announcementId": "1217140987",
+      "publishedDate": "2023-06-27",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-06-27/1217140987.PDF",
+      "sourceSha256": "95d45c3e4f8e5d8282c16cc9a4356c2afc395763e32daa82b9f14fee078a2ffe",
+      "localPdf": "raw/sh-st/listing-pdf/1217140987.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688603",
+      "date": "2023-07-10",
+      "name": "天承科技",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：天承科技",
+        "listingDate": [
+          "科技股份有限公司(以下简称“本公司”、“发行人”、“公司”、“天承科技”)发行的人民币普通股股票将于2023年7月10日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码：688603"
+      },
+      "issues": [],
+      "announcementId": "1217229384",
+      "publishedDate": "2023-07-07",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-07-07/1217229384.PDF",
+      "sourceSha256": "2e19734aa3d83a6f1b75bec9f95c53544aecb152f9ed5005a4512d1e450edafb",
+      "localPdf": "raw/sh-st/listing-pdf/1217229384.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688638",
+      "date": "2023-07-12",
+      "name": "誉辰智能",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：誉辰智能",
+        "listingDate": [
+          "海证券交易所审核同意,深圳市誉辰智能装备股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2023年7月12日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码：688638"
+      },
+      "issues": [],
+      "announcementId": "1217265300",
+      "publishedDate": "2023-07-11",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-07-11/1217265300.PDF",
+      "sourceSha256": "98b68273421d4af2f60918f754e2570b445267ec216c5e96cb68a254b6dffa88",
+      "localPdf": "raw/sh-st/listing-pdf/1217265300.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603119",
+      "date": "2023-08-01",
+      "name": "浙江荣泰",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：浙江荣泰 ",
+        "listingDate": [
+          "上海证券交易所审核同意,浙江荣泰电工器材股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2023年8月1日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603119"
+      },
+      "issues": [],
+      "announcementId": "1217423511",
+      "publishedDate": "2023-07-31",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-07-31/1217423511.PDF",
+      "sourceSha256": "3264321a0b881a349443847d5e78e8ff39517b7ab26909d22600c442b77665eb",
+      "localPdf": "raw/sh-st/listing-pdf/1217423511.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688450",
+      "date": "2023-07-24",
+      "name": "光格科技",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：光格科技 ",
+        "listingDate": [
+          ",苏州光格科技股份有限公司(以下简称“光格科技”、“发行人”或“本公司”)发行的人民币普通股股票将于2023年7月24日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码：688450"
+      },
+      "issues": [],
+      "announcementId": "1217347547",
+      "publishedDate": "2023-07-21",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-07-21/1217347547.PDF",
+      "sourceSha256": "1f461019414b1917ac00867f1d3d1b160967259cbbaa8952cfe57777c329b35e",
+      "localPdf": "raw/sh-st/listing-pdf/1217347547.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688563",
+      "date": "2023-07-19",
+      "name": "航材股份",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：航材股份 ",
+        "listingDate": [
+          ",北京航空材料研究院股份有限公司(以下简称“航材股份”、“发行人”或“本公司”)人民币普通股股票将于2023年7月19日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码：688563"
+      },
+      "issues": [],
+      "announcementId": "1217316448",
+      "publishedDate": "2023-07-18",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-07-18/1217316448.PDF",
+      "sourceSha256": "9a04c10280bf0700491be62f14f7acb2ce16c0e123849372483cec14b5f7c131",
+      "localPdf": "raw/sh-st/listing-pdf/1217316448.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688602",
+      "date": "2023-07-20",
+      "name": "康鹏科技",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：康鹏科技 ",
+        "listingDate": [
+          "。经上海证券交易所审核同意,上海康鹏科技股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2023年7月20日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码：688602"
+      },
+      "issues": [],
+      "announcementId": "1217323907",
+      "publishedDate": "2023-07-19",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-07-19/1217323907.PDF",
+      "sourceSha256": "8930db7ef297257ea40a427f5b9f5557f8a4539b8dde98f20327c569c01bb4c8",
+      "localPdf": "raw/sh-st/listing-pdf/1217323907.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688610",
+      "date": "2023-07-19",
+      "name": "埃科光电",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：埃科光电 ",
+        "listingDate": [
+          "合肥埃科光电科技股份有限公司(以下简称“埃科光电”、“发行人”或“公司”)发行的人民币普通股股票将于2023年7月19日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码：688610"
+      },
+      "issues": [],
+      "announcementId": "1217316450",
+      "publishedDate": "2023-07-18",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-07-18/1217316450.PDF",
+      "sourceSha256": "8b0c33d62d2d4fce1ad2dc98aab918a8862c6f02a6339943efd16cbe750cf0b2",
+      "localPdf": "raw/sh-st/listing-pdf/1217316450.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688612",
+      "date": "2023-07-26",
+      "name": "威迈斯",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：威迈斯 ",
+        "listingDate": [
+          "上海证券交易所审核同意,深圳威迈斯新能源股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2023年7月26日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码：688612"
+      },
+      "issues": [],
+      "announcementId": "1217376795",
+      "publishedDate": "2023-07-25",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-07-25/1217376795.PDF",
+      "sourceSha256": "2e432a6dafa6e124b6f8013c9009ab8bf974be0bb22113af81298f9160143bb4",
+      "localPdf": "raw/sh-st/listing-pdf/1217376795.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688627",
+      "date": "2023-07-18",
+      "name": "精智达",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称为“精智达",
+        "listingDate": [
+          "经上海证券交易所审核同意,深圳精智达技术股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2023年7月18日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码为“688627"
+      },
+      "issues": [],
+      "announcementId": "1217309100",
+      "publishedDate": "2023-07-17",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-07-17/1217309100.PDF",
+      "sourceSha256": "0ca99a3dc5f0715e5ff06f16abf858b43983952078912823b1f447beeb05432a",
+      "localPdf": "raw/sh-st/listing-pdf/1217309100.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688646",
+      "date": "2023-07-28",
+      "name": "逸飞激光",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：逸飞激光 ",
+        "listingDate": [
+          "激光股份有限公司(以下简称“本公司”、“发行人”、“公司”、“逸飞激光”)发行的人民币普通股股票将于2023年7月28日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码：688646"
+      },
+      "issues": [],
+      "announcementId": "1217395223",
+      "publishedDate": "2023-07-27",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-07-27/1217395223.PDF",
+      "sourceSha256": "600b73f2048d2ffc232b8c4fedb35a23da56a39ca1a0632bfca64b409e699f2f",
+      "localPdf": "raw/sh-st/listing-pdf/1217395223.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688651",
+      "date": "2023-07-26",
+      "name": "盛邦安全",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：盛邦安全 ",
+        "listingDate": [
+          "科技股份有限公司(以下简称“本公司”、“发行人”、“公司”、“盛邦安全”)发行的人民币普通股股票将于2023年7月26日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码：688651"
+      },
+      "issues": [],
+      "announcementId": "1217376799",
+      "publishedDate": "2023-07-25",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-07-25/1217376799.PDF",
+      "sourceSha256": "a3d50a464947ffd67226d9971d25eb0b74a5236e08712f72cdd386be5e2a9155",
+      "localPdf": "raw/sh-st/listing-pdf/1217376799.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603296",
+      "date": "2023-08-08",
+      "name": "华勤技术",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：华勤技术 ",
+        "listingDate": [
+          "同意,华勤技术股份有限公司(以下简称“本公司”、“华勤技术”或“发行人”)发行的人民币普通股股票将于2023年8月8日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(http"
+        ],
+        "securityCode": "股票代码：603296"
+      },
+      "issues": [],
+      "announcementId": "1217471737",
+      "publishedDate": "2023-08-07",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-08-07/1217471737.PDF",
+      "sourceSha256": "dce59919dea0509ae7a31271bc7e76b76a342c1d2c6f428e1382883add783ac2",
+      "localPdf": "raw/sh-st/listing-pdf/1217471737.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688347",
+      "date": "2023-08-07",
+      "name": "华虹公司",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：华虹公司 ",
+        "listingDate": [
+          "海证券交易所审核同意,华虹半导体有限公司(以下简称“华虹公司”或“公司”)发行的人民币普通股股票将于2023年8月7日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文在上海证券交易所网站(h"
+        ],
+        "securityCode": "股票代码：688347"
+      },
+      "issues": [],
+      "announcementId": "1217460893",
+      "publishedDate": "2023-08-04",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-08-04/1217460893.PDF",
+      "sourceSha256": "fbd0553fd2d66eb3667c73a0f2c7ba6c64c800430c4abe63e06256be1747b8d4",
+      "localPdf": "raw/sh-st/listing-pdf/1217460893.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688548",
+      "date": "2023-08-15",
+      "name": "广钢气体",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：广钢气体 ",
+        "listingDate": [
+          "上海证券交易所审核同意,广州广钢气体能源股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2023年8月15日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文在上海证券交易所网站(h"
+        ],
+        "securityCode": "股票代码：688548"
+      },
+      "issues": [],
+      "announcementId": "1217524547",
+      "publishedDate": "2023-08-14",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-08-14/1217524547.PDF",
+      "sourceSha256": "a7fce3f152c5234406954a9d3ecec21615f59245c902b16bd397e3276a8f7cdd",
+      "localPdf": "raw/sh-st/listing-pdf/1217524547.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688573",
+      "date": "2023-08-17",
+      "name": "信宇人",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：信宇人",
+        "listingDate": [
+          "人科技股份有限公司(以下简称“本公司”、“发行人”、“公司”、“信宇人”)发行的人民币普通股股票将于2023年8月17日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码：688573"
+      },
+      "issues": [],
+      "announcementId": "1217544407",
+      "publishedDate": "2023-08-16",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-08-16/1217544407.PDF",
+      "sourceSha256": "0594f2f1d697333e78a8f0c5a2c7f8891d767f44d2d70998fab9e51997bcb183",
+      "localPdf": "raw/sh-st/listing-pdf/1217544407.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688592",
+      "date": "2023-08-16",
+      "name": "司南导航",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：司南导航 ",
+        "listingDate": [
+          "技术股份有限公司(以下简称“本公司”、“发行人”、“公司”、“司南导航”)发行的人民币普通股股票将于2023年8月16日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码：688592"
+      },
+      "issues": [],
+      "announcementId": "1217533160",
+      "publishedDate": "2023-08-15",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-08-15/1217533160.PDF",
+      "sourceSha256": "d06cca68d0005360eeaea63c3fba67320581d6f98f3f3f37b2eac14fe7415a0b",
+      "localPdf": "raw/sh-st/listing-pdf/1217533160.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688671",
+      "date": "2023-08-09",
+      "name": "碧兴物联",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：碧兴物联  ",
+        "listingDate": [
+          "联科技(深圳)股份有限公司(以下简称“碧兴物联”、“发行人”或“本公司”)发行的人民币普通股股票将于2023年8月9日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码： 688671"
+      },
+      "issues": [],
+      "announcementId": "1217479314",
+      "publishedDate": "2023-08-08",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-08-08/1217479314.PDF",
+      "sourceSha256": "0fe80a1fddef1b666af5eb480b931668346358c5e155473ecc0f869b17eb5c5d",
+      "localPdf": "raw/sh-st/listing-pdf/1217479314.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603270",
+      "date": "2023-09-01",
+      "name": "金帝股份",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：金帝股份",
+        "listingDate": [
+          "证券交易所审核同意,山东金帝精密机械科技股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2023年9月1日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603270"
+      },
+      "issues": [],
+      "announcementId": "1217717936",
+      "publishedDate": "2023-08-31",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-08-31/1217717936.PDF",
+      "sourceSha256": "efe62e3330cf44e4e6a8ad636ac2675e13721bb027aa99e032c5d0e57b07c0f3",
+      "localPdf": "raw/sh-st/listing-pdf/1217717936.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603275",
+      "date": "2023-08-23",
+      "name": "众辰科技",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：\n众辰科技",
+        "listingDate": [
+          "上海证券交易所审核同意,上海众辰电子科技股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2023年8月23日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：\n6\n03275"
+      },
+      "issues": [],
+      "announcementId": "1217597375",
+      "publishedDate": "2023-08-22",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-08-22/1217597375.PDF",
+      "sourceSha256": "32287e055d2b8b8e9cb7ed1be2480b23cdf2cd1191eb5c73dd80ce5b8e186084",
+      "localPdf": "raw/sh-st/listing-pdf/1217597375.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688591",
+      "date": "2023-08-25",
+      "name": "泰凌微",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：泰凌微 ",
+        "listingDate": [
+          "泰凌微电子(上海)股份有限公司(以下简称“泰凌微”、“发行人”或“公司”)发行的人民币普通股股票将于2023年8月25日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文在上海证券交易所网站(h"
+        ],
+        "securityCode": "股票代码：688591"
+      },
+      "issues": [],
+      "announcementId": "1217619404",
+      "publishedDate": "2023-08-24",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-08-24/1217619404.PDF",
+      "sourceSha256": "81beaa6a4c6d7bbfb83734157b281c0f0d0e4ac3aa72494a0dedc1acb94aa3dd",
+      "localPdf": "raw/sh-st/listing-pdf/1217619404.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688693",
+      "date": "2023-08-18",
+      "name": "锴威特",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：锴威特 ",
+        "listingDate": [
+          "苏州锴威特半导体股份有限公司(以下简称“本公司”、“锴威特”或“发行人”)发行的人民币普通股股票将于2023年8月18日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(htt"
+        ],
+        "securityCode": "股票代码：688693"
+      },
+      "issues": [],
+      "announcementId": "1217555857",
+      "publishedDate": "2023-08-17",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-08-17/1217555857.PDF",
+      "sourceSha256": "51a03f8e72b73e41250a8f9584a353db56c536d4503b5241360770a1a1887540",
+      "localPdf": "raw/sh-st/listing-pdf/1217555857.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603075",
+      "date": "2023-09-11",
+      "name": "热威股份",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：热威股份 ",
+        "listingDate": [
+          "上海证券交易所审核同意,杭州热威电热科技股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2023年9月11日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603075"
+      },
+      "issues": [],
+      "announcementId": "1217805570",
+      "publishedDate": "2023-09-08",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-09-08/1217805570.PDF",
+      "sourceSha256": "9ee75d73384df547306f394e5568332286565604ee7dec47c6d5b61991533f02",
+      "localPdf": "raw/sh-st/listing-pdf/1217805570.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603276",
+      "date": "2023-09-25",
+      "name": "恒兴新材",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：恒兴新材 ",
+        "listingDate": [
+          "审核同意,江苏恒兴新材料科技股份有限公司(以下简称“恒兴新材”或“公司”)发行的人民币普通股股票将于2023年9月25日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603276"
+      },
+      "issues": [],
+      "announcementId": "1217918462",
+      "publishedDate": "2023-09-22",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-09-22/1217918462.PDF",
+      "sourceSha256": "928acea7a05a7be941eea3a301112655bceab483503ab554de4b3e126a08bce4",
+      "localPdf": "raw/sh-st/listing-pdf/1217918462.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688549",
+      "date": "2023-09-08",
+      "name": "中巨芯",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：中巨芯 ",
+        "listingDate": [
+          "漏。经上海证券交易所审核同意,中巨芯科技股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2023年9月8日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文在上海证券交易所网站(h"
+        ],
+        "securityCode": "股票代码：688549"
+      },
+      "issues": [],
+      "announcementId": "1217796723",
+      "publishedDate": "2023-09-07",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-09-07/1217796723.PDF",
+      "sourceSha256": "b596b345ebb924a13bc94da2eab1fa2b51c846f3888413d3de4ea5bcec3892d0",
+      "localPdf": "raw/sh-st/listing-pdf/1217796723.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688702",
+      "date": "2023-09-14",
+      "name": "盛科通信",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：盛科通信 ",
+        "listingDate": [
+          ",苏州盛科通信股份有限公司(以下简称“本公司”、“盛科通信”或“发行人”)发行的人民币普通股股票将于2023年9月14日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(htt"
+        ],
+        "securityCode": "股票代码：688702"
+      },
+      "issues": [],
+      "announcementId": "1217834749",
+      "publishedDate": "2023-09-13",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-09-13/1217834749.PDF",
+      "sourceSha256": "057eebe9a5aa57a9b949e9acfece7a41dd64e3a20f07f8b39e045983e1b2d4b6",
+      "localPdf": "raw/sh-st/listing-pdf/1217834749.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688716",
+      "date": "2023-09-20",
+      "name": "中研股份",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：中研股份 ",
+        "listingDate": [
+          "证券交易所审核同意,吉林省中研高分子材料股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2023年9月20日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文在上海证券交易所网站(h"
+        ],
+        "securityCode": "股票代码：688716"
+      },
+      "issues": [],
+      "announcementId": "1217886236",
+      "publishedDate": "2023-09-19",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-09-19/1217886236.PDF",
+      "sourceSha256": "88fb13de09580df2a91fdba4fed98a75f93ba08eec7a4ec2c686a127503bcc4b",
+      "localPdf": "raw/sh-st/listing-pdf/1217886236.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688719",
+      "date": "2023-09-28",
+      "name": "爱科赛博",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：爱科赛博",
+        "listingDate": [
+          "安爱科赛博电气股份有限公司(以下简称“本公司”、“爱科赛博”或“发行人”)发行的人民币普通股股票将于2023年9月28日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(htt"
+        ],
+        "securityCode": "股票代码：688719"
+      },
+      "issues": [],
+      "announcementId": "1217961188",
+      "publishedDate": "2023-09-27",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-09-27/1217961188.PDF",
+      "sourceSha256": "466643dc0a65493b389d7876deaa5a2317f03b4d85fccb83aa36e69cd48a5200",
+      "localPdf": "raw/sh-st/listing-pdf/1217961188.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603107",
+      "date": "2023-11-01",
+      "name": "上海汽配",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：上海汽配 ",
+        "listingDate": [
+          "配件股份有限公司(以下简称“本公司”、“发行人”、“公司”、“上海汽配”)发行的人民币普通股股票将于2023年11月1日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603107"
+      },
+      "issues": [],
+      "announcementId": "1218204345",
+      "publishedDate": "2023-10-31",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-10-31/1218204345.PDF",
+      "sourceSha256": "23a7e00e796b2b11f99ee30f1585f04dfd58180fef97208150dae2e1754a8018",
+      "localPdf": "raw/sh-st/listing-pdf/1218204345.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603193",
+      "date": "2023-10-17",
+      "name": "润本股份",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：润本股份",
+        "listingDate": [
+          "。经上海证券交易所审核同意,润本生物技术股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2023年10月17日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603193"
+      },
+      "issues": [],
+      "announcementId": "1218042107",
+      "publishedDate": "2023-10-16",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-10-16/1218042107.PDF",
+      "sourceSha256": "2f280d4403a407eecfda303d7d6e45657f45d043ecddf07f9a100755885e899a",
+      "localPdf": "raw/sh-st/listing-pdf/1218042107.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603273",
+      "date": "2023-10-23",
+      "name": "天元智能",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：天元智能",
+        "listingDate": [
+          "苏天元智能装备股份有限公司(以下简称“本公司”、“天元智能”或“发行人”)发行的人民币普通股股票将于2023年10月23日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603273"
+      },
+      "issues": [],
+      "announcementId": "1218096178",
+      "publishedDate": "2023-10-20",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-10-20/1218096178.PDF",
+      "sourceSha256": "335d3f600e8aeb651fc75159102dee3b5023351a694846a5399f3e1a319a2400",
+      "localPdf": "raw/sh-st/listing-pdf/1218096178.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688657",
+      "date": "2023-10-10",
+      "name": "浩辰软件",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：浩辰软件 ",
+        "listingDate": [
+          "。经上海证券交易所审核同意,苏州浩辰软件股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2023年10月10日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码：688657"
+      },
+      "issues": [],
+      "announcementId": "1217993362",
+      "publishedDate": "2023-10-09",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-10-09/1217993362.PDF",
+      "sourceSha256": "94bc3debc1e5d3b0a14a3112df99ce060ca8c30077a59370798b3f9f40113a87",
+      "localPdf": "raw/sh-st/listing-pdf/1217993362.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603062",
+      "date": "2023-11-07",
+      "name": "麦加芯彩",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：麦加芯彩 ",
+        "listingDate": [
+          ",麦加芯彩新材料科技(上海)股份有限公司(以下简称“麦加芯彩”或“公司”)发行的人民币普通股股票将于2023年11月7日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603062"
+      },
+      "issues": [],
+      "announcementId": "1218259294",
+      "publishedDate": "2023-11-06",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-11-06/1218259294.PDF",
+      "sourceSha256": "b052bb2e24b46139e321c1dcf4c4a4cf6f25a3e2bf23a36a96428ea825ecc0be",
+      "localPdf": "raw/sh-st/listing-pdf/1218259294.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688648",
+      "date": "2023-11-13",
+      "name": "中邮科技",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：中邮科技 ",
+        "listingDate": [
+          "同意,中邮科技股份有限公司(以下简称“本公司”、“中邮科技”或“发行人”)发行的人民币普通股股票将于2023年11月13日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(htt"
+        ],
+        "securityCode": "股票代码：688648"
+      },
+      "issues": [],
+      "announcementId": "1218295210",
+      "publishedDate": "2023-11-10",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-11-10/1218295210.PDF",
+      "sourceSha256": "1dbceb1c15355f08332ddf86ca2f70b8fd5efacde029991c48b53072bdb510e9",
+      "localPdf": "raw/sh-st/listing-pdf/1218295210.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688652",
+      "date": "2023-11-29",
+      "name": "京仪装备",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：京仪装备 ",
+        "listingDate": [
+          "仪自动化装备技术股份有限公司(以下简称“京仪装备”、“发行人”或“公司”)发行的人民币普通股股票将于2023年11月29日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码：688652"
+      },
+      "issues": [],
+      "announcementId": "1218454748",
+      "publishedDate": "2023-11-28",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-11-28/1218454748.PDF",
+      "sourceSha256": "7b2ddef02eb790419040f0806e48bfb16a77f4499aa2e340e0c20f596dddabe4",
+      "localPdf": "raw/sh-st/listing-pdf/1218454748.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688653",
+      "date": "2023-11-17",
+      "name": "康希通信",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：康希通信 ",
+        "listingDate": [
+          "通信科技(上海)股份有限公司(以下简称“康希通信”、“发行人”或“公司”)发行的人民币普通股股票将于2023年11月17日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码：688653"
+      },
+      "issues": [],
+      "announcementId": "1218352797",
+      "publishedDate": "2023-11-16",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-11-16/1218352797.PDF",
+      "sourceSha256": "e057941d8a24412ebdb4d60957a724cdea8601c50cda68979c003d8498c64753",
+      "localPdf": "raw/sh-st/listing-pdf/1218352797.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "601083",
+      "date": "2023-12-05",
+      "name": "锦江航运",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：锦江航运 ",
+        "listingDate": [
+          "核同意,上海锦江航运(集团)股份有限公司(以下简称“锦江航运”或“公司”)发行的人民币普通股股票将于2023年12月5日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：601083"
+      },
+      "issues": [],
+      "announcementId": "1218505112",
+      "publishedDate": "2023-12-04",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-12-04/1218505112.PDF",
+      "sourceSha256": "f612ef52f928008b101c42831b0668d87da37b992b09e7c564cee73caafa55b2",
+      "localPdf": "raw/sh-st/listing-pdf/1218505112.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "601096",
+      "date": "2023-12-22",
+      "name": "宏盛华源",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：宏盛华源 ",
+        "listingDate": [
+          "宏盛华源铁塔集团股份有限公司(以下简称“宏盛华源”、“发行人”或“公司”)发行的人民币普通股股票将于2023年12月22日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：601096"
+      },
+      "issues": [],
+      "announcementId": "1218674825",
+      "publishedDate": "2023-12-21",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-12-21/1218674825.PDF",
+      "sourceSha256": "9ed3c280fe4fc663eeea5e6baddb53d4e6ab3283dc8bb5a371e9a6c0b57621b6",
+      "localPdf": "raw/sh-st/listing-pdf/1218674825.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603004",
+      "date": "2023-12-27",
+      "name": "鼎龙科技",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：鼎龙科技  ",
+        "listingDate": [
+          ",浙江鼎龙科技股份有限公司(以下简称“本公司”、“鼎龙科技”或“发行人”)发行的人民币普通股股票将于2023年12月27日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票并在主板上市的招股说明书全文披露于上海证券",
+          "(五)首次公开发行股份数量:5,888万股,本次发行全部为新股,无老股转让二、风险提示本公司股票将于2023年12月27日在上海证券交易所主板上市。本公司提醒投资者应充分了解股票市场风险及本公司披露的风险因素,在新股上市初"
+        ],
+        "securityCode": "股票代码：603004"
+      },
+      "issues": [],
+      "announcementId": "1218719139",
+      "publishedDate": "2023-12-26",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-12-26/1218719139.PDF",
+      "sourceSha256": "8b7bedfb6ee2f89614031059cd18f7df7862dd87c1cbdf91b23f20f6c466d92a",
+      "localPdf": "raw/sh-st/listing-pdf/1218719139.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603231",
+      "date": "2023-12-15",
+      "name": "索宝蛋白",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：索宝蛋白 ",
+        "listingDate": [
+          "波索宝蛋白科技股份有限公司(以下简称“索宝蛋白”、“发行人”或“本公司”)发行的人民币普通股股票将于2023年12月15日在上海证券交易所主板上市。上市公告书全文和首次公开发行股票并在主板上市的招股说明书全文披露于上海证券"
+        ],
+        "securityCode": "股票代码：603231"
+      },
+      "issues": [],
+      "announcementId": "1218608593",
+      "publishedDate": "2023-12-14",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-12-14/1218608593.PDF",
+      "sourceSha256": "cfa83f9c94924ec6fc6aa1a795a5d55a79a0162a05464787a8e4c621a0aee256",
+      "localPdf": "raw/sh-st/listing-pdf/1218608593.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603373",
+      "date": "2023-12-20",
+      "name": "安邦护卫",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：安邦护卫  ",
+        "listingDate": [
+          "交易所审核同意,安邦护卫集团股份有限公司(以下简称“安邦护卫”或“公司”)发行的人民币普通股股票将于2023年12月20日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603373"
+      },
+      "issues": [],
+      "announcementId": "1218656667",
+      "publishedDate": "2023-12-19",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-12-19/1218656667.PDF",
+      "sourceSha256": "87973ac471c66ee66da0857ccd9d472cdfb5cafe9236dcd20db10b59dfa63e3e",
+      "localPdf": "raw/sh-st/listing-pdf/1218656667.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688720",
+      "date": "2023-12-06",
+      "name": "艾森股份",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称:艾森股份",
+        "listingDate": [
+          "艾森半导体材料股份有限公司(以下简称“本公司”、“艾森股份”或“发行人”)发行的人民币普通股股票将于2023年12月6日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(htt"
+        ],
+        "securityCode": "股票代码：688720"
+      },
+      "issues": [],
+      "announcementId": "1218511147",
+      "publishedDate": "2023-12-05",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-12-05/1218511147.PDF",
+      "sourceSha256": "66381b65d1d52a24bfc93e08fa8328350ec58b245b0ce6c25fb5cd01403224de",
+      "localPdf": "raw/sh-st/listing-pdf/1218511147.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "601033",
+      "date": "2024-01-18",
+      "name": "永兴股份",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：永兴股份 ",
+        "listingDate": [
+          "州环投永兴集团股份有限公司(以下简称“永兴股份”、“发行人”或“本公司”)发行的人民币普通股股票将于2024年1月18日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票并在主板上市招股说明书全文披露于上海证券交"
+        ],
+        "securityCode": "股票代码：601033"
+      },
+      "issues": [],
+      "announcementId": "1218917430",
+      "publishedDate": "2024-01-17",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-01-17/1218917430.PDF",
+      "sourceSha256": "4352ff95d2d47047a4635e80aa133aff84312b577013f0e27bd06d3924e9f81c",
+      "localPdf": "raw/sh-st/listing-pdf/1218917430.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603082",
+      "date": "2024-01-30",
+      "name": "北自科技",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：北自科技 ",
+        "listingDate": [
+          "同意,北自所(北京)科技发展股份有限公司(以下简称“北自科技”或“公司”)发行的人民币普通股股票将于2024年1月30日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603082"
+      },
+      "issues": [],
+      "announcementId": "1219022410",
+      "publishedDate": "2024-01-29",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-01-29/1219022410.PDF",
+      "sourceSha256": "04539e79f821ea1eed1e306cc08ff1d950fb7873a606a84b7cd561c3265e757f",
+      "localPdf": "raw/sh-st/listing-pdf/1219022410.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603312",
+      "date": "2024-01-11",
+      "name": "西典新能",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：西典新能 ",
+        "listingDate": [
+          "州西典新能源电气股份有限公司(以下简称“西典新能”、“发行人”或“公司”)发行的人民币普通股股票将于2024年1月11日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603312"
+      },
+      "issues": [],
+      "announcementId": "1218837434",
+      "publishedDate": "2024-01-10",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-01-10/1218837434.PDF",
+      "sourceSha256": "c3182c301c733852122497c3789fa25b7f9d266560acf365d2fe30dd074d76db",
+      "localPdf": "raw/sh-st/listing-pdf/1218837434.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603325",
+      "date": "2024-01-10",
+      "name": "博隆技术",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：博隆技术 ",
+        "listingDate": [
+          "上海证券交易所审核同意,上海博隆装备技术股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2024年1月10日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603325"
+      },
+      "issues": [],
+      "announcementId": "1218831957",
+      "publishedDate": "2024-01-09",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-01-09/1218831957.PDF",
+      "sourceSha256": "aaf00afd819283e141222777a23c34511d0f45c18104c3fbb9f4be7eb5367dd8",
+      "localPdf": "raw/sh-st/listing-pdf/1218831957.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603375",
+      "date": "2024-01-24",
+      "name": "盛景微",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：盛景微 ",
+        "listingDate": [
+          "审核同意,无锡盛景微电子股份有限公司(以下简称“盛景微”、“发行人”或“公司”)人民币普通股股票将于2024年1月24日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603375"
+      },
+      "issues": [],
+      "announcementId": "1218969598",
+      "publishedDate": "2024-01-23",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-01-23/1218969598.PDF",
+      "sourceSha256": "56355a2d49969e0632f9b4e316f11b78899d26bdccede66066bc55d7b467b7e2",
+      "localPdf": "raw/sh-st/listing-pdf/1218969598.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688717",
+      "date": "2024-01-03",
+      "name": "艾罗能源",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：艾罗能源",
+        "listingDate": [
+          "罗网络能源技术股份有限公司(以下简称“艾罗能源”、“发行人”、或“公司”)发行的人民币普通股股票将于2024年1月3日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码：688717"
+      },
+      "issues": [],
+      "announcementId": "1218784937",
+      "publishedDate": "2024-01-02",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-01-02/1218784937.PDF",
+      "sourceSha256": "52d65eb6af1e93776ef363b5742e04f297ab1809cddfcdf9fa73e9a1f4d196b9",
+      "localPdf": "raw/sh-st/listing-pdf/1218784937.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603341",
+      "date": "2024-03-01",
+      "name": "龙旗科技",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：龙旗科技",
+        "listingDate": [
+          "审核同意,上海龙旗科技股份有限公司(以下简称“龙旗科技”、“发行人”或“公司”)人民币普通股股票将于2024年3月1日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603341"
+      },
+      "issues": [],
+      "announcementId": "1219210337",
+      "publishedDate": "2024-02-29",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-02-29/1219210337.PDF",
+      "sourceSha256": "dffe283f0572f2756a1bfdd8f1f25287042690e965556f5796f7e6b5d0a15130",
+      "localPdf": "raw/sh-st/listing-pdf/1219210337.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688584",
+      "date": "2024-02-08",
+      "name": "上海合晶",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：上海合晶 ",
+        "listingDate": [
+          "材料股份有限公司(以下简称“上海合晶”、“公司”、“本公司”或“发行人”)发行的人民币普通股股票将于2024年2月8日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(htt"
+        ],
+        "securityCode": "股票代码：688584"
+      },
+      "issues": [],
+      "announcementId": "1219110989",
+      "publishedDate": "2024-02-07",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-02-07/1219110989.PDF",
+      "sourceSha256": "bd469f103aba7cfdfe1993e79e25069ccfe5ecd12605be3684933b8f002dab7c",
+      "localPdf": "raw/sh-st/listing-pdf/1219110989.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688709",
+      "date": "2024-02-07",
+      "name": "成都华微",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：成都华微 ",
+        "listingDate": [
+          "都华微电子科技股份有限公司(以下简称“本公司”、“成都华微”或“发行人”)发行的人民币普通股股票将于2024年2月7日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(htt"
+        ],
+        "securityCode": "股票代码：688709"
+      },
+      "issues": [],
+      "announcementId": "1219098752",
+      "publishedDate": "2024-02-06",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-02-06/1219098752.PDF",
+      "sourceSha256": "f28ad0117cfe1b8a9bd7232b367543d8ca5d64de3ea873bd518b7dd00d6c5d94",
+      "localPdf": "raw/sh-st/listing-pdf/1219098752.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603344",
+      "date": "2024-03-20",
+      "name": "星德胜",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：星德胜 ",
+        "listingDate": [
+          "海证券交易所审核同意,星德胜科技(苏州)股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2024年3月20日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603344"
+      },
+      "issues": [],
+      "announcementId": "1219330269",
+      "publishedDate": "2024-03-19",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-03-19/1219330269.PDF",
+      "sourceSha256": "413cc3c5053481ca556afd5109e1d1db364485d78e0b9e90a99f1b2d2dcdaad0",
+      "localPdf": "raw/sh-st/listing-pdf/1219330269.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688695",
+      "date": "2024-03-13",
+      "name": "中创股份",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：中创股份 ",
+        "listingDate": [
+          "间件股份有限公司(以下简称“本公司”、“发行人”、“公司”、“中创股份”)发行的人民币普通股股票将于2024年3月13日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码：688695"
+      },
+      "issues": [],
+      "announcementId": "1219287802",
+      "publishedDate": "2024-03-12",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-03-12/1219287802.PDF",
+      "sourceSha256": "0ab3f0645bc165991620191db9ea79e1e8f59d66bfed661bcb37c79805e8d71e",
+      "localPdf": "raw/sh-st/listing-pdf/1219287802.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688691",
+      "date": "2024-04-11",
+      "name": "灿芯股份",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：灿芯股份 ",
+        "listingDate": [
+          "海证券交易所审核同意,灿芯半导体(上海)股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2024年4月11日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文在上海证券交易所网站(h"
+        ],
+        "securityCode": "股票代码：688691"
+      },
+      "issues": [],
+      "announcementId": "1219553338",
+      "publishedDate": "2024-04-10",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-04-10/1219553338.PDF",
+      "sourceSha256": "c3d39726f6968b60687b6695788be127b99877ced107a46173c1048d25527ee3",
+      "localPdf": "raw/sh-st/listing-pdf/1219553338.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688530",
+      "date": "2024-05-09",
+      "name": "欧莱新材",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：欧莱新材 ",
+        "listingDate": [
+          "材料股份有限公司(以下简称“欧莱新材”、“发行人”、“本公司”或“公司”)发行的人民币普通股股票将于2024年5月9日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文在上海证券交易所网站(h"
+        ],
+        "securityCode": "股票代码：688530"
+      },
+      "issues": [],
+      "announcementId": "1220000053",
+      "publishedDate": "2024-05-08",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-05-08/1220000053.PDF",
+      "sourceSha256": "bf8b841e68f283f3f1752cd473d30be494f5e186b078e1c4d082b0ae82df44ed",
+      "localPdf": "raw/sh-st/listing-pdf/1220000053.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603381",
+      "date": "2024-06-26",
+      "name": "永臻股份",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：永臻股份 ",
+        "listingDate": [
+          "遗漏。经上海证券交易所审核同意,永臻科技股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2024年6月26日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603381"
+      },
+      "issues": [],
+      "announcementId": "1220444162",
+      "publishedDate": "2024-06-25",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-06-25/1220444162.PDF",
+      "sourceSha256": "4c1107c6d69c4dcc0aed464e29ffc108358230942e6c65a3e2ed8bdf2a84c303",
+      "localPdf": "raw/sh-st/listing-pdf/1220444162.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688692",
+      "date": "2024-06-12",
+      "name": "达梦数据",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：达梦数据 ",
+        "listingDate": [
+          ",武汉达梦数据库股份有限公司(以下简称“达梦数据”、“发行人”或“公司”)发行的人民币普通股股票将于2024年6月12日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站"
+        ],
+        "securityCode": "股票代码：688692"
+      },
+      "issues": [],
+      "announcementId": "1220318124",
+      "publishedDate": "2024-06-11",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-06-11/1220318124.PDF",
+      "sourceSha256": "e3115724740ae82166c7a1243875d9dc1ace20e145fa8cfeb1cef0a9302eea10",
+      "localPdf": "raw/sh-st/listing-pdf/1220318124.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603285",
+      "date": "2024-07-05",
+      "name": "键邦股份",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：键邦股份 ",
+        "listingDate": [
+          "易所审核同意,山东键邦新材料股份有限公司(以下简称“键邦股份”或“公司”)发行的人民币普通股股票将于2024年7月5日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603285"
+      },
+      "issues": [],
+      "announcementId": "1220527501",
+      "publishedDate": "2024-07-04",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-07-04/1220527501.PDF",
+      "sourceSha256": "0d67c8dfa43b4c31ac48fb4cab27c912d2bb1349ea37c3b875355fa4e9c8ed7a",
+      "localPdf": "raw/sh-st/listing-pdf/1220527501.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603350",
+      "date": "2024-07-03",
+      "name": "安乃达",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：安乃达 ",
+        "listingDate": [
+          "达驱动技术(上海)股份有限公司(以下简称“安乃达”、“发行人”或“公司”)发行的人民币普通股股票将于2024年7月3日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603350"
+      },
+      "issues": [],
+      "announcementId": "1220512926",
+      "publishedDate": "2024-07-02",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-07-02/1220512926.PDF",
+      "sourceSha256": "756367fbf03732d626cb604362316099d36e5c743e6b6b384dafca52397b5870",
+      "localPdf": "raw/sh-st/listing-pdf/1220512926.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603391",
+      "date": "2024-07-31",
+      "name": "力聚热能",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：力聚热能 ",
+        "listingDate": [
+          "江力聚热能装备股份有限公司(以下简称“力聚热能”、“本公司”或“发行人”)发行的人民币普通股股票将于2024年7月31日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票并在主板上市招股说明书全文披露于上海证券交"
+        ],
+        "securityCode": "股票代码：603391"
+      },
+      "issues": [],
+      "announcementId": "1220746614",
+      "publishedDate": "2024-07-30",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-07-30/1220746614.PDF",
+      "sourceSha256": "e87fb15f69ac770c753181c210ef2f2664f87236722b469f104acb606733f591",
+      "localPdf": "raw/sh-st/listing-pdf/1220746614.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603207",
+      "date": "2024-08-26",
+      "name": "小方制药",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：小方制药",
+        "listingDate": [
+          "遗漏。经上海证券交易所审核同意,上海小方股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2024年8月26日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603207"
+      },
+      "issues": [],
+      "announcementId": "1220953311",
+      "publishedDate": "2024-08-23",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-08-23/1220953311.PDF",
+      "sourceSha256": "d66db063aadb26eeeb0e8106956b5f5aba049f318f75c5b13072cd37791a46ec",
+      "localPdf": "raw/sh-st/listing-pdf/1220953311.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603310",
+      "date": "2024-08-14",
+      "name": "巍华新材",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：巍华新材 ",
+        "listingDate": [
+          "浙江巍华新材料股份有限公司(以下简称“巍华新材”、“本公司”或“发行人”)发行的人民币普通股股票将于2024年8月14日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票并在主板上市的招股说明书全文披露于上海证券"
+        ],
+        "securityCode": "股票代码：603310"
+      },
+      "issues": [],
+      "announcementId": "1220850996",
+      "publishedDate": "2024-08-13",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-08-13/1220850996.PDF",
+      "sourceSha256": "2ee1ced5fc8e17611ff33adb36900d194731e6b20d09bc5f7a40d1dde15fd7f1",
+      "localPdf": "raw/sh-st/listing-pdf/1220850996.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688721",
+      "date": "2024-08-06",
+      "name": "龙图光罩",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：龙图光罩",
+        "listingDate": [
+          "经上海证券交易所审核同意,深圳市龙图光罩股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2024年8月6日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文在上海证券交易所网站(h"
+        ],
+        "securityCode": "股票代码：688721"
+      },
+      "issues": [],
+      "announcementId": "1220791449",
+      "publishedDate": "2024-08-05",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-08-05/1220791449.PDF",
+      "sourceSha256": "3ad511f51a495b0035f2c7676c9dd0a65271ed0ece2864ea775f69c7794c965c",
+      "localPdf": "raw/sh-st/listing-pdf/1220791449.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603091",
+      "date": "2024-09-20",
+      "name": "众鑫股份",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：众鑫股份 ",
+        "listingDate": [
+          "鑫环保科技集团股份有限公司(以下简称“众鑫股份”、“本公司”或“发行人”)发行的人民币普通股股票将于2024年9月20日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票并在主板上市招股说明书全文披露于上海证券交"
+        ],
+        "securityCode": "股票代码：603091"
+      },
+      "issues": [],
+      "announcementId": "1221235287",
+      "publishedDate": "2024-09-19",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-09-19/1221235287.PDF",
+      "sourceSha256": "181c2827bb7471fbae1cb167467daa93dd8dced97b1f68516641fbb6cd99b4b7",
+      "localPdf": "raw/sh-st/listing-pdf/1221235287.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688615",
+      "date": "2024-09-26",
+      "name": "合合信息",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：合合信息 ",
+        "listingDate": [
+          ",上海合合信息科技股份有限公司(以下简称“本公司”、“公司”或“发行人”)发行的人民币普通股股票将于2024年9月26日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文在上海证券交易所网站(h"
+        ],
+        "securityCode": "股票代码：688615"
+      },
+      "issues": [],
+      "announcementId": "1221283416",
+      "publishedDate": "2024-09-25",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-09-25/1221283416.PDF",
+      "sourceSha256": "9d636cf75dbac32907f486c2697f935316129884db8be9d40d6bcf553d44a74c",
+      "localPdf": "raw/sh-st/listing-pdf/1221283416.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688710",
+      "date": "2024-09-03",
+      "name": "益诺思",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：益诺思 ",
+        "listingDate": [
+          "海证券交易所审核同意,上海益诺思生物技术股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2024年9月3日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文在上海证券交易所网站(h"
+        ],
+        "securityCode": "股票代码：688710"
+      },
+      "issues": [],
+      "announcementId": "1221106735",
+      "publishedDate": "2024-09-02",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-09-02/1221106735.PDF",
+      "sourceSha256": "8ab4302cf9f06c9a77b4ce4b5cd06e108714f61a55892fbb9741937b65a950d8",
+      "localPdf": "raw/sh-st/listing-pdf/1221106735.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688726",
+      "date": "2024-10-29",
+      "name": "拉普拉斯",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：拉普拉斯 ",
+        "listingDate": [
+          "拉斯新能源科技股份有限公司(以下简称“本公司”、“拉普拉斯”或“发行人”)发行的人民币普通股股票将于2024年10月29日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(htt"
+        ],
+        "securityCode": "股票代码：688726"
+      },
+      "issues": [],
+      "announcementId": "1221531278",
+      "publishedDate": "2024-10-28",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-10-28/1221531278.PDF",
+      "sourceSha256": "d4ee880422a594900ad3ed902c664a344710577742d0941de00b94ad923111e5",
+      "localPdf": "raw/sh-st/listing-pdf/1221531278.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603205",
+      "date": "2024-11-07",
+      "name": "健尔康",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：健尔康",
+        "listingDate": [
+          "交易所审核同意,健尔康医疗科技股份有限公司(以下简称“健尔康”或“公司”)发行的人民币普通股股票将于2024年11月7日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603205"
+      },
+      "issues": [],
+      "announcementId": "1221637799",
+      "publishedDate": "2024-11-06",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-11-06/1221637799.PDF",
+      "sourceSha256": "135eeaeb15d0252eea65407cd47acde2d424fc8c6759b0c616905d737cd0a4c2",
+      "localPdf": "raw/sh-st/listing-pdf/1221637799.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603395",
+      "date": "2024-11-26",
+      "name": "红四方",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：红四方 ",
+        "listingDate": [
+          "所审核同意,中盐安徽红四方肥业股份有限公司(以下简称“红四方”或“公司”)发行的人民币普通股股票将于2024年11月26日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603395"
+      },
+      "issues": [],
+      "announcementId": "1221831324",
+      "publishedDate": "2024-11-25",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-11-25/1221831324.PDF",
+      "sourceSha256": "4b168418682e1560739f113b52b1f64b82a74726dc941cb198ae841f8fe25173",
+      "localPdf": "raw/sh-st/listing-pdf/1221831324.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688449",
+      "date": "2024-11-29",
+      "name": "联芸科技",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：联芸科技 ",
+        "listingDate": [
+          "联芸科技(杭州)股份有限公司(以下简称“联芸科技”、“发行人”或“公司”)发行的人民币普通股股票将于2024年11月29日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(htt"
+        ],
+        "securityCode": "股票代码：688449"
+      },
+      "issues": [],
+      "announcementId": "1221866480",
+      "publishedDate": "2024-11-28",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-11-28/1221866480.PDF",
+      "sourceSha256": "97262b9889ccf2e3ded41e553e8f1449b3744587216dde9b29a2dcd7b6de1a21",
+      "localPdf": "raw/sh-st/listing-pdf/1221866480.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688750",
+      "date": "2024-11-20",
+      "name": "金天钛业",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：金天钛业 ",
+        "listingDate": [
+          "科技股份有限公司(以下简称“金天钛业”、“公司”、“本公司”或“发行人”)发行的人民币普通股股票将于2024年11月20日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(htt"
+        ],
+        "securityCode": "股票代码：688750"
+      },
+      "issues": [],
+      "announcementId": "1221768121",
+      "publishedDate": "2024-11-19",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-11-19/1221768121.PDF",
+      "sourceSha256": "1c96d7cf7f4bbb168e9a564c5e0e2498df54b765f5d977417872db1c2ebb84e5",
+      "localPdf": "raw/sh-st/listing-pdf/1221768121.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603194",
+      "date": "2024-12-24",
+      "name": "中力股份",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：中力股份 ",
+        "listingDate": [
+          "交易所审核同意,浙江中力机械股份有限公司(以下简称“中力股份”或“公司”)发行的人民币普通股股票将于2024年12月24日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603194"
+      },
+      "issues": [],
+      "announcementId": "1222102843",
+      "publishedDate": "2024-12-23",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-12-23/1222102843.PDF",
+      "sourceSha256": "b85d47fcd1fbea261f68e41e7d32d718ae4953b537596f038c346e6dbb3ec00d",
+      "localPdf": "raw/sh-st/listing-pdf/1222102843.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688605",
+      "date": "2024-12-12",
+      "name": "先锋精科",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：先锋精科 ",
+        "listingDate": [
+          "江苏先锋精密科技股份有限公司(以下简称“本公司”“先锋精科”或“发行人”)发行的人民币普通股股票将于2024年12月12日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(htt"
+        ],
+        "securityCode": "股票代码：688605"
+      },
+      "issues": [],
+      "announcementId": "1221982787",
+      "publishedDate": "2024-12-11",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-12-11/1221982787.PDF",
+      "sourceSha256": "46c0002c835cd90c57f38bae96c8852491d8b5ded73d58d716040b84e5ec0514",
+      "localPdf": "raw/sh-st/listing-pdf/1221982787.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688708",
+      "date": "2024-12-05",
+      "name": "佳驰科技",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：佳驰科技 ",
+        "listingDate": [
+          "科技股份有限公司(以下简称“佳驰科技”、“公司”、“本公司”或“发行人”)发行的人民币普通股股票将于2024年12月5日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(htt"
+        ],
+        "securityCode": "股票代码：688708"
+      },
+      "issues": [],
+      "announcementId": "1221919752",
+      "publishedDate": "2024-12-04",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-12-04/1221919752.PDF",
+      "sourceSha256": "9dcbdb3e75a3c2c1cf94735ae8691c9e987767d48db0168fe506414fa405f496",
+      "localPdf": "raw/sh-st/listing-pdf/1221919752.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603072",
+      "date": "2025-01-03",
+      "name": "天和磁材",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：天和磁材",
+        "listingDate": [
+          "审核同意,包头天和磁材科技股份有限公司(以下简称“天和磁材”或“本公司”)发行的人民币普通股股票将于2025年1月3日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603072"
+      },
+      "issues": [],
+      "announcementId": "1222201420",
+      "publishedDate": "2025-01-02",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-01-02/1222201420.PDF",
+      "sourceSha256": "07236a372c97145e622fe430aa63f2e29f73c5276281441771e491c0f5093cc0",
+      "localPdf": "raw/sh-st/listing-pdf/1222201420.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688411",
+      "date": "2025-01-27",
+      "name": "海博思创",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：海博思创  ",
+        "listingDate": [
+          "北京海博思创科技股份有限公司(以下简称“海博思创”、“发行人”或“公司”)发行的人民币普通股股票将于2025年1月27日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(htt"
+        ],
+        "securityCode": "股票代码：688411"
+      },
+      "issues": [],
+      "announcementId": "1222419232",
+      "publishedDate": "2025-01-24",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-01-24/1222419232.PDF",
+      "sourceSha256": "0b6a7f88704b5e1601755297187ff5bf4301faaf01e5f969e2bde93a0e415bd3",
+      "localPdf": "raw/sh-st/listing-pdf/1222419232.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688545",
+      "date": "2025-01-22",
+      "name": "兴福电子",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：兴福电子 ",
+        "listingDate": [
+          ",湖北兴福电子材料股份有限公司(以下简称“公司”、“本公司”或“发行人”)发行的人民币普通股股票将于2025年1月22日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文在上海证券交易所网站(h"
+        ],
+        "securityCode": "股票代码：688545"
+      },
+      "issues": [],
+      "announcementId": "1222380335",
+      "publishedDate": "2025-01-21",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-01-21/1222380335.PDF",
+      "sourceSha256": "45c2790a218ac35cb9a38240050f78db083c874c02e775077b4a9b7f1f68c19d",
+      "localPdf": "raw/sh-st/listing-pdf/1222380335.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688583",
+      "date": "2025-01-15",
+      "name": "思看科技",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：思看科技 ",
+        "listingDate": [
+          "思看科技(杭州)股份有限公司(以下简称“思看科技”、“发行人”或“公司”)发行的人民币普通股股票将于2025年1月15日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(htt"
+        ],
+        "securityCode": "股票代码：688583"
+      },
+      "issues": [],
+      "announcementId": "1222322091",
+      "publishedDate": "2025-01-14",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-01-14/1222322091.PDF",
+      "sourceSha256": "4eb056c6c171bdcf7628742daedecf2262d2bef052a781406c37fa8b8c9211af",
+      "localPdf": "raw/sh-st/listing-pdf/1222322091.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688758",
+      "date": "2025-01-10",
+      "name": "赛分科技",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：赛分科技 ",
+        "listingDate": [
+          "科技股份有限公司(以下简称“赛分科技”、“公司”、“本公司”或“发行人”)发行的人民币普通股股票将于2025年1月10日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(htt"
+        ],
+        "securityCode": "股票代码：688758"
+      },
+      "issues": [],
+      "announcementId": "1222272046",
+      "publishedDate": "2025-01-09",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-01-09/1222272046.PDF",
+      "sourceSha256": "85084ab05171a263ce7040d2c4e7c1d062898d6e550ca963a706462bf64a0a4a",
+      "localPdf": "raw/sh-st/listing-pdf/1222272046.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603124",
+      "date": "2025-03-20",
+      "name": "江南新材",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：江南新材 ",
+        "listingDate": [
+          "西江南新材料科技股份有限公司(以下简称“江南新材”、“发行人”或“公司”)发行的人民币普通股股票将于2025年3月20日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(http"
+        ],
+        "securityCode": "股票代码：603124"
+      },
+      "issues": [],
+      "announcementId": "1222834725",
+      "publishedDate": "2025-03-19",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-03-19/1222834725.PDF",
+      "sourceSha256": "f3bb17cba0e10c826460511b308714f954d9fb2518867c4254857107b2290b24",
+      "localPdf": "raw/sh-st/listing-pdf/1222834725.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603271",
+      "date": "2025-03-11",
+      "name": "永杰新材",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：永杰新材 ",
+        "listingDate": [
+          "漏。经上海证券交易所审核同意,永杰新材料股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2025年3月11日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603271"
+      },
+      "issues": [],
+      "announcementId": "1222753430",
+      "publishedDate": "2025-03-10",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-03-10/1222753430.PDF",
+      "sourceSha256": "8287e21fc784c8fd917fa77c05fdd913a3dec7a61a9246c1aff432ae381039c9",
+      "localPdf": "raw/sh-st/listing-pdf/1222753430.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603409",
+      "date": "2025-03-04",
+      "name": "汇通控股",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：汇通控股 ",
+        "listingDate": [
+          "易所审核同意,合肥汇通控股股份有限公司(以下简称“汇通控股”或“本公司”)发行的人民币普通股股票将于2025年3月4日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603409"
+      },
+      "issues": [],
+      "announcementId": "1222683512",
+      "publishedDate": "2025-03-03",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-03-03/1222683512.PDF",
+      "sourceSha256": "41023f762458964eef8b270cc3fa44874f035b4bdfc01eb75a068aab2feedcbb",
+      "localPdf": "raw/sh-st/listing-pdf/1222683512.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688757",
+      "date": "2025-03-25",
+      "name": "胜科纳米",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：胜科纳米 ",
+        "listingDate": [
+          "胜科纳米(苏州)股份有限公司(以下简称“本公司”“胜科纳米”或“发行人”)发行的人民币普通股股票将于2025年3月25日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(htt"
+        ],
+        "securityCode": "股票代码：688757"
+      },
+      "issues": [],
+      "announcementId": "1222873319",
+      "publishedDate": "2025-03-24",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-03-24/1222873319.PDF",
+      "sourceSha256": "875d59602c902a2ca572af223da34421e64606227e7a839d710721376c253336",
+      "localPdf": "raw/sh-st/listing-pdf/1222873319.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603120",
+      "date": "2025-04-16",
+      "name": "肯特催化",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：肯特催化 ",
+        "listingDate": [
+          "。经上海证券交易所审核同意,肯特催化材料股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2025年4月16日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603120"
+      },
+      "issues": [],
+      "announcementId": "1223094995",
+      "publishedDate": "2025-04-15",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-04-15/1223094995.PDF",
+      "sourceSha256": "611bf2d3c6dbd2bc40a55811d1b9d9b1b0c3c8695f47f365b9a6037f36dbedf6",
+      "localPdf": "raw/sh-st/listing-pdf/1223094995.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603202",
+      "date": "2025-04-24",
+      "name": "天有为",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：天有为 ",
+        "listingDate": [
+          "易所审核同意,黑龙江天有为电子股份有限公司(以下简称“天有为”或“公司”)发行的人民币普通股股票将于2025年4月24日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603202"
+      },
+      "issues": [],
+      "announcementId": "1223216000",
+      "publishedDate": "2025-04-23",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-04-23/1223216000.PDF",
+      "sourceSha256": "d1eadb73af4d3d399023535bf26895b9a5260645964ce186c16bfcad7d34e891",
+      "localPdf": "raw/sh-st/listing-pdf/1223216000.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603210",
+      "date": "2025-04-09",
+      "name": "泰鸿万立",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：泰鸿万立 ",
+        "listingDate": [
+          "所审核同意,浙江泰鸿万立科技股份有限公司(以下简称“泰鸿万立”或“公司”)发行的人民币普通股股票将于2025年4月9日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603210"
+      },
+      "issues": [],
+      "announcementId": "1223021278",
+      "publishedDate": "2025-04-08",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-04-08/1223021278.PDF",
+      "sourceSha256": "c3a552963d39ed93978b83fc76633a9541d9a5eaa0fc1e12b07719c7e793ed1c",
+      "localPdf": "raw/sh-st/listing-pdf/1223021278.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603257",
+      "date": "2025-04-08",
+      "name": "中国瑞林",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：中国瑞林 ",
+        "listingDate": [
+          "中国瑞林工程技术股份有限公司(以下简称“中国瑞林”、“发行人”或“公司”)发行的人民币普通股股票将于2025年4月8日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(www."
+        ],
+        "securityCode": "股票代码：603257"
+      },
+      "issues": [],
+      "announcementId": "1223013294",
+      "publishedDate": "2025-04-07",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-04-07/1223013294.PDF",
+      "sourceSha256": "969341235178b3e019e9a309dc00d44fd605f05c8c7814f4d62eabd7b4714e64",
+      "localPdf": "raw/sh-st/listing-pdf/1223013294.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603014",
+      "date": "2025-05-19",
+      "name": "威高血净",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：威高血净 ",
+        "listingDate": [
+          ",山东威高血液净化制品股份有限公司(以下简称“威高血净”、“发行人”或“公司”)人民币普通股股票将于2025年5月19日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603014"
+      },
+      "issues": [],
+      "announcementId": "1223557374",
+      "publishedDate": "2025-05-16",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-05-16/1223557374.PDF",
+      "sourceSha256": "51abffa69b59fd3e6bfd01524ea349c5b5b1a59d0e7fdd92a5740b8257156a43",
+      "localPdf": "raw/sh-st/listing-pdf/1223557374.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688755",
+      "date": "2025-05-16",
+      "name": "汉邦科技",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：汉邦科技 ",
+        "listingDate": [
+          "科技股份有限公司(以下简称“汉邦科技”、“公司”、“本公司”或“发行人”)发行的人民币普通股股票将于2025年5月16日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(htt"
+        ],
+        "securityCode": "股票代码：688755"
+      },
+      "issues": [],
+      "announcementId": "1223544873",
+      "publishedDate": "2025-05-15",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-05-15/1223544873.PDF",
+      "sourceSha256": "ad8256cadf02bd8a2739060f2fc7615ee4fb0337d980bde313c10a6c874c2c28",
+      "localPdf": "raw/sh-st/listing-pdf/1223544873.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603049",
+      "date": "2025-06-05",
+      "name": "中策橡胶",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：中策橡胶 ",
+        "listingDate": [
+          ",中策橡胶集团股份有限公司(以下简称“中策橡胶”、“本公司”或“发行人”)发行的人民币普通股股票将于2025年6月5日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票并在主板上市的招股说明书全文披露于上海证券"
+        ],
+        "securityCode": "股票代码：603049"
+      },
+      "issues": [],
+      "announcementId": "1223750040",
+      "publishedDate": "2025-06-04",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-06-04/1223750040.PDF",
+      "sourceSha256": "c5cf2af7897eb6aaf168569cbe2b17b8984e158067a7c67209877e15d6706512",
+      "localPdf": "raw/sh-st/listing-pdf/1223750040.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603382",
+      "date": "2025-06-12",
+      "name": "海阳科技",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：海阳科技 ",
+        "listingDate": [
+          "遗漏。经上海证券交易所审核同意,海阳科技股份有限公司(以下简称“本公司”)发行的人民币普通股股票将于2025年6月12日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603382"
+      },
+      "issues": [],
+      "announcementId": "1223836554",
+      "publishedDate": "2025-06-11",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-06-11/1223836554.PDF",
+      "sourceSha256": "764b0affadf43d48d32cf79e33ccf38d18b6dec365e4e9775bf34fbb5a633b9b",
+      "localPdf": "raw/sh-st/listing-pdf/1223836554.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603400",
+      "date": "2025-06-20",
+      "name": "华之杰",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：华之杰 ",
+        "listingDate": [
+          ",苏州华之杰电讯股份有限公司(以下简称“华之杰”、“本公司”或“发行人”)发行的人民币普通股股票将于2025年6月20日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票并在主板上市的招股说明书全文披露于上海证券"
+        ],
+        "securityCode": "股票代码：603400"
+      },
+      "issues": [],
+      "announcementId": "1223911377",
+      "publishedDate": "2025-06-19",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-06-19/1223911377.PDF",
+      "sourceSha256": "5df193f9c6279f6fe8e0ac151f58090ed75a2ef35388d64a6fe3331928cc5a43",
+      "localPdf": "raw/sh-st/listing-pdf/1223911377.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688775",
+      "date": "2025-06-11",
+      "name": "影石创新",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：影石创新 ",
+        "listingDate": [
+          "科技股份有限公司(以下简称“影石创新”、“公司”、“本公司”或“发行人”)发行的人民币普通股股票将于2025年6月11日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(htt"
+        ],
+        "securityCode": "股票代码：688775"
+      },
+      "issues": [],
+      "announcementId": "1223826573",
+      "publishedDate": "2025-06-10",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-06-10/1223826573.PDF",
+      "sourceSha256": "29929236540c3534bae9c4b0f1712da2ef2b374b4300b0ab93f6ea7624cf9059",
+      "localPdf": "raw/sh-st/listing-pdf/1223826573.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "600930",
+      "date": "2025-07-16",
+      "name": "华电新能",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：华电新能 ",
+        "listingDate": [
+          "华电新能源集团股份有限公司(以下简称“本公司”、“华电新能”或“发行人”)发行的人民币普通股股票将于2025年7月16日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(http"
+        ],
+        "securityCode": "股票代码：600930"
+      },
+      "issues": [],
+      "announcementId": "1224165148",
+      "publishedDate": "2025-07-15",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-07-15/1224165148.PDF",
+      "sourceSha256": "7d494f91ae165a75c9645ac4739dc7437d691310c999130a58b4ae991a7eb93c",
+      "localPdf": "raw/sh-st/listing-pdf/1224165148.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603262",
+      "date": "2025-07-23",
+      "name": "技源集团",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：技源集团 ",
+        "listingDate": [
+          "证券交易所审核同意,技源集团股份有限公司(以下简称“技源集团”或“公司”)发行的人民币普通股股票将于2025年7月23日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603262"
+      },
+      "issues": [],
+      "announcementId": "1224237462",
+      "publishedDate": "2025-07-22",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-07-22/1224237462.PDF",
+      "sourceSha256": "37dfac77f235563d229d6784440392925437425e2d13ee8f5e249fd740aec19b",
+      "localPdf": "raw/sh-st/listing-pdf/1224237462.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688729",
+      "date": "2025-07-08",
+      "name": "屹唐股份",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：屹唐股份 ",
+        "listingDate": [
+          "北京屹唐半导体科技股份有限公司(以下简称“屹唐股份”“发行人”或“公司”)发行的人民币普通股股票将于2025年7月8日在上交所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上交所网站(http://"
+        ],
+        "securityCode": "股票代码：688729"
+      },
+      "issues": [],
+      "announcementId": "1224086047",
+      "publishedDate": "2025-07-07",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-07-07/1224086047.PDF",
+      "sourceSha256": "0532a9176d56a56f5ec2db0b30b04030e8b14cd92afd80663dadff754cee20ee",
+      "localPdf": "raw/sh-st/listing-pdf/1224086047.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603406",
+      "date": "2025-08-08",
+      "name": "天富龙",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：天富龙 ",
+        "listingDate": [
+          ",扬州天富龙集团股份有限公司(以下简称“天富龙”、“本公司”或“发行人”)发行的人民币普通股股票将于2025年8月8日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票并在主板上市的招股说明书全文披露于上海证券"
+        ],
+        "securityCode": "股票代码：603406"
+      },
+      "issues": [],
+      "announcementId": "1224414785",
+      "publishedDate": "2025-08-07",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-08-07/1224414785.PDF",
+      "sourceSha256": "57de01f56156d4da904b32c69ba147fee0db0965ef89bb1d5a154d9eba555487",
+      "localPdf": "raw/sh-st/listing-pdf/1224414785.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603370",
+      "date": "2025-09-05",
+      "name": "华新精科",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：华新精科 ",
+        "listingDate": [
+          "同意,江阴华新精密科技股份有限公司(以下简称“华新精科”、“发行人”或“公司”)人民币普通股股票将于2025年9月5日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603370"
+      },
+      "issues": [],
+      "announcementId": "1224636678",
+      "publishedDate": "2025-09-04",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-09-04/1224636678.PDF",
+      "sourceSha256": "1ddf7a0dbb5f2e17758bf0e9fb8f55ca426589be88de860ce59e2e9cb1c83083",
+      "localPdf": "raw/sh-st/listing-pdf/1224636678.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603418",
+      "date": "2025-09-23",
+      "name": "友升股份",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：友升股份 ",
+        "listingDate": [
+          ")审核同意,上海友升铝业股份有限公司(以下简称“友升股份”“发行人”或“公司”)人民币普通股股票将于2025年9月23日在上交所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上交所网站(http://w"
+        ],
+        "securityCode": "股票代码：603418"
+      },
+      "issues": [],
+      "announcementId": "1224672922",
+      "publishedDate": "2025-09-22",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-09-22/1224672922.PDF",
+      "sourceSha256": "ae2ed5cec893ecf5d03164bed7ef62e60f6ba0b2bdfce40f387d73a0816a9096",
+      "localPdf": "raw/sh-st/listing-pdf/1224672922.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "601026",
+      "date": "2025-10-17",
+      "name": "道生天合",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：道生天合 ",
+        "listingDate": [
+          "材料科技(上海)股份有限公司(以下简称“道生天合”、“发行人”或“公司”)发行的人民币普通股股票将于2025年10月17日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票并在主板上市的招股说明书全文披露于上海证券"
+        ],
+        "securityCode": "股票代码：601026"
+      },
+      "issues": [],
+      "announcementId": "1224715124",
+      "publishedDate": "2025-10-16",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-10-16/1224715124.PDF",
+      "sourceSha256": "cfe0d40cce99e95d36840c7dce3d4ac8d767a835b684802686fc0dcea167528c",
+      "localPdf": "raw/sh-st/listing-pdf/1224715124.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603175",
+      "date": "2025-10-24",
+      "name": "超颖电子",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：超颖电子 ",
+        "listingDate": [
+          "电路股份有限公司(以下简称“本公司”、“发行人”、“公司”、“超颖电子”)发行的人民币普通股股票将于2025年10月24日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603175"
+      },
+      "issues": [],
+      "announcementId": "1224726271",
+      "publishedDate": "2025-10-23",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-10-23/1224726271.PDF",
+      "sourceSha256": "72e7323caab2a62481b0b7f3d33e96f2b9c9a3b241ddf30302dbf66369b9d59d",
+      "localPdf": "raw/sh-st/listing-pdf/1224726271.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688759",
+      "date": "2025-10-28",
+      "name": "必贝特",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：必贝特 ",
+        "listingDate": [
+          "特医药股份有限公司(以下简称“必贝特”、“公司”、“本公司”或“发行人”)发行的人民币普通股股票将于2025年10月28日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(htt"
+        ],
+        "securityCode": "股票代码：688759"
+      },
+      "issues": [],
+      "announcementId": "1224737968",
+      "publishedDate": "2025-10-27",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-10-27/1224737968.PDF",
+      "sourceSha256": "3d7f5e0caa8b78991dd44abd8df5b2dab34726453382d5aca8776c3ba9e4231b",
+      "localPdf": "raw/sh-st/listing-pdf/1224737968.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688765",
+      "date": "2025-10-28",
+      "name": "禾元生物",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：禾元生物 ",
+        "listingDate": [
+          ",武汉禾元生物科技股份有限公司(以下简称“禾元生物”“发行人”或“公司”)发行的人民币普通股股票将于2025年10月28日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文在上交所网站(http:"
+        ],
+        "securityCode": "股票代码：688765"
+      },
+      "issues": [],
+      "announcementId": "1224729503",
+      "publishedDate": "2025-10-24",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-10-24/1224729503.PDF",
+      "sourceSha256": "def76f5b3c76210ed5c13dcfbc8713e38e07181e5aa5581105457fe97e779070",
+      "localPdf": "raw/sh-st/listing-pdf/1224729503.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688783",
+      "date": "2025-10-28",
+      "name": "西安奕材",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：西安奕材 ",
+        "listingDate": [
+          "材料科技股份有限公司(以下简称“西安奕材”“公司”“本公司”或“发行人”)发行的人民币普通股股票将于2025年10月28日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(htt"
+        ],
+        "securityCode": "股票代码：688783"
+      },
+      "issues": [],
+      "announcementId": "1224729989",
+      "publishedDate": "2025-10-24",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-10-24/1224729989.PDF",
+      "sourceSha256": "baae59e77ecc078830888963f3200185efd2beb81dd84c15cacfbbbb1c022d6f",
+      "localPdf": "raw/sh-st/listing-pdf/1224729989.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603092",
+      "date": "2025-11-07",
+      "name": "德力佳",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：德力佳 ",
+        "listingDate": [
+          ",德力佳传动科技(江苏)股份有限公司(以下简称“德力佳”、“发行人”或“公司”)人民币普通股股票将于2025年11月7日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603092"
+      },
+      "issues": [],
+      "announcementId": "1224789385",
+      "publishedDate": "2025-11-06",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-11-06/1224789385.PDF",
+      "sourceSha256": "19d7967d6309613f9a117d7b3c6f69643a24fad30cdf89a2382364016a62de6a",
+      "localPdf": "raw/sh-st/listing-pdf/1224789385.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603334",
+      "date": "2025-11-05",
+      "name": "丰倍生物",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：丰倍生物 ",
+        "listingDate": [
+          "核同意,苏州丰倍生物科技股份有限公司(以下简称“丰倍生物”“发行人”或“公司”)人民币普通股股票将于2025年11月5日在上交所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上交所网站(http://w"
+        ],
+        "securityCode": "股票代码：603334"
+      },
+      "issues": [],
+      "announcementId": "1224784773",
+      "publishedDate": "2025-11-04",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-11-04/1224784773.PDF",
+      "sourceSha256": "1e5c405f8390ff2dd9eeac9cc79a99e4c71c68bc81996449d87a7fcd97f42c95",
+      "localPdf": "raw/sh-st/listing-pdf/1224784773.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603376",
+      "date": "2025-11-06",
+      "name": "大明电子",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：大明电子 ",
+        "listingDate": [
+          "证券交易所审核同意,大明电子股份有限公司(以下简称“大明电子”或“公司”)发行的人民币普通股股票将于2025年11月6日在上海证券交易所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上海证券交易所网站("
+        ],
+        "securityCode": "股票代码：603376"
+      },
+      "issues": [],
+      "announcementId": "1224787137",
+      "publishedDate": "2025-11-05",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-11-05/1224787137.PDF",
+      "sourceSha256": "78cfc7698213a4473b2ba691466f31242ce91830917b2a788672fa31ba2f2c64",
+      "localPdf": "raw/sh-st/listing-pdf/1224787137.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688727",
+      "date": "2025-11-18",
+      "name": "恒坤新材",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：恒坤新材 ",
+        "listingDate": [
+          "门恒坤新材料科技股份有限公司(以下简称“恒坤新材”、“发行人”或“公司”)发行的人民币普通股股票将于2025年11月18日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文在上交所网站(http:"
+        ],
+        "securityCode": "股票代码：688727"
+      },
+      "issues": [],
+      "announcementId": "1224808432",
+      "publishedDate": "2025-11-17",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-11-17/1224808432.PDF",
+      "sourceSha256": "bbb1bccdc14bbdcefb8c889bab385011b7ddb6bba2c9190f4c8c12c5ed882080",
+      "localPdf": "raw/sh-st/listing-pdf/1224808432.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688790",
+      "date": "2025-12-16",
+      "name": "昂瑞微",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：昂瑞微",
+        "listingDate": [
+          "微电子技术股份有限公司(以下简称“昂瑞微”“公司”“本公司”或“发行人”)发行的人民币普通股股票将于2025年12月16日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(htt"
+        ],
+        "securityCode": "股票代码：688790"
+      },
+      "issues": [],
+      "announcementId": "1224876562",
+      "publishedDate": "2025-12-15",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-12-15/1224876562.PDF",
+      "sourceSha256": "43899ca21ef407265ff620f65d6eb2f171b639c770571d7885709c6fcb99f42e",
+      "localPdf": "raw/sh-st/listing-pdf/1224876562.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688795",
+      "date": "2025-12-05",
+      "name": "摩尔线程",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：摩尔线程 ",
+        "listingDate": [
+          "(北京)股份有限公司(以下简称“摩尔线程”“公司”“本公司”或“发行人”)发行的人民币普通股股票将于2025年12月5日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(htt"
+        ],
+        "securityCode": "股票代码：688795"
+      },
+      "issues": [],
+      "announcementId": "1224848791",
+      "publishedDate": "2025-12-04",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-12-04/1224848791.PDF",
+      "sourceSha256": "ddbbd170d1556b0c05db042445525ec45c9cf7b7843231fde8c2fc0ba70def3b",
+      "localPdf": "raw/sh-st/listing-pdf/1224848791.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688796",
+      "date": "2025-12-10",
+      "name": "百奥赛图",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：百奥赛图 ",
+        "listingDate": [
+          "北京)医药科技股份有限公司(以下简称“本公司”、“百奥赛图”或“发行人”)发行的人民币普通股股票将于2025年12月10日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(htt"
+        ],
+        "securityCode": "股票代码：688796"
+      },
+      "issues": [],
+      "announcementId": "1224860182",
+      "publishedDate": "2025-12-09",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-12-09/1224860182.PDF",
+      "sourceSha256": "fe65a3a54d48007d8681e7022cd93f5e7d76c3c48e9e7dbae9757277a9856c99",
+      "localPdf": "raw/sh-st/listing-pdf/1224860182.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688802",
+      "date": "2025-12-17",
+      "name": "沐曦股份",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：沐曦股份 ",
+        "listingDate": [
+          "(上海)股份有限公司(以下简称“沐曦股份”“公司”“本公司”或“发行人”)发行的人民币普通股股票将于2025年12月17日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(htt"
+        ],
+        "securityCode": "股票代码：688802"
+      },
+      "issues": [],
+      "announcementId": "1224879174",
+      "publishedDate": "2025-12-16",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-12-16/1224879174.PDF",
+      "sourceSha256": "af1f4456863dc9baf0a99ffcf2f6deb4b653bd8484247a65bbfb303654125537",
+      "localPdf": "raw/sh-st/listing-pdf/1224879174.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "603248",
+      "date": "2025-12-23",
+      "name": "锡华科技",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：锡华科技",
+        "listingDate": [
+          "同意,江苏锡华新能源科技股份有限公司(以下简称“锡华科技”“发行人”或“公司”)人民币普通股股票将于2025年12月23日在上交所主板上市,上市公告书全文和首次公开发行股票的招股说明书全文披露于上交所网站(www.sse."
+        ],
+        "securityCode": "股票代码：603248"
+      },
+      "issues": [],
+      "announcementId": "1224889050",
+      "publishedDate": "2025-12-22",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-12-22/1224889050.PDF",
+      "sourceSha256": "7ce5825f182ab6b220f9b2e93abef60a91d72d0422cb3a3b620ba87bdfff2429",
+      "localPdf": "raw/sh-st/listing-pdf/1224889050.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688805",
+      "date": "2025-12-24",
+      "name": "健信超导",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：健信超导 ",
+        "listingDate": [
+          "科技股份有限公司(以下简称“健信超导”、“公司”、“本公司”或“发行人”)发行的人民币普通股股票将于2025年12月24日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(htt"
+        ],
+        "securityCode": "股票代码：688805"
+      },
+      "issues": [],
+      "announcementId": "1224892083",
+      "publishedDate": "2025-12-23",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-12-23/1224892083.PDF",
+      "sourceSha256": "13617c2b62e9c87213ecbfa81f448a8bb195feb6f9628ef77b792728831c1ecc",
+      "localPdf": "raw/sh-st/listing-pdf/1224892083.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688807",
+      "date": "2025-12-19",
+      "name": "优迅股份",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：优迅股份 ",
+        "listingDate": [
+          "芯片股份有限公司(以下简称“优迅股份”、“公司”、“本公司”或“发行人”)发行的人民币普通股股票将于2025年12月19日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书在上海证券交易所网站(htt"
+        ],
+        "securityCode": "股票代码：688807"
+      },
+      "issues": [],
+      "announcementId": "1224883942",
+      "publishedDate": "2025-12-18",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-12-18/1224883942.PDF",
+      "sourceSha256": "9119e114f935279e459cca082e8b267e9bfcb250d207e300ab75a58ed54f5c2e",
+      "localPdf": "raw/sh-st/listing-pdf/1224883942.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "688809",
+      "date": "2025-12-30",
+      "name": "强一股份",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：强一股份 ",
+        "listingDate": [
+          "一半导体(苏州)股份有限公司(以下简称“强一股份”、“发行人”或“公司”)发行的人民币普通股股票将于2025年12月30日在上海证券交易所科创板上市,上市公告书全文和首次公开发行股票的招股说明书全文在上交所网站(http:"
+        ],
+        "securityCode": "股票代码：688809"
+      },
+      "issues": [],
+      "announcementId": "1224902526",
+      "publishedDate": "2025-12-29",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-12-29/1224902526.PDF",
+      "sourceSha256": "8840d2bca3d30235e2e2bf78901bc0e609443c0729c6adfdbb00276788e2cdbb",
+      "localPdf": "raw/sh-st/listing-pdf/1224902526.pdf",
+      "exchange": "sh"
+    },
+    {
+      "code": "002945",
+      "date": "2019-01-17",
+      "name": "华林证券",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：华林证券 ",
+        "listingDate": [
+          "开发行股票上市公告书保荐机构(主承销商)深圳市福田区福田街道福华一路111号2特别提示本公司股票将于2019年1月17日在深圳证券交易所上市。本公司提醒投资者应充分了解股票市场风险及本公司披露的风险因素,在新股上市初期切",
+          "券交易所上市,股票简称“华林证券”,股票代码“002945”;其中本次发行的27,000万股股票将于2019年1月17日起上市交易。本次发行的招股意向书、招股说明书全文及相关备查文件可以在巨潮资讯网站(www.cninf"
+        ],
+        "securityCode": "股票代码“002945"
+      },
+      "issues": [],
+      "announcementId": "1205773700",
+      "publishedDate": "2019-01-16",
+      "source": "https://static.cninfo.com.cn/finalpage/2019-01-16/1205773700.PDF",
+      "sourceSha256": "899362375ce9ed6902915706fb1b59fa2f9b6ceee69571cf8648020df6557fa3",
+      "localPdf": "raw/sh-st/listing-pdf/1205773700.pdf",
+      "exchange": "sz"
+    },
+    {
+      "code": "002946",
+      "date": "2019-01-25",
+      "name": "新乳业",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：新乳业 ",
+        "listingDate": [
+          "商)(北京市朝阳区建国门外大街1号国贸大厦2座27层及28层)2019年1月2特别提示本公司股票将于2019年1月25日在深圳证券交易所中小板上市。本公司提醒投资者应充分了解股票市场风险及本公司披露的风险因素,在新股上市",
+          "市,股票简称“新乳业”,股票代码“002946”;本次首次公开发行的8,537.1067万股股票将于2019年1月25日起上市交易。本次发行的招股意向书、招股说明书全文及相关备查文件已在巨潮资讯网(www.cninfo."
+        ],
+        "securityCode": "股票代码“002946"
+      },
+      "issues": [],
+      "announcementId": "1205795851",
+      "publishedDate": "2019-01-24",
+      "source": "https://static.cninfo.com.cn/finalpage/2019-01-24/1205795851.PDF",
+      "sourceSha256": "80b7974c20a2f0ac145973681325edf60303682e051e0d1b1a2296d20d267398",
+      "localPdf": "raw/sh-st/listing-pdf/1205795851.pdf",
+      "exchange": "sz"
+    },
+    {
+      "code": "002952",
+      "date": "2019-03-28",
+      "name": "亚世光电",
+      "isST": "0",
+      "proof": {
+        "shortName": "股票简称：亚世光电 ",
+        "listingDate": [
+          "告书2特别提示亚世光电股份有限公司(以下简称“亚世光电”、“发行人”、“本公司”、“公司”)股票将于2019年3月28日在深圳证券交易所上市。本公司提醒投资者应充分了解股票市场风险及本公司披露的风险因素,在新股上市初期切",
+          "深圳证券交易所上市,证券简称“亚世光电”,股票代码002952”。本次公开发行1,826万股股票将于2019年3月28日起上市交易。二、公司股票上市的相关信息(一)上市地点:深圳证券交易所亚世光电上市公告书22(二)上市"
+        ],
+        "securityCode": "股票代码 002952"
+      },
+      "issues": [],
+      "announcementId": "1205941983",
+      "publishedDate": "2019-03-27",
+      "source": "https://static.cninfo.com.cn/finalpage/2019-03-27/1205941983.PDF",
+      "sourceSha256": "a7405aef2b0d31d4b75a2dd317ddd74b5334078177ef65642779df4f563105d7",
+      "localPdf": "raw/sh-st/listing-pdf/1205941983.pdf",
+      "exchange": "sz"
+    },
+    {
+      "code": "300498",
+      "date": "2015-11-02",
+      "name": "温氏股份",
+      "isST": "0",
+      "proof": {
+        "shortName": "证券简称：温氏股份          公告编号",
+        "listingDate": [
+          "有限公司并在创业板上市之上市公告书提示性公告经深圳证券交易所审核同意,本公司发行的人民币普通股股票于2015年11月2日在深圳证券交易所创业板上市,上市公告书全文和《广东温氏食品集团股份有限公司换股吸收合并广东大华农动物"
+        ],
+        "securityCode": "证券代码：300498"
+      },
+      "issues": [],
+      "announcementId": "1201740783",
+      "publishedDate": "2015-10-29",
+      "source": "https://static.cninfo.com.cn/finalpage/2015-10-29/1201740783.PDF",
+      "sourceSha256": "fbfba2e17f1173c73bf0fc6878465262053a10526fac12c509dbe7737951c0a7",
+      "localPdf": "raw/sh-st/listing-pdf/1201740783.pdf",
+      "exchange": "sz"
+    }
+  ],
+  "needsReview": [],
+  "updatedAt": "2026-12-01T10:50:43.525138+00:00",
+  "complete": true,
+  "sourceKind": "issuer_ipo_listing_announcement"
+}

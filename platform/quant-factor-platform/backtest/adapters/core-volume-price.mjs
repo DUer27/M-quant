@@ -15,12 +15,13 @@ function percentileRanks(rows,factor){
   const sorted=rows.map(row=>({code:row.code,value:row.values[factor]})).sort((a,b)=>a.value-b.value||a.code.localeCompare(b.code));
   const ranks=new Map();for(let i=0;i<sorted.length;){let j=i+1;while(j<sorted.length&&sorted[j].value===sorted[i].value)j++;const rank=((i+1+j)/2)/sorted.length;for(let k=i;k<j;k++)ranks.set(sorted[k].code,rank);i=j;}return ranks;
 }
-export function createCorePriceAdapter({config={},dataAccess}={}){
+export function createCorePriceAdapter({config={},dataAccess,strategySpec=FIRST_STRATEGY_SPEC,adapterSpec=CORE_PRICE_ADAPTER,selectCandidates}={}){
   const prepared=prepareBacktestConfig(config),settings=prepared.config;
+  if(settings.strategy.id!==strategySpec.id||settings.strategy.variant!==strategySpec.variant)throw fail('策略配置与执行适配器不一致');
   if(typeof dataAccess?.getFactorsAsOf!=='function')throw fail('必须提供量价因子数据接口');
   let snapshotId=null;
   return {
-    describe:()=>CORE_PRICE_ADAPTER,
+    describe:()=>adapterSpec,
     initialize(context){if(typeof context?.dataSnapshotId!=='string'||!context.dataSnapshotId)throw fail('初始化必须固定本次数据快照');if(snapshotId&&snapshotId!==context.dataSnapshotId)throw fail('已初始化适配器不得切换数据快照');snapshotId=context.dataSnapshotId;return {status:'initialized',dataSnapshotId:snapshotId,configHash:prepared.configHash};},
     async onBar(context){
       if(!snapshotId)throw fail('请先初始化适配器');
@@ -37,26 +38,26 @@ export function createCorePriceAdapter({config={},dataAccess}={}){
       if(context.heldCodes!==undefined&&!Array.isArray(context.heldCodes))throw fail('已有持仓代码必须为数组');
       const members=codesOf(universe.codes),held=context.heldCodes?.length?codesOf(context.heldCodes):[];
       const memberSet=new Set(members);
-      const base={strategyId:CORE_PRICE_ADAPTER.id,adapterVersion:CORE_PRICE_ADAPTER.version,variant:CORE_PRICE_ADAPTER.variant,dataSnapshotId:snapshotId,configHash:prepared.configHash,asOf:context.asOf,executionNotBefore:context.nextSessionOpen,requiresExecutionEngine:true,targetWeights:null,orders:null,fills:null,dailyNav:null};
+      const base={strategyId:adapterSpec.id,adapterVersion:adapterSpec.version,variant:adapterSpec.variant,dataSnapshotId:snapshotId,configHash:prepared.configHash,asOf:context.asOf,executionNotBefore:context.nextSessionOpen,requiresExecutionEngine:true,targetWeights:null,orders:null,fills:null,dailyNav:null};
       if(context.tradingDayIndex%settings.portfolio.rebalanceEveryTradingDays!==0)return {...base,status:'not_due',rankedCandidates:[],rebalanceSignals:null};
-      const snapshot=await dataAccess.getFactorsAsOf({strategyId:CORE_PRICE_ADAPTER.id,variant:CORE_PRICE_ADAPTER.variant,asOf:context.asOf,sessionDate:context.sessionDate,universeId:universe.id,codes:members,dataSnapshotId:snapshotId});
-      if(!snapshot||snapshot.dataSnapshotId!==snapshotId||snapshot.variant!==CORE_PRICE_ADAPTER.variant||snapshot.sessionDate!==context.sessionDate||snapshot.universeId!==universe.id||typeof snapshot.sourceVersion!=='string'||!snapshot.sourceVersion||!Array.isArray(snapshot.rows))throw fail('因子快照版本、策略口径、历史成分或数据日期不匹配');
+      const snapshot=await dataAccess.getFactorsAsOf({strategyId:adapterSpec.id,variant:adapterSpec.variant,asOf:context.asOf,sessionDate:context.sessionDate,universeId:universe.id,codes:members,dataSnapshotId:snapshotId});
+      if(!snapshot||snapshot.dataSnapshotId!==snapshotId||snapshot.variant!==adapterSpec.variant||snapshot.sessionDate!==context.sessionDate||snapshot.universeId!==universe.id||typeof snapshot.sourceVersion!=='string'||!snapshot.sourceVersion||!Array.isArray(snapshot.rows))throw fail('因子快照版本、策略口径、历史成分或数据日期不匹配');
       visibleAt(snapshot.asOf,context.asOf,'因子快照');
       const seen=new Set();for(const row of snapshot.rows){
         if(!memberSet.has(row.code)||seen.has(row.code))throw fail('因子快照包含股票池外代码或重复代码');seen.add(row.code);
         visibleAt(row.dataAsOf,context.asOf,'因子数据');visibleAt(row.availableAt,context.asOf,'因子版本');
         visibleAt(row.availableAt,snapshot.asOf,'因子记录相对快照');
         if(dayAt(timestamp(row.dataAsOf))!==context.sessionDate||timestamp(row.dataAsOf)<close||timestamp(row.availableAt)<timestamp(row.dataAsOf))throw fail('因子日期过期、未覆盖当日收盘或可见时间早于数据时间');
-        for(const factor of CORE_PRICE_ADAPTER.requiredFactors)if(typeof row.values?.[factor]!=='number'||!Number.isFinite(row.values[factor]))throw fail(`因子${factor}缺失或无效，禁止用中性值或零补齐`);
-        for(const factor of CORE_PRICE_ADAPTER.requiredFactors)if(factor!=='kline_event_score'&&(row.values[factor]<0||row.values[factor]>1))throw fail(`因子${factor}未按原策略归一化到0—1`);
+        for(const factor of adapterSpec.requiredFactors)if(typeof row.values?.[factor]!=='number'||!Number.isFinite(row.values[factor]))throw fail(`因子${factor}缺失或无效，禁止用中性值或零补齐`);
+        for(const factor of adapterSpec.requiredFactors)if(factor!=='kline_event_score'&&(row.values[factor]<0||row.values[factor]>1))throw fail(`因子${factor}未按原策略归一化到0—1`);
       }
       if(seen.size!==members.length)throw fail('历史股票池存在缺失因子记录');
-      const limits=FIRST_STRATEGY_SPEC.entryThresholds;
-      const eligible=snapshot.rows.filter(({values:v})=>v.trend_alignment>=limits.trend_alignment_min&&v.volume_price_confirmation>=limits.volume_price_confirmation_min&&v.crowding_risk<=limits.crowding_risk_max&&v.volume_price_divergence_risk<=limits.volume_price_divergence_risk_max&&v.trend_extension_risk<=limits.trend_extension_risk_max);
-      const ranks=new Map(CORE_PRICE_ADAPTER.requiredFactors.map(factor=>[factor,percentileRanks(eligible,factor)]));
-      const rankedCandidates=eligible.map(row=>({code:row.code,score:Object.entries(FIRST_STRATEGY_SPEC.factorWeights).reduce((sum,[factor,weight])=>sum+Math.abs(weight)*(weight>=0?ranks.get(factor).get(row.code):1-ranks.get(factor).get(row.code)),0)})).sort((a,b)=>b.score-a.score||a.code.localeCompare(b.code));
+      const limits=strategySpec.entryThresholds;
+      const eligible=selectCandidates?null:snapshot.rows.filter(({values:v})=>v.trend_alignment>=limits.trend_alignment_min&&v.volume_price_confirmation>=limits.volume_price_confirmation_min&&v.crowding_risk<=limits.crowding_risk_max&&v.volume_price_divergence_risk<=limits.volume_price_divergence_risk_max&&v.trend_extension_risk<=limits.trend_extension_risk_max);
+      const ranks=selectCandidates?null:new Map(adapterSpec.requiredFactors.map(factor=>[factor,percentileRanks(eligible,factor)]));
+      const rankedCandidates=selectCandidates?selectCandidates(snapshot.rows):eligible.map(row=>({code:row.code,score:Object.entries(strategySpec.factorWeights).reduce((sum,[factor,weight])=>sum+Math.abs(weight)*(weight>=0?ranks.get(factor).get(row.code):1-ranks.get(factor).get(row.code)),0)})).sort((a,b)=>b.score-a.score||a.code.localeCompare(b.code));
       const selectedCodes=rankedCandidates.slice(0,Math.min(settings.portfolio.selectionCount,settings.portfolio.maxHoldings)).map(row=>row.code);
-      return deepFreeze({...base,status:'signals_ready',factorVersion:snapshot.sourceVersion,rankedCandidates,rebalanceSignals:{selectedCodes,exitCodes:held.filter(code=>!selectedCodes.includes(code)).sort(),allocationPolicy:FIRST_STRATEGY_SPEC.allocation,portfolioParameters:{...settings.portfolio},note:'候选与退出意图由账户引擎继续检查可交易状态、T+1、数量单位、现金和费用；信号不是成交。'}});
+      return deepFreeze({...base,status:'signals_ready',factorVersion:snapshot.sourceVersion,rankedCandidates,rebalanceSignals:{selectedCodes,exitCodes:held.filter(code=>!selectedCodes.includes(code)).sort(),allocationPolicy:strategySpec.allocation,portfolioParameters:{...settings.portfolio},note:'候选与退出意图由账户引擎继续检查可交易状态、T+1、数量单位、现金和费用；信号不是成交。'}});
     },
   };
 }

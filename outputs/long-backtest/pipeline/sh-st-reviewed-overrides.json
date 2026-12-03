@@ -1,0 +1,23 @@
+{
+  "schema": "annual-sh-st-reviewed-overrides.v1",
+  "records": [
+    {
+      "announcementId": "1219926379",
+      "set": {"effectiveDate": "2024-05-06", "status": "verified_transition", "issues": []},
+      "reason": "原实施公告同时出现4月30日和5月6日；同日正式更正公告明确将误写的4月30日更正为5月6日。",
+      "evidence": [{"announcementId": "1219928364", "text": "实施退市风险警示的起始日为2024年5月6日。"}]
+    },
+    {
+      "announcementId": "1219928364",
+      "set": {"effectiveDate": "2024-05-06", "status": "verified_correction", "eventType": "correction_of_1219926379", "issues": []},
+      "reason": "该更正公告是原实施事件的修订证据，不重复创建第二次风险实施。",
+      "evidence": [{"announcementId": "1219928364", "text": "除更正内容外，原公告其他内容不变。"}, {"announcementId": "1219928364", "text": "实施退市风险警示的起始日为2024年5月6日。"}]
+    },
+    {
+      "announcementId": "1217184643",
+      "set": {"effectiveDate": null, "status": "verified_non_effective", "eventType": "advance_notice_followed_by_1217201434", "issues": []},
+      "reason": "7月1日为预计安排，不单独认定实施；实际实施采用7月4日正式实施公告1217201434。",
+      "evidence": [{"announcementId": "1217184643", "text": "公司预计将于2023年7月5日复牌，并被实施退市风险警示。"}]
+    }
+  ]
+}

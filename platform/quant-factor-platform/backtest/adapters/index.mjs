@@ -1,4 +1,5 @@
 import {CORE_PRICE_ADAPTER,createCorePriceAdapter} from './core-volume-price.mjs';
+import {KLINE_ADAPTER,createKlineConfirmationAdapter} from './kline-confirmation.mjs';
 import {DATA_ACCESS_CONTRACT} from './data-access.mjs';
 const families={
   core_volume_price_trend_v1:['market_daily','日线量价'],
@@ -17,14 +18,17 @@ const families={
 };
 export function describeProjectAdapter(id){
   const [family,familyLabel]=families[id]||['unclassified','待声明数据类型'];
-  const ready=id===CORE_PRICE_ADAPTER.id;
+  const adapter=id===CORE_PRICE_ADAPTER.id?CORE_PRICE_ADAPTER:id===KLINE_ADAPTER.id?KLINE_ADAPTER:null;
+  const ready=!!adapter;
+  const pendingReason=id.startsWith('csi500_')?'需要对应中证500逐日历史成分、专属因子和持仓规则；当前短期快照是沪深300':id==='huafu_emotion_weighted_kline'?'该定义为部分规则；完整240日情绪加权K线路线可选择K线辅助确认策略':'具体策略适配待完成';
   return {family,familyLabel,requiresFinancials:family==='unclassified'?null:family==='financial',
     localAdapterReady:ready,stage:ready?'signal_adapter_ready':family==='financial'?'deferred_financial':'pending_strategy_rules',
-    statusLabel:ready?'信号适配已实现；交易引擎待接通':family==='financial'?'首版暂缓；财报接口已预留':'具体策略适配待完成',
-    outputs:ready?CORE_PRICE_ADAPTER.outputs:[],canRunBacktest:false};
+    statusLabel:ready?'信号适配已实现；交易引擎待接通':family==='financial'?'首版暂缓；财报接口已预留':pendingReason,
+    outputs:ready?adapter.outputs:[],canRunBacktest:false};
 }
 export function createProjectStrategyAdapter(id,options){
   if(id===CORE_PRICE_ADAPTER.id)return createCorePriceAdapter(options);
+  if(id===KLINE_ADAPTER.id)return createKlineConfirmationAdapter(options);
   const description=describeProjectAdapter(id);
   throw Object.assign(Error(description.family==='financial'?'财报型策略已保留，首版暂不创建财报策略适配器':'该策略具体适配规则尚未实现，不套用其他策略'),{code:'ADAPTER_NOT_IMPLEMENTED',status:409});
 }

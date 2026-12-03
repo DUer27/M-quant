@@ -1,10 +1,10 @@
 {
-  "stage": "announcement_index",
-  "completedBatches": 216,
-  "requiredBatches": 216,
-  "lastBatch": "2025-12-delisting-board2",
-  "lastRows": 0,
-  "indexComplete": true,
-  "canRunBacktest": false,
-  "updatedAt": "2026-12-01T10:01:15.632467+00:00"
+  "stage": "st_verified",
+  "complete": true,
+  "updatedAt": "2026-12-02T12:59:10.819811+00:00",
+  "targetStocks": 5596,
+  "knownStRows": 3880107,
+  "missingStRows": 0,
+  "rebuildVerified": true,
+  "canRunBacktest": false
 }

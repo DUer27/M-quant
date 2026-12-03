@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2026-12-03T09:43:58.235Z",
+  "snapshotId": "5ab3461985269e02f914cd33bb4abd113d5468214a168cc880ad8467563db813",
+  "sourceScriptSha256": "3cc0adfc81c1853239f22262750a729427b00aeeb605fc5e916fb373bee5b8b2",
+  "days": 20,
+  "comparedValues": 30000,
+  "maxAbsoluteDifference": 0,
+  "differences": [],
+  "rankDifferences": [],
+  "passed": true
+}

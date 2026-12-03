@@ -6539,8 +6539,8 @@
       "code": "600589",
       "securityName": "XR∗ST 榕",
       "normalizedName": "XR*ST榕",
-      "isST": "0",
-      "riskHint": "no_st_prefix_in_official_year_end_name",
+      "isST": "1",
+      "riskHint": "delisting_risk_warning_other_risk_unspecified",
       "asOfDate": "2023-12-31",
       "pdfPage": 677,
       "source": "https://www.sse.com.cn/aboutus/publication/yearly/documents/c/10764669/files/d712ddc42b2a460483be185fbbb52ea2.pdf",
@@ -31877,8 +31877,8 @@
     }
   ],
   "counts": {
-    "0": 2221,
-    "1": 42
+    "0": 2220,
+    "1": 43
   },
   "note": "仅年末锚点，不代表整年状态；不把其日期向前后任意延伸。"
 }

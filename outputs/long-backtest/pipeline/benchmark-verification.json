@@ -1,0 +1,62 @@
+{
+  "schema": "annual-benchmark-verification.v1",
+  "status": "passed",
+  "verifiedAt": "2026-12-03T09:37:08.161975+00:00",
+  "benchmarkId": "000300.XSHG",
+  "symbol": "sh000300",
+  "returnType": "price",
+  "requestedRange": {
+    "start": "2023-01-01",
+    "end": "2025-12-31"
+  },
+  "baseDate": "2022-12-30",
+  "expectedRows": 728,
+  "primaryRows": 728,
+  "secondaryRows": 728,
+  "missingPrimary": [],
+  "missingSecondary": [],
+  "unexpectedDates": [],
+  "mismatchCount": 0,
+  "mismatches": [],
+  "absoluteTolerance": 0.011,
+  "years": {
+    "2023": 242,
+    "2024": 242,
+    "2025": 243
+  },
+  "usesFutureData": false,
+  "imputedRows": 0,
+  "sources": [
+    {
+      "file": "outputs/long-backtest/pipeline/benchmark/raw/tencent-2022.json",
+      "sha256": "055ffb30157713d53db60fb239942a0eed56246085591d441386e6cf9c7a2c09",
+      "source": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000300%2Cday%2C2022-01-01%2C2022-12-31%2C320%2C"
+    },
+    {
+      "file": "outputs/long-backtest/pipeline/benchmark/raw/tencent-2023.json",
+      "sha256": "38df95d3bccf79ff00d2766acd3d38105bf0d0135867673cbd6cf86a6e797440",
+      "source": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000300%2Cday%2C2023-01-01%2C2023-12-31%2C320%2C"
+    },
+    {
+      "file": "outputs/long-backtest/pipeline/benchmark/raw/tencent-2024.json",
+      "sha256": "361dd70de0afee69e22395dba6fd713265d3ee8cc4d8b57f2017809eb4e496e2",
+      "source": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000300%2Cday%2C2024-01-01%2C2024-12-31%2C320%2C"
+    },
+    {
+      "file": "outputs/long-backtest/pipeline/benchmark/raw/tencent-2025.json",
+      "sha256": "7152c77c3b68cf3ab234b0224704d06c9735e2134501b7cff5c38d8243d9f459",
+      "source": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000300%2Cday%2C2025-01-01%2C2025-12-31%2C320%2C"
+    },
+    {
+      "file": "outputs/long-backtest/pipeline/benchmark/raw/sina.json",
+      "sha256": "e9bbae4142b5a6bab37e4349c20609e6d4ae7b1c65a2dc720493fce082c112ac",
+      "source": "https://finance.sina.com.cn/realstock/company/sh000300/hisdata/klc_kl.js"
+    }
+  ],
+  "errors": [],
+  "calendarSha256": "77af65673375895e0ba5abadc241febca12c050ce36da05354affd84aab7eb6c",
+  "calendarSource": "sina.trade_calendar.via_akshare",
+  "method": "腾讯原始day与新浪指数逐日核对；涵盖基准日、全部年度交易日，不补值",
+  "output": "outputs/long-backtest/pipeline/benchmark/benchmark.jsonl",
+  "sha256": "3bb958c5c6f140a2db4ad77754f6e855383dccc63d1a6be7e53936030213c44a"
+}

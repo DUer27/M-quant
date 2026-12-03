@@ -1,0 +1,41 @@
+{
+  "schema": "annual-component-formula-validation.v1",
+  "status": "passed",
+  "verifiedAt": "2026-12-03T09:37:20.773893+00:00",
+  "maximumDifference": 3.1710745140856034e-15,
+  "changedValuesAbove1e8": 0,
+  "comparedValues": 6300,
+  "sampleDates": [
+    "2026-11-02",
+    "2026-11-13",
+    "2026-11-27"
+  ],
+  "sourceSnapshotId": "5ab3461985269e02f914cd33bb4abd113d5468214a168cc880ad8467563db813",
+  "sourceScriptSha256": "8425fde7b7ed6389d957465e6a8a24d2ca841e37333be41304a9f296d8e3e0e1",
+  "batchMaximumDifference": 3.1710745140856034e-15,
+  "formula": {
+    "formulaSha256": "54ca6046567a40ad03179f030fb4fcfea17c1fada565af89917eb886d473f4b4",
+    "sourceScriptSha256": "28f2d146dde4d36d45633dbb04ab0524856a6619b512b7c75e48a434497e51dc",
+    "source": "server.mjs:buildJoinQuantStrategyHistoricalScript",
+    "factorWeights": {
+      "volume_price_confirmation": 0.35,
+      "trend_alignment": 0.3,
+      "technical_composite": 0.15,
+      "kline_event_score": 0.1,
+      "crowding_risk": -0.2,
+      "volume_price_divergence_risk": -0.15,
+      "trend_extension_risk": -0.1
+    },
+    "transform": "仅抽取因子计算，删除未来收益研究列；门槛与权重由现有核心策略适配器执行",
+    "batchExecutionSha256": "394d1ec9a5e1f9fe1b49e979ca8ce86a3520e9a461580c81fe493be2cbde1414",
+    "numericBoundaryPolicy": "接近比较边界的证券逐日按原归一化顺序重算，禁止由缩放舍入改变K线和均线信号",
+    "batchMethod": "因子表达式不变；按日期索引选择截面，输入使用历史生效因子的后复权单位",
+    "streamExecutionSha256": "3753866dfb9fb7cdc869f19a0e9d4da014519cbce0685a52d2ab166538ef4c3c",
+    "componentSha256": "e32fcec0feb512a217d5db0b8a709e668ee2e3d0c8982bb1bc42b10eac824cb9",
+    "dependenciesSha256": {
+      "annual_factor_batch.py": "1d5bbcc9db6b5dfe301263b3e71f789d8283915d6956b72f480bca8809fb4d8c",
+      "core_backtest_factors.py": "b09d3989f6e12a429794501532e465004dfe75623ee74f9055d268ca45383d3a"
+    }
+  },
+  "scope": "真实核心样本的原公式等价性验证；不是全A2023—2025重算结果"
+}
