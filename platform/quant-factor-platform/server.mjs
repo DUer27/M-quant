@@ -8450,6 +8450,10 @@ async function callQuantEngineerEndpoint(endpoint, payload, systemPrompt, userPr
   return parseQuantEngineerJson(text);
 }
 
+function quantEngineerResultHash(result) {
+  return createHash('sha256').update(JSON.stringify(result || {})).digest('hex');
+}
+
 async function analyzeWithQuantEngineerApi(payload) {
   if (!quantEngineerApiConfigured) {
     const error = new Error(quantEngineerApiKey ? '已配置 API 密钥，但缺少非官方 API Base URL' : '尚未配置量化工程 API 密钥');
@@ -8469,14 +8473,21 @@ async function analyzeWithQuantEngineerApi(payload) {
       ? [`${quantEngineerApiBaseUrl}/chat/completions`]
       : [`${quantEngineerApiBaseUrl}/chat/completions`, `${quantEngineerApiBaseUrl}/responses`];
   let lastError = null;
-  for (const endpoint of endpoints) {
-    try {
-      return normalizeQuantEngineerResult(await callQuantEngineerEndpoint(endpoint, constrainedPayload, systemPrompt, userPrompt), constrainedPayload);
-    } catch (error) {
-      lastError = error;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    const variation = attempt === 0 ? '' : `\n\n这是第 ${attempt + 1} 次独立拆解。上一轮结果与历史结果重复，请换一个不重叠的研究角度：重新阅读全文，拆分不同的经济机制；不要复述已有因子或策略；只有原文有依据的内容才能输出。`;
+    for (const endpoint of endpoints) {
+      try {
+        const normalized = normalizeQuantEngineerResult(await callQuantEngineerEndpoint(endpoint, constrainedPayload, systemPrompt, userPrompt + variation), constrainedPayload);
+        if (!quantEngineerDb.hasAnalysisHash(quantEngineerResultHash(normalized))) return normalized;
+        lastError = new Error('模型返回了与历史分析完全相同的结果');
+      } catch (error) {
+        lastError = error;
+      }
     }
   }
-  throw lastError || new Error('量化工程 API 调用失败');
+  const duplicateError = lastError || new Error('量化工程 API 调用失败');
+  duplicateError.status = duplicateError.status || 409;
+  throw duplicateError;
 }
 
 async function handleApi(req, res, pathname) {

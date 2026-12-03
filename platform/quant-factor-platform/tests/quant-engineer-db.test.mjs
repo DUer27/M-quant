@@ -35,6 +35,11 @@ test('quant engineering database stores documents and analysis assets separately
     assert.equal(database.list('documents')[0].name, 'research.txt');
     assert.equal(database.list('factors')[0].name, '盈利质量');
     assert.equal(database.list('strategies')[0].name, '质量策略');
+    const second = database.saveAnalysis({ material: 'same', documentIds: [], result: { meta: { chars: 4 }, factors: [{ id: 'DUP', name: '盈利质量', formula: '现金流/利润', direction: '正向', implementation: { code: 'return x' } }], strategy: { name: '质量策略', ranking: '盈利质量', implementation: { code: 'return signals' } }, validation: [] } });
+    assert.equal(database.overview().counts.factors, 1);
+    assert.equal(database.overview().counts.strategies, 1);
+    assert.equal(database.hasAnalysisHash('missing'), false);
+    assert.ok(second.id);
     assert.equal(database.getFactor(analysis.factors[0].id).definition.name, '盈利质量');
     assert.equal(database.getStrategy(analysis.strategies[0].id).definition.name, '质量策略');
     const deleted = database.deleteDocument(document.id);

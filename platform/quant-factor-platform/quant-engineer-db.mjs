@@ -50,6 +50,7 @@ export function createQuantEngineerDb({ platformRoot }) {
       input_chars INTEGER NOT NULL DEFAULT 0,
       status TEXT NOT NULL DEFAULT 'completed',
       result_json TEXT NOT NULL,
+      result_hash TEXT,
       created_at TEXT NOT NULL,
       updated_at TEXT NOT NULL
     );
@@ -123,6 +124,10 @@ export function createQuantEngineerDb({ platformRoot }) {
     const columns = db.prepare(`PRAGMA table_info(${table})`).all().map((item) => item.name);
     if (!columns.includes(column)) db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${definition}`);
   }
+  ensureColumn('analyses', 'result_hash', 'TEXT');
+  for (const row of db.prepare('SELECT id, result_json FROM analyses WHERE result_hash IS NULL').all()) {
+    try { db.prepare('UPDATE analyses SET result_hash = ? WHERE id = ?').run(resultHash(JSON.parse(row.result_json)), row.id); } catch { /* retain legacy analysis */ }
+  }
   ensureColumn('factors', 'executable_status', "TEXT NOT NULL DEFAULT 'blocked'");
   ensureColumn('factors', 'contract_version', "TEXT NOT NULL DEFAULT 'quant-engineer.blueprint.v2'");
   ensureColumn('factors', 'implementation_code', 'TEXT');
@@ -183,6 +188,18 @@ export function createQuantEngineerDb({ platformRoot }) {
       .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
       .replace(/\s+/g, ' ')
       .trim() || null;
+  }
+
+  function resultHash(result) {
+    return createHash('sha256').update(JSON.stringify(result || {})).digest('hex');
+  }
+
+  function factorSignature(factor) {
+    return createHash('sha256').update(JSON.stringify({ name: String(factor.name || '').trim().toLowerCase(), formula: String(factor.formula || factor.expression || '').replace(/\s+/g, ' ').trim().toLowerCase(), data: factor.data_requirements || factor.input_fields || [] })).digest('hex');
+  }
+
+  function strategySignature(strategy) {
+    return createHash('sha256').update(JSON.stringify({ name: String(strategy.name || '').trim().toLowerCase(), ranking: strategy.ranking || '', factors: strategy.factor_inputs || strategy.factors || [], entry: strategy.entry_rule || '', exit: strategy.exit_rule || '' })).digest('hex');
   }
 
   function documentRow(row) {
@@ -272,22 +289,33 @@ export function createQuantEngineerDb({ platformRoot }) {
     const strategyRows = Array.isArray(result.strategies) ? result.strategies : (result.strategy && Object.keys(result.strategy).length ? [result.strategy] : []);
     const validationRows = Array.isArray(result.validation) ? result.validation : [];
     const documentIds = Array.isArray(input.documentIds) ? input.documentIds.filter(Boolean) : [];
+    const existingFactorSignatures = new Set(db.prepare('SELECT definition_json FROM factors').all().map((row) => { const value = json(row.definition_json, {}); return factorSignature(value); }));
+    const existingStrategySignatures = new Set(db.prepare('SELECT definition_json FROM strategies').all().map((row) => { const value = json(row.definition_json, {}); return strategySignature(value); }));
+    const analysisHash = resultHash(result);
 
     db.exec('BEGIN');
     try {
-      db.prepare(`INSERT INTO analyses (id, title, goal, market, horizon, risk, input_chars, status, result_json, created_at, updated_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, 'completed', ?, ?, ?)`)
-        .run(analysisId, title, options.goal || null, options.market || null, options.horizon || null, options.risk || null, Number(result.meta?.chars || input.material?.length || 0), JSON.stringify(result), timestamp, timestamp);
+      db.prepare(`INSERT INTO analyses (id, title, goal, market, horizon, risk, input_chars, status, result_json, result_hash, created_at, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, 'completed', ?, ?, ?, ?)`)
+        .run(analysisId, title, options.goal || null, options.market || null, options.horizon || null, options.risk || null, Number(result.meta?.chars || input.material?.length || 0), JSON.stringify(result), analysisHash, timestamp, timestamp);
       const link = db.prepare('INSERT OR IGNORE INTO analysis_documents (analysis_id, document_id) VALUES (?, ?)');
       for (const documentId of documentIds) link.run(analysisId, documentId);
       const factorInsert = db.prepare(`INSERT INTO factors (id, analysis_id, factor_key, name, formula, direction, source, confidence, status, executable_status, contract_version, implementation_code, definition_json, created_at, updated_at)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'candidate', ?, ?, ?, ?, ?, ?)`);
+      const seenFactorSignatures = new Set();
       for (const factor of factorRows) {
+        const signature = factorSignature(factor);
+        if (existingFactorSignatures.has(signature) || seenFactorSignatures.has(signature)) continue;
+        seenFactorSignatures.add(signature);
         const factorId = id('factor');
         const implementation = factor.implementation || factor.execution || {};
         factorInsert.run(factorId, analysisId, String(factor.id || factor.key || factor.name || factorId), String(factor.name || '未命名因子'), factor.formula || factor.expression || null, factor.direction || null, factor.source || null, factor.confidence == null ? null : Number(factor.confidence), String(factor.executable_status || factor.execution_status || 'blocked'), String(factor.contract_version || 'quant-engineer.blueprint.v2'), implementation.code || factor.code || null, JSON.stringify(factor), timestamp, timestamp);
       }
+      const seenStrategySignatures = new Set();
       for (const strategy of strategyRows) {
+        const signature = strategySignature(strategy);
+        if (existingStrategySignatures.has(signature) || seenStrategySignatures.has(signature)) continue;
+        seenStrategySignatures.add(signature);
         const strategyId = id('strategy');
         const implementation = strategy.implementation || strategy.execution || {};
         db.prepare(`INSERT INTO strategies (id, analysis_id, strategy_key, name, universe, ranking, rebalance, risk_constraints, status, executable_status, contract_version, implementation_code, definition_json, created_at, updated_at)
@@ -363,6 +391,17 @@ export function createQuantEngineerDb({ platformRoot }) {
     return { ...row, definition: json(row.definition_json, {}) };
   }
 
+  function hasAnalysisHash(hash) {
+    return Boolean(hash && db.prepare('SELECT 1 FROM analyses WHERE result_hash = ? LIMIT 1').get(hash));
+  }
+
+  function factorDuplicateSignatures() {
+    const rows = db.prepare('SELECT id, definition_json FROM factors').all();
+    const counts = new Map();
+    for (const row of rows) counts.set(factorSignature(json(row.definition_json, {})), (counts.get(factorSignature(json(row.definition_json, {}))) || 0) + 1);
+    return new Map(rows.map((row) => [row.id, counts.get(factorSignature(json(row.definition_json, {}))) > 1]));
+  }
+
   function overview() {
     const count = (table) => Number(db.prepare(`SELECT COUNT(*) AS count FROM ${table}`).get().count);
     const documents = db.prepare('SELECT * FROM documents ORDER BY created_at DESC LIMIT 8').all().map(documentRow);
@@ -406,6 +445,7 @@ export function createQuantEngineerDb({ platformRoot }) {
     getStrategy,
     saveAnalysis,
     getAnalysis,
+    hasAnalysisHash,
     overview,
     list,
     close: () => db.close(),
