@@ -34,8 +34,10 @@ def szse_intervals(records, observed_dates=()):
     for start, end, row in starts:
         if not end:
             later = [t for t in resumes if t >= start]
-            # 没有闭合记录时只证明起始当日，旧停牌记录不得无限外推多年。
-            end = min(later) if later else (start[0], '15:00:00')
+            # 完整事件表中仍未复牌、且之后没有任何真实成交，按正式停牌通知持续至核验截止日。
+            # 若已有成交却缺少闭合通知，只证明起始当日，不将陈旧记录外推多年。
+            ongoing = not any(d > start[0] for d in observed_dates)
+            end = min(later) if later else ('2025-12-31', '15:00:00') if ongoing else (start[0], '15:00:00')
             # 开放停牌与多年后另一事项复牌不能硬配；中间真实成交即可否定这种配对。
             if any(start[0] < d < end[0] for d in observed_dates):
                 end = (start[0], '15:00:00')
@@ -100,9 +102,15 @@ def independent_conflicts():
     q = read(WORK/'sources/tencent-002087-conflict.json')
     rows = q['data']['data']['sz002087']['day']
     observed = next((r for r in rows if r[0] == '2024-06-13'), None)
-    if observed and observed[1:5] == ['0.170', '0.160', '0.180', '0.160'] and float(observed[5]) > 0:
-        result[('002087','2024-06-13')] = {'value': '1', 'source': 'sina_and_tencent_observed_ohlc',
-            'evidence': 'sources/tencent-002087-conflict.json', 'reason': '两独立报价源实际成交OHLC一致，原状态缓存0被裁定不采用'}
+    prices = sqlite3.connect((WORK/'prices.sqlite').resolve().as_uri()+'?mode=ro',uri=True)
+    try:
+        raw = prices.execute('SELECT open,close,high,low,volume FROM prices WHERE code=? AND date=?',('002087','2024-06-13')).fetchone()
+        if (observed and raw and all(abs(float(a)-float(b)) < .0001 for a,b in zip(observed[1:5],raw[:4]))
+                and float(observed[5])>0 and abs(float(observed[5])*100-raw[4])<=100):
+            result[('002087','2024-06-13')] = {'value': '1', 'source': 'sina_and_tencent_observed_ohlc',
+                'evidence': 'sources/tencent-002087-conflict.json', 'reason': '两独立报价源实际成交OHLC一致，原状态缓存0被裁定不采用'}
+    finally:
+        prices.close()
     # 002647仍须官方整日停牌记录确认；腾讯缺行本身不作为停牌证据。
     return result
 
@@ -119,8 +127,11 @@ def reconcile(apply=False):
                 facts[(code,day)] = {'value': '0', 'source': row['source'], 'row': row['row']}
     overrides = independent_conflicts()
     if ('002647','2025-03-12') in facts:
+        quote = read(WORK/'sources/tencent-002647-conflict.json')['data']['data']['sz002647']['day']
+        if any(row[0]=='2025-03-12' for row in quote):
+            raise ValueError('002647独立报价证据出现冲突，停止自动裁定')
         fact = facts[('002647','2025-03-12')]
-        fact.update(rejectObservedBar=True, reason='官方整日停牌且缓存状态为0；新浪该日完整复制前一交易日量价，腾讯也没有该日成交记录',
+        fact.update(rejectObservedBar=True, reason='官方整日停牌且缓存状态为0；新浪该日复制前一交易日量价，腾讯也没有该日成交记录',
                     additionalEvidence='sources/tencent-002647-conflict.json')
         overrides[('002647','2025-03-12')] = fact
     facts.update(overrides)
@@ -167,6 +178,8 @@ def reconcile(apply=False):
             'proposedOrAppliedChanges':len(changes),'newSourceConflicts':len(conflicts),'conflicts':conflicts,
             'changes':changes,'canRunBacktest':False}
         atomic(WORK/'trade-reconciliation.json',report)
+        if apply:
+            publish_coverage(db, exchange, report)
         print(json.dumps({k:v for k,v in report.items() if k not in ('changes','conflicts')},ensure_ascii=True),flush=True)
     except Exception:
         db.rollback()
@@ -174,6 +187,37 @@ def reconcile(apply=False):
     finally:
         db.close()
     return report
+
+
+def publish_coverage(db, exchanges, report):
+    totals, by_exchange, stocks = collections.Counter(), collections.defaultdict(collections.Counter), []
+    query = '''SELECT code,count(*) expectedRows,sum(has_observed_bar) observedTradingRows,
+        sum(is_st IN ('0','1') AND trade_status IN ('0','1')) resolvedStatusRows,
+        sum(is_st IS NULL) missingStRows,sum(trade_status IS NULL) missingTradeStatusRows,
+        sum(trade_status='0') confirmedSuspendedRows,
+        sum(has_observed_bar=0 AND (trade_status IS NULL OR trade_status!='0')) unexplainedPriceRows
+        FROM status GROUP BY code'''
+    for raw in db.execute(query):
+        row = dict(raw)
+        code = row.pop('code')
+        row = {k:int(v or 0) for k,v in row.items()}
+        row['conflicts'] = db.execute('SELECT count(*) FROM issues WHERE code=?',(code,)).fetchone()[0]
+        totals.update(row)
+        by_exchange[exchanges[code]].update(row)
+        stocks.append({'code':code,'exchange':exchanges[code],**row})
+    value = read(BASE/'status-coverage.json')
+    value.update(updatedAt=datetime.now(timezone.utc).isoformat(),counts=dict(totals),stocks=stocks,
+        byExchange={k:dict(v) for k,v in by_exchange.items()},
+        tradingStatusVerification={'status':report['status'],'source':'completion/trade-reconciliation.json'},canRunBacktest=False)
+    if not totals['missingTradeStatusRows']:
+        value['blockers']=[b for b in value['blockers'] if '停复牌交易状态仍有未知' not in b]
+    if not totals['conflicts']:
+        value['blockers']=[b for b in value['blockers'] if '交易状态来源冲突' not in b]
+    value['sources']['szseTradingStatus']='官方1798停复牌提示，48114条完整导出、停牌与取消停牌事件配对，盘中临停独立处理'
+    value['sources']['sseTradingStatus']='官方TR交易停牌，已核实停牌截止日包含在区间内'
+    atomic(BASE/'status-coverage.json',value)
+    atomic(BASE/'trading-status-acceptance.json',{'status':report['status'],'verifiedAt':value['updatedAt'],
+        'targetStocks':len(stocks),'counts':dict(totals),'source':'completion/trade-reconciliation.json','canRunBacktest':False})
 
 
 if __name__ == '__main__':

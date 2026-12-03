@@ -4,6 +4,8 @@ import ast
 import hashlib
 import json
 import time
+import threading
+from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -18,9 +20,10 @@ WORK = BASE/'completion'
 
 class Sources:
     def __init__(self):
-        self.session = requests.Session()
+        self.local = threading.local()
         self.last = 0.
         self.failures = {}
+        self.rate_lock = threading.Lock()
 
     def fetch(self, name, url, params=None, referer=None, binary=False):
         host = urlsplit(url).hostname
@@ -32,13 +35,19 @@ class Sources:
         if (existing and existing.get('parameters') == (params or {}) and existing.get('httpStatus') == 200
                 and (not binary or existing.get('binaryFile') and (WORK/existing['binaryFile']).exists())):
             return existing
-        delay = 1.2-(time.monotonic()-self.last)
-        if delay > 0:
-            time.sleep(delay)
-        self.last = time.monotonic()
+        with self.rate_lock:
+            policy = read(WORK/'source-policy.json', {'disabledHosts': {}})
+            if host in policy['disabledHosts']:
+                raise ValueError('来源已禁用，禁止重试：'+host)
+            delay = 1.05-(time.monotonic()-self.last)
+            if delay > 0:
+                time.sleep(delay)
+            self.last = time.monotonic()
         value = {'source': url, 'parameters': params or {}, 'retrievedAt': datetime.now(timezone.utc).isoformat()}
         try:
-            response = self.session.get(url, params=params, headers={'User-Agent': 'Mozilla/5.0',
+            if not hasattr(self.local,'session'):
+                self.local.session=requests.Session()
+            response = self.local.session.get(url, params=params, headers={'User-Agent': 'Mozilla/5.0',
                 'Referer': referer or 'https://'+host+'/'}, timeout=(6, 20))
             value.update(source=response.url, httpStatus=response.status_code,
                          sha256=hashlib.sha256(response.content).hexdigest())
@@ -281,19 +290,18 @@ def adjustment_probe():
             print(json.dumps({'symbol':symbol,'error':str(error)[:200]}))
 
 
-def adjustments():
+def adjustments(workers=2):
     import math
     master = read(BASE/'security-master.json')
     targets = set(master['targetCodes'])
     stocks = sorted((r for r in master['records'] if r['code'] in targets), key=lambda r:r['code'])
     source, errors, completed = Sources(), [], []
-    for index, stock in enumerate(stocks):
+    def collect_one(stock):
         code = stock['code']
         target = WORK/'adjustments'/(code+'.json')
         cached = read(target)
         if cached and cached.get('code') == code and cached.get('verified'):
-            completed.append(code)
-            continue
+            return {'code':code,'ok':True,'reused':True}
         symbol = stock['exchange']+code
         try:
             value = read(WORK/'sources/adjustment-probe'/(symbol+'.json'))
@@ -323,18 +331,43 @@ def adjustments():
             atomic(target, {'code':code,'source':value['source'],'sourceSha256':value['sha256'],
                 'verified':True,'sourceRows':payload['total'],'rows':rows,
                 'policy':'只保留2025年末及以前实际变动的累计后复权因子；IPO基准不冒充公司行动'})
-            completed.append(code)
+            return {'code':code,'ok':True,'reused':False}
         except (KeyError,ValueError,requests.RequestException) as error:
-            errors.append({'code':code,'error':str(error)[:250]})
-            if isinstance(error,requests.HTTPError) and error.response.status_code in (401,403,429):
-                break
-            if '来源已禁用' in str(error):
-                break
-        if (index+1)%25==0 or index+1==len(stocks):
-            status={'phase':'historical_adjustment_factors','processed':index+1,'total':len(stocks),
-                'completed':len(completed),'failed':len(errors),'updatedAt':datetime.now(timezone.utc).isoformat()}
-            atomic(WORK/'adjustment-progress.json',status)
-            print(json.dumps(status),flush=True)
+            return {'code':code,'ok':False,'error':str(error)[:250],
+                'stop': isinstance(error,requests.HTTPError) and error.response.status_code in (401,403,429) or '来源已禁用' in str(error)}
+    processed=0
+    iterator=iter(stocks)
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        pending={}
+        def submit():
+            stock=next(iterator,None)
+            if stock is not None:
+                pending[pool.submit(collect_one,stock)]=stock['code']
+        for _ in range(workers):
+            submit()
+        stop=False
+        while pending:
+            done,_=wait(pending,return_when=FIRST_COMPLETED)
+            for future in done:
+                code=pending.pop(future)
+                try:
+                    result=future.result()
+                except Exception as error:
+                    result={'code':code,'ok':False,'error':str(error)[:250],'stop':True}
+                processed+=1
+                if result['ok']:
+                    completed.append(code)
+                else:
+                    errors.append(result)
+                    stop|=result.get('stop',False)
+                if not stop:
+                    submit()
+            if processed%25<len(done) or not pending:
+                status={'phase':'historical_adjustment_factors','processed':processed,'total':len(stocks),
+                    'completed':len(completed),'failed':len(errors),'workers':workers,'minimumRequestIntervalSeconds':1.05,
+                    'updatedAt':datetime.now(timezone.utc).isoformat()}
+                atomic(WORK/'adjustment-progress.json',status)
+                print(json.dumps(status),flush=True)
     atomic(WORK/'adjustment-collection.json',{'total':len(stocks),'completed':len(completed),'errors':errors,
         'status':'passed' if len(completed)==len(stocks) else 'partial'})
 
@@ -351,6 +384,7 @@ if __name__ == '__main__':
     parser.add_argument('--szse-export', action='store_true')
     parser.add_argument('--adjustment-probe', action='store_true')
     parser.add_argument('--adjustments', action='store_true')
+    parser.add_argument('--workers',type=int,choices=[1,2,3],default=2)
     args = parser.parse_args()
     if args.dividends:
         dividend_main()
@@ -365,6 +399,6 @@ if __name__ == '__main__':
     elif args.adjustment_probe:
         adjustment_probe()
     elif args.adjustments:
-        adjustments()
+        adjustments(args.workers)
     else:
         probe(args.extended, args.discover)

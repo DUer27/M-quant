@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "verifiedAt": "2026-12-03T10:16:58.193379+00:00",
+  "targetStocks": 5596,
+  "counts": {
+    "expectedRows": 3880107,
+    "observedTradingRows": 3871085,
+    "resolvedStatusRows": 3880107,
+    "missingStRows": 0,
+    "missingTradeStatusRows": 0,
+    "confirmedSuspendedRows": 9022,
+    "unexplainedPriceRows": 0,
+    "conflicts": 0
+  },
+  "source": "completion/trade-reconciliation.json",
+  "canRunBacktest": false
+}

@@ -26,3 +26,10 @@ outputs/sources/akshare/index_enhancement/results/*_trades.csv
 # Local persistence for the quant engineering workspace.
 platform/quant-factor-platform/data/quant-engineer/
 outputs/long-backtest/pipeline/working/
+
+# Mutable annual collection workspaces and downloaded evidence stay local.
+outputs/long-backtest/pipeline/completion/
+outputs/long-backtest/pipeline/component-execution.sqlite*
+outputs/long-backtest/pipeline/raw/sh-st/
+outputs/long-backtest/pipeline/benchmark/raw/
+outputs/audits/**/source-backup/
