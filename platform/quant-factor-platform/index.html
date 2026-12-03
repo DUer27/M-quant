@@ -365,6 +365,8 @@
                 <span>搜索策略</span>
                 <input id="operations-strategy-search" type="search" placeholder="搜索名称、编号、状态或目标" aria-label="搜索策略名称、编号、状态或目标" />
               </label>
+              <p id="operations-paper-sync-status" class="form-message" role="status" aria-live="polite">正在读取外部策略同步状态…</p>
+              <button id="operations-paper-sync-retry" type="button" disabled>重试连接策略同步</button>
               <div id="operations-strategy-list" class="operations-strategy-list" role="list" aria-live="polite"></div>
             </div>
           </section>

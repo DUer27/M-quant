@@ -135,6 +135,9 @@ const elements = {
   operationsStrategyCount: document.querySelector('#operations-strategy-count'),
   operationsStrategyList: document.querySelector('#operations-strategy-list'),
   operationsStrategySearch: document.querySelector('#operations-strategy-search'),
+  operationsPaperSyncStatus: document.querySelector('#operations-paper-sync-status'),
+  operationsPaperSyncRetry: document.querySelector('#operations-paper-sync-retry'),
+  operationsPaperSyncState: 'loading',
   operationsPaperSelectedIds: new Set(),
   positionStressStart: document.querySelector('#position-stress-start'),
   positionStressStrategySelect: document.querySelector('#position-stress-strategy-select'),
@@ -2578,11 +2581,47 @@ function renderLiveStrategies(signalPack) {
     .join('');
 }
 async function refreshOperationsPaperState() {
-  const response = await request('/paper/api/v1/strategies/selected');
-  elements.operationsPaperSelectedIds = new Set(response.strategy_ids || []);
+  elements.operationsPaperSyncState = 'loading';
+  if (elements.operationsPaperSyncStatus) {
+    elements.operationsPaperSyncStatus.textContent = '正在读取外部策略同步状态…';
+    elements.operationsPaperSyncStatus.dataset.tone = 'muted';
+  }
+  if (elements.operationsPaperSyncRetry) elements.operationsPaperSyncRetry.disabled = true;
+  renderOperationsStrategies({ strategies: currentOperationsStrategies });
+  try {
+    const response = await request('/paper/api/v1/strategies/selected', { signal: AbortSignal.timeout(5000) });
+    if (!Array.isArray(response?.strategy_ids) || !response.strategy_ids.every((id) => typeof id === 'string' && id.trim())) {
+      throw new Error('同步状态响应格式无效');
+    }
+    elements.operationsPaperSelectedIds = new Set(response.strategy_ids);
+    elements.operationsPaperSyncState = 'ready';
+    if (elements.operationsPaperSyncStatus) {
+      elements.operationsPaperSyncStatus.textContent = '外部策略同步已连接。';
+      elements.operationsPaperSyncStatus.dataset.tone = 'success';
+    }
+  } catch (error) {
+    elements.operationsPaperSyncState = 'unavailable';
+    if (elements.operationsPaperSyncStatus) {
+      const loginExpired = /未登录/.test(error.message);
+      const reason = /响应格式/.test(error.message) ? '返回数据不完整，暂时无法确认同步状态。'
+          : '请确认独立 Paper 服务已启动，然后重试连接。';
+      elements.operationsPaperSyncStatus.textContent = loginExpired
+        ? '登录已失效，请重新登录后读取外部策略同步状态。'
+        : `外部策略同步暂不可用。${reason}因子研究和本地模拟盘可继续使用。`;
+      elements.operationsPaperSyncStatus.dataset.tone = 'error';
+    }
+    console.warn('[operations] 外部策略同步状态读取失败', error);
+  } finally {
+    if (elements.operationsPaperSyncRetry) {
+      elements.operationsPaperSyncRetry.disabled = false;
+      elements.operationsPaperSyncRetry.hidden = elements.operationsPaperSyncState === 'ready';
+    }
+    renderOperationsStrategies({ strategies: currentOperationsStrategies });
+  }
 }
 
 async function changeOperationsPaperStrategy(strategyId, selected) {
+  if (elements.operationsPaperSyncState !== 'ready') throw new Error('外部策略同步状态尚未确认，请先重试连接。');
   const endpoint = selected ? '/paper/api/v1/strategies/paper-select' : '/paper/api/v1/strategies/paper-remove';
   const response = await request(endpoint, { body: JSON.stringify({ strategy_id: strategyId, strategy_version: 'm-quant-route-v1' }), headers: { 'Content-Type': 'application/json' }, method: 'POST' });
   elements.operationsPaperSelectedIds[selected ? 'add' : 'delete'](strategyId);
@@ -2596,12 +2635,13 @@ function renderOperationsStrategies(signalPack) {
   if (!elements.operationsStrategyList || !elements.operationsStrategyCount) return;
   const query = String(elements.operationsStrategySearch?.value || '').trim().toLowerCase();
   const filtered = strategies.filter((strategy) => !query || strategySearchText(strategy).includes(query));
+  const syncReady = elements.operationsPaperSyncState === 'ready';
   elements.operationsStrategyCount.textContent = query ? `${filtered.length} / ${strategies.length}` : `${strategies.length} 条`;
   elements.operationsStrategyList.innerHTML = filtered.length ? filtered.map((strategy) => {
     const [statusLabel, statusTone] = labelForStatus(strategy.status);
-    const selected = elements.operationsPaperSelectedIds.has(strategy.id);
+    const selected = syncReady && elements.operationsPaperSelectedIds.has(strategy.id);
     const summary = strategy.objective || strategy.dataBasis || strategy.role || '暂无策略目标说明';
-    return `<article class="operations-strategy-item ${selected ? 'is-paper-selected' : ''}" role="listitem"><div class="operations-strategy-item-main"><strong>${escapeHtml(strategy.name || strategy.id || '未命名策略')}</strong><small>${escapeHtml(strategy.id || '-')}</small></div><span class="tag ${selected ? 'good' : statusTone}">${selected ? '已同步到模拟盘' : escapeHtml(statusLabel)}</span><p>${escapeHtml(summary)}</p><div class="operations-strategy-action"><button type="button" data-paper-select="${escapeHtml(strategy.id)}">${selected ? '移除模拟盘' : '同步到模拟盘'}</button></div></article>`;
+    return `<article class="operations-strategy-item ${selected ? 'is-paper-selected' : ''}" role="listitem"><div class="operations-strategy-item-main"><strong>${escapeHtml(strategy.name || strategy.id || '未命名策略')}</strong><small>${escapeHtml(strategy.id || '-')}</small></div><span class="tag ${selected ? 'good' : statusTone}">${selected ? '已同步到模拟盘' : escapeHtml(statusLabel)}</span><p>${escapeHtml(summary)}</p><div class="operations-strategy-action"><button type="button" data-paper-select="${escapeHtml(strategy.id)}"${syncReady ? '' : ' disabled'}>${syncReady ? (selected ? '移除模拟盘' : '同步到模拟盘') : (elements.operationsPaperSyncState === 'loading' ? '正在确认同步状态' : '外部同步未连接')}</button></div></article>`;
   }).join('') : '<div class="operations-strategy-empty">没有匹配的策略</div>';
 }
 
@@ -3832,7 +3872,7 @@ async function refreshDashboard() {
   track('模拟盘策略清单', importedStrategiesTask, (state) => {
     renderPaperStrategyManagement(currentStrategyDefinitions);
   });
-  track('Paper同步状态', refreshOperationsPaperState(), () => {});
+  tasks.push(refreshOperationsPaperState());
   const strategiesTask = request('/strategy-api/definitions');
   track('操作台策略', request('/strategy-api/live-signals'), renderOperationsStrategies);
   const pipelineTask = request('/research-api/pipeline');
@@ -4513,6 +4553,7 @@ refreshDashboard = async function refreshDashboardWithAgent() {
   return result;
 };
 
+elements.operationsPaperSyncRetry?.addEventListener('click', () => refreshOperationsPaperState());
 elements.operationsStrategySearch?.addEventListener('input', () => {
   renderOperationsStrategies({ strategies: currentOperationsStrategies });
 });
