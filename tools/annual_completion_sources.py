@@ -1,5 +1,6 @@
 """全A整段收尾公开来源：有界请求、断点缓存、拒绝访问立即停止。"""
 import argparse
+import ast
 import hashlib
 import json
 import time
@@ -269,6 +270,75 @@ def szse_halts_export():
         'columns': list(frame.columns), 'rows': frame.to_dict('records'), 'expectedRows': expected, 'complete': True})
 
 
+def adjustment_probe():
+    sources = Sources()
+    for symbol in ('sh600000','sz000001','bj920680'):
+        try:
+            value = sources.fetch('adjustment-probe/'+symbol,
+                'https://finance.sina.com.cn/realstock/company/'+symbol+'/hfq.js')
+            print(json.dumps({'symbol':symbol,'text':value['text'][:1600]},ensure_ascii=True))
+        except (ValueError, requests.RequestException) as error:
+            print(json.dumps({'symbol':symbol,'error':str(error)[:200]}))
+
+
+def adjustments():
+    import math
+    master = read(BASE/'security-master.json')
+    targets = set(master['targetCodes'])
+    stocks = sorted((r for r in master['records'] if r['code'] in targets), key=lambda r:r['code'])
+    source, errors, completed = Sources(), [], []
+    for index, stock in enumerate(stocks):
+        code = stock['code']
+        target = WORK/'adjustments'/(code+'.json')
+        cached = read(target)
+        if cached and cached.get('code') == code and cached.get('verified'):
+            completed.append(code)
+            continue
+        symbol = stock['exchange']+code
+        try:
+            value = read(WORK/'sources/adjustment-probe'/(symbol+'.json'))
+            if not value:
+                value = source.fetch('adjustments/'+code,
+                    'https://finance.sina.com.cn/realstock/company/'+symbol+'/hfq.js')
+            text = value['text']
+            if not text.lstrip().startswith('var '+symbol+'hfq='):
+                raise ValueError('复权来源证券身份不符')
+            payload, _ = json.JSONDecoder().raw_decode(text.split('=',1)[1].lstrip())
+            if not isinstance(payload.get('data'),list) or payload.get('total') != len(payload['data']) or not payload['data']:
+                raise ValueError('复权来源缺失或记录数不符')
+            rows, seen, previous = [], {}, 1.
+            for raw in sorted(payload['data'],key=lambda r:r['d']):
+                day = raw['d']
+                datetime.fromisoformat(day)
+                factor = float(raw['f'])
+                if not math.isfinite(factor) or factor <= 0 or day in seen:
+                    raise ValueError('复权因子无效或日期重复')
+                seen[day] = factor
+                if day > '2025-12-31':
+                    continue
+                if abs(factor-previous) > max(1.,abs(previous))*1e-12:
+                    rows.append({'code':stock['exchange']+'.'+code,'dividOperateDate':day,
+                        'backAdjustFactor':str(raw['f']),'source':'sina.hfq_factor', 'availableAt':day+'T09:00:00+08:00'})
+                previous = factor
+            atomic(target, {'code':code,'source':value['source'],'sourceSha256':value['sha256'],
+                'verified':True,'sourceRows':payload['total'],'rows':rows,
+                'policy':'只保留2025年末及以前实际变动的累计后复权因子；IPO基准不冒充公司行动'})
+            completed.append(code)
+        except (KeyError,ValueError,requests.RequestException) as error:
+            errors.append({'code':code,'error':str(error)[:250]})
+            if isinstance(error,requests.HTTPError) and error.response.status_code in (401,403,429):
+                break
+            if '来源已禁用' in str(error):
+                break
+        if (index+1)%25==0 or index+1==len(stocks):
+            status={'phase':'historical_adjustment_factors','processed':index+1,'total':len(stocks),
+                'completed':len(completed),'failed':len(errors),'updatedAt':datetime.now(timezone.utc).isoformat()}
+            atomic(WORK/'adjustment-progress.json',status)
+            print(json.dumps(status),flush=True)
+    atomic(WORK/'adjustment-collection.json',{'total':len(stocks),'completed':len(completed),'errors':errors,
+        'status':'passed' if len(completed)==len(stocks) else 'partial'})
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--extended', action='store_true')
@@ -279,6 +349,8 @@ if __name__ == '__main__':
     parser.add_argument('--szse-halts', action='store_true')
     parser.add_argument('--szse-probe', action='store_true')
     parser.add_argument('--szse-export', action='store_true')
+    parser.add_argument('--adjustment-probe', action='store_true')
+    parser.add_argument('--adjustments', action='store_true')
     args = parser.parse_args()
     if args.dividends:
         dividend_main()
@@ -290,5 +362,9 @@ if __name__ == '__main__':
         szse_halts(args.szse_probe)
     elif args.szse_export:
         szse_halts_export()
+    elif args.adjustment_probe:
+        adjustment_probe()
+    elif args.adjustments:
+        adjustments()
     else:
         probe(args.extended, args.discover)
