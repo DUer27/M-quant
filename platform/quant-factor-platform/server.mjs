@@ -8322,28 +8322,53 @@ function normalizeQuantEngineerResult(raw, payload) {
       validation_requirements: quantEngineerArray(factor.validation_requirements || factor.validation),
     };
   });
-  const strategyImplementation = rawStrategy.implementation || rawStrategy.execution || {};
-  const strategyCode = quantEngineerValueText(strategyImplementation.code || rawStrategy.code, '');
-  const strategyUniverse = `${quantEngineerUniverse}${rawStrategy.universe || rawStrategy.stock_scope ? `；API补充：${quantEngineerValueText(rawStrategy.universe || rawStrategy.stock_scope)}` : ''}`;
-  const strategy = {
+  const rawStrategies = Array.isArray(result.strategies)
+    ? result.strategies
+    : (Object.keys(rawStrategy).length ? [rawStrategy] : []);
+  const strategies = rawStrategies.map((strategyInput, strategyIndex) => {
+    const strategyImplementation = strategyInput.implementation || strategyInput.execution || {};
+    const strategyCode = quantEngineerValueText(strategyImplementation.code || strategyInput.code, '');
+    const strategyUniverse = `${quantEngineerUniverse}${strategyInput.universe || strategyInput.stock_scope ? `；API补充：${quantEngineerValueText(strategyInput.universe || strategyInput.stock_scope)}` : ''}`;
+    return {
+      contract_version: quantEngineerContractVersion,
+      id: quantEngineerValueText(strategyInput.id || strategyInput.key, `strategy_${String(strategyIndex + 1).padStart(2, '0')}`),
+      name: quantEngineerValueText(strategyInput.name || strategyInput.title, `API 策略草案 ${strategyIndex + 1}`),
+      universe: strategyUniverse,
+      frequency: quantEngineerValueText(strategyInput.frequency || strategyInput.data_frequency, options.horizon || '日频'),
+      ranking: quantEngineerValueText(strategyInput.ranking || strategyInput.selection || strategyInput.logic, '待补充排序逻辑'),
+      factor_inputs: strategyInput.factor_inputs || strategyInput.factors || factors.map((factor) => factor.id),
+      filters: strategyInput.filters || strategyInput.selection_filters || ['排除 ST、退市风险股、上市不足一年'],
+      rebalance: quantEngineerValueText(strategyInput.rebalance || strategyInput.rebalance_rule, '待确定调仓周期'),
+      entry_rule: quantEngineerValueText(strategyInput.entry_rule || strategyInput.entry, '待补充入场规则'),
+      exit_rule: quantEngineerValueText(strategyInput.exit_rule || strategyInput.exit, '待补充退出规则'),
+      position_sizing: strategyInput.position_sizing || strategyInput.sizing || '待定义',
+      execution: strategyInput.execution_rules || strategyInput.execution || { price: 'next_open', limit_up_down: '不得假设必然成交', suspended: '延迟或保留旧仓' },
+      cost_model: strategyInput.cost_model || { commission: '待配置', stamp_duty: '待配置', slippage: '待配置' },
+      risk: quantEngineerValueText(strategyInput.risk || strategyInput.risk_constraints || strategyInput.constraints, '暂不约束'),
+      implementation: { language: strategyImplementation.language || 'python', function_name: strategyImplementation.function_name || 'build_strategy_signals', code: strategyCode },
+      executable_status: strategyCode && (strategyInput.entry_rule || strategyInput.entry) && (strategyInput.exit_rule || strategyInput.exit) ? 'ready' : 'blocked',
+      validation_requirements: quantEngineerArray(strategyInput.validation_requirements || strategyInput.validation),
+    };
+  });
+  const strategy = strategies[0] || {
     contract_version: quantEngineerContractVersion,
-    id: quantEngineerValueText(rawStrategy.id || rawStrategy.key, 'strategy_draft'),
-    name: quantEngineerValueText(rawStrategy.name || rawStrategy.title, 'API 策略草案'),
-    universe: strategyUniverse,
-    frequency: quantEngineerValueText(rawStrategy.frequency || rawStrategy.data_frequency, options.horizon || '日频'),
-    ranking: quantEngineerValueText(rawStrategy.ranking || rawStrategy.selection || rawStrategy.logic, '待补充排序逻辑'),
-    factor_inputs: rawStrategy.factor_inputs || rawStrategy.factors || factors.map((factor) => factor.id),
-    filters: rawStrategy.filters || rawStrategy.selection_filters || ['排除 ST、退市风险股、上市不足一年'],
-    rebalance: quantEngineerValueText(rawStrategy.rebalance || rawStrategy.rebalance_rule, '待确定调仓周期'),
-    entry_rule: quantEngineerValueText(rawStrategy.entry_rule || rawStrategy.entry, '待补充入场规则'),
-    exit_rule: quantEngineerValueText(rawStrategy.exit_rule || rawStrategy.exit, '待补充退出规则'),
-    position_sizing: rawStrategy.position_sizing || rawStrategy.sizing || '待定义',
-    execution: rawStrategy.execution_rules || rawStrategy.execution || { price: 'next_open', limit_up_down: '不得假设必然成交', suspended: '延迟或保留旧仓' },
-    cost_model: rawStrategy.cost_model || { commission: '待配置', stamp_duty: '待配置', slippage: '待配置' },
-    risk: quantEngineerValueText(rawStrategy.risk || rawStrategy.risk_constraints || rawStrategy.constraints, '暂不约束'),
-    implementation: { language: strategyImplementation.language || 'python', function_name: strategyImplementation.function_name || 'build_strategy_signals', code: strategyCode },
-    executable_status: strategyCode && (rawStrategy.entry_rule || rawStrategy.entry) && (rawStrategy.exit_rule || rawStrategy.exit) ? 'ready' : 'blocked',
-    validation_requirements: quantEngineerArray(rawStrategy.validation_requirements || rawStrategy.validation),
+    id: 'strategy_draft',
+    name: '未生成策略',
+    universe: quantEngineerUniverse,
+    frequency: options.horizon || '日频',
+    ranking: '待补充排序逻辑',
+    factor_inputs: factors.map((factor) => factor.id),
+    filters: [],
+    rebalance: '待确定调仓周期',
+    entry_rule: '待补充入场规则',
+    exit_rule: '待补充退出规则',
+    position_sizing: '待定义',
+    execution: {},
+    cost_model: {},
+    risk: '暂不约束',
+    implementation: { language: 'python', function_name: 'build_strategy_signals', code: '' },
+    executable_status: 'blocked',
+    validation_requirements: [],
   };
   return {
     contract_version: quantEngineerContractVersion,
@@ -8359,8 +8384,9 @@ function normalizeQuantEngineerResult(raw, payload) {
     insights: quantEngineerArray(rawInsights).slice(0, 12),
     factors,
     strategy,
+    strategies,
     validation: quantEngineerArray(rawValidation).slice(0, 12),
-    execution_readiness: { factor_ready_count: factors.filter((factor) => factor.executable_status === 'ready').length, factor_blocked_count: factors.filter((factor) => factor.executable_status !== 'ready').length, strategy_status: strategy.executable_status, next_step: strategy.executable_status === 'ready' ? '可进入适配器和回测预检' : '补齐执行代码、入口/退出规则和数据字段后再进入回测' },
+    execution_readiness: { factor_ready_count: factors.filter((factor) => factor.executable_status === 'ready').length, factor_blocked_count: factors.filter((factor) => factor.executable_status !== 'ready').length, strategy_status: strategy.executable_status, strategy_count: strategies.length, next_step: strategy.executable_status === 'ready' ? '可进入适配器和回测预检' : '补齐执行代码、入口/退出规则和数据字段后再进入回测' },
   };
 }
 
@@ -8435,7 +8461,7 @@ async function analyzeWithQuantEngineerApi(payload) {
     options: { ...(payload.options || {}), market: quantEngineerMarket, universe: quantEngineerUniverse },
     constraints: quantEngineerConstraints,
   };
-  const systemPrompt = `你是量化工程开发师。请把用户提供的策略资料、财报或研报转换成可验证的量化研究蓝图。只输出严格 JSON，不要 Markdown，不要额外解释。JSON 必须符合 quant-engineer.blueprint.v2：包含 contract_version、meta、insights、factors、strategy、validation、execution_readiness。每个 factor 必须包含 id、name、formula、expression、direction、data_requirements、frequency、availability_lag、preprocessing、missing_data_policy、implementation（language、function_name、code）、validation_requirements、executable_status；strategy 必须包含 id、name、universe、frequency、factor_inputs、filters、ranking、rebalance、entry_rule、exit_rule、position_sizing、execution、cost_model、risk、implementation（language、function_name、code）、validation_requirements、executable_status。必须严格遵守以下系统约束：${quantEngineerConstraints.join('；')} 严禁编造历史收益、回测结果或实盘结论；无法确认的数据请明确写入 validation。`;
+  const systemPrompt = `你是量化工程开发师。请把用户提供的策略资料、财报或研报转换成可验证的量化研究蓝图。只输出严格 JSON，不要 Markdown，不要额外解释。JSON 必须符合 quant-engineer.blueprint.v2：包含 contract_version、meta、insights、factors、strategy、validation、execution_readiness。每个 factor 必须包含 id、name、formula、expression、direction、data_requirements、frequency、availability_lag、preprocessing、missing_data_policy、implementation（language、function_name、code）、validation_requirements、executable_status；strategy 必须包含 id、name、universe、frequency、factor_inputs、filters、ranking、rebalance、entry_rule、exit_rule、position_sizing、execution、cost_model、risk、implementation（language、function_name、code）、validation_requirements、executable_status。必须严格遵守以下系统约束：${quantEngineerConstraints.join('；')} 严禁编造历史收益、回测结果或实盘结论；无法确认的数据请明确写入 validation。不要为了凑数量生成策略；但也不要把资料中独立的逻辑强行合并，资料支持多少个独立策略就输出多少个，不设固定数量上限。`;
   const userPrompt = JSON.stringify({ material: String(constrainedPayload.material || '').slice(0, 120000), files: constrainedPayload.files || [], options: constrainedPayload.options || {}, constraints: constrainedPayload.constraints });
   const endpoints = quantEngineerApiProtocol === 'responses'
     ? [`${quantEngineerApiBaseUrl}/responses`]

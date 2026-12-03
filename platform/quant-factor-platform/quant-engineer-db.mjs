@@ -1,5 +1,6 @@
 import { DatabaseSync } from 'node:sqlite';
 import { createHash, randomUUID } from 'node:crypto';
+import { inflateSync } from 'node:zlib';
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, unlinkSync, writeFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
@@ -129,6 +130,49 @@ export function createQuantEngineerDb({ platformRoot }) {
   ensureColumn('strategies', 'contract_version', "TEXT NOT NULL DEFAULT 'quant-engineer.blueprint.v2'");
   ensureColumn('strategies', 'implementation_code', 'TEXT');
 
+  function decodePdfLiteral(value) {
+    return value.replace(/\(\\([\\\\()])/g, '$1').replace(/\\n/g, '\n').replace(/\\r/g, '\r').replace(/\\t/g, '\t').replace(/\\([0-7]{1,3})/g, (_, octal) => String.fromCharCode(parseInt(octal, 8)));
+  }
+
+  function extractPdfText(filePath) {
+    const popplerCandidates = [
+      process.env.PDFTOTEXT_PATH,
+      '/Users/Admin/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/poppler/poppler/bin/pdftotext',
+      '/Users/Admin/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/poppler/bin/pdftotext',
+      'pdftotext',
+    ].filter(Boolean);
+    for (const executable of popplerCandidates) {
+      const result = spawnSync(executable, ['-layout', filePath, '-'], { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
+      if (result.status === 0 && result.stdout?.trim()) return result.stdout.replace(/\u0000/g, '').trim();
+    }
+    let buffer;
+    try { buffer = readFileSync(filePath); } catch { return null; }
+    const source = buffer.toString('latin1');
+    const chunks = [];
+    let offset = 0;
+    while (true) {
+      const streamStart = source.indexOf('stream', offset);
+      if (streamStart < 0) break;
+      const dictionary = source.slice(Math.max(0, source.lastIndexOf('obj', streamStart - 1)), streamStart);
+      const dataStart = source[streamStart + 6] === '\r' && source[streamStart + 7] === '\n' ? streamStart + 8 : streamStart + 7;
+      const dataEnd = source.indexOf('endstream', dataStart);
+      if (dataEnd < 0) break;
+      let stream = buffer.subarray(dataStart, dataEnd);
+      if (/FlateDecode/.test(dictionary)) {
+        try { stream = inflateSync(stream); } catch { offset = dataEnd + 9; continue; }
+      }
+      const text = stream.toString('latin1');
+      const pieces = [];
+      for (const match of text.matchAll(/\((?:\\.|[^\\)])*\)\s*Tj/g)) pieces.push(decodePdfLiteral(match[0].replace(/\)\s*Tj$/, '').slice(1)));
+      for (const match of text.matchAll(/\[(.*?)\]\s*TJ/gs)) {
+        for (const item of match[1].matchAll(/\((?:\\.|[^\\)])*\)/g)) pieces.push(decodePdfLiteral(item[0].slice(1, -1)));
+      }
+      if (pieces.length) chunks.push(pieces.join(' '));
+      offset = dataEnd + 9;
+    }
+    return chunks.join('\n').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim() || null;
+  }
+
   function extractDocxText(filePath) {
     const result = spawnSync('unzip', ['-p', filePath, 'word/document.xml'], { encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 });
     if (result.status !== 0 || !result.stdout) return null;
@@ -179,7 +223,7 @@ export function createQuantEngineerDb({ platformRoot }) {
     const finalStoredName = existing?.stored_name || storedName;
     const finalStoragePath = existing?.storage_path || storagePath;
     writeFileSync(finalStoragePath, buffer);
-    const extractedText = contentText || (extension === '.docx' ? extractDocxText(finalStoragePath) : null);
+    const extractedText = contentText || (extension === '.docx' ? extractDocxText(finalStoragePath) : extension === '.pdf' ? extractPdfText(finalStoragePath) : null);
     const finalContentText = extractedText || contentText;
     if (existing) {
       db.prepare(`UPDATE documents SET original_name = ?, mime_type = ?, extension = ?, size_bytes = ?, sha256 = ?, storage_path = ?, content_text = ?, source_kind = ?, status = 'stored', updated_at = ? WHERE id = ?`).run(
@@ -225,6 +269,7 @@ export function createQuantEngineerDb({ platformRoot }) {
     const title = String(input.title || strategy.name || '量化工程分析');
     const options = input.options || {};
     const factorRows = Array.isArray(result.factors) ? result.factors : [];
+    const strategyRows = Array.isArray(result.strategies) ? result.strategies : (result.strategy && Object.keys(result.strategy).length ? [result.strategy] : []);
     const validationRows = Array.isArray(result.validation) ? result.validation : [];
     const documentIds = Array.isArray(input.documentIds) ? input.documentIds.filter(Boolean) : [];
 
@@ -242,7 +287,7 @@ export function createQuantEngineerDb({ platformRoot }) {
         const implementation = factor.implementation || factor.execution || {};
         factorInsert.run(factorId, analysisId, String(factor.id || factor.key || factor.name || factorId), String(factor.name || '未命名因子'), factor.formula || factor.expression || null, factor.direction || null, factor.source || null, factor.confidence == null ? null : Number(factor.confidence), String(factor.executable_status || factor.execution_status || 'blocked'), String(factor.contract_version || 'quant-engineer.blueprint.v2'), implementation.code || factor.code || null, JSON.stringify(factor), timestamp, timestamp);
       }
-      if (strategy && Object.keys(strategy).length) {
+      for (const strategy of strategyRows) {
         const strategyId = id('strategy');
         const implementation = strategy.implementation || strategy.execution || {};
         db.prepare(`INSERT INTO strategies (id, analysis_id, strategy_key, name, universe, ranking, rebalance, risk_constraints, status, executable_status, contract_version, implementation_code, definition_json, created_at, updated_at)

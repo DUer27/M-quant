@@ -283,12 +283,13 @@ function buildDemoResult(text) {
 function renderResult(result) {
   state.result = result;
   const { factors, strategy, validation, insights, meta } = result;
+  const strategies = Array.isArray(result.strategies) && result.strategies.length ? result.strategies : [strategy];
   setText('#quant-engineer-source-count', String(meta.sourceCount));
   setText('#quant-engineer-insight-count', String(insights.length));
   setText('#quant-engineer-factor-count', String(factors.length));
-  setText('#quant-engineer-strategy-count', '1');
+  setText('#quant-engineer-strategy-count', String(strategies.length));
   setText('#quant-engineer-factor-badge', String(factors.length));
-  setText('#quant-engineer-result-summary', `已从 ${meta.chars} 个字符中提炼 ${insights.length} 条研究要点，生成 ${factors.length} 个候选因子和 1 个策略草案；执行状态：${result.execution_readiness?.strategy_status === 'ready' ? '可进入回测预检' : '待补齐执行字段'}。`);
+  setText('#quant-engineer-result-summary', `已从 ${meta.chars} 个字符中提炼 ${insights.length} 条研究要点，生成 ${factors.length} 个候选因子和 ${strategies.length} 个策略草案；执行状态：${result.execution_readiness?.strategy_status === 'ready' ? '可进入回测预检' : '待补齐执行字段'}。`);
   setText('#quant-engineer-run-status', '分析完成');
   $('#quant-engineer-run-status')?.classList.remove('neutral', 'pending');
   $('#quant-engineer-run-status')?.classList.add('good');
@@ -296,7 +297,7 @@ function renderResult(result) {
   $('#quant-engineer-export').disabled = false;
 
   $('#quant-engineer-result-factors').innerHTML = `<div class="quant-engineer-insight-strip"><strong>识别要点</strong>${insights.map((item) => `<span>${escapeHtml(item)}</span>`).join('')}</div><div class="quant-engineer-factor-grid">${factors.map((factor) => `<article class="quant-engineer-factor-card"><div class="quant-engineer-card-head"><span class="quant-engineer-factor-id">${escapeHtml(factor.id)}</span><span class="tag ${factor.executable_status === 'ready' ? 'good' : 'pending'}">${escapeHtml(factor.executable_status === 'ready' ? '可执行' : '待补齐')}</span></div><h3>${escapeHtml(factor.name)}</h3><p><strong>计算表达：</strong>${escapeHtml(factor.formula)}</p><p><strong>方向：</strong>${escapeHtml(factor.direction)}　<strong>来源：</strong>${escapeHtml(factor.source)}</p><div class="quant-engineer-card-footer"><span>${escapeHtml(factor.executable_status === 'ready' ? '已具备执行定义，仍需回测验证' : '缺少执行字段')}</span><button type="button" data-quant-copy-factor="${escapeHtml(factor.id)}">复制因子定义</button></div></article>`).join('')}</div>`;
-  $('#quant-engineer-result-strategy').innerHTML = `<div class="quant-engineer-strategy-card"><div class="quant-engineer-card-head"><span class="tag neutral">策略草案</span><span class="quant-engineer-draft-state">${escapeHtml(strategy.executable_status === 'ready' ? '可执行草案' : '待补齐执行定义')}</span></div><h3>${escapeHtml(strategy.name)}</h3><dl><div><dt>股票范围</dt><dd>${escapeHtml(strategy.universe)}</dd></div><div><dt>排序逻辑</dt><dd><code>${escapeHtml(strategy.ranking)}</code></dd></div><div><dt>调仓规则</dt><dd>${escapeHtml(strategy.rebalance)}</dd></div><div><dt>风险约束</dt><dd>${escapeHtml(strategy.risk)}</dd></div></dl><div class="quant-engineer-strategy-actions"><button type="button" class="primary" data-quant-create-strategy>带入策略回测</button><span>仅生成草案，不会自动执行</span></div></div>`;
+  $('#quant-engineer-result-strategy').innerHTML = `<div class="quant-engineer-strategy-library-grid quant-engineer-result-strategy-grid">${strategies.map((item) => `<article class="quant-engineer-strategy-card"><div class="quant-engineer-card-head"><span class="tag ${item.executable_status === 'ready' ? 'good' : 'neutral'}">${escapeHtml(item.executable_status === 'ready' ? '可执行草案' : '待补齐执行定义')}</span><span class="quant-engineer-draft-state">${escapeHtml(item.id || 'strategy')}</span></div><h3>${escapeHtml(item.name)}</h3><dl><div><dt>股票范围</dt><dd>${escapeHtml(item.universe || '')}</dd></div><div><dt>排序逻辑</dt><dd><code>${escapeHtml(item.ranking || '')}</code></dd></div><div><dt>调仓规则</dt><dd>${escapeHtml(item.rebalance || '')}</dd></div><div><dt>风险约束</dt><dd>${escapeHtml(item.risk || '')}</dd></div></dl><div class="quant-engineer-strategy-actions"><button type="button" class="primary" data-quant-create-strategy>带入策略回测</button><span>${escapeHtml(item.executable_status === 'ready' ? '可进入回测预检' : '需补齐执行字段')}</span></div></article>`).join('')}</div>`;
   $('#quant-engineer-result-validation').innerHTML = `<div class="quant-engineer-validation-list">${validation.map((item, index) => `<article><span>${index + 1}</span><div><strong>${index < 2 ? '数据与口径' : '验证路径'}</strong><p>${escapeHtml(item)}</p></div></article>`).join('')}</div>`;
   setStepState('parse', 'done'); setStepState('factor', 'done'); setStepState('strategy', 'done'); setStepState('validate', 'done');
 }
