@@ -106,7 +106,7 @@ const DB_API = '/quant-engineer-api';
 async function requestDatabase(path, options = {}) {
   const response = await fetch(`${DB_API}${path}`, { headers: { 'Content-Type': 'application/json', ...(options.headers || {}) }, ...options });
   const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data.error || `数据库请求失败（${response.status}）`);
+  if (!response.ok) { const error = new Error(data.error || `数据库请求失败（${response.status}）`); error.status = response.status; throw error; }
   return data;
 }
 
@@ -382,7 +382,12 @@ async function analyze() {
       setText('#quant-engineer-input-status', `分析完成，但数据库保存失败：${storageError.message}`);
     }
   } catch (error) {
-    if (usingExternalApi || usingServerApi) {
+    if (error.status === 409) {
+      setSignal('engine', 'error', '重复结果未保存');
+      setText('#quant-engineer-run-status', '重复分析已阻止');
+      setText('#quant-engineer-input-status', '本次结果与历史分析完全相同，未重复写入数据库。请调整分析目标或重新选择资料范围。');
+      $('#quant-engineer-run-status')?.classList.add('watch');
+    } else if (usingExternalApi || usingServerApi) {
       const fallback = buildDemoResult(text);
       renderResult(fallback);
       setSignal('engine', 'local', '本地兜底模式');
