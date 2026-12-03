@@ -2974,3 +2974,16 @@ meter {
 .quant-engineer-db-download { align-items: center; background: #f7fafc; border: 1px solid var(--border); border-radius: 5px; color: var(--primary); display: grid; flex: 0 0 auto; font-size: 16px; height: 24px; place-items: center; text-decoration: none; width: 24px; }
 .quant-engineer-db-download:hover { background: var(--primary-soft); border-color: var(--primary); }
 .quant-engineer-detail-download { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+
+.quant-engineer-history-toolbar { align-items: center; display: flex; gap: 8px; margin-bottom: 10px; }
+.quant-engineer-history-toolbar .quant-engineer-library-search { flex: 1; min-width: 0; }
+.quant-engineer-history-list { display: grid; gap: 7px; max-height: 280px; overflow-y: auto; }
+.quant-engineer-history-item { align-items: center; background: #fbfdff; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; display: flex; gap: 8px; justify-content: space-between; padding: 10px; text-align: left; width: 100%; }
+.quant-engineer-history-item:hover, .quant-engineer-history-item.is-selected { background: var(--primary-soft); border-color: var(--primary); }
+.quant-engineer-history-item strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.quant-engineer-history-item small { color: var(--muted); flex: 0 0 auto; font-size: 10px; }
+.quant-engineer-history-selected { background: #f1fbf7; border: 1px solid #a9ddce; border-radius: 7px; color: var(--success); font-size: 11px; margin-top: 9px; padding: 9px 10px; }
+
+.quant-engineer-library-delete { align-items: center; background: transparent; border: 0; border-radius: 5px; color: #a16b70; cursor: pointer; display: grid; font-size: 17px; height: 24px; line-height: 1; place-items: center; position: absolute; right: 8px; top: 8px; width: 24px; z-index: 2; }
+.quant-engineer-library-delete:hover { background: #fff0f1; color: #b4232f; }
+.quant-engineer-library-panel .quant-engineer-factor-card, .quant-engineer-library-panel .quant-engineer-strategy-card { padding-top: 16px; }

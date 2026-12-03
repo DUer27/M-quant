@@ -337,6 +337,20 @@ export function createQuantEngineerDb({ platformRoot }) {
     return { ...documentRow(row), contentText: row.content_text || null };
   }
 
+  function deleteFactor(factorId) {
+    const row = db.prepare('SELECT * FROM factors WHERE id = ?').get(factorId);
+    if (!row) return null;
+    db.prepare('DELETE FROM factors WHERE id = ?').run(factorId);
+    return { id: row.id, name: row.name, analysisId: row.analysis_id };
+  }
+
+  function deleteStrategy(strategyId) {
+    const row = db.prepare('SELECT * FROM strategies WHERE id = ?').get(strategyId);
+    if (!row) return null;
+    db.prepare('DELETE FROM strategies WHERE id = ?').run(strategyId);
+    return { id: row.id, name: row.name, analysisId: row.analysis_id };
+  }
+
   function getFactor(factorId) {
     const row = db.prepare('SELECT * FROM factors WHERE id = ?').get(factorId);
     if (!row) return null;
@@ -386,6 +400,8 @@ export function createQuantEngineerDb({ platformRoot }) {
     saveDocument,
     deleteDocument,
     getDocument,
+    deleteFactor,
+    deleteStrategy,
     getFactor,
     getStrategy,
     saveAnalysis,

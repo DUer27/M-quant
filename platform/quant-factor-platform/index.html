@@ -435,6 +435,7 @@
               <div class="quant-engineer-input-tabs" role="tablist" aria-label="资料输入方式">
                 <button type="button" class="active" data-quant-input-tab="text" role="tab" aria-selected="true">粘贴文本</button>
                 <button type="button" data-quant-input-tab="file" role="tab" aria-selected="false">上传文件</button>
+                <button type="button" data-quant-input-tab="history" role="tab" aria-selected="false">历史文件</button>
               </div>
               <div class="quant-engineer-input-pane" data-quant-input-pane="text">
                 <label class="agent-field">
@@ -444,6 +445,11 @@
 智能体会从文本中识别：投资逻辑、可观测变量、方向、频率、适用市场与风险约束。"></textarea>
                 </label>
                 <div class="quant-engineer-input-meta"><span id="quant-engineer-char-count">0 字符</span><span>建议输入 300 字以上</span></div>
+              </div>
+              <div class="quant-engineer-input-pane" data-quant-input-pane="history" hidden>
+                <div class="quant-engineer-history-toolbar"><input id="quant-engineer-history-search" class="quant-engineer-library-search" type="search" placeholder="搜索已保存资料" aria-label="搜索历史资料" /><button id="quant-engineer-history-refresh" type="button" class="button-lite">刷新</button></div>
+                <div id="quant-engineer-history-list" class="quant-engineer-history-list"><span class="agent-empty-state">正在读取历史资料…</span></div>
+                <div id="quant-engineer-history-selected" class="quant-engineer-history-selected" hidden></div>
               </div>
               <div class="quant-engineer-input-pane" data-quant-input-pane="file" hidden>
                 <label class="quant-engineer-dropzone" for="quant-engineer-file">

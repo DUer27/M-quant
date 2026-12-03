@@ -8555,6 +8555,20 @@ async function handleApi(req, res, pathname) {
       sendJson(res, document);
       return true;
     }
+    if (req.method === 'DELETE' && pathname.startsWith('/quant-engineer-api/factors/')) {
+      if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) { sendError(res, '只允许从本平台删除因子', 403); return true; }
+      const deleted = quantEngineerDb.deleteFactor(pathname.split('/').pop());
+      if (!deleted) { sendError(res, '因子记录不存在', 404); return true; }
+      sendJson(res, { deleted: true, factor: deleted });
+      return true;
+    }
+    if (req.method === 'DELETE' && pathname.startsWith('/quant-engineer-api/strategies/')) {
+      if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) { sendError(res, '只允许从本平台删除策略', 403); return true; }
+      const deleted = quantEngineerDb.deleteStrategy(pathname.split('/').pop());
+      if (!deleted) { sendError(res, '策略记录不存在', 404); return true; }
+      sendJson(res, { deleted: true, strategy: deleted });
+      return true;
+    }
     if (req.method === 'GET' && pathname.startsWith('/quant-engineer-api/factors/')) {
       const factor = quantEngineerDb.getFactor(pathname.split('/').pop());
       if (!factor) { sendError(res, '因子记录不存在', 404); return true; }

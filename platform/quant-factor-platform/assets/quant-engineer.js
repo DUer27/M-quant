@@ -14,6 +14,8 @@ const state = {
   materials: [],
   typedDocumentId: null,
   typedDocumentText: '',
+  historyDocument: null,
+  historyDocuments: [],
   autoSaveTimer: null,
   fileReadPromise: Promise.resolve(),
   serverApiConfigured: false,
@@ -93,9 +95,10 @@ function setRunning(running) {
 
 function sourceText() {
   const typed = $('#quant-engineer-material')?.value.trim() || '';
+  const history = state.historyDocument?.contentText || '';
   const uploaded = state.materials.filter((item) => item.text).map((item) => item.text).join('\n');
   const fileFallback = !uploaded && state.materials.length ? `已上传资料文件：${state.materials.map((item) => item.name).join('、')}；请使用文件内容进行解析。` : '';
-  return [typed, uploaded, fileFallback].filter(Boolean).join('\n').trim();
+  return [typed, history, uploaded, fileFallback].filter(Boolean).join('\n').trim();
 }
 
 const DB_API = '/quant-engineer-api';
@@ -124,6 +127,7 @@ async function fileToBase64(file) {
 
 async function persistMaterials(text) {
   const documentIds = [];
+  if (state.historyDocument?.id) documentIds.push(state.historyDocument.id);
   const typed = $('#quant-engineer-material')?.value.trim() || '';
   if (typed) {
     if (!state.typedDocumentId || state.typedDocumentText !== typed) {
@@ -147,6 +151,34 @@ async function persistMaterials(text) {
     documentIds.push(entry.documentId);
   }
   return [...new Set(documentIds)];
+}
+
+function renderHistoryDocuments() {
+  const query = ($('#quant-engineer-history-search')?.value || '').trim().toLowerCase();
+  const items = state.historyDocuments.filter((item) => !query || item.name.toLowerCase().includes(query));
+  const list = $('#quant-engineer-history-list');
+  if (!items.length) { list.innerHTML = '<span class="agent-empty-state">没有匹配的历史资料</span>'; return; }
+  list.innerHTML = items.map((item) => `<button type="button" class="quant-engineer-history-item ${state.historyDocument?.id === item.id ? 'is-selected' : ''}" data-quant-history-id="${escapeHtml(item.id)}"><strong>${escapeHtml(item.name)}</strong><small>${formatBytes(item.sizeBytes)} · ${escapeHtml(item.extension || '')}</small></button>`).join('');
+}
+
+async function loadHistoryDocuments() {
+  try {
+    state.historyDocuments = await requestDatabase('/documents?limit=200');
+    renderHistoryDocuments();
+  } catch (error) {
+    $('#quant-engineer-history-list').innerHTML = `<span class="agent-empty-state">历史资料读取失败：${escapeHtml(error.message)}</span>`;
+  }
+}
+
+async function selectHistoryDocument(documentId) {
+  try {
+    const document = await requestDatabase(`/documents/${encodeURIComponent(documentId)}`);
+    state.historyDocument = document;
+    setText('#quant-engineer-history-selected', `已选择：${document.name}，正文 ${document.contentText?.length || 0} 字符，将直接用于本次分析。`);
+    $('#quant-engineer-history-selected').hidden = false;
+    setText('#quant-engineer-input-status', `已载入历史资料：${document.name}。`);
+    renderHistoryDocuments();
+  } catch (error) { setText('#quant-engineer-input-status', `历史资料载入失败：${error.message}`); }
 }
 
 function scheduleMaterialAutosave() {
@@ -174,11 +206,11 @@ async function persistAnalysis(result, payload, documentIds) {
 }
 
 function renderFactorLibraryCard(item) {
-  return `<article class="quant-engineer-factor-card" data-quant-open-detail="factor" data-detail-id="${escapeHtml(item.id)}" tabindex="0" role="button" aria-label="查看因子${escapeHtml(item.name)}详情"><div class="quant-engineer-card-head"><span class="quant-engineer-factor-id">${escapeHtml(item.factor_key || item.id)}</span><span class="tag ${item.executable_status === 'ready' ? 'good' : 'pending'}">${escapeHtml(item.executable_status === 'ready' ? '可执行' : '待补齐')}</span></div><h3>${escapeHtml(item.name)}</h3><p><strong>计算表达：</strong>${escapeHtml(item.formula || '待补充计算表达式')}</p><p><strong>方向：</strong>${escapeHtml(item.direction || '待确认')}　<strong>来源：</strong>${escapeHtml(item.source || 'API / 研究资料')}</p><div class="quant-engineer-card-footer"><span>置信度 ${escapeHtml(item.confidence ?? '待评估')}</span></div></article>`;
+  return `<article class="quant-engineer-factor-card" data-quant-open-detail="factor" data-detail-id="${escapeHtml(item.id)}" tabindex="0" role="button" aria-label="查看因子${escapeHtml(item.name)}详情"><button type="button" class="quant-engineer-library-delete" data-quant-delete-factor="${escapeHtml(item.id)}" aria-label="删除因子${escapeHtml(item.name)}" title="删除因子">×</button><div class="quant-engineer-card-head"><span class="quant-engineer-factor-id">${escapeHtml(item.factor_key || item.id)}</span><span class="tag ${item.executable_status === 'ready' ? 'good' : 'pending'}">${escapeHtml(item.executable_status === 'ready' ? '可执行' : '待补齐')}</span></div><h3>${escapeHtml(item.name)}</h3><p><strong>计算表达：</strong>${escapeHtml(item.formula || '待补充计算表达式')}</p><p><strong>方向：</strong>${escapeHtml(item.direction || '待确认')}　<strong>来源：</strong>${escapeHtml(item.source || 'API / 研究资料')}</p><div class="quant-engineer-card-footer"><span>置信度 ${escapeHtml(item.confidence ?? '待评估')}</span></div></article>`;
 }
 
 function renderStrategyLibraryCard(item) {
-  return `<article class="quant-engineer-strategy-card" data-quant-open-detail="strategy" data-detail-id="${escapeHtml(item.id)}" tabindex="0" role="button" aria-label="查看策略${escapeHtml(item.name)}详情"><div class="quant-engineer-card-head"><span class="tag neutral">策略草案</span><span class="quant-engineer-draft-state">${escapeHtml(item.executable_status === 'ready' ? '可执行' : '待补齐')}</span></div><h3>${escapeHtml(item.name)}</h3><dl><div><dt>股票范围</dt><dd>${escapeHtml(item.universe || '待确定股票范围')}</dd></div><div><dt>排序逻辑</dt><dd><code>${escapeHtml(item.ranking || '待补充排序逻辑')}</code></dd></div><div><dt>调仓规则</dt><dd>${escapeHtml(item.rebalance || '日频')}</dd></div><div><dt>风险约束</dt><dd>${escapeHtml(item.risk_constraints || '暂不约束')}</dd></div></dl><div class="quant-engineer-strategy-actions"><span>点击查看详情</span></div></article>`;
+  return `<article class="quant-engineer-strategy-card" data-quant-open-detail="strategy" data-detail-id="${escapeHtml(item.id)}" tabindex="0" role="button" aria-label="查看策略${escapeHtml(item.name)}详情"><button type="button" class="quant-engineer-library-delete" data-quant-delete-strategy="${escapeHtml(item.id)}" aria-label="删除策略${escapeHtml(item.name)}" title="删除策略">×</button><div class="quant-engineer-card-head"><span class="tag neutral">策略草案</span><span class="quant-engineer-draft-state">${escapeHtml(item.executable_status === 'ready' ? '可执行' : '待补齐')}</span></div><h3>${escapeHtml(item.name)}</h3><dl><div><dt>股票范围</dt><dd>${escapeHtml(item.universe || '待确定股票范围')}</dd></div><div><dt>排序逻辑</dt><dd><code>${escapeHtml(item.ranking || '待补充排序逻辑')}</code></dd></div><div><dt>调仓规则</dt><dd>${escapeHtml(item.rebalance || '日频')}</dd></div><div><dt>风险约束</dt><dd>${escapeHtml(item.risk_constraints || '暂不约束')}</dd></div></dl><div class="quant-engineer-strategy-actions"><span>点击查看详情</span></div></article>`;
 }
 
 function renderPersistentLibraries(factors, strategies) {
@@ -213,8 +245,8 @@ function renderDatabaseOverview(overview) {
   const strategies = overview.strategies || [];
   renderPersistentLibraries(factors, strategies);
   $('#quant-engineer-db-document-list').innerHTML = documents.length ? documents.map((item) => `<div class="quant-engineer-db-item"><button type="button" class="quant-engineer-db-item-main" data-quant-open-detail="document" data-detail-id="${escapeHtml(item.id)}" title="打开${escapeHtml(item.name)}"><strong>${escapeHtml(item.name)}</strong><small>${formatBytes(item.sizeBytes)}</small></button><a class="quant-engineer-db-download" href="/quant-engineer-api/documents/${encodeURIComponent(item.id)}/download" title="下载资料" aria-label="下载${escapeHtml(item.name)}">↓</a><button type="button" class="quant-engineer-db-delete" data-quant-delete-document="${escapeHtml(item.id)}" aria-label="删除${escapeHtml(item.name)}" title="删除资料">×</button></div>`).join('') : '<span class="agent-empty-state">暂无资料</span>';
-  $('#quant-engineer-db-factor-list').innerHTML = factors.slice(0, 8).length ? factors.slice(0, 8).map((item) => `<div class="quant-engineer-db-item"><button type="button" class="quant-engineer-db-item-main" data-quant-open-detail="factor" data-detail-id="${escapeHtml(item.id)}"><strong title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</strong><small>${escapeHtml(item.status || 'candidate')}</small></button></div>`).join('') : '<span class="agent-empty-state">暂无因子</span>';
-  $('#quant-engineer-db-strategy-list').innerHTML = strategies.slice(0, 8).length ? strategies.slice(0, 8).map((item) => `<div class="quant-engineer-db-item"><button type="button" class="quant-engineer-db-item-main" data-quant-open-detail="strategy" data-detail-id="${escapeHtml(item.id)}"><strong title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</strong><small>${escapeHtml(item.status || 'draft')}</small></button></div>`).join('') : '<span class="agent-empty-state">暂无策略</span>';
+  $('#quant-engineer-db-factor-list').innerHTML = factors.slice(0, 8).length ? factors.slice(0, 8).map((item) => `<div class="quant-engineer-db-item"><button type="button" class="quant-engineer-db-item-main" data-quant-open-detail="factor" data-detail-id="${escapeHtml(item.id)}"><strong title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</strong><small>${escapeHtml(item.status || 'candidate')}</small></button><button type="button" class="quant-engineer-db-delete" data-quant-delete-factor="${escapeHtml(item.id)}" aria-label="删除${escapeHtml(item.name)}" title="删除因子">×</button></div>`).join('') : '<span class="agent-empty-state">暂无因子</span>';
+  $('#quant-engineer-db-strategy-list').innerHTML = strategies.slice(0, 8).length ? strategies.slice(0, 8).map((item) => `<div class="quant-engineer-db-item"><button type="button" class="quant-engineer-db-item-main" data-quant-open-detail="strategy" data-detail-id="${escapeHtml(item.id)}"><strong title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</strong><small>${escapeHtml(item.status || 'draft')}</small></button><button type="button" class="quant-engineer-db-delete" data-quant-delete-strategy="${escapeHtml(item.id)}" aria-label="删除${escapeHtml(item.name)}" title="删除策略">×</button></div>`).join('') : '<span class="agent-empty-state">暂无策略</span>';
 }
 
 async function loadEngineStatus() {
@@ -400,13 +432,13 @@ function clearAll() {
   const fileInput = $('#quant-engineer-file');
   if (fileInput) fileInput.value = '';
   clearTimeout(state.autoSaveTimer);
-  state.materials = []; state.typedDocumentId = null; state.typedDocumentText = ''; state.fileReadPromise = Promise.resolve(); state.result = null;
+  state.materials = []; state.typedDocumentId = null; state.typedDocumentText = ''; state.historyDocument = null; state.fileReadPromise = Promise.resolve(); state.result = null;
   updateCharCount();
   setText('#quant-engineer-source-count', '0'); setText('#quant-engineer-insight-count', '0'); setText('#quant-engineer-factor-count', '0'); setText('#quant-engineer-strategy-count', '0'); setText('#quant-engineer-factor-badge', '0');
   setText('#quant-engineer-run-status', '等待输入');
   $('#quant-engineer-run-status')?.classList.remove('good', 'pending'); $('#quant-engineer-run-status')?.classList.add('neutral');
   $('#quant-engineer-save').disabled = true; $('#quant-engineer-export').disabled = true;
-  $('#quant-engineer-file-list').innerHTML = '<span class="agent-empty-state">尚未选择文件</span>';
+  $('#quant-engineer-file-list').innerHTML = '<span class="agent-empty-state">尚未选择文件</span>'; $('#quant-engineer-history-selected').hidden = true;
   $('#quant-engineer-result-factors').innerHTML = '<div class="agent-empty-state">尚未生成结果。先输入资料并点击“开始分析”。</div>';
   $('#quant-engineer-result-strategy').innerHTML = '<div class="agent-empty-state">策略草案将在分析完成后生成。</div>';
   $('#quant-engineer-result-validation').innerHTML = '<div class="agent-empty-state">验证建议将在分析完成后生成。</div>';
@@ -461,6 +493,15 @@ function closeDetail() {
   if (modal) modal.hidden = true;
 }
 
+async function deleteLibraryRecord(kind, id, name) {
+  if (!window.confirm(`确定删除${kind === 'factor' ? '因子' : '策略'}“${name}”吗？原始资料和分析记录不会删除。`)) return;
+  try {
+    await requestDatabase(`/${kind === 'factor' ? 'factors' : 'strategies'}/${encodeURIComponent(id)}`, { method: 'DELETE' });
+    await loadDatabaseOverview();
+    setText('#quant-engineer-input-status', `${kind === 'factor' ? '因子' : '策略'}已删除，资料和分析记录保留。`);
+  } catch (error) { setText('#quant-engineer-input-status', `删除${kind === 'factor' ? '因子' : '策略'}失败：${error.message}`); }
+}
+
 async function deleteDocument(documentId) {
   if (!window.confirm('确定删除这份资料吗？已生成的因子和策略记录不会删除。')) return;
   try {
@@ -477,6 +518,9 @@ function mount() {
   if (!$('#quant-engineer-view')) return;
   $('#quant-engineer-material')?.addEventListener('input', () => { updateCharCount(); scheduleMaterialAutosave(); });
   $$('[data-quant-input-tab]').forEach((button) => button.addEventListener('click', () => setInputTab(button.dataset.quantInputTab)));
+  $('#quant-engineer-history-search')?.addEventListener('input', renderHistoryDocuments);
+  $('#quant-engineer-history-refresh')?.addEventListener('click', loadHistoryDocuments);
+  $('#quant-engineer-history-list')?.addEventListener('click', (event) => { const button = event.target.closest('[data-quant-history-id]'); if (button) selectHistoryDocument(button.dataset.quantHistoryId); });
   $$('[data-quant-result-tab]').forEach((button) => button.addEventListener('click', () => setResultTab(button.dataset.quantResultTab)));
   $('#quant-engineer-file')?.addEventListener('change', (event) => handleFiles(event.target.files));
   const dropzone = document.querySelector('.quant-engineer-dropzone');
@@ -495,10 +539,10 @@ function mount() {
   $('#quant-engineer-factor-library-search')?.addEventListener('input', renderFilteredLibraries);
   $('#quant-engineer-strategy-library-search')?.addEventListener('input', renderFilteredLibraries);
   $('#quant-engineer-db-document-list')?.addEventListener('click', (event) => { const deleteButton = event.target.closest('[data-quant-delete-document]'); if (deleteButton) { deleteDocument(deleteButton.dataset.quantDeleteDocument); return; } const openButton = event.target.closest('[data-quant-open-detail="document"]'); if (openButton) openDetail('document', openButton.dataset.detailId); });
-  $('#quant-engineer-db-factor-list')?.addEventListener('click', (event) => { const button = event.target.closest('[data-quant-open-detail="factor"]'); if (button) openDetail('factor', button.dataset.detailId); });
-  $('#quant-engineer-db-strategy-list')?.addEventListener('click', (event) => { const button = event.target.closest('[data-quant-open-detail="strategy"]'); if (button) openDetail('strategy', button.dataset.detailId); });
-  $('#quant-engineer-factor-library-grid')?.addEventListener('click', (event) => { const card = event.target.closest('[data-quant-open-detail="factor"]'); if (card) openDetail('factor', card.dataset.detailId); });
-  $('#quant-engineer-strategy-library-grid')?.addEventListener('click', (event) => { const card = event.target.closest('[data-quant-open-detail="strategy"]'); if (card) openDetail('strategy', card.dataset.detailId); });
+  $('#quant-engineer-db-factor-list')?.addEventListener('click', (event) => { const deleteButton = event.target.closest('[data-quant-delete-factor]'); if (deleteButton) { deleteLibraryRecord('factor', deleteButton.dataset.quantDeleteFactor, deleteButton.getAttribute('aria-label')?.replace(/^删除/, '') || '该因子'); return; } const button = event.target.closest('[data-quant-open-detail="factor"]'); if (button) openDetail('factor', button.dataset.detailId); });
+  $('#quant-engineer-db-strategy-list')?.addEventListener('click', (event) => { const deleteButton = event.target.closest('[data-quant-delete-strategy]'); if (deleteButton) { deleteLibraryRecord('strategy', deleteButton.dataset.quantDeleteStrategy, deleteButton.getAttribute('aria-label')?.replace(/^删除/, '') || '该策略'); return; } const button = event.target.closest('[data-quant-open-detail="strategy"]'); if (button) openDetail('strategy', button.dataset.detailId); });
+  $('#quant-engineer-factor-library-grid')?.addEventListener('click', (event) => { const deleteButton = event.target.closest('[data-quant-delete-factor]'); if (deleteButton) { event.stopPropagation(); deleteLibraryRecord('factor', deleteButton.dataset.quantDeleteFactor, deleteButton.getAttribute('aria-label')?.replace(/^删除/, '') || '该因子'); return; } const card = event.target.closest('[data-quant-open-detail="factor"]'); if (card) openDetail('factor', card.dataset.detailId); });
+  $('#quant-engineer-strategy-library-grid')?.addEventListener('click', (event) => { const deleteButton = event.target.closest('[data-quant-delete-strategy]'); if (deleteButton) { event.stopPropagation(); deleteLibraryRecord('strategy', deleteButton.dataset.quantDeleteStrategy, deleteButton.getAttribute('aria-label')?.replace(/^删除/, '') || '该策略'); return; } const card = event.target.closest('[data-quant-open-detail="strategy"]'); if (card) openDetail('strategy', card.dataset.detailId); });
   $('#quant-engineer-factor-library-grid')?.addEventListener('keydown', (event) => { if ((event.key === 'Enter' || event.key === ' ') && event.target.closest('[data-quant-open-detail="factor"]')) { event.preventDefault(); openDetail('factor', event.target.closest('[data-quant-open-detail="factor"]').dataset.detailId); } });
   $('#quant-engineer-strategy-library-grid')?.addEventListener('keydown', (event) => { if ((event.key === 'Enter' || event.key === ' ') && event.target.closest('[data-quant-open-detail="strategy"]')) { event.preventDefault(); openDetail('strategy', event.target.closest('[data-quant-open-detail="strategy"]').dataset.detailId); } });
   $$('[data-quant-close-detail]').forEach((button) => button.addEventListener('click', closeDetail));
@@ -516,6 +560,7 @@ function mount() {
   updateCharCount();
   loadEngineStatus();
   loadDatabaseOverview();
+  loadHistoryDocuments();
 }
 
 mount();
