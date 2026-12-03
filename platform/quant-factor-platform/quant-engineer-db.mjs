@@ -4,6 +4,7 @@ import { inflateSync } from 'node:zlib';
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, unlinkSync, writeFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
+import { createStrategyProductStore } from './quant-engineer-product-store.mjs';
 
 const now = () => new Date().toISOString();
 const safeName = (value) => String(value || 'document').replace(/[^a-zA-Z0-9._\-\u4e00-\u9fff]+/g, '_').slice(0, 120) || 'document';
@@ -178,6 +179,8 @@ export function createQuantEngineerDb({ platformRoot }) {
     return chunks.join('\n').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim() || null;
   }
 
+  const productStore = createStrategyProductStore({ db, getAnalysis });
+
   function extractDocxText(filePath) {
     const result = spawnSync('unzip', ['-p', filePath, 'word/document.xml'], { encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 });
     if (result.status !== 0 || !result.stdout) return null;
@@ -292,6 +295,7 @@ export function createQuantEngineerDb({ platformRoot }) {
     const existingFactorSignatures = new Set(db.prepare('SELECT definition_json FROM factors').all().map((row) => { const value = json(row.definition_json, {}); return factorSignature(value); }));
     const existingStrategySignatures = new Set(db.prepare('SELECT definition_json FROM strategies').all().map((row) => { const value = json(row.definition_json, {}); return strategySignature(value); }));
     const analysisHash = resultHash(result);
+    const completedProducts = productStore.prepare(result);
 
     db.exec('BEGIN');
     try {
@@ -322,6 +326,7 @@ export function createQuantEngineerDb({ platformRoot }) {
           VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'draft', ?, ?, ?, ?, ?, ?)`)
           .run(strategyId, analysisId, String(strategy.id || strategy.key || strategy.name || strategyId), String(strategy.name || title), strategy.universe || null, strategy.ranking || null, strategy.rebalance || null, strategy.risk || null, String(strategy.executable_status || strategy.execution_status || 'blocked'), String(strategy.contract_version || 'quant-engineer.blueprint.v2'), implementation.code || strategy.code || null, JSON.stringify(strategy), timestamp, timestamp);
       }
+      productStore.saveAnalysisProducts(analysisId, completedProducts, timestamp);
       const validationInsert = db.prepare(`INSERT INTO validations (id, analysis_id, category, content, priority, status, created_at) VALUES (?, ?, ?, ?, ?, 'pending', ?)`);
       validationRows.forEach((content, index) => validationInsert.run(id('validation'), analysisId, index < 2 ? 'data' : 'backtest', String(content), index, timestamp));
       db.exec('COMMIT');
@@ -339,7 +344,7 @@ export function createQuantEngineerDb({ platformRoot }) {
     const strategies = db.prepare('SELECT * FROM strategies WHERE analysis_id = ? ORDER BY created_at, id').all(analysisId).map((item) => ({ ...item, definition: json(item.definition_json, {}) }));
     const validations = db.prepare('SELECT * FROM validations WHERE analysis_id = ? ORDER BY priority, created_at').all(analysisId);
     const documents = db.prepare(`SELECT d.* FROM documents d JOIN analysis_documents ad ON ad.document_id = d.id WHERE ad.analysis_id = ? ORDER BY d.created_at`).all(analysisId).map(documentRow);
-    return { id: row.id, title: row.title, goal: row.goal, market: row.market, horizon: row.horizon, risk: row.risk, inputChars: row.input_chars, status: row.status, result: json(row.result_json, {}), createdAt: row.created_at, updatedAt: row.updated_at, documents, factors, strategies, validations };
+    return { id: row.id, title: row.title, goal: row.goal, market: row.market, horizon: row.horizon, risk: row.risk, inputChars: row.input_chars, status: row.status, result: json(row.result_json, {}), createdAt: row.created_at, updatedAt: row.updated_at, documents, factors, strategies, validations, ...productStore.forAnalysis(analysisId) };
   }
 
   function deleteDocument(documentId) {
@@ -443,6 +448,7 @@ export function createQuantEngineerDb({ platformRoot }) {
     deleteStrategy,
     getFactor,
     getStrategy,
+    ...productStore.api,
     saveAnalysis,
     getAnalysis,
     hasAnalysisHash,

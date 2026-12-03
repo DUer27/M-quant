@@ -1,4 +1,5 @@
 import {csvText} from './data-backtest-io.js';
+import {STRATEGY_POOL_UPDATED} from './strategy-pool-events.js';
 import {strategySelectionName,benchmarkLabel,universeLabel} from './strategy-labels.js';
 import {mountComparisonCharts} from './comparison-charts.js?v=20261201-bars';
 
@@ -65,6 +66,7 @@ async function refresh(){
   }catch(e){if(token===revision)message('结果库读取失败：'+e.message);}
   finally{if(token===revision)loading=false;}
 }
+window.addEventListener(STRATEGY_POOL_UPDATED, () => refresh());
 function download(content,type,name){
   const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }

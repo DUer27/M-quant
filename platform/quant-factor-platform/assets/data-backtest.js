@@ -1,10 +1,11 @@
 import {mountShortBacktest} from './short-backtest.js?v=20261201-all-playback';
 import {mountCoreBacktest} from './core-backtest.js?v=20261203-strategy-pool';
 import {strategySelectionName} from './strategy-labels.js';
+import {STRATEGY_POOL_UPDATED} from './strategy-pool-events.js';
 const root = document.querySelector('#data-backtest-view');
 mountShortBacktest();
 const field = (id) => root.querySelector(`#db-${id}`);
-const state = { spec: null, catalog: [], loading: false, approved: null, revision: 0, preflightRevision: 0 };
+const state = { spec: null, catalog: [], loading: false, approved: null, revision: 0, preflightRevision: 0, pendingStrategyId: null, catalogRefreshRequested: false, catalogRevision: 0 };
 let coreExecution=null;
 const primaryIds = ['strategy_return', 'strategy_annual_return', 'excess_return', 'benchmark_return'];
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
@@ -100,6 +101,34 @@ function invalidate() {
   message('参数已更改，请重新校验后导出。');
 }
 
+function renderStrategyOptions(selectedId) {
+  field('strategy').replaceChildren(...state.catalog.map(row=>{const option=document.createElement('option');option.value=row.id;option.textContent=`${strategySelectionName(row.name)}${row.adaptation?.requiresFinancials?'（财报型，后续接入）':''}`;return option;}));
+  if (state.catalog.some(row => row.id === selectedId)) field('strategy').value = selectedId;
+}
+
+async function refreshStrategyCatalog(strategyId = null) {
+  if (strategyId) state.pendingStrategyId = strategyId;
+  if (state.loading) { state.catalogRefreshRequested = true; return; }
+  if (!state.spec) { if (root.classList.contains('active')) await load(); return; }
+  const revision = ++state.catalogRevision;
+  try {
+    const catalog = await request('strategies');
+    if (revision !== state.catalogRevision) return;
+    const previous = field('strategy').value;
+    state.catalog = catalog.strategies || [];
+    renderStrategyOptions(state.pendingStrategyId || previous);
+    state.pendingStrategyId = null;
+    if (field('strategy').value !== previous) {
+      invalidate();
+      updateStrategyState();
+      message('已选中入池策略，请查看执行适配状态及数据检查结果。');
+    }
+  } catch (error) { message(`策略池同步失败：${error.message}，可刷新页面重试。`, 'error'); }
+}
+
+window.addEventListener(STRATEGY_POOL_UPDATED, () => refreshStrategyCatalog());
+window.addEventListener('platform:select-backtest-strategy', event => refreshStrategyCatalog(event.detail?.strategyId));
+
 async function load() {
   if (state.loading || state.spec) return;
   state.loading = true;
@@ -110,7 +139,7 @@ async function load() {
     state.spec = spec;
     state.catalog=catalog.strategies||[];
     if(!state.catalog.length)throw Error('项目策略池未返回策略，请检查策略来源');
-    field('strategy').replaceChildren(...state.catalog.map(row=>{const option=document.createElement('option');option.value=row.id;option.textContent=`${strategySelectionName(row.name)}${row.adaptation?.requiresFinancials?'（财报型，后续接入）':''}`;return option;}));
+    renderStrategyOptions();
     setForm(spec.defaultConfig);
     updateStrategyState();
     field('secondary-metrics').innerHTML = spec.metrics.filter((m) => !primaryIds.includes(m.id)).map((m) => `<article class="db-secondary-metric" data-db-metric="${esc(m.id)}" title="${esc(m.formula)}"><span>${esc(m.label)}</span><strong>--</strong></article>`).join('');
@@ -119,6 +148,8 @@ async function load() {
     message(`已读取项目内 ${state.catalog.length} 条策略/模块路线。${spec.canRunBacktest?`已有${state.catalog.filter(strategy=>strategy.canRunBacktest).length}条策略接通短期真实回测，可批量运行并按相同区间对比。`:'可先检查策略数据和配置。'}`);
     coreExecution?.refresh();
   } catch (error) {
+    state.pendingStrategyId = null;
+    state.catalogRefreshRequested = false;
     state.spec = null;
     state.catalog = [];
     field('fields').disabled = true;
@@ -126,6 +157,10 @@ async function load() {
     message(`配置加载失败：${error.message}`, 'error');
   } finally {
     state.loading = false;
+    if (state.catalogRefreshRequested || state.pendingStrategyId) {
+      state.catalogRefreshRequested = false;
+      refreshStrategyCatalog();
+    }
   }
 }
 

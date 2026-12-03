@@ -1,0 +1,14 @@
+// 仅供接口结构验收，不执行代码，不构成真实因子、行情或回测绩效。
+export function makeProductResult(name = '接口测试组合成品') {
+  const skeleton = { id: 'test_skeleton', version: '1', name: '测试骨架', universe: '测试池', ranking: '组合分数', rebalance: '周频', risk: '仅测试' };
+  const product = {
+    id: 'test_product', kind: 'assembled_strategy', name, version: '1',
+    universe: '测试池', ranking: '0.6 * f1 + 0.4 * f2', rebalance: '周频',
+    entry_rule: '测试入场', exit_rule: '测试退出', risk: '仅测试',
+    assembly: { status: 'completed', skeleton: { id: skeleton.id, version: skeleton.version }, combination_method: 'weighted_sum', factor_bindings: [{ factor_id: 'f1', weight: 0.6 }, { factor_id: 'f2', weight: 0.4 }] },
+    implementation: { language: 'python', function_name: 'build_strategy_signals', code: 'def build_strategy_signals(data):\n    return 0.6 * data["f1"] + 0.4 * data["f2"]' },
+  };
+  return { meta: { chars: 10, sourceCount: 1, mode: 'test_only' }, insights: [], validation: [],
+    factors: [{ id: 'f1', name: '测试因子甲', formula: 'test_x' }, { id: 'f2', name: '测试因子乙', formula: 'test_y' }],
+    strategy: skeleton, strategies: [skeleton], strategy_products: [product] };
+}

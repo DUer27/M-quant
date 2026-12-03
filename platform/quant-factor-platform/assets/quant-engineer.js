@@ -1,3 +1,5 @@
+import './quant-engineer-product-pool.js';
+
 const QUANT_ENGINEER_MARKET = '中国 A 股';
 const QUANT_ENGINEER_UNIVERSE = '全部 A 股（沪市、深市、北交所）；排除 ST、退市风险股、上市不足一年';
 const QUANT_ENGINEER_CONSTRAINTS = [
@@ -329,14 +331,15 @@ function renderResult(result) {
   $('#quant-engineer-export').disabled = false;
 
   $('#quant-engineer-result-factors').innerHTML = `<div class="quant-engineer-insight-strip"><strong>识别要点</strong>${insights.map((item) => `<span>${escapeHtml(item)}</span>`).join('')}</div><div class="quant-engineer-factor-grid">${factors.map((factor) => `<article class="quant-engineer-factor-card ${factor.duplicate ? 'is-duplicate' : ''}"><div class="quant-engineer-card-head"><span class="quant-engineer-factor-id">${escapeHtml(factor.id)}</span><span class="tag ${factor.duplicate ? 'duplicate' : factor.executable_status === 'ready' ? 'good' : 'pending'}">${escapeHtml(factor.duplicate ? '重复因子' : factor.executable_status === 'ready' ? '可执行' : '待补齐')}</span></div><h3>${escapeHtml(factor.name)}</h3><p><strong>计算表达：</strong>${escapeHtml(factor.formula)}</p><p><strong>方向：</strong>${escapeHtml(factor.direction)}　<strong>来源：</strong>${escapeHtml(factor.source)}</p><div class="quant-engineer-card-footer"><span>${escapeHtml(factor.executable_status === 'ready' ? '已具备执行定义，仍需回测验证' : '缺少执行字段')}</span><button type="button" data-quant-copy-factor="${escapeHtml(factor.id)}">复制因子定义</button></div></article>`).join('')}</div>`;
-  $('#quant-engineer-result-strategy').innerHTML = `<div class="quant-engineer-strategy-library-grid quant-engineer-result-strategy-grid">${strategies.map((item) => `<article class="quant-engineer-strategy-card"><div class="quant-engineer-card-head"><span class="tag ${item.executable_status === 'ready' ? 'good' : 'neutral'}">${escapeHtml(item.executable_status === 'ready' ? '可执行草案' : '待补齐执行定义')}</span><span class="quant-engineer-draft-state">${escapeHtml(item.id || 'strategy')}</span></div><h3>${escapeHtml(item.name)}</h3><dl><div><dt>股票范围</dt><dd>${escapeHtml(item.universe || '')}</dd></div><div><dt>排序逻辑</dt><dd><code>${escapeHtml(item.ranking || '')}</code></dd></div><div><dt>调仓规则</dt><dd>${escapeHtml(item.rebalance || '')}</dd></div><div><dt>风险约束</dt><dd>${escapeHtml(item.risk || '')}</dd></div></dl><div class="quant-engineer-strategy-actions"><button type="button" class="primary" data-quant-create-strategy>带入策略回测</button><span>${escapeHtml(item.executable_status === 'ready' ? '可进入回测预检' : '需补齐执行字段')}</span></div></article>`).join('')}</div>`;
+  $('#quant-engineer-result-strategy').innerHTML = `<div class="quant-engineer-strategy-library-grid quant-engineer-result-strategy-grid">${strategies.map((item) => `<article class="quant-engineer-strategy-card"><div class="quant-engineer-card-head"><span class="tag ${item.executable_status === 'ready' ? 'good' : 'neutral'}">${escapeHtml(item.executable_status === 'ready' ? '可执行草案' : '待补齐执行定义')}</span><span class="quant-engineer-draft-state">${escapeHtml(item.id || 'strategy')}</span></div><h3>${escapeHtml(item.name)}</h3><dl><div><dt>股票范围</dt><dd>${escapeHtml(item.universe || '')}</dd></div><div><dt>排序逻辑</dt><dd><code>${escapeHtml(item.ranking || '')}</code></dd></div><div><dt>调仓规则</dt><dd>${escapeHtml(item.rebalance || '')}</dd></div><div><dt>风险约束</dt><dd>${escapeHtml(item.risk || '')}</dd></div></dl><div class="quant-engineer-strategy-actions"><span>策略骨架用于装配；组合后的新策略请在下方成品区确认入池。</span><span>${escapeHtml(item.executable_status === 'ready' ? '可进入回测预检' : '需补齐执行字段')}</span></div></article>`).join('')}</div>`;
   $('#quant-engineer-result-validation').innerHTML = `<div class="quant-engineer-validation-list">${validation.map((item, index) => `<article><span>${index + 1}</span><div><strong>${index < 2 ? '数据与口径' : '验证路径'}</strong><p>${escapeHtml(item)}</p></div></article>`).join('')}</div>`;
   setStepState('parse', 'done'); setStepState('factor', 'done'); setStepState('strategy', 'done'); setStepState('validate', 'done');
 }
 
 async function persistResult(result, payload, text) {
   const documentIds = await persistMaterials(text);
-  await persistAnalysis(result, payload, documentIds);
+  const saved = await persistAnalysis(result, payload, documentIds);
+  window.dispatchEvent(new CustomEvent('quant-engineer:analysis-saved', { detail: { analysisId: saved.id } }));
   await loadDatabaseOverview();
   return documentIds;
 }
@@ -539,7 +542,6 @@ function mount() {
   $('#quant-engineer-save')?.addEventListener('click', () => { if (state.result) { localStorage.setItem('quant-engineer-draft', JSON.stringify(state.result)); setText('#quant-engineer-input-status', '草案已保存在本机浏览器。'); } });
   $('#quant-engineer-api-settings')?.addEventListener('click', () => { const note = $('#quant-engineer-api-note'); if (note) { note.hidden = !note.hidden; note.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } });
   $('#quant-engineer-result-factors')?.addEventListener('click', (event) => { const button = event.target.closest('[data-quant-copy-factor]'); if (button) copyFactor(button.dataset.quantCopyFactor); });
-  $('#quant-engineer-result-strategy')?.addEventListener('click', (event) => { if (event.target.closest('[data-quant-create-strategy]')) setText('#quant-engineer-input-status', '策略草案已准备好，可在数据回测页面继续接入。'); });
   $('#quant-engineer-database-refresh')?.addEventListener('click', loadDatabaseOverview);
   $('#quant-engineer-factor-library-search')?.addEventListener('input', renderFilteredLibraries);
   $('#quant-engineer-strategy-library-search')?.addEventListener('input', renderFilteredLibraries);

@@ -1,4 +1,5 @@
 import { preferences as fallbackPreferences } from '../preferences.js';
+import { STRATEGY_POOL_UPDATED } from './strategy-pool-events.js';
 import { explainImportedMath, renderMathExplanation } from './factor-math-explanation.js?v=20261130-math-v1';
 
 let importedMathResults = [];
@@ -1174,6 +1175,7 @@ function renderPaperWatchRoutes(pack) {
 }
 
 function labelForStatus(status) {
+  if (status === 'engineer_pending_backtest') return ['已入池 · 待回测适配', 'pending'];
   if (status === 'computed') return ['已计算', 'good'];
   if (status === 'real_signal_computed') return ['真实信号已算', 'good'];
   if (status === 'strategy_candidate') return ['重点候选', 'good'];
@@ -2815,7 +2817,9 @@ function renderStrategyLibrary(strategies) {
       const [label, tone] = labelForStatus(strategy.status);
       const effective = strategy.currentRealDataState?.effectiveNow || [];
       const pending = strategy.currentRealDataState?.notEffectiveYet || [];
-      const action = '';
+      const action = strategy.source?.module === 'quant-engineer'
+        ? `<button type="button" data-quant-open-product="${escapeHtml(strategy.source.productId)}">查看组合成品定义</button><button type="button" data-product-open-pool="${escapeHtml(strategy.id)}">前往数据回测</button>`
+        : '';
       return `
         <article class="strategy-item">
           <div class="strategy-head">
@@ -2836,6 +2840,14 @@ function renderStrategyLibrary(strategies) {
     })
     .join('');
 }
+
+window.addEventListener(STRATEGY_POOL_UPDATED, async () => {
+  try {
+    const strategies = await request('/strategy-api/definitions');
+    renderStrategyLibrary(strategies);
+    renderPaperStrategyManagement(strategies);
+  } catch (error) { console.error('策略池同步失败：', error); }
+});
 
 function renderPaperStrategyManagement(strategies = currentStrategyDefinitions) {
   if (!elements.strategyPaperManagementList) return;
