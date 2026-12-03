@@ -327,9 +327,7 @@
           </div>
           <div class="view-subnav-actions" role="tablist" aria-label="证据与复测子页面切换">
             <button class="active" type="button" role="tab" aria-selected="true" data-subview-target="backtest-center">复测中心</button>
-            <button type="button" role="tab" aria-selected="false" data-subview-target="validated-results">实测结果</button>
             <button type="button" role="tab" aria-selected="false" data-subview-target="factor-activity">因子活性</button>
-            <button type="button" role="tab" aria-selected="false" data-subview-target="strategy-results">策略实测</button>
           </div>
         </div>
         <div id="model-explanation-view" class="view">
@@ -1526,67 +1524,13 @@
             </section>
 
           </section>
-        </div>
-
-        <div id="validated-results-view" class="view">
           <section id="return-mapping-attribution" class="panel rm-panel" aria-labelledby="rm-attribution-title">
             <div class="panel-head"><div><div class="rm-explain-title-row"><h2 id="rm-attribution-title">收益分解</h2><button type="button" class="rm-context-link" data-rm-explain="attribution">查看模型解释</button></div><p class="rm-intro">使用预测当时冻结的参数核对收益，不以事后拟合替代预测。</p></div><span class="tag pending" data-rm-version>等待模型</span></div>
             <div data-rm-attribution-content aria-live="polite"><p class="rm-empty">模型估计完成后，这里展示样本外收益与因子贡献。</p></div>
           </section>
-          <section class="metrics-grid" aria-label="实测结果摘要">
-            <article class="metric">
-              <span>结果记录</span>
-              <strong id="validated-result-count">-</strong>
-              <small>内部策略测试结果</small>
-            </article>
-            <article class="metric">
-              <span>覆盖因子</span>
-              <strong id="validated-factor-count">-</strong>
-              <small>已产生结果的因子</small>
-            </article>
-            <article class="metric">
-              <span>历史结果</span>
-              <strong id="validated-history-count">-</strong>
-              <small>样本不少于 20 截面</small>
-            </article>
-            <article class="metric">
-              <span>最佳周期</span>
-              <strong id="validated-best-horizon">-</strong>
-              <small>按好坏组差距观察</small>
-            </article>
-          </section>
-
-          <section class="panel">
-            <div class="panel-head">
-              <div>
-                <p class="eyebrow">Validated Results</p>
-                <h2>因子检查结果</h2>
-              </div>
-            </div>
-            <div id="validated-factor-directory" class="factor-directory" aria-label="实测因子目录"></div>
-            <div id="backtest-result-summary" class="result-summary-grid"></div>
-            <div class="table-scroll result-table-scroll">
-              <table>
-                <thead>
-                  <tr>
-                    <th>因子</th>
-                    <th>周期</th>
-                    <th>方向</th>
-                    <th>样本</th>
-                    <th>排序有效度</th>
-                    <th>稳定性参考</th>
-                    <th>好坏组差距</th>
-                    <th>赚钱次数占比</th>
-                    <th>来源</th>
-                    <th>判断</th>
-                  </tr>
-                </thead>
-                <tbody id="backtest-result-table"></tbody>
-              </table>
-            </div>
-            <div id="backtest-result-notes" class="result-notes"></div>
-          </section>
         </div>
+
+
 
         <div id="factor-activity-view" class="view">
           <div id="factor-activity-lab"></div>
@@ -1645,64 +1589,7 @@
           </section>
         </div>
 
-        <div id="strategy-results-view" class="view">
-          <section class="metrics-grid" aria-label="策略实测摘要">
-            <article class="metric">
-              <span>策略结果</span>
-              <strong id="strategy-result-count">-</strong>
-              <small>真实回填记录</small>
-            </article>
-            <article class="metric">
-              <span>覆盖策略</span>
-              <strong id="strategy-result-strategy-count">-</strong>
-              <small>已产生结果的策略</small>
-            </article>
-            <article class="metric">
-              <span>样本交易</span>
-              <strong id="strategy-result-trade-count">-</strong>
-              <small>候选/成交样本</small>
-            </article>
-            <article class="metric">
-              <span>最佳周期</span>
-              <strong id="strategy-result-best-horizon">-</strong>
-              <small>按历史表现观察</small>
-            </article>
-          </section>
 
-          <section class="panel">
-            <div class="panel-head">
-              <div>
-                <p class="eyebrow">Strategy Results</p>
-                <h2>策略检查结果</h2>
-              </div>
-		            </div>
-		            <div id="strategy-result-directory" class="factor-directory" aria-label="策略实测目录"></div>
-		            <div id="strategy-result-regime-filter" class="strategy-regime-filter" aria-label="策略实测市场状态筛选"></div>
-		            <div id="strategy-result-size-filter" class="strategy-regime-filter" aria-label="策略实测市值分层筛选"></div>
-		            <div id="strategy-result-summary" class="result-summary-grid"></div>
-            <div class="table-scroll result-table-scroll">
-              <table>
-                <thead>
-                  <tr>
-		                    <th>策略</th>
-		                    <th>周期</th>
-		                    <th>市场状态</th>
-		                    <th>股票范围</th>
-		                    <th>结论和样本</th>
-	                    <th>历史收益</th>
-                    <th>年化参考</th>
-                    <th>赚钱次数占比</th>
-                    <th>候选数</th>
-                    <th>来源</th>
-                    <th>判断</th>
-                  </tr>
-                </thead>
-                <tbody id="strategy-result-table"></tbody>
-              </table>
-            </div>
-            <div id="strategy-result-notes" class="result-notes"></div>
-          </section>
-        </div>
       </main>
 
     </div>
@@ -1714,7 +1601,7 @@
       const controls=mountSourceRefresh({root:document.querySelector('#collection-source-controls'),isVisible:sourceView});
       window.addEventListener('platform:viewchange',()=>{if(sourceView())controls?.cache();});
     </script>
-    <script type="module" src="/assets/app.js?v=20261130-direct-formula-v1"></script>
+    <script type="module" src="/assets/app.js?v=20261203-remove-result-panels"></script>
     <script type="module">
       import('/assets/factor-activity-lab.js?v=20261202-report-provenance')
         .then(({ mountFactorActivityLab }) => mountFactorActivityLab({
@@ -1726,7 +1613,7 @@
         });
     </script>
     <script type="module">
-      import('/assets/return-mapping.js?v=20261202-report-provenance').catch((error) => {
+      import('/assets/return-mapping.js?v=20261203-remove-result-panels').catch((error) => {
         document.querySelectorAll('[data-rm-explanation-content], [data-rm-config-content]').forEach((element) => {
           element.textContent = `模型界面未能载入，请刷新页面重试。原因：${error.message}`;
         });

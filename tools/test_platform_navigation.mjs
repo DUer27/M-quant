@@ -120,3 +120,34 @@ test('data collection and model explanation switch independently and notify the 
     ['platform:viewchange', 'data-collection'],
   ]);
 });
+
+test('evidence navigation keeps the remaining pages without exposing retired result pages', () => {
+  const { elements, jump } = navigation();
+  jump('evidence-retest');
+  assert.deepEqual(activeViews(elements), ['backtest-center-view']);
+  for (const retired of ['validated-results', 'strategy-results']) {
+    assert.equal(elements.subnavButtons.some((button) => button.dataset.subviewTarget === retired), false);
+    assert.equal(elements.views.some((view) => view.id === `${retired}-view`), false);
+  }
+  jump('factor-activity');
+  assert.deepEqual(activeViews(elements), ['factor-activity-view']);
+  jump('backtest-center');
+  assert.deepEqual(activeViews(elements), ['backtest-center-view']);
+  assert.equal(elements.subnavs.find((item) => item.dataset.viewSubnav === 'evidence-retest').hidden, false);
+});
+
+test('model attribution remains reachable inside the retained backtest center', () => {
+  const { elements, jump } = navigation();
+  // Use the actual model-result click handler, including its view and anchor.
+  const handler = mapping.match(/root\.querySelector\('\[data-rm-jump="attribution"\]'\)\.addEventListener\('click', \(\) => (jump\([^;]+\))\);/);
+  assert.ok(handler);
+  let target;
+  runInNewContext(handler[1], { jump: (view, anchor) => { target = { view, anchor }; jump(view); } });
+  assert.deepEqual(activeViews(elements), ['backtest-center-view']);
+  assert.equal(target.anchor, 'return-mapping-attribution');
+  const centerStart = html.indexOf('<div id="backtest-center-view"');
+  const nextView = html.indexOf('<div id="factor-activity-view"', centerStart);
+  const attributionStart = html.indexOf('<section id="return-mapping-attribution"');
+  assert.ok(attributionStart > centerStart && attributionStart < nextView);
+  assert.equal((html.match(/id="return-mapping-attribution"/g) || []).length, 1);
+});

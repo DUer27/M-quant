@@ -129,7 +129,7 @@ function jump(view, anchor) {
   const direct = document.querySelector(`[data-view-target="${view}"]`);
   if (direct) direct.click();
   else {
-    const group = ['backtest-center', 'validated-results', 'factor-activity', 'strategy-results'].includes(view) ? 'evidence-retest' : 'research-strategy';
+    const group = ['backtest-center', 'factor-activity'].includes(view) ? 'evidence-retest' : 'research-strategy';
     document.querySelector(`[data-view-target="${group}"]`)?.click();
     document.querySelector(`[data-subview-target="${view}"]`)?.click();
   }
@@ -397,7 +397,7 @@ function renderModelResult() {
     ${warningsHtml(report.warnings)}
     <div class="rm-actions"><button type="button" data-rm-jump="portfolio">查看预期收益与组合</button><button type="button" data-rm-jump="attribution">查看收益分解</button></div>`;
   root.querySelector('[data-rm-jump="portfolio"]').addEventListener('click', () => jump('strategy-library', 'return-mapping-portfolio'));
-  root.querySelector('[data-rm-jump="attribution"]').addEventListener('click', () => jump('validated-results', 'return-mapping-attribution'));
+  root.querySelector('[data-rm-jump="attribution"]').addEventListener('click', () => jump('backtest-center', 'return-mapping-attribution'));
 }
 
 function collinearityHtml(transform) {
