@@ -374,6 +374,12 @@ export function createQuantEngineerDb({ platformRoot }) {
     return [];
   }
 
+  for (const row of db.prepare("SELECT id, storage_path, extension FROM documents WHERE content_text IS NULL AND extension IN ('.pdf', '.docx')").all()) {
+    if (!row.storage_path || !existsSync(row.storage_path)) continue;
+    const extracted = row.extension === '.pdf' ? extractPdfText(row.storage_path) : extractDocxText(row.storage_path);
+    if (extracted) db.prepare('UPDATE documents SET content_text = ?, updated_at = ? WHERE id = ?').run(extracted, now(), row.id);
+  }
+
   return {
     databasePath,
     documentsRoot,
