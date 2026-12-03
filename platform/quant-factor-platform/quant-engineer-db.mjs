@@ -272,11 +272,18 @@ export function createQuantEngineerDb({ platformRoot }) {
   function deleteDocument(documentId) {
     const row = db.prepare('SELECT * FROM documents WHERE id = ?').get(documentId);
     if (!row) return null;
-    db.prepare('DELETE FROM documents WHERE id = ?').run(documentId);
-    if (row.storage_path) {
-      try { if (existsSync(row.storage_path)) unlinkSync(row.storage_path); } catch { /* keep database deletion successful */ }
+    const relatedAnalyses = db.prepare('SELECT COUNT(*) AS count FROM analysis_documents WHERE document_id = ?').get(documentId).count;
+    db.exec('BEGIN IMMEDIATE');
+    try {
+      db.prepare('DELETE FROM documents WHERE id = ?').run(documentId);
+      if (row.storage_path && existsSync(row.storage_path)) unlinkSync(row.storage_path);
+      db.exec('COMMIT');
+      try { db.exec('PRAGMA wal_checkpoint(PASSIVE)'); } catch { /* cleanup is already committed */ }
+      return { ...documentRow(row), relatedAnalyses: Number(relatedAnalyses), derivedRecordsRetained: true };
+    } catch (error) {
+      try { db.exec('ROLLBACK'); } catch { /* preserve original error */ }
+      throw error;
     }
-    return documentRow(row);
   }
 
   function getDocument(documentId) {

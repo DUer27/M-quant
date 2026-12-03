@@ -37,8 +37,13 @@ test('quant engineering database stores documents and analysis assets separately
     assert.equal(database.list('strategies')[0].name, '质量策略');
     assert.equal(database.getFactor(analysis.factors[0].id).definition.name, '盈利质量');
     assert.equal(database.getStrategy(analysis.strategies[0].id).definition.name, '质量策略');
-    assert.equal(database.deleteDocument(document.id).name, 'research.txt');
+    const deleted = database.deleteDocument(document.id);
+    assert.equal(deleted.name, 'research.txt');
+    assert.equal(deleted.relatedAnalyses, 1);
+    assert.equal(deleted.derivedRecordsRetained, true);
     assert.equal(database.overview().counts.documents, 0);
+    assert.equal(database.getAnalysis(analysis.id).factors.length, 1);
+    assert.equal(database.getAnalysis(analysis.id).strategies.length, 1);
   } finally {
     database.close();
     rmSync(root, { recursive: true, force: true });
