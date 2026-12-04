@@ -127,6 +127,7 @@ const quantEngineerApiConfigured = Boolean(quantEngineerApiKey && quantEngineerA
 const quantEngineerModel = process.env.QUANT_ENGINEER_MODEL || process.env.OPENAI_MODEL || 'gpt-4o-mini';
 const quantEngineerApiProtocol = (process.env.QUANT_ENGINEER_API_PROTOCOL || 'auto').toLowerCase();
 const quantEngineerApiTimeoutMs = Number(process.env.QUANT_ENGINEER_API_TIMEOUT_MS || 180000);
+const quantEngineerJobs = new Map();
 const accessKey = process.env.MQUANT_ACCESS_KEY || 'MQ2727';
 const maxSessions = null;
 const sessionIdleMs = 30 * 60 * 1000;
@@ -8439,12 +8440,13 @@ async function callQuantEngineerEndpoint(endpoint, payload, systemPrompt, userPr
     ],
     text: { format: { type: 'json_object' } },
   };
-  const response = await fetch(endpoint, {
+  const requestOptions = {
     method: 'POST',
     headers: { Authorization: `Bearer ${quantEngineerApiKey}`, 'Content-Type': 'application/json' },
-    signal: AbortSignal.timeout(quantEngineerApiTimeoutMs),
     body: JSON.stringify(requestBody),
-  });
+  };
+  if (quantEngineerApiTimeoutMs > 0) requestOptions.signal = AbortSignal.timeout(quantEngineerApiTimeoutMs);
+  const response = await fetch(endpoint, requestOptions);
   const body = await response.json().catch(() => ({}));
   if (!response.ok) {
     const error = new Error(body.error?.message || `量化工程 API 请求失败（${response.status}）`);
@@ -8464,20 +8466,32 @@ function quantEngineerResultHash(result) {
   return createHash('sha256').update(JSON.stringify(result || {})).digest('hex');
 }
 
+function enrichQuantEngineerPayload(payload = {}) {
+  const sections = [String(payload.material || '').trim()].filter(Boolean);
+  const documentIds = Array.isArray(payload.documentIds) ? payload.documentIds.filter(Boolean) : [];
+  for (const documentId of documentIds) {
+    const document = quantEngineerDb.getDocument(documentId);
+    if (!document?.contentText) continue;
+    sections.push(`\n【文件：${document.name || documentId}】\n${document.contentText}`);
+  }
+  return { ...payload, material: sections.join('\n\n') };
+}
+
 async function analyzeWithQuantEngineerApi(payload) {
   if (!quantEngineerApiConfigured) {
     const error = new Error(quantEngineerApiKey ? '已配置 API 密钥，但缺少非官方 API Base URL' : '尚未配置量化工程 API 密钥');
     error.status = 503;
     throw error;
   }
+  const enrichedPayload = enrichQuantEngineerPayload(payload);
   const constrainedPayload = {
-    ...payload,
-    options: { ...(payload.options || {}), market: quantEngineerMarket, universe: quantEngineerUniverse },
+    ...enrichedPayload,
+    options: { ...(enrichedPayload.options || {}), market: quantEngineerMarket, universe: quantEngineerUniverse },
     constraints: quantEngineerConstraints,
   };
   const systemPrompt = `你是量化工程开发师。请把用户提供的策略资料、财报或研报转换成可验证的量化研究蓝图。只输出严格 JSON，不要 Markdown，不要额外解释。JSON 必须符合 quant-engineer.blueprint.v2：包含 contract_version、meta、insights、factors、strategy、validation、execution_readiness。每个 factor 必须包含 id、name、formula、expression、direction、data_requirements、frequency、availability_lag、preprocessing、missing_data_policy、implementation（language、function_name、code）、validation_requirements、executable_status；strategy 必须包含 id、name、universe、frequency、factor_inputs、filters、ranking、rebalance、entry_rule、exit_rule、position_sizing、execution、cost_model、risk、implementation（language、function_name、code）、validation_requirements、executable_status。必须严格遵守以下系统约束：${quantEngineerConstraints.join('；')} 严禁编造历史收益、回测结果或实盘结论；无法确认的数据请明确写入 validation。不要为了凑数量生成策略；但也不要把资料中独立的逻辑强行合并，资料支持多少个独立策略就输出多少个，不设固定数量上限。`;
   const productCompositionPrompt = ' 工程流程必须区分素材与成品：factors 是因子，strategies 是可复用策略骨架，每个骨架须带 id 和 version；strategy 仅兼容首个骨架。完成不同因子的组合并装入骨架后，另行输出 strategy_products 数组。未完成装配时返回空数组，禁止把骨架直接当成新策略。每个组合成品必须包含 id、kind="assembled_strategy"、name、version、universe、ranking、rebalance、entry_rule、exit_rule、risk、implementation（组合完成后的实际代码），以及 assembly={status:"completed",skeleton:{id,version},combination_method:"weighted_sum",factor_bindings:[{factor_id,weight}]}。至少绑定两个不同的已定义因子，所有权重为明确非零数值；骨架引用和版本须能对应 strategies，factor_id 须能对应 factors。不要凭空填补缺失定义，不满足条件就写入 validation 并保持 strategy_products 为空。implementation.code 必须是完整、可保存为 .py 文件的实际代码，包含必要的数据接口、函数入口和返回值，禁止使用省略号、伪代码或“待实现”；只有组合成品经过用户确认后才能送入回测策略池。';
-  const userPrompt = JSON.stringify({ material: String(constrainedPayload.material || '').slice(0, 120000), files: constrainedPayload.files || [], options: constrainedPayload.options || {}, constraints: constrainedPayload.constraints });
+  const userPrompt = JSON.stringify({ material: String(constrainedPayload.material || ''), files: constrainedPayload.files || [], options: constrainedPayload.options || {}, constraints: constrainedPayload.constraints });
   const endpoints = quantEngineerApiProtocol === 'responses'
     ? [`${quantEngineerApiBaseUrl}/responses`]
     : quantEngineerApiProtocol === 'chat-completions'
@@ -8485,25 +8499,71 @@ async function analyzeWithQuantEngineerApi(payload) {
       : [`${quantEngineerApiBaseUrl}/chat/completions`, `${quantEngineerApiBaseUrl}/responses`];
   let lastError = null;
   let lastNormalized = null;
-  for (let attempt = 0; attempt < 3; attempt += 1) {
-    const variation = attempt === 0 ? '' : `\n\n这是第 ${attempt + 1} 次独立拆解。上一轮结果与历史结果重复，请换一个不重叠的研究角度：重新阅读全文，拆分不同的经济机制；不要复述已有因子或策略；只有原文有依据的内容才能输出。`;
-    for (const endpoint of endpoints) {
-      try {
-        const normalized = normalizeQuantEngineerResult(await callQuantEngineerEndpoint(endpoint, constrainedPayload, systemPrompt + productCompositionPrompt, userPrompt + variation), constrainedPayload);
-        lastNormalized = normalized;
-        if (!quantEngineerDb.hasAnalysisHash(quantEngineerResultHash(normalized))) return normalized;
-        lastError = new Error('模型返回了与历史分析完全相同的结果');
-      } catch (error) {
-        lastError = error;
-      }
+  // One normal request is enough. In auto mode, the second endpoint is only a
+  // protocol fallback after the first endpoint fails; never repeat a slow,
+  // successful analysis three times just because its normalized result matches.
+  for (const endpoint of endpoints) {
+    try {
+      const normalized = normalizeQuantEngineerResult(await callQuantEngineerEndpoint(endpoint, constrainedPayload, systemPrompt + productCompositionPrompt, userPrompt), constrainedPayload);
+      lastNormalized = normalized;
+      if (!quantEngineerDb.hasAnalysisHash(quantEngineerResultHash(normalized))) return normalized;
+      return { ...normalized, duplicate: true, duplicateReason: '模型结果与历史分析相同；已展示本次结果，但未重复写入分析记录。' };
+    } catch (error) {
+      lastError = error;
     }
-  }
-  if (lastNormalized) {
-    return { ...lastNormalized, duplicate: true, duplicateReason: '模型结果与历史分析相同；已展示本次结果，但未重复写入分析记录。' };
   }
   const duplicateError = lastError || new Error('量化工程 API 调用失败');
   duplicateError.status = duplicateError.status || 502;
   throw duplicateError;
+}
+
+
+function quantEngineerJobView(job) {
+  return {
+    id: job.id,
+    status: job.status,
+    createdAt: job.createdAt,
+    startedAt: job.startedAt || null,
+    completedAt: job.completedAt || null,
+    analysisId: job.analysisId || null,
+    result: job.status === 'completed' ? job.result : undefined,
+    error: job.status === 'failed' ? job.error : undefined,
+  };
+}
+
+async function runQuantEngineerJob(job, payload) {
+  job.status = 'running';
+  job.startedAt = new Date().toISOString();
+  try {
+    const result = await analyzeWithQuantEngineerApi(payload);
+    let saved = null;
+    if (!result.duplicate) {
+      saved = quantEngineerDb.saveAnalysis({
+        result,
+        material: payload.material,
+        options: payload.options,
+        documentIds: payload.documentIds || [],
+        title: result.strategy?.name || '量化工程分析',
+      });
+    }
+    job.status = 'completed';
+    job.completedAt = new Date().toISOString();
+    job.analysisId = saved?.id || null;
+    job.result = result;
+  } catch (error) {
+    job.status = 'failed';
+    job.completedAt = new Date().toISOString();
+    job.error = error?.message || String(error);
+    console.error(`[quant-engineer-job ${job.id}]`, error);
+  }
+}
+
+function startQuantEngineerJob(payload) {
+  const id = `qjob_${randomUUID()}`;
+  const job = { id, status: 'queued', createdAt: new Date().toISOString(), payload };
+  quantEngineerJobs.set(id, job);
+  void runQuantEngineerJob(job, payload);
+  return job;
 }
 
 async function handleApi(req, res, pathname) {
@@ -8556,8 +8616,26 @@ async function handleApi(req, res, pathname) {
   }
   if (pathname.startsWith('/quant-engineer-api/')) {
     const url = new URL(req.url || '/', `http://localhost:${port}`);
+    if (req.method === 'POST' && pathname === '/quant-engineer-api/analyze/start') {
+      if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) {
+        sendError(res, '只允许从本平台调用量化工程 API', 403);
+        return true;
+      }
+      const body = await readJsonBody(req);
+      if (!String(body.material || '').trim()) { sendError(res, '缺少分析资料', 400); return true; }
+      const job = startQuantEngineerJob(body);
+      sendJson(res, { jobId: job.id, status: job.status, createdAt: job.createdAt }, 202);
+      return true;
+    }
+    if (req.method === 'GET' && pathname.startsWith('/quant-engineer-api/analyze/jobs/')) {
+      const job = quantEngineerJobs.get(pathname.split('/').pop());
+      if (!job) { sendError(res, '分析任务不存在或已过期', 404); return true; }
+      sendJson(res, quantEngineerJobView(job));
+      return true;
+    }
     if (req.method === 'GET' && pathname === '/quant-engineer-api/status') {
-      sendJson(res, { configured: quantEngineerApiConfigured, provider: 'openai-compatible', protocol: quantEngineerApiProtocol, model: quantEngineerModel, baseUrl: quantEngineerApiBaseUrl || null, reason: quantEngineerApiConfigured ? null : (quantEngineerApiKey ? 'missing_base_url' : 'missing_api_key') });
+      const activeJobs = [...quantEngineerJobs.values()].filter(job => job.status === 'queued' || job.status === 'running');
+      sendJson(res, { configured: quantEngineerApiConfigured, provider: 'openai-compatible', protocol: quantEngineerApiProtocol, model: quantEngineerModel, baseUrl: quantEngineerApiBaseUrl || null, activeJobCount: activeJobs.length, activeJobIds: activeJobs.map(job => job.id), reason: quantEngineerApiConfigured ? null : (quantEngineerApiKey ? 'missing_base_url' : 'missing_api_key') });
       return true;
     }
     if (req.method === 'POST' && pathname === '/quant-engineer-api/analyze') {

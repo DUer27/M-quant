@@ -154,7 +154,7 @@ export function createQuantEngineerDb({ platformRoot }) {
       'pdftotext',
     ].filter(Boolean);
     for (const executable of popplerCandidates) {
-      const result = spawnSync(executable, ['-layout', filePath, '-'], { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
+      const result = spawnSync(executable, ['-layout', filePath, '-'], { encoding: 'utf8', maxBuffer: 128 * 1024 * 1024 });
       if (result.status === 0 && result.stdout?.trim()) return result.stdout.replace(/\u0000/g, '').trim();
     }
     let buffer;
@@ -188,7 +188,7 @@ export function createQuantEngineerDb({ platformRoot }) {
   const productStore = createStrategyProductStore({ db, getAnalysis, getStrategy });
 
   function extractDocxText(filePath) {
-    const result = spawnSync('unzip', ['-p', filePath, 'word/document.xml'], { encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 });
+    const result = spawnSync('unzip', ['-p', filePath, 'word/document.xml'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
     if (result.status !== 0 || !result.stdout) return null;
     return result.stdout
       .replace(/<w:tab\s*\/>/g, '\t')
@@ -202,7 +202,7 @@ export function createQuantEngineerDb({ platformRoot }) {
   function extractLegacyDocText(filePath) {
     const candidates = [process.env.ANTIWORD_PATH, 'antiword'].filter(Boolean);
     for (const executable of candidates) {
-      const result = spawnSync(executable, [filePath], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
+      const result = spawnSync(executable, [filePath], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
       if (result.status === 0 && result.stdout?.trim()) return result.stdout.replace(/\u0000/g, '').trim();
     }
     return null;
@@ -212,7 +212,7 @@ export function createQuantEngineerDb({ platformRoot }) {
     const helper = join(platformRoot, '..', '..', 'tools', 'extract_document_text.py');
     if (!existsSync(helper)) return null;
     const executable = process.env.PYTHON || 'python3';
-    const result = spawnSync(executable, [helper, filePath], { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
+    const result = spawnSync(executable, [helper, filePath], { encoding: 'utf8', maxBuffer: 128 * 1024 * 1024 });
     if (result.status === 0 && result.stdout?.trim()) return result.stdout.replace(/\u0000/g, '').trim();
     return null;
   }
@@ -463,8 +463,8 @@ export function createQuantEngineerDb({ platformRoot }) {
     const count = (table) => Number(db.prepare(`SELECT COUNT(*) AS count FROM ${table}`).get().count);
     const documents = db.prepare('SELECT * FROM documents ORDER BY created_at DESC LIMIT 8').all().map(documentRow);
     const analyses = db.prepare('SELECT id, title, input_chars, status, created_at, updated_at FROM analyses ORDER BY created_at DESC LIMIT 8').all().map((item) => ({ id: item.id, title: item.title, inputChars: item.input_chars, status: item.status, createdAt: item.created_at, updatedAt: item.updated_at }));
-    const factors = db.prepare('SELECT id, factor_key, name, formula, direction, source, confidence, status, executable_status, contract_version, analysis_id, created_at FROM factors ORDER BY created_at DESC LIMIT 100').all();
-    const strategies = db.prepare('SELECT id, strategy_key, name, universe, ranking, rebalance, risk_constraints, status, executable_status, contract_version, analysis_id, created_at FROM strategies ORDER BY created_at DESC LIMIT 100').all();
+    const factors = db.prepare('SELECT id, factor_key, name, formula, direction, source, confidence, status, executable_status, contract_version, implementation_path, analysis_id, created_at FROM factors ORDER BY created_at DESC').all();
+    const strategies = db.prepare('SELECT id, strategy_key, name, universe, ranking, rebalance, risk_constraints, status, executable_status, contract_version, implementation_path, analysis_id, created_at FROM strategies ORDER BY created_at DESC').all();
     return {
       database: { engine: 'SQLite', path: databasePath, documentsPath: documentsRoot, schemaVersion: 2 },
       counts: { documents: count('documents'), analyses: count('analyses'), factors: count('factors'), strategies: count('strategies'), validations: count('validations') },
@@ -475,12 +475,15 @@ export function createQuantEngineerDb({ platformRoot }) {
     };
   }
 
-  function list(kind, limit = 50) {
-    const safeLimit = Math.min(Math.max(Number(limit) || 50, 1), 200);
-    if (kind === 'documents') return db.prepare('SELECT * FROM documents ORDER BY created_at DESC LIMIT ?').all(safeLimit).map(documentRow);
-    if (kind === 'factors') return db.prepare('SELECT id, factor_key, name, formula, direction, source, confidence, status, executable_status, contract_version, implementation_path, analysis_id, created_at, updated_at FROM factors ORDER BY created_at DESC LIMIT ?').all(safeLimit);
-    if (kind === 'strategies') return db.prepare('SELECT id, strategy_key, name, universe, ranking, rebalance, risk_constraints, status, executable_status, contract_version, implementation_path, analysis_id, created_at, updated_at FROM strategies ORDER BY created_at DESC LIMIT ?').all(safeLimit);
-    if (kind === 'analyses') return db.prepare('SELECT id, title, goal, market, horizon, risk, input_chars, status, created_at, updated_at FROM analyses ORDER BY created_at DESC LIMIT ?').all(safeLimit);
+  function list(kind, limit = null) {
+    const hasLimit = limit !== null && limit !== undefined && String(limit) !== '';
+    const safeLimit = hasLimit ? Math.max(Number(limit) || 1, 1) : null;
+    const suffix = hasLimit ? ' LIMIT ?' : '';
+    const args = hasLimit ? [safeLimit] : [];
+    if (kind === 'documents') return db.prepare(`SELECT * FROM documents ORDER BY created_at DESC${suffix}`).all(...args).map(documentRow);
+    if (kind === 'factors') return db.prepare(`SELECT id, factor_key, name, formula, direction, source, confidence, status, executable_status, contract_version, implementation_path, analysis_id, created_at, updated_at FROM factors ORDER BY created_at DESC${suffix}`).all(...args);
+    if (kind === 'strategies') return db.prepare(`SELECT id, strategy_key, name, universe, ranking, rebalance, risk_constraints, status, executable_status, contract_version, implementation_path, analysis_id, created_at, updated_at FROM strategies ORDER BY created_at DESC${suffix}`).all(...args);
+    if (kind === 'analyses') return db.prepare(`SELECT id, title, goal, market, horizon, risk, input_chars, status, created_at, updated_at FROM analyses ORDER BY created_at DESC${suffix}`).all(...args);
     return [];
   }
 

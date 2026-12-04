@@ -20,7 +20,7 @@ export function createStrategyProductStore({ db, getAnalysis, getStrategy }) {
   const poolEntry = row => row ? { id: row.pool_id, sourceProductId: row.source_product_id, analysisId: row.analysis_id, definitionSha256: row.definition_sha256, publishedAt: row.published_at, status: 'pending_backtest' } : null;
   const rowToProduct = row => ({ id: row.id, analysisId: row.analysis_id, productKey: row.product_key, name: row.name, version: row.version, status: row.status, definition: JSON.parse(row.definition_json), poolEntry: poolEntry(db.prepare('SELECT * FROM strategy_pool_entries WHERE source_product_id = ?').get(row.id)), createdAt: row.created_at });
   const getStrategyProduct = productId => { const row = db.prepare('SELECT * FROM strategy_products WHERE id = ?').get(productId); return row ? rowToProduct(row) : null; };
-  const listStrategyProducts = () => db.prepare('SELECT * FROM strategy_products ORDER BY created_at DESC, id LIMIT 200').all().map(rowToProduct);
+  const listStrategyProducts = () => db.prepare('SELECT * FROM strategy_products ORDER BY created_at DESC, id').all().map(rowToProduct);
   const listPoolStrategies = () => db.prepare('SELECT * FROM strategy_pool_entries ORDER BY published_at, pool_id').all().map(row => ({ ...JSON.parse(row.definition_json), poolEntry: poolEntry(row) }));
 
   function prepare(result) {

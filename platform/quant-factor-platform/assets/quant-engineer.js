@@ -344,6 +344,24 @@ async function persistResult(result, payload, text) {
   return documentIds;
 }
 
+async function runServerAnalysisJob(payload) {
+  const started = await requestDatabase('/analyze/start', { method: 'POST', body: JSON.stringify(payload) });
+  const jobId = started.jobId;
+  if (!jobId) throw new Error('后台分析任务未创建');
+  setText('#quant-engineer-run-status', '后台分析已启动');
+  setText('#quant-engineer-input-status', '服务器后台正在持续分析；页面可以保持打开，也可以稍后回来查看结果。');
+  while (true) {
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+    const job = await requestDatabase(`/analyze/jobs/${encodeURIComponent(jobId)}`);
+    if (job.status === 'queued' || job.status === 'running') {
+      setText('#quant-engineer-run-status', job.status === 'queued' ? '后台任务排队中' : '后台模型分析中');
+      continue;
+    }
+    if (job.status === 'completed') return job.result;
+    throw new Error(job.error || '后台分析任务失败');
+  }
+}
+
 async function analyze() {
   await state.fileReadPromise;
   if (state.materials.length && !state.materials.some((item) => item.text)) await persistMaterials('');
@@ -359,6 +377,11 @@ async function analyze() {
     options: { goal: $('#quant-engineer-goal')?.value, market: QUANT_ENGINEER_MARKET, universe: QUANT_ENGINEER_UNIVERSE, horizon: $('#quant-engineer-horizon')?.value, risk: 'unconstrained' },
     constraints: QUANT_ENGINEER_CONSTRAINTS,
   };
+  let serverDocumentIds = [];
+  if (state.serverApiConfigured) {
+    serverDocumentIds = await persistMaterials(text);
+    payload.documentIds = serverDocumentIds;
+  }
   setRunning(true);
   const usingExternalApi = Boolean(window.QUANT_ENGINEER_API && typeof window.QUANT_ENGINEER_API.analyze === 'function');
   const usingServerApi = !usingExternalApi && state.serverApiConfigured;
@@ -369,7 +392,7 @@ async function analyze() {
     if (usingExternalApi) {
       result = await window.QUANT_ENGINEER_API.analyze(payload);
     } else if (usingServerApi) {
-      result = await requestDatabase('/analyze', { method: 'POST', body: JSON.stringify(payload) });
+      result = await runServerAnalysisJob(payload);
     } else {
       await new Promise((resolve) => setTimeout(resolve, 420));
       result = buildDemoResult(text);
@@ -377,7 +400,8 @@ async function analyze() {
     renderResult(result);
     setSignal('engine', usingExternalApi || usingServerApi ? 'good' : 'local', usingExternalApi || usingServerApi ? 'API 分析完成' : '本地演示完成');
     try {
-      const documentIds = await persistResult(result, payload, text);
+      const documentIds = usingServerApi ? serverDocumentIds : await persistResult(result, payload, text);
+      if (usingServerApi) await loadDatabaseOverview();
       if (result.duplicate) {
         setSignal('storage', 'watch', `已保存 ${documentIds.length} 份资料，结果未重复写入`);
         setText('#quant-engineer-input-status', `因子和策略已生成；本次结果与历史分析相同，已展示并保存资料，但未重复写入分析记录。关联 ${documentIds.length} 份资料。`);
