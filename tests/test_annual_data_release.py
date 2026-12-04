@@ -161,6 +161,7 @@ class AnnualReleaseTests(unittest.TestCase):
                     file = self_outer.bundle / 'annual-data-release.json'
                     return response([{'name': file.name, 'state': 'uploaded', 'size': file.stat().st_size, 'digest': 'sha256:' + digest(file)}])
                 if method == 'PATCH':
+                    self_outer.assertEqual(kwargs['json'].get('tag_name'), self_outer.descriptor['releaseTag'])
                     return response({**release, **kwargs['json']})
                 raise AssertionError((method, url))
         self_outer = self

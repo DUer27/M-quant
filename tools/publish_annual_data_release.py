@@ -103,7 +103,9 @@ def publish(folder, *, finalize=False, target=None, workers=4):
                                               'prerelease': False, 'make_latest': 'false'})
         emit('draft_created', releaseId=release['id'], releaseTag=tag)
     elif release['draft'] and target:
-        release = api('PATCH', f"/releases/{release['id']}", json={'target_commitish': target})
+        release = api('PATCH', f"/releases/{release['id']}", json={'tag_name': tag, 'target_commitish': target})
+    if release['tag_name'] != tag:
+        raise RuntimeError('GitHub返回的发布标签与数据清单不一致，停止发布')
     assets = {a['name']: a for a in api('GET', f"/releases/{release['id']}/assets?per_page=100")}
     upload_base = release['upload_url'].split('{', 1)[0]
     if urlsplit(upload_base).hostname != 'uploads.github.com':
@@ -138,7 +140,9 @@ def publish(folder, *, finalize=False, target=None, workers=4):
     with ThreadPoolExecutor(max_workers=workers) as pool:
         list(pool.map(upload, names[5:]))
     if finalize and release['draft']:
-        release = api('PATCH', f"/releases/{release['id']}", json={'draft': False, 'body': body, 'make_latest': 'false'})
+        release = api('PATCH', f"/releases/{release['id']}", json={'tag_name': tag, 'draft': False, 'body': body, 'make_latest': 'false'})
+        if release['tag_name'] != tag or release['draft']:
+            raise RuntimeError('公开发布后的标签或状态不一致，请核对Release')
     receipt = {'repository': REPOSITORY, 'releaseId': release['id'], 'tag': tag, 'draft': release['draft'],
                'url': release['html_url'], 'assets': names}
     write_json(folder / 'publish-receipt.json', receipt)
