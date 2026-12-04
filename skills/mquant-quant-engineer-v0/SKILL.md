@@ -3,7 +3,7 @@ name: mquant-quant-engineer-v0
 description: M-quant 量化工程师 v0：从真实研究文件中完整提取研究机制，生成多因子组合、可运行策略代码、验证要求和回测入口；用于 PDF/DOC/DOCX/表格/文本研究资料分析，不允许只总结少量因子或生成与因子无关的策略。
 ---
 
-# M-quant 量化工程师 Skill v0
+# M-quant 量化工程师 Skill v0.0.1
 
 ## 总目标
 
@@ -126,3 +126,8 @@ description: M-quant 量化工程师 v0：从真实研究文件中完整提取�
 ```
 
 `strategies[*].factor_inputs` 和 `strategies[*].factor_bindings` 必须能够对应 `factors[*].id`。如果无法对应，策略必须标记为未关联/阻断，而不是假装为完整策略。
+
+
+## v0.0.1 装配补充
+
+组合成品可以从对应策略骨架继承明确的股票范围、排序、调仓、入场、退出和风险字段；因子、权重、组合方法和实现代码不能继承或臆造。继承后仍必须通过完整成品校验，才进入完整策略池。

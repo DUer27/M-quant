@@ -31,7 +31,7 @@ export function createStrategyProductStore({ db, getAnalysis, getStrategy }) {
   }
 
   function saveAnalysisProducts(analysisId, prepared, timestamp) {
-    const insert = db.prepare('INSERT INTO strategy_products (id, analysis_id, product_key, name, version, definition_json, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)');
+    const insert = db.prepare('INSERT OR IGNORE INTO strategy_products (id, analysis_id, product_key, name, version, definition_json, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)');
     for (const product of prepared.accepted) insert.run(`product_${randomUUID()}`, analysisId, product.productKey, product.name, product.version, JSON.stringify(product.definition), timestamp);
     db.prepare('UPDATE analyses SET product_validation_json = ? WHERE id = ?').run(JSON.stringify(prepared.issues), analysisId);
   }
