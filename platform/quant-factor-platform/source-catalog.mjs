@@ -2,6 +2,7 @@ import { existsSync, readFileSync, writeFileSync, renameSync, mkdirSync } from '
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { readLibrary, validateStocks } from './stock-library.mjs';
+import { stockMarket, collectionCodeSupported } from './assets/stock-library-rules.js';
 
 const read = path => JSON.parse(readFileSync(path, 'utf8').replace(/^\uFEFF/, ''));
 export function createSourceCatalog({ projectRoot, now = () => new Date() }) {
@@ -27,7 +28,7 @@ export function createSourceCatalog({ projectRoot, now = () => new Date() }) {
   function status() {
     const saved = config(), current = library(), all = new Map(current.stocks.map(stock => [stock.code, stock]));
     const selected = saved.tdx_codes.filter(code => all.has(code));
-    const describe = stock => ({ code: stock.code, name: stock.name, market: stock.code.startsWith('6') ? 'sh' : 'sz',
+    const describe = stock => ({ code: stock.code, name: stock.name, market: stockMarket(stock.code), collection_supported:collectionCodeSupported(stock.code),
       source_categories: [...(saved.original_codes.includes(stock.code) ? ['original'] : []), ...(selected.includes(stock.code) ? ['tdx'] : [])] });
     return { schema: saved.schema, revision: saved.revision, updated_at: saved.updated_at, library_version: current.version,
       original_codes: saved.original_codes, tdx_codes: saved.tdx_codes, max_tdx_stocks: 3,
@@ -48,6 +49,7 @@ export function createSourceCatalog({ projectRoot, now = () => new Date() }) {
     if (!Array.isArray(codes) || codes.length < 1 || codes.length > 3) throw new Error('首批通达信试验限定1—3只股票');
     if (codes.some(code => typeof code !== 'string') || new Set(codes).size !== codes.length) throw new Error('股票代码无效或重复');
     if (codes.some(code => !current.stocks.some(stock => stock.code === code))) throw new Error('请先将股票加入股票管理库并保存');
+    if (codes.some(code => !collectionCodeSupported(code))) throw new Error('当前通达信试验适配器仅支持沪深普通股票；其他板块可收录，暂不启用取数');
     if (JSON.stringify(codes) === JSON.stringify(saved.tdx_codes)) return { changed: false, catalog: status() };
     const next = { ...saved, revision: saved.revision + 1, tdx_codes: codes, updated_at: now().toISOString() };
     const history = join(projectRoot, 'outputs/live-market-data/source-catalog-history');

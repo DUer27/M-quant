@@ -37,6 +37,8 @@ import { createPaperReplay } from './paper-replay.mjs';
 import {createIndependentDaily} from './independent-daily.mjs';
 import {paperWriteAllowed} from './paper-request-policy.mjs';
 import {initializePaperHistoryBundle} from './paper-history-bootstrap.mjs';
+import {initializePaperAshare2026Bundle} from './paper-a-share-bootstrap.mjs';
+import {createPaperIntraday} from './paper-intraday.mjs';
 import { createPaperDesk } from './paper-desk.mjs';
 import { createPaperLiveFeed,quoteWorker } from './paper-live-feed.mjs';
 import { createMarketCenter } from './market-center.mjs';
@@ -90,6 +92,8 @@ const stockLibrary = createStockLibrary({projectRoot,platformRoot:root});
 stockLibrary.initialize();
 const bundledHistory=initializePaperHistoryBundle({projectRoot});
 console.log('[paper-history] '+bundledHistory.message);
+const bundledAshare2026=initializePaperAshare2026Bundle({projectRoot});
+console.log('[paper-a-share-2026] '+bundledAshare2026.message);
 const sourceCatalog = createSourceCatalog({projectRoot});
 const tdxCollection = createTdxCollection({projectRoot,platformRoot:root,python:pythonExecutable,sourceCatalog,transport:'tq_local_http',configFile:'tdx-local.json'});
 const tdxHistory = createTdxHistory({projectRoot,python:pythonExecutable,busy:()=>tdxCollection.status().active});
@@ -102,8 +106,9 @@ const serviceHealth=createServiceHealth({projectRoot,collector:()=>intradayTrial
 const candleHistory=createCandleHistory({projectRoot,parseCsv:parseDelimitedCsv});
 const paperMarket = createPaperMarket({projectRoot, parseCsv:parseDelimitedCsv});
 const independentDaily=createIndependentDaily({projectRoot,python:pythonExecutable});
+const paperIntraday=createPaperIntraday({projectRoot,python:pythonExecutable});
 const sourceRefresh = createSourceRefresh({library:()=>JSON.parse(readFileSync(join(root,'config/stock-library.json'),'utf8').replace(/^\uFEFF/,'')),
-  sourceCatalog,tdx:tdxCollection,tdxHistory,intraday:intradayTrial,daily:marketData,independentDaily,market:paperMarket,bundledHistory});
+  sourceCatalog,tdx:tdxCollection,tdxHistory,intraday:intradayTrial,daily:marketData,independentDaily,market:paperMarket,bundledHistory,bundledAshare2026});
 const paperReplay = createPaperReplay({projectRoot,market:paperMarket});
 const paperDesk = createPaperDesk({projectRoot});
 const marketCenter = (()=>{try{return createMarketCenter({projectRoot,library:()=>JSON.parse(readFileSync(join(root,'config/stock-library.json'),'utf8').replace(/^\uFEFF/,'')),fetchQuotes:codes=>quoteWorker({projectRoot,python:pythonExecutable,codes})});}catch(error){console.error('Market center unavailable:',error.message);const fail=()=>{throw Error('统一行情中心不可用，原账户与文件保留：'+error.message);};return Object.fromEntries(['status','master','security','upsertMaster','syncLibrary','latest','history','ingest','cachedBatch','start','pause','once','cycle','subscribe'].map(k=>[k,fail]));}})();
@@ -8615,6 +8620,16 @@ function startQuantEngineerJob(payload) {
 async function handleApi(req, res, pathname) {
   if (await handleQuantEngineerPoolApi(req, res, pathname)) return true;
   if (await researchData.handle(req, res, pathname)) return true;
+  if(pathname==='/paper/api/intraday') {
+    try{
+      if(req.method==='GET'){const url=new URL(req.url,'http://localhost');sendJson(res,paperIntraday.status(url.searchParams.get('code'),url.searchParams.get('provider')||'sina'));return true;}
+      if(req.method==='POST'){
+        if(req.headers.origin&&new URL(req.headers.origin).host!==req.headers.host){sendError(res,'只允许本平台获取今日分时',403);return true;}
+        const body=await readJsonBody(req);sendJson(res,await paperIntraday.refresh(body.code,body.provider||'sina'));return true;
+      }
+      sendError(res,'只支持读取或刷新今日分时',405);return true;
+    }catch(error){sendError(res,error.message,400);return true;}
+  }
   if (pathname === '/market-data-api/source-options' || pathname === '/market-data-api/source-refresh' || pathname === '/market-data-api/source-data') {
     try {
       const url=new URL(req.url,'http://localhost');
@@ -9845,9 +9860,16 @@ function handlePaperRequest(req, res, pathname) {
   if(pathname==='/market-center'||pathname==='/market-center/'){res.writeHead(200,{'Cache-Control':'no-store','Content-Type':'text/html; charset=utf-8'});createReadStream(join(root,'market-center/index.html')).pipe(res);return true;}
   if (pathname === '/paper/api/market') {
     if (req.method !== 'GET') { sendError(res, '行情接口只支持读取', 405); return true; }
-    const mode = new URL(req.url, 'http://localhost').searchParams.get('source') || 'tdx';
-    try { sendJson(res, paperMarket.get(mode)); }
-    catch (e) { sendJson(res,{error:e.message,code:e.code==='SOURCE_NOT_READY'?e.code:undefined,source:e.source},e.status||(['tdx','network','history','tdx-history','sina','sina-daily'].includes(mode)?503:400)); }
+    const params=new URL(req.url, 'http://localhost').searchParams,mode = params.get('source') || 'tdx';
+    try { sendJson(res, paperMarket.get(mode,{code:params.get('code')})); }
+    catch (e) { sendJson(res,{error:e.message,code:e.code==='SOURCE_NOT_READY'?e.code:undefined,source:e.source},e.status||(['tdx','network','history','tdx-history','sina','sina-daily','a-share-daily','a-share-2026'].includes(mode)?503:400)); }
+    return true;
+  }
+  if(pathname==='/paper/api/daily-universe'){
+    if(req.method!=='GET'){sendError(res,'全A历史名单接口只支持读取',405);return true;}
+    const params=new URL(req.url,'http://localhost').searchParams;
+    try{sendJson(res,paperMarket.dailyUniverse({query:params.get('q')||'',offset:params.get('offset')||0,limit:params.get('limit')||30}));}
+    catch(error){sendError(res,error.message,400);}
     return true;
   }
   if (pathname.startsWith('/paper/assets/') || pathname === '/paper/data/market.schema.json') {
@@ -9934,6 +9956,7 @@ createServer(async (req, res) => {
   }
   if (handlePaperRequest(req, res, pathname)) return;
   const isApiRequest = pathname.startsWith('/api/')
+    || pathname === '/paper/api/intraday'
     || pathname.startsWith('/factor-activity-api/')
     || pathname.startsWith('/research-data-api/')
     || pathname.startsWith('/strategy-backtest-api/')

@@ -33,3 +33,11 @@ test('mixed identity, provider, pool version or adjustment is rejected rather th
 test('refresh refuses daily history time regression without changing the loaded composite',()=>{
   const f=fixtures(),t=terminal();t.load(combineSinaFeeds(f));f.history.symbols[0].provenance.sourceDate='2026-11-30';f.history.symbols[0].day.pop();t.context.bad=combineSinaFeeds(f);assert.equal(t.run('applyFeed(bad).ok'),false);assert.equal(t.run('market.get(state.code).bars.length'),2);
 });
+
+test('additional quote stocks can display raw Sina history without relabeling it as adjusted or replacing existing qfq',()=>{
+  const f=fixtures(),raw=structuredClone(f.history);raw.symbols[0].provenance.daily='sina.daily.raw';raw.symbols[0].provenance.adjust='none';raw.symbols[0].day[1].c=10.5;
+  const full=combineSinaFeeds({...f,rawHistory:raw});assert.equal(full.symbols[0].day[1].c,10);assert.equal(full.symbols[0].provenance.dailyAdjust,'qfq');
+  const fallback=combineSinaFeeds({...f,history:undefined,rawHistory:raw}),s=fallback.symbols[0];assert.equal(s.day[1].c,10.5);assert.equal(s.provenance.daily,'sina.daily.raw');assert.equal(s.provenance.dailyAdjust,'none');assert.equal(s.provenance.adjust,'none');
+  const t=terminal();assert.equal(t.load(fallback),true);t.run("setTimeframe('月');draw()");assert.match(t.nodes.get('chartBasis').textContent,/不复权/);assert.equal(t.stored.size,0);t.balanced();
+  raw.meta.poolVersion=4;assert.throws(()=>combineSinaFeeds({...f,history:undefined,rawHistory:raw}),/版本/);
+});

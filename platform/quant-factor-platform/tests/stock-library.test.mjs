@@ -4,7 +4,7 @@ import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,existsSync} from 'node:
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {EventEmitter} from 'node:events';
-import {createStockLibrary,validateStocks,effectiveConfig,snapshotConfig,readLibrary,matchesHistoricalDailyPool} from '../stock-library.mjs';
+import {createStockLibrary,validateStocks,effectiveConfig,snapshotConfig,readLibrary,matchesHistoricalDailyPool,mergeInactiveStocks} from '../stock-library.mjs';
 import {createIntradayTrial,recoveryQuality} from '../intraday-trial.mjs';
 import {createMarketDataController} from '../market-data.mjs';
 
@@ -46,6 +46,30 @@ test('quote-only expansion accepts 100 quotes while preserving the separate 50-m
   const stocks=Array.from({length:100},(_,i)=>({code:String(i+1).padStart(6,'0'),name:'fixture',daily:i<50,quote:true,minute:i<50,audit:false,priority:1}));
   assert.equal(validateStocks(stocks).length,100);assert.throws(()=>validateStocks([...stocks,{...stocks[0],code:'000101',minute:false}]),/1—100/);
   assert.throws(()=>validateStocks(stocks.map((s,i)=>i===50?{...s,minute:true}:s)),/分钟池/);
+});
+
+test('6000 library entries retain collection budgets and reject unsupported-board collection',()=>{
+  const stocks=Array.from({length:6000},(_,i)=>({code:String(i+1).padStart(6,'0'),name:'容量样本',daily:i===0,quote:i===0,minute:false,audit:false,priority:1}));
+  assert.equal(validateStocks(stocks).length,6000);
+  assert.throws(()=>validateStocks([...stocks,{...stocks[1],code:'006001'}]),/6000/);
+  for(const code of ['688001','920001','830001']){
+    assert.equal(validateStocks([...stocks.slice(0,1),{...stocks[1],code}]).at(-1).code,code);
+    assert.throws(()=>validateStocks([...stocks.slice(0,1),{...stocks[1],code,daily:true}]),/不支持.*采集/);
+  }
+});
+
+test('merging listed securities preserves original selections and leaves every new stock inactive',()=>{
+  const f=fixture(),before=readLibrary(f.root),records=[{code:'000001',name:'不同名称',listingStatus:'listed'},
+    {code:'688001',name:'科创样本',listingStatus:'listed'},{code:'920001',name:'北京样本',listingStatus:'listed'},
+    {code:'600001',name:'退市样本',listingStatus:'delisted'},{code:'600002',name:'待核对',listingStatus:'unknown'}];
+  const stocks=mergeInactiveStocks(before.stocks,records);
+  assert.deepEqual(stocks.slice(0,before.stocks.length),before.stocks);
+  assert.deepEqual(stocks.slice(before.stocks.length).map(s=>s.code),['688001','920001']);
+  for(const stock of stocks.slice(before.stocks.length))for(const flag of ['daily','quote','minute','audit'])assert.equal(stock[flag],false);
+  const preview=f.library.preview(stocks,before.version);assert.equal(preview.changes.length,2);
+  f.library.save(stocks,before.version);
+  assert.equal(matchesHistoricalDailyPool(f.root,readLibrary(f.root),before.version),true);
+  assert.deepEqual(effectiveConfig({},before,'intraday').codes,effectiveConfig({},readLibrary(f.root),'intraday').codes);
 });
 
 test('same-library archived version can prove unchanged daily targets after a quote-only expansion',()=>{

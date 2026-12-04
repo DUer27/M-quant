@@ -19,8 +19,12 @@ let cookie;
 try {
   let ready=false;for(let i=0;i<100;i++){try{const r=await fetch(base+'/market-data-api/service/health',{signal:AbortSignal.timeout(800)});if(r.ok&&(await r.json()).pid===child.pid){ready=true;break;}}catch{}if(child.exitCode!==null)throw Error('Isolated startup failed: '+stderr);await new Promise(r=>setTimeout(r,150));}assert.ok(ready,'Isolated server did not become ready');
   assert.equal((await fetch(base+'/paper/api/replay/state')).status,401);
+  assert.equal((await fetch(base+'/paper/api/intraday?code=000001')).status,401);
   const login=await fetch(base+'/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key})});assert.equal(login.status,200);cookie=login.headers.get('set-cookie').split(';')[0];
   const get=async p=>{const r=await fetch(base+p,{headers:{cookie}});return {status:r.status,data:await r.json()};};
+  assert.equal((await get('/paper/api/intraday?code=000001')).data.state,'not_ready');
+  assert.equal((await get('/paper/api/intraday?code=000001&provider=tdx')).status,400);
+  const crossIntraday=await fetch(base+'/paper/api/intraday',{method:'POST',headers:{cookie,'Content-Type':'application/json',Origin:'https://other.example'},body:JSON.stringify({code:'000001',provider:'sina'})});assert.equal(crossIntraday.status,403);
   const post=(p,body,extra={})=>new Promise((resolve,reject)=>{const r=httpRequest(base+p,{method:'POST',headers:{cookie,'Content-Type':'application/json',...extra}},response=>{let text='';response.on('data',s=>text+=s);response.on('end',()=>{try{resolve({status:response.statusCode,data:JSON.parse(text)});}catch(e){reject(e);}});});r.on('error',reject);r.end(JSON.stringify(body));});
   assert.equal((await get('/paper/api/replay/state')).data.available,false);
   assert.equal((await get('/auth/status')).data.maxSessions,null,'Preserve the latest shared-login update');

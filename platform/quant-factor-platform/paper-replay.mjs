@@ -7,7 +7,7 @@ import {normalizeInstruction,instructionHash,instructionDecision,instructionRece
 import {auditReplay,accountSummary,exportReplay} from './paper-account.mjs';
 import {isPortfolio,newPortfolio,portfolioView,portfolioOrder,stepPortfolio,portfolioInstructionContext} from './paper-portfolio.mjs';
 import {manageReplayOrder,batchReplayOrders,orderOperationImpact,recordOrderOperation} from './paper-order-management.mjs';
-import {historySource,historyBinding,historySnapshotHash} from './paper-history-sources.mjs';
+import {historySource,historyBinding,historySnapshotHash,historyDisplayFields} from './paper-history-sources.mjs';
 
 const copy=v=>structuredClone(v);
 const money=v=>Math.round(v);
@@ -28,7 +28,7 @@ export function validateReplaySymbol(symbol,today) {
     if(!/^\d{4}-\d{2}-\d{2}$/.test(b.d)||new Date(b.d).toISOString().slice(0,10)!==b.d)throw Error('回放日期无效');
     const [o,h,l,c]=[b.o,b.h,b.l,b.c].map(cents);
     if(h<Math.max(o,c)||l>Math.min(o,c)||h<l||!Number.isFinite(b.v)||b.v<0)throw Error('回放OHLC/成交量无效');
-    return {d:b.d,o,h,l,c,volumeShares:Math.floor(b.v*100),amount:b.amount??null};
+    return {d:b.d,o,h,l,c,volumeShares:Math.floor(b.v*100),amount:b.amount??null,...historyDisplayFields(b)};
   });
   if(bars.length<25 || bars.some((b,i)=>i>0&&b.d<=bars[i-1].d))throw Error('至少需要25根不重复、按日期递增的过去日线');
   return bars;
@@ -95,7 +95,7 @@ export function stepReplay(state) {
 export function replayView(s) {
   if(!s)return {available:false,mode:'historical',liveExecutionAllowed:false};
   if(isPortfolio(s))return portfolioView(s,{audit:auditReplay,receipts:instructionReceipts});
-  const b=s.bars[s.cursor],prev=s.bars[s.cursor-1],held=reserved(s),day=s.bars.slice(0,s.cursor+1).map(b=>({d:b.d,o:b.o/100,h:b.h/100,l:b.l/100,c:b.c/100,v:b.volumeShares/100,amount:b.amount}));
+  const b=s.bars[s.cursor],prev=s.bars[s.cursor-1],held=reserved(s),day=s.bars.slice(0,s.cursor+1).map(b=>({d:b.d,o:b.o/100,h:b.h/100,l:b.l/100,c:b.c/100,v:b.volumeShares/100,amount:b.amount,...historyDisplayFields(b)}));
   const symbol={code:s.code,name:s.name,tag:'历史回放',type:'stock',prevClose:prev.c/100,quote:{last:b.c/100,open:b.o/100,high:b.h/100,low:b.l/100,volume:b.volumeShares/100,amount:b.amount,volRatio:null},day,min:[],depth:{asks:[],bids:[]},
     provenance:{daily:s.source,quote:'historical.replay',adjust:s.adjust,sourceDate:b.d,sourceTime:null,receivedAt:null,strategyEligible:false}};
   const mv=b.c*s.position.qty,total=s.cash+mv;

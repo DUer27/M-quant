@@ -3,7 +3,7 @@ import {existsSync,mkdirSync,readFileSync,writeFileSync,linkSync,unlinkSync,rena
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {inflateRawSync} from 'node:zlib';
-import {readLibrary} from './stock-library.mjs';
+import {readLibrary,matchesHistoricalDailyPool} from './stock-library.mjs';
 
 const defaultBundleDirectory=fileURLToPath(new URL('../../data-bundles/',import.meta.url));
 const digest=data=>createHash('sha256').update(data).digest('hex');
@@ -85,7 +85,7 @@ export function initializePaperHistoryBundle({projectRoot,bundleDirectory=defaul
     const bundle=loadBundle(bundleDirectory,today),{descriptor,manifest,entries,codes}=bundle;
     Object.assign(result,{bundle_id:descriptor.id,bundle_sha256:descriptor.sha256,stock_count:codes.length,bar_count:descriptor.bar_count,as_of_dates:descriptor.as_of_dates});
     const library=readLibrary(projectRoot),daily=library?.stocks?.filter(s=>s.daily).map(({code,name})=>({code,name}));
-    if(library?.version!==descriptor.library_version||JSON.stringify(daily)!==JSON.stringify(manifest.stocks.map(({code,name})=>({code,name}))))return {...result,state:'configuration_changed',message:'当前日线股票池与随附历史包不同，已保留当前配置；请按当前股票池获取数据。'};
+    if(!library||!matchesHistoricalDailyPool(projectRoot,library,descriptor.library_version)||JSON.stringify(daily)!==JSON.stringify(manifest.stocks.map(({code,name})=>({code,name}))))return {...result,state:'configuration_changed',message:'当前日线股票池与随附历史包不同，已保留当前配置；请按当前股票池获取数据。'};
     const runtime=join(projectRoot,'outputs/live-market-data/providers/sina/daily-raw'),controlFile=join(runtime,'control.json'),receiptFile=join(runtime,'bundled-history.json');
     let control=null,receipt=null;try{if(existsSync(controlFile))control=readJson(controlFile);}catch{return {...result,state:'control_unreadable',message:'已有取数控制记录无法核实，已保留原数据；请先核查取数状态。'};}
     const age=control?(now()-Date.parse(control.started_at))/1000:Infinity;

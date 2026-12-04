@@ -38,6 +38,7 @@ function validateFeed(raw) {
     if (!s || !isText(s.code) || !/^[0-9A-Za-z._-]{2,16}$/.test(s.code) || seen.has(s.code) || !isText(s.name)) { errors.push('股票代码、名称无效或重复'); continue; }
     seen.add(s.code);
     if (!Array.isArray(s.day) || s.day.length > FEED_LIMIT.bars || (s.min != null && (!Array.isArray(s.min) || s.min.length > FEED_LIMIT.minutes))) errors.push(s.code + '行情行数无效');
+    if (s.monthly != null && (!Array.isArray(s.monthly) || s.monthly.length > 120)) errors.push(s.code + '月线索引无效');
   }
   return errors.slice(0, 6);
 }
@@ -55,8 +56,11 @@ function uniqueSorted(rows, key) {
 function normalizeBars(list) {
   return uniqueSorted(list.map(r => {
     const date = parseDay(r.d ?? r.date); if (!date) throw new Error('日线日期无效');
-    return { date, ...normalizeOHLC(r), v: requiredNumber(r.v ?? r.volume, '日成交量'), amount: optionalNumber(r.amount, '日成交额') };
+    return { date, ...normalizeOHLC(r), v: requiredNumber(r.v ?? r.volume, '日成交量'), amount: optionalNumber(r.amount, '日成交额'), ...normalizeTradingExtras(r) };
   }), r => dayKey(r.date));
+}
+function normalizeTradingExtras(r) {
+  return {turnoverRate:optionalNumber(r.turnoverRate,'换手率'),afterHoursVolume:optionalNumber(r.afterHoursVolume,'盘后量'),afterHoursAmount:optionalNumber(r.afterHoursAmount,'盘后额')};
 }
 function normalizeMinutes(list) {
   const out = uniqueSorted((list || []).map(r => {
@@ -65,7 +69,7 @@ function normalizeMinutes(list) {
     const ohlc = hasOHLC ? normalizeOHLC(r) : null;
     const p = requiredNumber(r.p ?? r.price ?? ohlc?.c, '分钟价格', true);
     if (ohlc && p !== ohlc.c) throw new Error('分钟收盘与价格冲突');
-    return { date: t.date, day: t.day, hhmm: t.hhmm, key: t.key, p, v: requiredNumber(r.v ?? r.volume, '分钟成交量'), amount: optionalNumber(r.amount, '分钟成交额'), ohlc, closureVerified: false };
+    return { date: t.date, day: t.day, hhmm: t.hhmm, key: t.key, p, v: requiredNumber(r.v ?? r.volume, '分钟成交量'), amount: optionalNumber(r.amount, '分钟成交额'), ...normalizeTradingExtras(r), ohlc, closureVerified: false };
   }), r => r.key);
   let current, volume = 0, amount = 0, complete = true;
   out.forEach(m => {
@@ -81,13 +85,13 @@ function normalizeDepth(list) {
   return (list || []).slice(0, 5).map(r => ({ p: requiredNumber(Array.isArray(r) ? r[0] : r.p, '盘口价', true), v: optionalNumber(Array.isArray(r) ? r[1] : r.v, '盘口量') }));
 }
 function buildSymbol(def) {
-  const bars = normalizeBars(def.day), mins = normalizeMinutes(def.min), q = def.quote;
+  const bars = normalizeBars(def.day), monthlyBars = def.monthly == null ? [] : normalizeBars(def.monthly), mins = normalizeMinutes(def.min), q = def.quote;
   if (!q || typeof q !== 'object') throw new Error(def.code + '缺少明确报价');
   const last = requiredNumber(q.last, '最新价', true), prevClose = requiredNumber(def.prevClose ?? def.pc, '昨收', true);
   const open = optionalNumber(q.open, '今开', true), high = optionalNumber(q.high, '最高', true), low = optionalNumber(q.low, '最低', true);
   if (high != null && low != null && (high < low || high < last - 1e-8 || low > last + 1e-8 || (open != null && (high < open - 1e-8 || low > open + 1e-8)))) throw new Error('报价范围冲突');
   return { code: def.code, name: def.name, tag: def.tag || '观察', dp: 2, tick: .01, isIndex: def.type === 'index', prevClose, last, open, high, low,
-    vol: optionalNumber(q.volume, '总成交量'), amount: optionalNumber(q.amount, '总成交额'), volRatio: optionalNumber(q.volRatio, '量比'), bars, mins,
+    vol: optionalNumber(q.volume, '总成交量'), amount: optionalNumber(q.amount, '总成交额'), volRatio: optionalNumber(q.volRatio, '量比'), bars, monthlyBars, mins,
     asks: normalizeDepth(def.depth?.asks), bids: normalizeDepth(def.depth?.bids), flow: null, tape: [], provenance: def.provenance || {} };
 }
 function applyFeed(raw) {

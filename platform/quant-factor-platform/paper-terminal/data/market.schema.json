@@ -314,7 +314,50 @@
                   "type": "number",
                   "minimum": 0,
                   "description": "成交量（手）"
+                },
+                "turnoverRate": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "description": "换手率，百分点：1.09表示1.09%；只接受该条记录明确提供的值"
+                },
+                "afterHoursVolume": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "description": "盘后成交量（手），缺失不等于0；日总量不可冒充盘后量"
+                },
+                "afterHoursAmount": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "description": "盘后成交额（元），仅展示来源明确提供的字段"
                 }
+              }
+            }
+          },
+          "monthly": {
+            "type": "array",
+            "maxItems": 120,
+            "description": "可选预聚合月K；只用于展示，必须由同一股票、同一来源及复权口径的真实日线汇总，不得补造无数据月份。",
+            "items": {
+              "type": "object",
+              "required": ["d", "o", "h", "l", "c", "v"],
+              "properties": {
+                "d": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+                "o": {"type": "number", "exclusiveMinimum": 0},
+                "h": {"type": "number", "exclusiveMinimum": 0},
+                "l": {"type": "number", "exclusiveMinimum": 0},
+                "c": {"type": "number", "exclusiveMinimum": 0},
+                "v": {"type": "number", "minimum": 0},
+                "amount": {"type": ["number", "null"], "minimum": 0},
+                "turnoverRate": {"type": ["number", "null"], "minimum": 0}
               }
             }
           },
@@ -365,6 +408,30 @@
                   ],
                   "minimum": 0,
                   "description": "该分钟实际成交额，元；均价仅从真实成交额和股数累计计算"
+                },
+                "turnoverRate": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "description": "换手率，百分点：1.09表示1.09%；只接受该条记录明确提供的值"
+                },
+                "afterHoursVolume": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "description": "盘后成交量（手），缺失不等于0；日总量不可冒充盘后量"
+                },
+                "afterHoursAmount": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "description": "盘后成交额（元），仅展示来源明确提供的字段"
                 }
               }
             }

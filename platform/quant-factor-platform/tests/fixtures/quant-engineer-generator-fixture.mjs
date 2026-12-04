@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { createHash, randomUUID } from 'node:crypto';
+import { EventEmitter } from 'node:events';
 import vm from 'node:vm';
 import { makeProductResult } from './quant-engineer-product-fixture.mjs';
 
@@ -13,10 +14,24 @@ export function createGeneratorFixture(options = {}) {
   if ([constantStart, constantEnd, functionStart, functionEnd].some(index => index < 0)) throw Error('找不到实际生成函数边界，请检查服务端生成器位置');
   const controls = { configured: true, reply: makeProductResult(), providerStatus: 200, transportError: null, duplicate: false, ...options };
   const requests = [];
+  const fixtureRequest = (requestOptions, onResponse) => {
+    const request=new EventEmitter();let raw='';
+    request.write=chunk=>{raw+=chunk;};
+    request.end=()=>{
+      requests.push({url:`${requestOptions.protocol}//${requestOptions.hostname}${requestOptions.path}`,body:JSON.parse(raw)});
+      if(controls.transportError){queueMicrotask(()=>request.emit('error',controls.transportError));return;}
+      const response=new EventEmitter();response.statusCode=controls.providerStatus;onResponse(response);
+      const body=controls.providerStatus>=400?{error:{message:'fixture_provider_failure'}}:{choices:[{message:{content:JSON.stringify(controls.reply)}}]};
+      queueMicrotask(()=>{response.emit('data',Buffer.from(JSON.stringify(body)));response.emit('end');});
+    };
+    return request;
+  };
   const context = vm.createContext({
-    createHash, randomUUID, AbortSignal,
+    createHash, randomUUID, AbortSignal, URL, Buffer,
+    httpRequest: fixtureRequest, httpsRequest: fixtureRequest,
     quantEngineerJobs: new Map(),
     console: { error() {} },
+    quantEngineerSkillText: 'fixture skill text',
     quantEngineerApiKey: 'fixture-key-not-real',
     quantEngineerApiBaseUrl: 'https://fixture.invalid/v1',
     quantEngineerApiConfigured: controls.configured,
@@ -30,17 +45,6 @@ export function createGeneratorFixture(options = {}) {
         if (!options.database) throw Error('后台保存测试需要隔离数据库');
         return options.database.saveAnalysis(input);
       },
-    },
-    fetch: async (url, request) => {
-      requests.push({ url, body: JSON.parse(request.body) });
-      if (controls.transportError) throw controls.transportError;
-      return {
-        ok: controls.providerStatus >= 200 && controls.providerStatus < 300,
-        status: controls.providerStatus,
-        json: async () => controls.providerStatus >= 400
-          ? { error: { message: 'fixture_provider_failure' } }
-          : { choices: [{ message: { content: JSON.stringify(controls.reply) } }] },
-      };
     },
   });
   new vm.Script(source.slice(constantStart, constantEnd) + source.slice(functionStart, functionEnd) + '\nglobalThis.fixtureAnalyze = analyzeWithQuantEngineerApi; globalThis.fixtureStartJob = startQuantEngineerJob; globalThis.fixtureGetJob = id => quantEngineerJobView(quantEngineerJobs.get(id));').runInContext(context);

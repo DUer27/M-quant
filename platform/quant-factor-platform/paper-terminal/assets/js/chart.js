@@ -95,14 +95,15 @@ function draw() {
 }
 
 /* ---------- K线 ---------- */
+function candleMinCount(width,total) {return Math.min(total,Math.max(8,Math.ceil(width/24)));}
 function drawCandleChart(d, g) {
   const bars = d.bars;
   const total = bars.length;
-  let count = clamp(state.view.count, 20, total);
+  let count = clamp(state.view.count, candleMinCount(g.innerW,total), total);
   let end = state.view.end == null ? total - 1 : clamp(state.view.end, count - 1, total - 1);
   let start = Math.max(0, end - count + 1);
   count = end - start + 1;
-  const step = g.innerW / count;
+  const step = Math.min(24,g.innerW / count),dataL=g.plotR-step*count;
 
   let min = Infinity, max = -Infinity;
   for (let i = start; i <= end; i++) {
@@ -123,9 +124,9 @@ function drawCandleChart(d, g) {
   max += span * 0.07;
 
   const yOf = v => g.priceTop + (max - v) / (max - min) * (g.priceBot - g.priceTop);
-  const xOf = i => g.plotL + (i - start + 0.5) * step;
+  const xOf = i => dataL + (i - start + 0.5) * step;
 
-  state.geom = { mode: 'candle', plotL: g.plotL, plotR: g.plotR, plotW: g.innerW, step, start, end, count, priceTop: g.priceTop, priceBot: g.priceBot, volTop: g.volTop, volBot: g.volBot, yMin: min, yMax: max, yOf, xOf };
+  state.geom = { mode: 'candle', plotL: g.plotL, plotR: g.plotR, dataL,plotW: g.innerW, step, start, end, count, priceTop: g.priceTop, priceBot: g.priceBot, volTop: g.volTop, volBot: g.volBot, yMin: min, yMax: max, yOf, xOf };
 
   const dp = (market.get(state.code) || { dp: 2 }).dp;
   ctx.font = fontOf(10);
