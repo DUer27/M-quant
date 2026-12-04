@@ -11,6 +11,7 @@ import {
 import { createHash, randomUUID } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { createServer, request as httpRequest } from 'node:http';
+import { request as httpsRequest } from 'node:https';
 import { basename, extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createStrategyBacktestService } from "./backtest/service.mjs";
@@ -74,6 +75,8 @@ const projectRootCandidates = [
   join(root, '..', '..', '..'),
 ].filter(Boolean).map((path) => normalize(path));
 const projectRoot = projectRootCandidates.find((path) => existsSync(join(path, 'outputs'))) || projectRootCandidates[0];
+const quantEngineerSkillPath = join(projectRoot, 'skills', 'mquant-quant-engineer-v0', 'SKILL.md');
+const quantEngineerSkillText = existsSync(quantEngineerSkillPath) ? readFileSync(quantEngineerSkillPath, 'utf8') : '';
 const outputPath = (...parts) => join(projectRoot, 'outputs', ...parts);
 const bundledPythonPath = '/Users/Admin/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3';
 const pythonExecutable = existsSync(bundledPythonPath) ? bundledPythonPath : (process.env.PYTHON || 'python3');
@@ -8338,6 +8341,14 @@ function normalizeQuantEngineerResult(raw, payload) {
     const strategyImplementation = strategyInput.implementation || strategyInput.execution || {};
     const strategyCode = quantEngineerValueText(strategyImplementation.code || strategyInput.code, '');
     const strategyUniverse = `${quantEngineerUniverse}${strategyInput.universe || strategyInput.stock_scope ? `；API补充：${quantEngineerValueText(strategyInput.universe || strategyInput.stock_scope)}` : ''}`;
+    const factorInputs = Array.isArray(strategyInput.factor_inputs || strategyInput.factors) ? [...new Set(strategyInput.factor_inputs || strategyInput.factors)].map(String) : factors.map((factor) => factor.id);
+    const rawBindings = Array.isArray(strategyInput.factor_bindings) ? strategyInput.factor_bindings : [];
+    const factorBindings = rawBindings.length ? rawBindings : factorInputs.map((factorId) => ({ factor_id: factorId, weight: null, role: 'unassigned' }));
+    const factorIds = new Set(factors.map((factor) => factor.id));
+    const missingFactorInputs = factorInputs.filter((factorId) => !factorIds.has(factorId));
+    const linkedFactorCount = factorBindings.filter((binding) => factorIds.has(String(binding?.factor_id || '')) && typeof binding?.weight === 'number' && Number.isFinite(binding.weight) && binding.weight !== 0).length;
+    const factorLinkStatus = factorInputs.length && !missingFactorInputs.length && linkedFactorCount >= Math.min(2, factorInputs.length) ? 'linked' : 'unlinked';
+    const factorLinkValidation = factorLinkStatus === 'linked' ? [] : [`策略未完成因子组合：需要引用本次生成的 factor_inputs，并为因子提供非零权重；缺失引用：${missingFactorInputs.join(',') || '无'}`];
     return {
       contract_version: quantEngineerContractVersion,
       ...strategyInput,
@@ -8346,7 +8357,12 @@ function normalizeQuantEngineerResult(raw, payload) {
       universe: strategyUniverse,
       frequency: quantEngineerValueText(strategyInput.frequency || strategyInput.data_frequency, options.horizon || '日频'),
       ranking: quantEngineerValueText(strategyInput.ranking || strategyInput.selection || strategyInput.logic, '待补充排序逻辑'),
-      factor_inputs: strategyInput.factor_inputs || strategyInput.factors || factors.map((factor) => factor.id),
+      factor_inputs: factorInputs,
+      factor_bindings: factorBindings,
+      factor_combination: strategyInput.factor_combination || strategyInput.combination_formula || '待补充因子组合公式',
+      factor_link_status: factorLinkStatus,
+      linked_factor_count: linkedFactorCount,
+      missing_factor_inputs: missingFactorInputs,
       filters: strategyInput.filters || strategyInput.selection_filters || ['排除 ST、退市风险股、上市不足一年'],
       rebalance: quantEngineerValueText(strategyInput.rebalance || strategyInput.rebalance_rule, '待确定调仓周期'),
       entry_rule: quantEngineerValueText(strategyInput.entry_rule || strategyInput.entry, '待补充入场规则'),
@@ -8356,8 +8372,8 @@ function normalizeQuantEngineerResult(raw, payload) {
       cost_model: strategyInput.cost_model || { commission: '待配置', stamp_duty: '待配置', slippage: '待配置' },
       risk: quantEngineerValueText(strategyInput.risk || strategyInput.risk_constraints || strategyInput.constraints, '暂不约束'),
       implementation: { language: strategyImplementation.language || 'python', function_name: strategyImplementation.function_name || 'build_strategy_signals', code: strategyCode },
-      executable_status: strategyCode && (strategyInput.entry_rule || strategyInput.entry) && (strategyInput.exit_rule || strategyInput.exit) ? 'ready' : 'blocked',
-      validation_requirements: quantEngineerArray(strategyInput.validation_requirements || strategyInput.validation),
+      executable_status: strategyCode && (strategyInput.entry_rule || strategyInput.entry) && (strategyInput.exit_rule || strategyInput.exit) && factorLinkStatus === 'linked' ? 'ready' : 'blocked',
+      validation_requirements: [...factorLinkValidation, ...quantEngineerArray(strategyInput.validation_requirements || strategyInput.validation)],
     };
   });
   const strategy = strategies[0] || {
@@ -8368,6 +8384,11 @@ function normalizeQuantEngineerResult(raw, payload) {
     frequency: options.horizon || '日频',
     ranking: '待补充排序逻辑',
     factor_inputs: factors.map((factor) => factor.id),
+    factor_bindings: factors.map((factor) => ({ factor_id: factor.id, weight: null, role: 'unassigned' })),
+    factor_combination: '待补充因子组合公式',
+    factor_link_status: 'unlinked',
+    linked_factor_count: 0,
+    missing_factor_inputs: [],
     filters: [],
     rebalance: '待确定调仓周期',
     entry_rule: '待补充入场规则',
@@ -8425,6 +8446,38 @@ function parseQuantEngineerJson(text) {
   }
 }
 
+function requestJsonWithoutTimeout(endpoint, body) {
+  const target = new URL(endpoint);
+  const requestFn = target.protocol === 'https:' ? httpsRequest : httpRequest;
+  return new Promise((resolve, reject) => {
+    const request = requestFn({
+      protocol: target.protocol,
+      hostname: target.hostname,
+      port: target.port || undefined,
+      path: `${target.pathname}${target.search}`,
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${quantEngineerApiKey}`,
+        'Content-Type': 'application/json',
+        'Content-Length': Buffer.byteLength(JSON.stringify(body)),
+      },
+    }, (response) => {
+      const chunks = [];
+      response.on('data', chunk => chunks.push(chunk));
+      response.on('end', () => {
+        const text = Buffer.concat(chunks).toString('utf8');
+        let parsed = {};
+        try { parsed = text ? JSON.parse(text) : {}; } catch { parsed = {}; }
+        resolve({ status: response.statusCode || 0, body: parsed });
+      });
+      response.on('error', reject);
+    });
+    request.on('error', reject);
+    request.write(JSON.stringify(body));
+    request.end();
+  });
+}
+
 async function callQuantEngineerEndpoint(endpoint, payload, systemPrompt, userPrompt) {
   const isChat = endpoint.endsWith('/chat/completions');
   const requestBody = isChat ? {
@@ -8440,17 +8493,10 @@ async function callQuantEngineerEndpoint(endpoint, payload, systemPrompt, userPr
     ],
     text: { format: { type: 'json_object' } },
   };
-  const requestOptions = {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${quantEngineerApiKey}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify(requestBody),
-  };
-  if (quantEngineerApiTimeoutMs > 0) requestOptions.signal = AbortSignal.timeout(quantEngineerApiTimeoutMs);
-  const response = await fetch(endpoint, requestOptions);
-  const body = await response.json().catch(() => ({}));
-  if (!response.ok) {
-    const error = new Error(body.error?.message || `量化工程 API 请求失败（${response.status}）`);
-    error.status = response.status >= 500 ? 502 : response.status;
+  const { status, body } = await requestJsonWithoutTimeout(endpoint, requestBody);
+  if (status < 200 || status >= 300) {
+    const error = new Error(body.error?.message || `量化工程 API 请求失败（${status}）`);
+    error.status = status >= 500 ? 502 : status;
     throw error;
   }
   const text = extractQuantEngineerText(body);
@@ -8489,8 +8535,8 @@ async function analyzeWithQuantEngineerApi(payload) {
     options: { ...(enrichedPayload.options || {}), market: quantEngineerMarket, universe: quantEngineerUniverse },
     constraints: quantEngineerConstraints,
   };
-  const systemPrompt = `你是量化工程开发师。请把用户提供的策略资料、财报或研报转换成可验证的量化研究蓝图。只输出严格 JSON，不要 Markdown，不要额外解释。JSON 必须符合 quant-engineer.blueprint.v2：包含 contract_version、meta、insights、factors、strategy、validation、execution_readiness。每个 factor 必须包含 id、name、formula、expression、direction、data_requirements、frequency、availability_lag、preprocessing、missing_data_policy、implementation（language、function_name、code）、validation_requirements、executable_status；strategy 必须包含 id、name、universe、frequency、factor_inputs、filters、ranking、rebalance、entry_rule、exit_rule、position_sizing、execution、cost_model、risk、implementation（language、function_name、code）、validation_requirements、executable_status。必须严格遵守以下系统约束：${quantEngineerConstraints.join('；')} 严禁编造历史收益、回测结果或实盘结论；无法确认的数据请明确写入 validation。不要为了凑数量生成策略；但也不要把资料中独立的逻辑强行合并，资料支持多少个独立策略就输出多少个，不设固定数量上限。`;
-  const productCompositionPrompt = ' 工程流程必须区分素材与成品：factors 是因子，strategies 是可复用策略骨架，每个骨架须带 id 和 version；strategy 仅兼容首个骨架。完成不同因子的组合并装入骨架后，另行输出 strategy_products 数组。未完成装配时返回空数组，禁止把骨架直接当成新策略。每个组合成品必须包含 id、kind="assembled_strategy"、name、version、universe、ranking、rebalance、entry_rule、exit_rule、risk、implementation（组合完成后的实际代码），以及 assembly={status:"completed",skeleton:{id,version},combination_method:"weighted_sum",factor_bindings:[{factor_id,weight}]}。至少绑定两个不同的已定义因子，所有权重为明确非零数值；骨架引用和版本须能对应 strategies，factor_id 须能对应 factors。不要凭空填补缺失定义，不满足条件就写入 validation 并保持 strategy_products 为空。implementation.code 必须是完整、可保存为 .py 文件的实际代码，包含必要的数据接口、函数入口和返回值，禁止使用省略号、伪代码或“待实现”；只有组合成品经过用户确认后才能送入回测策略池。';
+  const systemPrompt = `你是量化工程开发师。请把用户提供的策略资料、财报或研报转换成可验证的量化研究蓝图。只输出严格 JSON，不要 Markdown，不要额外解释。JSON 必须符合 quant-engineer.blueprint.v2：包含 contract_version、meta、insights、factors、strategy、strategies、validation、execution_readiness。每个 factor 必须包含 id、name、formula、expression、direction、data_requirements、frequency、availability_lag、preprocessing、missing_data_policy、implementation（language、function_name、code）、validation_requirements、executable_status；每个 strategy 必须包含 id、name、universe、frequency、factor_inputs、filters、ranking、rebalance、entry_rule、exit_rule、position_sizing、execution、cost_model、risk、implementation（language、function_name、code）、validation_requirements、executable_status）。必须先逐段扫描全部材料，建立完整主题和机制覆盖清单：材料中的每一个独立可计算变量、经济机制、技术条件、资金关系、估值关系、风险关系或情绪关系，都应分别形成因子；不要只输出最重要的三个因子，不要把多个独立机制合并成一个因子。材料中存在多个独立选股、择时、调仓或风险控制逻辑时，必须分别输出多个 strategies，不要压缩成一个总策略。数量由材料内容决定，不设固定上限，也不要为了凑数量编造材料没有依据的内容。必须严格遵守以下系统约束：${quantEngineerConstraints.join('；')} 严禁编造历史收益、回测结果或实盘结论；无法确认的数据请明确写入 validation。`;
+  const productCompositionPrompt = ` 项目级量化工程师 Skill v0：\n${quantEngineerSkillText}\n\n模型必须遵守 Skill 中的全文覆盖、因子组合、策略因子引用、代码和验证规则。\n工程流程必须区分素材与成品：factors 是因子，strategies 是可复用策略骨架，每个骨架须带 id 和 version；strategy 仅兼容首个骨架。完成不同因子的组合并装入骨架后，另行输出 strategy_products 数组。未完成装配时返回空数组，禁止把骨架直接当成新策略。每个组合成品必须包含 id、kind="assembled_strategy"、name、version、universe、ranking、rebalance、entry_rule、exit_rule、risk、implementation（组合完成后的实际代码），以及 assembly={status:"completed",skeleton:{id,version},combination_method:"weighted_sum",factor_bindings:[{factor_id,weight}]}。至少绑定两个不同的已定义因子，所有权重为明确非零数值；骨架引用和版本须能对应 strategies，factor_id 须能对应 factors。不要凭空填补缺失定义，不满足条件就写入 validation 并保持 strategy_products 为空。implementation.code 必须是完整、可保存为 .py 文件的实际代码，包含必要的数据接口、函数入口和返回值，禁止使用省略号、伪代码或“待实现”；只有组合成品经过用户确认后才能送入回测策略池。`;
   const userPrompt = JSON.stringify({ material: String(constrainedPayload.material || ''), files: constrainedPayload.files || [], options: constrainedPayload.options || {}, constraints: constrainedPayload.constraints });
   const endpoints = quantEngineerApiProtocol === 'responses'
     ? [`${quantEngineerApiBaseUrl}/responses`]
