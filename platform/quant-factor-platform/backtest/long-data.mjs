@@ -1,7 +1,7 @@
 import {DatabaseSync} from 'node:sqlite';
 import {createHash} from 'node:crypto';
-import {openSync,readSync,closeSync,readFileSync,existsSync} from 'node:fs';
-import {join,basename} from 'node:path';
+import {openSync,readSync,closeSync,readFileSync,existsSync,statSync} from 'node:fs';
+import {join} from 'node:path';
 import {prepareBacktestConfig} from './contracts.mjs';
 import {DEFAULT_BACKTEST_CONFIG,FIRST_STRATEGY_SPEC} from './spec.mjs';
 import {prepareCorporateActions} from './corporate-actions.mjs';
@@ -39,12 +39,20 @@ export function fileSha256(file){
   try{let length;while((length=readSync(fd,buffer,0,buffer.length,null)))hash.update(buffer.subarray(0,length));}finally{closeSync(fd);}
   return hash.digest('hex');
 }
-export function openLongDataset(projectRoot,{verifyHash=true}={}){
+export function inspectLongSnapshot(projectRoot){
   const root=join(projectRoot,'outputs/long-backtest'),path=join(root,'latest-snapshot.json');
-  if(!existsSync(path))throw blocked('尚无通过核验的年度快照；请先运行全A年度数据准备，原价库存不能直接替代历史状态及公司行动');
-  const manifest=JSON.parse(readFileSync(path,'utf8'));
-  if(!/^[a-f0-9]{64}$/.test(manifest.snapshotId)||manifest.sha256!==manifest.snapshotId||basename(manifest.file||'')!=='data.sqlite')throw blocked('年度快照清单无效');
+  if(!existsSync(path))return {available:false,manifest:null,code:'LONG_SNAPSHOT_REQUIRED',message:'年度数据尚未部署：未找到年度快照清单，请先准备或迁移已验收的三年数据。'};
+  let manifest;
+  try{manifest=JSON.parse(readFileSync(path,'utf8'));}catch{return {available:false,manifest:null,code:'LONG_SNAPSHOT_INVALID',message:'年度快照清单无法读取，请核对服务器的数据部署。'};}
+  if(!/^[a-f0-9]{64}$/.test(manifest?.snapshotId)||manifest.sha256!==manifest.snapshotId||manifest.file!=='data.sqlite')return {available:false,manifest,code:'LONG_SNAPSHOT_INVALID',message:'年度快照清单无效，请重新核对配套清单和数据库。'};
   const file=join(root,'snapshots',manifest.snapshotId,'data.sqlite');
+  try{const info=statSync(file);if(info.isFile()&&info.size>0)return {available:true,manifest,file,bytes:info.size};}catch{}
+  return {available:false,manifest,code:'LONG_SNAPSHOT_FILE_MISSING',message:'年度快照清单已更新，但服务器缺少对应的 data.sqlite 数据库或文件为空；请先迁移年度数据，Git代码更新不会自动同步本机数据库。'};
+}
+export function openLongDataset(projectRoot,{verifyHash=true}={}){
+  const inspected=inspectLongSnapshot(projectRoot);
+  if(!inspected.available)throw blocked(inspected.message,inspected.code);
+  const {manifest,file}=inspected;
   if(verifyHash&&fileSha256(file)!==manifest.sha256)throw blocked('年度SQLite快照SHA-256不匹配，停止执行');
   const db=new DatabaseSync(file,{readOnly:true});
   try{return {manifest,store:createLongStore(db),close:()=>db.close()};}catch(e){db.close();throw e;}

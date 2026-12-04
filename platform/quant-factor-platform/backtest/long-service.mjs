@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {randomUUID,createHash} from 'node:crypto';
 import {Worker} from 'node:worker_threads';
 import {spawn} from 'node:child_process';
-import {LONG_DEFAULT_CONFIG,prepareLongConfig,blocked} from './long-data.mjs';
+import {LONG_DEFAULT_CONFIG,prepareLongConfig,inspectLongSnapshot,blocked} from './long-data.mjs';
 import {readAnnualPipeline} from './pipeline-status.mjs';
 import {csvText,createChartSvg} from '../assets/data-backtest-io.js';
 const read=(path,fallback=null)=>existsSync(path)?JSON.parse(readFileSync(path,'utf8')):fallback;
@@ -18,9 +18,9 @@ export function createLongBacktestService({projectRoot,python=process.env.PYTHON
   }
   const get=id=>{if(!/^[a-f0-9-]{36}$/.test(id||''))throw blocked('年度任务ID无效');const j=read(join(runs,id,'job.json'));if(!j)throw Object.assign(Error('未找到年度任务'),{status:404});return j;};
   const list=()=>readdirSync(runs).filter(id=>/^[a-f0-9-]{36}$/.test(id)&&existsSync(join(runs,id,'job.json'))).map(get).sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).slice(0,20);
-  function spec(){const manifest=read(join(root,'latest-snapshot.json')),readiness=read(join(root,'readiness.json'));
+  function spec(){const availability=inspectLongSnapshot(projectRoot),manifest=availability.manifest,readiness=read(join(root,'readiness.json'));
     return {schema:'long-backtest-service.v1',defaults:LONG_DEFAULT_CONFIG,target:'历史沪深北全A，2023—2025连续三年，年度统计不重置账户',
-      snapshot:manifest,canSubmit:!!manifest,canRunBacktest:!!manifest,requiresRuntimeAudit:true,readiness,pipeline:readAnnualPipeline(root),
+      snapshot:manifest,canSubmit:availability.available,canRunBacktest:availability.available,submissionBlocker:availability.available?null:{code:availability.code,message:availability.message},snapshotFile:{present:availability.available,bytes:availability.bytes??null},requiresRuntimeAudit:true,readiness,pipeline:readAnnualPipeline(root),
       preparation:{...read(join(root,'preparation-status.json'),{state:'not_started'}),running:!!preparing},activeRunId:active?.id||null,runs:list(),
       limitations:['无数据时展示阻断原因，不返回模拟收益','红利税为固定税率假设，默认0%为税前红利','未知公司行动和退市退出仍须明确证据或停止；零碎股默认严格保护，可显式选择向下取整并披露估值差的回测近似']};}
   function prepare(input={}){
@@ -52,9 +52,9 @@ export function createLongBacktestService({projectRoot,python=process.env.PYTHON
     }
   }
   function create(input={}){
-    if(active||preparing)throw blocked('已有年度任务运行中');const prepared=prepareLongConfig(input),manifest=read(join(root,'latest-snapshot.json'));
-    if(!manifest)throw blocked('全A年度数据未就绪：请先查看年度数据检查中的缺口，当前不生成收益');
-    if(!/^[a-f0-9]{64}$/.test(manifest.snapshotId))throw blocked('年度快照ID无效');
+    if(active||preparing)throw blocked('已有年度任务运行中');const prepared=prepareLongConfig(input),availability=inspectLongSnapshot(projectRoot);
+    if(!availability.available)throw blocked('全A年度数据未就绪：'+availability.message,availability.code);
+    const manifest=availability.manifest;
     const files=['long-data.mjs','long-engine.mjs','long-worker.mjs','account-engine.mjs','corporate-actions.mjs','market-rules.mjs','metrics.mjs','contracts.mjs','spec.mjs','adapters/core-volume-price.mjs','factor-availability.mjs'];
     const codeHashes=Object.fromEntries(files.map(name=>[name,createHash('sha256').update(readFileSync(fileURLToPath(new URL(name,import.meta.url)))).digest('hex')]));
     const id=randomUUID(),directory=join(runs,id),jobPath=join(directory,'job.json'),job={runId:id,status:'running',createdAt:new Date().toISOString(),config:prepared.config,configHash:prepared.configHash,snapshotId:manifest.snapshotId,codeHashes,progress:{phase:'auditing',processed:0,total:0}};
