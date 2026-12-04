@@ -121,4 +121,6 @@ YiwanSafeBatchCollector.collectTinyStep({
 
 ## 全A年度回测引擎（2023—2025）
 
-“数据回测”顶部新增全A连续年度入口，支持SQLite按日加载、跨年账户连续、逐年收益及公司行动账本。真实三年全A数据仍有历史状态、公司行动和因子等缺口；未通过检查前不显示收益。实现、接口和验收边界见[年度引擎说明](docs/annual-backtest-engine-20261130.md)。
+三年冻结数据库通过GitHub Release独立分发。服务器更新代码后可执行`python3 tools/install_annual_backtest_data.py --project-root /opt/m-quant`完成下载、断点续传、校验和安装，详见[数据包安装说明](docs/annual-data-release-install.md)。数据安装不等同于所有策略均可三年回测。
+
+“数据回测”顶部提供全A连续年度入口，支持SQLite按日加载、跨年账户连续、逐年收益及公司行动账本。安装冻结数据后仍按所选参数检查历史成员、状态、公司行动和因子；未通过检查前不显示收益。实现、接口和验收边界见[年度引擎说明](docs/annual-backtest-engine-20261130.md)。

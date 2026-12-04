@@ -1,0 +1,78 @@
+{
+  "schema": "mquant-annual-release.v1",
+  "repository": "DUer27/M-quant",
+  "releaseTag": "annual-data-2023-2025-5965519cec97",
+  "period": {
+    "start": "2023-01-01",
+    "end": "2025-12-31"
+  },
+  "compression": "gzip",
+  "databaseBytes": 5159571456,
+  "snapshot": {
+    "snapshotId": "5965519cec9743fd1c922fc96671ad830fb3f881d9b56d1e9c9b9b7823390f09",
+    "sha256": "5965519cec9743fd1c922fc96671ad830fb3f881d9b56d1e9c9b9b7823390f09",
+    "file": "data.sqlite",
+    "counts": {
+      "calendar": 977,
+      "securities": 5596,
+      "bars": 5081502,
+      "memberships": 3880107,
+      "factors": 3693557,
+      "actions": 67941,
+      "benchmark": 728
+    },
+    "period": null,
+    "universe": {
+      "id": "all_a",
+      "membership": "point_in_time",
+      "includeDelisted": true
+    },
+    "inputSha256": {
+      "meta.json": "5747c35423c9fc1c58af10da01ef16a5074284cb14eced4d92d0df022ea6f7b1",
+      "calendar.jsonl": "a72397331517627051d41f5aa68bc682fc5cb1aff90ded4f1a0522ae75d694e2",
+      "securities.jsonl": "ee5e473544ac1df1b9c9720335d93dcb6767affb9a87b4fe3177324546013d96",
+      "bars.jsonl": "6a8823d8767a7d7be06ca9d3e954eade1709abb0a9308727cbd9f6a771aba1d3",
+      "memberships.jsonl": "a5c3e936a09297a0713d5f506bf005835fca616c4f39507d6afb4ea1e0b9261c",
+      "factors.jsonl": "c7129ea5ec2a8348c8b02ebf3c7ec3f8693f47d35b889b5346fc8a8caf62c87d",
+      "actions.jsonl": "9750de1fc05311bfc78a5e5bf9497ecc5e65f985a1f1301f0bc9da5e90e1bf94",
+      "benchmark.jsonl": "3bb958c5c6f140a2db4ad77754f6e855383dccc63d1a6be7e53936030213c44a"
+    },
+    "formula": {
+      "formulaSha256": "54ca6046567a40ad03179f030fb4fcfea17c1fada565af89917eb886d473f4b4",
+      "sourceScriptSha256": "28f2d146dde4d36d45633dbb04ab0524856a6619b512b7c75e48a434497e51dc",
+      "source": "server.mjs:buildJoinQuantStrategyHistoricalScript",
+      "factorWeights": {
+        "volume_price_confirmation": 0.35,
+        "trend_alignment": 0.3,
+        "technical_composite": 0.15,
+        "kline_event_score": 0.1,
+        "crowding_risk": -0.2,
+        "volume_price_divergence_risk": -0.15,
+        "trend_extension_risk": -0.1
+      },
+      "transform": "仅抽取因子计算，删除未来收益研究列；门槛与权重由现有核心策略适配器执行",
+      "batchExecutionSha256": "394d1ec9a5e1f9fe1b49e979ca8ce86a3520e9a461580c81fe493be2cbde1414",
+      "numericBoundaryPolicy": "接近比较边界的证券逐日按原归一化顺序重算，禁止由缩放舍入改变K线和均线信号",
+      "batchMethod": "因子表达式不变；按日期索引选择截面，输入使用历史生效因子的后复权单位",
+      "streamExecutionSha256": "3753866dfb9fb7cdc869f19a0e9d4da014519cbce0685a52d2ab166538ef4c3c",
+      "componentSha256": "2b404a20706a2f48c5e2600d8e05d39e4665619a1428f135787601313286b0b4",
+      "dependenciesSha256": {
+        "annual_factor_batch.py": "1d5bbcc9db6b5dfe301263b3e71f789d8283915d6956b72f480bca8809fb4d8c",
+        "core_backtest_factors.py": "b09d3989f6e12a429794501532e465004dfe75623ee74f9055d268ca45383d3a"
+      }
+    },
+    "builderSha256": "996355190397dbe811dab05b051df4be8e9ecd79593ec9c3f295c29bc44b6797",
+    "createdAt": "2026-12-04T07:29:41.521138+00:00",
+    "status": "awaiting_engine_audit"
+  },
+  "parts": [
+    {
+      "index": 1,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part001",
+      "bytes": 844350636,
+      "sha256": "6fc7ff57ebe02bd11b439f247ef618fcf2989c8cd9fcee98b4c9f092af4dc00d"
+    }
+  ],
+  "installation": "python3 tools/install_annual_backtest_data.py --project-root /opt/m-quant",
+  "scope": "年度核心量价策略的冻结输入，不包含账户、API密钥或工程师上传资料；完整回测仍由执行器核验。"
+}
