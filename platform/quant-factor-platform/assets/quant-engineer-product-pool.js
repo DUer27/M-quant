@@ -46,8 +46,22 @@ function actions(product) {
   return `<button type="button" class="primary" data-product-publish="${esc(product.id)}" ${publishing.has(product.id) ? 'disabled' : ''}>${publishing.has(product.id) ? '正在加入…' : '加入回测池'}</button><span role="status" data-product-status="${esc(product.id)}">${esc(failures.get(product.id) || '加入此完整策略；执行适配与历史数据通过检查后才能回测')}</span>`;
 }
 
+function renderDatabasePool() {
+  const target = document.querySelector('#quant-engineer-complete-strategy-library');
+  const count = document.querySelector('#quant-engineer-complete-pool-count');
+  if (!target) return;
+  const complete = products.filter(isCompleteProduct);
+  if (count) count.textContent = `${complete.length} 个完整策略`;
+  target.innerHTML = complete.length ? complete.map(product => {
+    const definition = product.definition || {}, assembly = definition.assembly || {};
+    const bindings = Array.isArray(assembly.factor_bindings) ? assembly.factor_bindings : [];
+    return `<article class="quant-engineer-strategy-card" data-product-card="${esc(product.id)}"><div class="quant-engineer-card-head"><span class="tag good">完整策略</span><span class="quant-engineer-draft-state">${esc(product.status || 'completed')}</span></div><h3>${esc(product.name)}</h3><p><strong>组合方法：</strong>${esc(assembly.combination_method || '未定义')}</p><p><strong>因子组合：</strong>${esc(bindings.map(binding => `${binding.factor_id} × ${binding.weight}`).join(' ＋ ') || '未定义')}</p><p><strong>策略状态：</strong>已自动完成因子组合、骨架装配和代码校验；尚未代表回测通过。</p><div class="quant-engineer-strategy-actions"><button type="button" data-product-detail="${esc(product.id)}">查看完整策略</button>${actions(product)}</div></article>`;
+  }).join('') : '<div class="agent-empty-state">暂无完整策略，等待模型自动组合。</div>';
+}
+
 function render() {
   renderResultAction();
+  renderDatabasePool();
   const completedProducts = products.filter(isCompleteProduct);
   const legacyCount = products.length - completedProducts.length;
   const badge = document.querySelector('#quant-engineer-product-badge');
