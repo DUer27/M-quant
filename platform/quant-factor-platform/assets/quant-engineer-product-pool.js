@@ -65,6 +65,19 @@ async function refresh() {
   catch (error) { const target = document.querySelector('#quant-engineer-products'); if (target) target.textContent = `组合成品读取失败：${error.message}`; }
 }
 
+function renderProductComposition(product) {
+  const definition = product.definition || {};
+  const assembly = definition.assembly || {};
+  const factors = Array.isArray(definition.factors) ? definition.factors : [];
+  const bindings = Array.isArray(assembly.factor_bindings) ? assembly.factor_bindings : [];
+  const byId = new Map(factors.map(factor => [factor.id, factor]));
+  const rows = bindings.map(binding => {
+    const factor = byId.get(binding.factor_id) || {};
+    return `<tr><td>${esc(binding.factor_id)}</td><td>${esc(factor.name || '未找到因子')}</td><td>${esc(binding.weight)}</td><td>${esc(binding.role || '组合输入')}</td><td>${esc(factor.formula || factor.expression || '未提供公式')}</td></tr>`;
+  }).join('');
+  return `<div class="quant-engineer-composition-detail"><div class="quant-engineer-detail-row"><span>组合方法</span><strong>${esc(assembly.combination_method || '未定义')}</strong></div><div class="quant-engineer-detail-row"><span>策略骨架</span><strong>${esc(assembly.skeleton?.id || '未定义')} · ${esc(assembly.skeleton?.version || '')}</strong></div><h3>策略使用的因子</h3><div class="quant-engineer-composition-table-wrap"><table class="quant-engineer-composition-table"><thead><tr><th>因子ID</th><th>因子名称</th><th>权重</th><th>角色</th><th>计算公式</th></tr></thead><tbody>${rows || '<tr><td colspan="5">没有保存因子组合，不能视为完整策略。</td></tr>'}</tbody></table></div><div class="quant-engineer-detail-row"><span>排序逻辑</span><strong>${esc(definition.ranking || '未定义')}</strong></div><div class="quant-engineer-detail-row"><span>入场规则</span><strong>${esc(definition.entry_rule || '未定义')}</strong></div><div class="quant-engineer-detail-row"><span>退出规则</span><strong>${esc(definition.exit_rule || '未定义')}</strong></div></div>`;
+}
+
 async function openProduct(productId, showCode = false) {
   try {
     const product = await request('/strategy-products/' + encodeURIComponent(productId));
@@ -74,7 +87,7 @@ async function openProduct(productId, showCode = false) {
     document.querySelector('#quant-engineer-detail-title').textContent = product.name;
     document.querySelector('#quant-engineer-detail-body').innerHTML = showCode
       ? `<p>生成器返回并保存的代码；尚未证明可在当前回测引擎执行，也未产生回测绩效。</p><pre class="quant-engineer-code"><code>${esc(product.definition.implementation.code)}</code></pre><div class="quant-engineer-strategy-actions"><button type="button" data-product-download-code="${esc(product.id)}">下载生成代码</button>${actions(product)}</div>`
-      : `<div class="quant-engineer-detail-row"><span>完整组合成品</span><strong>${esc(JSON.stringify(product.definition, null, 2))}</strong></div><div class="quant-engineer-strategy-actions">${actions(product)}</div>`;
+      : `${renderProductComposition(product)}<details><summary>查看完整 JSON 定义</summary><pre class="quant-engineer-code"><code>${esc(JSON.stringify(product.definition, null, 2))}</code></pre></details><div class="quant-engineer-strategy-actions">${actions(product)}</div>`;
     document.querySelector('#quant-engineer-detail-modal').hidden = false;
     document.querySelector('#quant-engineer-detail-close')?.focus();
   } catch (error) { document.querySelector('#quant-engineer-input-status').textContent = error.message; }

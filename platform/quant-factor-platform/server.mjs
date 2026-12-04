@@ -8523,6 +8523,21 @@ function enrichQuantEngineerPayload(payload = {}) {
   return { ...payload, material: sections.join('\n\n') };
 }
 
+async function completeStrategyProducts(normalized, endpoint, constrainedPayload) {
+  if (Array.isArray(normalized.strategy_products) && normalized.strategy_products.length) return normalized;
+  if (!Array.isArray(normalized.factors) || normalized.factors.length < 2 || !Array.isArray(normalized.strategies) || !normalized.strategies.length) return normalized;
+  const compositionSystem = `你是量化工程师的策略装配器。不要重新总结资料，也不要减少因子数量。必须使用给定的 factors 和 strategies，把多个已定义因子按明确非零权重、方向和角色组合成一个或多个可验证的 assembled_strategy。每个成品必须包含 kind=assembled_strategy、id、name、version、universe、ranking、rebalance、entry_rule、exit_rule、risk、完整 implementation.code，以及 assembly={status:completed,skeleton:{id,version},combination_method,factor_bindings:[{factor_id,weight,role}]}。factor_id 必须来自给定 factors，skeleton 必须来自给定 strategies。至少组合两个不同因子；不能把策略骨架直接当成成品；不能编造资料没有支持的字段。只输出 JSON：{strategy_products:[],validation:[]}。`;
+  const compositionUser = JSON.stringify({ factors: normalized.factors, strategies: normalized.strategies, meta: normalized.meta, constraints: constrainedPayload.constraints });
+  try {
+    const raw = await callQuantEngineerEndpoint(endpoint, constrainedPayload, compositionSystem, compositionUser);
+    if (Array.isArray(raw?.strategy_products)) normalized.strategy_products = raw.strategy_products;
+    if (Array.isArray(raw?.validation) && raw.validation.length) normalized.validation = [...(normalized.validation || []), ...raw.validation];
+  } catch (error) {
+    normalized.validation = [...(normalized.validation || []), `策略装配阶段未完成：${error.message}`];
+  }
+  return normalized;
+}
+
 async function analyzeWithQuantEngineerApi(payload) {
   if (!quantEngineerApiConfigured) {
     const error = new Error(quantEngineerApiKey ? '已配置 API 密钥，但缺少非官方 API Base URL' : '尚未配置量化工程 API 密钥');
@@ -8551,6 +8566,7 @@ async function analyzeWithQuantEngineerApi(payload) {
   for (const endpoint of endpoints) {
     try {
       const normalized = normalizeQuantEngineerResult(await callQuantEngineerEndpoint(endpoint, constrainedPayload, systemPrompt + productCompositionPrompt, userPrompt), constrainedPayload);
+      await completeStrategyProducts(normalized, endpoint, constrainedPayload);
       lastNormalized = normalized;
       if (!quantEngineerDb.hasAnalysisHash(quantEngineerResultHash(normalized))) return normalized;
       return { ...normalized, duplicate: true, duplicateReason: '模型结果与历史分析相同；已展示本次结果，但未重复写入分析记录。' };
