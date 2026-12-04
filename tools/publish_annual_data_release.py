@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 from pathlib import Path
@@ -51,7 +52,9 @@ class ProgressFile:
         self.stream.close()
 
 
-def publish(folder, *, finalize=False, target=None):
+def publish(folder, *, finalize=False, target=None, workers=4):
+    if not 1 <= workers <= 16:
+        raise ValueError('上传并发数须为1至16')
     folder = Path(folder).resolve()
     descriptor = validate_descriptor(read_json(folder / 'annual-data-release.json'))
     names = ['annual-data-release.json', 'snapshot-manifest.json', 'install_annual_backtest_data.py',
@@ -105,22 +108,22 @@ def publish(folder, *, finalize=False, target=None):
     upload_base = release['upload_url'].split('{', 1)[0]
     if urlsplit(upload_base).hostname != 'uploads.github.com':
         raise RuntimeError('GitHub上传地址异常')
-    for name in names:
+    def upload(name):
         file = folder / name
         checksum = digest(file)
         existing = assets.get(name)
         if existing:
             if existing.get('state') == 'uploaded' and existing['size'] == file.stat().st_size and existing.get('digest') == 'sha256:' + checksum:
                 emit('asset_present', file=name)
-                continue
+                return
             raise RuntimeError('Release中已有不同或未完成的同名附件，请核查后重试：' + name)
         if not release['draft']:
             raise RuntimeError('已发布Release缺少附件，拒绝在现有发布上混入不完整版本')
         stream = ProgressFile(file)
         emit('upload_started', file=name, bytes=len(stream))
         try:
-            response = session.post(upload_base + '?name=' + quote(name), data=stream,
-                                    headers={'Content-Type': 'application/octet-stream', 'Content-Length': str(len(stream))},
+            response = requests.post(upload_base + '?name=' + quote(name), data=stream,
+                                    headers={**session.headers, 'Content-Type': 'application/octet-stream', 'Content-Length': str(len(stream))},
                                     timeout=(30, 180))
         finally:
             stream.close()
@@ -130,6 +133,10 @@ def publish(folder, *, finalize=False, target=None):
         if asset.get('state') != 'uploaded' or asset.get('size') != file.stat().st_size or asset.get('digest') != 'sha256:' + checksum:
             raise RuntimeError('GitHub返回的附件大小或SHA-256不匹配：' + name)
         emit('asset_uploaded', file=name, sha256=checksum)
+    for name in names[:5]:
+        upload(name)
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        list(pool.map(upload, names[5:]))
     if finalize and release['draft']:
         release = api('PATCH', f"/releases/{release['id']}", json={'draft': False, 'body': body, 'make_latest': 'false'})
     receipt = {'repository': REPOSITORY, 'releaseId': release['id'], 'tag': tag, 'draft': release['draft'],
@@ -144,5 +151,6 @@ if __name__ == '__main__':
     parser.add_argument('folder', type=Path)
     parser.add_argument('--finalize', action='store_true', help='全部附件核验成功后公开发布')
     parser.add_argument('--target', help='新建Release对应的Git提交或分支')
+    parser.add_argument('--workers', type=int, choices=range(1, 17), default=4)
     args = parser.parse_args()
-    publish(args.folder, finalize=args.finalize, target=args.target)
+    publish(args.folder, finalize=args.finalize, target=args.target, workers=args.workers)

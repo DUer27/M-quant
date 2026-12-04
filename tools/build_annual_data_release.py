@@ -50,7 +50,7 @@ class SplitWriter:
             self.output = None
 
 
-def build(project_root, output_root, *, part_bytes=1_000_000_000, level=3):
+def build(project_root, output_root, *, part_bytes=16_000_000, level=3):
     if not 1 <= part_bytes <= 1_000_000_000:
         raise ValueError('分卷大小须在1至1,000,000,000字节之间')
     source = Path(project_root) / 'outputs/long-backtest'
@@ -121,6 +121,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--project-root', type=Path, default=ROOT)
     parser.add_argument('--output-root', type=Path, default=ROOT / 'outputs/release-bundles')
-    parser.add_argument('--part-bytes', type=int, default=1_000_000_000)
+    parser.add_argument('--part-bytes', type=int, default=16_000_000)
     args = parser.parse_args()
     build(args.project_root, args.output_root, part_bytes=args.part_bytes)

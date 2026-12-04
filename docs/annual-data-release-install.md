@@ -28,7 +28,7 @@ python3 tools/install_annual_backtest_data.py --project-root /opt/m-quant
 python3 install_annual_backtest_data.py --project-root /opt/m-quant --manifest annual-data-release.json --from-dir .
 ```
 
-各分卷是同一gzip流的连续部分，不应逐卷单独解压；安装器会按清单顺序合并读取。分卷大小上限为1,000,000,000字节，压缩后小于此值时只有一卷。
+各分卷是同一gzip流的连续部分，不应逐卷单独解压；安装器会按清单顺序合并读取。分卷大小上限为1,000,000,000字节，默认每卷16MB，便于并行传输和失败重试。安装默认4路并行下载，可用`--workers 1`改为串行。
 
 ## 维护者打包与发布
 
@@ -47,6 +47,6 @@ python tools/publish_annual_data_release.py outputs/release-bundles/annual-data-
 
 ## 本版验证
 
-安装与恢复相关9项测试通过，包括多分卷还原、损坏分卷/错误数据库拦截、已有数据保护、清单备份、断点续传与服务端忽略Range时重下。实际5,159,571,456字节SQLite压缩为844,350,636字节，按1GB上限生成一卷；完整离线安装及SQLite检查通过，还原SHA-256与原快照一致。
+安装与恢复相关11项测试通过，包括多分卷还原、损坏分卷/错误数据库拦截、已有数据保护、清单备份、断点续传、并行下载顺序及发布续传。实际5,159,571,456字节SQLite压缩为844,350,636字节，按16MB拆成53卷；完整离线安装及SQLite检查通过，还原SHA-256与原快照一致。
 
 还原目录由项目原生`openLongDataset`再次读取并核验SHA-256，确认5596只历史证券、2023-01-03至2025-12-31共727个区间交易日及首日因子可读取。该验证是数据分发与加载验收，没有额外运行或宣称新的策略回测收益。

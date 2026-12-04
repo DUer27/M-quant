@@ -7,11 +7,15 @@ from pathlib import Path
 import sqlite3
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
+from urllib.parse import parse_qs, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from build_annual_data_release import build
 from install_annual_backtest_data import digest, download_part, install, install_lock, read_json, validate_descriptor
+import publish_annual_data_release as publisher
 
 
 class Response(io.BytesIO):
@@ -130,6 +134,46 @@ class AnnualReleaseTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             download_part('https://github.com/test', self.root / 'corrupt.part001', 8, '0' * 64,
                           opener=lambda *a, **k: Response(b'abcdefgh'), attempts=1)
+
+    def test_parallel_download_keeps_part_order(self):
+        def fetch(url, destination, size, checksum):
+            Path(destination).write_bytes((self.bundle / Path(destination).name).read_bytes())
+            return destination
+        with patch('install_annual_backtest_data.download_part', side_effect=fetch):
+            result = install(self.descriptor, self.root / 'network', workers=4)
+        self.assertEqual(digest(result['database']), self.identity)
+
+    def test_publish_reuses_existing_asset_and_finishes_remaining_parts(self):
+        uploaded = []
+        release = {'id': 1, 'tag_name': self.descriptor['releaseTag'], 'draft': True,
+                   'html_url': 'https://github.com/DUer27/M-quant/releases/test',
+                   'upload_url': 'https://uploads.github.com/repos/DUer27/M-quant/releases/1/assets{?name}'}
+        def response(value):
+            return SimpleNamespace(ok=True, status_code=200, json=lambda: value)
+        class Session:
+            headers = {}
+            def request(self, method, url, **kwargs):
+                if url.endswith('/DUer27/M-quant'):
+                    return response({'permissions': {'push': True}, 'default_branch': 'main'})
+                if '/releases?' in url:
+                    return response([release])
+                if '/assets?' in url:
+                    file = self_outer.bundle / 'annual-data-release.json'
+                    return response([{'name': file.name, 'state': 'uploaded', 'size': file.stat().st_size, 'digest': 'sha256:' + digest(file)}])
+                if method == 'PATCH':
+                    return response({**release, **kwargs['json']})
+                raise AssertionError((method, url))
+        self_outer = self
+        def upload(url, data, **kwargs):
+            name = parse_qs(urlsplit(url).query)['name'][0]
+            content = b''.join(iter(lambda: data.read(1000), b''))
+            uploaded.append(name)
+            return response({'state': 'uploaded', 'size': len(content), 'digest': 'sha256:' + hashlib.sha256(content).hexdigest()})
+        with patch.object(publisher, 'token', return_value='fixture-only'), patch.object(publisher.requests, 'Session', return_value=Session()), patch.object(publisher.requests, 'post', side_effect=upload):
+            result = publisher.publish(self.bundle, finalize=True, target='fixture-commit', workers=4)
+        self.assertFalse(result['draft'])
+        self.assertNotIn('annual-data-release.json', uploaded)
+        self.assertEqual(len(uploaded), 4 + len(self.descriptor['parts']))
 
 
 if __name__ == '__main__':

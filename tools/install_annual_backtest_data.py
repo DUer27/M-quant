@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 from contextlib import closing, contextmanager
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import gzip
 import hashlib
@@ -193,7 +194,7 @@ def check_database(file):
             raise ValueError('不是年度回测引擎支持的数据库')
 
 
-def install(descriptor, project_root, *, from_dir=None, cache_dir=None):
+def install(descriptor, project_root, *, from_dir=None, cache_dir=None, workers=4):
     descriptor = validate_descriptor(descriptor)
     root = Path(project_root).resolve() / 'outputs/long-backtest'
     root.mkdir(parents=True, exist_ok=True)
@@ -217,15 +218,18 @@ def install(descriptor, project_root, *, from_dir=None, cache_dir=None):
             remaining = descriptor['databaseBytes'] + (0 if from_dir else sum(p['bytes'] for p in descriptor['parts']))
             if shutil.disk_usage(root).free < remaining + 64 * CHUNK:
                 raise ValueError(f'可用磁盘空间不足，至少还需约{remaining + 64 * CHUNK}字节')
-            paths = []
-            for part in descriptor['parts']:
+            def prepare_part(part):
                 file = cache / part['name']
                 if from_dir:
                     if file.is_symlink() or not file.is_file() or file.stat().st_size != part['bytes'] or digest(file) != part['sha256']:
                         raise ValueError(f'离线分卷缺失或SHA-256不符：{part["name"]}')
                 else:
                     download_part(asset_url(descriptor, part['name']), file, part['bytes'], part['sha256'])
-                paths.append(file)
+                return file
+            if not 1 <= workers <= 16:
+                raise ValueError('下载并发数须为1至16')
+            with ThreadPoolExecutor(max_workers=1 if from_dir else workers) as pool:
+                paths = list(pool.map(prepare_part, descriptor['parts']))
             temporary = folder / ('.data.sqlite.' + uuid4().hex + '.installing')
             try:
                 value = hashlib.sha256()
@@ -278,9 +282,10 @@ def main():
     parser.add_argument('--manifest', type=Path)
     parser.add_argument('--from-dir', type=Path, help='使用已下载的分卷离线安装')
     parser.add_argument('--cache-dir', type=Path)
+    parser.add_argument('--workers', type=int, choices=range(1, 17), default=4, help='下载并发数，默认4')
     args = parser.parse_args()
     manifest = args.manifest or args.project_root / 'data-bundles/annual-data-release.json'
-    install(read_json(manifest), args.project_root, from_dir=args.from_dir, cache_dir=args.cache_dir)
+    install(read_json(manifest), args.project_root, from_dir=args.from_dir, cache_dir=args.cache_dir, workers=args.workers)
 
 
 if __name__ == '__main__':
