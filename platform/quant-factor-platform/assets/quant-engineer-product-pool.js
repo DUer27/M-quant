@@ -4,12 +4,13 @@ const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&a
 let products = [], issues = [], activeProductId = null;
 let currentProductIds = [], generating = false, resultReceived = false, resultError = '';
 const publishing = new Set(), failures = new Map();
+const isCompleteProduct = product => product.definition?.kind === 'assembled_strategy' && product.definition.assembly?.status === 'completed';
 
 function renderResultAction() {
   const button = document.querySelector('#quant-engineer-add-to-pool');
   const status = document.querySelector('#quant-engineer-pool-status');
   if (!button || !status) return;
-  const current = products.filter(product => currentProductIds.includes(product.id));
+  const current = products.filter(product => currentProductIds.includes(product.id) && isCompleteProduct(product));
   const busy = current.some(product => publishing.has(product.id));
   button.disabled = generating || busy || !current.length;
   button.textContent = busy ? '正在加入…' : current.length === 1 && current[0].poolEntry ? '前往回测池' : current.length > 1 ? '选择策略加入回测池' : '加入回测池';
@@ -47,11 +48,13 @@ function actions(product) {
 
 function render() {
   renderResultAction();
+  const completedProducts = products.filter(isCompleteProduct);
+  const legacyCount = products.length - completedProducts.length;
   const badge = document.querySelector('#quant-engineer-product-badge');
-  if (badge) badge.textContent = String(products.length);
+  if (badge) badge.textContent = String(completedProducts.length);
   const target = document.querySelector('#quant-engineer-products');
   if (!target) return;
-  target.innerHTML = (issues.length ? `<div class="agent-empty-state">${issues.map(issue => `<p>${esc(issue.productKey || '组合结果')}：${esc(issue.message)}</p>`).join('')}</div>` : '') + (products.length ? `<div class="quant-engineer-strategy-library-grid">${products.map(product => {
+  target.innerHTML = (legacyCount ? `<p class="quant-engineer-result-summary">另有 ${legacyCount} 条历史骨架记录，请在策略库管理。</p>` : '') + (issues.length ? `<div class="agent-empty-state">${issues.map(issue => `<p>${esc(issue.productKey || '组合结果')}：${esc(issue.message)}</p>`).join('')}</div>` : '') + (completedProducts.length ? `<div class="quant-engineer-strategy-library-grid">${completedProducts.map(product => {
     const assembly = product.definition.assembly;
     return `<article class="quant-engineer-strategy-card" data-product-card="${esc(product.id)}"><div class="quant-engineer-card-head"><span class="tag good">组合已完成</span></div><h3>${esc(product.name)}</h3><p>骨架：${esc(assembly.skeleton.id)} · ${esc(assembly.skeleton.version)}</p><p>组合：${assembly.factor_bindings.map(binding => `${esc(binding.factor_id)} × ${esc(binding.weight)}`).join(' ＋ ')}</p><p>成品版本：${esc(product.version)}</p><div class="quant-engineer-strategy-actions"><button type="button" data-product-code="${esc(product.id)}">查看生成代码</button><button type="button" data-product-detail="${esc(product.id)}">查看完整定义</button></div><div class="quant-engineer-strategy-actions">${actions(product)}</div></article>`;
   }).join('')}</div>` : '<div class="agent-empty-state">等待工程师完成“因子组合 → 装入策略骨架 → 生成新策略”。单独因子和策略骨架不会进入回测策略池。</div>');
@@ -110,7 +113,7 @@ async function publish(productId) {
 if (document.querySelector('#quant-engineer-view')) {
   document.addEventListener('click', event => {
     if (event.target.closest('#quant-engineer-add-to-pool')) {
-      const current = products.filter(product => currentProductIds.includes(product.id));
+      const current = products.filter(product => currentProductIds.includes(product.id) && isCompleteProduct(product));
       if (generating || !current.length) return;
       if (current.length === 1 && current[0].poolEntry) { openPool(current[0].poolEntry.id); return; }
       showProducts();

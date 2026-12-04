@@ -4,6 +4,7 @@ import {
   createFactorActivityController,
   formatActivityNumber,
   parseFactorActivityDraft,
+  renderActivityParameterTrials,
   renderFactorActivityReport,
 } from '../assets/factor-activity-lab.js';
 
@@ -16,7 +17,7 @@ const config = () => ({
 });
 
 function apiFixture() {
-  let current = config(), revision = 1, sourceStale = false, failSave = false, failRun = false, replaceBeforeDownload = false, mismatchDownload = false;
+  let current = config(), revision = 1, sourceStale = false, failSave = false, failRun = false, replaceBeforeDownload = false, mismatchDownload = false, mismatchVerification = false;
   let wrapper = { report: null, stale: false, staleReasons: [] };
   const reports = new Map();
   const calls = [];
@@ -34,18 +35,26 @@ function apiFixture() {
     } else if (path === '/run') {
       if (failRun) return { ok: false, status: 500, json: async () => ({ error: '计算失败' }) };
       assert.equal(body.revision, revision, 'run must use the saved revision');
-      wrapper = { report: { runId: 'fa_original', status: 'insufficient_data', configHash: `hash-${revision}`, config: current, factors: [], warnings: ['成熟样本不足'] }, stale: false, staleReasons: [] };
+      wrapper = { report: { runId: 'fa_original', status: 'insufficient_data', configHash: `hash-${revision}`, config: current, marketData: body.marketData, factors: [], warnings: ['成熟样本不足'] }, stale: false, staleReasons: [] };
       reports.set(wrapper.report.runId, wrapper.report);
       value = wrapper;
-    } else if (path === '/result') value = { ...wrapper, stale: sourceStale, staleReasons: sourceStale ? ['行情来源已变化'] : [] };
-    else if (path === '/download') {
+    } else if (path === '/result') {
+      const runId = parsedUrl.searchParams.get('runId');
+      const report = runId && !mismatchVerification ? reports.get(runId) : wrapper.report;
+      value = { ...wrapper, report, stale: sourceStale, staleReasons: sourceStale ? ['行情来源已变化'] : [] };
+    } else if (path === '/download') {
       if (replaceBeforeDownload) wrapper = { ...wrapper, report: { ...wrapper.report, runId: 'fa_newer' } };
       value = mismatchDownload ? { ...wrapper.report, runId: 'fa_unexpected' } : parsedUrl.searchParams.has('runId') ? reports.get(parsedUrl.searchParams.get('runId')) : wrapper.report;
     }
     else throw new Error(`Unexpected route ${method} ${path}`);
     return { ok: true, status: 200, json: async () => structuredClone(value) };
   };
-  return { calls, fetchImpl, remoteEdit() { revision += 1; current.trainPeriods = 300; }, sourceChanged() { sourceStale = true; }, failSave() { failSave = true; }, failRun() { failRun = true; }, replaceBeforeDownload() { replaceBeforeDownload = true; }, mismatchDownload() { mismatchDownload = true; } };
+  function publishTencent() {
+    const report = { ...wrapper.report, runId: 'fa_tencent', marketData: { source: 'tencent', snapshotId: 'md_tencent' } };
+    wrapper = { ...wrapper, report };
+    reports.set(report.runId, report);
+  }
+  return { calls, fetchImpl, remoteEdit() { revision += 1; current.trainPeriods = 300; }, sourceChanged() { sourceStale = true; }, failSave() { failSave = true; }, failRun() { failRun = true; }, replaceBeforeDownload() { replaceBeforeDownload = true; }, mismatchDownload() { mismatchDownload = true; }, publishTencent, mismatchVerification() { mismatchVerification = true; } };
 }
 
 test('an unsaved draft cannot run; saving sends the original revision and run uses its successor', async () => {
@@ -110,7 +119,7 @@ test('save and run errors retain a draft, old report and visible error, and rele
   assert.equal(second.getState().busy, false);
 });
 
-test('refresh marks a changed source stale and download checks the latest report before fetching it', async () => {
+test('download detects staleness of the displayed report before fetching it', async () => {
   const api = apiFixture(), controller = createFactorActivityController({ fetchImpl: api.fetchImpl });
   await controller.refresh();
   await assert.rejects(controller.download(), /报告/);
@@ -119,6 +128,37 @@ test('refresh marks a changed source stale and download checks the latest report
   assert.equal(controller.getState().stale, true);
   assert.deepEqual(controller.getState().staleReasons, ['行情来源已变化']);
   assert.equal(api.calls.filter(call => call.path === '/download').length, 0);
+});
+
+test('downloading the displayed Sina report still uses its run ID after another tab publishes Tencent', async () => {
+  const api = apiFixture(), controller = createFactorActivityController({ fetchImpl: api.fetchImpl });
+  await controller.refresh();
+  await controller.run({ marketData: { source: 'sina', snapshotId: 'md_sina' } });
+  api.publishTencent();
+  const downloaded = await controller.download();
+  assert.equal(downloaded.marketData.source, 'sina');
+  assert.equal(controller.getState().report.marketData.source, 'sina');
+  assert.deepEqual(api.calls.slice(-2).map(({ path, runId }) => [path, runId]),
+    [['/result', 'fa_original'], ['/download', 'fa_original']]);
+});
+
+test('a mismatched verification response keeps the displayed report and stops before downloading', async () => {
+  const api = apiFixture(), controller = createFactorActivityController({ fetchImpl: api.fetchImpl });
+  await controller.refresh();
+  await controller.run({ marketData: { source: 'sina', snapshotId: 'md_sina' } });
+  api.publishTencent();
+  api.mismatchVerification();
+  await assert.rejects(controller.download(), /快照/);
+  assert.equal(controller.getState().report.marketData.source, 'sina');
+  assert.equal(api.calls.some(call => call.path === '/download'), false);
+});
+
+test('parameter trial details are identified as legacy history alongside a sourced report', () => {
+  const parameterTrials = { report: { protocol: { candidateCount: 9 }, candidates: [], selection: { status: 'no_eligible_candidate' } } };
+  const state = { report: { marketData: { source: 'sina', snapshotId: 'md_sina' } }, parameterTrials };
+  const html = renderActivityParameterTrials(state);
+  assert.match(html, /<summary>[^<]*旧缓存[^<]*历史[^<]*<\/summary>/);
+  assert.match(html, /按固定规则比较参数/);
 });
 
 test('download pins the verified runId when a newer report appears between verification and download', async () => {

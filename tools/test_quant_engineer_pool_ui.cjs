@@ -25,7 +25,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || path.join(os.homed
   const resultsApi = createResultsApi({ database: results, sendJson, readJsonBody, getStrategies: () => catalog.list().strategies });
   let failNextPublish = false;
   let engineConfigured = false;
-  const generator = createGeneratorFixture();
+  const generator = createGeneratorFixture({ database });
   const checks = [], errors = [];
   // 只挂载本次验收的真实前端模块；写入仅发生在临时数据库。
   const html = fs.readFileSync(path.join(platform, 'index.html'), 'utf8').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace('</body>', `<script>
@@ -38,9 +38,12 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || path.join(os.homed
   const server = http.createServer(async (req, res) => {
     try {
       const pathname = new URL(req.url, 'http://localhost').pathname;
+      if (req.method === 'GET' && pathname === '/quant-engineer-api/strategy-products') return sendJson(res, [...database.listStrategyProducts(), { id: 'legacy_draft', name: '旧版本直接发布的骨架', definition: { kind: 'engineer_strategy' } }]);
       if (failNextPublish && req.method === 'POST' && pathname.endsWith('/publish')) { failNextPublish = false; return sendJson(res, { error: '临时测试故障' }, 503); }
       if (await publishApi(req, res, pathname) || await resultsApi(req, res, pathname)) return;
       if (pathname === '/quant-engineer-api/status') return sendJson(res, { configured: engineConfigured, reason: engineConfigured ? null : 'missing_api_key', model: 'fixture-model' });
+      if (pathname === '/quant-engineer-api/analyze/start' && req.method === 'POST') return sendJson(res, generator.startJob(await readJsonBody(req)), 202);
+      if (pathname.startsWith('/quant-engineer-api/analyze/jobs/') && req.method === 'GET') return sendJson(res, generator.getJob(pathname.split('/').pop()));
       if (pathname === '/quant-engineer-api/analyze' && req.method === 'POST') {
         try { return sendJson(res, await generator.analyze(await readJsonBody(req))); }
         catch (error) { return sendJson(res, { error: error.message, code: error.code || 'ENGINE_GENERATION_FAILED' }, error.status || 502); }
@@ -88,6 +91,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || path.join(os.homed
     assert.equal(await page.locator('#quant-engineer-result-strategy [data-product-publish], #quant-engineer-strategy-library-grid [data-product-publish], [data-quant-create-strategy]').count(), 0);
     assert.equal(await page.locator('#quant-engineer-add-to-pool').isDisabled(), true);
     assert.equal(await page.locator('.quant-engineer-results-panel #quant-engineer-add-to-pool').count(), 1);
+    assert.equal(await page.locator('[data-product-card="legacy_draft"]').count(), 0);
     assert.equal(database.listStrategyProducts().length, 0); assert.equal(database.listPoolStrategies().length, 0);
     checks.push('未配置生成API时明确阻断，不生成固定样例、不保存分析或策略');
 

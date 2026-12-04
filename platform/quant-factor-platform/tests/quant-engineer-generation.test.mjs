@@ -19,14 +19,16 @@ test('实际生成函数未配置时返回503，不调用外部模型', async ()
 test('真实生成函数的网络故障返回502，不误报重复分析', async () => {
   const generator = createGeneratorFixture({ transportError: Error('fixture_network_unavailable') });
   await assert.rejects(generator.analyze(payload), error => error.status === 502 && error.code !== 'DUPLICATE_ANALYSIS' && error.message === 'fixture_network_unavailable');
-  assert.equal(generator.requests.length, 3);
+  assert.equal(generator.requests.length, 1);
 });
 
-test('模型HTTP错误保持错误状态，只有已识别的重复结果才标为DUPLICATE_ANALYSIS', async () => {
+test('模型HTTP错误保持错误状态，已识别的重复结果返回标记而不重复请求', async () => {
   const unavailable = createGeneratorFixture({ providerStatus: 503 });
   await assert.rejects(unavailable.analyze(payload), error => error.status === 502 && error.message === 'fixture_provider_failure');
   const duplicate = createGeneratorFixture({ duplicate: true });
-  await assert.rejects(duplicate.analyze(payload), error => error.status === 409 && error.code === 'DUPLICATE_ANALYSIS');
+  const result = await duplicate.analyze(payload);
+  assert.equal(result.duplicate, true);
+  assert.equal(duplicate.requests.length, 1);
 });
 
 test('模拟模型响应经实际规范化后，代码、权重和骨架版本可完整保存并发布到既有回测策略池', async t => {

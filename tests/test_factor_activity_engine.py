@@ -2,6 +2,7 @@
 import copy
 import importlib.util
 import json
+import subprocess
 from pathlib import Path
 import sys
 import tempfile
@@ -238,6 +239,15 @@ class FactorActivityTests(unittest.TestCase):
         self.assertEqual(first,report['training']['labelEnd'])
         self.assertLess(first,report['training']['holdoutStart'])
         self.assertEqual(report['weightsByDate'][first],{f['id']:f['baseWeight'] for f in report['factors']})
+
+    def test_cli_rejects_explicit_empty_market_data_with_valid_legacy_input(self):
+        root = self.project(self.fixture())
+        for reference in (None, {}, {'snapshotId':'../../other', 'source':'sina'}):
+            request = {'projectRoot':str(root), 'config':self.config(), 'marketData':reference}
+            completed = subprocess.run([sys.executable, engine.__file__], input=json.dumps(request),
+                                       capture_output=True, text=True, check=False)
+            self.assertNotEqual(completed.returncode, 0)
+            self.assertIn('快照', json.loads(completed.stdout)['error'])
 
     def test_snapshot_path_cannot_escape_project_outputs(self):
         root=self.project(self.fixture())

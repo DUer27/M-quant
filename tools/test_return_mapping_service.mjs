@@ -1,10 +1,99 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DEFAULT_CONFIG, validateConfig, projectCappedSimplex, optimizePortfolio, createReturnMappingService } from '../platform/quant-factor-platform/return-mapping-service.mjs';
-import { mkdtempSync, mkdirSync, writeFileSync, appendFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, appendFileSync, readFileSync, existsSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createServer } from 'node:http';
+import { createHash } from 'node:crypto';
+
+async function selectedFixture(t) {
+  const folder = mkdtempSync(join(tmpdir(), 'mapping-source-test-'));
+  mkdirSync(join(folder, 'tools'));
+  const source = join(folder, 'selected.csv'); writeFileSync(source, 'source A');
+  const legacyDir = join(folder, 'outputs/sources/akshare/raw/a_share_daily'); mkdirSync(legacyDir, { recursive: true });
+  const legacy = join(legacyDir, '000001.csv'); writeFileSync(legacy, 'old cached data');
+  const manifest = { snapshotId: 'md_12345678-1234-4123-8123-123456789012', scope: 'return-mapping', source: 'sina', dataPath: 'daily.csv' };
+  const engine = join(folder, 'tools/factor_return_mapping.py');
+  writeFileSync(engine, `import json,sys,time,pathlib
+x=json.load(sys.stdin)
+pathlib.Path(x['projectRoot'],'last-input.json').write_text(json.dumps(x))
+pathlib.Path(x['projectRoot'],'started').write_text('started')
+time.sleep(.12)
+print(json.dumps({'status':'ok','data':{'codes':['000001'],'source':x.get('marketData',{}).get('source','legacy')},'predictions':[],'backtest':{'observations':[]}}))
+`);
+  const researchData = {
+    resolveInput(scope, ref) {
+      if (!ref || ref.snapshotId !== manifest.snapshotId || ref.source !== manifest.source || scope !== manifest.scope) throw Object.assign(Error('所选行情快照无效'), { status: 400 });
+      if (existsSync(join(folder, 'pool-changed'))) throw Object.assign(Error('股票池已变化'), { status: 422 });
+      return manifest;
+    },
+    signature() { return createHash('sha256').update(readFileSync(source)).digest('hex'); },
+  };
+  const sendJson = (res, data, status = 200) => { res.writeHead(status, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(data)); };
+  const handler = createReturnMappingService({ root: folder, projectRoot: folder, pythonExecutable: process.env.PYTHON || 'python3', sendJson, researchData });
+  const server = createServer(async (req, res) => { if (!await handler(req, res, new URL(req.url, 'http://localhost').pathname)) sendJson(res, {}, 404); });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  t.after(async () => { await new Promise(resolve => server.close(resolve)); rmSync(folder, { recursive: true, force: true }); });
+  const call = async (path, method = 'GET', payload) => {
+    const response = await fetch(`http://127.0.0.1:${server.address().port}/return-mapping-api${path}`, { method, ...(payload === undefined ? {} : { body: JSON.stringify(payload), headers: { 'Content-Type': 'application/json' } }) });
+    return { status: response.status, value: await response.json() };
+  };
+  return { call, manifest, folder, source, legacy };
+}
+
+test('selected mapping snapshot is forwarded and keeps its provenance across expected returns and attribution', async t => {
+  const { call, manifest, folder, source, legacy } = await selectedFixture(t);
+  const result = await call('/fit', 'POST', { marketData: { snapshotId: manifest.snapshotId, source: 'sina' } });
+  assert.equal(result.status, 200);
+  assert.equal(result.value.data.source, 'sina');
+  assert.deepEqual(result.value.marketData, manifest);
+  assert.deepEqual(JSON.parse(readFileSync(join(folder, 'last-input.json'))).marketData, manifest);
+  appendFileSync(legacy, 'unrelated cache update');
+  assert.equal((await call('/result')).value.stale, false);
+  const expected = (await call(`/expected-returns?modelId=${result.value.modelId}`)).value;
+  assert.deepEqual(expected.marketData, manifest);
+  const attribution = (await call('/attribution', 'POST', { modelId: result.value.modelId })).value;
+  assert.deepEqual(attribution.marketData, manifest);
+  appendFileSync(source, 'tampered');
+  assert.equal((await call(`/expected-returns?modelId=${result.value.modelId}`)).status, 409);
+});
+
+test('explicit invalid mapping snapshot never falls back or replaces a previous valid report', async t => {
+  const { call, manifest } = await selectedFixture(t);
+  const original = (await call('/fit', 'POST', {})).value.modelId;
+  for (const marketData of [null, {}, { snapshotId: manifest.snapshotId, source: 'eastmoney' }]) {
+    assert.equal((await call('/fit', 'POST', { marketData })).status, 400);
+    assert.equal((await call('/result')).value.modelId, original);
+  }
+});
+
+test('mapping snapshot tampered during fit cannot publish mixed-input model', async t => {
+  const { call, manifest, source, folder } = await selectedFixture(t);
+  const result = call('/fit', 'POST', { marketData: { snapshotId: manifest.snapshotId, source: 'sina' } });
+  for (let i = 0; i < 100 && !existsSync(join(folder, 'started')); i++) await new Promise(resolve => setTimeout(resolve, 5));
+  assert.ok(existsSync(join(folder, 'started')));
+  appendFileSync(source, 'changed during fit');
+  assert.equal((await result).status, 409);
+  assert.equal((await call('/result')).value.status, 'needs_run');
+});
+
+test('mapping rechecks the current pool and saved config before publishing a selected-data fit', async t => {
+  for (const kind of ['pool', 'config']) {
+    const { call, manifest, folder } = await selectedFixture(t);
+    const run = call('/fit', 'POST', { marketData: { snapshotId: manifest.snapshotId, source: 'sina' } });
+    for (let i = 0; i < 100 && !existsSync(join(folder, 'started')); i++) await new Promise(resolve => setTimeout(resolve, 5));
+    assert.ok(existsSync(join(folder, 'started')));
+    if (kind === 'pool') writeFileSync(join(folder, 'pool-changed'), 'changed');
+    else {
+      const config = validateConfig({ horizon: 10, nwLags: 9 });
+      mkdirSync(join(folder, 'data/return-mapping'), { recursive: true });
+      writeFileSync(join(folder, 'data/return-mapping/config.json'), JSON.stringify({ config, revision: 1, configHash: 'changed' }));
+    }
+    assert.equal((await run).status, 409, kind);
+    assert.equal((await call('/result')).value.status, 'needs_run');
+  }
+});
 
 test('configuration refuses overlapping returns with insufficient HAC lags', () => {
   assert.throws(() => validateConfig({ horizon: 10, nwLags: 4 }), /至少/);

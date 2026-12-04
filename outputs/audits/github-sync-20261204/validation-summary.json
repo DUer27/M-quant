@@ -1,0 +1,29 @@
+{
+  "localFeatureCommit": "b08af9d44e67961c7a2b24fd5c4c3ea97df2d952",
+  "mergedRemoteCommit": "5765132f4d387b87d3b10bf5ae85c2e6c101b90c",
+  "node": {
+    "tests": 802,
+    "passed": 800,
+    "failed": 2,
+    "failures": [
+      {
+        "test": "paper-live-feed.test.mjs:16",
+        "reason": "pre-existing quote UI assertion: undefined vs 12.1"
+      },
+      {
+        "test": "research-market-data.test.mjs:65",
+        "reason": "Windows symlink privilege: EPERM"
+      }
+    ]
+  },
+  "python": {
+    "tests": 44,
+    "passed": 44
+  },
+  "engineerUi": {
+    "groups": 12,
+    "errors": 0,
+    "modelResponse": "fixture_only"
+  },
+  "deployment": "not_performed"
+}

@@ -6,6 +6,7 @@ node_modules/
 outputs/backtest-database/
 outputs/pool-backtest/
 outputs/live-market-data/
+outputs/research-market-data/
 tools/windows/deployment.json
 tools/windows/logs/
 .env.local

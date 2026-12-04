@@ -210,11 +210,11 @@ async function persistAnalysis(result, payload, documentIds) {
 }
 
 function renderFactorLibraryCard(item) {
-  return `<article class="quant-engineer-factor-card ${item.duplicate ? 'is-duplicate' : ''}" data-quant-open-detail="factor" data-detail-id="${escapeHtml(item.id)}" tabindex="0" role="button" aria-label="查看因子${escapeHtml(item.name)}详情"><button type="button" class="quant-engineer-library-delete" data-quant-delete-factor="${escapeHtml(item.id)}" aria-label="删除因子${escapeHtml(item.name)}" title="删除因子">×</button><div class="quant-engineer-card-head"><span class="quant-engineer-factor-id">${escapeHtml(item.factor_key || item.id)}</span><span class="tag ${item.executable_status === 'ready' ? 'good' : 'pending'}">${escapeHtml(item.executable_status === 'ready' ? '可执行' : '待补齐')}</span></div><h3>${escapeHtml(item.name)}</h3><p><strong>计算表达：</strong>${escapeHtml(item.formula || '待补充计算表达式')}</p><p><strong>方向：</strong>${escapeHtml(item.direction || '待确认')}　<strong>来源：</strong>${escapeHtml(item.source || 'API / 研究资料')}</p><div class="quant-engineer-card-footer"><span>置信度 ${escapeHtml(item.confidence ?? '待评估')}</span></div></article>`;
+  return `<article class="quant-engineer-factor-card ${item.duplicate ? 'is-duplicate' : ''}" data-quant-open-detail="factor" data-detail-id="${escapeHtml(item.id)}" tabindex="0" role="button" aria-label="查看因子${escapeHtml(item.name)}详情"><button type="button" class="quant-engineer-library-delete" data-quant-delete-factor="${escapeHtml(item.id)}" aria-label="删除因子${escapeHtml(item.name)}" title="删除因子">×</button><div class="quant-engineer-card-head"><span class="quant-engineer-factor-id">${escapeHtml(item.factor_key || item.id)}</span><span class="tag ${item.executable_status === 'ready' ? 'good' : 'pending'}">${escapeHtml(item.executable_status === 'ready' ? '可执行' : '待补齐')}</span></div><h3>${escapeHtml(item.name)}</h3><p><strong>计算表达：</strong>${escapeHtml(item.formula || '待补充计算表达式')}</p><p><strong>方向：</strong>${escapeHtml(item.direction || '待确认')}　<strong>来源：</strong>${escapeHtml(item.source || 'API / 研究资料')}</p><div class="quant-engineer-card-footer"><span>置信度 ${escapeHtml(item.confidence ?? '待评估')}</span>${item.implementation_path ? `<a class="inline-link" href="/quant-engineer-api/factors/${encodeURIComponent(item.id)}/code">下载代码</a>` : ''}</div></article>`;
 }
 
 function renderStrategyLibraryCard(item) {
-  return `<article class="quant-engineer-strategy-card" data-quant-open-detail="strategy" data-detail-id="${escapeHtml(item.id)}" tabindex="0" role="button" aria-label="查看策略${escapeHtml(item.name)}详情"><button type="button" class="quant-engineer-library-delete" data-quant-delete-strategy="${escapeHtml(item.id)}" aria-label="删除策略${escapeHtml(item.name)}" title="删除策略">×</button><div class="quant-engineer-card-head"><span class="tag neutral">策略骨架</span><span class="quant-engineer-draft-state">${escapeHtml(item.executable_status === 'ready' ? '可执行' : '待补齐')}</span></div><h3>${escapeHtml(item.name)}</h3><dl><div><dt>股票范围</dt><dd>${escapeHtml(item.universe || '待确定股票范围')}</dd></div><div><dt>排序逻辑</dt><dd><code>${escapeHtml(item.ranking || '待补充排序逻辑')}</code></dd></div><div><dt>调仓规则</dt><dd>${escapeHtml(item.rebalance || '日频')}</dd></div><div><dt>风险约束</dt><dd>${escapeHtml(item.risk_constraints || '暂不约束')}</dd></div></dl></article>`;
+  return `<article class="quant-engineer-strategy-card" data-quant-open-detail="strategy" data-detail-id="${escapeHtml(item.id)}" tabindex="0" role="button" aria-label="查看策略${escapeHtml(item.name)}详情"><button type="button" class="quant-engineer-library-delete" data-quant-delete-strategy="${escapeHtml(item.id)}" aria-label="删除策略${escapeHtml(item.name)}" title="删除策略">×</button><div class="quant-engineer-card-head"><span class="tag neutral">策略骨架</span><span class="quant-engineer-draft-state">${escapeHtml(item.executable_status === 'ready' ? '可执行' : '待补齐')}</span></div><h3>${escapeHtml(item.name)}</h3><dl><div><dt>股票范围</dt><dd>${escapeHtml(item.universe || '待确定股票范围')}</dd></div><div><dt>排序逻辑</dt><dd><code>${escapeHtml(item.ranking || '待补充排序逻辑')}</code></dd></div><div><dt>调仓规则</dt><dd>${escapeHtml(item.rebalance || '日频')}</dd></div><div><dt>风险约束</dt><dd>${escapeHtml(item.risk_constraints || '暂不约束')}</dd></div></dl>${item.implementation_path ? `<div class="quant-engineer-strategy-actions"><a class="inline-link" href="/quant-engineer-api/strategies/${encodeURIComponent(item.id)}/code">下载策略代码</a></div>` : ''}</article>`;
 }
 
 function renderPersistentLibraries(factors, strategies) {
@@ -319,10 +319,28 @@ function renderResult(result) {
 
 async function persistResult(result, payload, text) {
   const documentIds = await persistMaterials(text);
-  const saved = await persistAnalysis(result, payload, documentIds);
-  window.dispatchEvent(new CustomEvent('quant-engineer:analysis-saved', { detail: { analysisId: saved.id } }));
+  const saved = result.duplicate ? null : await persistAnalysis(result, payload, documentIds);
+  if (saved) window.dispatchEvent(new CustomEvent('quant-engineer:analysis-saved', { detail: { analysisId: saved.id } }));
   await loadDatabaseOverview();
   return { documentIds, analysis: saved };
+}
+
+async function runServerAnalysisJob(payload) {
+  const started = await requestDatabase('/analyze/start', { method: 'POST', body: JSON.stringify(payload) });
+  const jobId = started.jobId;
+  if (!jobId) throw new Error('后台分析任务未创建');
+  setText('#quant-engineer-run-status', '后台分析已启动');
+  setText('#quant-engineer-input-status', '服务器后台正在持续分析；页面可以保持打开，也可以稍后回来查看结果。');
+  while (true) {
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+    const job = await requestDatabase(`/analyze/jobs/${encodeURIComponent(jobId)}`);
+    if (job.status === 'queued' || job.status === 'running') {
+      setText('#quant-engineer-run-status', job.status === 'queued' ? '后台任务排队中' : '后台模型分析中');
+      continue;
+    }
+    if (job.status === 'completed') return { result: job.result, analysisId: job.analysisId };
+    throw new Error(job.error || '后台分析任务失败');
+  }
 }
 
 async function analyze() {
@@ -353,21 +371,40 @@ async function analyze() {
     if (!(await loadEngineStatus())) throw new Error(state.engineError || '当前服务尚未接通真实生成 API');
     const usingExternalApi = typeof window.QUANT_ENGINEER_API?.analyze === 'function';
     setSignal('engine', 'good', '正在调用真实生成接口');
-    let result;
+    let result, savedAnalysisId = null, serverDocumentIds = [];
     if (usingExternalApi) {
       result = await window.QUANT_ENGINEER_API.analyze(payload);
     } else {
-      result = await requestDatabase('/analyze', { method: 'POST', body: JSON.stringify(payload) });
+      serverDocumentIds = await persistMaterials(text);
+      payload.documentIds = serverDocumentIds;
+      const completedJob = await runServerAnalysisJob(payload);
+      result = completedJob.result;
+      savedAnalysisId = completedJob.analysisId;
     }
     renderResult(result);
     setSignal('engine', 'good', '生成接口已返回');
     try {
-      const { documentIds, analysis } = await persistResult(result, payload, text);
-      const completed = analysis.strategyProducts?.length || 0;
-      finalStatus = completed ? `已保存 ${completed} 个组合成品` : '研究结果已保存，代码成品未完成';
-      finalTone = completed ? 'good' : 'pending';
-      setSignal('storage', 'good', `已保存 ${documentIds.length} 份资料`);
-      setText('#quant-engineer-input-status', completed ? `已保存 ${completed} 个含代码的组合成品，可在“生成结果”旁加入回测池，或在“完整策略”中检查代码；尚未执行交易回测。` : `已保存研究蓝图，尚未产出可入池的组合代码成品。${analysis.productIssues?.[0]?.message || '需要生成器补齐 strategy_products、因子权重、骨架版本和实现代码。'}`);
+      if (result.duplicate) {
+        finalStatus = '分析完成，重复结果未保存';
+        finalTone = 'pending';
+        setSignal('storage', 'watch', '重复结果未写入');
+        setText('#quant-engineer-input-status', '本次结果与历史分析相同，已展示结果并保存资料，未重复写入分析记录。');
+        await loadDatabaseOverview();
+      } else {
+        const { documentIds, analysis } = usingExternalApi
+          ? await persistResult(result, payload, text)
+          : { documentIds: serverDocumentIds, analysis: savedAnalysisId ? await requestDatabase(`/analyses/${encodeURIComponent(savedAnalysisId)}`) : null };
+        if (!analysis) throw new Error('后台分析已返回，但没有可读取的已保存分析记录');
+        if (!usingExternalApi) {
+          window.dispatchEvent(new CustomEvent('quant-engineer:analysis-saved', { detail: { analysisId: analysis.id } }));
+          await loadDatabaseOverview();
+        }
+        const completed = analysis.strategyProducts?.length || 0;
+        finalStatus = completed ? `已保存 ${completed} 个组合成品` : '研究结果已保存，代码成品未完成';
+        finalTone = completed ? 'good' : 'pending';
+        setSignal('storage', 'good', `已保存 ${documentIds.length} 份资料`);
+        setText('#quant-engineer-input-status', completed ? `已保存 ${completed} 个含代码的组合成品，可在“生成结果”旁加入回测池，或在“完整策略”中检查代码；尚未执行交易回测。` : `已保存研究蓝图，尚未产出可入池的组合代码成品。${analysis.productIssues?.[0]?.message || '需要生成器补齐 strategy_products、因子权重、骨架版本和实现代码。'}`);
+      }
     } catch (storageError) {
       finalStatus = '生成已返回，保存失败';
       setSignal('storage', 'error', '保存失败');
@@ -466,6 +503,7 @@ async function openDetail(kind, id) {
     setText('#quant-engineer-input-status', `读取${kind === 'factor' ? '因子' : '策略'}详情失败：${error.message}`);
   }
 }
+
 
 function closeDetail() {
   const modal = $('#quant-engineer-detail-modal');

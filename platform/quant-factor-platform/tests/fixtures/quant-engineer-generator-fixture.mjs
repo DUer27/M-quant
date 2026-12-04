@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import vm from 'node:vm';
 import { makeProductResult } from './quant-engineer-product-fixture.mjs';
 
@@ -14,14 +14,23 @@ export function createGeneratorFixture(options = {}) {
   const controls = { configured: true, reply: makeProductResult(), providerStatus: 200, transportError: null, duplicate: false, ...options };
   const requests = [];
   const context = vm.createContext({
-    createHash, AbortSignal,
+    createHash, randomUUID, AbortSignal,
+    quantEngineerJobs: new Map(),
+    console: { error() {} },
     quantEngineerApiKey: 'fixture-key-not-real',
     quantEngineerApiBaseUrl: 'https://fixture.invalid/v1',
     quantEngineerApiConfigured: controls.configured,
     quantEngineerApiProtocol: 'chat-completions',
     quantEngineerApiTimeoutMs: 1000,
     quantEngineerModel: 'fixture-model',
-    quantEngineerDb: { hasAnalysisHash: () => controls.duplicate },
+    quantEngineerDb: {
+      hasAnalysisHash: () => controls.duplicate,
+      getDocument: id => options.database?.getDocument(id),
+      saveAnalysis: input => {
+        if (!options.database) throw Error('后台保存测试需要隔离数据库');
+        return options.database.saveAnalysis(input);
+      },
+    },
     fetch: async (url, request) => {
       requests.push({ url, body: JSON.parse(request.body) });
       if (controls.transportError) throw controls.transportError;
@@ -34,6 +43,11 @@ export function createGeneratorFixture(options = {}) {
       };
     },
   });
-  new vm.Script(source.slice(constantStart, constantEnd) + source.slice(functionStart, functionEnd) + '\nglobalThis.fixtureAnalyze = analyzeWithQuantEngineerApi;').runInContext(context);
-  return { controls, requests, analyze: async payload => JSON.parse(JSON.stringify(await context.fixtureAnalyze(payload))) };
+  new vm.Script(source.slice(constantStart, constantEnd) + source.slice(functionStart, functionEnd) + '\nglobalThis.fixtureAnalyze = analyzeWithQuantEngineerApi; globalThis.fixtureStartJob = startQuantEngineerJob; globalThis.fixtureGetJob = id => quantEngineerJobView(quantEngineerJobs.get(id));').runInContext(context);
+  return {
+    controls, requests,
+    analyze: async payload => JSON.parse(JSON.stringify(await context.fixtureAnalyze(payload))),
+    startJob: payload => { const job = context.fixtureStartJob(payload); return { jobId: job.id, status: job.status }; },
+    getJob: id => JSON.parse(JSON.stringify(context.fixtureGetJob(id))),
+  };
 }

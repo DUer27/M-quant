@@ -2,7 +2,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { createHash, randomUUID } from 'node:crypto';
 import { inflateSync } from 'node:zlib';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, unlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { createStrategyProductStore } from './quant-engineer-product-store.mjs';
 
@@ -17,7 +17,9 @@ export function createQuantEngineerDb({ platformRoot }) {
   const dataRoot = join(platformRoot, 'data', 'quant-engineer');
   const documentsRoot = join(dataRoot, 'documents');
   const databasePath = join(dataRoot, 'quant-engineer.sqlite');
+  const codeArtifactsRoot = join(dataRoot, 'code-artifacts');
   mkdirSync(documentsRoot, { recursive: true });
+  mkdirSync(codeArtifactsRoot, { recursive: true });
 
   const db = new DatabaseSync(databasePath);
   db.exec(`
@@ -76,6 +78,7 @@ export function createQuantEngineerDb({ platformRoot }) {
       executable_status TEXT NOT NULL DEFAULT 'blocked',
       contract_version TEXT NOT NULL DEFAULT 'quant-engineer.blueprint.v2',
       implementation_code TEXT,
+      implementation_path TEXT,
       definition_json TEXT NOT NULL,
       created_at TEXT NOT NULL,
       updated_at TEXT NOT NULL
@@ -96,6 +99,7 @@ export function createQuantEngineerDb({ platformRoot }) {
       executable_status TEXT NOT NULL DEFAULT 'blocked',
       contract_version TEXT NOT NULL DEFAULT 'quant-engineer.blueprint.v2',
       implementation_code TEXT,
+      implementation_path TEXT,
       definition_json TEXT NOT NULL,
       created_at TEXT NOT NULL,
       updated_at TEXT NOT NULL
@@ -132,9 +136,11 @@ export function createQuantEngineerDb({ platformRoot }) {
   ensureColumn('factors', 'executable_status', "TEXT NOT NULL DEFAULT 'blocked'");
   ensureColumn('factors', 'contract_version', "TEXT NOT NULL DEFAULT 'quant-engineer.blueprint.v2'");
   ensureColumn('factors', 'implementation_code', 'TEXT');
+  ensureColumn('factors', 'implementation_path', 'TEXT');
   ensureColumn('strategies', 'executable_status', "TEXT NOT NULL DEFAULT 'blocked'");
   ensureColumn('strategies', 'contract_version', "TEXT NOT NULL DEFAULT 'quant-engineer.blueprint.v2'");
   ensureColumn('strategies', 'implementation_code', 'TEXT');
+  ensureColumn('strategies', 'implementation_path', 'TEXT');
 
   function decodePdfLiteral(value) {
     return value.replace(/\(\\([\\\\()])/g, '$1').replace(/\\n/g, '\n').replace(/\\r/g, '\r').replace(/\\t/g, '\t').replace(/\\([0-7]{1,3})/g, (_, octal) => String.fromCharCode(parseInt(octal, 8)));
@@ -148,7 +154,7 @@ export function createQuantEngineerDb({ platformRoot }) {
       'pdftotext',
     ].filter(Boolean);
     for (const executable of popplerCandidates) {
-      const result = spawnSync(executable, ['-layout', filePath, '-'], { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
+      const result = spawnSync(executable, ['-layout', filePath, '-'], { encoding: 'utf8', maxBuffer: 128 * 1024 * 1024 });
       if (result.status === 0 && result.stdout?.trim()) return result.stdout.replace(/\u0000/g, '').trim();
     }
     let buffer;
@@ -179,10 +185,10 @@ export function createQuantEngineerDb({ platformRoot }) {
     return chunks.join('\n').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim() || null;
   }
 
-  const productStore = createStrategyProductStore({ db, getAnalysis });
+  const productStore = createStrategyProductStore({ db, getAnalysis, getStrategy });
 
   function extractDocxText(filePath) {
-    const result = spawnSync('unzip', ['-p', filePath, 'word/document.xml'], { encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 });
+    const result = spawnSync('unzip', ['-p', filePath, 'word/document.xml'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
     if (result.status !== 0 || !result.stdout) return null;
     return result.stdout
       .replace(/<w:tab\s*\/>/g, '\t')
@@ -191,6 +197,36 @@ export function createQuantEngineerDb({ platformRoot }) {
       .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
       .replace(/\s+/g, ' ')
       .trim() || null;
+  }
+
+  function extractLegacyDocText(filePath) {
+    const candidates = [process.env.ANTIWORD_PATH, 'antiword'].filter(Boolean);
+    for (const executable of candidates) {
+      const result = spawnSync(executable, [filePath], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+      if (result.status === 0 && result.stdout?.trim()) return result.stdout.replace(/\u0000/g, '').trim();
+    }
+    return null;
+  }
+
+  function extractWithPython(filePath) {
+    const helper = join(platformRoot, '..', '..', 'tools', 'extract_document_text.py');
+    if (!existsSync(helper)) return null;
+    const executable = process.env.PYTHON || 'python3';
+    const result = spawnSync(executable, [helper, filePath], { encoding: 'utf8', maxBuffer: 128 * 1024 * 1024 });
+    if (result.status === 0 && result.stdout?.trim()) return result.stdout.replace(/\u0000/g, '').trim();
+    return null;
+  }
+
+  function extractDocumentText(filePath, extension) {
+    const normalized = String(extension || extname(filePath)).toLowerCase();
+    if (normalized === '.pdf') return extractPdfText(filePath);
+    if (normalized === '.docx') return extractDocxText(filePath);
+    if (normalized === '.doc') return extractLegacyDocText(filePath) || extractWithPython(filePath);
+    if (['.xlsx', '.xls', '.pptx', '.ppt'].includes(normalized)) return extractWithPython(filePath);
+    if (['.txt', '.md', '.csv', '.json', '.log'].includes(normalized)) {
+      try { return readFileSync(filePath, 'utf8').replace(/^\uFEFF/, '').trim() || null; } catch { return null; }
+    }
+    return null;
   }
 
   function resultHash(result) {
@@ -243,7 +279,7 @@ export function createQuantEngineerDb({ platformRoot }) {
     const finalStoredName = existing?.stored_name || storedName;
     const finalStoragePath = existing?.storage_path || storagePath;
     writeFileSync(finalStoragePath, buffer);
-    const extractedText = contentText || (extension === '.docx' ? extractDocxText(finalStoragePath) : extension === '.pdf' ? extractPdfText(finalStoragePath) : null);
+    const extractedText = contentText || extractDocumentText(finalStoragePath, extension);
     const finalContentText = extractedText || contentText;
     if (existing) {
       db.prepare(`UPDATE documents SET original_name = ?, mime_type = ?, extension = ?, size_bytes = ?, sha256 = ?, storage_path = ?, content_text = ?, source_kind = ?, status = 'stored', updated_at = ? WHERE id = ?`).run(
@@ -281,6 +317,14 @@ export function createQuantEngineerDb({ platformRoot }) {
     return { ...documentRow(savedRow), contentText: savedRow.content_text || null };
   }
 
+  function writeCodeArtifact(kind, analysisId, key, code) {
+    if (!code || typeof code !== 'string' || !code.trim()) return null;
+    const clean = safeName(`${analysisId}__${key || kind}`);
+    const filePath = join(codeArtifactsRoot, `${clean}.py`);
+    writeFileSync(filePath, `${code.trim()}\n`, 'utf8');
+    return filePath;
+  }
+
   function saveAnalysis(input = {}) {
     const result = input.result || {};
     const analysisId = input.id || id('analysis');
@@ -304,8 +348,8 @@ export function createQuantEngineerDb({ platformRoot }) {
         .run(analysisId, title, options.goal || null, options.market || null, options.horizon || null, options.risk || null, Number(result.meta?.chars || input.material?.length || 0), JSON.stringify(result), analysisHash, timestamp, timestamp);
       const link = db.prepare('INSERT OR IGNORE INTO analysis_documents (analysis_id, document_id) VALUES (?, ?)');
       for (const documentId of documentIds) link.run(analysisId, documentId);
-      const factorInsert = db.prepare(`INSERT INTO factors (id, analysis_id, factor_key, name, formula, direction, source, confidence, status, executable_status, contract_version, implementation_code, definition_json, created_at, updated_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'candidate', ?, ?, ?, ?, ?, ?)`);
+      const factorInsert = db.prepare(`INSERT INTO factors (id, analysis_id, factor_key, name, formula, direction, source, confidence, status, executable_status, contract_version, implementation_code, implementation_path, definition_json, created_at, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'candidate', ?, ?, ?, ?, ?, ?, ?)`);
       const seenFactorSignatures = new Set();
       for (const factor of factorRows) {
         const signature = factorSignature(factor);
@@ -313,7 +357,11 @@ export function createQuantEngineerDb({ platformRoot }) {
         seenFactorSignatures.add(signature);
         const factorId = id('factor');
         const implementation = factor.implementation || factor.execution || {};
-        factorInsert.run(factorId, analysisId, String(factor.id || factor.key || factor.name || factorId), String(factor.name || '未命名因子'), factor.formula || factor.expression || null, factor.direction || null, factor.source || null, factor.confidence == null ? null : Number(factor.confidence), String(factor.executable_status || factor.execution_status || 'blocked'), String(factor.contract_version || 'quant-engineer.blueprint.v2'), implementation.code || factor.code || null, JSON.stringify(factor), timestamp, timestamp);
+        const code = implementation.code || factor.code || null;
+        const implementationPath = writeCodeArtifact('factor', analysisId, factor.id || factor.key || factor.name || factorId, code);
+        const executableStatus = code && factor.executable_status === 'ready' ? 'ready' : 'blocked';
+        const definition = { ...factor, implementation_path: implementationPath, executable_status: executableStatus };
+        factorInsert.run(factorId, analysisId, String(factor.id || factor.key || factor.name || factorId), String(factor.name || '未命名因子'), factor.formula || factor.expression || null, factor.direction || null, factor.source || null, factor.confidence == null ? null : Number(factor.confidence), executableStatus, String(factor.contract_version || 'quant-engineer.blueprint.v2'), code, implementationPath, JSON.stringify(definition), timestamp, timestamp);
       }
       const seenStrategySignatures = new Set();
       for (const strategy of strategyRows) {
@@ -322,9 +370,13 @@ export function createQuantEngineerDb({ platformRoot }) {
         seenStrategySignatures.add(signature);
         const strategyId = id('strategy');
         const implementation = strategy.implementation || strategy.execution || {};
-        db.prepare(`INSERT INTO strategies (id, analysis_id, strategy_key, name, universe, ranking, rebalance, risk_constraints, status, executable_status, contract_version, implementation_code, definition_json, created_at, updated_at)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'draft', ?, ?, ?, ?, ?, ?)`)
-          .run(strategyId, analysisId, String(strategy.id || strategy.key || strategy.name || strategyId), String(strategy.name || title), strategy.universe || null, strategy.ranking || null, strategy.rebalance || null, strategy.risk || null, String(strategy.executable_status || strategy.execution_status || 'blocked'), String(strategy.contract_version || 'quant-engineer.blueprint.v2'), implementation.code || strategy.code || null, JSON.stringify(strategy), timestamp, timestamp);
+        const code = implementation.code || strategy.code || null;
+        const implementationPath = writeCodeArtifact('strategy', analysisId, strategy.id || strategy.key || strategy.name || strategyId, code);
+        const executableStatus = code && strategy.executable_status === 'ready' ? 'ready' : 'blocked';
+        const definition = { ...strategy, implementation_path: implementationPath, executable_status: executableStatus };
+        db.prepare(`INSERT INTO strategies (id, analysis_id, strategy_key, name, universe, ranking, rebalance, risk_constraints, status, executable_status, contract_version, implementation_code, implementation_path, definition_json, created_at, updated_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'draft', ?, ?, ?, ?, ?, ?, ?)`)
+          .run(strategyId, analysisId, String(strategy.id || strategy.key || strategy.name || strategyId), String(strategy.name || title), strategy.universe || null, strategy.ranking || null, strategy.rebalance || null, strategy.risk || null, executableStatus, String(strategy.contract_version || 'quant-engineer.blueprint.v2'), code, implementationPath, JSON.stringify(definition), timestamp, timestamp);
       }
       productStore.saveAnalysisProducts(analysisId, completedProducts, timestamp);
       const validationInsert = db.prepare(`INSERT INTO validations (id, analysis_id, category, content, priority, status, created_at) VALUES (?, ?, ?, ?, ?, 'pending', ?)`);
@@ -411,8 +463,8 @@ export function createQuantEngineerDb({ platformRoot }) {
     const count = (table) => Number(db.prepare(`SELECT COUNT(*) AS count FROM ${table}`).get().count);
     const documents = db.prepare('SELECT * FROM documents ORDER BY created_at DESC LIMIT 8').all().map(documentRow);
     const analyses = db.prepare('SELECT id, title, input_chars, status, created_at, updated_at FROM analyses ORDER BY created_at DESC LIMIT 8').all().map((item) => ({ id: item.id, title: item.title, inputChars: item.input_chars, status: item.status, createdAt: item.created_at, updatedAt: item.updated_at }));
-    const factors = db.prepare('SELECT id, factor_key, name, formula, direction, source, confidence, status, executable_status, contract_version, analysis_id, created_at FROM factors ORDER BY created_at DESC LIMIT 100').all();
-    const strategies = db.prepare('SELECT id, strategy_key, name, universe, ranking, rebalance, risk_constraints, status, executable_status, contract_version, analysis_id, created_at FROM strategies ORDER BY created_at DESC LIMIT 100').all();
+    const factors = db.prepare('SELECT id, factor_key, name, formula, direction, source, confidence, status, executable_status, contract_version, implementation_path, analysis_id, created_at FROM factors ORDER BY created_at DESC').all();
+    const strategies = db.prepare('SELECT id, strategy_key, name, universe, ranking, rebalance, risk_constraints, status, executable_status, contract_version, implementation_path, analysis_id, created_at FROM strategies ORDER BY created_at DESC').all();
     return {
       database: { engine: 'SQLite', path: databasePath, documentsPath: documentsRoot, schemaVersion: 2 },
       counts: { documents: count('documents'), analyses: count('analyses'), factors: count('factors'), strategies: count('strategies'), validations: count('validations') },
@@ -423,18 +475,28 @@ export function createQuantEngineerDb({ platformRoot }) {
     };
   }
 
-  function list(kind, limit = 50) {
-    const safeLimit = Math.min(Math.max(Number(limit) || 50, 1), 200);
-    if (kind === 'documents') return db.prepare('SELECT * FROM documents ORDER BY created_at DESC LIMIT ?').all(safeLimit).map(documentRow);
-    if (kind === 'factors') return db.prepare('SELECT id, factor_key, name, formula, direction, source, confidence, status, executable_status, contract_version, analysis_id, created_at, updated_at FROM factors ORDER BY created_at DESC LIMIT ?').all(safeLimit);
-    if (kind === 'strategies') return db.prepare('SELECT id, strategy_key, name, universe, ranking, rebalance, risk_constraints, status, executable_status, contract_version, analysis_id, created_at, updated_at FROM strategies ORDER BY created_at DESC LIMIT ?').all(safeLimit);
-    if (kind === 'analyses') return db.prepare('SELECT id, title, goal, market, horizon, risk, input_chars, status, created_at, updated_at FROM analyses ORDER BY created_at DESC LIMIT ?').all(safeLimit);
+  function list(kind, limit = null) {
+    const hasLimit = limit !== null && limit !== undefined && String(limit) !== '';
+    const safeLimit = hasLimit ? Math.max(Number(limit) || 1, 1) : null;
+    const suffix = hasLimit ? ' LIMIT ?' : '';
+    const args = hasLimit ? [safeLimit] : [];
+    if (kind === 'documents') return db.prepare(`SELECT * FROM documents ORDER BY created_at DESC${suffix}`).all(...args).map(documentRow);
+    if (kind === 'factors') return db.prepare(`SELECT id, factor_key, name, formula, direction, source, confidence, status, executable_status, contract_version, implementation_path, analysis_id, created_at, updated_at FROM factors ORDER BY created_at DESC${suffix}`).all(...args);
+    if (kind === 'strategies') return db.prepare(`SELECT id, strategy_key, name, universe, ranking, rebalance, risk_constraints, status, executable_status, contract_version, implementation_path, analysis_id, created_at, updated_at FROM strategies ORDER BY created_at DESC${suffix}`).all(...args);
+    if (kind === 'analyses') return db.prepare(`SELECT id, title, goal, market, horizon, risk, input_chars, status, created_at, updated_at FROM analyses ORDER BY created_at DESC${suffix}`).all(...args);
     return [];
   }
 
-  for (const row of db.prepare("SELECT id, storage_path, extension FROM documents WHERE content_text IS NULL AND extension IN ('.pdf', '.docx')").all()) {
+  // Older local uploads may contain an absolute workstation path. Rebind them to
+  // the server's document directory before extracting text or serving downloads.
+  for (const row of db.prepare('SELECT id, stored_name, storage_path FROM documents').all()) {
+    if (row.storage_path && existsSync(row.storage_path)) continue;
+    const rebound = row.stored_name ? join(documentsRoot, row.stored_name) : null;
+    if (rebound && existsSync(rebound)) db.prepare('UPDATE documents SET storage_path = ?, updated_at = ? WHERE id = ?').run(rebound, now(), row.id);
+  }
+  for (const row of db.prepare("SELECT id, storage_path, extension FROM documents WHERE content_text IS NULL OR TRIM(content_text) = ''").all()) {
     if (!row.storage_path || !existsSync(row.storage_path)) continue;
-    const extracted = row.extension === '.pdf' ? extractPdfText(row.storage_path) : extractDocxText(row.storage_path);
+    const extracted = extractDocumentText(row.storage_path, row.extension);
     if (extracted) db.prepare('UPDATE documents SET content_text = ?, updated_at = ? WHERE id = ?').run(extracted, now(), row.id);
   }
 

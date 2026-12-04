@@ -7,9 +7,10 @@ const money = value => finite(value) ? `¥${value.toLocaleString('zh-CN', { mini
 const badge = (text, tone = 'neutral') => `<span class="fa-result-badge" data-tone="${tone}">${esc(text)}</span>`;
 const card = (label, value, note, tone = 'neutral') => `<article class="fa-result-kpi" data-tone="${tone}"><span class="fa-result-kpi-label">${esc(label)}</span><strong class="fa-result-kpi-value">${esc(value)}</strong><span class="fa-result-kpi-note">${esc(note)}</span></article>`;
 
-function trialSummary(wrapper = {}) {
+function trialSummary(wrapper = {}, hasResearchSnapshot = false) {
   const report = wrapper.report;
   if (!report) return { text: '参数试验：尚无可用记录', rejected: false, selected: false };
+  if (hasResearchSnapshot) return { text: '旧缓存参数试验 · 历史记录', rejected: false, selected: false };
   if (wrapper.stale) return { text: '参数试验已过期，请重新验证', rejected: false, selected: false };
   const candidates = list(report.candidates), total = report.protocol?.candidateCount;
   const complete = candidates.length > 0 && candidates.length === total && candidates.every(c => typeof c.development?.eligible === 'boolean');
@@ -35,7 +36,7 @@ export function renderActivitySummary(state = {}) {
   const budget = finite(simulation.riskBudget) && simulation.riskBudget > 0 ? simulation.riskBudget : null;
   const paused = Boolean(verified && (group.requiresReview || metrics.riskBudgetBreached || evidence.paused || evidence.status === 'paused'
     || evidence.observedRiskBudgetBreached || budget !== null && metrics.maxDrawdown >= budget));
-  const trials = trialSummary(state.parameterTrials || {});
+  const trials = trialSummary(state.parameterTrials || {}, Boolean(report.marketData));
   let title = '研究结果可读，仍需继续验证', description = '查看扣费收益、风险和有效样本；未来成功概率尚不能可靠估计。', tone = 'neutral';
   if (!group) { title = 'D组结果缺失，暂不作结论'; description = '请重新运行完整研究；此处不会借用其他对照组的数据。'; tone = 'warning'; }
   else if (!verified) { title = '数据待核验，暂不作策略判断'; description = '策略账本、估值或证据不完整，关键数值暂不发布。'; tone = 'warning'; }
