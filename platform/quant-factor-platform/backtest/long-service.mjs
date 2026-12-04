@@ -22,7 +22,7 @@ export function createLongBacktestService({projectRoot,python=process.env.PYTHON
     return {schema:'long-backtest-service.v1',defaults:LONG_DEFAULT_CONFIG,target:'历史沪深北全A，2023—2025连续三年，年度统计不重置账户',
       snapshot:manifest,canSubmit:!!manifest,canRunBacktest:!!manifest,requiresRuntimeAudit:true,readiness,pipeline:readAnnualPipeline(root),
       preparation:{...read(join(root,'preparation-status.json'),{state:'not_started'}),running:!!preparing},activeRunId:active?.id||null,runs:list(),
-      limitations:['无数据时展示阻断原因，不返回模拟收益','红利税为固定税率假设，默认0%为税前红利','未知公司行动、退市退出和零碎股仍须明确证据或停止']};}
+      limitations:['无数据时展示阻断原因，不返回模拟收益','红利税为固定税率假设，默认0%为税前红利','未知公司行动和退市退出仍须明确证据或停止；零碎股默认严格保护，可显式选择向下取整并披露估值差的回测近似']};}
   function prepare(input={}){
     if(preparing||active)throw blocked('已有年度准备或回测任务运行中');
     if(Object.keys(input).some(k=>!['startYear','endYear'].includes(k)))throw blocked('年度准备仅接受startYear和endYear');
@@ -45,12 +45,17 @@ export function createLongBacktestService({projectRoot,python=process.env.PYTHON
     atomic(join(directory,'result.json'),report);
     writeFileSync(join(directory,'return.svg'),createChartSvg(report,'return'));
     writeFileSync(join(directory,'REPORT.md'),`# 全A年度连续回测\n\n运行ID：${report.runId}\n\n请求区间：${report.config.period.start}至${report.config.period.end}\n\n实际交易区间：${report.actualRange.start}至${report.actualRange.end}，${report.observations}日\n\n初始资金：${report.config.account.initialCash}元；期末资产：${report.finalAccount.equity}元\n\n${report.yearly.map(r=>`${r.period}年：策略收益${(r.strategyReturn*100).toFixed(4)}%，基准${(r.benchmarkReturn*100).toFixed(4)}%`).join('\n\n')}\n\n年度边界不清仓、不重置账户或调仓周期。\n\n${report.corporateActions.taxNotice}\n\n${report.provenance.executionModel}\n\n快照SHA-256：${report.provenance.snapshotId}\n`);
+    const fraction=report.corporateActions?.fractionalAllocation;
+    if(fraction){
+      writeFileSync(join(directory,'REPORT.md'),`\n零碎股口径：${fraction.notice}\n\n近似分配${fraction.count}笔，累计舍去${fraction.discardedFractionalQuantity}股，按各次发生日收盘价合计估值差${fraction.estimatedValueDifference}元。${fraction.valuationBasis}。\n`,{flag:'a'});
+      atomic(join(directory,'fractional-allocations.json'),{summary:fraction,entries:report.corporateActionLedger.filter(row=>row.phase==='fractional_allocation')});
+    }
   }
   function create(input={}){
     if(active||preparing)throw blocked('已有年度任务运行中');const prepared=prepareLongConfig(input),manifest=read(join(root,'latest-snapshot.json'));
     if(!manifest)throw blocked('全A年度数据未就绪：请先查看年度数据检查中的缺口，当前不生成收益');
     if(!/^[a-f0-9]{64}$/.test(manifest.snapshotId))throw blocked('年度快照ID无效');
-    const files=['long-data.mjs','long-engine.mjs','long-worker.mjs','account-engine.mjs','corporate-actions.mjs','market-rules.mjs','metrics.mjs','contracts.mjs','spec.mjs','adapters/core-volume-price.mjs'];
+    const files=['long-data.mjs','long-engine.mjs','long-worker.mjs','account-engine.mjs','corporate-actions.mjs','market-rules.mjs','metrics.mjs','contracts.mjs','spec.mjs','adapters/core-volume-price.mjs','factor-availability.mjs'];
     const codeHashes=Object.fromEntries(files.map(name=>[name,createHash('sha256').update(readFileSync(fileURLToPath(new URL(name,import.meta.url)))).digest('hex')]));
     const id=randomUUID(),directory=join(runs,id),jobPath=join(directory,'job.json'),job={runId:id,status:'running',createdAt:new Date().toISOString(),config:prepared.config,configHash:prepared.configHash,snapshotId:manifest.snapshotId,codeHashes,progress:{phase:'auditing',processed:0,total:0}};
     atomic(jobPath,job);let worker;

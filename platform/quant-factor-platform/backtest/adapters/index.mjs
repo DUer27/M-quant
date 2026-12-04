@@ -1,6 +1,8 @@
 import {CORE_PRICE_ADAPTER,createCorePriceAdapter} from './core-volume-price.mjs';
 import {KLINE_ADAPTER,createKlineConfirmationAdapter} from './kline-confirmation.mjs';
 import {DATA_ACCESS_CONTRACT} from './data-access.mjs';
+import {poolStrategy,POOL_DEFERRED} from '../pool-strategies.mjs';
+import {createPoolStrategyAdapter} from '../pool-adapter.mjs';
 const families={
   core_volume_price_trend_v1:['market_daily','日线量价'],
   kline_assisted_confirmation:['market_daily','日线量价'],
@@ -17,6 +19,8 @@ const families={
   akshare_index_enhancement_volume_confirmation_v0:['factor_research','日线因子研究'],
 };
 export function describeProjectAdapter(id){
+  if(poolStrategy(id))return {family:'market_daily',familyLabel:'策略池量价路线',requiresFinancials:false,localAdapterReady:true,stage:'awaiting_strategy_snapshot',statusLabel:'原规则执行已接入，需本策略冻结输入通过核验',outputs:['rankedCandidates','selectedCodes'],canRunBacktest:false};
+  if(POOL_DEFERRED[id])return {family:families[id]?.[0]||'unclassified',familyLabel:families[id]?.[1]||'待完善路线',requiresFinancials:id==='jq_quality_profit_liquidity_v1',localAdapterReady:false,stage:id==='jq_quality_profit_liquidity_v1'?'deferred_financial':POOL_DEFERRED[id].stage,statusLabel:POOL_DEFERRED[id].reason,outputs:[],canRunBacktest:false};
   const [family,familyLabel]=families[id]||['unclassified','待声明数据类型'];
   const adapter=id===CORE_PRICE_ADAPTER.id?CORE_PRICE_ADAPTER:id===KLINE_ADAPTER.id?KLINE_ADAPTER:null;
   const ready=!!adapter;
@@ -27,6 +31,7 @@ export function describeProjectAdapter(id){
     outputs:ready?adapter.outputs:[],canRunBacktest:false};
 }
 export function createProjectStrategyAdapter(id,options){
+  if(poolStrategy(id))return createPoolStrategyAdapter({strategyId:id,...options});
   if(id===CORE_PRICE_ADAPTER.id)return createCorePriceAdapter(options);
   if(id===KLINE_ADAPTER.id)return createKlineConfirmationAdapter(options);
   const description=describeProjectAdapter(id);

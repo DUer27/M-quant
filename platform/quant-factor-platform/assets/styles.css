@@ -2824,7 +2824,7 @@ meter {
 .quant-engineer-metrics .metric { min-height: 104px; }
 .quant-engineer-workspace { grid-template-columns: minmax(0, 1.45fr) minmax(300px, .75fr); }
 .quant-engineer-input-panel, .quant-engineer-pipeline-panel, .quant-engineer-results-panel, .quant-engineer-api-note { padding: 18px; }
-.quant-engineer-input-tabs, .quant-engineer-result-tabs { border-bottom: 1px solid var(--border); display: flex; gap: 3px; margin: -2px 0 16px; }
+.quant-engineer-input-tabs, .quant-engineer-result-tabs { border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 3px; margin: -2px 0 16px; }
 .quant-engineer-input-tabs button, .quant-engineer-result-tabs button { background: transparent; border: 0; border-bottom: 2px solid transparent; color: var(--muted); cursor: pointer; padding: 9px 12px; }
 .quant-engineer-input-tabs button.active, .quant-engineer-result-tabs button.active { border-bottom-color: var(--primary); color: var(--primary); font-weight: 700; }
 .quant-engineer-result-tabs button span { background: var(--primary-soft); border-radius: 99px; font-size: 11px; margin-left: 4px; padding: 2px 6px; }
@@ -2861,7 +2861,9 @@ meter {
 .quant-engineer-contract p, .quant-engineer-api-note p { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 5px 0 0; }
 .quant-engineer-contract code, .quant-engineer-api-note code, .quant-engineer-strategy-card code { background: #eaf0f6; border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; padding: 2px 4px; }
 .quant-engineer-result-summary { color: var(--muted); font-size: 12px; margin: 5px 0 0; }
-.quant-engineer-result-actions { display: flex; gap: 7px; }
+.quant-engineer-result-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.quant-engineer-result-actions .primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.quant-engineer-result-actions .primary:disabled { cursor: not-allowed; opacity: .55; }
 .quant-engineer-insight-strip { background: #f7fafc; border: 1px solid var(--border); border-radius: 8px; display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; padding: 10px; }
 .quant-engineer-insight-strip strong { color: var(--primary); font-size: 12px; margin-right: 4px; }
 .quant-engineer-insight-strip span { color: var(--muted); font-size: 11px; }
@@ -2885,6 +2887,7 @@ meter {
 .quant-engineer-strategy-actions button { background: #f7fafc; border: 1px solid var(--border); border-radius: 6px; color: var(--primary); cursor: pointer; flex: 0 0 auto; font-size: 12px; max-width: 100%; padding: 8px 10px; white-space: nowrap; }
 .quant-engineer-strategy-actions button.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
 .quant-engineer-strategy-actions button:disabled { cursor: wait; opacity: .65; }
+.quant-engineer-code { background: #f7fafc; border: 1px solid var(--border); border-radius: 6px; font: 12px/1.6 ui-monospace, monospace; max-height: 60vh; overflow: auto; padding: 12px; white-space: pre; }
 .quant-engineer-validation-list { display: grid; gap: 8px; max-width: 900px; }
 .quant-engineer-validation-list article { align-items: flex-start; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; display: flex; gap: 10px; padding: 11px; }
 .quant-engineer-validation-list article > span { align-items: center; background: var(--primary-soft); border-radius: 99px; color: var(--primary); display: grid; font-size: 11px; height: 23px; place-items: center; width: 23px; }

@@ -9,13 +9,13 @@ const baseRow={code:'sh.600000',dividRegistDate:'2026-11-04',dividOperateDate:'2
   dividPayDate:'2026-11-09',dividStockMarketDate:'',dividCashPsBeforeTax:'0.2',dividStocksPs:'0',dividReserveToStockPs:'',dividCashPsAfterTax:'0.18或0.2'};
 function source(rows=[{...baseRow}]){return {'600000':{name:'合成测试证券',security:'sh.600000',dividends:rows,
   adjustments:[{code:'sh.600000',dividOperateDate:'2026-11-05',backAdjustFactor:'1.02'}]}};}
-function run({rows=[{...baseRow}],end='2026-11-10',postPrice=9.8,taxRate=0,select=()=>['600000'],initialCash=10000}={}){
+function run({rows=[{...baseRow}],end='2026-11-10',postPrice=9.8,taxRate=0,select=()=>['600000'],initialCash=10000,fractionalSharePolicy='block'}={}){
   const stocks=source(rows),prepared=prepareCorporateActions(stocks,calendar,'2026-11-03',end);
   const bars=Object.fromEntries(calendar.map(date=>[date,{date,open:date<'2026-11-05'?10:postPrice,high:10,low:postPrice,
     close:date<'2026-11-05'?10:postPrice,preclose:date<'2026-11-05'?10:postPrice,volume:1e9,amount:1e10,tradestatus:'1',isST:'0'}]));
   const data={dates:calendar.filter(d=>d>='2026-11-03'&&d<=end),baseDate:calendar[0],historyDates:calendar,
     bars:{'600000':bars},benchmark:Object.fromEntries(calendar.map(d=>[d,100])),corporateSchedule:prepared.schedule,audit:prepared.audit};
-  const iterator=accountSteps({snapshot:{stocks},data,config:{start:'2026-11-03',end,initialCash,corporateActions:{cashTaxRate:taxRate}},
+  const iterator=accountSteps({snapshot:{stocks},data,config:{start:'2026-11-03',end,initialCash,corporateActions:{cashTaxRate:taxRate,fractionalSharePolicy}},
     strategy:{id:'synthetic_test',name:'合成测试',symbols:['600000']},portfolio:{targetExposure:1,maxSingleWeight:1,rebalanceEveryTradingDays:1},
     rules:{minimumCommission:0,commissionRate:0,stampDutySellRate:0,transferRate:0,slippageBps:0},signalMode:'previous_close'});
   let step=iterator.next();while(!step.done)step=iterator.next({status:'signals_ready',selectedCodes:select(step.value.date)});
@@ -31,7 +31,14 @@ test('同一证券同一除权日的金额或日期冲突必须阻断',()=>{
     assert.throws(()=>prepareCorporateActions(source([{...baseRow},{...baseRow,...patch}]),calendar,'2026-11-03','2026-11-10'),e=>e.code==='CORPORATE_ACTION_CONFLICT');
 });
 test('负金额和非数值不被静默解释为零',()=>{
-  for(const value of ['-0.2','N/A','abc'])assert.throws(()=>run({rows:[{...baseRow,dividCashPsBeforeTax:value}]}),/公司行动数值无效/);
+  for(const value of ['-0.2','N/A','abc','1e309','1e-400','Infinity','NaN','1e','0x10'])assert.throws(()=>run({rows:[{...baseRow,dividCashPsBeforeTax:value}]}),/公司行动数值无效/);
+});
+
+test('Decimal科学计数法与相同普通小数完全等价，不重复入账或改金额',()=>{
+  const ordinary=run(),scientific=run({rows:[{...baseRow,dividCashPsBeforeTax:'2e-1',dividStocksPs:'0E+1'}]});
+  assert.deepEqual(scientific.daily,ordinary.daily);assert.deepEqual(scientific.corporateActions,ordinary.corporateActions);
+  const prepared=prepareCorporateActions(source([{...baseRow,dividCashPsBeforeTax:'1E+1'},{...baseRow,dividCashPsBeforeTax:'10'}]),calendar,'2026-11-03','2026-11-10');
+  assert.equal(prepared.actions[0].cashPerShare,10);assert.equal(prepared.actions.length,1);assert.equal(prepared.audit.duplicatesRemoved,1);
 });
 test('登记日持仓在除息日形成应收，到账前不可用但计入资产',()=>{
   const r=run(),ex=r.daily.find(d=>d.date==='2026-11-05'),paid=r.daily.find(d=>d.date==='2026-11-09');
@@ -79,12 +86,49 @@ test('转增比例与送股比例合并一次，现金红利只按登记日原�
 test('登记结算零碎股未明确时阻断，不擅自向下取整',()=>{
   assert.throws(()=>run({rows:[{...baseRow,dividStocksPs:'.0003',dividStockMarketDate:'2026-11-09'}]}),e=>e.code==='FRACTIONAL_SHARE_REQUIRED');
 });
+
+test('显式零碎股近似按整数股入账，披露小数和估值差且保持成本及T+1账务平衡',()=>{
+  const rows=[{...baseRow,dividCashPsBeforeTax:'0',dividStocksPs:'.2503',dividStockMarketDate:'2026-11-09'}];
+  const r=run({rows,postPrice:8,fractionalSharePolicy:'floor_with_audit',select:day=>day<'2026-11-05'?['600000']:[]});
+  const ex=r.daily.find(d=>d.date==='2026-11-05');
+  assert.equal(ex.holdings[0].quantity,1250);assert.equal(ex.holdings[0].pendingBonusQuantity,250);assert.equal(ex.holdings[0].cost,10000);
+  assert.equal(r.finalAccount.equity,10000);assert.equal(r.checks.dailyPnlBalance,true);
+  const a=r.corporateActionLedger.find(row=>row.phase==='fractional_allocation');
+  assert.equal(a.theoreticalBonusQuantity,250.3);assert.equal(a.allocatedBonusQuantity,250);assert.equal(a.discardedFractionalQuantity,.3);
+  assert.equal(a.estimatedValueDifference,2.4);assert.equal(a.valuationPrice,8);assert.equal(a.valuationUsedForTrading,false);
+  assert.equal(a.cashDelta,0);assert.equal(a.incomeDelta,0);assert.equal(r.corporateActions.grossDividends,0);
+  assert.equal(r.corporateActions.fractionalAllocation.count,1);assert.match(r.corporateActions.fractionalAllocation.notice,/回测近似/);
+  assert.equal(r.fills.filter(f=>f.side==='sell').at(-1).date,'2026-11-09');
+});
+
+test('不足一股全部舍去时不创造股票、成本或补偿现金，整数事件不受新口径影响',()=>{
+  const small=run({rows:[{...baseRow,dividCashPsBeforeTax:'0',dividStocksPs:'.0003',dividStockMarketDate:'2026-11-09'}],postPrice:10,fractionalSharePolicy:'floor_with_audit'});
+  assert.equal(small.daily.find(d=>d.date==='2026-11-05').holdings[0].quantity,1000);
+  assert.equal(small.finalAccount.equity,10000);assert.equal(small.corporateActions.fractionalAllocation.discardedFractionalQuantity,.3);
+  assert.equal(small.corporateActions.fractionalAllocation.estimatedValueDifference,3);
+  const rows=[{...baseRow,dividStocksPs:'.25',dividStockMarketDate:'2026-11-09'}];
+  const strict=run({rows,postPrice:7.84}),floor=run({rows,postPrice:7.84,fractionalSharePolicy:'floor_with_audit'});
+  assert.deepEqual(floor.daily,strict.daily);assert.equal(floor.corporateActions.fractionalAllocation.count,0);
+});
+
+test('零碎股近似没有有效估值价格时继续阻断，不伪造零估值差',()=>{
+  const prepared=prepareCorporateActions(source([{...baseRow,dividStocksPs:'.0003',dividStockMarketDate:'2026-11-09'}]),calendar,'2026-11-03','2026-11-10');
+  const positions={'600000':{lots:[{quantity:1000,cost:1000000,date:'2026-11-03'}],cycle:{income:0}}};
+  const ledger=new CorporateActionLedger({schedule:prepared.schedule,positions,settings:{fractionalSharePolicy:'floor_with_audit'},log:()=>{}});
+  ledger.capture('2026-11-04');assert.throws(()=>ledger.process('2026-11-05'),/有效收盘价/);
+});
 test('送转上市日期缺失或现金派发日期缺失时，持仓阻断',()=>{
   for(const patch of [{dividPayDate:''},{dividStocksPs:'.2',dividStockMarketDate:''}])assert.throws(()=>run({rows:[{...baseRow,...patch}]}),e=>e.code==='CORPORATE_ACTION_REQUIRED');
 });
 test('只有除权因子没有明细时继续保护持仓，不按因子比值编造金额',()=>{
   assert.throws(()=>run({rows:[]}),/缺少可核对/);
   assert.equal(run({rows:[],select:()=>[]}).status,'succeeded');
+});
+
+test('来源明确标记的特殊权益不得被普通分红数字覆盖，实际持仓继续阻断',()=>{
+  const rows=[{...baseRow,unsupportedReason:'定向重整权益尚未按实际流通股东核验'}];
+  assert.throws(()=>run({rows}),/定向重整权益/);
+  assert.equal(run({rows,select:()=>[]}).status,'succeeded');
 });
 test('已知事件但登记日在回测前，不向区间新买入股票发放红利',()=>{
   const r=run({rows:[{...baseRow,dividRegistDate:'2026-11-02'}]});assert.equal(r.corporateActions.grossDividends,0);

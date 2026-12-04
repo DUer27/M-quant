@@ -1,0 +1,1463 @@
+{
+  "summary": {
+    "grossDividends": 1145.86,
+    "dividendTax": 0,
+    "netDividendIncome": 1145.86,
+    "dividendsPaid": 1145.86,
+    "dividendsReceivable": 0,
+    "settings": {
+      "taxModel": "fixed_rate_assumption",
+      "cashTaxRate": 0,
+      "fractionalSharePolicy": "block",
+      "unknownActionPolicy": "block"
+    },
+    "taxNotice": "现金红利采用显式固定税率模拟；默认0%为税前口径，不代表自然人差别化红利税已结清，未实现按持有期补税。"
+  },
+  "entries": [
+    {
+      "date": "2025-10-23",
+      "actionId": "3b08d39a1a96b65c06bc7b8d8b74fbd884faf8b58e360a2645cf8cf7cfc34657",
+      "code": "300487",
+      "phase": "ex",
+      "message": "300487本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-10-23",
+      "actionId": "a83c198bbc1975e030d82b12a55675c6280f4008be8f685d55e6eed07428beeb",
+      "code": "600685",
+      "phase": "ex",
+      "message": "600685本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-10-23",
+      "actionId": "581af4cda046486873787365f46c46bd62a89612baa6db94b586574f2bf8bc68",
+      "code": "601016",
+      "phase": "ex",
+      "message": "601016本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-10-23",
+      "actionId": "64e1713836bd182c966bf4d56add30e5f96fb2dee82f9a820e720fb03ccc3dcf",
+      "code": "601966",
+      "phase": "ex",
+      "message": "601966本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-10-23",
+      "actionId": "9073d8522f891399975956d867687d933798fcdfca97d0b6c3207e1f8588af3b",
+      "code": "002085",
+      "phase": "ex",
+      "message": "002085本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-10-23",
+      "actionId": "66b2f7c3c8ff64565d4bd61aa6ba737a662b3ba2e16009e920fd64290eb36f58",
+      "code": "002430",
+      "phase": "ex",
+      "message": "002430本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-10-23",
+      "actionId": "1abfe279494b22ae34a8caac4d50d63f7a34e7d29a4254c19a47a7ae03477df5",
+      "code": "300207",
+      "phase": "record",
+      "message": "300207登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-10-23",
+      "actionId": "48739f0b13717c6a0955c316fd11142f766f5f30c7b8600f6dfe7c2467238c0a",
+      "code": "600820",
+      "phase": "record",
+      "message": "600820登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-10-23",
+      "actionId": "239b4ed1f5458aa56723d156bbdfcbd47f27eaf34ac4c4121ca4dc8b737b99e3",
+      "code": "600906",
+      "phase": "record",
+      "message": "600906登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-10-23",
+      "actionId": "3327ff0748de1624bd520805eff9a36f9d3eb9b97d39491249eace7577d15d7f",
+      "code": "601928",
+      "phase": "record",
+      "message": "601928登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-10-23",
+      "actionId": "e0db35d8bb9077fa3fe348cde9a639f99299d80c6d366d3f31f31f1297f950e2",
+      "code": "002444",
+      "phase": "record",
+      "message": "002444登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-10-24",
+      "actionId": "1abfe279494b22ae34a8caac4d50d63f7a34e7d29a4254c19a47a7ae03477df5",
+      "code": "300207",
+      "phase": "ex",
+      "message": "300207本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-10-24",
+      "actionId": "48739f0b13717c6a0955c316fd11142f766f5f30c7b8600f6dfe7c2467238c0a",
+      "code": "600820",
+      "phase": "ex",
+      "message": "600820本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-10-24",
+      "actionId": "239b4ed1f5458aa56723d156bbdfcbd47f27eaf34ac4c4121ca4dc8b737b99e3",
+      "code": "600906",
+      "phase": "ex",
+      "message": "600906本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-10-24",
+      "actionId": "3327ff0748de1624bd520805eff9a36f9d3eb9b97d39491249eace7577d15d7f",
+      "code": "601928",
+      "phase": "ex",
+      "message": "601928本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-10-24",
+      "actionId": "e0db35d8bb9077fa3fe348cde9a639f99299d80c6d366d3f31f31f1297f950e2",
+      "code": "002444",
+      "phase": "ex",
+      "message": "002444本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-10-24",
+      "actionId": "164b161868fdd76aae20d3de844637345602f08df0e1d354f387279b0f60d3e2",
+      "code": "002007",
+      "phase": "record",
+      "message": "002007登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-10-24",
+      "actionId": "14d908c774bd6ca8d6a30036cc63cde362e2d8cf896e5a0e270cc8f2ede76ca9",
+      "code": "002472",
+      "phase": "record",
+      "message": "002472登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-10-27",
+      "actionId": "164b161868fdd76aae20d3de844637345602f08df0e1d354f387279b0f60d3e2",
+      "code": "002007",
+      "phase": "ex",
+      "message": "002007本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-10-27",
+      "actionId": "14d908c774bd6ca8d6a30036cc63cde362e2d8cf896e5a0e270cc8f2ede76ca9",
+      "code": "002472",
+      "phase": "ex",
+      "message": "002472本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-10-27",
+      "actionId": "2078845dd3165d5598220cbcf161a11f3d1347b905c78b7d343797d343d7a496",
+      "code": "300140",
+      "phase": "record",
+      "message": "300140登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-10-27",
+      "actionId": "2cb1d09026aa99a713448e65b9089b119aef3521ebba1c3a33286ebe45b0334e",
+      "code": "600062",
+      "phase": "record",
+      "message": "600062登记日收盘确认500股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 500
+    },
+    {
+      "date": "2025-10-27",
+      "actionId": "44489aaeeb7721f5b56b39b4cc4f6655db2320f1315acfd8f2095491ebd21694",
+      "code": "688188",
+      "phase": "record",
+      "message": "688188登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-10-27",
+      "actionId": "9974c63183a33d229e02cb106051c7f726ac580299dbfadb6aaaf363db1e3352",
+      "code": "000537",
+      "phase": "record",
+      "message": "000537登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-10-27",
+      "actionId": "e58df411fbbab4658dbdd42e5f685a8153b863bea1418e11284839eb5128842b",
+      "code": "002673",
+      "phase": "record",
+      "message": "002673登记日收盘确认1100股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 1100
+    },
+    {
+      "date": "2025-10-28",
+      "actionId": "2078845dd3165d5598220cbcf161a11f3d1347b905c78b7d343797d343d7a496",
+      "code": "300140",
+      "phase": "ex",
+      "message": "300140本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-10-28",
+      "actionId": "2cb1d09026aa99a713448e65b9089b119aef3521ebba1c3a33286ebe45b0334e",
+      "code": "600062",
+      "phase": "ex",
+      "message": "600062确认税前红利50元、模拟红利税0元及送转0股",
+      "cashDelta": 0,
+      "incomeDelta": 50,
+      "eligibleQuantity": 500,
+      "grossDividend": 50,
+      "dividendTax": 0,
+      "bonusQuantity": 0,
+      "listingDate": null,
+      "receivableAfter": 50
+    },
+    {
+      "date": "2025-10-28",
+      "actionId": "44489aaeeb7721f5b56b39b4cc4f6655db2320f1315acfd8f2095491ebd21694",
+      "code": "688188",
+      "phase": "ex",
+      "message": "688188本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-10-28",
+      "actionId": "9974c63183a33d229e02cb106051c7f726ac580299dbfadb6aaaf363db1e3352",
+      "code": "000537",
+      "phase": "ex",
+      "message": "000537本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-10-28",
+      "actionId": "e58df411fbbab4658dbdd42e5f685a8153b863bea1418e11284839eb5128842b",
+      "code": "002673",
+      "phase": "ex",
+      "message": "002673确认税前红利11元、模拟红利税0元及送转0股",
+      "cashDelta": 0,
+      "incomeDelta": 11,
+      "eligibleQuantity": 1100,
+      "grossDividend": 11,
+      "dividendTax": 0,
+      "bonusQuantity": 0,
+      "listingDate": null,
+      "receivableAfter": 61
+    },
+    {
+      "date": "2025-10-28",
+      "actionId": "2cb1d09026aa99a713448e65b9089b119aef3521ebba1c3a33286ebe45b0334e",
+      "code": "600062",
+      "phase": "pay",
+      "message": "600062红利到账50元，转为可用现金",
+      "cashDelta": 50,
+      "incomeDelta": 0,
+      "sourcePayDate": "2025-10-28",
+      "receivableAfter": 11
+    },
+    {
+      "date": "2025-10-28",
+      "actionId": "e58df411fbbab4658dbdd42e5f685a8153b863bea1418e11284839eb5128842b",
+      "code": "002673",
+      "phase": "pay",
+      "message": "002673红利到账11元，转为可用现金",
+      "cashDelta": 11,
+      "incomeDelta": 0,
+      "sourcePayDate": "2025-10-28",
+      "receivableAfter": 0
+    },
+    {
+      "date": "2025-10-28",
+      "actionId": "fcb8aadf34b7fb84f8ae63bf9181435f1b6d9ad234327da08a94a8a4d9ada0e7",
+      "code": "002203",
+      "phase": "record",
+      "message": "002203登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-10-29",
+      "actionId": "fcb8aadf34b7fb84f8ae63bf9181435f1b6d9ad234327da08a94a8a4d9ada0e7",
+      "code": "002203",
+      "phase": "ex",
+      "message": "002203本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-10-29",
+      "actionId": "42f8920537b35a6fcb59e516c427a214489c16ad5746c7f3bcaf9b4a19c21172",
+      "code": "603160",
+      "phase": "record",
+      "message": "603160登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-10-29",
+      "actionId": "490604b7dbee1ba3259e0568be859ce6e6346beb6ea47bd5b779a9da23d64e5e",
+      "code": "002372",
+      "phase": "record",
+      "message": "002372登记日收盘确认900股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 900
+    },
+    {
+      "date": "2025-10-29",
+      "actionId": "84e7b78bd75a7387cc33e3fbf55d668778c4bb88f5375d8118b6862c0a7ab1d8",
+      "code": "002532",
+      "phase": "record",
+      "message": "002532登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-10-30",
+      "actionId": "42f8920537b35a6fcb59e516c427a214489c16ad5746c7f3bcaf9b4a19c21172",
+      "code": "603160",
+      "phase": "ex",
+      "message": "603160本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-10-30",
+      "actionId": "490604b7dbee1ba3259e0568be859ce6e6346beb6ea47bd5b779a9da23d64e5e",
+      "code": "002372",
+      "phase": "ex",
+      "message": "002372确认税前红利90元、模拟红利税0元及送转0股",
+      "cashDelta": 0,
+      "incomeDelta": 90,
+      "eligibleQuantity": 900,
+      "grossDividend": 90,
+      "dividendTax": 0,
+      "bonusQuantity": 0,
+      "listingDate": null,
+      "receivableAfter": 90
+    },
+    {
+      "date": "2025-10-30",
+      "actionId": "84e7b78bd75a7387cc33e3fbf55d668778c4bb88f5375d8118b6862c0a7ab1d8",
+      "code": "002532",
+      "phase": "ex",
+      "message": "002532本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-10-30",
+      "actionId": "490604b7dbee1ba3259e0568be859ce6e6346beb6ea47bd5b779a9da23d64e5e",
+      "code": "002372",
+      "phase": "pay",
+      "message": "002372红利到账90元，转为可用现金",
+      "cashDelta": 90,
+      "incomeDelta": 0,
+      "sourcePayDate": "2025-10-30",
+      "receivableAfter": 0
+    },
+    {
+      "date": "2025-10-30",
+      "actionId": "bde5ab0098ce9d667861046cd0f56572604d2c2d1be43f8abc8845323aa794fb",
+      "code": "689009",
+      "phase": "record",
+      "message": "689009登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-10-31",
+      "actionId": "bde5ab0098ce9d667861046cd0f56572604d2c2d1be43f8abc8845323aa794fb",
+      "code": "689009",
+      "phase": "ex",
+      "message": "689009本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-11-04",
+      "actionId": "f4116bc2ff6ff91a877bc1f58e130047e0abdf0ba063e67ef689519afe85861e",
+      "code": "300595",
+      "phase": "record",
+      "message": "300595登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-11-04",
+      "actionId": "de298988611c45a135a47b2757973f4e29aa91ce81f355985d2736664eaccd29",
+      "code": "601158",
+      "phase": "record",
+      "message": "601158登记日收盘确认2000股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 2000
+    },
+    {
+      "date": "2025-11-04",
+      "actionId": "1645215e8466a242760013c4329cb057b434a2eb6eaf7258f6faa62c54531b8c",
+      "code": "000958",
+      "phase": "record",
+      "message": "000958登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-11-05",
+      "actionId": "f4116bc2ff6ff91a877bc1f58e130047e0abdf0ba063e67ef689519afe85861e",
+      "code": "300595",
+      "phase": "ex",
+      "message": "300595本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-11-05",
+      "actionId": "de298988611c45a135a47b2757973f4e29aa91ce81f355985d2736664eaccd29",
+      "code": "601158",
+      "phase": "ex",
+      "message": "601158确认税前红利52元、模拟红利税0元及送转0股",
+      "cashDelta": 0,
+      "incomeDelta": 52,
+      "eligibleQuantity": 2000,
+      "grossDividend": 52,
+      "dividendTax": 0,
+      "bonusQuantity": 0,
+      "listingDate": null,
+      "receivableAfter": 52
+    },
+    {
+      "date": "2025-11-05",
+      "actionId": "1645215e8466a242760013c4329cb057b434a2eb6eaf7258f6faa62c54531b8c",
+      "code": "000958",
+      "phase": "ex",
+      "message": "000958本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-11-05",
+      "actionId": "de298988611c45a135a47b2757973f4e29aa91ce81f355985d2736664eaccd29",
+      "code": "601158",
+      "phase": "pay",
+      "message": "601158红利到账52元，转为可用现金",
+      "cashDelta": 52,
+      "incomeDelta": 0,
+      "sourcePayDate": "2025-11-05",
+      "receivableAfter": 0
+    },
+    {
+      "date": "2025-11-05",
+      "actionId": "23106358fb3dda2b9cccdebffd041cf43fab59e2e86ce118d17d5e2d005f9534",
+      "code": "300748",
+      "phase": "record",
+      "message": "300748登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-11-05",
+      "actionId": "b21a5d7c425361b1981809d76d0549d73c71a61cf6da4f88c397e6ca3c2f88b3",
+      "code": "600909",
+      "phase": "record",
+      "message": "600909登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-11-05",
+      "actionId": "be3802f08e6cf2c9670f806c8fdd39944b80699716421d98424144adf4ec0b81",
+      "code": "603233",
+      "phase": "record",
+      "message": "603233登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-11-06",
+      "actionId": "23106358fb3dda2b9cccdebffd041cf43fab59e2e86ce118d17d5e2d005f9534",
+      "code": "300748",
+      "phase": "ex",
+      "message": "300748本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-11-06",
+      "actionId": "b21a5d7c425361b1981809d76d0549d73c71a61cf6da4f88c397e6ca3c2f88b3",
+      "code": "600909",
+      "phase": "ex",
+      "message": "600909本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-11-06",
+      "actionId": "be3802f08e6cf2c9670f806c8fdd39944b80699716421d98424144adf4ec0b81",
+      "code": "603233",
+      "phase": "ex",
+      "message": "603233本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-11-06",
+      "actionId": "2f6794c35de0ee68bc201fc64734710ab8b4a571e26970a00780bdc2ba3b062b",
+      "code": "601696",
+      "phase": "record",
+      "message": "601696登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-11-06",
+      "actionId": "0508fa093b5c3e4343704c5d07c0d13ffc8990dda411129d993882e81f7cd174",
+      "code": "688336",
+      "phase": "record",
+      "message": "688336登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-11-07",
+      "actionId": "2f6794c35de0ee68bc201fc64734710ab8b4a571e26970a00780bdc2ba3b062b",
+      "code": "601696",
+      "phase": "ex",
+      "message": "601696本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-11-07",
+      "actionId": "0508fa093b5c3e4343704c5d07c0d13ffc8990dda411129d993882e81f7cd174",
+      "code": "688336",
+      "phase": "ex",
+      "message": "688336本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-11-07",
+      "actionId": "572a6d48c4916531b20e8dcb7ed3bc9f9dc90bd741b1919d439b722debf8d442",
+      "code": "002984",
+      "phase": "record",
+      "message": "002984登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-11-10",
+      "actionId": "572a6d48c4916531b20e8dcb7ed3bc9f9dc90bd741b1919d439b722debf8d442",
+      "code": "002984",
+      "phase": "ex",
+      "message": "002984本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-11-10",
+      "actionId": "3343fa02cfc27453907473b6538fcc5fe116a5157ccf9c3a07df8f9dc36a9e5b",
+      "code": "600497",
+      "phase": "record",
+      "message": "600497登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-11-11",
+      "actionId": "3343fa02cfc27453907473b6538fcc5fe116a5157ccf9c3a07df8f9dc36a9e5b",
+      "code": "600497",
+      "phase": "ex",
+      "message": "600497本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-11-11",
+      "actionId": "4d2ce43296e6000ed00cb56ce11619e0894578e2ad804d3263a958cf49a23860",
+      "code": "000728",
+      "phase": "record",
+      "message": "000728登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-11-11",
+      "actionId": "07a12071c727022b464d66be8eaf14a6636dbf0a1c29b329875b2042c82a68c7",
+      "code": "000750",
+      "phase": "record",
+      "message": "000750登记日收盘确认2200股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 2200
+    },
+    {
+      "date": "2025-11-11",
+      "actionId": "3e895fcf7e4786f9ade1e07dfb41d153a5f5e435c59c4d4d48b8ec5243c18c14",
+      "code": "000987",
+      "phase": "record",
+      "message": "000987登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-11-12",
+      "actionId": "4d2ce43296e6000ed00cb56ce11619e0894578e2ad804d3263a958cf49a23860",
+      "code": "000728",
+      "phase": "ex",
+      "message": "000728本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-11-12",
+      "actionId": "07a12071c727022b464d66be8eaf14a6636dbf0a1c29b329875b2042c82a68c7",
+      "code": "000750",
+      "phase": "ex",
+      "message": "000750确认税前红利26.4元、模拟红利税0元及送转0股",
+      "cashDelta": 0,
+      "incomeDelta": 26.4,
+      "eligibleQuantity": 2200,
+      "grossDividend": 26.4,
+      "dividendTax": 0,
+      "bonusQuantity": 0,
+      "listingDate": null,
+      "receivableAfter": 26.4
+    },
+    {
+      "date": "2025-11-12",
+      "actionId": "3e895fcf7e4786f9ade1e07dfb41d153a5f5e435c59c4d4d48b8ec5243c18c14",
+      "code": "000987",
+      "phase": "ex",
+      "message": "000987本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-11-12",
+      "actionId": "07a12071c727022b464d66be8eaf14a6636dbf0a1c29b329875b2042c82a68c7",
+      "code": "000750",
+      "phase": "pay",
+      "message": "000750红利到账26.4元，转为可用现金",
+      "cashDelta": 26.4,
+      "incomeDelta": 0,
+      "sourcePayDate": "2025-11-12",
+      "receivableAfter": 0
+    },
+    {
+      "date": "2025-11-12",
+      "actionId": "f0bdbf9a9d1af78cc4d0089e373a5be6cfd938d56397db052d7ed8e049fea154",
+      "code": "600392",
+      "phase": "record",
+      "message": "600392登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-11-13",
+      "actionId": "f0bdbf9a9d1af78cc4d0089e373a5be6cfd938d56397db052d7ed8e049fea154",
+      "code": "600392",
+      "phase": "ex",
+      "message": "600392本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-11-13",
+      "actionId": "4048d82ccd654410c5c8e29eb902bedb93a5603807fd25627768ddd422ac949d",
+      "code": "601799",
+      "phase": "record",
+      "message": "601799登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-11-13",
+      "actionId": "50afc6cb39e35fc75b20272b95d47ba6d3a97d27b4ebefc917dec733c279605b",
+      "code": "000951",
+      "phase": "record",
+      "message": "000951登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-11-14",
+      "actionId": "4048d82ccd654410c5c8e29eb902bedb93a5603807fd25627768ddd422ac949d",
+      "code": "601799",
+      "phase": "ex",
+      "message": "601799本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-11-14",
+      "actionId": "50afc6cb39e35fc75b20272b95d47ba6d3a97d27b4ebefc917dec733c279605b",
+      "code": "000951",
+      "phase": "ex",
+      "message": "000951本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-11-14",
+      "actionId": "f760a78eece241327ffa79c536ae9f1b0c6518fd985895d6d109cac0cc314c47",
+      "code": "300972",
+      "phase": "record",
+      "message": "300972登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-11-14",
+      "actionId": "a24db880ad2f6e749be27b100448764178a925b64b7967aac2dc8388b1d44980",
+      "code": "002966",
+      "phase": "record",
+      "message": "002966登记日收盘确认1200股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 1200
+    },
+    {
+      "date": "2025-11-17",
+      "actionId": "f760a78eece241327ffa79c536ae9f1b0c6518fd985895d6d109cac0cc314c47",
+      "code": "300972",
+      "phase": "ex",
+      "message": "300972本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-11-17",
+      "actionId": "a24db880ad2f6e749be27b100448764178a925b64b7967aac2dc8388b1d44980",
+      "code": "002966",
+      "phase": "ex",
+      "message": "002966确认税前红利252元、模拟红利税0元及送转0股",
+      "cashDelta": 0,
+      "incomeDelta": 252,
+      "eligibleQuantity": 1200,
+      "grossDividend": 252,
+      "dividendTax": 0,
+      "bonusQuantity": 0,
+      "listingDate": null,
+      "receivableAfter": 252
+    },
+    {
+      "date": "2025-11-17",
+      "actionId": "a24db880ad2f6e749be27b100448764178a925b64b7967aac2dc8388b1d44980",
+      "code": "002966",
+      "phase": "pay",
+      "message": "002966红利到账252元，转为可用现金",
+      "cashDelta": 252,
+      "incomeDelta": 0,
+      "sourcePayDate": "2025-11-17",
+      "receivableAfter": 0
+    },
+    {
+      "date": "2025-11-17",
+      "actionId": "f26e1ef59d7bc76821251d090c56b14b9ce2e8ffb2b629a4cd7d8602fe7d06bb",
+      "code": "002385",
+      "phase": "record",
+      "message": "002385登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-11-18",
+      "actionId": "f26e1ef59d7bc76821251d090c56b14b9ce2e8ffb2b629a4cd7d8602fe7d06bb",
+      "code": "002385",
+      "phase": "ex",
+      "message": "002385本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-11-18",
+      "actionId": "17f448fcbcf1490f148ad621c6c5e6965ef57d5a6ce2d6257b499289ebe9363b",
+      "code": "603737",
+      "phase": "record",
+      "message": "603737登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-11-19",
+      "actionId": "17f448fcbcf1490f148ad621c6c5e6965ef57d5a6ce2d6257b499289ebe9363b",
+      "code": "603737",
+      "phase": "ex",
+      "message": "603737本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-11-19",
+      "actionId": "c738506e6bf7d72ffb2fce45a6aa738b11f401e4ae94a44f8a7bd74e0a03f28e",
+      "code": "601611",
+      "phase": "record",
+      "message": "601611登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-11-20",
+      "actionId": "c738506e6bf7d72ffb2fce45a6aa738b11f401e4ae94a44f8a7bd74e0a03f28e",
+      "code": "601611",
+      "phase": "ex",
+      "message": "601611本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-11-25",
+      "actionId": "d12f80d3ae2f01794d8a002fb0a1163b5cdcbabd9bdf2936759924e7b37251e1",
+      "code": "603298",
+      "phase": "record",
+      "message": "603298登记日收盘确认300股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 300
+    },
+    {
+      "date": "2025-11-25",
+      "actionId": "d75635cbe12bb86eda50e5327cae37ee29736696dab0be62d4944510ca4a02b5",
+      "code": "000088",
+      "phase": "record",
+      "message": "000088登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-11-26",
+      "actionId": "d12f80d3ae2f01794d8a002fb0a1163b5cdcbabd9bdf2936759924e7b37251e1",
+      "code": "603298",
+      "phase": "ex",
+      "message": "603298确认税前红利60元、模拟红利税0元及送转0股",
+      "cashDelta": 0,
+      "incomeDelta": 60,
+      "eligibleQuantity": 300,
+      "grossDividend": 60,
+      "dividendTax": 0,
+      "bonusQuantity": 0,
+      "listingDate": null,
+      "receivableAfter": 60
+    },
+    {
+      "date": "2025-11-26",
+      "actionId": "d75635cbe12bb86eda50e5327cae37ee29736696dab0be62d4944510ca4a02b5",
+      "code": "000088",
+      "phase": "ex",
+      "message": "000088本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-11-26",
+      "actionId": "d12f80d3ae2f01794d8a002fb0a1163b5cdcbabd9bdf2936759924e7b37251e1",
+      "code": "603298",
+      "phase": "pay",
+      "message": "603298红利到账60元，转为可用现金",
+      "cashDelta": 60,
+      "incomeDelta": 0,
+      "sourcePayDate": "2025-11-26",
+      "receivableAfter": 0
+    },
+    {
+      "date": "2025-11-26",
+      "actionId": "c9c1d08267d73461c5787a3ee79caf42dfe0e064ca433e517b1891696934a84d",
+      "code": "000062",
+      "phase": "record",
+      "message": "000062登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-11-27",
+      "actionId": "c9c1d08267d73461c5787a3ee79caf42dfe0e064ca433e517b1891696934a84d",
+      "code": "000062",
+      "phase": "ex",
+      "message": "000062本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-11-27",
+      "actionId": "2732a6f7767e1e7d8c3a2a17b223f992065c6839a8518a30437fff9db5e80fc8",
+      "code": "603444",
+      "phase": "record",
+      "message": "603444登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-11-27",
+      "actionId": "97bc2c56e9a59fb53e4682fc07694ecb3bba8558dffebb0279ee6e64fa3df315",
+      "code": "002131",
+      "phase": "record",
+      "message": "002131登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-11-28",
+      "actionId": "2732a6f7767e1e7d8c3a2a17b223f992065c6839a8518a30437fff9db5e80fc8",
+      "code": "603444",
+      "phase": "ex",
+      "message": "603444本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-11-28",
+      "actionId": "97bc2c56e9a59fb53e4682fc07694ecb3bba8558dffebb0279ee6e64fa3df315",
+      "code": "002131",
+      "phase": "ex",
+      "message": "002131本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-12-01",
+      "actionId": "8d6bad3655bf614f4ed47469b1cb4b1a2a47d5277a05406e5216c33cf7313fff",
+      "code": "002223",
+      "phase": "record",
+      "message": "002223登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-12-02",
+      "actionId": "8d6bad3655bf614f4ed47469b1cb4b1a2a47d5277a05406e5216c33cf7313fff",
+      "code": "002223",
+      "phase": "ex",
+      "message": "002223本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-12-02",
+      "actionId": "300b0b5f66602748ec998bdaea6233c8218b3803200276ce63979bc8817c824e",
+      "code": "688213",
+      "phase": "record",
+      "message": "688213登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-12-03",
+      "actionId": "300b0b5f66602748ec998bdaea6233c8218b3803200276ce63979bc8817c824e",
+      "code": "688213",
+      "phase": "ex",
+      "message": "688213本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-12-03",
+      "actionId": "2c3bceeea63ef023d3e80e70efa214be64c564637e4310d987454caf5d668321",
+      "code": "600177",
+      "phase": "record",
+      "message": "600177登记日收盘确认1200股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 1200
+    },
+    {
+      "date": "2025-12-03",
+      "actionId": "d0349ff29a96ca0cd990e511cb2f6e9847d5df96ea9d5d6ec5b912561be63d82",
+      "code": "600801",
+      "phase": "record",
+      "message": "600801登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-12-03",
+      "actionId": "db1fb1fc7dbe31090098bc1d59afbf79489e041c4ccc487adc1a071d19db93e1",
+      "code": "600927",
+      "phase": "record",
+      "message": "600927登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-12-04",
+      "actionId": "2c3bceeea63ef023d3e80e70efa214be64c564637e4310d987454caf5d668321",
+      "code": "600177",
+      "phase": "ex",
+      "message": "600177确认税前红利96元、模拟红利税0元及送转0股",
+      "cashDelta": 0,
+      "incomeDelta": 96,
+      "eligibleQuantity": 1200,
+      "grossDividend": 96,
+      "dividendTax": 0,
+      "bonusQuantity": 0,
+      "listingDate": null,
+      "receivableAfter": 96
+    },
+    {
+      "date": "2025-12-04",
+      "actionId": "d0349ff29a96ca0cd990e511cb2f6e9847d5df96ea9d5d6ec5b912561be63d82",
+      "code": "600801",
+      "phase": "ex",
+      "message": "600801本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-12-04",
+      "actionId": "db1fb1fc7dbe31090098bc1d59afbf79489e041c4ccc487adc1a071d19db93e1",
+      "code": "600927",
+      "phase": "ex",
+      "message": "600927本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-12-04",
+      "actionId": "2c3bceeea63ef023d3e80e70efa214be64c564637e4310d987454caf5d668321",
+      "code": "600177",
+      "phase": "pay",
+      "message": "600177红利到账96元，转为可用现金",
+      "cashDelta": 96,
+      "incomeDelta": 0,
+      "sourcePayDate": "2025-12-04",
+      "receivableAfter": 0
+    },
+    {
+      "date": "2025-12-04",
+      "actionId": "8de587bac11b0c67f813b320c295ee35a31e9fe0be5192fa2931bbb1084014f3",
+      "code": "688248",
+      "phase": "record",
+      "message": "688248登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-12-05",
+      "actionId": "8de587bac11b0c67f813b320c295ee35a31e9fe0be5192fa2931bbb1084014f3",
+      "code": "688248",
+      "phase": "ex",
+      "message": "688248本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-12-05",
+      "actionId": "1f1ee114f66448ae8968ce3c02e1bd2da869735bab83dec591ec8051592e9f57",
+      "code": "001221",
+      "phase": "record",
+      "message": "001221登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-12-08",
+      "actionId": "1f1ee114f66448ae8968ce3c02e1bd2da869735bab83dec591ec8051592e9f57",
+      "code": "001221",
+      "phase": "ex",
+      "message": "001221本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-12-09",
+      "actionId": "d01c3dbc1ccea93041ea0ae1b1f70185a0e0eddaa0d5bca0943e3f8b8624d6ca",
+      "code": "600663",
+      "phase": "record",
+      "message": "600663登记日收盘确认1200股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 1200
+    },
+    {
+      "date": "2025-12-09",
+      "actionId": "9966ea3a9f6b18d46157168e8238d590b200f77f6c54c5626cccdf866d82327b",
+      "code": "002078",
+      "phase": "record",
+      "message": "002078登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-12-10",
+      "actionId": "d01c3dbc1ccea93041ea0ae1b1f70185a0e0eddaa0d5bca0943e3f8b8624d6ca",
+      "code": "600663",
+      "phase": "ex",
+      "message": "600663确认税前红利75.96元、模拟红利税0元及送转0股",
+      "cashDelta": 0,
+      "incomeDelta": 75.96,
+      "eligibleQuantity": 1200,
+      "grossDividend": 75.96,
+      "dividendTax": 0,
+      "bonusQuantity": 0,
+      "listingDate": null,
+      "receivableAfter": 75.96
+    },
+    {
+      "date": "2025-12-10",
+      "actionId": "9966ea3a9f6b18d46157168e8238d590b200f77f6c54c5626cccdf866d82327b",
+      "code": "002078",
+      "phase": "ex",
+      "message": "002078本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-12-10",
+      "actionId": "d01c3dbc1ccea93041ea0ae1b1f70185a0e0eddaa0d5bca0943e3f8b8624d6ca",
+      "code": "600663",
+      "phase": "pay",
+      "message": "600663红利到账75.96元，转为可用现金",
+      "cashDelta": 75.96,
+      "incomeDelta": 0,
+      "sourcePayDate": "2025-12-10",
+      "receivableAfter": 0
+    },
+    {
+      "date": "2025-12-11",
+      "actionId": "2f750c5e090b4a3967a0ded53ca695a5c91887f081bf8ab786d3737940b7d444",
+      "code": "600098",
+      "phase": "record",
+      "message": "600098登记日收盘确认1400股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 1400
+    },
+    {
+      "date": "2025-12-11",
+      "actionId": "a3beadc22d08ef1f7ac98904ba060a711d003337f7c5eb5add8bf730551049bd",
+      "code": "600901",
+      "phase": "record",
+      "message": "600901登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-12-11",
+      "actionId": "e5c93698ab7ba39a7677b5484ef0eb066b7ff068e0c51377417fbf08e35e8b8b",
+      "code": "601991",
+      "phase": "record",
+      "message": "601991登记日收盘确认2700股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 2700
+    },
+    {
+      "date": "2025-12-12",
+      "actionId": "2f750c5e090b4a3967a0ded53ca695a5c91887f081bf8ab786d3737940b7d444",
+      "code": "600098",
+      "phase": "ex",
+      "message": "600098确认税前红利140元、模拟红利税0元及送转0股",
+      "cashDelta": 0,
+      "incomeDelta": 140,
+      "eligibleQuantity": 1400,
+      "grossDividend": 140,
+      "dividendTax": 0,
+      "bonusQuantity": 0,
+      "listingDate": null,
+      "receivableAfter": 140
+    },
+    {
+      "date": "2025-12-12",
+      "actionId": "a3beadc22d08ef1f7ac98904ba060a711d003337f7c5eb5add8bf730551049bd",
+      "code": "600901",
+      "phase": "ex",
+      "message": "600901本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-12-12",
+      "actionId": "e5c93698ab7ba39a7677b5484ef0eb066b7ff068e0c51377417fbf08e35e8b8b",
+      "code": "601991",
+      "phase": "ex",
+      "message": "601991确认税前红利148.5元、模拟红利税0元及送转0股",
+      "cashDelta": 0,
+      "incomeDelta": 148.5,
+      "eligibleQuantity": 2700,
+      "grossDividend": 148.5,
+      "dividendTax": 0,
+      "bonusQuantity": 0,
+      "listingDate": null,
+      "receivableAfter": 288.5
+    },
+    {
+      "date": "2025-12-12",
+      "actionId": "2f750c5e090b4a3967a0ded53ca695a5c91887f081bf8ab786d3737940b7d444",
+      "code": "600098",
+      "phase": "pay",
+      "message": "600098红利到账140元，转为可用现金",
+      "cashDelta": 140,
+      "incomeDelta": 0,
+      "sourcePayDate": "2025-12-12",
+      "receivableAfter": 148.5
+    },
+    {
+      "date": "2025-12-12",
+      "actionId": "e5c93698ab7ba39a7677b5484ef0eb066b7ff068e0c51377417fbf08e35e8b8b",
+      "code": "601991",
+      "phase": "pay",
+      "message": "601991红利到账148.5元，转为可用现金",
+      "cashDelta": 148.5,
+      "incomeDelta": 0,
+      "sourcePayDate": "2025-12-12",
+      "receivableAfter": 0
+    },
+    {
+      "date": "2025-12-12",
+      "actionId": "9cada095db7e83ea476f3aa369d9f5c8a4f3a09a0309d4ed78017c9adb5f5b2a",
+      "code": "002299",
+      "phase": "record",
+      "message": "002299登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-12-15",
+      "actionId": "9cada095db7e83ea476f3aa369d9f5c8a4f3a09a0309d4ed78017c9adb5f5b2a",
+      "code": "002299",
+      "phase": "ex",
+      "message": "002299本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-12-15",
+      "actionId": "7d5dc0f07920c98be33fc16cc48bd71aaeebbcaaa125a76bca048fc78232cd6d",
+      "code": "000563",
+      "phase": "record",
+      "message": "000563登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-12-16",
+      "actionId": "7d5dc0f07920c98be33fc16cc48bd71aaeebbcaaa125a76bca048fc78232cd6d",
+      "code": "000563",
+      "phase": "ex",
+      "message": "000563本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-12-16",
+      "actionId": "6895c6b1e71ae78707a9121285a7b930e8bfc1a1e7f9d277f9446f5d56f9a37f",
+      "code": "601965",
+      "phase": "record",
+      "message": "601965登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-12-17",
+      "actionId": "6895c6b1e71ae78707a9121285a7b930e8bfc1a1e7f9d277f9446f5d56f9a37f",
+      "code": "601965",
+      "phase": "ex",
+      "message": "601965本账户无登记日资格，不发放分红送转",
+      "cashDelta": 0,
+      "incomeDelta": 0
+    },
+    {
+      "date": "2025-12-17",
+      "actionId": "860821fd84cbc3c3f23103c0411f90915c6c4da5a8689c426bc86a9c2ccc0082",
+      "code": "600132",
+      "phase": "record",
+      "message": "600132登记日收盘确认100股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 100
+    },
+    {
+      "date": "2025-12-17",
+      "actionId": "2bed89c988b715d707963ffe549e863f54c65dbfc05daa71071a3ab8ea959647",
+      "code": "003035",
+      "phase": "record",
+      "message": "003035登记日收盘确认2000股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 2000
+    },
+    {
+      "date": "2025-12-18",
+      "actionId": "860821fd84cbc3c3f23103c0411f90915c6c4da5a8689c426bc86a9c2ccc0082",
+      "code": "600132",
+      "phase": "ex",
+      "message": "600132确认税前红利130元、模拟红利税0元及送转0股",
+      "cashDelta": 0,
+      "incomeDelta": 130,
+      "eligibleQuantity": 100,
+      "grossDividend": 130,
+      "dividendTax": 0,
+      "bonusQuantity": 0,
+      "listingDate": null,
+      "receivableAfter": 130
+    },
+    {
+      "date": "2025-12-18",
+      "actionId": "2bed89c988b715d707963ffe549e863f54c65dbfc05daa71071a3ab8ea959647",
+      "code": "003035",
+      "phase": "ex",
+      "message": "003035确认税前红利14元、模拟红利税0元及送转0股",
+      "cashDelta": 0,
+      "incomeDelta": 14,
+      "eligibleQuantity": 2000,
+      "grossDividend": 14,
+      "dividendTax": 0,
+      "bonusQuantity": 0,
+      "listingDate": null,
+      "receivableAfter": 144
+    },
+    {
+      "date": "2025-12-18",
+      "actionId": "860821fd84cbc3c3f23103c0411f90915c6c4da5a8689c426bc86a9c2ccc0082",
+      "code": "600132",
+      "phase": "pay",
+      "message": "600132红利到账130元，转为可用现金",
+      "cashDelta": 130,
+      "incomeDelta": 0,
+      "sourcePayDate": "2025-12-18",
+      "receivableAfter": 14
+    },
+    {
+      "date": "2025-12-18",
+      "actionId": "2bed89c988b715d707963ffe549e863f54c65dbfc05daa71071a3ab8ea959647",
+      "code": "003035",
+      "phase": "pay",
+      "message": "003035红利到账14元，转为可用现金",
+      "cashDelta": 14,
+      "incomeDelta": 0,
+      "sourcePayDate": "2025-12-18",
+      "receivableAfter": 0
+    },
+    {
+      "date": "2025-12-18",
+      "actionId": "c39836b1731a96218d6ad547fcf56200a7838dbfe59fd248e946411aff777baf",
+      "code": "600562",
+      "phase": "record",
+      "message": "600562登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    },
+    {
+      "date": "2025-12-18",
+      "actionId": "383b72299b8df2333352a0e88a495fbeb08654c590e9851559a735b1f5d5e648",
+      "code": "601966",
+      "phase": "record",
+      "message": "601966登记日收盘确认600股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 600
+    },
+    {
+      "date": "2025-12-18",
+      "actionId": "fed2ffe19e148372ea75a7010ea316cbb7c4458678cbc849a5d18f760d81a839",
+      "code": "002939",
+      "phase": "record",
+      "message": "002939登记日收盘确认0股的分红送转资格",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "eligibleQuantity": 0
+    }
+  ]
+}

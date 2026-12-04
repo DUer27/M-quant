@@ -1,0 +1,1259 @@
+{
+  "status": "passed_for_pool_snapshot",
+  "strategyId": "ak_contraction_breakout_combo",
+  "tradingDays": 20,
+  "symbols": 300,
+  "universe": "csi300",
+  "membershipPolicy": "point_in_time",
+  "hindsightSelected": false,
+  "excludedRows": 0,
+  "factorNames": [
+    "ak_volatility_contraction_quality",
+    "ak_breakout_confirmation",
+    "ak_volume_price_confirmation",
+    "ak_liquidity_stability",
+    "ak_trend_quality",
+    "ak_crowding_risk"
+  ],
+  "sourcePolicy": "原AkShare研究脚本的六个日线组合公式，使用BaoStock沪深300逐日历史成分、原价、截至当日生效的后复权因子及补采换手率重建。截面仅含当日可交易、非ST、上市满60交易日且特征完整成员；缺失显式排除。未使用future_return标签或全样本市场分层；非原AkShare全样本收益复现。18:30为历史重建可见时点，不代表逐条原始发布时间；日线开盘撮合为模拟。",
+  "sourceFiles": [
+    {
+      "file": "outputs/core-backtest/snapshots/5ab3461985269e02f914cd33bb4abd113d5468214a168cc880ad8467563db813/data.json",
+      "sha256": "5ab3461985269e02f914cd33bb4abd113d5468214a168cc880ad8467563db813"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600000.json",
+      "sha256": "5b3c0891f704aafa1374402c52fdb69a93d348f55839bf09330e34a282286dce"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600009.json",
+      "sha256": "1f0c88ddd4095fb751fd070e144ec70e78dad63f0a1aaefa4939141106e556c2"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600010.json",
+      "sha256": "bad1fa863180e8181fd54cf3eb0e210fb622e750940a1e9fc636386fa705eea9"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600011.json",
+      "sha256": "5e866da02d2ee57bf061b8bf6a9a5d4a55ae3f2ba45967df42441112a3d94836"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600015.json",
+      "sha256": "5dfe3860fbeb5a1b72066692c223678aef3171c4cf5a2e8e985a7cb03f07a2aa"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600016.json",
+      "sha256": "3ef8d3b933c551d4f0dd30364e5a0296302cd0d735f0f20a46f32cff6971cf1f"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600018.json",
+      "sha256": "e406150ddb21a57e20851dda36d3f7babe45eeb91960429bf536b38dc2ada02c"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600019.json",
+      "sha256": "fc0dbc5ee6d2565b610acdb42bb7cdd7e32a7528f33faad593aef58594ff8749"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600023.json",
+      "sha256": "eeeeefb554e257054df93a166e366e98f0081012f68fbdf51c70e32ae8d0c718"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600025.json",
+      "sha256": "0aee171b4d108aef8d21d3ef51d293aaf9c304c33f422004fbbad073884e9ab2"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600026.json",
+      "sha256": "c9602ae743ff246ac5d38632292211deee77176cd03fe045123ac1363ed7f404"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600027.json",
+      "sha256": "adf9a88a5ad117675a42b4c03684fe1fed38f2356805b9208b7ba526e92c09bc"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600028.json",
+      "sha256": "ff84c9ae7a3f4e41f5ea2fa8caa8960c5ccb51808dd2417a0db2171d1946863d"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600029.json",
+      "sha256": "ac63cfc833916811216127eee0ab5618eb34799ff6a5f717126ef9bdfc4c5a63"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600030.json",
+      "sha256": "54f49cc7e8fa6e88d32c09530016ddae44477a917895a6af54a218e3d0cd4ad0"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600031.json",
+      "sha256": "1c7b2c27531670a57ac6bd3d7a3be396be1148d8eb1fdfe6603f5a7d33d0eb99"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600036.json",
+      "sha256": "514ea5379a4cfa7a7023124ee2dbe32011de4a12e2801b7e7c3adb7ae305b668"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600039.json",
+      "sha256": "cb4ea73c5f8676e7e2f5ceb9c3122172346ac93e68baa0a84bacc72436c959a1"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600048.json",
+      "sha256": "fb933c8b780f3b9a5f6b155f47d4eb2f4c96cb157380fa8de47fc52ad77786f5"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600050.json",
+      "sha256": "3b3653c77f7ad7c1c814cb4aa3e41fcb4143be3d78f5fc82446242aa94c325e1"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600061.json",
+      "sha256": "6d5d934027aacc4c793537007a8f491a19c914207bf055bef46807456215e0de"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600066.json",
+      "sha256": "aed9ee3733729a21a7920e3856eb5e96ef61ff66448b4c0bbf0e22ecf112c4fd"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600085.json",
+      "sha256": "1685c380dcbd2d4c6ea8b7e1e9c344e4f3979e22cc94f8c216eca5ae75ccab26"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600089.json",
+      "sha256": "3a7708485f41940d5d88ddfffc4afe9a8b93ed5d65d40038e833a01445950a5f"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600104.json",
+      "sha256": "851631d771812480a707ce0a4b72a485d49920ce4d56c1f66412574e3abcab6f"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600111.json",
+      "sha256": "2b93c8b064312254ce88456ea35f306416056e4c68afd0f841ca2f6b33710c8b"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600115.json",
+      "sha256": "ac20f6de5346c8a49f128c15c745ee073fb4e983f63fcdbe5b4f43ae0b634c97"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600118.json",
+      "sha256": "9b381ba8905d1b87b5a0a309dac475944df437c21f91faf4463d5d9717382e92"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600150.json",
+      "sha256": "2930766e70c87b5d9495a31735845ab5d1b4fe7579ee70de7400c03e4f8faa77"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600160.json",
+      "sha256": "41b8c031dad01973b0445ff5444c519d112617eda1a2b374300a6d67991d579f"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600176.json",
+      "sha256": "b28c24b8cecf96235b1fdd4ad505950f06eabda40079540633260304f5b5f971"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600183.json",
+      "sha256": "11e593dedcde4db107b683815217c858772c02c754138e1ed6db3807abd31c5d"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600188.json",
+      "sha256": "3027bc15239607d3d4ce00fc6e7af909774b3171381aca348261ddca65867a21"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600196.json",
+      "sha256": "d26b637f84de0c5d4887bd189802e197fdf54290b7fba27336bfcd305834cdd7"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600219.json",
+      "sha256": "7cdbb8401696aa919deaa4765327b26a9617ad0242e320dc842e34ac1ba2498f"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600221.json",
+      "sha256": "ac2db1b886b09fb35fabc32770a5ef1003572c957f5b9e8cfe28e3a9796700f0"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600233.json",
+      "sha256": "7ded7a728c4ae4206d1865c6ed3b84429ffc70c651048d2de8bcbb2a9bc5aea1"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600276.json",
+      "sha256": "33d7751fb7357de112d09e7ffa4f8f6e4b68dc97af96c82f11c6f50ecb6f6e1a"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600309.json",
+      "sha256": "0c7993772ceaf2cc96055213574398e7854e57618fc69a93dd2f9c3cc2a0457d"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600346.json",
+      "sha256": "4bdccc8f03a00ab7409520f95212a5f9e562e44fdba9b14850211df833db2a72"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600362.json",
+      "sha256": "9416246121b550e349f47c3c5bb9688879e41cdff8dc1873ab270a8eef6874d2"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600372.json",
+      "sha256": "e43c46eed54dc6acbc0b2200283b78201b59279a6f17a677889639a7971343d3"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600406.json",
+      "sha256": "aa0dcb41655c107b54aa66a2f92d90e659f6b52c4aa236a8f7844e3f76c79e25"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600415.json",
+      "sha256": "36c9e46b4a0d495cd25f9cf469e1b741926c00df178b44558ecf4f427fbccd66"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600426.json",
+      "sha256": "e0fa1f27f2b5653b618f1baa56760deb1d247046d107b611203bad20e164c55a"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600436.json",
+      "sha256": "c9368dab717b705d28ea136dd0a0fc95bb41aae7b3bdafa870ce786f293b5256"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600438.json",
+      "sha256": "2ab5f3d82614bc9d5ec8fc98f45f48b3937677862faa2c4295ad74e44d1e3058"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600460.json",
+      "sha256": "b0712ee66d1a6db036008007477c907caab6459b083fbada52335df6bc21699c"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600482.json",
+      "sha256": "0d9f500e6819a90b3b60cb2553a5913693a2580b91d65341f72714f99cc1fc14"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600489.json",
+      "sha256": "4b3b42526a15f549d811978b412f1651975780d9bbf5ba3c44b9dba5b2680314"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600515.json",
+      "sha256": "76944d08588b132648aa46782d6cc9db77f093ac0ae021e1086c0c645003e8f1"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600519.json",
+      "sha256": "148325654ad5549563cb652a4fb10b3286e2fc7409418fb9ca65a5dee5222e01"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600522.json",
+      "sha256": "ea4a0031f8a36fe641f64eedc4a303ded357ef1973f36994c2603159e7f44b55"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600547.json",
+      "sha256": "2ed0c588fe1dade12558f380a94c41d9c2a2a97d081e0c13ce42d8373d30c9b8"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600549.json",
+      "sha256": "608a05544b1b259ae40b71c89219658b0a9cc867347c25738ab3551f78534579"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600570.json",
+      "sha256": "9422339a31cf2a4b09ec6a55c92664194bffa5a4925a98ddb2f2b2a4c807fba2"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600584.json",
+      "sha256": "7078e81b991f966762ceca9c71e7a017dfc5df0089977f8fcba606dab8ab4845"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600585.json",
+      "sha256": "ad7953231f652de286f6aef5b66c7f7adb8b16c873742acf7ead6c55ab723635"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600588.json",
+      "sha256": "ab38166191b79439076cf9b317c949c50892130f89d0455264dd0af7a73848b3"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600600.json",
+      "sha256": "379b902d1e1b5349f3f2d29ff54972cf2b0130702d6edabdf3096eb6fe18076f"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600660.json",
+      "sha256": "7a0bd7d2a15cbc9d12f50961a57738573811a2eb0dc4d36a850d1132fdb41896"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600674.json",
+      "sha256": "e3c61ce4a2778595c1bc7435a4990e0a85225ad4f99bb452e1a6d2d5f8e3f7b4"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600690.json",
+      "sha256": "3036fcc10723f3b3ac8862ad88a68f938bc80f90a2702454e0cd92ba631aa937"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600741.json",
+      "sha256": "61509a1e32b7f0f8bed641fbc68550c3923de4bc32bc6ef947c048c8fad4d55a"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600760.json",
+      "sha256": "32105ba71f0ea84e9b3c1656350af966db1c2e31e52b8bfde0ac7609859983b5"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600795.json",
+      "sha256": "f5f31aa7557febe840e74340792717cb376fc2fec19487a484db6b110764d73e"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600803.json",
+      "sha256": "212e9971b48b48e2b73e1200aa4e807d122518dde76b8434bc4b177a1b8e4998"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600809.json",
+      "sha256": "373f4c65b3bdb561d0a8589e554c5260ebff7f04b8cb715c8b6abf940d8c6393"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600845.json",
+      "sha256": "2230f8f67bb6df595cdb4246584f7df1637e1d0f678f15e01d4a4a2b053b97b7"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600875.json",
+      "sha256": "3b946919f0e8aec6b66a477c156bff00d7d01c5556c12342d0faeecc51b8ee01"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600886.json",
+      "sha256": "123c58f21ee528b41a6fedd3a5d6636e509036ae3ed383925beff3dbb01b572f"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600887.json",
+      "sha256": "d30b329c3d8fd621739a47e6ff07f8b1ae974aabc5c3e3408701efe22b4fc3fc"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600893.json",
+      "sha256": "fe498b2a6ad6883030f1eea77051a86888949357190ee611973db09e1510e616"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600900.json",
+      "sha256": "808ce4257498f3401c807ed7bfdf04141aa46159a7150385fb4b50c6d67694ea"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600905.json",
+      "sha256": "01cf7c5ce671b1c454c7724f98bb6dd58fdf14503c387df9d8400fdebb866f21"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600918.json",
+      "sha256": "1aa88110d72e3909dc806266b2773106405c41a378b0993429a3e4f24e92162b"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600919.json",
+      "sha256": "a18eb0e343747f252bfe527aea27030eda860c10067581d30f74b1eb62ead49d"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600926.json",
+      "sha256": "fce61f91722cfe844928233b59cb3fd162076d61a0af70aa83b932f25ab32aa0"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600930.json",
+      "sha256": "9046150f45f43cad8131af994b011f2318cf9c00318b0104da10b27fa07ebf09"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600938.json",
+      "sha256": "2a79988cd5ade8401f8cbc5f58ffd37c7512c39f981d5893104c260b3286faf5"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600941.json",
+      "sha256": "38abda4149a7f0d46d2582bac8af46883589fc7eeced99e7884afadbe7c6e6ce"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600958.json",
+      "sha256": "010af2541e27564fce3c50f5d62f292bd93492117c56b99789457b4d8915d204"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600989.json",
+      "sha256": "4de32cb15c66262db1084b70c77c00a2cd2ef27617ff042aa970a66ad922d343"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.600999.json",
+      "sha256": "749c05b55018dacbc49d97f5378b93934ed3f877f6fc9299f608c00c9ae6d2a9"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601006.json",
+      "sha256": "4ec2bda2283a6c2ff8d354d290eee060518f98928be54a79596c74ad538e9626"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601009.json",
+      "sha256": "0f40e4f841f823d679475042c34ed15394a5e5ae15480edce688445f707457d1"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601012.json",
+      "sha256": "18f2675b5dc5baee6b33697e73f04a825371867b8c9ff69eb41f6933e80ea24a"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601018.json",
+      "sha256": "afecc3ccbf521e198457cacce3104289d35a6e15fa6b67502c03504950a20029"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601021.json",
+      "sha256": "0762c60899a02933285dee34da255a6d4be0a6867339f7429650c270f368f22b"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601058.json",
+      "sha256": "f91b3a3eb729afdf00c818dddd66733669caf42b36f2dd24e9205d63921993dc"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601066.json",
+      "sha256": "93908c0cb855ad41e5cf58c3711b3ebd3c230c435be4643469c6c847185b8bb8"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601077.json",
+      "sha256": "404919a1ae8b633d5f575c6ce88df8e87fdd1427278afa52e426f5f737344975"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601088.json",
+      "sha256": "f4e56d74f7adbe98c9512269859c754badcbc659cd34b19b2f608f11e43f767d"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601100.json",
+      "sha256": "a268aef35401bd113063610929884625930f6efed1dd4824a0581ac80f1dbb33"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601111.json",
+      "sha256": "a6bd1d58b294590d5231ebafb64662fc65d86934a0b9093cddd9fc3621f344d4"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601117.json",
+      "sha256": "c6ff0c508c4dbce0458a14cc2c4f2bf5d06af007e50351deaa7e1f933e194e83"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601127.json",
+      "sha256": "2f711d0b3f6739bc51abc6f087e6592dc58dfa5cb5732f70adbdb2bb627f06c6"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601136.json",
+      "sha256": "9ceb6e79b990bdae558d3075828401f3d3592a92e84dfc19dab3cef9707b3509"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601138.json",
+      "sha256": "b29d89385009d6be6e48472cbb3f331d54e76f6cfc60815aee2c4738708b6390"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601166.json",
+      "sha256": "32e1298bd9b14cfa4593fe3303dfbb9ae799e9dbef379c68a00dc92a5038bdb9"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601169.json",
+      "sha256": "fbea04f960909884c486320de920c3997899684885fd5e2e9c4fa558502a0ce0"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601186.json",
+      "sha256": "e464aa017e6ced9b21c8dbc3a0eec2651a784a1534e77f418e5701aee570db44"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601211.json",
+      "sha256": "aadfad5d86ef492e8a1dfdbdca112b502cd6feee482913445280ab5d66fa0970"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601225.json",
+      "sha256": "f6f2fbe2da9027b7043a401539c88ba879d683a5506c69418aab6c4c29229001"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601229.json",
+      "sha256": "f9406e123d2d9db8d6daee1f3648fff0029b22b1ce0ef12210ef67c7448afab7"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601238.json",
+      "sha256": "c7acbee6ac5457b6e1bef04c1b5b4539b03ccdc92771d9286d0174cdb0ff581e"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601288.json",
+      "sha256": "9b1d9691abbcad936edd53a6038efb4db91663f34b7f83290ceee26355405f07"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601318.json",
+      "sha256": "a8bb2837cef527c3accb1b63c72539581d7e9e8e41d7d040db81287290c0cef5"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601319.json",
+      "sha256": "b315f2f6502b03300bc829d774f41fbcd68a859c4b1d5084b4311b0a58d995a9"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601328.json",
+      "sha256": "81ab4ee2eb6f92e35bfa969f802599bfd5183837d3b14f93931bff43eab8b611"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601336.json",
+      "sha256": "5351fe1c2bdc2e807302735e40d30bc529d39c3bad9f64759e421b99ec85e0cf"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601360.json",
+      "sha256": "3b5035bc292e958ab4e0c1bd8409a7879b1cd64bb2c5af8f63b02a3885ff296a"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601377.json",
+      "sha256": "e13d68743947a0b513c7aba61658db6dc4cadc150b71efb3dfa68fc910aaea1e"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601390.json",
+      "sha256": "a3ffe668f04e9e753c8c9c376968f63cf31e49fa2b121c92f9f63033165f7bcf"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601398.json",
+      "sha256": "d89215fe3d14e48d9cfd2d061e48f8fa6ef4fd6180d3729d45d056601d4608d2"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601456.json",
+      "sha256": "de5cb6d19db753cd059d69d0f9bfa6a5c47fde4a0e51992c0347d2f068d0850c"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601600.json",
+      "sha256": "e4d428d38a33e3f77fd9eabb8f780b812f8819d7ed79b598be0db86be7a588dd"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601601.json",
+      "sha256": "21f98151b1b60c13d7d8d5ee9e60f7f84492f04f277c214632355062c2b0bfce"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601607.json",
+      "sha256": "b035fd6f29d258b624ffaa9282ccecd60d82a2b5435b6d5837273bcc02be5c0a"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601618.json",
+      "sha256": "d092fc093b02dc8afffd9c9a831e755c0da6029b56f5831560a19c6902bd1a3e"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601628.json",
+      "sha256": "e52bc3507f27e59f5cf068a0e59d0364a35fb3c30f87d40143344c34e1f52af1"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601633.json",
+      "sha256": "3597169a183dbd0363c11b1ab46b81ed3476568754e8afc808b8fde0dfde9fda"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601658.json",
+      "sha256": "c23a2ce1d9ecba0c51ccadba5c612b181f6839395411935ca417497957b684d9"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601668.json",
+      "sha256": "c9c9999514108d245c03968f30a398e12f32945e4f139bad63ffd370290ded1e"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601669.json",
+      "sha256": "437d7f2741f15d4659601063ca5f07731db518f41884640b3f58188f677f17c4"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601688.json",
+      "sha256": "01c678d4c9addf36bad325c436b933b7522d8bc082171f7a358b18113ee02acc"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601689.json",
+      "sha256": "b7e175c08cae286360cc17264b4ade87e465e97f8d53d0c6b7cc998a48fecfff"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601698.json",
+      "sha256": "215f6a9ca9985b924f47208b7e486db4c02814e32244162cd4f9e1da5723a3a3"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601727.json",
+      "sha256": "e7159c963af08d05c5625591160e44bd7dac4011bf1d54cd1f131c07f24e0860"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601728.json",
+      "sha256": "87c1cc45d494cca0f4d39f3be5532537ee4cf2e020081ce61a1e691766a6df55"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601766.json",
+      "sha256": "ed3ea712a16ec911f0e22982f419eeae1fc9e59ad7d1a353492527f33f02f73a"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601788.json",
+      "sha256": "176f99af397002b260603c8bff8308f27623c1faf0d9c86aa528278c0330c632"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601800.json",
+      "sha256": "98f1d98081f0f33fd5b92d1e35a7423ea23bd43f3651599507c46329af7571e1"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601816.json",
+      "sha256": "6246ab26a7d82d9c7cacc44774c30782d4ab45597422eb389fc6418190600bca"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601818.json",
+      "sha256": "945b423e4a18ff464070390b9a5024742941c86205661e1bda88c70a7663eef2"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601825.json",
+      "sha256": "c53bfa83c0fde08ffadb2627031bc60ad999d5dfb3d30e1491f568c4fda4daee"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601838.json",
+      "sha256": "561003104a099524256284a165ba3909bfc5ffbadb5eca5a7dd76eb062c0c82d"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601857.json",
+      "sha256": "368459277b946d2416b783ebeb6d4035f548f46d631f1c2ee5eb009982970adf"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601868.json",
+      "sha256": "751622c0713c979e706d8e7d750cb63a6943f99ba013e6d8a5077d32f31d652a"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601872.json",
+      "sha256": "2077c5e610f690870b141f711add53092c112e4e8376faef6dd215c549a73b3c"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601877.json",
+      "sha256": "63262250e4829c9582f33ec4133e92adfc089604d647728fce7cefe422801ffb"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601878.json",
+      "sha256": "b5f8eee6d0010bed1cc419fe80cd516944f3ab2a8ed1b7cab8dd79733e520bcc"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601881.json",
+      "sha256": "23d1bc04a0bf1ed14e1d3d685072b7b1563cc8ce066467dc8156b166b5d0f231"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601888.json",
+      "sha256": "4bd88e2881020e8b9e2e983120b060ab0c0b0ea3a276d0a2c3e81321f6202dde"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601898.json",
+      "sha256": "a573d964a001729c774201dbbc86c99e4006a23177deddd6ba7ea9b337139090"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601899.json",
+      "sha256": "657fc8646c877a6d7546573d71fefe48182b2387565f1ea90e86fc4887f307c4"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601901.json",
+      "sha256": "8fc4070c46b6712dc51b402d1b6963cb5ba452343d26503c6fcdbf0e60190108"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601916.json",
+      "sha256": "ba767e9ef5d6fd134e6d6a3a75c76297bd119f9edee9854e831ec6885abc47f1"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601919.json",
+      "sha256": "eafd575b0e1f77cb5ab7c71eaa3e33a482d13e4757ffae23bb1b706ab491bc2e"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601939.json",
+      "sha256": "95db1a2fc99e9617dfaec2085fa2f318e62424a8aa04b3183b717154fa2948e1"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601985.json",
+      "sha256": "20bd1378d8b0bd89337ec6b9c2afdb311b15b37a6c2682a32f389eb028171472"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601988.json",
+      "sha256": "51fb3f90ffa4947b576a4f15b245c3e9b2b0fd961de696a5c95ef94b77fc4c1d"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601995.json",
+      "sha256": "466b7230d4ebe96fcfd86b6b1a94e060f0ae2ce408ab7d731b593a3aa4724a1c"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.601998.json",
+      "sha256": "f83299b68f07f98f8b36e7d4f4944b64c4a492ad0768438d48cf0d54497de61f"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.603019.json",
+      "sha256": "cbb8e2dc1fa2956702ca696665d8090145fb82a9882eb258e5a1325677eb3294"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.603259.json",
+      "sha256": "dbef0b378f3bc6452d0ec0e745156e967a91336b2deccadcb8e947305ef1ae05"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.603260.json",
+      "sha256": "36cc1bce8b78ef254446752352379e149b2de05702cc8599fd628cc8ff903553"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.603288.json",
+      "sha256": "45b4e8e669b4f7d286b09ab9eeb2619cbe7170702ee15e85b7ba9fb2d8cd0ed8"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.603296.json",
+      "sha256": "75b34937b76f30b28062b72126ddd73a8a4d9a27f9996a4b4dc976ba6908851d"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.603369.json",
+      "sha256": "8917d5d436d87fa94803d24a2d1f66c38cbd5f52001a6360c24f4c048529c3a6"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.603392.json",
+      "sha256": "68d86415a645e2774885d7ad1da519af454f8ea729000d43cc1704abff99c553"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.603501.json",
+      "sha256": "09745e043664e228f6ec45494b4d94967d1dffae0b4432cbc7caabbf0d307ec1"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.603799.json",
+      "sha256": "723871b5aa5d029c4bf40b08efee14dba0224d485a00c921b743b963e5449840"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.603893.json",
+      "sha256": "016ca4517188b882427e16c0b2e4e4d973b30253aa60a5943dee7678e8382939"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.603986.json",
+      "sha256": "2bfbd803060144b281776011174f58a21d3948f54888ca87b6280656e8d66acf"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.603993.json",
+      "sha256": "dc092278e7418e40c57a7d214820fb304824954e6b97b64fa9826e13c17acfaa"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.605117.json",
+      "sha256": "fe295440e1167075968b4ac7403917599e47396c7499175378204653a482a0c6"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.605499.json",
+      "sha256": "71b64531e8363667c879a7a5ef62fda1560efc61a8fa8b794ad4009b214d3efc"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.688008.json",
+      "sha256": "200066287643376afc41181a558dc44c7417664674748c6bc184e3a25cda9bbe"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.688009.json",
+      "sha256": "8fba1e9ae713f590f532148733828016d9c3d62f0601f4e574f77c88efbffc2f"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.688012.json",
+      "sha256": "1a64e839ac7e9ef8eaf4a1d0e92dd69af42d24808ce4066a259701b2037d80d5"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.688036.json",
+      "sha256": "4767f84be25377355cc348dfcbd416147de7bf27b1b0a0f12b994d5f2d621451"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.688041.json",
+      "sha256": "48072a113f92e1363e2412f071c8e6ae93fc07e3f559f969cd8bf11ec44004a0"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.688047.json",
+      "sha256": "a70e0887eea7bd4873a3037294fe6fbc784732e66b0cf313a7ef35f4a07700d3"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.688072.json",
+      "sha256": "e44cc5e472f5bb1fc831cde09d910f6f16d6f8950f5fccf5392ee5d437446669"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.688082.json",
+      "sha256": "492c34315672d5aea8863912af0120a8b120e5726eb5eebe76a471d2d4ab3e23"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.688111.json",
+      "sha256": "48fad12babc26973d6cfe9834fb60e986a14d40de5cc516821241c692ad4b81f"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.688126.json",
+      "sha256": "ba4c496fdb56a928562af37701df6176e5706a4768afe7dd5b7c1c6e5d05d175"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.688183.json",
+      "sha256": "c333a89721ca0b78c1c6177eff88e863463eca7513b568f75e0f9e5b84b56833"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.688223.json",
+      "sha256": "3d37ddd72d2047874ddd8f2a6e44b6c28c426cbc7b824e17d5d42c66e2fd2fd9"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.688256.json",
+      "sha256": "45c43db117c959ccfbb82807f27749581748edb019a7eb8fa952d58c477d2cf6"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.688271.json",
+      "sha256": "4bcf026d7f9ab5938b104671a6ea40d3fb2b531211c55f8d2f9354fb7d03b41c"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.688303.json",
+      "sha256": "c0b9c3cb0ff1239db23d3fee5b469cf31afa8174dc825851ad5ae50e3a297c94"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.688396.json",
+      "sha256": "b97c3844afe6dddf38aed7756ae8b8b9173bd10468e8195101371816c94a9e89"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.688472.json",
+      "sha256": "b805ab3a744e1f9c1bc25ae3d9ca98d973316643fe997e491cf2f643c27fc978"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.688506.json",
+      "sha256": "99cce1e0b3cd943b832ae77c6c4a9d4f04fe3a1a6ef95c4652ef055eed14f07f"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.688521.json",
+      "sha256": "ecdd208c5f2815a30e67375368ffbf9a4d939836fcc89c62f85c9ac95e2b91ff"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sh.688981.json",
+      "sha256": "8c3878de62e45ab747250253c663a2b95888178228ac6f8e7f990054da3c518d"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.000001.json",
+      "sha256": "1f71bf53f613a901f2b75935de17894ff998e00b8a94f9e0d88ed3caa526879c"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.000002.json",
+      "sha256": "e4eef7cae43e2949c205d00e8a8fd61422151cf7278b7b3584f5db7f0463c7a3"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.000063.json",
+      "sha256": "c70c48c98ef614a5cac35397088e7afa7459b6198d163cb011d90ada7f7a78a6"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.000100.json",
+      "sha256": "9bb5548aafc92b6ec424c56c657fa55566fcceb4ffad257565a84caf53806619"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.000157.json",
+      "sha256": "f4dd41cdc60ff8a6343bc004c8847cbd50ce383479834f1a78e7f817047b377f"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.000166.json",
+      "sha256": "4cc6ad31a4ad5d7eaeed2f13548d6fc88dfd95170b67919a138bc984f4dea158"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.000301.json",
+      "sha256": "39a7ffb85bdd16d0bf87dbeee4015233a647ca1c448024fbf815d46effd6acec"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.000333.json",
+      "sha256": "96173480c89e1b9f93d58b41a60e92d740cc1aae5f60948527332ef251cd040f"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.000338.json",
+      "sha256": "ec2548ceee3a8978e64d07a84d9d601a12d5cd8a31510c93d6431e6356cccad1"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.000408.json",
+      "sha256": "5b20fde378717108ac143165d1db0ab90209fcfd73c457b64a5050d85e034bc7"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.000425.json",
+      "sha256": "e146a85aaf92eef65a32ddca5178d12b03275bf671e52058a1b1cef485c516f4"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.000538.json",
+      "sha256": "60e1ca30596188ca6ccff49561e017c728dc02967f1bc21e0e126875260f7ff3"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.000568.json",
+      "sha256": "4fe2a318284270a496217f820e5cb528f619763f877ccc6bcbbbf1dd6dc3d163"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.000596.json",
+      "sha256": "9cda121e8eb83f56f83b86e252bbae6bd64bcac04311318cc02f23f52cd853cb"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.000617.json",
+      "sha256": "566e8b70162ac27cd126d3975761d90705a3b558211dbcf4db8461438add5681"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.000625.json",
+      "sha256": "40f1217ba5c0b786b7ea96de9b3f3dbf9ee2c984edf3e7a654f40032f912ee11"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.000630.json",
+      "sha256": "e00c2f756d29e942ce72620090fe5cb8d5b22ae40bcca37912870f825c74187d"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.000651.json",
+      "sha256": "79cfc510c33e63db3fd6b968d14aa14e73aaf4ac31b80540f59aa99c02326e03"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.000657.json",
+      "sha256": "b4445d50faef39900f9132ddc825d9069f32c3240215097fb60ea1473319bb27"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.000708.json",
+      "sha256": "5c6fd6ac1f1b2149072b628bd95b08bcaec4bc510f72a33a8eb7f8e2da7687d8"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.000725.json",
+      "sha256": "b20f8d979f382188a3cdedb1a0ff2d5c143c97b332266f3b5f41f6a4e71b98bf"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.000768.json",
+      "sha256": "b81eb668586cb8c3f7e12f5c54ffe180632109ab33cf5cc457c1ec9959ee94aa"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.000776.json",
+      "sha256": "f3ca9fc41ffc038424c6e4e911639186b3dd4e5ec62219404024890441861947"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.000792.json",
+      "sha256": "f87a6913c9654532a09f73608a9aae17b335a6db7b50a910cec5bc90fae0fc04"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.000807.json",
+      "sha256": "675c294ce9b8b39b2a4edcd7a725a8cc97e968b9ac8a0a126f0bcc792493f9b2"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.000858.json",
+      "sha256": "637a09b4d08a0e7ca6fd80b60efc33296dcf990eb74cc7905bd7de067e8c3ba7"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.000895.json",
+      "sha256": "b142359118f4c22ecfd2aca362e2b4da767d1b90b6c824807033f5f6c64c96ab"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.000938.json",
+      "sha256": "81ab0f019b7919cd2a62e230df975da7b4468332e6968dd371159d69020b4556"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.000963.json",
+      "sha256": "a13a82278a72a05b5c6752bef6fb3c3b1e3e9eaa3c2debdd18936cd3f0e5151c"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.000975.json",
+      "sha256": "83f1b181439c9ab343d8d3a40e95307534388f1b896047e516a44daff3738798"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.000977.json",
+      "sha256": "831c8a36419238c94a4504567025daffea91f5b85a8893e0c972bdc1bd529d44"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.000988.json",
+      "sha256": "3cc16ac049e5253fcc3c04a8bf7520d75331a5fb371de869463937cfb5c7990d"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.000999.json",
+      "sha256": "b00fe6ccf9cb166f7dc8329bee0809774baf8aaa6c0afdc814f54b7bff609fa8"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.001280.json",
+      "sha256": "266ea9daf0a914063643ae6d759395c0a03df2520c82ee31bd3afdf93aba292e"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.001391.json",
+      "sha256": "4c36315853c9fb02a1ff401423e8e817c7ee1f7f786dbab6ea1f8866932d579e"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.001965.json",
+      "sha256": "33d2ee19ab586468453eda78148abef7583f0cc5df364af2a39cf32920e44558"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.001979.json",
+      "sha256": "2d6cb810828ffaaa5a6ef3b8585a399d1701be7a85e71f7961e953b46dafc9d0"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002001.json",
+      "sha256": "ceae9b953937d92d5bd8efbc12c0bb1b95e9a692b731927f958278e10f4f4b54"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002027.json",
+      "sha256": "2cbf767c80e69fd2a9abb534bba17e7bfa542e0a0a349f9dc7c27fdbac55d49a"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002028.json",
+      "sha256": "1a2a1b622c37a8de1a6542e7bb03c39bc83552fcd62ac82abc0638ea30b32524"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002049.json",
+      "sha256": "f7c6016db788b9aecf6bcabace0ee81d2121af11dac8eb1df962a093feb27963"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002050.json",
+      "sha256": "91a36f62dd0e9b6701e289ab353ce66b9f07b8a138807b71fb0daea629640734"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002074.json",
+      "sha256": "b28b8e6489c4f264b58577d8403209c030c293b5b6d126481614ba4b075180dd"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002142.json",
+      "sha256": "1eefda7b2b16f39e226d371d5407f5acab288937627e4390ec6439a0cd7676dd"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002179.json",
+      "sha256": "fe8269f1285417f378ef2076b9a8106de1763b100eb53966196985fabc5b568c"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002202.json",
+      "sha256": "3c963c7aac7d8776fc67dc0c9fa9f86659654265bc12ba43e69b0b7365638d86"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002230.json",
+      "sha256": "8cce32d27b2b8a1b9afa8118831dc3f140cc1a8c9819d34d6dc57e6de1e4da8b"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002236.json",
+      "sha256": "d79e399fe6a8f9de1023387dd16bcd61b2920f30327eda36b0525946f06b20f2"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002241.json",
+      "sha256": "a4c34d80fbf7f0f243de4f4e11294abfb9c83d8e01aededc91b5c5624d56cae9"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002294.json",
+      "sha256": "127b3b2d543625d6502a885305b9b0859308dd823cfebed82af9b984e6013d82"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002304.json",
+      "sha256": "7f6d3f714d29c9c78cfaf2adf5e8af5a93fe790b1b87a7ccdb0c061090671623"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002311.json",
+      "sha256": "e48e4d32693c7aed8dafacbefda113f2f2b6461595da124be8192a8557fca8cb"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002352.json",
+      "sha256": "2a44ece261564c37a3de3dab7685e3212a2a16bdc38f22c664b00589e9686f77"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002353.json",
+      "sha256": "1d2a32bca3a767388861b1c94fb2c4e2086cbd085a700dff85f229f77a3d2d85"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002371.json",
+      "sha256": "a9bc046aea861d4bfcbcc0c1916b70a56ae49d327f19542e475e0d7ae409bb8b"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002384.json",
+      "sha256": "40b025b011edabbf1f19d71e72606ea75c232abf58d15e0a5df289ddd4ce83e4"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002415.json",
+      "sha256": "9dbde8fdcb00c29f554993e9333c591a26c48a6638fc278929e63cf20d2e9d66"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002422.json",
+      "sha256": "73f455d60ebfdf9683e5f83744dd1d425be1f5227f4c79781fb0c41223274433"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002460.json",
+      "sha256": "56b839ee10bc0bdbaa904182a6e52f9be2b1ac110515feb4afdc423ea71b2f04"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002463.json",
+      "sha256": "b1b594ebaf515d522cfc84056f453d728efaca6c00842039713bc1f0481ef287"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002466.json",
+      "sha256": "8e93b00fab0bd69def423303996e1106fe0b0a309999905e9b3d614c9c583663"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002475.json",
+      "sha256": "ca7c536c21a365be12a34a53e705a1235caef62fb842621a6e2b16064ed2b0b5"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002493.json",
+      "sha256": "1194f41b7c6bd39ea0b4d172ff39e2105cdbcd702f454209f033de19c8bbaaae"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002532.json",
+      "sha256": "3a9c459140e8887aac6cb4b1356cf163a989048b8d2a87618decb5dfcfaf4aa4"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002558.json",
+      "sha256": "8d097c39c865206b39bccecb44925dc256a5d07e42f63c8b6e14a033e101b498"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002594.json",
+      "sha256": "cc5d42935f8cb9428303280f3087655a3511f601062c8e7ac2464884662ef008"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002600.json",
+      "sha256": "df2fa70fa846fc08219062fe29fadf73a802f8170991637aa9b40cc14dcb6ad6"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002602.json",
+      "sha256": "8e51e7f804d4058a000d94ff34f862c678ad898a522297612b805a52e12ad1de"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002625.json",
+      "sha256": "07c61caf56c6b15493eac04faf2fb2a7a6a55930a6988a700a70861c24c5d1ea"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002648.json",
+      "sha256": "b9ae9396043173bc9c628cb767a518b1d789cff92a43934d1c10a9c1d5dd3c91"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002709.json",
+      "sha256": "1b3ebae440884b8f34e78e6480d87380a98c157cc70447ff52ff982351cf6983"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002714.json",
+      "sha256": "0d1e445edcd488b10379113b15c1cb06af80739623d59df64b59c146764e31ab"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002736.json",
+      "sha256": "adc9959e67c828b346f9e7d0582d250ff52e9d7002691d82c1992077aa1c6963"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002837.json",
+      "sha256": "e555b751e6b640adf06a66f83892840ef5c1ff5d751ac286c09fe39a4309b5a5"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002916.json",
+      "sha256": "1251eaa3c82c86d6d62c059efada81fb18bfe340cb381be4fb8572e85f56fbdf"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002920.json",
+      "sha256": "2b6f32bbfbf0a9d2de8fffb8e116423e9e5445dccd1127044d10ebe900515da7"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.002938.json",
+      "sha256": "67102c3e5e8df92d930872f0f646be56d40575823b8e26dbb5d37780feff9e68"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.003816.json",
+      "sha256": "ca9079e6112cd355a51f10fed41a498f8c5eb5e3c5b70db7423016cd49facd8e"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.300014.json",
+      "sha256": "461b5c42ccd9e03d118843d85e2dbe4c0677afef552f74008fda7f9ed73e4ea3"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.300015.json",
+      "sha256": "1417a5562e4c01edad3f476d2a3fad9396ba5ba4f586de8591240c632119026e"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.300033.json",
+      "sha256": "0e6eb10ff76e386b9cae94d47f316e9693b2cca66c1cbf04de4dd8c8d2b9758c"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.300059.json",
+      "sha256": "91bb0926c948623f4d609c279a8f521757d30c2f1b67756692530f1a61fcf63f"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.300122.json",
+      "sha256": "e0b4a2289b1b354a8a652ff0ab01a459af184884236d0ac13bed000aaf61ba0a"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.300124.json",
+      "sha256": "c262948f0c8780dbbd50d246367bf92b205d0ab14a7cc6e16287419f29fb96e1"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.300251.json",
+      "sha256": "48423905332d901b727830065971ef75dfe087b0733547191f35d26b152a67a3"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.300274.json",
+      "sha256": "683eef05da71f99145a2dd37d8a1d42ace38208f5b40da80876aabe1c267c470"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.300308.json",
+      "sha256": "81428d95a6a47b6f6403d8b309760a8a7082ff7e03b66fd43d5783844a24f7ba"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.300316.json",
+      "sha256": "b6afebb1286c9587db69bb90274db929f218a63e66c82b0a1849f5b048adf03b"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.300394.json",
+      "sha256": "eff1bf3ee3556f2725c6ab584a667eb49a10bf44a0acfc23a4b623c57de22a72"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.300408.json",
+      "sha256": "c88f74602368d2b411fdc720980a9cfdb513e462f5d3c8e69f00bb91d7d69487"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.300413.json",
+      "sha256": "a274f6814d89bc200c5c3c725a228c418c0d48101b2def3f365e2a4421128fb1"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.300418.json",
+      "sha256": "fdb1022f38cf8aa848c1527769dd4a64aa502f93e143f6b2e7b799d10fbff9f4"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.300433.json",
+      "sha256": "b2edbfb89da395bc4770521fd53f4f76e172a1a1a82b5690799c9ee5dfb3a2b0"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.300442.json",
+      "sha256": "c7ad0738d14cc574ec392c39e5bca451255733d6e3ec992c899acc730b6ba1be"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.300450.json",
+      "sha256": "80a5645c1f66ddb321ae7192b9cf01e5db06de3e8f2859a93d09eb988bbfd231"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.300476.json",
+      "sha256": "16b15497da9aaa2398be785288d99a44de260426433e359071f4585f6872ca9b"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.300498.json",
+      "sha256": "a66ef00bb7171333d069f408d02e71ce00f6ef091f578eb7f942fc19105495c7"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.300502.json",
+      "sha256": "53455e208fae38ca9e18cac2aae16ca1c7a7edb1718dacf687369ff9ad52033e"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.300628.json",
+      "sha256": "6ca6467495399fcf25b12e102d628ad51d93726609ee07e37f3e56a62a2b36ff"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.300661.json",
+      "sha256": "63c3062177062a7e404a2976dede622ba1f6c7f1e8c5ef7d701264ef61b2e8f7"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.300750.json",
+      "sha256": "6a4041d409a057f114b96be8e2ba1d5ca877bc7d601a5de47506cf2c9d9d964c"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.300760.json",
+      "sha256": "6c7240a1653427584e3b86ef677ebbd1b98c4c8bcd83575d2dd11c9fc53aefd2"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.300803.json",
+      "sha256": "cfb16282040a4c2fe6b66761c82695858c6d4f69b9b003545f3ef129cd3468ea"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.300832.json",
+      "sha256": "05332269679d6d1470df9066c8aebfa2073b229ca1086079954cd3dc863d3b33"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.300866.json",
+      "sha256": "ef66428085bb85f56f454740d880848284f31ff0bcc2fb55d34f0dfbb674ace2"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.300896.json",
+      "sha256": "395fb4e32c78ece5b5eb608c194ccf5fe098857b90c21e8e3bee09271e013080"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.300999.json",
+      "sha256": "c41be58992e11912a61263f591fdb415e4d47233fcd937efbce312e88fc0d611"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.301165.json",
+      "sha256": "c26d9859c437df8527da7eda70cd1fccf8876a56239fe098e3f711bc56b1bbe5"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.301236.json",
+      "sha256": "004d25c122dca2e8b9e71286494cfe12c632cb8e4d44b3e8cfc4b8d625e208a3"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.301269.json",
+      "sha256": "c80a7d9e1edebc2a1f58ebd7173dffcc33259e9d0ac7a0841f09139e1e7cfd6d"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.301308.json",
+      "sha256": "7dd25d6c825d0fe977af118ec4e8640ba46b96dfe5deeafe5423b6da6a72d2b6"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/ohlcv-turnover/2026-11-02_2026-11-27/sz.302132.json",
+      "sha256": "63e49fd183b5e80d1429793f39b2710cc26402f85eadf81332d9c11caf81f3b4"
+    },
+    {
+      "file": "outputs/sources/akshare/scripts/build_ohlcv_factor_backtest.py",
+      "sha256": "d8a438ac531754572014f2defbb61ed342b6906000f4653b7a8ab16679016699"
+    },
+    {
+      "file": "platform/quant-factor-platform/backtest/ohlcv-strategies.json",
+      "sha256": "100d2fb7279881e322840f3be05070e79384d6ccdc9dd9bdebcc9760fe19bd0d"
+    },
+    {
+      "file": "tools/ohlcv_strategy_factors.py",
+      "sha256": "f42da4377237fc5630b2bb147787c0815c456979247bbf575173bd0a83dd1e90"
+    },
+    {
+      "file": "tools/prepare_ohlcv_pool_backtests.py",
+      "sha256": "7e3ea620acc70d867353037da88dc24ada82a02e9406101a540cb2717ef1e75f"
+    }
+  ],
+  "sourceScriptSha256": "61a1efa0bf4d439018793e8fe038ff9fce21a6caefaf62fbc08c9b246ccdcc3d",
+  "corporateActions": {
+    "version": "1.0.0",
+    "actions": 14,
+    "duplicatesRemoved": 69,
+    "unsupported": [
+      {
+        "code": "601618",
+        "date": "2026-11-27",
+        "reason": "存在来源除权因子事件，但缺少可核对的完整分红送转明细"
+      }
+    ],
+    "taxNotice": "现金红利采用显式固定税率模拟；默认0%为税前口径，不代表自然人差别化红利税已结清，未实现按持有期补税。"
+  },
+  "limitations": [
+    "原日线组合公式的沪深300历史成分回测；数据源为BaoStock，非原AkShare样本业绩。默认每5个交易日等权Top10；收盘信号、次日开盘模拟成交。组合得分保留12位小数，同分按证券代码排序。",
+    "原AkShare研究脚本的六个日线组合公式，使用BaoStock沪深300逐日历史成分、原价、截至当日生效的后复权因子及补采换手率重建。截面仅含当日可交易、非ST、上市满60交易日且特征完整成员；缺失显式排除。未使用future_return标签或全样本市场分层；非原AkShare全样本收益复现。18:30为历史重建可见时点，不代表逐条原始发布时间；日线开盘撮合为模拟。"
+  ]
+}

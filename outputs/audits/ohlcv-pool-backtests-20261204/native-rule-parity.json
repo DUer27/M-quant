@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "period": {
+    "start": "2026-11-02",
+    "end": "2026-11-27"
+  },
+  "rawFeatureValuesChecked": 54000,
+  "strategyScoresChecked": 36000,
+  "selectionCrossSectionsChecked": 120,
+  "actualWorkerSignalsChecked": 24,
+  "datesWithExplicitExclusions": [],
+  "boundary": "同一沪深300合格历史截面的原公式对照，不等同于原AkShare样本业绩，也不消除供应商历史重建时点局限。"
+}

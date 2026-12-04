@@ -1,0 +1,128 @@
+{
+  "runId": "2d6f3995-aa44-4899-85e9-7fc77c67defd",
+  "status": "succeeded",
+  "createdAt": "2026-12-04T07:17:27.445Z",
+  "strategyId": "csi500_low_crowding_reversal_index_enhancement_v0",
+  "config": {
+    "contractVersion": "1.0.0",
+    "market": "CN_A",
+    "frequency": "1d",
+    "strategy": {
+      "id": "csi500_low_crowding_reversal_index_enhancement_v0",
+      "version": "v1",
+      "variant": "pool_original_rules_account_v1"
+    },
+    "period": {
+      "start": "2025-10-09",
+      "end": "2025-12-18",
+      "endPolicy": "explicit"
+    },
+    "universe": {
+      "id": "csi500",
+      "membership": "point_in_time",
+      "includeDelisted": true,
+      "excludeST": true,
+      "minListedTradingDays": 60
+    },
+    "benchmark": {
+      "id": "000905.XSHG",
+      "returnType": "price"
+    },
+    "account": {
+      "initialCash": 1000000,
+      "currency": "CNY",
+      "externalCashFlows": false
+    },
+    "corporateActions": {
+      "taxModel": "fixed_rate_assumption",
+      "cashTaxRate": 0,
+      "fractionalSharePolicy": "block",
+      "unknownActionPolicy": "block"
+    },
+    "portfolio": {
+      "selectionCount": 100,
+      "maxHoldings": 100,
+      "targetExposure": 1,
+      "maxSingleWeight": 0.1,
+      "rebalanceEveryTradingDays": 5
+    },
+    "execution": {
+      "signalTime": "after_close",
+      "fillTime": "next_open",
+      "settlement": "T+1",
+      "priceBasis": "unadjusted",
+      "checkSuspension": true,
+      "checkPriceLimits": true,
+      "checkLiquidity": true,
+      "partialFillPolicy": "keep_unfilled",
+      "endPositionPolicy": "mark_to_market"
+    },
+    "costs": {
+      "model": "explicit",
+      "commissionRate": 0.00025,
+      "minimumCommission": 5,
+      "stampDutyMode": "effective_date",
+      "transferFeeMode": "effective_date",
+      "slippageBps": 5,
+      "legacyCostPolicy": "replace_never_add"
+    },
+    "statistics": {
+      "annualizationDays": 252,
+      "standardDeviationDof": 1,
+      "riskFree": {
+        "mode": "constant_annual",
+        "annualRate": 0,
+        "source": "user_assumption"
+      },
+      "excessMethod": "relative_nav",
+      "dailyWinBasis": "positive_strategy_return",
+      "tradeWinBasis": "closed_position_net_pnl"
+    }
+  },
+  "configHash": "9c8d6550b58ec681482ce83b4fe43db73530f401d38b03117152496e182b1734",
+  "snapshotId": "3440dad8a5233e3964f2260ecf75d3fa939632fab269a401c7225d8d217758ee",
+  "codeHashes": {
+    "core-data.mjs": "a737bb4d79974d7d9df53486b76478d6b38b2ad21f2505c595653519dfc2f716",
+    "core-engine.mjs": "f70e5b3eb1105956b51a67af8391f294134fc02a156b572a89c4665c1bcabb43",
+    "core-worker.mjs": "94235c274fd3715614276be6776665d2f81f1f419245eacdc0b8c6a0206e4331",
+    "core-service.mjs": "74f57c41972c76daf205a8ebdda9791987fe45a2e9942ccae5c0606427fee4b4",
+    "account-engine.mjs": "4db3de63b9396f9b788f0f20bf10511e7947706613dbd89f9540a435c6dfdd5d",
+    "corporate-actions.mjs": "d786451e00c0551c1ef8c917b0d1812abe19c32322f2f3fbb90bc3498c86183f",
+    "metrics.mjs": "2e3f9849bdd90b72e5ae0295ce383285eadbe9824b59bd44a20c4ced3aeed0ff",
+    "contracts.mjs": "8040e56c133d1773126dca96554f28963f71d72bd72f36fce7b423de4632a3ae",
+    "short-data.mjs": "4f46b544d5e8adfa22f6c999e5aff77d893a3acd6ba1df13aa65d6867aaefec4",
+    "adapters/core-volume-price.mjs": "8940be25253f25ec757903ab4617f82ebfec3bf49301a131c034022a577096ad",
+    "adapters/kline-confirmation.mjs": "bfcc3ae95e3f1c30f74ad0b2454185cdc3477bed9f81a8e1202d9b89e4f66b42",
+    "adapters/index.mjs": "c7cca8aed39fb3222c56fc776a88e9a803236fd0a42aa55c7c51bd62338964f7",
+    "kline-factors.mjs": "5735c3e303b785a22aff14eba1f6c5a49ffb8323ee5d07c5a950750aa8099154",
+    "adapters/data-access.mjs": "e856e572bd6b6eb0978c74778f7ce19c470bf1cbc9746f3efe099552a8adad40",
+    "spec.mjs": "cc57e5b21b175fec5dbd4b290443e3cb973adab3c1ac6be495d276a530202fbe",
+    "pool-strategies.mjs": "5b7870c4273d6404b275a82d9a86e6157534ff99b1981baccbd80c114f18f6c5",
+    "pool-adapter.mjs": "c62093f82f89c6d852fa17f8a7d70bd29c40cda675aaddf3c84b6b4dbe863686",
+    "pool-data.mjs": "aa20f1c3ae54f38f53ab3cc13886888b273d7644bbffc3e072fb65d6a1994036",
+    "pool-engine.mjs": "7ecc0b23bb77ac68b8f6a7ec6a7454883d516782125c38adafe0b2f8a3bd0b6b",
+    "pool-worker.mjs": "b2b9cab37055973d42d810188ea9b0de5c485ccdf33d69a6d5fbe7d2b24ddf28",
+    "market-rules.mjs": "9cf512ef148f1ebc07c43fc93d5c700c4490ecfdee46acc1a4ef24bd4274af12"
+  },
+  "progress": {
+    "processed": 51,
+    "total": 51
+  },
+  "startedAt": "2026-12-04T07:17:27.520Z",
+  "checks": {
+    "cashLedger": true,
+    "portfolioValuation": true,
+    "realizedAndOpenPnl": true,
+    "corporateActionLedger": true,
+    "dailyPnlBalance": true,
+    "nonnegativeCash": true,
+    "quantitySettlement": "T+1",
+    "allSignalsBeforeFills": true
+  },
+  "finishedAt": "2026-12-04T07:17:29.877Z",
+  "database": {
+    "status": "saved",
+    "id": "core:2d6f3995-aa44-4899-85e9-7fc77c67defd",
+    "added": true
+  }
+}

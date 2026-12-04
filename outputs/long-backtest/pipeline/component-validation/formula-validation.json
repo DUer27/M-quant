@@ -1,7 +1,7 @@
 {
   "schema": "annual-component-formula-validation.v1",
   "status": "passed",
-  "verifiedAt": "2026-12-03T09:37:20.773893+00:00",
+  "verifiedAt": "2026-12-04T06:34:49.331598+00:00",
   "maximumDifference": 3.1710745140856034e-15,
   "changedValuesAbove1e8": 0,
   "comparedValues": 6300,
@@ -31,7 +31,7 @@
     "numericBoundaryPolicy": "接近比较边界的证券逐日按原归一化顺序重算，禁止由缩放舍入改变K线和均线信号",
     "batchMethod": "因子表达式不变；按日期索引选择截面，输入使用历史生效因子的后复权单位",
     "streamExecutionSha256": "3753866dfb9fb7cdc869f19a0e9d4da014519cbce0685a52d2ab166538ef4c3c",
-    "componentSha256": "e32fcec0feb512a217d5db0b8a709e668ee2e3d0c8982bb1bc42b10eac824cb9",
+    "componentSha256": "2b404a20706a2f48c5e2600d8e05d39e4665619a1428f135787601313286b0b4",
     "dependenciesSha256": {
       "annual_factor_batch.py": "1d5bbcc9db6b5dfe301263b3e71f789d8283915d6956b72f480bca8809fb4d8c",
       "core_backtest_factors.py": "b09d3989f6e12a429794501532e465004dfe75623ee74f9055d268ca45383d3a"

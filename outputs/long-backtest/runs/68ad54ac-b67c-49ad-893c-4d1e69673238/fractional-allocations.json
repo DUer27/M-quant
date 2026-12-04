@@ -1,0 +1,33 @@
+{
+  "summary": {
+    "policy": "floor_with_audit",
+    "count": 1,
+    "discardedFractionalQuantity": 0.4,
+    "estimatedValueDifference": 17.46,
+    "valuationBasis": "各次发生日收盘价；不是最终收益误差上限",
+    "notice": "零碎送转股采用用户明确选择的向下取整回测近似；逐笔披露舍去股数及发生日收盘价估值差，不代表中国结算实际分配结果。估值差仅衡量发生日差异，不是最终收益误差上限。"
+  },
+  "entries": [
+    {
+      "date": "2024-06-07",
+      "actionId": "f55ff6bcf09dd78e066b793cc30bd05b9c351e03c17d05c9e1e49cf36647e09d",
+      "code": "688543",
+      "phase": "fractional_allocation",
+      "message": "688543按明确回测近似将新增103.4股向下取整为103股，舍去0.4股，发生日估值差17.46元",
+      "cashDelta": 0,
+      "incomeDelta": 0,
+      "policy": "floor_with_audit",
+      "isModelAssumption": true,
+      "eligibleQuantity": 517,
+      "bonusRatio": 0.2,
+      "theoreticalBonusQuantity": 103.4,
+      "allocatedBonusQuantity": 103,
+      "discardedFractionalQuantity": 0.4,
+      "valuationDate": "2024-06-07",
+      "valuationPrice": 43.65,
+      "valuationUsedForTrading": false,
+      "estimatedValueDifference": 17.46,
+      "notice": "零碎送转股采用用户明确选择的向下取整回测近似；逐笔披露舍去股数及发生日收盘价估值差，不代表中国结算实际分配结果。估值差仅衡量发生日差异，不是最终收益误差上限。"
+    }
+  ]
+}

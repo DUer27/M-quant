@@ -14,6 +14,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || path.join(os.homed
   const { createShortBacktestService } = await load('backtest/short-service.mjs');
   const { DEFAULT_BACKTEST_CONFIG, METRIC_DEFINITIONS } = await load('backtest/spec.mjs');
   const { makeProductResult } = await load('tests/fixtures/quant-engineer-product-fixture.mjs');
+  const { createGeneratorFixture } = await load('tests/fixtures/quant-engineer-generator-fixture.mjs');
   const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'mquant-product-ui-'));
   const database = createQuantEngineerDb({ platformRoot: temporary }), results = createResultsDatabase({ projectRoot: temporary });
   const catalog = createProjectStrategyCatalog({ projectRoot: temporary, getDefinitions: () => [{ id: 'core_volume_price_trend_v1', name: '原有核心策略' }, ...database.listPoolStrategies()] });
@@ -23,6 +24,8 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || path.join(os.homed
   const publishApi = createQuantEngineerPoolApi({ database, sendJson, readJsonBody });
   const resultsApi = createResultsApi({ database: results, sendJson, readJsonBody, getStrategies: () => catalog.list().strategies });
   let failNextPublish = false;
+  let engineConfigured = false;
+  const generator = createGeneratorFixture();
   const checks = [], errors = [];
   // 只挂载本次验收的真实前端模块；写入仅发生在临时数据库。
   const html = fs.readFileSync(path.join(platform, 'index.html'), 'utf8').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace('</body>', `<script>
@@ -37,7 +40,11 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || path.join(os.homed
       const pathname = new URL(req.url, 'http://localhost').pathname;
       if (failNextPublish && req.method === 'POST' && pathname.endsWith('/publish')) { failNextPublish = false; return sendJson(res, { error: '临时测试故障' }, 503); }
       if (await publishApi(req, res, pathname) || await resultsApi(req, res, pathname)) return;
-      if (pathname === '/quant-engineer-api/status') return sendJson(res, { configured: false });
+      if (pathname === '/quant-engineer-api/status') return sendJson(res, { configured: engineConfigured, reason: engineConfigured ? null : 'missing_api_key', model: 'fixture-model' });
+      if (pathname === '/quant-engineer-api/analyze' && req.method === 'POST') {
+        try { return sendJson(res, await generator.analyze(await readJsonBody(req))); }
+        catch (error) { return sendJson(res, { error: error.message, code: error.code || 'ENGINE_GENERATION_FAILED' }, error.status || 502); }
+      }
       if (pathname === '/quant-engineer-api/overview') return sendJson(res, database.overview());
       if (pathname === '/quant-engineer-api/documents' && req.method === 'GET') return sendJson(res, database.list('documents'));
       if (pathname === '/quant-engineer-api/documents' && req.method === 'POST') return sendJson(res, database.saveDocument(await readJsonBody(req)), 201);
@@ -74,20 +81,84 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || path.join(os.homed
     await page.locator('#db-capital').fill('234567'); await page.locator('#db-start').fill('2016-01-01');
     await nav(page, 'quant-engineer');
     await page.locator('#quant-engineer-fill-example').click(); await page.locator('#quant-engineer-analyze').click();
-    await page.waitForFunction(() => Number(document.querySelector('#quant-engineer-db-strategies').textContent) > 0);
+    await page.locator('#quant-engineer-input-status').filter({ hasText: '尚未配置生成 API 密钥' }).waitFor();
+    assert.equal(database.overview().counts.analyses, 0);
+    assert.equal(generator.requests.length, 0);
+    assert.equal(await page.locator('#quant-engineer-mode-title').innerText(), '尚未接通策略生成');
     assert.equal(await page.locator('#quant-engineer-result-strategy [data-product-publish], #quant-engineer-strategy-library-grid [data-product-publish], [data-quant-create-strategy]').count(), 0);
+    assert.equal(await page.locator('#quant-engineer-add-to-pool').isDisabled(), true);
+    assert.equal(await page.locator('.quant-engineer-results-panel #quant-engineer-add-to-pool').count(), 1);
     assert.equal(database.listStrategyProducts().length, 0); assert.equal(database.listPoolStrategies().length, 0);
-    checks.push('仅生成因子与骨架时没有入池按钮或入池记录');
+    checks.push('未配置生成API时明确阻断，不生成固定样例、不保存分析或策略');
 
-    await page.evaluate(result => { window.QUANT_ENGINEER_API = { analyze: async () => result }; }, makeProductResult('完成装配的新策略'));
+    engineConfigured = true; generator.controls.providerStatus = 503;
     await page.locator('#quant-engineer-analyze').click();
+    await page.locator('#quant-engineer-input-status').filter({ hasText: 'fixture_provider_failure' }).waitFor();
+    assert.equal(database.overview().counts.analyses, 0);
+    assert.equal(await page.locator('#quant-engineer-run-status').innerText(), '生成失败');
+    checks.push('模型请求失败显示真实错误，不回退演示，不误报分析完成或写入样例');
+
+    generator.controls.providerStatus = 200;
+    generator.controls.reply = makeProductResult('仅研究蓝图'); delete generator.controls.reply.strategy_products;
+    await page.locator('#quant-engineer-analyze').click();
+    await page.locator('#quant-engineer-run-status').filter({ hasText: '代码成品未完成' }).waitFor();
+    assert.equal(database.listStrategyProducts().length, 0);
+    assert.equal(database.listPoolStrategies().length, 0);
+    await page.locator('#quant-engineer-pool-status').filter({ hasText: '本次尚未保存完整组合策略' }).waitFor();
+    assert.equal(await page.locator('#quant-engineer-add-to-pool').isDisabled(), true);
+    assert.equal(await page.locator('#quant-engineer-strategy-library-grid button').filter({ hasText: /加入.*池/ }).count(), 0);
+    await page.locator('#quant-engineer-strategy-library-grid [data-quant-open-detail="strategy"]').first().click();
+    await page.locator('#quant-engineer-detail-modal:not([hidden])').waitFor();
+    assert.equal(await page.locator('#quant-engineer-detail-body [data-product-publish]').count(), 0);
+    await page.locator('#quant-engineer-detail-close').click();
+    checks.push('模型只返回因子和骨架时明确提示代码成品未完成，不伪装为可入池策略');
+
+    generator.controls.reply = makeProductResult('完成装配的新策略');
+    await page.locator('#quant-engineer-clear').click();
+    const fileText = '文件识别测试：从经营现金流和价格动量生成两个因子，绑定排序骨架并生成完整组合策略。';
+    await page.locator('#quant-engineer-file').setInputFiles({ name: '组合研究资料.txt', mimeType: 'text/plain', buffer: Buffer.from(fileText) });
+    await page.locator('#quant-engineer-analyze').click();
+    await page.waitForFunction(() => !document.querySelector('#quant-engineer-add-to-pool').disabled);
+    assert.ok(JSON.stringify(generator.requests.at(-1).body).includes(fileText));
+    fs.mkdirSync(output, { recursive: true });
+    await page.locator('#quant-engineer-results-title').scrollIntoViewIfNeeded();
+    await page.screenshot({ path: path.join(output, 'desktop-result-entry.png') });
+    await page.locator('[data-quant-result-tab="products"]').click();
     await page.locator('#quant-engineer-products [data-product-publish]:not([disabled])').waitFor();
     const product = database.listStrategyProducts()[0];
+    assert.equal(await page.locator('#quant-engineer-mode-title').innerText(), '生成 API 已配置');
+    assert.equal(product.definition.implementation.code, generator.controls.reply.strategy_products[0].implementation.code);
+    await page.locator(`[data-product-code="${product.id}"]`).click();
+    await page.locator('.quant-engineer-code code').waitFor();
+    assert.equal(await page.locator('.quant-engineer-code code').textContent(), product.definition.implementation.code);
+    const downloadEvent = page.waitForEvent('download');
+    await page.locator('[data-product-download-code]').click();
+    const download = await downloadEvent;
+    assert.ok(download.suggestedFilename().endsWith('.py'));
+    assert.equal(fs.readFileSync(await download.path(), 'utf8'), product.definition.implementation.code);
+    fs.mkdirSync(output, { recursive: true });
+    await page.screenshot({ path: path.join(output, 'desktop-code-preview.png') });
+    await page.setViewportSize({ width: 390, height: 844 });
+    const codeBounds = await page.locator('.quant-engineer-code').boundingBox();
+    assert.ok(codeBounds.x >= 0 && codeBounds.x + codeBounds.width <= 391, JSON.stringify(codeBounds));
+    await page.screenshot({ path: path.join(output, 'mobile-code-preview.png') });
+    await page.setViewportSize({ width: 1440, height: 1100 });
+    await page.locator('#quant-engineer-detail-close').click();
+    checks.push('模拟模型响应经实际服务端规范化保存代码，页面可查看并下载原始代码');
     assert.equal(database.listPoolStrategies().length, 0);
-    await page.locator(`[data-product-publish="${product.id}"]`).click();
+    await page.locator('#quant-engineer-add-to-pool').click();
     await page.locator('#quant-engineer-products [data-product-open-pool]').waitFor();
     const published = database.listPoolStrategies()[0];
     assert.equal(published.strategyDefinition.assembly.factor_bindings.length, 2);
+    const beforeFailure = database.overview().counts.analyses;
+    generator.controls.providerStatus = 503;
+    await page.locator('#quant-engineer-analyze').click();
+    await page.locator('#quant-engineer-input-status').filter({ hasText: 'fixture_provider_failure' }).waitFor();
+    assert.equal(await page.locator('#quant-engineer-run-status').innerText(), '生成失败');
+    assert.equal(database.overview().counts.analyses, beforeFailure);
+    assert.equal(await page.locator('#quant-engineer-add-to-pool').isDisabled(), true);
+    generator.controls.providerStatus = 200;
+    checks.push('已有历史结果时再次生成失败，仍显示失败且不重复保存旧结果');
     await page.locator('#quant-engineer-products [data-product-open-pool]').click();
     await page.waitForFunction(id => document.querySelector('#db-strategy').value === id, published.id);
     assert.equal(await page.locator('#db-capital').inputValue(), '234567'); assert.equal(await page.locator('#db-start').inputValue(), '2016-01-01');
@@ -96,6 +167,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || path.join(os.homed
     checks.push('工程师组合完成后才出现成品发布入口，确认后同步回测列表及对比池并保留参数');
 
     await page.reload({ waitUntil: 'networkidle' }); await nav(page, 'quant-engineer');
+    await page.locator('[data-quant-result-tab="products"]').click();
     await page.locator(`[data-product-card="${product.id}"] [data-product-open-pool]`).waitFor();
     const repeated = await fetch(`${base}/quant-engineer-api/strategy-products/${product.id}/publish`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ confirmed: true }) });
     assert.equal(repeated.status, 200); assert.equal(database.listPoolStrategies().length, 1);
@@ -122,14 +194,27 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || path.join(os.homed
 
     const multiple = makeProductResult('同骨架组合甲'), another = structuredClone(multiple.strategy_products[0]);
     another.id = 'another'; another.name = '同骨架组合乙'; another.assembly.factor_bindings[0].weight = 0.3; multiple.strategy_products.push(another);
-    const analysis = database.saveAnalysis({ result: multiple }), chosen = analysis.strategyProducts.find(item => item.productKey === 'another'); await refresh();
+    generator.controls.reply = multiple;
+    await page.locator('#quant-engineer-material').fill('新组合识别：从相同因子与骨架生成两份不同权重的完整策略，分别确认入池。');
+    await page.locator('#quant-engineer-analyze').click();
+    await page.locator('#quant-engineer-add-to-pool').filter({ hasText: '选择策略加入回测池' }).waitFor();
+    const chosen = database.listStrategyProducts().find(item => item.productKey === 'another');
+    const countBeforeChoice = database.listPoolStrategies().length;
+    await page.locator('#quant-engineer-add-to-pool').click();
+    assert.equal(database.listPoolStrategies().length, countBeforeChoice);
+    assert.equal(await page.locator('#quant-engineer-result-products').isVisible(), true);
     await page.locator(`[data-product-card="${chosen.id}"] [data-product-publish]`).click();
     await page.locator(`[data-product-card="${chosen.id}"] [data-product-open-pool]`).waitFor();
     assert.equal(database.listPoolStrategies().some(item => item.name === '同骨架组合甲'), false);
     assert.equal(database.listPoolStrategies().some(item => item.name === '同骨架组合乙'), true);
     checks.push('同一骨架可生成不同组合，只发布确认的成品，不发布骨架本身');
+    checks.push('文件正文进入生成接口，生成结果旁入口仅绑定本次完整策略；骨架库与骨架详情没有入池按钮');
 
     await page.setViewportSize({ width: 390, height: 844 });
+    await page.locator('#quant-engineer-add-to-pool').scrollIntoViewIfNeeded();
+    const headerBounds = await page.locator('#quant-engineer-add-to-pool').boundingBox();
+    assert.ok(headerBounds.x >= 0 && headerBounds.x + headerBounds.width <= 391, JSON.stringify(headerBounds));
+    await page.screenshot({ path: path.join(output, 'mobile-result-entry.png') });
     const mobile = seed('手机端组合成品').strategyProducts[0]; await refresh();
     const mobileButton = page.locator(`[data-product-card="${mobile.id}"] [data-product-publish]`); await mobileButton.waitFor(); await mobileButton.scrollIntoViewIfNeeded();
     const bounds = await mobileButton.boundingBox(); assert.ok(bounds.x >= 0 && bounds.x + bounds.width <= 391, JSON.stringify(bounds));

@@ -402,8 +402,8 @@
             <div class="quant-engineer-mode-card">
               <span class="quant-engineer-live-dot"></span>
               <div>
-                <strong id="quant-engineer-mode-title">本地演示模式</strong>
-                <small id="quant-engineer-mode-detail">API 接口预留，接入后可替换分析引擎</small>
+                <strong id="quant-engineer-mode-title">正在检查生成服务</strong>
+                <small id="quant-engineer-mode-detail">按当前服务实例读取 API 状态</small>
               </div>
               <button id="quant-engineer-api-settings" type="button" class="button-lite">接口说明</button>
             </div>
@@ -412,7 +412,7 @@
           <section class="quant-engineer-status-lights" aria-label="量化工程服务状态">
             <article class="quant-engineer-status-light"><span id="quant-engineer-signal-database" class="quant-signal-dot is-connecting"></span><div><strong>数据库</strong><small id="quant-engineer-signal-database-text">连接中</small></div></article>
             <article class="quant-engineer-status-light"><span id="quant-engineer-signal-storage" class="quant-signal-dot is-connecting"></span><div><strong>自动保存</strong><small id="quant-engineer-signal-storage-text">等待资料</small></div></article>
-            <article class="quant-engineer-status-light"><span id="quant-engineer-signal-engine" class="quant-signal-dot is-local"></span><div><strong>分析引擎</strong><small id="quant-engineer-signal-engine-text">本地演示模式</small></div></article>
+            <article class="quant-engineer-status-light"><span id="quant-engineer-signal-engine" class="quant-signal-dot is-connecting"></span><div><strong>分析引擎</strong><small id="quant-engineer-signal-engine-text">检查生成服务</small></div></article>
             <article class="quant-engineer-status-light"><span id="quant-engineer-signal-api" class="quant-signal-dot is-waiting"></span><div><strong>外部 API</strong><small id="quant-engineer-signal-api-text">等待接入</small></div></article>
           </section>
 
@@ -495,7 +495,7 @@
               </div>
               <div class="quant-engineer-contract">
                 <span class="eyebrow">API Contract</span>
-                <p>后续 API 只需接收资料与分析参数，返回 <code>insights</code>、<code>factors</code>、<code>strategy</code>、<code>validation</code> 四个字段即可接入当前界面。</p>
+                <p>生成接口接收资料与分析参数，返回研究要点、因子和骨架；可入池的组合策略还需返回 <code>strategy_products</code>，包含骨架版本、因子权重和 <code>implementation.code</code>。缺少代码时只保存为待补齐蓝图。</p>
               </div>
             </section>
           </section>
@@ -503,20 +503,26 @@
           <section class="panel quant-engineer-results-panel" aria-labelledby="quant-engineer-results-title">
             <div class="panel-head">
               <div><p class="eyebrow">03 · Generated Blueprint</p><h2 id="quant-engineer-results-title">生成结果</h2><p id="quant-engineer-result-summary" class="quant-engineer-result-summary">输入资料后，因子候选和策略草案会显示在这里。</p></div>
-              <div class="quant-engineer-result-actions"><button id="quant-engineer-save" type="button" class="button-lite" disabled>保存草案</button><button id="quant-engineer-export" type="button" class="button-lite" disabled>导出 JSON</button></div>
+              <div class="quant-engineer-result-actions"><button id="quant-engineer-save" type="button" class="button-lite" disabled>保存草案</button><button id="quant-engineer-export" type="button" class="button-lite" disabled>导出 JSON</button><button id="quant-engineer-add-to-pool" type="button" class="button-lite primary" aria-describedby="quant-engineer-pool-status" disabled>加入回测池</button></div>
             </div>
+            <p id="quant-engineer-pool-status" class="quant-engineer-result-summary" role="status">识别文件 → 生成因子与策略骨架 → 整合并保存完整策略 → 加入回测池。</p>
             <div class="quant-engineer-result-tabs" role="tablist" aria-label="生成结果分类">
               <button type="button" class="active" data-quant-result-tab="factors" role="tab" aria-selected="true">因子候选 <span id="quant-engineer-factor-badge">0</span></button>
               <button type="button" data-quant-result-tab="strategy" role="tab" aria-selected="false">策略草案</button>
+              <button type="button" data-quant-result-tab="products" role="tab" aria-selected="false">完整策略 <span id="quant-engineer-product-badge">0</span></button>
               <button type="button" data-quant-result-tab="validation" role="tab" aria-selected="false">验证建议</button>
             </div>
             <div id="quant-engineer-result-factors" class="quant-engineer-result-pane" data-quant-result-pane="factors"><div class="agent-empty-state">尚未生成结果。先输入资料并点击“开始分析”。</div></div>
             <div id="quant-engineer-result-strategy" class="quant-engineer-result-pane" data-quant-result-pane="strategy" hidden><div class="agent-empty-state">策略草案将在分析完成后生成。</div></div>
+            <div id="quant-engineer-result-products" class="quant-engineer-result-pane" data-quant-result-pane="products" hidden>
+              <div class="panel-head"><div><h3>已保存的完整策略</h3><p class="quant-engineer-result-summary">文件识别生成因子与骨架，整合并保存完整策略后，在这里确认加入回测池。</p></div><button type="button" class="button-lite" data-product-refresh>刷新成品</button></div>
+              <div id="quant-engineer-products" aria-live="polite"></div>
+            </div>
             <div id="quant-engineer-result-validation" class="quant-engineer-result-pane" data-quant-result-pane="validation" hidden><div class="agent-empty-state">验证建议将在分析完成后生成。</div></div>
           </section>
 
           <section id="quant-engineer-api-note" class="panel quant-engineer-api-note" hidden>
-            <div><p class="eyebrow">Integration Note</p><h2>预留 API 接口</h2><p>当前已支持 OpenAI 兼容协议；把非官方服务的 Base URL、模型和协议写入本地配置后，界面会自动切换到 API。API 不可用时保留本地兜底，不留空白。</p></div>
+            <div><p class="eyebrow">Integration Note</p><h2>策略生成接口</h2><p>使用当前后端实例配置的 API 地址、模型和密钥。未配置或调用失败时显示实际错误，不生成或保存固定演示策略。完整组合代码保存后，可在成品区检查并确认加入回测策略池。</p></div>
             <code>POST /quant-engineer-api/analyze</code>
           </section>
           <section class="panel quant-engineer-database-panel" aria-labelledby="quant-engineer-database-title">
@@ -528,7 +534,7 @@
               <article><span>资料库</span><strong id="quant-engineer-db-documents">0</strong><small>原始文件和文本资料</small></article>
               <article><span>分析记录</span><strong id="quant-engineer-db-analyses">0</strong><small>每次智能体运行的结果</small></article>
               <article><span>因子库</span><strong id="quant-engineer-db-factors">0</strong><small>候选和待验证因子</small></article>
-              <article><span>策略库</span><strong id="quant-engineer-db-strategies">0</strong><small>策略草案与回测入口</small></article>
+              <article><span>策略库</span><strong id="quant-engineer-db-strategies">0</strong><small>策略骨架与草案素材</small></article>
             </div>
             <div class="quant-engineer-db-grid">
               <section><div class="quant-engineer-db-section-head"><h3>最近资料</h3><span>documents</span></div><div id="quant-engineer-db-document-list" class="quant-engineer-db-list"><span class="agent-empty-state">暂无资料</span></div></section>
@@ -538,7 +544,7 @@
           </section>
           <section class="panel quant-engineer-library-panel" aria-labelledby="quant-engineer-library-title">
             <div class="panel-head">
-              <div><p class="eyebrow">05 · Persistent Libraries</p><h2 id="quant-engineer-library-title">因子库与策略库</h2><p class="quant-engineer-result-summary">这里展示已经保存到数据库的完整因子卡片和策略草案，呈现方式与上方生成结果保持一致。</p></div>
+              <div><p class="eyebrow">05 · Persistent Libraries</p><h2 id="quant-engineer-library-title">因子库与策略库</h2><p class="quant-engineer-result-summary">这里保存因子与策略骨架素材。整合后的完整策略，请在上方“生成结果”中确认加入回测池。</p></div>
               <span class="tag neutral">可点击查看详情</span>
             </div>
             <section class="quant-engineer-library-section" aria-labelledby="quant-engineer-factor-library-title">
@@ -1739,10 +1745,10 @@
         console.error('Return mapping interface failed to load', error);
       });
     </script>
-    <script type="module" src="/assets/data-backtest.js?v=20261203-strategy-pool"></script>
+    <script type="module" src="/assets/data-backtest.js?v=20261204-ohlcv-six"></script>
     <script type="module" src="/assets/annual-backtest.js?v=20261201-symbol-verified"></script>
     <script type="module" src="/assets/backtest-database.js?v=20261201-comparison-bars"></script>
-    <script type="module" src="/assets/quant-engineer.js?v=20261201"></script>
+    <script type="module" src="/assets/quant-engineer.js?v=20261203-real-generation"></script>
     <script>
       document.querySelector('#mquant-logout')?.addEventListener('click', async () => {
         await fetch('/auth/logout', { method: 'POST' });

@@ -21,6 +21,7 @@ const state = {
   autoSaveTimer: null,
   fileReadPromise: Promise.resolve(),
   serverApiConfigured: false,
+  engineError: null,
   activeInput: 'text',
   activeResult: 'factors',
   result: null,
@@ -93,6 +94,7 @@ function setRunning(running) {
   setText('#quant-engineer-run-status', running ? '智能体分析中' : '等待输入');
   $('#quant-engineer-run-status')?.classList.toggle('pending', running);
   $('#quant-engineer-run-status')?.classList.toggle('neutral', !running);
+  window.dispatchEvent(new CustomEvent(running ? 'quant-engineer:analysis-started' : 'quant-engineer:analysis-finished'));
 }
 
 function sourceText() {
@@ -108,7 +110,7 @@ const DB_API = '/quant-engineer-api';
 async function requestDatabase(path, options = {}) {
   const response = await fetch(`${DB_API}${path}`, { headers: { 'Content-Type': 'application/json', ...(options.headers || {}) }, ...options });
   const data = await response.json().catch(() => ({}));
-  if (!response.ok) { const error = new Error(data.error || `数据库请求失败（${response.status}）`); error.status = response.status; throw error; }
+  if (!response.ok) { const error = new Error(data.error || `数据库请求失败（${response.status}）`); error.status = response.status; error.code = data.code; throw error; }
   return data;
 }
 
@@ -212,7 +214,7 @@ function renderFactorLibraryCard(item) {
 }
 
 function renderStrategyLibraryCard(item) {
-  return `<article class="quant-engineer-strategy-card" data-quant-open-detail="strategy" data-detail-id="${escapeHtml(item.id)}" tabindex="0" role="button" aria-label="查看策略${escapeHtml(item.name)}详情"><button type="button" class="quant-engineer-library-delete" data-quant-delete-strategy="${escapeHtml(item.id)}" aria-label="删除策略${escapeHtml(item.name)}" title="删除策略">×</button><div class="quant-engineer-card-head"><span class="tag neutral">策略草案</span><span class="quant-engineer-draft-state">${escapeHtml(item.executable_status === 'ready' ? '可执行' : '待补齐')}</span></div><h3>${escapeHtml(item.name)}</h3><dl><div><dt>股票范围</dt><dd>${escapeHtml(item.universe || '待确定股票范围')}</dd></div><div><dt>排序逻辑</dt><dd><code>${escapeHtml(item.ranking || '待补充排序逻辑')}</code></dd></div><div><dt>调仓规则</dt><dd>${escapeHtml(item.rebalance || '日频')}</dd></div><div><dt>风险约束</dt><dd>${escapeHtml(item.risk_constraints || '暂不约束')}</dd></div></dl><div class="quant-engineer-strategy-actions"></div></article>`;
+  return `<article class="quant-engineer-strategy-card" data-quant-open-detail="strategy" data-detail-id="${escapeHtml(item.id)}" tabindex="0" role="button" aria-label="查看策略${escapeHtml(item.name)}详情"><button type="button" class="quant-engineer-library-delete" data-quant-delete-strategy="${escapeHtml(item.id)}" aria-label="删除策略${escapeHtml(item.name)}" title="删除策略">×</button><div class="quant-engineer-card-head"><span class="tag neutral">策略骨架</span><span class="quant-engineer-draft-state">${escapeHtml(item.executable_status === 'ready' ? '可执行' : '待补齐')}</span></div><h3>${escapeHtml(item.name)}</h3><dl><div><dt>股票范围</dt><dd>${escapeHtml(item.universe || '待确定股票范围')}</dd></div><div><dt>排序逻辑</dt><dd><code>${escapeHtml(item.ranking || '待补充排序逻辑')}</code></dd></div><div><dt>调仓规则</dt><dd>${escapeHtml(item.rebalance || '日频')}</dd></div><div><dt>风险约束</dt><dd>${escapeHtml(item.risk_constraints || '暂不约束')}</dd></div></dl></article>`;
 }
 
 function renderPersistentLibraries(factors, strategies) {
@@ -252,16 +254,31 @@ function renderDatabaseOverview(overview) {
 }
 
 async function loadEngineStatus() {
+  if (typeof window.QUANT_ENGINEER_API?.analyze === 'function') {
+    state.engineError = null;
+    setText('#quant-engineer-mode-title', '外部策略生成接口');
+    setText('#quant-engineer-mode-detail', '已接入浏览器生成接口；生成失败会保留实际错误。');
+    setSignal('api', 'good', '外部生成接口已接入');
+    setSignal('engine', 'good', '外部 API 模式');
+    return true;
+  }
   try {
     const status = await requestDatabase('/status');
     state.serverApiConfigured = Boolean(status.configured);
-    const waitingText = status.reason === 'missing_base_url' ? '等待 API 地址' : '等待接入';
-    setSignal('api', state.serverApiConfigured ? 'good' : 'waiting', state.serverApiConfigured ? `${status.provider || '外部'} API 已配置` : `${waitingText} · ${status.model || '6.1-sol'}`);
-    setSignal('engine', state.serverApiConfigured ? 'good' : 'local', state.serverApiConfigured ? `API 模式 · ${status.model || '已配置'}` : `本地演示 · 目标 ${status.model || '6.1-sol'}`);
+    state.engineError = state.serverApiConfigured ? null : status.reason === 'missing_base_url' ? '当前服务缺少生成 API 地址，无法生成真实策略。' : '当前服务尚未配置生成 API 密钥，无法生成真实策略。';
+    setText('#quant-engineer-mode-title', state.serverApiConfigured ? '生成 API 已配置' : '尚未接通策略生成');
+    setText('#quant-engineer-mode-detail', state.serverApiConfigured ? `当前服务模型：${status.model || '已配置'}；实际连接结果以生成请求为准。` : state.engineError);
+    setSignal('api', state.serverApiConfigured ? 'good' : 'waiting', state.serverApiConfigured ? `${status.provider || '外部'} API 已配置` : '等待生成 API 配置');
+    setSignal('engine', state.serverApiConfigured ? 'good' : 'waiting', state.serverApiConfigured ? `API 模式 · ${status.model || '已配置'}` : '无法生成真实策略');
+    return state.serverApiConfigured;
   } catch (error) {
     state.serverApiConfigured = false;
+    state.engineError = `API 状态读取失败：${error.message}`;
     setSignal('api', 'error', 'API 状态未知');
-    setText('#quant-engineer-mode-detail', `API 状态读取失败：${error.message}`);
+    setSignal('engine', 'error', '生成服务状态未确认');
+    setText('#quant-engineer-mode-title', '生成服务状态未确认');
+    setText('#quant-engineer-mode-detail', state.engineError);
+    return false;
   }
 }
 
@@ -276,42 +293,6 @@ async function loadDatabaseOverview() {
     $('#quant-engineer-database-status')?.classList.add('watch');
     setText('#quant-engineer-database-detail', `数据库暂不可用：${error.message}`);
   }
-}
-
-function buildDemoResult(text) {
-  const length = text.length;
-  const words = text.split(/\s+/).filter(Boolean).length;
-  const hasFinancial = /收入|营收|毛利|现金流|应收|库存|利润|财报|盈利/.test(text);
-  const goal = $('#quant-engineer-goal')?.value || 'factor_then_strategy';
-  const horizon = $('#quant-engineer-horizon')?.value || '月频';
-  const market = QUANT_ENGINEER_MARKET;
-  const factors = [
-    { name: '盈利质量改善', formula: '经营现金流 / 净利润 + 毛利率变化', direction: '正向', source: hasFinancial ? '经营现金流、净利润、毛利率' : '盈利与现金流相关描述', confidence: '0.86' },
-    { name: '库存周转改善', formula: '−Δ(渠道库存周转天数)', direction: '正向', source: '库存、促销与需求线索', confidence: '0.78' },
-    { name: '回款压力', formula: 'Δ应收账款增速 − Δ收入增速', direction: '负向', source: '应收账款与收入增速', confidence: '0.81' },
-  ].map((factor, index) => ({ ...factor, id: `QE_${String(index + 1).padStart(2, '0')}` }));
-  return {
-    meta: { chars: length, words, sourceCount: Math.max(1, state.materials.length || 1), market, universe: QUANT_ENGINEER_UNIVERSE, goal, horizon },
-    insights: [
-      '文本包含可量化的基本面变量，适合转成低频截面因子。',
-      '研究逻辑同时关注盈利质量和经营风险，建议保留方向相反的风险因子。',
-      `建议先以${horizon}频率验证，避免把叙事判断直接当成交易信号。`,
-    ],
-    factors,
-    strategy: {
-      name: '盈利质量 × 库存改善策略草案',
-      universe: `${market} · ${QUANT_ENGINEER_UNIVERSE}`,
-      ranking: '综合得分 = 盈利质量改善 + 库存周转改善 − 回款压力',
-      rebalance: `${horizon}调仓，保留综合得分前 20%`,
-      risk: '单票权重上限 5%，行业权重偏离控制在基准 ±10%，重大风险事件触发剔除。',
-    },
-    validation: [
-      '补齐财报发布日期、可得时点和停牌/涨跌停处理，避免未来函数。',
-      '至少做 3 年滚动样本，并按行业和市值分层检查因子稳定性。',
-      '分别比较单因子 RankIC、分组收益和组合换手，再决定是否进入策略回测。',
-      '验证应收账款与库存字段的口径、频率和数据源一致性。',
-    ],
-  };
 }
 
 function renderResult(result) {
@@ -331,7 +312,7 @@ function renderResult(result) {
   $('#quant-engineer-export').disabled = false;
 
   $('#quant-engineer-result-factors').innerHTML = `<div class="quant-engineer-insight-strip"><strong>识别要点</strong>${insights.map((item) => `<span>${escapeHtml(item)}</span>`).join('')}</div><div class="quant-engineer-factor-grid">${factors.map((factor) => `<article class="quant-engineer-factor-card ${factor.duplicate ? 'is-duplicate' : ''}"><div class="quant-engineer-card-head"><span class="quant-engineer-factor-id">${escapeHtml(factor.id)}</span><span class="tag ${factor.duplicate ? 'duplicate' : factor.executable_status === 'ready' ? 'good' : 'pending'}">${escapeHtml(factor.duplicate ? '重复因子' : factor.executable_status === 'ready' ? '可执行' : '待补齐')}</span></div><h3>${escapeHtml(factor.name)}</h3><p><strong>计算表达：</strong>${escapeHtml(factor.formula)}</p><p><strong>方向：</strong>${escapeHtml(factor.direction)}　<strong>来源：</strong>${escapeHtml(factor.source)}</p><div class="quant-engineer-card-footer"><span>${escapeHtml(factor.executable_status === 'ready' ? '已具备执行定义，仍需回测验证' : '缺少执行字段')}</span><button type="button" data-quant-copy-factor="${escapeHtml(factor.id)}">复制因子定义</button></div></article>`).join('')}</div>`;
-  $('#quant-engineer-result-strategy').innerHTML = `<div class="quant-engineer-strategy-library-grid quant-engineer-result-strategy-grid">${strategies.map((item) => `<article class="quant-engineer-strategy-card"><div class="quant-engineer-card-head"><span class="tag ${item.executable_status === 'ready' ? 'good' : 'neutral'}">${escapeHtml(item.executable_status === 'ready' ? '可执行草案' : '待补齐执行定义')}</span><span class="quant-engineer-draft-state">${escapeHtml(item.id || 'strategy')}</span></div><h3>${escapeHtml(item.name)}</h3><dl><div><dt>股票范围</dt><dd>${escapeHtml(item.universe || '')}</dd></div><div><dt>排序逻辑</dt><dd><code>${escapeHtml(item.ranking || '')}</code></dd></div><div><dt>调仓规则</dt><dd>${escapeHtml(item.rebalance || '')}</dd></div><div><dt>风险约束</dt><dd>${escapeHtml(item.risk || '')}</dd></div></dl><div class="quant-engineer-strategy-actions"><span>策略骨架用于装配；组合后的新策略请在下方成品区确认入池。</span><span>${escapeHtml(item.executable_status === 'ready' ? '可进入回测预检' : '需补齐执行字段')}</span></div></article>`).join('')}</div>`;
+  $('#quant-engineer-result-strategy').innerHTML = `<div class="quant-engineer-strategy-library-grid quant-engineer-result-strategy-grid">${strategies.map((item) => `<article class="quant-engineer-strategy-card"><div class="quant-engineer-card-head"><span class="tag ${item.executable_status === 'ready' ? 'good' : 'neutral'}">${escapeHtml(item.executable_status === 'ready' ? '可执行草案' : '待补齐执行定义')}</span><span class="quant-engineer-draft-state">${escapeHtml(item.id || 'strategy')}</span></div><h3>${escapeHtml(item.name)}</h3><dl><div><dt>股票范围</dt><dd>${escapeHtml(item.universe || '')}</dd></div><div><dt>排序逻辑</dt><dd><code>${escapeHtml(item.ranking || '')}</code></dd></div><div><dt>调仓规则</dt><dd>${escapeHtml(item.rebalance || '')}</dd></div><div><dt>风险约束</dt><dd>${escapeHtml(item.risk || '')}</dd></div></dl><div class="quant-engineer-strategy-actions"><span>策略骨架用于装配；组合后的新策略请在“完整策略”中查看，或通过生成结果旁的入口加入回测池。</span><span>${escapeHtml(item.executable_status === 'ready' ? '可进入回测预检' : '需补齐执行字段')}</span></div></article>`).join('')}</div>`;
   $('#quant-engineer-result-validation').innerHTML = `<div class="quant-engineer-validation-list">${validation.map((item, index) => `<article><span>${index + 1}</span><div><strong>${index < 2 ? '数据与口径' : '验证路径'}</strong><p>${escapeHtml(item)}</p></div></article>`).join('')}</div>`;
   setStepState('parse', 'done'); setStepState('factor', 'done'); setStepState('strategy', 'done'); setStepState('validate', 'done');
 }
@@ -341,10 +322,11 @@ async function persistResult(result, payload, text) {
   const saved = await persistAnalysis(result, payload, documentIds);
   window.dispatchEvent(new CustomEvent('quant-engineer:analysis-saved', { detail: { analysisId: saved.id } }));
   await loadDatabaseOverview();
-  return documentIds;
+  return { documentIds, analysis: saved };
 }
 
 async function analyze() {
+  if (state.analyzing) return;
   await state.fileReadPromise;
   if (state.materials.length && !state.materials.some((item) => item.text)) await persistMaterials('');
   const text = sourceText();
@@ -353,70 +335,58 @@ async function analyze() {
     $('#quant-engineer-material')?.focus();
     return;
   }
+  if (!($('#quant-engineer-material')?.value.trim() || state.historyDocument?.contentText?.trim() || state.materials.some(item => item.text?.trim()))) {
+    setText('#quant-engineer-input-status', '资料正文尚未成功解析，无法仅凭文件名生成策略。请先查看原文或补充可读取的文本。');
+    return;
+  }
   const payload = {
     material: text,
     files: state.materials.map(({ name, type, size }) => ({ name, type, size })),
     options: { goal: $('#quant-engineer-goal')?.value, market: QUANT_ENGINEER_MARKET, universe: QUANT_ENGINEER_UNIVERSE, horizon: $('#quant-engineer-horizon')?.value, risk: 'unconstrained' },
     constraints: QUANT_ENGINEER_CONSTRAINTS,
   };
+  if (state.analyzing) return;
   setRunning(true);
-  const usingExternalApi = Boolean(window.QUANT_ENGINEER_API && typeof window.QUANT_ENGINEER_API.analyze === 'function');
-  const usingServerApi = !usingExternalApi && state.serverApiConfigured;
-  setSignal('engine', usingExternalApi || usingServerApi ? 'good' : 'local', usingExternalApi || usingServerApi ? '外部 API 分析中' : '本地演示分析中');
+  let finalStatus = '生成失败', finalTone = 'watch';
   ['parse', 'factor', 'strategy', 'validate'].forEach((step) => setStepState(step, 'ready'));
   try {
+    if (!(await loadEngineStatus())) throw new Error(state.engineError || '当前服务尚未接通真实生成 API');
+    const usingExternalApi = typeof window.QUANT_ENGINEER_API?.analyze === 'function';
+    setSignal('engine', 'good', '正在调用真实生成接口');
     let result;
     if (usingExternalApi) {
       result = await window.QUANT_ENGINEER_API.analyze(payload);
-    } else if (usingServerApi) {
-      result = await requestDatabase('/analyze', { method: 'POST', body: JSON.stringify(payload) });
     } else {
-      await new Promise((resolve) => setTimeout(resolve, 420));
-      result = buildDemoResult(text);
+      result = await requestDatabase('/analyze', { method: 'POST', body: JSON.stringify(payload) });
     }
     renderResult(result);
-    setSignal('engine', usingExternalApi || usingServerApi ? 'good' : 'local', usingExternalApi || usingServerApi ? 'API 分析完成' : '本地演示完成');
+    setSignal('engine', 'good', '生成接口已返回');
     try {
-      const documentIds = await persistResult(result, payload, text);
+      const { documentIds, analysis } = await persistResult(result, payload, text);
+      const completed = analysis.strategyProducts?.length || 0;
+      finalStatus = completed ? `已保存 ${completed} 个组合成品` : '研究结果已保存，代码成品未完成';
+      finalTone = completed ? 'good' : 'pending';
       setSignal('storage', 'good', `已保存 ${documentIds.length} 份资料`);
-      setText('#quant-engineer-input-status', `分析结果已保存到数据库，关联 ${documentIds.length} 份资料。`);
+      setText('#quant-engineer-input-status', completed ? `已保存 ${completed} 个含代码的组合成品，可在“生成结果”旁加入回测池，或在“完整策略”中检查代码；尚未执行交易回测。` : `已保存研究蓝图，尚未产出可入池的组合代码成品。${analysis.productIssues?.[0]?.message || '需要生成器补齐 strategy_products、因子权重、骨架版本和实现代码。'}`);
     } catch (storageError) {
+      finalStatus = '生成已返回，保存失败';
       setSignal('storage', 'error', '保存失败');
-      setText('#quant-engineer-input-status', `分析完成，但数据库保存失败：${storageError.message}`);
+      setText('#quant-engineer-input-status', `生成接口已返回，但数据库保存失败：${storageError.message}`);
     }
   } catch (error) {
-    if (error.status === 409) {
+    if (error.code === 'DUPLICATE_ANALYSIS' || error.status === 409 && /完全相同|重复/.test(error.message)) {
+      finalStatus = '重复分析已阻止';
       setSignal('engine', 'error', '重复结果未保存');
-      setText('#quant-engineer-run-status', '重复分析已阻止');
       setText('#quant-engineer-input-status', '本次结果与历史分析完全相同，未重复写入数据库。请调整分析目标或重新选择资料范围。');
-      $('#quant-engineer-run-status')?.classList.add('watch');
-    } else if (usingExternalApi || usingServerApi) {
-      const fallback = buildDemoResult(text);
-      renderResult(fallback);
-      setSignal('engine', 'local', '本地兜底模式');
-      setSignal('api', 'error', 'API 不可用，已兜底');
-      try {
-        const documentIds = await persistResult(fallback, payload, text);
-        setSignal('storage', 'good', `已保存 ${documentIds.length} 份资料`);
-        setText('#quant-engineer-input-status', `API 调用失败，已使用本地兜底结果；资料和结果已保存。原因：${error.message}`);
-      } catch (storageError) {
-        setSignal('storage', 'error', '保存失败');
-        setText('#quant-engineer-input-status', `API 调用失败且数据库保存失败：${storageError.message}`);
-      }
     } else {
-      setSignal('engine', 'error', '分析失败');
-      setText('#quant-engineer-run-status', '分析失败');
-      setText('#quant-engineer-input-status', `接口暂不可用：${error.message}`);
-      $('#quant-engineer-run-status')?.classList.add('watch');
+      setSignal('engine', 'error', '策略生成失败');
+      setText('#quant-engineer-input-status', `本次未生成或保存策略：${error.message}`);
     }
   } finally {
-    state.analyzing = false;
     setRunning(false);
-    if (state.result) {
-      setText('#quant-engineer-run-status', '分析完成');
-      $('#quant-engineer-run-status')?.classList.remove('neutral', 'pending');
-      $('#quant-engineer-run-status')?.classList.add('good');
-    }
+    setText('#quant-engineer-run-status', finalStatus);
+    $('#quant-engineer-run-status')?.classList.remove('neutral', 'pending', 'good', 'watch');
+    $('#quant-engineer-run-status')?.classList.add(finalTone);
   }
 }
 
@@ -453,6 +423,7 @@ function clearAll() {
   setText('#quant-engineer-result-summary', '输入资料后，因子候选和策略草案会显示在这里。');
   ['parse', 'factor', 'strategy', 'validate'].forEach((step, index) => setStepState(step, index === 0 ? 'ready' : ''));
   setText('#quant-engineer-input-status', '资料会自动保存到量化工程数据库，不会自动修改策略或下单。');
+  window.dispatchEvent(new CustomEvent('quant-engineer:analysis-cleared'));
 }
 
 function exportResult() {
@@ -561,7 +532,7 @@ function mount() {
     setSignal('engine', 'good', '外部 API 模式');
   } else {
     setSignal('api', 'connecting', '读取 API 状态');
-    setSignal('engine', 'local', '本地演示模式');
+    setSignal('engine', 'connecting', '检查生成服务');
   }
   setSignal('storage', 'waiting', '等待资料');
   updateCharCount();

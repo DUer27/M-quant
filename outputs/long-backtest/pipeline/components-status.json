@@ -1,6 +1,6 @@
 {
   "schema": "annual-components-status.v1",
-  "updatedAt": "2026-12-03T09:37:20.837750+00:00",
+  "updatedAt": "2026-12-04T07:29:41.538170+00:00",
   "requestedRange": {
     "start": "2023-01-01",
     "end": "2025-12-31"
@@ -16,7 +16,7 @@
     "benchmark": {
       "schema": "annual-benchmark-verification.v1",
       "status": "passed",
-      "verifiedAt": "2026-12-03T09:37:08.161975+00:00",
+      "verifiedAt": "2026-12-04T06:34:32.465924+00:00",
       "benchmarkId": "000300.XSHG",
       "symbol": "sh000300",
       "returnType": "price",
@@ -78,7 +78,7 @@
     "formulaValidation": {
       "schema": "annual-component-formula-validation.v1",
       "status": "passed",
-      "verifiedAt": "2026-12-03T09:37:20.773893+00:00",
+      "verifiedAt": "2026-12-04T06:34:49.331598+00:00",
       "maximumDifference": 3.1710745140856034e-15,
       "changedValuesAbove1e8": 0,
       "comparedValues": 6300,
@@ -108,7 +108,7 @@
         "numericBoundaryPolicy": "接近比较边界的证券逐日按原归一化顺序重算，禁止由缩放舍入改变K线和均线信号",
         "batchMethod": "因子表达式不变；按日期索引选择截面，输入使用历史生效因子的后复权单位",
         "streamExecutionSha256": "3753866dfb9fb7cdc869f19a0e9d4da014519cbce0685a52d2ab166538ef4c3c",
-        "componentSha256": "e32fcec0feb512a217d5db0b8a709e668ee2e3d0c8982bb1bc42b10eac824cb9",
+        "componentSha256": "2b404a20706a2f48c5e2600d8e05d39e4665619a1428f135787601313286b0b4",
         "dependenciesSha256": {
           "annual_factor_batch.py": "1d5bbcc9db6b5dfe301263b3e71f789d8283915d6956b72f480bca8809fb4d8c",
           "core_backtest_factors.py": "b09d3989f6e12a429794501532e465004dfe75623ee74f9055d268ca45383d3a"
@@ -117,54 +117,780 @@
       "scope": "真实核心样本的原公式等价性验证；不是全A2023—2025重算结果"
     },
     "factors": {
-      "status": "blocked",
-      "error": "尚无通过第二阶段的标准输入：meta.json,calendar.jsonl,securities.jsonl,bars.jsonl,memberships.jsonl,actions.jsonl"
+      "schema": "annual-factor-run.v1",
+      "status": "passed",
+      "verifiedAt": "2026-12-04T07:13:38.274494+00:00",
+      "period": {
+        "start": "2023-01-01",
+        "end": "2025-12-31"
+      },
+      "securities": 5596,
+      "sessions": 727,
+      "firstDate": "2023-01-03",
+      "lastDate": "2025-12-31",
+      "rows": 3693557,
+      "minMembers": 5067,
+      "maxMembers": 5470,
+      "formula": {
+        "formulaSha256": "54ca6046567a40ad03179f030fb4fcfea17c1fada565af89917eb886d473f4b4",
+        "sourceScriptSha256": "28f2d146dde4d36d45633dbb04ab0524856a6619b512b7c75e48a434497e51dc",
+        "source": "server.mjs:buildJoinQuantStrategyHistoricalScript",
+        "factorWeights": {
+          "volume_price_confirmation": 0.35,
+          "trend_alignment": 0.3,
+          "technical_composite": 0.15,
+          "kline_event_score": 0.1,
+          "crowding_risk": -0.2,
+          "volume_price_divergence_risk": -0.15,
+          "trend_extension_risk": -0.1
+        },
+        "transform": "仅抽取因子计算，删除未来收益研究列；门槛与权重由现有核心策略适配器执行",
+        "batchExecutionSha256": "394d1ec9a5e1f9fe1b49e979ca8ce86a3520e9a461580c81fe493be2cbde1414",
+        "numericBoundaryPolicy": "接近比较边界的证券逐日按原归一化顺序重算，禁止由缩放舍入改变K线和均线信号",
+        "batchMethod": "因子表达式不变；按日期索引选择截面，输入使用历史生效因子的后复权单位",
+        "streamExecutionSha256": "3753866dfb9fb7cdc869f19a0e9d4da014519cbce0685a52d2ab166538ef4c3c",
+        "componentSha256": "2b404a20706a2f48c5e2600d8e05d39e4665619a1428f135787601313286b0b4",
+        "dependenciesSha256": {
+          "annual_factor_batch.py": "1d5bbcc9db6b5dfe301263b3e71f789d8283915d6956b72f480bca8809fb4d8c",
+          "core_backtest_factors.py": "b09d3989f6e12a429794501532e465004dfe75623ee74f9055d268ca45383d3a"
+        }
+      },
+      "sourceFileSha256": "8425fde7b7ed6389d957465e6a8a24d2ca841e37333be41304a9f296d8e3e0e1",
+      "inputSha256": {
+        "meta.json": "ab3686f3f6802257a18623902ee3205653162c6d9c8204073434552f0dd8f572",
+        "calendar.jsonl": "a72397331517627051d41f5aa68bc682fc5cb1aff90ded4f1a0522ae75d694e2",
+        "securities.jsonl": "ee5e473544ac1df1b9c9720335d93dcb6767affb9a87b4fe3177324546013d96",
+        "bars.jsonl": "6a8823d8767a7d7be06ca9d3e954eade1709abb0a9308727cbd9f6a771aba1d3",
+        "memberships.jsonl": "a5c3e936a09297a0713d5f506bf005835fca616c4f39507d6afb4ea1e0b9261c",
+        "actions.jsonl": "9750de1fc05311bfc78a5e5bf9497ecc5e65f985a1f1301f0bc9da5e90e1bf94"
+      },
+      "factorsSha256": "c7129ea5ec2a8348c8b02ebf3c7ec3f8693f47d35b889b5346fc8a8caf62c87d",
+      "canRunBacktest": false,
+      "originalUndefinedRows": 335,
+      "originalUndefinedCases": [
+        {
+          "date": "2023-03-07",
+          "code": "002013",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-02-08",
+          "windowEnd": "2023-03-07",
+          "sessions": 20
+        },
+        {
+          "date": "2023-03-08",
+          "code": "002013",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-02-09",
+          "windowEnd": "2023-03-08",
+          "sessions": 20
+        },
+        {
+          "date": "2023-03-09",
+          "code": "002013",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-02-10",
+          "windowEnd": "2023-03-09",
+          "sessions": 20
+        },
+        {
+          "date": "2023-03-10",
+          "code": "002013",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-02-13",
+          "windowEnd": "2023-03-10",
+          "sessions": 20
+        },
+        {
+          "date": "2023-03-13",
+          "code": "002013",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-02-14",
+          "windowEnd": "2023-03-13",
+          "sessions": 20
+        },
+        {
+          "date": "2023-03-14",
+          "code": "002013",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-02-15",
+          "windowEnd": "2023-03-14",
+          "sessions": 20
+        },
+        {
+          "date": "2023-03-15",
+          "code": "002013",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-02-16",
+          "windowEnd": "2023-03-15",
+          "sessions": 20
+        },
+        {
+          "date": "2023-03-16",
+          "code": "002013",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-02-17",
+          "windowEnd": "2023-03-16",
+          "sessions": 20
+        },
+        {
+          "date": "2023-05-31",
+          "code": "002564",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-04",
+          "windowEnd": "2023-05-31",
+          "sessions": 20
+        },
+        {
+          "date": "2023-05-31",
+          "code": "600530",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-04",
+          "windowEnd": "2023-05-31",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-01",
+          "code": "002564",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-05",
+          "windowEnd": "2023-06-01",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-01",
+          "code": "600530",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-05",
+          "windowEnd": "2023-06-01",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-02",
+          "code": "002564",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-08",
+          "windowEnd": "2023-06-02",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-02",
+          "code": "600530",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-08",
+          "windowEnd": "2023-06-02",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-05",
+          "code": "002564",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-09",
+          "windowEnd": "2023-06-05",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-05",
+          "code": "600530",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-09",
+          "windowEnd": "2023-06-05",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-06",
+          "code": "002564",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-10",
+          "windowEnd": "2023-06-06",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-06",
+          "code": "600530",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-10",
+          "windowEnd": "2023-06-06",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-07",
+          "code": "002564",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-11",
+          "windowEnd": "2023-06-07",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-07",
+          "code": "600530",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-11",
+          "windowEnd": "2023-06-07",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-08",
+          "code": "002564",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-12",
+          "windowEnd": "2023-06-08",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-08",
+          "code": "600530",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-12",
+          "windowEnd": "2023-06-08",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-09",
+          "code": "002564",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-15",
+          "windowEnd": "2023-06-09",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-09",
+          "code": "600530",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-15",
+          "windowEnd": "2023-06-09",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-12",
+          "code": "002564",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-16",
+          "windowEnd": "2023-06-12",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-12",
+          "code": "600530",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-16",
+          "windowEnd": "2023-06-12",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-13",
+          "code": "002564",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-17",
+          "windowEnd": "2023-06-13",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-13",
+          "code": "600530",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-17",
+          "windowEnd": "2023-06-13",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-14",
+          "code": "002564",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-18",
+          "windowEnd": "2023-06-14",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-14",
+          "code": "600530",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-18",
+          "windowEnd": "2023-06-14",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-15",
+          "code": "002564",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-19",
+          "windowEnd": "2023-06-15",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-15",
+          "code": "600530",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-19",
+          "windowEnd": "2023-06-15",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-16",
+          "code": "002564",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-22",
+          "windowEnd": "2023-06-16",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-16",
+          "code": "600530",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-22",
+          "windowEnd": "2023-06-16",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-19",
+          "code": "002564",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-23",
+          "windowEnd": "2023-06-19",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-19",
+          "code": "600530",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-23",
+          "windowEnd": "2023-06-19",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-20",
+          "code": "002564",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-24",
+          "windowEnd": "2023-06-20",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-20",
+          "code": "600530",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-24",
+          "windowEnd": "2023-06-20",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-21",
+          "code": "002564",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-25",
+          "windowEnd": "2023-06-21",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-21",
+          "code": "600530",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-25",
+          "windowEnd": "2023-06-21",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-26",
+          "code": "002564",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-26",
+          "windowEnd": "2023-06-26",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-26",
+          "code": "600530",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-26",
+          "windowEnd": "2023-06-26",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-27",
+          "code": "002564",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-29",
+          "windowEnd": "2023-06-27",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-27",
+          "code": "600530",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-29",
+          "windowEnd": "2023-06-27",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-28",
+          "code": "002564",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-30",
+          "windowEnd": "2023-06-28",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-28",
+          "code": "600530",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-30",
+          "windowEnd": "2023-06-28",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-29",
+          "code": "002564",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-31",
+          "windowEnd": "2023-06-29",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-29",
+          "code": "600530",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-05-31",
+          "windowEnd": "2023-06-29",
+          "sessions": 20
+        },
+        {
+          "date": "2023-06-30",
+          "code": "600530",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-06-01",
+          "windowEnd": "2023-06-30",
+          "sessions": 20
+        },
+        {
+          "date": "2023-07-03",
+          "code": "600530",
+          "reason": "zero_volume_20_sessions",
+          "undefinedFactors": [
+            "volume_price_confirmation",
+            "technical_composite",
+            "crowding_risk"
+          ],
+          "windowStart": "2023-06-02",
+          "windowEnd": "2023-07-03",
+          "sessions": 20
+        }
+      ],
+      "undefinedFactorPolicy": "仅连续20日零成交停牌导致的原公式NaN保留为null，按原始准入门槛拒绝入选；不补零、不缩池"
     },
     "snapshot": {
-      "status": "blocked",
-      "error": "本次全A实际因子重算未通过，快照保持阻断"
+      "snapshotId": "5965519cec9743fd1c922fc96671ad830fb3f881d9b56d1e9c9b9b7823390f09",
+      "sha256": "5965519cec9743fd1c922fc96671ad830fb3f881d9b56d1e9c9b9b7823390f09",
+      "file": "data.sqlite",
+      "counts": {
+        "calendar": 977,
+        "securities": 5596,
+        "bars": 5081502,
+        "memberships": 3880107,
+        "factors": 3693557,
+        "actions": 67941,
+        "benchmark": 728
+      },
+      "period": null,
+      "universe": {
+        "id": "all_a",
+        "membership": "point_in_time",
+        "includeDelisted": true
+      },
+      "inputSha256": {
+        "meta.json": "5747c35423c9fc1c58af10da01ef16a5074284cb14eced4d92d0df022ea6f7b1",
+        "calendar.jsonl": "a72397331517627051d41f5aa68bc682fc5cb1aff90ded4f1a0522ae75d694e2",
+        "securities.jsonl": "ee5e473544ac1df1b9c9720335d93dcb6767affb9a87b4fe3177324546013d96",
+        "bars.jsonl": "6a8823d8767a7d7be06ca9d3e954eade1709abb0a9308727cbd9f6a771aba1d3",
+        "memberships.jsonl": "a5c3e936a09297a0713d5f506bf005835fca616c4f39507d6afb4ea1e0b9261c",
+        "factors.jsonl": "c7129ea5ec2a8348c8b02ebf3c7ec3f8693f47d35b889b5346fc8a8caf62c87d",
+        "actions.jsonl": "9750de1fc05311bfc78a5e5bf9497ecc5e65f985a1f1301f0bc9da5e90e1bf94",
+        "benchmark.jsonl": "3bb958c5c6f140a2db4ad77754f6e855383dccc63d1a6be7e53936030213c44a"
+      },
+      "formula": {
+        "formulaSha256": "54ca6046567a40ad03179f030fb4fcfea17c1fada565af89917eb886d473f4b4",
+        "sourceScriptSha256": "28f2d146dde4d36d45633dbb04ab0524856a6619b512b7c75e48a434497e51dc",
+        "source": "server.mjs:buildJoinQuantStrategyHistoricalScript",
+        "factorWeights": {
+          "volume_price_confirmation": 0.35,
+          "trend_alignment": 0.3,
+          "technical_composite": 0.15,
+          "kline_event_score": 0.1,
+          "crowding_risk": -0.2,
+          "volume_price_divergence_risk": -0.15,
+          "trend_extension_risk": -0.1
+        },
+        "transform": "仅抽取因子计算，删除未来收益研究列；门槛与权重由现有核心策略适配器执行",
+        "batchExecutionSha256": "394d1ec9a5e1f9fe1b49e979ca8ce86a3520e9a461580c81fe493be2cbde1414",
+        "numericBoundaryPolicy": "接近比较边界的证券逐日按原归一化顺序重算，禁止由缩放舍入改变K线和均线信号",
+        "batchMethod": "因子表达式不变；按日期索引选择截面，输入使用历史生效因子的后复权单位",
+        "streamExecutionSha256": "3753866dfb9fb7cdc869f19a0e9d4da014519cbce0685a52d2ab166538ef4c3c",
+        "componentSha256": "2b404a20706a2f48c5e2600d8e05d39e4665619a1428f135787601313286b0b4",
+        "dependenciesSha256": {
+          "annual_factor_batch.py": "1d5bbcc9db6b5dfe301263b3e71f789d8283915d6956b72f480bca8809fb4d8c",
+          "core_backtest_factors.py": "b09d3989f6e12a429794501532e465004dfe75623ee74f9055d268ca45383d3a"
+        }
+      },
+      "builderSha256": "996355190397dbe811dab05b051df4be8e9ecd79593ec9c3f295c29bc44b6797",
+      "createdAt": "2026-12-04T07:29:41.521138+00:00",
+      "status": "awaiting_engine_audit"
     }
   },
-  "blockers": [
-    {
-      "component": "factors",
-      "message": "尚无通过第二阶段的标准输入：meta.json,calendar.jsonl,securities.jsonl,bars.jsonl,memberships.jsonl,actions.jsonl"
-    },
-    {
-      "component": "snapshot",
-      "message": "本次全A实际因子重算未通过，快照保持阻断"
-    },
-    {
-      "component": "upstream",
-      "message": "第二阶段标准输入尚未装配",
-      "files": [
-        "meta.json",
-        "calendar.jsonl",
-        "securities.jsonl",
-        "bars.jsonl",
-        "memberships.jsonl",
-        "actions.jsonl"
-      ]
-    }
-  ],
+  "blockers": [],
   "upstreamCounts": {
     "expectedRows": 3880107,
-    "observedTradingRows": 3871086,
-    "resolvedStatusRows": 3877813,
+    "observedTradingRows": 3871085,
+    "resolvedStatusRows": 3880107,
     "missingStRows": 0,
-    "missingTradeStatusRows": 2294,
-    "confirmedSuspendedRows": 6729,
-    "unexplainedPriceRows": 2292,
-    "conflicts": 2
+    "missingTradeStatusRows": 0,
+    "confirmedSuspendedRows": 9022,
+    "unexplainedPriceRows": 0,
+    "conflicts": 0
   },
   "targetStocks": 5596,
-  "missingBundleInputs": [
-    "meta.json",
-    "calendar.jsonl",
-    "securities.jsonl",
-    "bars.jsonl",
-    "memberships.jsonl",
-    "actions.jsonl"
-  ],
-  "status": "blocked"
+  "missingBundleInputs": [],
+  "status": "awaiting_engine_audit"
 }

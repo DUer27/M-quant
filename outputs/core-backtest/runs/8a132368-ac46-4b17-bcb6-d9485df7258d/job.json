@@ -1,0 +1,131 @@
+{
+  "runId": "8a132368-ac46-4b17-bcb6-d9485df7258d",
+  "status": "succeeded",
+  "createdAt": "2026-12-04T07:49:08.840Z",
+  "strategyId": "ak_volume_trend_quality_combo",
+  "config": {
+    "contractVersion": "1.0.0",
+    "market": "CN_A",
+    "frequency": "1d",
+    "strategy": {
+      "id": "ak_volume_trend_quality_combo",
+      "version": "v1",
+      "variant": "ohlcv_csi300_original_formula_account_v1"
+    },
+    "period": {
+      "start": "2026-11-02",
+      "end": "2026-11-27",
+      "endPolicy": "explicit"
+    },
+    "universe": {
+      "id": "csi300",
+      "membership": "point_in_time",
+      "includeDelisted": true,
+      "excludeST": true,
+      "minListedTradingDays": 60
+    },
+    "benchmark": {
+      "id": "000300.XSHG",
+      "returnType": "price"
+    },
+    "account": {
+      "initialCash": 1000000,
+      "currency": "CNY",
+      "externalCashFlows": false
+    },
+    "corporateActions": {
+      "taxModel": "fixed_rate_assumption",
+      "cashTaxRate": 0,
+      "fractionalSharePolicy": "block",
+      "unknownActionPolicy": "block"
+    },
+    "portfolio": {
+      "selectionCount": 10,
+      "maxHoldings": 10,
+      "targetExposure": 1,
+      "maxSingleWeight": 0.1,
+      "rebalanceEveryTradingDays": 5
+    },
+    "execution": {
+      "signalTime": "after_close",
+      "fillTime": "next_open",
+      "settlement": "T+1",
+      "priceBasis": "unadjusted",
+      "checkSuspension": true,
+      "checkPriceLimits": true,
+      "checkLiquidity": true,
+      "partialFillPolicy": "keep_unfilled",
+      "endPositionPolicy": "mark_to_market"
+    },
+    "costs": {
+      "model": "explicit",
+      "commissionRate": 0.00025,
+      "minimumCommission": 5,
+      "stampDutyMode": "effective_date",
+      "transferFeeMode": "effective_date",
+      "slippageBps": 5,
+      "legacyCostPolicy": "replace_never_add"
+    },
+    "statistics": {
+      "annualizationDays": 252,
+      "standardDeviationDof": 1,
+      "riskFree": {
+        "mode": "constant_annual",
+        "annualRate": 0,
+        "source": "user_assumption"
+      },
+      "excessMethod": "relative_nav",
+      "dailyWinBasis": "positive_strategy_return",
+      "tradeWinBasis": "closed_position_net_pnl"
+    }
+  },
+  "configHash": "0e047f064a9d91efd8a6db51ef6a56e40b7f8ff7e00872111fc5a43790d74ae1",
+  "snapshotId": "dd78c988dfda558ad27bfc1c09672c5765783d88b2afe023512f3617a9ff4ef6",
+  "codeHashes": {
+    "core-data.mjs": "a737bb4d79974d7d9df53486b76478d6b38b2ad21f2505c595653519dfc2f716",
+    "core-engine.mjs": "f70e5b3eb1105956b51a67af8391f294134fc02a156b572a89c4665c1bcabb43",
+    "core-worker.mjs": "94235c274fd3715614276be6776665d2f81f1f419245eacdc0b8c6a0206e4331",
+    "core-service.mjs": "c8a787bca0ffa5177c81b3adcbfac6e3d6aafdfb03be2d0e7d212022fe93afe2",
+    "account-engine.mjs": "4db3de63b9396f9b788f0f20bf10511e7947706613dbd89f9540a435c6dfdd5d",
+    "corporate-actions.mjs": "0b75dacc12bfe2d85c28c79f5f883925189882bf63450f7b800b87d4cdaf13ee",
+    "metrics.mjs": "2e3f9849bdd90b72e5ae0295ce383285eadbe9824b59bd44a20c4ced3aeed0ff",
+    "contracts.mjs": "8040e56c133d1773126dca96554f28963f71d72bd72f36fce7b423de4632a3ae",
+    "short-data.mjs": "4f46b544d5e8adfa22f6c999e5aff77d893a3acd6ba1df13aa65d6867aaefec4",
+    "adapters/core-volume-price.mjs": "8940be25253f25ec757903ab4617f82ebfec3bf49301a131c034022a577096ad",
+    "adapters/kline-confirmation.mjs": "bfcc3ae95e3f1c30f74ad0b2454185cdc3477bed9f81a8e1202d9b89e4f66b42",
+    "adapters/index.mjs": "c7cca8aed39fb3222c56fc776a88e9a803236fd0a42aa55c7c51bd62338964f7",
+    "kline-factors.mjs": "5735c3e303b785a22aff14eba1f6c5a49ffb8323ee5d07c5a950750aa8099154",
+    "adapters/data-access.mjs": "e856e572bd6b6eb0978c74778f7ce19c470bf1cbc9746f3efe099552a8adad40",
+    "spec.mjs": "cc57e5b21b175fec5dbd4b290443e3cb973adab3c1ac6be495d276a530202fbe",
+    "pool-strategies.mjs": "b7e56838bba8fc7dd44a00455f36fc1c7dd4419af4289be1fde6abef67f7c4ee",
+    "ohlcv-strategies.mjs": "f4d99b97a67b18909cf4129ce06606858efff588181282442fa11befd8d29ae1",
+    "ohlcv-strategies.json": "100d2fb7279881e322840f3be05070e79384d6ccdc9dd9bdebcc9760fe19bd0d",
+    "pool-adapter.mjs": "82724f2834fd5900ea9012e6e69145732b28dab9502ca8af04da011d4cad6952",
+    "pool-data.mjs": "7b5df39d67490cc7486d74a8a89764125ad874b8929174786d002bf7d46589d1",
+    "pool-engine.mjs": "a1dd93c1c49dd06f801b3cd59a24a3be90b92bf29ee7df09e03bc17801eb6359",
+    "pool-worker.mjs": "b2b9cab37055973d42d810188ea9b0de5c485ccdf33d69a6d5fbe7d2b24ddf28",
+    "market-rules.mjs": "9cf512ef148f1ebc07c43fc93d5c700c4490ecfdee46acc1a4ef24bd4274af12"
+  },
+  "progress": {
+    "processed": 20,
+    "total": 20
+  },
+  "startedAt": "2026-12-04T07:49:08.848Z",
+  "checks": {
+    "cashLedger": true,
+    "portfolioValuation": true,
+    "realizedAndOpenPnl": true,
+    "corporateActionLedger": true,
+    "dailyPnlBalance": true,
+    "nonnegativeCash": true,
+    "quantitySettlement": "T+1",
+    "allSignalsBeforeFills": true,
+    "maxHoldings": true
+  },
+  "finishedAt": "2026-12-04T07:49:09.092Z",
+  "database": {
+    "status": "saved",
+    "id": "core:8a132368-ac46-4b17-bcb6-d9485df7258d",
+    "added": true
+  }
+}

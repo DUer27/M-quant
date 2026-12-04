@@ -30,7 +30,7 @@ export function mountCoreBacktest({root,field,request,message,readForm,setForm,g
     field('actual-range').textContent=`${result.actualRange.start}—${result.actualRange.end}（${result.observations}交易日）`;
     field('run-status').textContent=`已完成 · ${result.fills.length}笔成交`;
     const corporate=result.corporateActions;
-    field('execution-summary').textContent=`运行ID ${result.runId}；${result.strategy.name}原门槛与权重、逐日历史股票池${result.config.universe.id}。期末资产¥${num(result.finalAccount.equity)}，交易费用¥${num(result.fees.accountingFees)}；账户对账通过。${corporate?`税前红利¥${num(corporate.grossDividends)}，模拟红利税¥${num(corporate.dividendTax)}，应收红利¥${num(corporate.dividendsReceivable)}。${corporate.taxNotice}`:''}数据SHA-256 ${result.provenance.snapshotId}。`;
+    field('execution-summary').textContent=`运行ID ${result.runId}；${result.strategy.name}；股票池${result.config.universe.id}，口径${result.config.universe.membership}。期末资产¥${num(result.finalAccount.equity)}，交易费用¥${num(result.fees.accountingFees)}；账户对账通过。${corporate?`税前红利¥${num(corporate.grossDividends)}，模拟红利税¥${num(corporate.dividendTax)}，应收红利¥${num(corporate.dividendsReceivable)}。${corporate.taxNotice}`:''}${result.provenance.boundary||''} 数据SHA-256 ${result.provenance.snapshotId}。`;
     field('execution-summary').hidden=false;
     logBody.innerHTML=result.events.map(e=>`<p><time>${esc(e.date)}</time> <strong>${esc(({signal:'信号',order:'委托',fill:'成交',cancel:'撤单',unfilled:'未成交',valuation:'估值',expired:'到期',corporate_action:'公司行动',quantity_constraint:'交易单位约束'})[e.type]||e.type)}</strong> ${esc(e.message)}</p>`).join('');
     root.querySelector('.db-log-empty').hidden=true;draw({restart:true});details();exports.forEach(id=>{field(id).disabled=false;});
@@ -62,16 +62,17 @@ export function mountCoreBacktest({root,field,request,message,readForm,setForm,g
   field('run-all')?.addEventListener('click',async()=>{
     if(batchActive||activeId||!field('form').reportValidity())return;
     const strategies=getState().catalog.filter(strategy=>strategy.canRunBacktest),base=readForm(),completed=[];if(!strategies.length)return;
-    batchActive=true;batchCancelled=false;busy(true);const output=field('batch-status');output.hidden=false;output.textContent='正在按同一组区间和费用参数逐个运行，共'+strategies.length+'条策略。';
+    batchActive=true;batchCancelled=false;busy(true);const output=field('batch-status');output.hidden=false;output.textContent='正在逐个运行，共'+strategies.length+'条策略；各策略使用自己的股票池与可用区间，保留共同资金和费用设置。';
     try{for(const strategy of strategies){
-      if(batchCancelled)break;const config={...structuredClone(base),strategy:{...strategy.defaultConfig.strategy}};
+      if(batchCancelled)break;const config=structuredClone(strategy.defaultConfig);config.account=structuredClone(base.account);config.costs=structuredClone(base.costs);config.statistics=structuredClone(base.statistics);
+      if(base.period.start>=strategy.availableRange.start&&base.period.end<=strategy.availableRange.end&&base.universe.id===config.universe.id)config.period=structuredClone(base.period);
       setForm(config);updateAvailability(strategy);invalidate();const token=revision;busy(true);
       output.textContent='正在运行 '+(completed.length+1)+'/'+strategies.length+'：'+strategy.name+'。';
       const job=await request('runs',{method:'POST',body:JSON.stringify(config)});activeId=job.runId;if(batchCancelled)await request('runs/'+job.runId+'/cancel',{method:'POST',body:'{}'});const terminal=await poll(job.runId,token);
       completed.push({name:strategy.name,status:terminal?.status||'interrupted',error:terminal?.error});
       if(terminal?.status==='cancelled')break;
     }
-    output.textContent=(batchCancelled?'批量任务已停止。':'批量回测结束。')+completed.map(item=>item.name+'：'+(item.status==='succeeded'?'已完成并归档':item.error||item.status)).join('；')+'。可在上方策略回测数据库勾选这些策略，选择相同回测区间进行对比。';
+    output.textContent=(batchCancelled?'批量任务已停止。':'批量回测结束。')+completed.map(item=>item.name+'：'+(item.status==='succeeded'?'已完成并归档':item.error||item.status)).join('；')+'。可在结果数据库查看；不同区间和股票池的结果请分别比较。';
     }catch(error){output.textContent='批量回测停止：'+error.message+'。已完成的任务保留在数据库中。';}
     finally{batchActive=false;busy(!!activeId);document.dispatchEvent(new Event('backtest-results-updated'));}
   });

@@ -103,13 +103,16 @@ def _run(root=ROOT, action='run', fetch=False, bundle=None):
               'implementations': {'factors': 'annual_factor_batch + pandas + SQLite流式适配',
                                   'snapshot': 'prepare_long_backtest.build_bundle + SQLite + SHA-256',
                                   'benchmark': '项目腾讯raw适配器 + 已安装AKShare新浪解码器 + 逐日双源核验'},
-              'components': previous.get('components', {}), 'blockers': []}
+              'components': {} if action == 'run' else previous.get('components', {}), 'blockers': []}
     coverage = read(base/'status-coverage.json', {})
     report['upstreamCounts'] = coverage.get('counts', {})
     master = read(base/'security-master.json', {})
     report['targetStocks'] = len(master.get('targetCodes', []))
     source = root/'outputs/core-backtest/preparation/formula/original-script.py'
     def record(name, callback):
+        report['components'][name] = {'status': 'running'}
+        report['updatedAt'] = datetime.now(timezone.utc).isoformat()
+        atomic(base/'components-status.json', report)
         try:
             result = callback()
             report['components'][name] = result
