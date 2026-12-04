@@ -1,5 +1,5 @@
 import {mountShortBacktest} from './short-backtest.js?v=20261201-all-playback';
-import {mountCoreBacktest} from './core-backtest.js?v=20261203-strategy-pool';
+import {mountCoreBacktest} from './core-backtest.js?v=20261204-ohlcv-six';
 import {strategySelectionName} from './strategy-labels.js';
 import {STRATEGY_POOL_UPDATED} from './strategy-pool-events.js';
 const root = document.querySelector('#data-backtest-view');
@@ -39,7 +39,7 @@ function updateStrategyState(){
   const strategy=state.catalog.find(row=>row.id===field('strategy').value);
   field('strategy-source').textContent=strategy?`策略ID：${strategy.id}；来源：${strategy.sources.join('；')}；${strategy.implementation}`:'项目策略池未找到所选策略';
   const adaptation=strategy?.adaptation;
-  field('strategy-adaptation').textContent=adaptation?`类型：${adaptation.familyLabel}；${adaptation.statusLabel}。${strategy.canRunBacktest?'当前已接通原公式因子、逐日历史成分与共用账户；当前连接的是已核验快照区间；三年全A任务请使用上方年度入口。':adaptation.requiresFinancials?'财报策略定义已保留；后续经独立财报接口接入。':adaptation.localAdapterReady?'信号适配已实现；本策略仍需对应数据快照通过检查。':'本路线仍需独立实现策略规则和数据提供者。'}`:'正在读取策略适配状态';
+  field('strategy-adaptation').textContent=adaptation?`类型：${adaptation.familyLabel}；${adaptation.statusLabel}。${strategy.canRunBacktest?(strategy.executionBoundary?.length?strategy.executionBoundary.join('；'):'当前连接的是已核验快照区间；三年全A任务请使用上方年度入口。'):strategy.executionReason||'请按本路线的规则和数据缺口处理。'}`:'正在读取策略适配状态';
   field('validate').disabled=!strategy?.canConfigure;
   field('config-help').textContent=strategy?.canRunBacktest?`已接通${strategy.name}。可运行${strategy.availableRange.start}至${strategy.availableRange.end}，可单独运行或批量运行全部已接通策略。`:strategy?.canConfigure?'已连接项目策略定义，可先检查所选历史范围和配置。':'该策略的执行接口和专属参数尚未适配；可先检查数据。';
   coreExecution?.updateAvailability(strategy);
@@ -48,6 +48,7 @@ function updateStrategyState(){
 
 function setForm(config) {
   field('strategy').value = config.strategy.id;
+  if(![...field('universe').options].some(option=>option.value===config.universe.id)){const option=document.createElement('option');option.value=config.universe.id;option.textContent=config.universe.id==='fixed_research'?'固定名单试验（含事后选样偏差）':config.universe.id;field('universe').append(option);}
   field('universe').value = config.universe.id;
   field('benchmark').value = config.benchmark.id;
   field('start').value = config.period.start;
@@ -68,10 +69,11 @@ function setForm(config) {
   field('end').max = today;
   updateEndDate();
   updateBenchmarkCaption();
+  updateStrategyState();
 }
 
 function readForm() {
-  const c = clone(state.spec.defaultConfig);
+  const c = clone(state.catalog.find(strategy=>strategy.id===field('strategy').value)?.defaultConfig||state.spec.defaultConfig);
   c.strategy = { ...(state.catalog.find(strategy=>strategy.id===field('strategy').value)?.defaultConfig?.strategy||c.strategy), id:field('strategy').value };
   c.universe.id = field('universe').value;
   c.benchmark.id = field('benchmark').value;
@@ -166,7 +168,13 @@ async function load() {
 
 field('form').addEventListener('input', invalidate);
 field('form').addEventListener('change', () => { updateEndDate(); updateBenchmarkCaption(); });
-field('strategy').addEventListener('change',updateStrategyState);
+field('strategy').addEventListener('change',()=>{
+  const chosen=state.catalog.find(strategy=>strategy.id===field('strategy').value);
+  if(chosen?.defaultConfig){const current=readForm(),config=clone(chosen.defaultConfig);config.account=current.account;config.costs=current.costs;config.statistics=current.statistics;
+    if(current.period.endPolicy==='explicit'&&current.period.start>=chosen.availableRange.start&&current.period.end<=chosen.availableRange.end&&current.universe.id===config.universe.id)config.period=current.period;
+    setForm(config);message('已载入该策略的股票池和可用区间，资金与费用设置保留。');}
+  updateStrategyState();invalidate();
+});
 field('open-pool').addEventListener('click',()=>{document.querySelector('[data-view-target="research-strategy"]')?.click();document.querySelector('[data-subview-target="strategy-library"]')?.click();});
 field('check-data').addEventListener('click',async()=>{
   const revision=++state.preflightRevision;
@@ -174,7 +182,7 @@ field('check-data').addEventListener('click',async()=>{
   try{
     const result=await request('preflight',{method:'POST',body:JSON.stringify({strategyId:field('strategy').value,start:field('start').value,end:field('end-policy').value==='explicit'?field('end').value:null})});
     if(revision!==state.preflightRevision)return;
-    field('preflight').innerHTML=`<strong>${esc(result.strategy.name)}：${result.canRunBacktest?'本策略短区间检查通过':'实际回测未放行'}</strong><p>请求 ${esc(result.requestedRange.start)}—${esc(result.requestedRange.end)}。${result.archive?.scope==='core_strategy_snapshot'?`本次策略快照包含${result.archive.files}只股票，已验证请求区间的原价、历史成分、因子及数据哈希。`:result.archive?`已有清单记录${Number(result.archive.files).toLocaleString('zh-CN')}个文件；旧清单不替代本次区间核验。`:'未找到可用快照。'}</p><ul>${result.blockers.map(row=>`<li>${esc(row.message)}</li>`).join('')}</ul><p>${esc(result.note)}</p>`;
+    field('preflight').innerHTML=`<strong>${esc(result.strategy.name)}：${result.canRunBacktest?'本策略区间检查通过':'实际回测未放行'}</strong><p>请求 ${esc(result.requestedRange.start)}—${esc(result.requestedRange.end)}。${['core_strategy_snapshot','pool_strategy_snapshot'].includes(result.archive?.scope)?`本次冻结输入包含${result.archive.files}只股票，已核对请求区间行情、状态、因子和数据哈希；股票池口径见下方说明。`:result.archive?`已有清单记录${Number(result.archive.files).toLocaleString('zh-CN')}个文件；旧清单不替代本次区间核验。`:'未找到可用快照。'}</p><ul>${result.blockers.map(row=>`<li>${esc(row.message)}</li>`).join('')}</ul><p>${esc(result.note)}</p>`;
   }catch(error){if(revision===state.preflightRevision)field('preflight').textContent='检查失败：'+error.message;}
   finally{field('check-data').disabled=false;}
 });

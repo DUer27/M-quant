@@ -1,0 +1,34 @@
+{
+  "scope": "native_python_formula_parity_on_actual_execution",
+  "results": [
+    {
+      "id": "csi500_low_crowding_reversal_index_enhancement_v0",
+      "selectionDays": 12,
+      "factorScoresChecked": 5992,
+      "status": "passed"
+    },
+    {
+      "id": "csi500_low_crowding_reversal_index_enhancement_v1",
+      "selectionDays": 12,
+      "factorScoresChecked": 1519,
+      "status": "passed"
+    },
+    {
+      "id": "csi500_low_crowding_reversal_index_enhancement_v2",
+      "decisionDays": 59,
+      "positionDecisionsChecked": 698,
+      "status": "passed"
+    },
+    {
+      "id": "csi500_low_crowding_reversal_index_enhancement_v2_1",
+      "decisionDays": 59,
+      "positionDecisionsChecked": 853,
+      "status": "passed"
+    }
+  ],
+  "notes": [
+    "v0固定原六因子权重，不使用全样本未来收益门禁重选因子；v1使用原开放分层/流动性/市值配额/Buffer规则。",
+    "动态路线核对相同实际持仓上下文下的原退出函数；执行统一采用收盘后信号、次开撮合、期末按市值保留。",
+    "这项核对不消除v2事后名单偏差，也不证明v2.1切片间每天的成分完整。"
+  ]
+}

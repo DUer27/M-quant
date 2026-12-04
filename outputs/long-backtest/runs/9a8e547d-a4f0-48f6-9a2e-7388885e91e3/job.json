@@ -1,0 +1,106 @@
+{
+  "runId": "9a8e547d-a4f0-48f6-9a2e-7388885e91e3",
+  "status": "failed",
+  "createdAt": "2026-12-04T07:57:14.050Z",
+  "config": {
+    "contractVersion": "1.0.0",
+    "market": "CN_A",
+    "frequency": "1d",
+    "strategy": {
+      "id": "core_volume_price_trend_v1",
+      "version": "v1",
+      "variant": "historical_ohlcv_rank_v1"
+    },
+    "period": {
+      "start": "2023-01-01",
+      "end": "2025-12-31",
+      "endPolicy": "explicit"
+    },
+    "universe": {
+      "id": "all_a",
+      "membership": "point_in_time",
+      "includeDelisted": true,
+      "excludeST": true,
+      "minListedTradingDays": 126
+    },
+    "benchmark": {
+      "id": "000300.XSHG",
+      "returnType": "price"
+    },
+    "account": {
+      "initialCash": 1000000,
+      "currency": "CNY",
+      "externalCashFlows": false
+    },
+    "corporateActions": {
+      "taxModel": "fixed_rate_assumption",
+      "cashTaxRate": 0,
+      "fractionalSharePolicy": "floor_with_audit",
+      "unknownActionPolicy": "block"
+    },
+    "portfolio": {
+      "selectionCount": 30,
+      "maxHoldings": 30,
+      "targetExposure": 1,
+      "maxSingleWeight": 0.1,
+      "rebalanceEveryTradingDays": 5
+    },
+    "execution": {
+      "signalTime": "after_close",
+      "fillTime": "next_open",
+      "settlement": "T+1",
+      "priceBasis": "unadjusted",
+      "checkSuspension": true,
+      "checkPriceLimits": true,
+      "checkLiquidity": true,
+      "partialFillPolicy": "keep_unfilled",
+      "endPositionPolicy": "mark_to_market"
+    },
+    "costs": {
+      "model": "explicit",
+      "commissionRate": 0.00025,
+      "minimumCommission": 5,
+      "stampDutyMode": "effective_date",
+      "transferFeeMode": "effective_date",
+      "slippageBps": 5,
+      "legacyCostPolicy": "replace_never_add"
+    },
+    "statistics": {
+      "annualizationDays": 252,
+      "standardDeviationDof": 1,
+      "riskFree": {
+        "mode": "constant_annual",
+        "annualRate": 0,
+        "source": "user_assumption"
+      },
+      "excessMethod": "relative_nav",
+      "dailyWinBasis": "positive_strategy_return",
+      "tradeWinBasis": "closed_position_net_pnl"
+    }
+  },
+  "configHash": "a6a935829d7c346d85714b66abfad5925bf7fcc970dca958448b35b47f6c21fa",
+  "snapshotId": "5965519cec9743fd1c922fc96671ad830fb3f881d9b56d1e9c9b9b7823390f09",
+  "codeHashes": {
+    "long-data.mjs": "123dfbfa43ee5a18108e2022af4600c3342334e6d6ca4389627a62755e35f159",
+    "long-engine.mjs": "4605b1dbde4a55d2a0bd394257e4b3b96064cf09967f035966fa1a220beeccc1",
+    "long-worker.mjs": "6a1b0e17d49b9a971320175ae742f89549b9e6334e682b9c78a0ad7d15c01d1f",
+    "account-engine.mjs": "454351c6775e5fa50122d66fbdec0aaee3bdbb89299f33d4a19c53e7c409191b",
+    "corporate-actions.mjs": "80149ff55fd58f497bb8b7994b78d1b6204c3396604b1880c3b4f4b259b06cfa",
+    "market-rules.mjs": "9cf512ef148f1ebc07c43fc93d5c700c4490ecfdee46acc1a4ef24bd4274af12",
+    "metrics.mjs": "2e3f9849bdd90b72e5ae0295ce383285eadbe9824b59bd44a20c4ced3aeed0ff",
+    "contracts.mjs": "4e3a873d9e62ef9309ba55c39de06a521d34f5a01d7eef314187aa3a1fa98fa8",
+    "spec.mjs": "cc57e5b21b175fec5dbd4b290443e3cb973adab3c1ac6be495d276a530202fbe",
+    "adapters/core-volume-price.mjs": "8940be25253f25ec757903ab4617f82ebfec3bf49301a131c034022a577096ad",
+    "factor-availability.mjs": "95f8c7ece098777dd60583e629a890d962201ed7f732a8960bc46847cc0a80c8"
+  },
+  "executionEntry": "project_native_annual_engine",
+  "progress": {
+    "processed": 366,
+    "total": 727,
+    "date": "2024-07-09",
+    "phase": "running"
+  },
+  "finishedAt": "2026-12-04T08:02:24.815Z",
+  "error": "2024-07-10 601298缺少当日涨跌停价格、特殊阶段或规则证据",
+  "errorCode": "ANNUAL_COMPLETION_FAILED"
+}

@@ -6,6 +6,7 @@ import {prepareBacktestConfig} from './contracts.mjs';
 import {DEFAULT_BACKTEST_CONFIG,FIRST_STRATEGY_SPEC} from './spec.mjs';
 import {prepareCorporateActions} from './corporate-actions.mjs';
 import {historicalExecutionRule} from './market-rules.mjs';
+import {validateFactorAvailability} from './factor-availability.mjs';
 
 export const LONG_DEFAULT_CONFIG={...structuredClone(DEFAULT_BACKTEST_CONFIG),
   period:{start:'2023-01-01',end:'2025-12-31',endPolicy:'explicit'},
@@ -62,16 +63,21 @@ export function createLongStore(db){
   const barQuery=db.prepare('SELECT code,payload FROM bars WHERE date=? ORDER BY code');
   const memberQuery=db.prepare('SELECT code,available_at,source FROM memberships WHERE date=? ORDER BY code');
   const factorQuery=db.prepare('SELECT code,payload,available_at FROM factors WHERE date=? ORDER BY code');
+  const historyQuery=db.prepare('SELECT date,payload FROM bars WHERE code=? AND date<=? ORDER BY date DESC LIMIT ?');
   const cache=new Map();
   function loadDay(date){
     if(cache.has(date))return cache.get(date);
     const result={bars:Object.fromEntries(barQuery.all(date).map(r=>[r.code,JSON.parse(r.payload)])),
-      members:memberQuery.all(date),factors:factorQuery.all(date).map(r=>({code:r.code,values:JSON.parse(r.payload),availableAt:r.available_at}))};
+      members:memberQuery.all(date),factors:factorQuery.all(date).map(r=>{
+        const payload=JSON.parse(r.payload);
+        return {code:r.code,...(payload.schema==='mquant-factor-values.v2'?{values:payload.values,availability:payload.availability}:{values:payload}),availableAt:r.available_at};
+      })};
     cache.set(date,result);while(cache.size>3)cache.delete(cache.keys().next().value);return result;
   }
   const bars=Object.fromEntries(Object.keys(stocks).map(code=>[code,new Proxy({}, {get:(_,date)=>typeof date==='string'?loadDay(date).bars[code]:undefined})]));
   const benchmark=Object.fromEntries(db.prepare('SELECT date,close FROM benchmark ORDER BY date').all().map(r=>[r.date,r.close]));
-  return {meta,calendar,stocks,bars,benchmark,loadDay,cacheSize:()=>cache.size};
+  return {meta,calendar,stocks,bars,benchmark,loadDay,cacheSize:()=>cache.size,
+    loadHistoryWindow:(code,date,count)=>historyQuery.all(code,date,count).map(r=>({date:r.date,...JSON.parse(r.payload)}))};
 }
 export function auditLongData(store,config,{onProgress=()=>{}}={}){
   const {meta,calendar,stocks}=store;
@@ -86,7 +92,7 @@ export function auditLongData(store,config,{onProgress=()=>{}}={}){
   const startYear=Number(config.period.start.slice(0,4)),endYear=Number(config.period.end.slice(0,4));
   if(first<126||!baseDate||!dates.length)throw blocked('缺少完整年度交易日历或126日预热');
   for(let y=startYear;y<=endYear;y++)if(meta.calendarYears?.[y]?.verified!==true||!meta.calendarYears[y].source||dates.filter(d=>d.startsWith(String(y))).length!==meta.calendarYears[y].sessions)throw blocked(y+'年交易日历不完整或未取得来源证明');
-  let minMembers=Infinity,maxMembers=0,barRows=0,factorRows=0;
+  let minMembers=Infinity,maxMembers=0,barRows=0,factorRows=0,originalUndefinedRows=0;
   const seenMembers=new Set(),membersByDay={};
   for(const [index,date] of [baseDate,...dates].entries()){
     const data=store.loadDay(date),members=data.members.map(r=>r.code);
@@ -113,7 +119,13 @@ export function auditLongData(store,config,{onProgress=()=>{}}={}){
       if(factorMap.size!==eligible.length||data.factors.length!==eligible.length)throw blocked(date+'年度因子截面不完整，不静默删股票');
       for(const code of eligible){
         const r=factorMap.get(code);if(!r||!knownAt(r.availableAt,date+'T18:30:00+08:00'))throw blocked(date+' '+code+'因子缺失或来自未来');
-        for(const key of Object.keys(FIRST_STRATEGY_SPEC.factorWeights))if(typeof r.values[key]!=='number'||!Number.isFinite(r.values[key])||(key!=='kline_event_score'&&(r.values[key]<0||r.values[key]>1)))throw blocked(date+' '+code+'因子无效：'+key);
+        if(validateFactorAvailability(r,{allowUndefined:true,sessionDate:date})){
+          const end=calendar.indexOf(date),expected=calendar.slice(end-19,end+1);
+          const history=store.loadHistoryWindow?.(code,date,20);
+          if(expected.length!==20||r.availability.windowStart!==expected[0]||!history||history.length!==20
+            ||history.some((b,i)=>b.date!==expected[19-i]||b.tradestatus!=='0'||b.volume!==0||b.amount!==0))throw blocked(date+' '+code+'无定义因子缺少已验收的连续20日零成交停牌证据');
+          originalUndefinedRows++;
+        }
         factorRows++;
       }
       membersByDay[date]=eligible;minMembers=Math.min(minMembers,members.length);maxMembers=Math.max(maxMembers,members.length);
@@ -124,6 +136,6 @@ export function auditLongData(store,config,{onProgress=()=>{}}={}){
   const corporate=prepareCorporateActions(stocks,calendar,config.period.start,config.period.end);
   return {dates,historyDates:calendar,baseDate,bars:store.bars,benchmark:store.benchmark,corporateSchedule:corporate.schedule,universes:membersByDay,
     audit:{status:'verified_long_snapshot',universe:meta.universe.id,requestedRange:config.period,tradingDays:dates.length,
-      symbols:seenMembers.size,minMembers,maxMembers,barRows,factorRows,formula:meta.formula,corporateActions:corporate.audit,
+      symbols:seenMembers.size,minMembers,maxMembers,barRows,factorRows,originalUndefinedRows,formula:meta.formula,corporateActions:corporate.audit,
       evidence:meta.evidence,calendarYears:meta.calendarYears}};
 }

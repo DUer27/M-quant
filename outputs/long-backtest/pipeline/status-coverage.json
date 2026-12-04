@@ -1,6 +1,6 @@
 {
   "schema": "annual-status-coverage.v1",
-  "updatedAt": "2026-12-03T10:16:58.193379+00:00",
+  "updatedAt": "2026-12-04T08:18:14.606594+00:00",
   "state": "partial",
   "requestedRange": {
     "start": "2023-01-01",
@@ -67228,17 +67228,8 @@
       "conflicts": 0
     }
   ],
-  "canRunBacktest": false,
-  "blockers": [
-    "历史ST状态仍有327个证券日待核验",
-    "历史ST状态仍有27487个证券日待核验",
-    "历史ST状态仍有1662690个证券日待核验",
-    "公司行动派息日和送转上市日尚有缺口",
-    "每日涨跌停价格及特殊交易阶段证据尚未核齐",
-    "足够的前置预热和全A截面因子重算尚未验收",
-    "完整三年的沪深300基准尚未通过年度准入核验",
-    "冻结快照与2023—2025整段真实验收尚未完成"
-  ],
+  "canRunBacktest": true,
+  "blockers": [],
   "symbolHistoryAudit": {
     "status": "passed",
     "verifiedAt": "2026-12-01T09:29:23.858372+00:00",
@@ -67248,5 +67239,20 @@
   "tradingStatusVerification": {
     "status": "passed",
     "source": "completion/trade-reconciliation.json"
+  },
+  "previousBlockers": [
+    "历史ST状态仍有327个证券日待核验",
+    "历史ST状态仍有27487个证券日待核验",
+    "历史ST状态仍有1662690个证券日待核验",
+    "公司行动派息日和送转上市日尚有缺口",
+    "每日涨跌停价格及特殊交易阶段证据尚未核齐",
+    "足够的前置预热和全A截面因子重算尚未验收",
+    "完整三年的沪深300基准尚未通过年度准入核验",
+    "冻结快照与2023—2025整段真实验收尚未完成"
+  ],
+  "fullAcceptance": {
+    "source": "completion/full-acceptance.json",
+    "runId": "68ad54ac-b67c-49ad-893c-4d1e69673238",
+    "snapshotId": "5965519cec9743fd1c922fc96671ad830fb3f881d9b56d1e9c9b9b7823390f09"
   }
 }

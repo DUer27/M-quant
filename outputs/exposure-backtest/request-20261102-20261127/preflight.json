@@ -1,0 +1,169 @@
+{
+  "schema": "exposure-backtest-preflight.v1",
+  "checkedAt": "2026-12-04T16:14:53.116023+08:00",
+  "status": "blocked",
+  "requestedRange": {
+    "start": "2026-11-02",
+    "end": "2026-11-27"
+  },
+  "strategyBacktestExecuted": false,
+  "metrics": null,
+  "trades": null,
+  "dailyNav": null,
+  "savedSource": {
+    "path": "outputs/exposure-backtest/request-20261102-20261127/exposure_skeleton.py",
+    "sha256": "91449fc063e6b66bb45c8be6abee9de2c8ab883f1813b03a86f89cdad80f613e",
+    "syntaxCheck": "passed",
+    "functionName": "solve_exposure_skeleton",
+    "specificationConfirmedDefault": false,
+    "runtimeExecuted": false,
+    "changes": "仅修复聊天粘贴的换行、空格实体与w.tolist()转义"
+  },
+  "runtime": {
+    "python": "C:\\Users\\20298\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "numpyAvailable": true,
+    "scipyAvailable": false
+  },
+  "engineerDatabase": {
+    "path": "platform/quant-factor-platform/data/quant-engineer/quant-engineer.sqlite",
+    "mode": "read_only",
+    "counts": {
+      "documents": 0,
+      "analyses": 0,
+      "factors": 0,
+      "strategies": 0,
+      "strategy_products": 0,
+      "strategy_pool_entries": 0
+    }
+  },
+  "existingCoreSnapshot": {
+    "snapshotId": "5ab3461985269e02f914cd33bb4abd113d5468214a168cc880ad8467563db813",
+    "sha256Verified": true,
+    "period": {
+      "start": "2026-11-02",
+      "end": "2026-11-27",
+      "warmupStart": "2025-09-01"
+    },
+    "universe": "csi300",
+    "stocks": 300,
+    "sessions": 20,
+    "actualRequestedRange": {
+      "start": "2026-11-02",
+      "end": "2026-11-27"
+    },
+    "stockSessionPriceRows": 6000,
+    "stockFields": [
+      "adjustments",
+      "bars",
+      "dividends",
+      "dividendsQueried",
+      "end",
+      "evidence",
+      "ipoDate",
+      "name",
+      "outDate",
+      "security",
+      "start"
+    ],
+    "barFields": [
+      "adjustflag",
+      "amount",
+      "close",
+      "code",
+      "date",
+      "high",
+      "isST",
+      "low",
+      "open",
+      "pctChg",
+      "preclose",
+      "tradestatus",
+      "volume"
+    ],
+    "benchmarkFields": [
+      "amount",
+      "close",
+      "code",
+      "date",
+      "high",
+      "low",
+      "open",
+      "preclose",
+      "volume"
+    ],
+    "factorPayloadSummary": {
+      "codes": {
+        "type": "list",
+        "count": 300,
+        "keys": null
+      },
+      "excluded": {
+        "type": "list",
+        "count": 0,
+        "keys": null
+      },
+      "membershipVersionDates": {
+        "type": "list",
+        "count": 1,
+        "keys": null
+      },
+      "rows": {
+        "type": "list",
+        "count": 300,
+        "keys": null
+      },
+      "sourceMembershipCount": {
+        "type": "int",
+        "count": null,
+        "keys": null
+      }
+    },
+    "usableAsRequestedStrategyInput": false,
+    "note": "日期与价格覆盖已核实，不表示该优化策略的数据与执行已验收。"
+  },
+  "existingReturnMapping": {
+    "modelId": "rm_d598cd32-2de7-4690-8d4f-aa8a42fc86c1",
+    "createdAt": "2026-11-24T08:13:10.871Z",
+    "universe": "csi500",
+    "loadedAssets": 60,
+    "rawEnd": "2026-09-11",
+    "trainEnd": "2026-07-10",
+    "latestPredictionDate": "2026-09-11",
+    "predictionDates": [
+      "2026-09-11"
+    ],
+    "boundToRequestedStrategy": false
+  },
+  "blockers": [
+    {
+      "code": "SPECIFICATION_UNCONFIRMED",
+      "message": "原函数要求确认暴露和优化规格；当前没有提供相应确认与参数。"
+    },
+    {
+      "code": "FACTOR_AND_RETURN_DEFINITIONS_MISSING",
+      "message": "未提供factor_ids、暴露公式/标准化、expected_return计算与训练截止规则。"
+    },
+    {
+      "code": "BENCHMARK_AND_INDUSTRY_MISSING",
+      "message": "已检查的沪深300快照提供基准价格，未提供本函数所需的逐股基准权重与历史行业分类。"
+    },
+    {
+      "code": "ACTIVE_AND_WEIGHT_BOUNDS_MISSING",
+      "message": "未提供各因子的active_lower、active_upper及逐股weight_upper。"
+    },
+    {
+      "code": "UNIVERSE_AND_RISK_INPUTS_UNRESOLVED",
+      "message": "未明确股票池；现有300股快照不能覆盖工程师默认全A范围，亦未提供独立的逐日delisting_risk字段。"
+    },
+    {
+      "code": "REBALANCE_AND_EXECUTION_ADAPTER_MISSING",
+      "message": "未指定调仓时点/频率，尚无该骨架到平台账户和撮合引擎的执行适配。"
+    },
+    {
+      "code": "SCIPY_MISSING_IN_DEFAULT_PYTHON",
+      "message": "当前默认Python未安装SciPy，尚未执行导入或求解。"
+    }
+  ],
+  "nextInput": "需要工程师完整策略定义，特别是因子与预期收益规则、股票池/基准、暴露上下限和调仓频率。",
+  "resultsDatabaseWritten": false
+}

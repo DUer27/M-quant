@@ -15,7 +15,7 @@ export async function runLongBacktest(store,input={},identity={},onProgress=()=>
     return {dataSnapshotId:identity.snapshotId,variant:FIRST_STRATEGY_SPEC.variant,sessionDate:q.sessionDate,universeId:config.universe.id,asOf:q.asOf,
       sourceVersion:store.meta.formula.formulaSha256,rows:store.loadDay(q.sessionDate).factors.map(r=>({...r,dataAsOf:q.sessionDate+'T15:00:00+08:00'}))};
   }};
-  const adapter=createCorePriceAdapter({config,dataAccess:access});adapter.initialize({dataSnapshotId:identity.snapshotId});
+  const adapter=createCorePriceAdapter({config,dataAccess:access,allowVerifiedUndefinedFactors:true});adapter.initialize({dataSnapshotId:identity.snapshotId});
   const strategy={...FIRST_STRATEGY_SPEC,symbols:Object.keys(store.stocks).sort(),boundary:'连续年度真实历史快照；原策略量价重建版，价格指数基准；税费及撮合假设见报告'};
   const rules=day=>feesOnDate(day,{commissionRate:config.costs.commissionRate,minimumCommission:config.costs.minimumCommission,slippageBps:config.costs.slippageBps});
   const runner=accountSteps({snapshot:{stocks:store.stocks},data,strategy,portfolio:config.portfolio,rules,executionRule:historicalExecutionRule,
@@ -30,7 +30,10 @@ export async function runLongBacktest(store,input={},identity={},onProgress=()=>
   }
   return {...step.value,config,configHash:prepared.configHash,actualRange:{...step.value.actualRange,requestedStart:config.period.start,requestedEnd:config.period.end},
     yearly:step.value.periods.yearly,
-    provenance:{...step.value.provenance,ruleVersion:HISTORICAL_RULE_VERSION,formulaSha256:store.meta.formula.formulaSha256,
+    provenance:{...step.value.provenance,sourceName:'历史沪深北全A冻结快照 / '+FIRST_STRATEGY_SPEC.id,
+      fractionalSharePolicy:config.corporateActions.fractionalSharePolicy,fractionalAllocation:step.value.corporateActions.fractionalAllocation,
+      undefinedFactorPolicy:'连续20日有证据停牌且成交量额为0导致的原公式NaN保留为null，按原始准入门槛不入选；不删除证券、不补因子值',
+      ruleVersion:HISTORICAL_RULE_VERSION,formulaSha256:store.meta.formula.formulaSha256,
       executionModel:'原价日线、收盘后信号、次交易日开盘代理撮合、T+1；沪深北证券按当日明确价格限制执行；信号日已知成交量1%上限；年度边界不清仓，期末按市值及应收红利估值',
       calendarYears:store.meta.calendarYears,continuousAcrossYears:true,dataModel:'SQLite按交易日读取，最多缓存3日；逐年统计不重置账户、现金或调仓计数'}};
 }

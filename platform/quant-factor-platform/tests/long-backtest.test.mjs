@@ -45,6 +45,8 @@ test('北交所历史交易单位及明确价格限制，ST主板按当日证据
   const b={isST:'0',limitUp:13,limitDown:7,ruleEvidence:'test',ruleAvailableAt:'2023-01-03T09:00:00+08:00'};
   assert.equal(historicalExecutionRule('830001','2023-01-03',b,{exchange:'bj'}).step,1);
   assert.equal(historicalExecutionRule('600000','2023-01-03',{...b,isST:'1'},{exchange:'sh'}).limit,.05);
+  const cdr=historicalExecutionRule('689009','2023-01-03',b,{exchange:'sh'});
+  assert.equal(cdr.minimum,200);assert.equal(cdr.step,1);assert.equal(cdr.limit,.2);
   assert.throws(()=>historicalExecutionRule('600000','2023-01-03',{isST:'0'},{exchange:'sh'}),/缺少当日/);
 });
 test('任何关键年度证据缺失、股票池或权重不符必须阻断',()=>{
@@ -57,6 +59,30 @@ test('缺失当日成员行情、因子、状态或未来可见时间不会静�
     const s=fixture(),original=s.loadDay;s.loadDay=date=>{const d=original(date);if(date==='2023-01-02')mutate(d);return d;};assert.throws(()=>auditLongData(s,prepareLongConfig().config));
   }
 });
+
+test('停牌日待成交委托直接延期，不要求停牌估值行提供成交限价；交易日仍严格核验',async()=>{
+  function halted(tradeStatus){
+    const s=fixture(),original=s.loadDay;
+    s.loadDay=date=>{
+      const d=original(date);
+      if(date==='2023-01-03'){
+        const bar=d.bars['600000'];bar.tradestatus=tradeStatus;
+        if(tradeStatus==='0')Object.assign(bar,{volume:0,amount:0});
+        for(const key of ['limitUp','limitDown','ruleEvidence','ruleAvailableAt'])delete bar[key];
+      }
+      return d;
+    };
+    s.bars={'600000':new Proxy({}, {get:(_,date)=>typeof date==='string'?s.loadDay(date).bars['600000']:undefined})};
+    return s;
+  }
+  const config={portfolio:{selectionCount:1,maxHoldings:1,maxSingleWeight:1}};
+  const r=await runLongBacktest(halted('0'),config,{runId:'synthetic-halt-only',snapshotId:'synthetic-test-only'});
+  assert.equal(r.status,'succeeded');assert.equal(r.fills[0].date,'2023-01-04');
+  assert.ok(!r.fills.some(f=>f.date==='2023-01-03'));
+  assert.ok(r.events.some(e=>e.date==='2023-01-03'&&e.type==='unfilled'&&/停牌/.test(e.message)));
+  assert.equal(r.checks.dailyPnlBalance,true);
+  await assert.rejects(runLongBacktest(halted('1'),config,{snapshotId:'synthetic-test-only'}),/缺少当日涨跌停/);
+});
 test('5001只合成证券连续三年，年度边界不重置账户或调仓日序号',async()=>{
   const store=fixture(5001),config={portfolio:{rebalanceEveryTradingDays:252}};
   const r=await runLongBacktest(store,config,{runId:'synthetic-scale-test-only',snapshotId:'synthetic-test-only'});
@@ -65,6 +91,36 @@ test('5001只合成证券连续三年，年度边界不重置账户或调仓日�
   assert.equal(r.daily[0].date,'2023-01-02');assert.equal(r.daily.at(-1).date,'2025-12-31');assert.equal(r.signals.length,4);
   assert.equal(r.signals[1].date,r.daily[252].date);assert.ok(r.daily.find(d=>d.date==='2024-01-01').holdings.length>0);
   assert.ok(store.cacheSize()<=3);assert.equal(r.checks.dailyPnlBalance,true);assert.equal(r.provenance.continuousAcrossYears,true);
+});
+
+test('原公式无定义值必须逐日验证20日停牌原始证据，不减少历史成员或因子覆盖',()=>{
+  function edge(withEvidence){
+    const s=fixture(2),day='2023-01-02',end=s.calendar.indexOf(day),window=s.calendar.slice(end-19,end+1),original=s.loadDay;
+    s.loadDay=date=>{
+      const data=original(date);
+      if(withEvidence&&window.includes(date))Object.assign(data.bars['600000'],{volume:0,amount:0,tradestatus:'0'});
+      if(date===day){
+        const row=data.factors[0];
+        row.availability={reason:'zero_volume_20_sessions',undefinedFactors:['volume_price_confirmation','technical_composite','crowding_risk'],windowStart:window[0],windowEnd:day,sessions:20};
+        for(const key of row.availability.undefinedFactors)row.values[key]=null;
+      }
+      return data;
+    };
+    s.loadHistoryWindow=(code,date,count)=>s.calendar.filter(d=>d<=date).slice(-count).reverse().map(d=>s.loadDay(d).bars[code]);
+    return s;
+  }
+  const data=auditLongData(edge(true),prepareLongConfig().config);
+  assert.equal(data.audit.originalUndefinedRows,1);assert.equal(data.audit.symbols,2);assert.equal(data.universes['2023-01-02'].length,2);
+  assert.throws(()=>auditLongData(edge(false),prepareLongConfig().config),/连续20日零成交停牌证据/);
+});
+
+test('SQLite保留有原因的原公式null且兼容既有数值因子格式',()=>{
+  const db=new DatabaseSync(':memory:');db.exec(LONG_SCHEMA);
+  db.prepare('INSERT INTO meta VALUES (?,?)').run('schema',JSON.stringify('mquant-long-snapshot.v1'));
+  const payload={schema:'mquant-factor-values.v2',values:{volume_price_confirmation:null,trend_alignment:.7},availability:{reason:'zero_volume_20_sessions'}};
+  db.prepare('INSERT INTO factors VALUES (?,?,?,?)').run('2023-01-03','600000',JSON.stringify(payload),'2023-01-03T18:30:00+08:00');
+  const row=createLongStore(db).loadDay('2023-01-03').factors[0];
+  assert.equal(row.values.volume_price_confirmation,null);assert.equal(row.values.trend_alignment,.7);assert.equal(row.availability.reason,'zero_volume_20_sessions');db.close();
 });
 test('SQLite按日加载且最多缓存三天，主键与哈希篡改校验有效',()=>{
   const root=mkdtempSync(join(tmpdir(),'mquant-long-db-')),folder=join(root,'building');mkdirSync(folder);

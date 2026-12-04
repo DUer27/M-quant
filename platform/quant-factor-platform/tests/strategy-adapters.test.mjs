@@ -67,6 +67,19 @@ test('量价数据访问不修改提供者原始数据；未接通的提供者�
   const missing=createStrategyDataAccess();await assert.rejects(missing.getFactorsAsOf(query),{code:'CAPABILITY_UNAVAILABLE'});
   await assert.rejects(missing.getFinancialsAsOf({...query,fields:['profit_growth']}),{code:'CAPABILITY_UNAVAILABLE'});
 });
+
+test('已验收的20日零成交NaN按原门槛拒绝入选，记录仍完整且其他候选得分不变',async()=>{
+  const f=fixture(),undefinedRow=f.snapshot.rows[3];
+  undefinedRow.availability={reason:'zero_volume_20_sessions',undefinedFactors:['volume_price_confirmation','technical_composite','crowding_risk'],windowStart:'2026-10-06',windowEnd:'2026-11-02',sessions:20};
+  for(const key of undefinedRow.availability.undefinedFactors)undefinedRow.values[key]=null;
+  await assert.rejects(f.adapter.onBar(f.context),/无定义/);
+  const adapter=createCorePriceAdapter({config:{portfolio:{selectionCount:2,maxHoldings:2,maxSingleWeight:.5}},dataAccess:{async getFactorsAsOf(){return f.snapshot;}},allowVerifiedUndefinedFactors:true});
+  adapter.initialize({dataSnapshotId:'fixture'});
+  const result=await adapter.onBar(f.context);
+  assert.equal(f.snapshot.rows.length,4);assert.deepEqual(result.rankedCandidates.map(r=>r.code),['000001','000002','000003']);
+  assert.ok(Math.abs(result.rankedCandidates[0].score-1.1)<1e-12);assert.ok(Math.abs(result.rankedCandidates[1].score-.575)<1e-12);
+  undefinedRow.values.crowding_risk=.5;await assert.rejects(adapter.onBar(f.context),/禁止补值/);
+});
 test('财报预留接口按公告及修订可见时间过滤，不在量价路径中自动调用',async()=>{
   const row={code:'000001',reportPeriod:'2026-09-30',publishedAt:'2026-10-30T19:00:00+08:00',availableAt:'2026-10-30T19:00:00+08:00',values:{profit_growth:.1}};
   const access=createStrategyDataAccess({financials:{async getFinancialsAsOf(){return {sourceVersion:'fixture-financial-v1',rows:[row,{...row,publishedAt:'2026-11-03T19:00:00+08:00',availableAt:'2026-11-03T19:00:00+08:00',values:{profit_growth:.2}},{...row,availableAt:'2026-11-03T08:00:00+08:00',values:{profit_growth:.3}}]};}}});

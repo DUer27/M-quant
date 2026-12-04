@@ -1,7 +1,7 @@
 {
   "schema": "annual-benchmark-verification.v1",
   "status": "passed",
-  "verifiedAt": "2026-12-03T09:37:08.161975+00:00",
+  "verifiedAt": "2026-12-04T06:34:32.465924+00:00",
   "benchmarkId": "000300.XSHG",
   "symbol": "sh000300",
   "returnType": "price",

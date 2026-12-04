@@ -25,7 +25,7 @@ class Sources:
         self.failures = {}
         self.rate_lock = threading.Lock()
 
-    def fetch(self, name, url, params=None, referer=None, binary=False):
+    def fetch(self, name, url, params=None, referer=None, binary=False, method='GET', extra_headers=None, form=False):
         host = urlsplit(url).hostname
         policy = read(WORK/'source-policy.json', {'disabledHosts': {}})
         if host in policy['disabledHosts'] or host == 'static.sse.com.cn' or 'baostock' in host:
@@ -47,12 +47,13 @@ class Sources:
         try:
             if not hasattr(self.local,'session'):
                 self.local.session=requests.Session()
-            response = self.local.session.get(url, params=params, headers={'User-Agent': 'Mozilla/5.0',
-                'Referer': referer or 'https://'+host+'/'}, timeout=(6, 20))
+            response = self.local.session.request(method, url, params=None if form else params, data=params if form else None, headers={'User-Agent': 'Mozilla/5.0',
+                'Referer': referer or 'https://'+host+'/', **(extra_headers or {})}, timeout=(6, 20))
             value.update(source=response.url, httpStatus=response.status_code,
                          sha256=hashlib.sha256(response.content).hexdigest())
-            if binary and response.status_code == 200 and response.content.startswith((b'PK', b'\xd0\xcf\x11\xe0')):
-                target = path.with_suffix('.xlsx' if response.content.startswith(b'PK') else '.xls')
+            if binary and response.status_code == 200 and response.content.startswith((b'PK', b'\xd0\xcf\x11\xe0', b'%PDF')):
+                suffix='.pdf' if response.content.startswith(b'%PDF') else '.xlsx' if response.content.startswith(b'PK') else '.xls'
+                target = path.with_suffix(suffix)
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(response.content)
                 value['binaryFile'] = str(target.relative_to(WORK)).replace('\\', '/')
@@ -63,13 +64,18 @@ class Sources:
                 except ValueError:
                     pass
             atomic(path, value)
+            if any(token in value.get('text','') for token in ('EO_Bot_Ssid','__tst_status','denied by bot','C3VK=')):
+                policy['disabledHosts'][host]={'reason':'javascript_bot_challenge','retryAllowed':False,
+                    'detectedAt':value['retrievedAt']}
+                atomic(WORK/'source-policy.json',policy)
+                raise ValueError('来源返回访问验证，停止且不执行挑战脚本：'+host)
             if response.status_code in (401, 403, 429):
                 policy['disabledHosts'][host] = {'httpStatus': response.status_code, 'retryAllowed': False,
                     'detectedAt': value['retrievedAt']}
                 atomic(WORK/'source-policy.json', policy)
             response.raise_for_status()
             if binary and not value.get('binaryFile'):
-                raise ValueError('来源没有返回Excel文件，禁止把错误页作为证据')
+                raise ValueError('来源没有返回预期文件，禁止把错误页作为证据')
             self.failures[host] = 0
         except requests.RequestException as error:
             self.failures[host] = self.failures.get(host, 0)+1

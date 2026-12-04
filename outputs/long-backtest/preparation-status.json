@@ -1,8 +1,14 @@
 {
   "state": "completed",
-  "phase": "inventory",
-  "processed": 5600,
-  "total": 5600,
-  "rows": 3866038,
-  "decision": "blocked"
+  "phase": "building",
+  "snapshotId": "5965519cec9743fd1c922fc96671ad830fb3f881d9b56d1e9c9b9b7823390f09",
+  "counts": {
+    "calendar": 977,
+    "securities": 5596,
+    "bars": 5081502,
+    "memberships": 3880107,
+    "factors": 3693557,
+    "actions": 67941,
+    "benchmark": 728
+  }
 }

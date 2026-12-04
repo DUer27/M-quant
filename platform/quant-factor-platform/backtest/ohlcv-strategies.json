@@ -1,0 +1,42 @@
+{
+  "variant": "ohlcv_csi300_original_formula_account_v1",
+  "source": "outputs/sources/akshare/scripts/build_ohlcv_factor_backtest.py",
+  "strategies": [
+    {
+      "id": "ak_volume_trend_quality_combo",
+      "name": "量价趋势质量策略 v0",
+      "scoreOffset": 0,
+      "factors": {"ak_volume_price_confirmation": 0.32, "ak_trend_quality": 0.28, "ak_low_volatility_quality": 0.20, "ak_kline_confirmation": 0.12, "ak_crowding_risk": -0.18}
+    },
+    {
+      "id": "ak_defensive_quality_combo",
+      "name": "防守质量确认策略 v0",
+      "scoreOffset": 0,
+      "factors": {"ak_low_volatility_quality": 0.42, "ak_trend_quality": 0.22, "ak_volume_price_confirmation": 0.18, "ak_kline_confirmation": 0.08, "ak_crowding_risk": -0.15}
+    },
+    {
+      "id": "ak_mean_reversion_quality_combo",
+      "name": "均值回归质量策略 v0",
+      "scoreOffset": 0.82,
+      "factors": {"ak_trend_quality": -0.34, "ak_volume_price_confirmation": -0.26, "ak_low_volatility_quality": 0.18, "ak_kline_confirmation": -0.12, "ak_crowding_risk": -0.10}
+    },
+    {
+      "id": "ak_anti_crowding_reversal_combo",
+      "name": "反拥挤回归策略 v0",
+      "scoreOffset": 0.88,
+      "factors": {"ak_crowding_risk": -0.38, "ak_volume_price_confirmation": -0.24, "ak_trend_quality": -0.18, "ak_low_volatility_quality": 0.12, "ak_kline_confirmation": -0.08}
+    },
+    {
+      "id": "ak_contraction_breakout_combo",
+      "name": "收缩突破策略 v0",
+      "scoreOffset": 0,
+      "factors": {"ak_volatility_contraction_quality": 0.30, "ak_breakout_confirmation": 0.28, "ak_volume_price_confirmation": 0.18, "ak_liquidity_stability": 0.12, "ak_trend_quality": 0.10, "ak_crowding_risk": -0.18}
+    },
+    {
+      "id": "ak_trend_pullback_reversal_combo",
+      "name": "趋势回踩反转策略 v0",
+      "scoreOffset": 0,
+      "factors": {"ak_pullback_support_quality": 0.30, "ak_trend_quality": 0.22, "ak_low_volatility_quality": 0.18, "ak_kline_confirmation": 0.14, "ak_liquidity_stability": 0.10, "ak_crowding_risk": -0.16}
+    }
+  ]
+}

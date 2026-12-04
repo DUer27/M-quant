@@ -105,6 +105,53 @@ class FactorTests(unittest.TestCase):
                 run_factors(bundle, root/'p', source, codes, expected_calendar=[*dates, '2025-01-03'])
             self.assertFalse((bundle/'factors.jsonl').exists())
 
+    def test_original_zero_volume_nan_is_preserved_with_evidence_and_full_coverage(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            bundle, codes, dates, sessions, price = fixture(root)
+            path = bundle/'bars.jsonl'
+            rows = [json.loads(line) for line in path.read_text(encoding='utf-8').splitlines()]
+            for row in rows:
+                if row['code'] == codes[0]:
+                    row['payload'].update(volume=0, amount=0, tradestatus='0')
+            path.write_text(''.join(json.dumps(row)+'\n' for row in rows), encoding='utf-8')
+            source = ROOT/'outputs/core-backtest/preparation/formula/original-script.py'
+            report = run_factors(bundle, root/'pipeline', source, codes, expected_calendar=dates)
+            self.assertEqual(report['rows'], 240)
+            self.assertEqual(report['originalUndefinedRows'], 3)
+            actual = [json.loads(line) for line in (bundle/'factors.jsonl').read_text(encoding='utf-8').splitlines()]
+            price.loc[price['code'] == codes[0], ['volume', 'money']] = 0
+            original, _ = original_formula(root/'reference', source.read_text(encoding='utf-8-sig'))
+            expected = original(price, {pd.Timestamp(d): set(codes) for d in sessions}).set_index(['date', 'code'])
+            for row in actual:
+                payload = row['payload']
+                values = payload['values'] if row['code'] == codes[0] else payload
+                for key in FACTOR_NAMES:
+                    reference = expected.loc[(pd.Timestamp(row['date']), row['code']), key]
+                    if pd.isna(reference):
+                        self.assertIsNone(values[key])
+                    else:
+                        self.assertAlmostEqual(values[key], reference, places=8)
+                if row['code'] == codes[0]:
+                    self.assertEqual(payload['availability']['reason'], 'zero_volume_20_sessions')
+                    self.assertEqual(payload['availability']['windowEnd'], row['date'])
+
+    def test_interrupted_indicator_run_resumes_committed_securities(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            bundle, codes, dates, _, _ = fixture(root)
+            source = ROOT/'outputs/core-backtest/preparation/formula/original-script.py'
+            def interrupt(value):
+                if value['phase'] == 'factor_indicators':
+                    raise ValueError('模拟进程中断')
+            with self.assertRaisesRegex(ValueError, '模拟进程中断'):
+                run_factors(bundle, root/'pipeline', source, codes, progress=interrupt, expected_calendar=dates)
+            self.assertFalse((bundle/'factors.jsonl').exists())
+            events = []
+            report = run_factors(bundle, root/'pipeline', source, codes, progress=events.append, expected_calendar=dates)
+            self.assertEqual(report['rows'], 240)
+            self.assertEqual([p['processed'] for p in events if p['phase'] == 'factor_indicators'], [80])
+
     def test_unknown_status_invalid_prices_and_future_interpolation_rejected(self):
         bar = {'code': '600000', 'date': '2023-01-03', 'adjustflag': '3', 'isST': '0', 'tradestatus': '1',
                'open': 10, 'high': 11, 'low': 9, 'close': 10, 'preclose': 10, 'volume': 100, 'amount': 1000}
@@ -117,6 +164,29 @@ class FactorTests(unittest.TestCase):
         self.assertTrue(known_at('2023-01-03T10:00:00Z', '2023-01-03'))
         self.assertFalse(known_at('2023-01-03T11:00:00Z', '2023-01-03'))
         self.assertFalse(known_at('2023-01-03T10:00:00', '2023-01-03'))
+
+    def test_adjustment_on_an_uncovered_session_is_not_silently_omitted(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            bundle,codes,dates,_,_=fixture(root,1)
+            row={'code':codes[0],'payload':{'kind':'adjustment','row':{
+                'dividOperateDate':'2023-01-04','backAdjustFactor':'1.01'}}}
+            (bundle/'actions.jsonl').write_text(json.dumps(row)+'\n',encoding='utf-8')
+            with self.assertRaisesRegex(ValueError,'事件日期不在交易日历'):
+                run_factors(bundle,root/'pipeline',ROOT/'outputs/core-backtest/preparation/formula/original-script.py',codes,expected_calendar=dates)
+            self.assertFalse((bundle/'factors.jsonl').exists())
+
+    def test_unused_warmup_fields_can_be_unknown_but_execution_remains_strict(self):
+        bar={'code':'600000','date':'2022-01-04','adjustflag':'3','isST':None,'tradestatus':'1',
+             'open':10,'high':11,'low':9,'close':10,'preclose':None,'volume':100,'amount':1000}
+        actual=validate_bar(bar,'600000',{'2022-01-04'},require_execution_fields=False)
+        self.assertIsNone(actual['isST'])
+        self.assertIsNone(actual['preclose'])
+        with self.assertRaises(ValueError):
+            validate_bar(bar,'600000',{'2022-01-04'})
+        for change in ({'tradestatus':None},{'usesFutureData':True},{'low':12}):
+            with self.assertRaises(ValueError):
+                validate_bar({**bar,**change},'600000',{'2022-01-04'},require_execution_fields=False)
 
 
 class SnapshotTests(unittest.TestCase):

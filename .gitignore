@@ -4,6 +4,7 @@ platform/quant-factor-platform/data/return-mapping/
 *.pyc
 node_modules/
 outputs/backtest-database/
+outputs/pool-backtest/
 outputs/live-market-data/
 outputs/research-market-data/
 tools/windows/deployment.json
@@ -34,3 +35,18 @@ outputs/long-backtest/pipeline/component-execution.sqlite*
 outputs/long-backtest/pipeline/raw/sh-st/
 outputs/long-backtest/pipeline/benchmark/raw/
 outputs/audits/**/source-backup/
+
+# Rebuildable backtest databases, bulk results, and local recovery copies.
+outputs/long-backtest/building/
+outputs/long-backtest/bundle/
+outputs/long-backtest/pipeline/factor-run/
+outputs/long-backtest/snapshots/*/*.sqlite*
+outputs/long-backtest/*.tmp
+outputs/long-backtest/runs/*/result.json
+outputs/long-backtest/runs/*/corporate-actions.json
+outputs/core-backtest/runs/*/result.json
+outputs/core-backtest/runs/*/events.json
+outputs/core-backtest/runs/*/signals.json
+outputs/audits/**/*-report.json
+outputs/audits/**/regression.log
+outputs/savepoints/

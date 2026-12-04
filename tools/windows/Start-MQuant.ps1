@@ -40,7 +40,7 @@ while ($watch.Elapsed.TotalSeconds -lt 30) {
         $state = Get-Content -LiteralPath (Join-Path $deployment.repository 'outputs\live-market-data\service\supervisor-status.json') -Raw -Encoding UTF8 | ConvertFrom-Json
         if ($health.ok -and $health.project_id -eq $state.project_id -and $state.enabled -and $state.state -in @('healthy', 'collection_warning')) {
             Write-Output ('M-quant is running with supervision at http://127.0.0.1:' + $deployment.port)
-            if ($OpenBrowser) { Start-Process -FilePath ('http://127.0.0.1:' + $deployment.port) }
+            if ($OpenBrowser) { Start-Process -FilePath 'https://duer2727.dpdns.org/' }
             exit 0
         }
     } catch { }

@@ -2,7 +2,37 @@ import { notifyStrategyPoolUpdated, STRATEGY_POOL_UPDATED } from './strategy-poo
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 let products = [], issues = [], activeProductId = null;
+let currentProductIds = [], generating = false, resultReceived = false, resultError = '';
 const publishing = new Set(), failures = new Map();
+const isCompleteProduct = product => product.definition?.kind === 'assembled_strategy' && product.definition.assembly?.status === 'completed';
+
+function renderResultAction() {
+  const button = document.querySelector('#quant-engineer-add-to-pool');
+  const status = document.querySelector('#quant-engineer-pool-status');
+  if (!button || !status) return;
+  const current = products.filter(product => currentProductIds.includes(product.id) && isCompleteProduct(product));
+  const busy = current.some(product => publishing.has(product.id));
+  button.disabled = generating || busy || !current.length;
+  button.textContent = busy ? '正在加入…' : current.length === 1 && current[0].poolEntry ? '前往回测池' : current.length > 1 ? '选择策略加入回测池' : '加入回测池';
+  const failure = current.map(product => failures.get(product.id)).find(Boolean);
+  status.textContent = generating ? '正在识别资料并生成因子、骨架和组合策略…'
+    : resultError || failure || (current.length
+      ? current.every(product => product.poolEntry) ? '本次完整策略已加入回测池，可前往检查执行适配与数据状态。' : `本次已保存 ${current.length} 个完整策略。${current.length > 1 ? '请选择要加入回测池的策略。' : '可查看生成代码后加入回测池。'}`
+      : resultReceived ? `本次尚未保存完整组合策略，暂不能加入回测池。${issues[0]?.message || '请先完成因子与骨架整合及策略代码生成。'}`
+      : '识别文件 → 生成因子与策略骨架 → 整合并保存完整策略 → 加入回测池。');
+  button.title = status.textContent;
+}
+
+function openPool(strategyId) {
+  document.querySelector('#quant-engineer-detail-modal').hidden = true;
+  document.querySelector('[data-view-target="data-backtest"]')?.click();
+  window.dispatchEvent(new CustomEvent('platform:select-backtest-strategy', { detail: { strategyId } }));
+}
+
+function showProducts() {
+  document.querySelector('[data-quant-result-tab="products"]')?.click();
+  document.querySelector('#quant-engineer-result-products')?.scrollIntoView({ block: 'nearest' });
+}
 
 async function request(path, options = {}) {
   const response = await fetch('/quant-engineer-api' + path, { ...options, headers: { 'Content-Type': 'application/json', ...options.headers } });
@@ -13,15 +43,20 @@ async function request(path, options = {}) {
 
 function actions(product) {
   if (product.poolEntry) return `<span class="tag good">成品已入池</span><button type="button" data-product-open-pool="${esc(product.poolEntry.id)}">前往回测策略池</button>`;
-  return `<button type="button" class="primary" data-product-publish="${esc(product.id)}" ${publishing.has(product.id) ? 'disabled' : ''}>${publishing.has(product.id) ? '正在加入…' : '确认将组合成品加入策略池'}</button><span role="status" data-product-status="${esc(product.id)}">${esc(failures.get(product.id) || '只发布此组合成品，骨架仍留在工程师工作区')}</span>`;
+  return `<button type="button" class="primary" data-product-publish="${esc(product.id)}" ${publishing.has(product.id) ? 'disabled' : ''}>${publishing.has(product.id) ? '正在加入…' : '加入回测池'}</button><span role="status" data-product-status="${esc(product.id)}">${esc(failures.get(product.id) || '加入此完整策略；执行适配与历史数据通过检查后才能回测')}</span>`;
 }
 
 function render() {
+  renderResultAction();
+  const completedProducts = products.filter(isCompleteProduct);
+  const legacyCount = products.length - completedProducts.length;
+  const badge = document.querySelector('#quant-engineer-product-badge');
+  if (badge) badge.textContent = String(completedProducts.length);
   const target = document.querySelector('#quant-engineer-products');
   if (!target) return;
-  target.innerHTML = (issues.length ? `<div class="agent-empty-state">${issues.map(issue => `<p>${esc(issue.productKey || '组合结果')}：${esc(issue.message)}</p>`).join('')}</div>` : '') + (products.length ? `<div class="quant-engineer-strategy-library-grid">${products.map(product => {
+  target.innerHTML = (legacyCount ? `<p class="quant-engineer-result-summary">另有 ${legacyCount} 条历史骨架记录，请在策略库管理。</p>` : '') + (issues.length ? `<div class="agent-empty-state">${issues.map(issue => `<p>${esc(issue.productKey || '组合结果')}：${esc(issue.message)}</p>`).join('')}</div>` : '') + (completedProducts.length ? `<div class="quant-engineer-strategy-library-grid">${completedProducts.map(product => {
     const assembly = product.definition.assembly;
-    return `<article class="quant-engineer-strategy-card" data-product-card="${esc(product.id)}"><div class="quant-engineer-card-head"><span class="tag good">组合已完成</span></div><h3>${esc(product.name)}</h3><p>骨架：${esc(assembly.skeleton.id)} · ${esc(assembly.skeleton.version)}</p><p>组合：${assembly.factor_bindings.map(binding => `${esc(binding.factor_id)} × ${esc(binding.weight)}`).join(' ＋ ')}</p><p>成品版本：${esc(product.version)}</p><button type="button" class="button-lite" data-product-detail="${esc(product.id)}">查看组合成品定义</button><div class="quant-engineer-strategy-actions">${actions(product)}</div></article>`;
+    return `<article class="quant-engineer-strategy-card" data-product-card="${esc(product.id)}"><div class="quant-engineer-card-head"><span class="tag good">组合已完成</span></div><h3>${esc(product.name)}</h3><p>骨架：${esc(assembly.skeleton.id)} · ${esc(assembly.skeleton.version)}</p><p>组合：${assembly.factor_bindings.map(binding => `${esc(binding.factor_id)} × ${esc(binding.weight)}`).join(' ＋ ')}</p><p>成品版本：${esc(product.version)}</p><div class="quant-engineer-strategy-actions"><button type="button" data-product-code="${esc(product.id)}">查看生成代码</button><button type="button" data-product-detail="${esc(product.id)}">查看完整定义</button></div><div class="quant-engineer-strategy-actions">${actions(product)}</div></article>`;
   }).join('')}</div>` : '<div class="agent-empty-state">等待工程师完成“因子组合 → 装入策略骨架 → 生成新策略”。单独因子和策略骨架不会进入回测策略池。</div>');
 }
 
@@ -30,17 +65,31 @@ async function refresh() {
   catch (error) { const target = document.querySelector('#quant-engineer-products'); if (target) target.textContent = `组合成品读取失败：${error.message}`; }
 }
 
-async function openProduct(productId) {
+async function openProduct(productId, showCode = false) {
   try {
     const product = await request('/strategy-products/' + encodeURIComponent(productId));
     activeProductId = productId;
     document.querySelector('[data-view-target="quant-engineer"]')?.click();
     document.querySelector('#quant-engineer-detail-kind').textContent = 'Assembled Strategy';
     document.querySelector('#quant-engineer-detail-title').textContent = product.name;
-    document.querySelector('#quant-engineer-detail-body').innerHTML = `<div class="quant-engineer-detail-row"><span>完整组合成品</span><strong>${esc(JSON.stringify(product.definition, null, 2))}</strong></div><div class="quant-engineer-strategy-actions">${actions(product)}</div>`;
+    document.querySelector('#quant-engineer-detail-body').innerHTML = showCode
+      ? `<p>生成器返回并保存的代码；尚未证明可在当前回测引擎执行，也未产生回测绩效。</p><pre class="quant-engineer-code"><code>${esc(product.definition.implementation.code)}</code></pre><div class="quant-engineer-strategy-actions"><button type="button" data-product-download-code="${esc(product.id)}">下载生成代码</button>${actions(product)}</div>`
+      : `<div class="quant-engineer-detail-row"><span>完整组合成品</span><strong>${esc(JSON.stringify(product.definition, null, 2))}</strong></div><div class="quant-engineer-strategy-actions">${actions(product)}</div>`;
     document.querySelector('#quant-engineer-detail-modal').hidden = false;
     document.querySelector('#quant-engineer-detail-close')?.focus();
   } catch (error) { document.querySelector('#quant-engineer-input-status').textContent = error.message; }
+}
+
+async function downloadCode(productId) {
+  try {
+    const product = await request('/strategy-products/' + encodeURIComponent(productId));
+    const language = product.definition.implementation.language;
+    const extension = language === 'python' ? 'py' : ['javascript', 'js'].includes(language) ? 'js' : 'txt';
+    const url = URL.createObjectURL(new Blob([product.definition.implementation.code], { type: 'text/plain;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url; link.download = `${product.name.replace(/[^\w\u4e00-\u9fff.-]+/g, '_').slice(0, 96)}.${extension}`;
+    link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  } catch (error) { document.querySelector('#quant-engineer-input-status').textContent = `代码下载失败：${error.message}`; }
 }
 
 async function publish(productId) {
@@ -62,25 +111,39 @@ async function publish(productId) {
 }
 
 if (document.querySelector('#quant-engineer-view')) {
-  const panel = document.createElement('section');
-  panel.id = 'quant-engineer-products-panel'; panel.className = 'panel quant-engineer-results-panel';
-  panel.innerHTML = '<div class="panel-head"><div><h2>组合完成的策略</h2><p class="quant-engineer-result-summary">工程师完成因子组合与骨架装配后，新策略成品会出现在这里。确认后同步到回测策略池。</p></div><button type="button" class="button-lite" data-product-refresh>刷新成品</button></div><div id="quant-engineer-products" aria-live="polite"></div>';
-  document.querySelector('.quant-engineer-results-panel').after(panel);
   document.addEventListener('click', event => {
+    if (event.target.closest('#quant-engineer-add-to-pool')) {
+      const current = products.filter(product => currentProductIds.includes(product.id) && isCompleteProduct(product));
+      if (generating || !current.length) return;
+      if (current.length === 1 && current[0].poolEntry) { openPool(current[0].poolEntry.id); return; }
+      showProducts();
+      if (current.length === 1) publish(current[0].id);
+      else document.querySelector(`[data-product-card="${CSS.escape(current.find(product => !product.poolEntry)?.id || current[0].id)}"] button`)?.focus();
+      return;
+    }
     if (event.target.closest('[data-product-refresh]')) { refresh(); return; }
     const publishButton = event.target.closest('[data-product-publish]');
     if (publishButton) { publish(publishButton.dataset.productPublish); return; }
+    const code = event.target.closest('[data-product-code]');
+    if (code) { openProduct(code.dataset.productCode, true); return; }
+    const download = event.target.closest('[data-product-download-code]');
+    if (download) { downloadCode(download.dataset.productDownloadCode); return; }
     const detail = event.target.closest('[data-product-detail], [data-quant-open-product]');
     if (detail) { openProduct(detail.dataset.productDetail || detail.dataset.quantOpenProduct); return; }
     const pool = event.target.closest('[data-product-open-pool]');
-    if (pool) {
-      document.querySelector('#quant-engineer-detail-modal').hidden = true;
-      document.querySelector('[data-view-target="data-backtest"]')?.click();
-      window.dispatchEvent(new CustomEvent('platform:select-backtest-strategy', { detail: { strategyId: pool.dataset.productOpenPool } }));
-    }
+    if (pool) openPool(pool.dataset.productOpenPool);
   });
+  window.addEventListener('quant-engineer:analysis-started', () => { generating = true; currentProductIds = []; issues = []; resultError = ''; resultReceived = false; renderResultAction(); });
+  window.addEventListener('quant-engineer:analysis-finished', () => { generating = false; renderResultAction(); });
+  window.addEventListener('quant-engineer:analysis-cleared', () => { generating = false; currentProductIds = []; issues = []; resultError = ''; resultReceived = false; render(); });
   window.addEventListener('quant-engineer:analysis-saved', async event => {
-    try { const analysis = await request('/analyses/' + encodeURIComponent(event.detail.analysisId)); issues = analysis.productIssues || []; } catch { issues = []; }
+    resultReceived = true;
+    try {
+      const analysis = await request('/analyses/' + encodeURIComponent(event.detail.analysisId));
+      issues = analysis.productIssues || [];
+      currentProductIds = (analysis.strategyProducts || []).map(product => product.id);
+      resultError = '';
+    } catch (error) { currentProductIds = []; issues = []; resultError = `本次完整策略读取失败：${error.message}`; }
     await refresh();
   });
   window.addEventListener(STRATEGY_POOL_UPDATED, refresh);

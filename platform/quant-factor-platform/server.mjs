@@ -81,7 +81,7 @@ const outputPath = (...parts) => join(projectRoot, 'outputs', ...parts);
 const bundledPythonPath = '/Users/Admin/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3';
 const pythonExecutable = existsSync(bundledPythonPath) ? bundledPythonPath : (process.env.PYTHON || 'python3');
 const handleStrategyBacktestApi = createStrategyBacktestService({ sendJson, readJsonBody,projectRoot,
-  getLiveStrategies:()=>buildLiveStrategySignals().strategies,
+  getLiveStrategies:()=>{const pack=buildLiveStrategySignals();return [...(pack.formalStrategies||[]),...(pack.strategies||[])];},
   getDefinitions:()=>getStrategyDefinitions() });
 const researchData = createResearchMarketData({ projectRoot, platformRoot: root, pythonExecutable, sendJson });
 const handleReturnMappingApi = createReturnMappingService({ root, projectRoot, pythonExecutable, sendJson, researchData });
@@ -8689,8 +8689,12 @@ async function handleApi(req, res, pathname) {
         sendError(res, '只允许从本平台调用量化工程 API', 403);
         return true;
       }
-      const body = await readJsonBody(req);
-      sendJson(res, await analyzeWithQuantEngineerApi(body));
+      try {
+        const body = await readJsonBody(req);
+        sendJson(res, await analyzeWithQuantEngineerApi(body));
+      } catch (error) {
+        sendJson(res, { error: error.message || '策略生成失败', code: error.code || 'ENGINE_GENERATION_FAILED' }, error.status || (error instanceof SyntaxError ? 400 : 502));
+      }
       return true;
     }
     if (req.method === 'GET' && pathname.startsWith('/quant-engineer-api/documents/') && pathname.endsWith('/download')) {

@@ -117,18 +117,19 @@ test('旧数据库增量迁移与重开保留原骨架、组合成品和入池�
   } finally { database.close(); rmSync(root, { recursive: true, force: true }); }
 });
 
-test('接口支持生成策略直接入池，并拒绝未确认和跨站提交', async t => {
+test('接口不开放骨架发布；拒绝未确认、跨站和覆盖成品内容的提交', async t => {
   const { database } = fixture(t), analysis = database.saveAnalysis({ result: makeProductResult() });
-  let body, sent;
+  const product = analysis.strategyProducts[0]; let body, sent;
   const handle = createQuantEngineerPoolApi({ database, sendJson: (_res, data, status = 200) => { sent = { data, status }; }, readJsonBody: async () => body });
   const req = { method: 'POST', headers: { host: 'localhost:5555' } };
+  assert.equal(await handle(req, {}, `/quant-engineer-api/strategies/${analysis.strategies[0].id}/publish`), false);
   for (body of [null, [], {}, { confirmed: false }, { confirmed: 'true' }, { confirmed: true, weights: { f1: 1 } }]) {
-    await handle(req, {}, `/quant-engineer-api/strategies/${analysis.strategies[0].id}/publish`); assert.equal(sent.status, 400);
+    await handle(req, {}, `/quant-engineer-api/strategy-products/${product.id}/publish`); assert.equal(sent.status, 400);
   }
   body = { confirmed: true };
-  await handle({ ...req, headers: { ...req.headers, origin: 'https://untrusted.invalid' } }, {}, `/quant-engineer-api/strategies/${analysis.strategies[0].id}/publish`); assert.equal(sent.status, 403);
-  await handle(req, {}, `/quant-engineer-api/strategies/${analysis.strategies[0].id}/publish`); assert.equal(sent.status, 201); assert.equal(sent.data.strategy.kind, 'engineer_strategy');
-  await handle(req, {}, `/quant-engineer-api/strategies/${analysis.strategies[0].id}/publish`); assert.equal(sent.status, 200);
+  await handle({ ...req, headers: { ...req.headers, origin: 'https://untrusted.invalid' } }, {}, `/quant-engineer-api/strategy-products/${product.id}/publish`); assert.equal(sent.status, 403);
+  await handle(req, {}, `/quant-engineer-api/strategy-products/${analysis.strategies[0].id}/publish`); assert.equal(sent.status, 404);
+  await handle(req, {}, `/quant-engineer-api/strategy-products/${product.id}/publish`); assert.equal(sent.status, 201);
 });
 
 test('真实HTTP并发确认后，研究列表、回测目录与结果对比池只出现同一组合成品', async t => {

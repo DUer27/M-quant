@@ -43,60 +43,6 @@ export function createStrategyProductStore({ db, getAnalysis, getStrategy }) {
     };
   }
 
-  function publishStrategyDraft(strategyId) {
-    db.exec('BEGIN IMMEDIATE');
-    try {
-      const strategy = getStrategy?.(strategyId);
-      if (!strategy) throw Object.assign(Error('策略草案不存在'), { status: 404 });
-      const productKey = `direct:${strategy.id}`;
-      let product = db.prepare('SELECT * FROM strategy_products WHERE analysis_id = ? AND product_key = ?').get(strategy.analysis_id, productKey);
-      const analysis = getAnalysis(strategy.analysis_id);
-      const timestamp = new Date().toISOString();
-      const definition = strategy.definition || {
-        id: strategy.strategy_key || strategy.id,
-        name: strategy.name,
-        universe: strategy.universe,
-        ranking: strategy.ranking,
-        rebalance: strategy.rebalance,
-        risk: strategy.risk_constraints,
-      };
-      if (!product) {
-        const productId = `product_direct_${randomUUID()}`;
-        db.prepare('INSERT INTO strategy_products (id, analysis_id, product_key, name, version, definition_json, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)').run(
-          productId, strategy.analysis_id, productKey, strategy.name, String(definition.version || definition.contract_version || 'draft'), JSON.stringify(definition), timestamp,
-        );
-        product = db.prepare('SELECT * FROM strategy_products WHERE id = ?').get(productId);
-      }
-      const existing = db.prepare('SELECT * FROM strategy_pool_entries WHERE source_product_id = ?').get(product.id);
-      if (existing) {
-        db.exec('COMMIT');
-        return { created: false, strategy: { ...JSON.parse(existing.definition_json), poolEntry: poolEntry(existing) }, poolEntry: poolEntry(existing) };
-      }
-      const published = {
-        id: `qe_${product.id}`,
-        kind: 'engineer_strategy',
-        name: strategy.name,
-        version: String(definition.version || definition.contract_version || 'draft'),
-        status: 'engineer_pending_backtest',
-        dataPolicy: '工程师生成策略已确认进入回测策略池；确认入池不代表完成交易回测。',
-        source: { module: 'quant-engineer', productId: product.id, strategyId: strategy.id, analysisId: strategy.analysis_id, publishedAt: timestamp },
-        universe: definition.universe || strategy.universe,
-        portfolioRules: { ranking: definition.ranking || strategy.ranking, rebalance: definition.rebalance || strategy.rebalance, entry: definition.entry_rule, exit: definition.exit_rule, risk: definition.risk || strategy.risk_constraints },
-        strategyDefinition: definition,
-        factors: analysis?.factors || [],
-        documentIds: (analysis?.documents || []).map(document => document.id),
-        currentRealDataState: { effectiveNow: ['工程师生成策略定义已保存并进入策略池'], notEffectiveYet: ['本策略执行适配', '对应历史数据核验与实际交易回测'] },
-        canRunBacktest: false,
-      };
-      const serialized = JSON.stringify(published), hash = createHash('sha256').update(serialized).digest('hex');
-      db.prepare('INSERT INTO strategy_pool_entries (pool_id, source_product_id, analysis_id, definition_json, definition_sha256, published_at) VALUES (?, ?, ?, ?, ?, ?)').run(published.id, product.id, strategy.analysis_id, serialized, hash, timestamp);
-      db.prepare("UPDATE strategy_products SET status = 'published' WHERE id = ?").run(product.id);
-      const row = db.prepare('SELECT * FROM strategy_pool_entries WHERE pool_id = ?').get(published.id);
-      db.exec('COMMIT');
-      return { created: true, strategy: { ...published, poolEntry: poolEntry(row) }, poolEntry: poolEntry(row) };
-    } catch (error) { db.exec('ROLLBACK'); throw error; }
-  }
-
   function publishStrategyProduct(productId) {
     db.exec('BEGIN IMMEDIATE');
     try {
@@ -132,5 +78,5 @@ export function createStrategyProductStore({ db, getAnalysis, getStrategy }) {
       return { created: true, strategy: { ...definition, poolEntry: poolEntry(published) }, poolEntry: poolEntry(published) };
     } catch (error) { db.exec('ROLLBACK'); throw error; }
   }
-  return { prepare, saveAnalysisProducts, forAnalysis, api: { getStrategyProduct, listStrategyProducts, publishStrategyProduct, publishStrategyDraft, listPoolStrategies } };
+  return { prepare, saveAnalysisProducts, forAnalysis, api: { getStrategyProduct, listStrategyProducts, publishStrategyProduct, listPoolStrategies } };
 }

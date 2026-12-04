@@ -1,0 +1,28 @@
+{
+  "schema": "exposure-backtest-request.v1",
+  "period": {"start": "2026-11-02", "end": "2026-11-27"},
+  "dateInterpretation": "用户未指定年份，暂按当前年份2026年理解",
+  "source": "用户提供的工程师板块代码",
+  "functionName": "solve_exposure_skeleton",
+  "specification_confirmed": false,
+  "universe": null,
+  "factor_ids": null,
+  "exposure_convention": null,
+  "expected_return_model": null,
+  "benchmark_id": null,
+  "benchmark_weight_source": null,
+  "industry_classification_source": null,
+  "active_lower": null,
+  "active_upper": null,
+  "weight_upper": null,
+  "rebalance_schedule": null,
+  "decision_time_policy": null,
+  "initial_cash": null,
+  "execution_adapter": null,
+  "platformExecutionCandidate": {
+    "signalTiming": "after_close",
+    "executionTiming": "next_open",
+    "note": "现有日线引擎的执行口径；尚未接入本策略"
+  },
+  "note": "null表示尚未指定，不是0、等权或自动默认；保留原函数的规格确认门禁。"
+}

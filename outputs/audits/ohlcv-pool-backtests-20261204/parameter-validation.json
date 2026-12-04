@@ -1,0 +1,168 @@
+{
+  "status": "passed",
+  "scope": "isolated_actual_input_execution_no_formal_database_writes",
+  "reports": [
+    {
+      "id": "ak_volume_trend_quality_combo",
+      "range": {
+        "start": "2026-11-09",
+        "end": "2026-11-20",
+        "baseDate": "2026-11-06",
+        "requestedStart": "2026-11-09",
+        "requestedEnd": "2026-11-20"
+      },
+      "observations": 10,
+      "selectionCount": 20,
+      "rebalanceDays": 3,
+      "initialCash": 345678,
+      "fills": 65,
+      "signals": 3,
+      "checks": {
+        "cashLedger": true,
+        "portfolioValuation": true,
+        "realizedAndOpenPnl": true,
+        "corporateActionLedger": true,
+        "dailyPnlBalance": true,
+        "nonnegativeCash": true,
+        "quantitySettlement": "T+1",
+        "allSignalsBeforeFills": true,
+        "maxHoldings": true
+      }
+    },
+    {
+      "id": "ak_defensive_quality_combo",
+      "range": {
+        "start": "2026-11-09",
+        "end": "2026-11-20",
+        "baseDate": "2026-11-06",
+        "requestedStart": "2026-11-09",
+        "requestedEnd": "2026-11-20"
+      },
+      "observations": 10,
+      "selectionCount": 20,
+      "rebalanceDays": 3,
+      "initialCash": 345678,
+      "fills": 56,
+      "signals": 3,
+      "checks": {
+        "cashLedger": true,
+        "portfolioValuation": true,
+        "realizedAndOpenPnl": true,
+        "corporateActionLedger": true,
+        "dailyPnlBalance": true,
+        "nonnegativeCash": true,
+        "quantitySettlement": "T+1",
+        "allSignalsBeforeFills": true,
+        "maxHoldings": true
+      }
+    },
+    {
+      "id": "ak_mean_reversion_quality_combo",
+      "range": {
+        "start": "2026-11-09",
+        "end": "2026-11-20",
+        "baseDate": "2026-11-06",
+        "requestedStart": "2026-11-09",
+        "requestedEnd": "2026-11-20"
+      },
+      "observations": 10,
+      "selectionCount": 20,
+      "rebalanceDays": 3,
+      "initialCash": 345678,
+      "fills": 70,
+      "signals": 3,
+      "checks": {
+        "cashLedger": true,
+        "portfolioValuation": true,
+        "realizedAndOpenPnl": true,
+        "corporateActionLedger": true,
+        "dailyPnlBalance": true,
+        "nonnegativeCash": true,
+        "quantitySettlement": "T+1",
+        "allSignalsBeforeFills": true,
+        "maxHoldings": true
+      }
+    },
+    {
+      "id": "ak_anti_crowding_reversal_combo",
+      "range": {
+        "start": "2026-11-09",
+        "end": "2026-11-20",
+        "baseDate": "2026-11-06",
+        "requestedStart": "2026-11-09",
+        "requestedEnd": "2026-11-20"
+      },
+      "observations": 10,
+      "selectionCount": 20,
+      "rebalanceDays": 3,
+      "initialCash": 345678,
+      "fills": 74,
+      "signals": 3,
+      "checks": {
+        "cashLedger": true,
+        "portfolioValuation": true,
+        "realizedAndOpenPnl": true,
+        "corporateActionLedger": true,
+        "dailyPnlBalance": true,
+        "nonnegativeCash": true,
+        "quantitySettlement": "T+1",
+        "allSignalsBeforeFills": true,
+        "maxHoldings": true
+      }
+    },
+    {
+      "id": "ak_contraction_breakout_combo",
+      "range": {
+        "start": "2026-11-09",
+        "end": "2026-11-20",
+        "baseDate": "2026-11-06",
+        "requestedStart": "2026-11-09",
+        "requestedEnd": "2026-11-20"
+      },
+      "observations": 10,
+      "selectionCount": 20,
+      "rebalanceDays": 3,
+      "initialCash": 345678,
+      "fills": 55,
+      "signals": 3,
+      "checks": {
+        "cashLedger": true,
+        "portfolioValuation": true,
+        "realizedAndOpenPnl": true,
+        "corporateActionLedger": true,
+        "dailyPnlBalance": true,
+        "nonnegativeCash": true,
+        "quantitySettlement": "T+1",
+        "allSignalsBeforeFills": true,
+        "maxHoldings": true
+      }
+    },
+    {
+      "id": "ak_trend_pullback_reversal_combo",
+      "range": {
+        "start": "2026-11-09",
+        "end": "2026-11-20",
+        "baseDate": "2026-11-06",
+        "requestedStart": "2026-11-09",
+        "requestedEnd": "2026-11-20"
+      },
+      "observations": 10,
+      "selectionCount": 20,
+      "rebalanceDays": 3,
+      "initialCash": 345678,
+      "fills": 57,
+      "signals": 3,
+      "checks": {
+        "cashLedger": true,
+        "portfolioValuation": true,
+        "realizedAndOpenPnl": true,
+        "corporateActionLedger": true,
+        "dailyPnlBalance": true,
+        "nonnegativeCash": true,
+        "quantitySettlement": "T+1",
+        "allSignalsBeforeFills": true,
+        "maxHoldings": true
+      }
+    }
+  ]
+}

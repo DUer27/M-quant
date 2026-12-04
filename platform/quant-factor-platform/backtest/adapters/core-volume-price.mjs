@@ -1,6 +1,7 @@
 import {FIRST_STRATEGY_SPEC,deepFreeze} from '../spec.mjs';
 import {prepareBacktestConfig} from '../contracts.mjs';
 import {timestamp,visibleAt,codesOf} from './data-access.mjs';
+import {validateFactorAvailability} from '../factor-availability.mjs';
 
 const fail=message=>Object.assign(Error(message),{code:'STRATEGY_ADAPTER_BLOCKED',status:409});
 const dayAt=value=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(value));
@@ -15,7 +16,7 @@ function percentileRanks(rows,factor){
   const sorted=rows.map(row=>({code:row.code,value:row.values[factor]})).sort((a,b)=>a.value-b.value||a.code.localeCompare(b.code));
   const ranks=new Map();for(let i=0;i<sorted.length;){let j=i+1;while(j<sorted.length&&sorted[j].value===sorted[i].value)j++;const rank=((i+1+j)/2)/sorted.length;for(let k=i;k<j;k++)ranks.set(sorted[k].code,rank);i=j;}return ranks;
 }
-export function createCorePriceAdapter({config={},dataAccess,strategySpec=FIRST_STRATEGY_SPEC,adapterSpec=CORE_PRICE_ADAPTER,selectCandidates}={}){
+export function createCorePriceAdapter({config={},dataAccess,strategySpec=FIRST_STRATEGY_SPEC,adapterSpec=CORE_PRICE_ADAPTER,selectCandidates,allowVerifiedUndefinedFactors=false}={}){
   const prepared=prepareBacktestConfig(config),settings=prepared.config;
   if(settings.strategy.id!==strategySpec.id||settings.strategy.variant!==strategySpec.variant)throw fail('策略配置与执行适配器不一致');
   if(typeof dataAccess?.getFactorsAsOf!=='function')throw fail('必须提供量价因子数据接口');
@@ -43,17 +44,17 @@ export function createCorePriceAdapter({config={},dataAccess,strategySpec=FIRST_
       const snapshot=await dataAccess.getFactorsAsOf({strategyId:adapterSpec.id,variant:adapterSpec.variant,asOf:context.asOf,sessionDate:context.sessionDate,universeId:universe.id,codes:members,dataSnapshotId:snapshotId});
       if(!snapshot||snapshot.dataSnapshotId!==snapshotId||snapshot.variant!==adapterSpec.variant||snapshot.sessionDate!==context.sessionDate||snapshot.universeId!==universe.id||typeof snapshot.sourceVersion!=='string'||!snapshot.sourceVersion||!Array.isArray(snapshot.rows))throw fail('因子快照版本、策略口径、历史成分或数据日期不匹配');
       visibleAt(snapshot.asOf,context.asOf,'因子快照');
-      const seen=new Set();for(const row of snapshot.rows){
+      const seen=new Set(),undefinedCodes=new Set();for(const row of snapshot.rows){
         if(!memberSet.has(row.code)||seen.has(row.code))throw fail('因子快照包含股票池外代码或重复代码');seen.add(row.code);
         visibleAt(row.dataAsOf,context.asOf,'因子数据');visibleAt(row.availableAt,context.asOf,'因子版本');
         visibleAt(row.availableAt,snapshot.asOf,'因子记录相对快照');
         if(dayAt(timestamp(row.dataAsOf))!==context.sessionDate||timestamp(row.dataAsOf)<close||timestamp(row.availableAt)<timestamp(row.dataAsOf))throw fail('因子日期过期、未覆盖当日收盘或可见时间早于数据时间');
-        for(const factor of adapterSpec.requiredFactors)if(typeof row.values?.[factor]!=='number'||!Number.isFinite(row.values[factor]))throw fail(`因子${factor}缺失或无效，禁止用中性值或零补齐`);
-        for(const factor of adapterSpec.requiredFactors)if(factor!=='kline_event_score'&&(row.values[factor]<0||row.values[factor]>1))throw fail(`因子${factor}未按原策略归一化到0—1`);
+        if(validateFactorAvailability(row,{allowUndefined:allowVerifiedUndefinedFactors,sessionDate:context.sessionDate,requiredFactors:adapterSpec.requiredFactors}))undefinedCodes.add(row.code);
       }
       if(seen.size!==members.length)throw fail('历史股票池存在缺失因子记录');
+      if(selectCandidates&&undefinedCodes.size)throw fail('自定义选股器尚未声明原公式无定义值处理规则');
       const limits=strategySpec.entryThresholds;
-      const eligible=selectCandidates?null:snapshot.rows.filter(({values:v})=>v.trend_alignment>=limits.trend_alignment_min&&v.volume_price_confirmation>=limits.volume_price_confirmation_min&&v.crowding_risk<=limits.crowding_risk_max&&v.volume_price_divergence_risk<=limits.volume_price_divergence_risk_max&&v.trend_extension_risk<=limits.trend_extension_risk_max);
+      const eligible=selectCandidates?null:snapshot.rows.filter(({code,values:v})=>!undefinedCodes.has(code)&&v.trend_alignment>=limits.trend_alignment_min&&v.volume_price_confirmation>=limits.volume_price_confirmation_min&&v.crowding_risk<=limits.crowding_risk_max&&v.volume_price_divergence_risk<=limits.volume_price_divergence_risk_max&&v.trend_extension_risk<=limits.trend_extension_risk_max);
       const ranks=selectCandidates?null:new Map(adapterSpec.requiredFactors.map(factor=>[factor,percentileRanks(eligible,factor)]));
       const rankedCandidates=selectCandidates?selectCandidates(snapshot.rows):eligible.map(row=>({code:row.code,score:Object.entries(strategySpec.factorWeights).reduce((sum,[factor,weight])=>sum+Math.abs(weight)*(weight>=0?ranks.get(factor).get(row.code):1-ranks.get(factor).get(row.code)),0)})).sort((a,b)=>b.score-a.score||a.code.localeCompare(b.code));
       const selectedCodes=rankedCandidates.slice(0,Math.min(settings.portfolio.selectionCount,settings.portfolio.maxHoldings)).map(row=>row.code);

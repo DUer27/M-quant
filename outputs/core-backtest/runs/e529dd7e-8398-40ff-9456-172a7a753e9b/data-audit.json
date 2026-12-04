@@ -1,0 +1,81 @@
+{
+  "status": "passed_for_pool_snapshot",
+  "strategyId": "csi500_low_crowding_reversal_index_enhancement_v0",
+  "tradingDays": 41,
+  "symbols": 551,
+  "universe": "csi500",
+  "membershipPolicy": "point_in_time",
+  "hindsightSelected": false,
+  "excludedRows": 0,
+  "factorNames": [
+    "jq_lcr_active_reversal",
+    "jq_lcr_low_crowding_resilience",
+    "jq_lcr_residual_low_volatility",
+    "jq_lcr_volume_stability",
+    "jq_lcr_gap_risk_control",
+    "jq_lcr_short_reversal"
+  ],
+  "sourcePolicy": "JoinQuant原始历史成分及因子切片 + 新浪原价/历史状态/公司行动标准输入 + 腾讯中证500价格指数；历史重建可见时点为当日收盘后18:30，非当日原始发布归档。未来收益标签已删除；只在有完整原始截面的调仓日生成新信号。",
+  "sourceFiles": [
+    {
+      "file": "outputs/long-backtest/bundle/meta.json",
+      "sha256": "1e908b119aa53211a510412fdcb00386db62410c7a1679c5d5b57652bbd15fd3"
+    },
+    {
+      "file": "outputs/long-backtest/pipeline/completion/bundle-input-audit.json",
+      "sha256": "203420127c5841255407e1ae217f2ec87176e8465a4ab95ee3a4d33cc73eee08"
+    },
+    {
+      "file": "outputs/sources/joinquant/inbox/csi500_lcr_slices/joinquant_csi500_lcr_slice_2025q4_batched.json",
+      "sha256": "be07e5f951f162ed34c0733d30517fc014b209abacf90be0c097f055ae03a865"
+    },
+    {
+      "file": "outputs/sources/joinquant/symbols/csi500_lcr_v1_latest_symbols_20260723-001813.csv",
+      "sha256": "5b09011fa5e369b38c5a194c0145ede5408a4470851aaab73d8bdf6d4a277915"
+    },
+    {
+      "file": "outputs/long-backtest/bundle/bars.jsonl",
+      "sha256": "6a8823d8767a7d7be06ca9d3e954eade1709abb0a9308727cbd9f6a771aba1d3"
+    },
+    {
+      "file": "outputs/long-backtest/bundle/securities.jsonl",
+      "sha256": "ee5e473544ac1df1b9c9720335d93dcb6767affb9a87b4fe3177324546013d96"
+    },
+    {
+      "file": "outputs/long-backtest/bundle/calendar.jsonl",
+      "sha256": "a72397331517627051d41f5aa68bc682fc5cb1aff90ded4f1a0522ae75d694e2"
+    },
+    {
+      "file": "outputs/long-backtest/bundle/actions.jsonl",
+      "sha256": "9750de1fc05311bfc78a5e5bf9497ecc5e65f985a1f1301f0bc9da5e90e1bf94"
+    },
+    {
+      "file": "outputs/pool-backtest/source-cache/csi500-tencent-2025-09-30-2025-12-31.json",
+      "sha256": "7d872e6806252f33da443846e4d4405ca95610f4fbb3ba97ca98a52bf158307a"
+    },
+    {
+      "file": "outputs/position-stress/scripts/position_stress_lab.py",
+      "sha256": "8391aba8a6dda6ff4a7b38868ef5ed2fe6e174fc3408628545f6b6f563c4425f"
+    },
+    {
+      "file": "outputs/sources/joinquant/scripts/m_quant_csi500_low_crowding_reversal_index_enhancement.py",
+      "sha256": "d5d845a8e25f48ceaebb1777d6ac4dfa7a0a03e7ecfdca30bef68db91d795eea"
+    },
+    {
+      "file": "outputs/sources/joinquant/scripts/optimize_csi500_lcr_candidates.py",
+      "sha256": "af17c333ee9657cc9c427faaa7f5d175ac89311498a776fe014d11fd121352a4"
+    }
+  ],
+  "sourceScriptSha256": "2b45d39035b350bd21e488b32a9cb8a530994106a1600ed5bd816bfe521f619e",
+  "corporateActions": {
+    "version": "1.0.0",
+    "actions": 69,
+    "duplicatesRemoved": 0,
+    "unsupported": [],
+    "taxNotice": "现金红利采用显式固定税率模拟；默认0%为税前口径，不代表自然人差别化红利税已结清，未实现按持有期补税。"
+  },
+  "limitations": [
+    "固定原权重Top100研究回放；不使用未来收益标签选择权重或当日股票，不代表因子门禁或模拟盘准入通过",
+    "JoinQuant原始历史成分及因子切片 + 新浪原价/历史状态/公司行动标准输入 + 腾讯中证500价格指数；历史重建可见时点为当日收盘后18:30，非当日原始发布归档。未来收益标签已删除；只在有完整原始截面的调仓日生成新信号。"
+  ]
+}

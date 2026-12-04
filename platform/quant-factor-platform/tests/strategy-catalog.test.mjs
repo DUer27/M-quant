@@ -5,6 +5,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {createProjectStrategyCatalog} from '../backtest/strategy-catalog.mjs';
 import {createStrategyBacktestService} from '../backtest/service.mjs';
+import {OHLCV_STRATEGIES} from '../backtest/ohlcv-strategies.mjs';
 
 function fixture(t,{summary=true}={}){
   const root=mkdtempSync(join(tmpdir(),'mquant-strategy-catalog-'));t.after(()=>rmSync(root,{recursive:true,force:true}));
@@ -14,7 +15,8 @@ function fixture(t,{summary=true}={}){
   return {root,options,catalog:createProjectStrategyCatalog(options)};
 }
 test('catalog merges real routes and definitions by ID without turning old results into execution',t=>{
-  const {catalog}=fixture(t),rows=catalog.list().strategies;assert.equal(rows.length,3);assert.equal(rows[0].sources.length,2);assert.equal(rows[0].canConfigure,true);assert.ok(rows.every(row=>row.canRunBacktest===false));
+  const {catalog}=fixture(t),rows=catalog.list().strategies;assert.equal(rows.length,3+OHLCV_STRATEGIES.length);assert.equal(rows[0].sources.length,2);assert.equal(rows[0].canConfigure,true);assert.ok(rows.every(row=>row.canRunBacktest===false));
+  for(const spec of OHLCV_STRATEGIES){const row=rows.find(row=>row.id===spec.id);assert.ok(row);assert.equal(row.canConfigure,true);assert.equal(row.adaptation.localAdapterReady,true);}
 });
 test('archive eligibility stays closed and preflight produces no PnL, fills or NAV',t=>{
   const {catalog}=fixture(t),result=catalog.preflight({strategyId:'core_volume_price_trend_v1',start:'2009-01-01'});assert.equal(result.decision,'blocked');assert.equal(result.canRunBacktest,false);assert.equal(result.archive.backtestEligible,false);assert.equal(result.archive.rangeCoverageVerified,false);assert.equal(result.requestedRange.end,'2026-11-27');assert.equal(result.metrics,null);assert.equal(result.trades,null);assert.equal(result.dailyNav,null);assert.ok(result.blockers.some(row=>row.code==='archive_not_eligible'));
@@ -43,7 +45,7 @@ test('missing archive audit blocks and never reports fallback successful coverag
 test('HTTP service returns the same project registry and gate, with cross-origin POST rejected',async t=>{
   const {options}=fixture(t);let sent;
   const handle=createStrategyBacktestService({...options,sendJson:(_res,data,status=200)=>{sent={data,status};},readJsonBody:async()=>({strategyId:'core_volume_price_trend_v1'})});
-  await handle({method:'GET',headers:{}},{},'/strategy-backtest-api/strategies');assert.equal(sent.data.strategies.length,3);
+  await handle({method:'GET',headers:{}},{},'/strategy-backtest-api/strategies');assert.equal(sent.data.strategies.length,3+OHLCV_STRATEGIES.length);
   await handle({method:'GET',headers:{}},{},'/strategy-backtest-api/adapter-contract');assert.equal(sent.data.firstAdapter.id,'core_volume_price_trend_v1');assert.equal(sent.data.canRunBacktest,false);assert.equal(sent.data.marketDataProviderConnected,false);assert.equal(sent.data.dataAccess.financials.method,'getFinancialsAsOf');
   await handle({method:'POST',headers:{host:'127.0.0.1:5555'}},{},'/strategy-backtest-api/preflight');assert.equal(sent.data.canRunBacktest,false);assert.equal(sent.data.dailyNav,null);
   await handle({method:'POST',headers:{origin:'http://untrusted.invalid',host:'127.0.0.1:5555'}},{},'/strategy-backtest-api/preflight');assert.equal(sent.status,403);

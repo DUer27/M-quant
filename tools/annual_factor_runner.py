@@ -5,8 +5,8 @@ import hashlib
 import json
 import math
 import sqlite3
-import tempfile
 import zlib
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -18,6 +18,42 @@ from core_backtest_factors import FACTOR_NAMES
 from prepare_long_backtest import ROOT, atomic, digest, read
 
 INPUTS = ('meta.json', 'calendar.jsonl', 'securities.jsonl', 'bars.jsonl', 'memberships.jsonl', 'actions.jsonl')
+ZERO_VOLUME_UNDEFINED = ('volume_price_confirmation', 'technical_composite', 'crowding_risk')
+
+
+@contextmanager
+def factor_workspace(folder, identity):
+    """保留已提交的计算检查点；输入和执行版本完全相同才允许复用。"""
+    key = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
+    work = folder/('cache-'+key)
+    work.mkdir(parents=True, exist_ok=True)
+    atomic(work/'identity.json', identity)
+    yield work
+
+
+def factor_payload(row, connection, day):
+    """保留原公式的无定义值，仅识别有原始停牌证据的20日零成交边界。"""
+    values = {k: float(row[k]) for k in FACTOR_NAMES}
+    undefined = [k for k, v in values.items() if not math.isfinite(v)]
+    if not undefined:
+        if any(not 0 <= v <= 1 for k, v in values.items() if k != 'kline_event_score'):
+            raise ValueError(day+' '+row['code']+'因子超出原公式范围')
+        return values, None
+    if set(undefined) != set(ZERO_VOLUME_UNDEFINED) or any(not math.isnan(values[k]) for k in undefined):
+        raise ValueError(day+' '+row['code']+'存在未解释的原公式非有限因子：'+','.join(undefined))
+    records = connection.execute('SELECT date,payload FROM raw WHERE code=? AND date<=? ORDER BY date DESC LIMIT 20', (row['code'], day)).fetchall()
+    bars = [(d, json.loads(p)) for d, p in records]
+    bars = [(d, json.loads(p) if isinstance(p, str) else p) for d, p in bars]
+    if (len(bars) != 20 or bars[0][0] != day
+            or any(b.get('tradestatus') != '0' or b.get('volume') != 0 or b.get('amount') != 0 for _, b in bars)):
+        raise ValueError(day+' '+row['code']+'无定义因子缺少连续20日零成交停牌证据')
+    for key, value in values.items():
+        if key not in undefined and key != 'kline_event_score' and not 0 <= value <= 1:
+            raise ValueError(day+' '+row['code']+'因子超出原公式范围')
+    availability = {'reason': 'zero_volume_20_sessions', 'undefinedFactors': list(ZERO_VOLUME_UNDEFINED),
+                    'windowStart': bars[-1][0], 'windowEnd': day, 'sessions': 20}
+    return {'schema': 'mquant-factor-values.v2', 'values': {k: None if k in undefined else v for k, v in values.items()},
+            'availability': availability}, availability
 
 
 def stream_formula(base, script):
@@ -62,15 +98,21 @@ def load_jsonl(path):
                 raise ValueError(f'{path.name}:{number} {error}') from error
 
 
-def validate_bar(row, code, calendar):
+def validate_bar(row, code, calendar, *, require_execution_fields=True):
     if row.get('code') != code or row.get('date') not in calendar or row.get('adjustflag') != '3':
         raise ValueError(code+'证券、日期或原价口径不符')
-    if row.get('tradestatus') not in ('0', '1') or row.get('isST') not in ('0', '1'):
+    if row.get('tradestatus') not in ('0', '1') or (require_execution_fields and row.get('isST') not in ('0', '1')):
         raise ValueError(code+' '+row.get('date', '')+'缺少逐日状态')
+    if not require_execution_fields and row.get('isST') not in ('0','1',None):
+        raise ValueError(code+'预热ST字段无效')
     if row.get('imputed') or row.get('usesFutureData'):
         raise ValueError(code+'含未来插值，只能进入独立探索性回测')
-    values = {key: float(row[key]) for key in ('open', 'high', 'low', 'close', 'volume', 'amount', 'preclose')}
-    if not all(math.isfinite(v) for v in values.values()) or min(values[k] for k in ('open', 'high', 'low', 'close', 'preclose')) <= 0:
+    keys = ['open', 'high', 'low', 'close', 'volume', 'amount']
+    if require_execution_fields or row.get('preclose') is not None:
+        keys.append('preclose')
+    values = {key: float(row[key]) for key in keys}
+    positive = ['open','high','low','close']+(['preclose'] if 'preclose' in values else [])
+    if not all(math.isfinite(v) for v in values.values()) or min(values[k] for k in positive) <= 0:
         raise ValueError(code+'无效量价字段')
     if min(values['volume'], values['amount']) < 0 or (row['tradestatus'] == '1' and values['volume'] <= 0):
         raise ValueError(code+'成交量额无效')
@@ -125,6 +167,7 @@ def run_factors(bundle, output, script_path, expected_codes=None, progress=lambd
     if expected_calendar is not None and days != [d for d in expected_calendar if '2023-01-01' <= d <= '2025-12-31']:
         raise ValueError('输入日历与三年完整交易日历不一致，禁止缩短区间')
     calendar_set, day_set = set(calendar), set(days)
+    base_date=calendar[calendar.index(days[0])-1]
     for year in (2023, 2024, 2025):
         evidence = meta.get('calendarYears', {}).get(str(year), {})
         if evidence.get('verified') is not True or not evidence.get('source') or evidence.get('sessions') != sum(d.startswith(str(year)) for d in days):
@@ -152,16 +195,22 @@ def run_factors(bundle, output, script_path, expected_codes=None, progress=lambd
     prepare, compute, version = stream_formula(folder/'formula', script)
     folder.mkdir(parents=True, exist_ok=True)
     target = bundle / 'factors.jsonl'
-    # 临时工作库不是正式回测快照，成功后才原子发布完整因子文件。
-    with tempfile.TemporaryDirectory(prefix='factor-', dir=folder) as work:
+    # 工作库不是正式快照；检查点可恢复，完整因子文件仅在成功后原子发布。
+    with factor_workspace(folder, {'inputs': inputs, 'formula': version}) as work:
         connection = sqlite3.connect(Path(work)/'features.sqlite')
         try:
-            connection.executescript('''PRAGMA journal_mode=OFF;
-                CREATE TABLE raw(code TEXT,date TEXT,payload TEXT,PRIMARY KEY(code,date)) WITHOUT ROWID;
-                CREATE TABLE members(date TEXT,code TEXT,available_at TEXT,source TEXT,PRIMARY KEY(date,code)) WITHOUT ROWID;
-                CREATE TABLE features(date TEXT,code TEXT,payload BLOB,PRIMARY KEY(date,code)) WITHOUT ROWID;
-                CREATE TABLE history(code TEXT,date TEXT,raw_close REAL,raw_volume REAL,adjustment_factor REAL,PRIMARY KEY(code,date)) WITHOUT ROWID;''')
-            def insert_file(name, sql, convert):
+            connection.executescript('''PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL; PRAGMA cache_size=-131072;
+                CREATE TABLE IF NOT EXISTS raw(code TEXT,date TEXT,payload TEXT,PRIMARY KEY(code,date)) WITHOUT ROWID;
+                CREATE TABLE IF NOT EXISTS members(date TEXT,code TEXT,available_at TEXT,source TEXT,PRIMARY KEY(date,code)) WITHOUT ROWID;
+                CREATE TABLE IF NOT EXISTS features(date TEXT,code TEXT,payload BLOB,PRIMARY KEY(date,code)) WITHOUT ROWID;
+                CREATE TABLE IF NOT EXISTS history(code TEXT,date TEXT,raw_close REAL,raw_volume REAL,adjustment_factor REAL,PRIMARY KEY(code,date)) WITHOUT ROWID;
+                CREATE TABLE IF NOT EXISTS checkpoints(name TEXT PRIMARY KEY);
+                CREATE TABLE IF NOT EXISTS completed(code TEXT PRIMARY KEY);''')
+            def insert_file(name, table, sql, convert):
+                if connection.execute('SELECT 1 FROM checkpoints WHERE name=?', (name,)).fetchone():
+                    return
+                connection.execute('DELETE FROM '+table)
+                connection.commit()
                 batch = []
                 for item in load_jsonl(bundle/name):
                     batch.append(convert(item))
@@ -170,25 +219,33 @@ def run_factors(bundle, output, script_path, expected_codes=None, progress=lambd
                         connection.commit()
                         batch.clear()
                 connection.executemany(sql, batch)
+                connection.execute('INSERT INTO checkpoints VALUES(?)', (name,))
                 connection.commit()
-            insert_file('bars.jsonl', 'INSERT INTO raw VALUES(?,?,?)', lambda r: (r['code'], r['date'], json.dumps(r['payload'])))
-            insert_file('memberships.jsonl', 'INSERT INTO members VALUES(?,?,?,?)', lambda r: (r['date'], r['code'], r['available_at'], r['source']))
+            insert_file('bars.jsonl', 'raw', 'INSERT INTO raw VALUES(?,?,?)', lambda r: (r['code'], r['date'], json.dumps(r['payload'], separators=(',', ':'))))
+            insert_file('memberships.jsonl', 'members', 'INSERT INTO members VALUES(?,?,?,?)', lambda r: (r['date'], r['code'], r['available_at'], r['source']))
             if connection.execute('SELECT code FROM raw WHERE code NOT IN (SELECT DISTINCT code FROM members) LIMIT 1').fetchone():
                 raise ValueError('存在历史成员以外的证券行情')
+            completed = {r[0] for r in connection.execute('SELECT code FROM completed')}
             for index, (code, stock) in enumerate(sorted(stocks.items())):
+                if code in completed:
+                    continue
                 bars = []
                 for (payload,) in connection.execute('SELECT payload FROM raw WHERE code=? ORDER BY date', (code,)):
                     value = json.loads(payload)
                     if isinstance(value, str):
                         value = json.loads(value)
-                    bars.append(validate_bar(value, code, calendar_set))
+                    # 预热只使用OHLCV和复权值；基准日及实际运行期仍严格核验全部执行字段。
+                    bars.append(validate_bar(value, code, calendar_set,
+                        require_execution_fields=value.get('date','') >= base_date))
                 expected = [d for d in calendar if stock['ipo_date'] <= d <= days[-1] and (not stock.get('out_date') or d < stock['out_date'])]
                 if [r['date'] for r in bars] != expected:
                     raise ValueError(code+'预热或运行期行情不完整，不能跳过缺行')
                 events = actions[code]
                 event_days = [r['dividOperateDate'] for r in events]
-                if len(event_days) != len(set(event_days)) or any(not math.isfinite(float(r['backAdjustFactor'])) or float(r['backAdjustFactor']) <= 0 for r in events):
-                    raise ValueError(code+'复权因子重复或无效')
+                if (len(event_days) != len(set(event_days))
+                        or any('2023-01-01'<=d<=days[-1] and d not in calendar_set for d in event_days)
+                        or any(not math.isfinite(float(r['backAdjustFactor'])) or float(r['backAdjustFactor']) <= 0 for r in events)):
+                    raise ValueError(code+'复权因子重复、运行期事件日期不在交易日历或数值无效')
                 frame = adjusted_price_frame({code: {'bars': bars, 'adjustments': events}}, days[-1])
                 features = prepare(frame)
                 connection.executemany('INSERT INTO history VALUES(?,?,?,?,?)',
@@ -208,11 +265,13 @@ def run_factors(bundle, output, script_path, expected_codes=None, progress=lambd
                     payload = zlib.compress(json.dumps(row, separators=(',', ':'), allow_nan=True).encode(), 1)
                     items.append((day, code, payload))
                 connection.executemany('INSERT INTO features VALUES(?,?,?)', items)
+                connection.execute('INSERT INTO completed VALUES(?)', (code,))
                 if index % 100 == 0 or index+1 == len(stocks):
                     connection.commit()
                     progress({'phase': 'factor_indicators', 'processed': index+1, 'total': len(stocks)})
             connection.commit()
-            count, minimum, maximum = 0, None, None
+            count, minimum, maximum, undefined_rows = 0, None, None, 0
+            undefined_cases = []
             temporary = Path(work)/'factors.jsonl'
             with temporary.open('w', encoding='utf-8', newline='\n') as stream:
                 for index, day in enumerate(days):
@@ -237,12 +296,14 @@ def run_factors(bundle, output, script_path, expected_codes=None, progress=lambd
                     frame = pd.DataFrame(rows)
                     frame['date'] = pd.to_datetime(frame['date'])
                     actual = compute(frame, {pd.Timestamp(day): eligible}, Histories(connection, day))
-                    if set(actual['code']) != eligible or len(actual) != len(eligible) or not np.isfinite(actual[FACTOR_NAMES].to_numpy()).all():
-                        raise ValueError(day+'原公式未生成完整有限因子')
+                    if set(actual['code']) != eligible or len(actual) != len(eligible):
+                        raise ValueError(day+'原公式未生成完整因子截面')
                     for row in actual.sort_values('code').to_dict('records'):
-                        values = {k: float(row[k]) for k in FACTOR_NAMES}
-                        if any(not 0 <= v <= 1 for k, v in values.items() if k != 'kline_event_score'):
-                            raise ValueError(day+'因子超出原公式范围')
+                        values, availability = factor_payload(row, connection, day)
+                        if availability:
+                            undefined_rows += 1
+                            if len(undefined_cases) < 50:
+                                undefined_cases.append({'date': day, 'code': row['code'], **availability})
                         stream.write(json.dumps({'date': day, 'code': row['code'], 'payload': values,
                                                  'available_at': day+'T18:30:00+08:00'}, allow_nan=False)+'\n')
                     count += len(actual)
@@ -260,6 +321,8 @@ def run_factors(bundle, output, script_path, expected_codes=None, progress=lambd
               'firstDate': days[0], 'lastDate': days[-1], 'rows': count, 'minMembers': minimum, 'maxMembers': maximum,
               'formula': version, 'sourceFileSha256': digest(script_path), 'inputSha256': inputs,
               'factorsSha256': digest(target), 'canRunBacktest': False}
+    report.update(originalUndefinedRows=undefined_rows, originalUndefinedCases=undefined_cases,
+                  undefinedFactorPolicy='仅连续20日零成交停牌导致的原公式NaN保留为null，按原始准入门槛拒绝入选；不补零、不缩池')
     atomic(output/'factor-run.json', report)
     meta['formula'] = version
     meta.setdefault('evidence', {})['factorWarmup'] = {'verified': True, 'source': 'pipeline/factor-run.json',

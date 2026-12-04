@@ -6,6 +6,7 @@ import hashlib
 import json
 import sqlite3
 import sys
+import time
 import uuid
 from collections import Counter
 from datetime import date, datetime, timezone
@@ -26,7 +27,16 @@ def atomic(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_name(path.name + '.' + uuid.uuid4().hex + '.tmp')
     temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False), encoding='utf-8')
-    temporary.replace(path)
+    # Windows的读取方或杀毒扫描可能短暂持有不允许删除的句柄。
+    # 保留同一临时文件重试原子替换；持续拒绝仍抛错，不破坏旧文件。
+    for attempt in range(12):
+        try:
+            temporary.replace(path)
+            return
+        except PermissionError:
+            if attempt == 11:
+                raise
+            time.sleep(min(.02 * 2 ** attempt, .4))
 
 
 def digest(path):

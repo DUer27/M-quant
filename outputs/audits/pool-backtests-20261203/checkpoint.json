@@ -1,0 +1,11 @@
+{
+  "savedAt": "2026-12-03T20:42:22.333715+08:00",
+  "progressFile": "C:\\Users\\20298\\Documents\\GitHub\\M-quant\\docs\\progress-strategy-pool-backtests-20261203.md",
+  "sourceArchive": "C:\\Users\\20298\\Documents\\GitHub\\M-quant\\outputs\\audits\\pool-backtests-20261203\\source-backup\\source-checkpoint-20261203-204222.zip",
+  "archiveSha256": "22a46ac7a5b59f3f9f2c585093a6c2d2358eb898191cbf6c7463b69eae48c768",
+  "patch": "C:\\Users\\20298\\Documents\\GitHub\\M-quant\\outputs\\audits\\pool-backtests-20261203\\source-backup\\working-changes-20261203-204222.patch",
+  "sourceFiles": 27,
+  "gitCommitted": false,
+  "gitPushed": false,
+  "backendRestarted": false
+}

@@ -18,7 +18,7 @@ export function historicalExecutionRule(symbol,day,bar,stock){
   const ruleVisible=typeof bar.ruleAvailableAt==='string'&&Number.isFinite(Date.parse(bar.ruleAvailableAt))
     &&Date.parse(bar.ruleAvailableAt)<=Date.parse(day+'T09:30:00+08:00');
   const rule=isBse?{id:'BSE',minimum:100,step:1,limit:.3,maxOrder:1000000}
-    :/^688\d{3}$/.test(code)?{id:'STAR',minimum:200,step:1,limit:.2,maxOrder:100000}
+    :/^68[89]\d{3}$/.test(code)?{id:'STAR',minimum:200,step:1,limit:.2,maxOrder:100000}
     :/^30\d{4}$/.test(code)?{id:'CHINEXT',minimum:100,step:100,limit:.2,maxOrder:300000}
     :/^(?:00|60)\d{4}$/.test(code)?{id:'MAIN',minimum:100,step:100,limit:bar.isST==='1'?.05:.1,maxOrder:1000000}
     :null;

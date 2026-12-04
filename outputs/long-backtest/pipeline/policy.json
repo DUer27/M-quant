@@ -42,20 +42,27 @@
     },
     {
       "id": "status_actions_gaps",
-      "status": "in_progress",
-      "detail": "历史ST逐日标记专项已验收；继续核验停复牌、公司行动、特殊交易阶段和行情缺口。"
+      "status": "completed",
+      "detail": "历史全A逐日状态、原始量价、复权、普通分红送转及每日限价全部装配核验；特殊重整事件保留持仓保护。",
+      "verifiedAt": "2026-12-04T08:10:21.597445+00:00"
     },
     {
       "id": "all_a_factors",
-      "status": "pending"
+      "status": "completed",
+      "detail": "完整5596只历史证券、727个交易日的原策略全A因子实际重算通过。",
+      "verifiedAt": "2026-12-04T08:10:21.609359+00:00"
     },
     {
       "id": "immutable_snapshot",
-      "status": "pending"
+      "status": "completed",
+      "detail": "标准输入及因子已冻结为SHA-256标识的只读SQLite快照，等待同一快照整段账户验收。",
+      "verifiedAt": "2026-12-04T08:10:21.618841+00:00"
     },
     {
       "id": "three_year_validation",
-      "status": "pending"
+      "status": "completed",
+      "detail": "完整三年实际回测、账户平衡、逐年统计及平台结果库读回复算验收通过。",
+      "verifiedAt": "2026-12-04T08:18:14.588384+00:00"
     }
   ],
   "masterSummary": {
@@ -66,5 +73,6 @@
     "unresolvedSymbolEffectiveDates": 0,
     "verifiedSymbolMappings": 249,
     "symbolHistoryFingerprint": "faba20fc4448a9a5f07c8c88b0719fe12f5a2584fe6f1344318173057b1732c2"
-  }
+  },
+  "updatedAt": "2026-12-04T08:18:14.588397+00:00"
 }
