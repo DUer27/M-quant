@@ -1,0 +1,390 @@
+{
+  "schema": "mquant-annual-release.v1",
+  "repository": "DUer27/M-quant",
+  "releaseTag": "annual-data-2023-2025-5965519cec97",
+  "period": {
+    "start": "2023-01-01",
+    "end": "2025-12-31"
+  },
+  "compression": "gzip",
+  "databaseBytes": 5159571456,
+  "snapshot": {
+    "snapshotId": "5965519cec9743fd1c922fc96671ad830fb3f881d9b56d1e9c9b9b7823390f09",
+    "sha256": "5965519cec9743fd1c922fc96671ad830fb3f881d9b56d1e9c9b9b7823390f09",
+    "file": "data.sqlite",
+    "counts": {
+      "calendar": 977,
+      "securities": 5596,
+      "bars": 5081502,
+      "memberships": 3880107,
+      "factors": 3693557,
+      "actions": 67941,
+      "benchmark": 728
+    },
+    "period": null,
+    "universe": {
+      "id": "all_a",
+      "membership": "point_in_time",
+      "includeDelisted": true
+    },
+    "inputSha256": {
+      "meta.json": "5747c35423c9fc1c58af10da01ef16a5074284cb14eced4d92d0df022ea6f7b1",
+      "calendar.jsonl": "a72397331517627051d41f5aa68bc682fc5cb1aff90ded4f1a0522ae75d694e2",
+      "securities.jsonl": "ee5e473544ac1df1b9c9720335d93dcb6767affb9a87b4fe3177324546013d96",
+      "bars.jsonl": "6a8823d8767a7d7be06ca9d3e954eade1709abb0a9308727cbd9f6a771aba1d3",
+      "memberships.jsonl": "a5c3e936a09297a0713d5f506bf005835fca616c4f39507d6afb4ea1e0b9261c",
+      "factors.jsonl": "c7129ea5ec2a8348c8b02ebf3c7ec3f8693f47d35b889b5346fc8a8caf62c87d",
+      "actions.jsonl": "9750de1fc05311bfc78a5e5bf9497ecc5e65f985a1f1301f0bc9da5e90e1bf94",
+      "benchmark.jsonl": "3bb958c5c6f140a2db4ad77754f6e855383dccc63d1a6be7e53936030213c44a"
+    },
+    "formula": {
+      "formulaSha256": "54ca6046567a40ad03179f030fb4fcfea17c1fada565af89917eb886d473f4b4",
+      "sourceScriptSha256": "28f2d146dde4d36d45633dbb04ab0524856a6619b512b7c75e48a434497e51dc",
+      "source": "server.mjs:buildJoinQuantStrategyHistoricalScript",
+      "factorWeights": {
+        "volume_price_confirmation": 0.35,
+        "trend_alignment": 0.3,
+        "technical_composite": 0.15,
+        "kline_event_score": 0.1,
+        "crowding_risk": -0.2,
+        "volume_price_divergence_risk": -0.15,
+        "trend_extension_risk": -0.1
+      },
+      "transform": "仅抽取因子计算，删除未来收益研究列；门槛与权重由现有核心策略适配器执行",
+      "batchExecutionSha256": "394d1ec9a5e1f9fe1b49e979ca8ce86a3520e9a461580c81fe493be2cbde1414",
+      "numericBoundaryPolicy": "接近比较边界的证券逐日按原归一化顺序重算，禁止由缩放舍入改变K线和均线信号",
+      "batchMethod": "因子表达式不变；按日期索引选择截面，输入使用历史生效因子的后复权单位",
+      "streamExecutionSha256": "3753866dfb9fb7cdc869f19a0e9d4da014519cbce0685a52d2ab166538ef4c3c",
+      "componentSha256": "2b404a20706a2f48c5e2600d8e05d39e4665619a1428f135787601313286b0b4",
+      "dependenciesSha256": {
+        "annual_factor_batch.py": "1d5bbcc9db6b5dfe301263b3e71f789d8283915d6956b72f480bca8809fb4d8c",
+        "core_backtest_factors.py": "b09d3989f6e12a429794501532e465004dfe75623ee74f9055d268ca45383d3a"
+      }
+    },
+    "builderSha256": "996355190397dbe811dab05b051df4be8e9ecd79593ec9c3f295c29bc44b6797",
+    "createdAt": "2026-12-04T07:29:41.521138+00:00",
+    "status": "awaiting_engine_audit"
+  },
+  "parts": [
+    {
+      "index": 1,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part001",
+      "bytes": 16000000,
+      "sha256": "1bd6533922df7cc7ea3fb4a969d6a37ef6b380f4f909035d6366c66f641ffc48"
+    },
+    {
+      "index": 2,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part002",
+      "bytes": 16000000,
+      "sha256": "a54205ddeb0176355535d9547c1bdcedf595cc504c43f271a1dbb8deb01361d0"
+    },
+    {
+      "index": 3,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part003",
+      "bytes": 16000000,
+      "sha256": "2a71c87ccfe9257603b2c2a5bf76203a82863d8e657c686c1762f347290a975a"
+    },
+    {
+      "index": 4,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part004",
+      "bytes": 16000000,
+      "sha256": "9afd0fdebaa7756d605fc7ce5afcca31b57982a0615e13c7a3bc7f2bfb1ad209"
+    },
+    {
+      "index": 5,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part005",
+      "bytes": 16000000,
+      "sha256": "61c402536193ebb6aefd46a5d1bb9794a8e965e615031840e093fd17afbe50f9"
+    },
+    {
+      "index": 6,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part006",
+      "bytes": 16000000,
+      "sha256": "8b76de9f87c47031cd454930db37f4d700e8acd474c9bc0340683a230eacc268"
+    },
+    {
+      "index": 7,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part007",
+      "bytes": 16000000,
+      "sha256": "2bb5aca8ecac1a63092e82196cbf69ceb4c4df42aa250be6c6fce2e21608418f"
+    },
+    {
+      "index": 8,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part008",
+      "bytes": 16000000,
+      "sha256": "f754fb55d2851cd048d0889c79fe75cc40b4f2da6f8f3238dfe6aea8e0f92dc9"
+    },
+    {
+      "index": 9,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part009",
+      "bytes": 16000000,
+      "sha256": "1e56df3b5a25317646bc032086b5a25fef6276ea51b3982c8f6dc753ae43934b"
+    },
+    {
+      "index": 10,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part010",
+      "bytes": 16000000,
+      "sha256": "890d61f7616d5ba9f936875e263e722aaadcb7cab34354cac7165ab3eb6e24e1"
+    },
+    {
+      "index": 11,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part011",
+      "bytes": 16000000,
+      "sha256": "1e6b019db4e5c1be12136a1b95fbefcca5a2737219008f188dfcb16f6efe0246"
+    },
+    {
+      "index": 12,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part012",
+      "bytes": 16000000,
+      "sha256": "f7ebc6638632ab9d9cabed142409ff231e48caa7d5fa83350b3d95391c12cd2c"
+    },
+    {
+      "index": 13,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part013",
+      "bytes": 16000000,
+      "sha256": "494990b6708b8119df8c445cc7d32d201c995f9d1dcf01bf431808b4fb27bbda"
+    },
+    {
+      "index": 14,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part014",
+      "bytes": 16000000,
+      "sha256": "6508b8661c37463a4ba7d7224818b238eaba999a68c9a7eea5e984c202fb90fc"
+    },
+    {
+      "index": 15,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part015",
+      "bytes": 16000000,
+      "sha256": "f536daf7a1670c652db8ed662d92c07073a5ccb3fe1d9eb47bb655388c12d3a9"
+    },
+    {
+      "index": 16,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part016",
+      "bytes": 16000000,
+      "sha256": "1e6dbdacb41d4264b260546e5be8753366adec8bd1c555d532d0b692948a51e6"
+    },
+    {
+      "index": 17,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part017",
+      "bytes": 16000000,
+      "sha256": "04792531b4d602da302666bfad88477527447ffff848b535cb13a4b06f5759d6"
+    },
+    {
+      "index": 18,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part018",
+      "bytes": 16000000,
+      "sha256": "2a64d7567e10c6e4f7735949a1223639a1dcd917d88fa33474bebffde4fc118e"
+    },
+    {
+      "index": 19,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part019",
+      "bytes": 16000000,
+      "sha256": "f50c3485716b094bdb8090328fce14745e4973105ced359d7917d067eada0dd2"
+    },
+    {
+      "index": 20,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part020",
+      "bytes": 16000000,
+      "sha256": "dfff240e013132bb9cac554a382d8c5dc6b6d62f1390ef0a86a30990f6a5f37d"
+    },
+    {
+      "index": 21,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part021",
+      "bytes": 16000000,
+      "sha256": "c12c61198cc2a6c54ad52f822a67ff975d3af010fd484fa0d13acede439e982b"
+    },
+    {
+      "index": 22,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part022",
+      "bytes": 16000000,
+      "sha256": "120016e6a3e2d1747449cd792dc068c5f9ae7369afb974e834c24f9da05783bf"
+    },
+    {
+      "index": 23,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part023",
+      "bytes": 16000000,
+      "sha256": "da886a836356e3807be3fce220fec2938292b7a8fc1ce27105c3936beb38eb14"
+    },
+    {
+      "index": 24,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part024",
+      "bytes": 16000000,
+      "sha256": "b3589bf44fbaa5a55cd662547d5f5ab1737a09a27df1cf0276679f44a863968e"
+    },
+    {
+      "index": 25,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part025",
+      "bytes": 16000000,
+      "sha256": "d8b41d4687ff99cdd014910e629706af8309398ebffaaed4377436f3f57853b6"
+    },
+    {
+      "index": 26,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part026",
+      "bytes": 16000000,
+      "sha256": "490bb7ec33fd3f74976725ce34f03ec24985fad618c9e4aa9bceeb002d63dd07"
+    },
+    {
+      "index": 27,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part027",
+      "bytes": 16000000,
+      "sha256": "405ba2c6bcb5fbaede228c0b762201391b708256ce63e17a2a45e956d9f9034d"
+    },
+    {
+      "index": 28,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part028",
+      "bytes": 16000000,
+      "sha256": "907bdb3888d4cf825c06f9895ffe37a3f5a5173972bc042f02037a24582ca394"
+    },
+    {
+      "index": 29,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part029",
+      "bytes": 16000000,
+      "sha256": "50eff2bddc3ea230ec72e64218f83221b0b322450cb120110bda9c415d453450"
+    },
+    {
+      "index": 30,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part030",
+      "bytes": 16000000,
+      "sha256": "8ad89b34aaab26f5c68ac98fd4af41be5e879a3c78e2d43797d8b04fa9ca49be"
+    },
+    {
+      "index": 31,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part031",
+      "bytes": 16000000,
+      "sha256": "efdfe12c2fc36ac998dcfd26ac3bfe6a8b3fea6c0b8efbe4ca3448f69fb63686"
+    },
+    {
+      "index": 32,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part032",
+      "bytes": 16000000,
+      "sha256": "18a0d4d434e0a22bf95f811663211f5faa829f72c78ca96264b81409f5284c02"
+    },
+    {
+      "index": 33,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part033",
+      "bytes": 16000000,
+      "sha256": "dadff544f389278500af57e4adfff2833534e0c7f7a3d4162878c2f03821aa28"
+    },
+    {
+      "index": 34,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part034",
+      "bytes": 16000000,
+      "sha256": "317b587bb516e13aad0b5f8b702893b0453e4d5dca92a435960c302497856dfd"
+    },
+    {
+      "index": 35,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part035",
+      "bytes": 16000000,
+      "sha256": "b7eb4d6519c176e23a011664dfb9cf8e958f06d4b847850e3c8daea11f22c2c9"
+    },
+    {
+      "index": 36,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part036",
+      "bytes": 16000000,
+      "sha256": "d5dbaa342434cb0bf7103700e44ce944be0353f880bbdc73df54059dd3b57cee"
+    },
+    {
+      "index": 37,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part037",
+      "bytes": 16000000,
+      "sha256": "18e42171077cbebe6dc082937cef5392923af183b49c6458b180a8770dcb0435"
+    },
+    {
+      "index": 38,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part038",
+      "bytes": 16000000,
+      "sha256": "84f71b8366ab0e1425365dcbd05713362c41afbf8e151a4a2f2a42d2a1902958"
+    },
+    {
+      "index": 39,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part039",
+      "bytes": 16000000,
+      "sha256": "514d388352928034ed529d0b3236f7930b629a75e5f2fb35d9e7f6fd5b971c80"
+    },
+    {
+      "index": 40,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part040",
+      "bytes": 16000000,
+      "sha256": "c04819ec69a7f281d2322d41d0eba29b6b37ca16338e1d5ae55acc8634ec92fa"
+    },
+    {
+      "index": 41,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part041",
+      "bytes": 16000000,
+      "sha256": "5c47da0460aaa3d65cff06583068bf96d9e504a33eca122d707117e7af0a03c6"
+    },
+    {
+      "index": 42,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part042",
+      "bytes": 16000000,
+      "sha256": "a70ff77587dd2bb097e993e604fc0429148e3adf73bd83c3595d914617f8f153"
+    },
+    {
+      "index": 43,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part043",
+      "bytes": 16000000,
+      "sha256": "77b218f393f6c52c087aad7b30ff2ae187fefa2acc67eb91948efef90357c738"
+    },
+    {
+      "index": 44,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part044",
+      "bytes": 16000000,
+      "sha256": "5d056f8ce2c0dae88b69110bd5e9e6b776af97aabdabe2ca109b84dbaae35609"
+    },
+    {
+      "index": 45,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part045",
+      "bytes": 16000000,
+      "sha256": "c9926fa0f72a30701300ff0dc465fa109bb75d8bc462220040fc6ef2f676e75b"
+    },
+    {
+      "index": 46,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part046",
+      "bytes": 16000000,
+      "sha256": "d729723d4780656b8ae4104e80f59f4d298330a3327ef43290ee8e7fd30ac83e"
+    },
+    {
+      "index": 47,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part047",
+      "bytes": 16000000,
+      "sha256": "5a5b13de32a47a0b257b5a46f0ec7248880ffacaf3a17f0e7c3c76105d1ad3bc"
+    },
+    {
+      "index": 48,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part048",
+      "bytes": 16000000,
+      "sha256": "eedfd618d08e1d8453ef334a025876d56539d1c97d96de3ca182f3b296983dc8"
+    },
+    {
+      "index": 49,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part049",
+      "bytes": 16000000,
+      "sha256": "b4e662842078b147372e7e00b859570258490a5417640f428f60216453529727"
+    },
+    {
+      "index": 50,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part050",
+      "bytes": 16000000,
+      "sha256": "0d3699193ef2cf3797e3da32186e3243ba869914f42f4db29fe45f7326307d0c"
+    },
+    {
+      "index": 51,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part051",
+      "bytes": 16000000,
+      "sha256": "333eafd3a928b083841fed08589f739c07173590cd74737adfb71aea8dd76030"
+    },
+    {
+      "index": 52,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part052",
+      "bytes": 16000000,
+      "sha256": "24e5453bf339ec3b352b338a982a18d8fa99c363acad441f2efcee6979ef47ec"
+    },
+    {
+      "index": 53,
+      "name": "mquant-annual-2023-2025.sqlite.gz.part053",
+      "bytes": 12350636,
+      "sha256": "14c60041ca0843142ca268ab94cfd8bf7af39296e72d8b8844cf3949cd0bc6d2"
+    }
+  ],
+  "installation": "python3 tools/install_annual_backtest_data.py --project-root /opt/m-quant",
+  "scope": "年度核心量价策略的冻结输入，不包含账户、API密钥或工程师上传资料；完整回测仍由执行器核验。"
+}

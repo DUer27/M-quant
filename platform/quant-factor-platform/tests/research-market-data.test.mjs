@@ -84,7 +84,8 @@ test('publication uses the saved daily pool and selected source; file or source 
   assert.equal(api.status('factor-activity','sina').ready,null);
   const outside=join(projectRoot,'outside.csv');
   writeFileSync(outside,csv);
-  unlinkSync(file);symlinkSync(outside,file);
+  unlinkSync(file);
+  try{symlinkSync(outside,file);}catch(error){if(process.platform==='win32'&&['EPERM','EACCES'].includes(error.code)){t.skip('当前Windows账户不允许创建符号链接');return;}throw error;}
   assert.throws(()=>api.resolveInput('factor-activity',ref,cfg));
 });
 test('failed refresh retains old ready separately and never claims its snapshotId',async t=>{

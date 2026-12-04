@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import {randomUUID} from 'node:crypto';
 const root=new URL('../paper-terminal/',import.meta.url);
-export async function deskUI(desk,{stored=new Map(),failAfterCommit=false,liveFeed}={}) {
+export async function deskUI(desk,{stored=new Map(),failAfterCommit=false,liveFeed,now}={}) {
   const html=readFileSync(new URL('continuous.html',root),'utf8'),nodes=new Map(),calls=[],canvas=[],downloads=[],intervals=[];let fail=failAfterCommit;
   const draw=new Proxy({}, {get:(o,k)=>o[k]||((...args)=>{for(const v of args)if(typeof v==='number')assert.ok(Number.isFinite(v),'Canvas '+k+' finite');canvas.push([k,...args]);}),set:(o,k,v)=>(o[k]=v,true)});
   for(const match of html.matchAll(/<(\w+)\b([^>]*\bid="([^"]+)"[^>]*)>/g)){
@@ -18,7 +18,8 @@ export async function deskUI(desk,{stored=new Map(),failAfterCommit=false,liveFe
     }catch(error){if(error.network)throw error;status=400;result={error:error.message};}return {ok:status===200,status,json:async()=>JSON.parse(JSON.stringify(result))};};
   const doc={getElementById:get,querySelectorAll:()=>[],hidden:false,addEventListener(){},createElement:()=>({click(){downloads.push({href:this.href,download:this.download});}})};
   const BlobStub=class{constructor(parts,options){this.parts=parts;this.options=options;downloads.push(this);}};
-  const window={devicePixelRatio:2,addEventListener(){}};const context=vm.createContext({document:doc,window,crypto:{randomUUID},Intl,Date,URL,AbortController,Blob:BlobStub,localStorage:{getItem:k=>stored.get(k)||null,setItem:(k,v)=>stored.set(k,v),removeItem:k=>stored.delete(k)},fetch,encodeURIComponent,console,setTimeout:()=>1,clearTimeout(){},setInterval:fn=>(intervals.push(fn),1)});
+  const Clock=now?class extends Date{constructor(...args){super(...(args.length?args:[now()]));}static now(){return +now();}}:Date;
+  const window={devicePixelRatio:2,addEventListener(){}};const context=vm.createContext({document:doc,window,crypto:{randomUUID},Intl,Date:Clock,URL,AbortController,Blob:BlobStub,localStorage:{getItem:k=>stored.get(k)||null,setItem:(k,v)=>stored.set(k,v),removeItem:k=>stored.delete(k)},fetch,encodeURIComponent,console,setTimeout:()=>1,clearTimeout(){},setInterval:fn=>(intervals.push(fn),1)});
   // Blob URLs are browser-owned; the fixture captures their contents instead of opening files.
   context.URL=class extends URL{static createObjectURL(){return 'blob:test';}static revokeObjectURL(){}};
   vm.runInContext(readFileSync(new URL('assets/js/continuous.js',root),'utf8'),context,{filename:'continuous.js'});

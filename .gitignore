@@ -50,3 +50,10 @@ outputs/core-backtest/runs/*/signals.json
 outputs/audits/**/*-report.json
 outputs/audits/**/regression.log
 outputs/savepoints/
+
+# Release分卷与安装缓存独立发布，不进入普通Git提交。
+outputs/release-bundles/
+outputs/long-backtest/downloads/
+outputs/long-backtest/manifest-history/
+outputs/long-backtest/.annual-data-install.lock
+outputs/long-backtest/snapshots/*/*.installing

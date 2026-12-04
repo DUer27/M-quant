@@ -10,6 +10,11 @@ const fmt = (v, d = 2) => v == null || !Number.isFinite(Number(v)) ? '--' : Numb
 const fmtSigned = (v, d = 2) => (v > 0 ? '+' : '') + fmt(v, d);
 const cls = v => (v > 1e-9 ? 'up' : v < -1e-9 ? 'down' : 'flat');
 const pad2 = n => String(n).padStart(2, '0');
+function dateWithWeekday(value) {
+  const text=String(value),match=/^(\d{4}-\d{2}-\d{2})(.*)$/.exec(text);
+  if(!match||!parseDay(match[1]))return text;
+  return match[1]+' 星期'+'日一二三四五六'[parseDay(match[1]).getDay()]+match[2];
+}
 /* 所有来自数据层/存储的文本在进入 HTML 前统一转义，输入内容永不当作代码 */
 const ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ESC_MAP[c]);

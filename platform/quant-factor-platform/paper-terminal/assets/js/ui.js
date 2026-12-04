@@ -73,7 +73,9 @@ function buildWatchlist() {
   const all = WATCH_CODES.map(code => market.get(code)).filter(Boolean);
   const query = (document.getElementById('watchFilter')?.value || '').trim().toLowerCase();
   const list = all.filter(s => (s.code + ' ' + s.name).toLowerCase().includes(query));
-  els.wlCount.textContent = (query ? list.length + '/' + all.length : all.length) + ' 只';
+  els.wlCount.textContent = CFG?.meta?.mode==='a-share-2026'?
+    (query?list.length+'/'+all.length:all.length)+'只载入 · '+(CFG.meta.coverage?.total||'全')+'只全A库':
+    (query ? list.length + '/' + all.length : all.length) + ' 只';
   els.watchlist.innerHTML = list.map(s =>
     '<div class="wl-row" data-code="' + esc(s.code) + '">' +
     '<div class="wl-l"><b>' + esc(s.name) + '</b><span>' + esc(s.code) + '</span></div>' +

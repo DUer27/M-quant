@@ -18,6 +18,7 @@ function fixture(){
   const root=mkdtempSync(join(tmpdir(),'history-bundle-test-')),bundleDirectory=join(root,'bundle'),config=join(root,'platform/quant-factor-platform/config');mkdirSync(bundleDirectory,{recursive:true});mkdirSync(config,{recursive:true});
   copyFileSync(join(repository,'platform/quant-factor-platform/config/stock-library.json'),join(config,'stock-library.json'));
   copyFileSync(join(sourceBundle,'paper-history-bundle.json'),join(bundleDirectory,'paper-history-bundle.json'));const descriptor=read(join(bundleDirectory,'paper-history-bundle.json'));copyFileSync(join(sourceBundle,descriptor.archive),join(bundleDirectory,descriptor.archive));
+  const archivedLibrary=join(root,'data-bundles/stock-library-history');mkdirSync(archivedLibrary,{recursive:true});copyFileSync(join(sourceBundle,'stock-library-history',descriptor.library_version+'.json'),join(archivedLibrary,descriptor.library_version+'.json'));
   const runtime=join(root,'outputs/live-market-data/providers/sina/daily-raw'),options={projectRoot:root,bundleDirectory,now};
   const write=(p,v)=>{mkdirSync(join(p,'..'),{recursive:true});writeFileSync(p,typeof v==='string'||Buffer.isBuffer(v)?v:JSON.stringify(v));};
   const entries=()=>readHistoryBundleEntries(readFileSync(join(bundleDirectory,descriptor.archive)));
@@ -47,8 +48,18 @@ test('verification-only reports missing targets without creating runtime files',
 test('corrupt or missing tracked archive fails before any data file is installed',()=>use(f=>{
   const file=join(f.bundleDirectory,f.descriptor.archive),bytes=readFileSync(file);bytes[100]^=1;writeFileSync(file,bytes);assert.equal(initializePaperHistoryBundle(f.options).state,'failed');assert.equal(existsSync(join(f.root,'outputs')),false);rmSync(file);assert.equal(initializePaperHistoryBundle(f.options).state,'failed');
 }));
-test('changed stock pool or library version is not rewritten to fit the seed package',()=>use(f=>{
-  const p=join(f.config,'stock-library.json'),lib=read(p);lib.version++;f.write(p,lib);const before=readFileSync(p,'utf8');assert.equal(initializePaperHistoryBundle(f.options).state,'configuration_changed');assert.equal(readFileSync(p,'utf8'),before);assert.equal(existsSync(join(f.root,'outputs')),false);
+test('changed daily targets or an unrelated library cannot inherit the seed package',()=>use(f=>{
+  const p=join(f.config,'stock-library.json'),lib=read(p);lib.version++;lib.stocks.find(s=>s.daily).name='不同日线名称';f.write(p,lib);const before=readFileSync(p,'utf8');assert.equal(initializePaperHistoryBundle(f.options).state,'configuration_changed');assert.equal(readFileSync(p,'utf8'),before);assert.equal(existsSync(join(f.root,'outputs')),false);
+}));
+
+test('inactive full-market additions reuse the pinned history package without changing cache bytes',()=>use(f=>{
+  const report=initializePaperHistoryBundle(f.options);assert.equal(report.state,'initialized');
+  assert.ok(read(join(f.config,'stock-library.json')).stocks.length>500);
+  const entries=f.entries();
+  for(const name of [...entries.keys()].filter(name=>name.startsWith('cache/')))
+    assert.equal(hash(readFileSync(join(f.runtime,name))),hash(entries.get(name)));
+  const p=join(f.config,'stock-library.json'),lib=read(p);lib.id='unrelated-library';f.write(p,lib);
+  assert.equal(initializePaperHistoryBundle(f.options).state,'configuration_changed');
 }));
 test('running or uncheckable collection controls defer initialization without changing the control',()=>use(f=>{
   const p=join(f.runtime,'control.json');for(const control of [{state:'running',started_at:now().toISOString()},{state:'running',started_at:'invalid'}]){f.write(p,control);const before=readFileSync(p,'utf8');assert.ok(['collection_active','control_unreadable'].includes(initializePaperHistoryBundle(f.options).state));assert.equal(readFileSync(p,'utf8'),before);assert.equal(existsSync(join(f.runtime,'cache')),false);}

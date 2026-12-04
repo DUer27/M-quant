@@ -136,9 +136,25 @@ test('没有真实年度快照时不创建收益或把库存当作成功结果',
   const root=mkdtempSync(join(tmpdir(),'mquant-long-service-')),service=createLongBacktestService({projectRoot:root});
   assert.equal(service.spec().canSubmit,false);assert.throws(()=>service.create({}),/全A年度数据未就绪/);assert.equal(service.list().length,0);
 });
+test('只有快照清单但未部署SQLite时明确禁用，不创建运行任务',()=>{
+  const root=mkdtempSync(join(tmpdir(),'mquant-long-manifest-')),dir=join(root,'outputs/long-backtest');mkdirSync(dir,{recursive:true});
+  writeFileSync(join(dir,'latest-snapshot.json'),JSON.stringify({snapshotId:'a'.repeat(64),sha256:'a'.repeat(64),file:'data.sqlite'}));
+  let workers=0;
+  const service=createLongBacktestService({projectRoot:root,workerFactory:()=>{workers++;throw Error('不应启动');}});
+  const spec=service.spec();
+  assert.equal(spec.canSubmit,false);assert.equal(spec.canRunBacktest,false);
+  assert.equal(spec.submissionBlocker.code,'LONG_SNAPSHOT_FILE_MISSING');assert.match(spec.submissionBlocker.message,/清单已更新.*数据库/);
+  assert.throws(()=>service.create({}),error=>error.code==='LONG_SNAPSHOT_FILE_MISSING');
+  assert.throws(()=>openLongDataset(root),error=>error.code==='LONG_SNAPSHOT_FILE_MISSING');
+  assert.equal(workers,0);assert.equal(service.list().length,0);
+});
+
 test('年度后台任务可取消，失败和取消均不发布结果',async()=>{
   const root=mkdtempSync(join(tmpdir(),'mquant-long-jobs-')),dir=join(root,'outputs/long-backtest');mkdirSync(dir,{recursive:true});
-  writeFileSync(join(dir,'latest-snapshot.json'),JSON.stringify({snapshotId:'a'.repeat(64)}));
+  const file=join(root,'test.sqlite'),db=new DatabaseSync(file);db.exec(LONG_SCHEMA);db.close();
+  const sha=createHash('sha256').update(readFileSync(file)).digest('hex'),snap=join(dir,'snapshots',sha);mkdirSync(snap,{recursive:true});
+  writeFileSync(join(snap,'data.sqlite'),readFileSync(file));
+  writeFileSync(join(dir,'latest-snapshot.json'),JSON.stringify({snapshotId:sha,sha256:sha,file:'data.sqlite'}));
   const fake=new EventEmitter();fake.terminate=async()=>0;
   const service=createLongBacktestService({projectRoot:root,workerFactory:()=>fake}),j=service.create({});
   assert.throws(()=>service.create({}),/已有年度任务/);await service.cancel(j.runId);assert.equal(service.get(j.runId).status,'cancelled');assert.throws(()=>service.result(j.runId),/尚未成功/);

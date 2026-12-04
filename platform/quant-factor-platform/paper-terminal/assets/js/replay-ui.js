@@ -1,6 +1,6 @@
 // Server-backed historical simulation; the old T+0 matcher remains disabled.
 const replayUI={active:false,busy:false,current:null,error:null,instructionPreview:null,accountIndex:null,saved:null,overviewError:null,overviewLoading:false,overviewEpoch:0,overviewReadAt:null,portfolioSelection:[],portfolioPickerKey:null,orderEditor:null,showArchivedOrders:false,orderFilter:defaultOrderFilter(),selectedOrderIds:[],batchPreview:null,orderDetailId:null};
-const replaySourceIds=['sina-daily','tdx-history'];
+const replaySourceIds=['sina-daily','tdx-history','a-share-2026'];
 function selectedReplaySourceReady(){return replaySourceIds.includes(bridge.source)&&CFG?.meta?.mode===bridge.source&&!bootState.error;}
 function preferredReplaySource(){return bridge.source==='replay'?(replayUI.current?.sourceId||'sina-daily'):replaySourceIds.includes(bridge.source)?bridge.source:bridge.source==='tdx'?'tdx-history':'sina-daily';}
 function availableReplayCodes(){
