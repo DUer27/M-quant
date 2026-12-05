@@ -47,7 +47,7 @@ export function buildCompletedStrategyProducts(result = {}, history = {}) {
         if (!text(factor.formula || factor.expression)) fail(`因子 ${binding.factor_id} 缺少计算定义`);
         return { ...factor, weight: binding.weight };
       });
-      accepted.push({ productKey: completed.id, name: completed.name, version: completed.version, definition: { ...completed, skeletonDefinition: skeleton, factors: boundFactors } });
+      accepted.push({ productKey: completed.id, name: completed.name, version: completed.version, definition: { ...completed, skeletonDefinition: skeleton, factors: boundFactors, execution_status: completed.execution_status || 'awaiting_backtest_adapter', backtest_status: completed.backtest_status || 'not_run', paper_status: completed.paper_status || 'blocked' } });
     } catch (error) { issues.push({ productKey: product?.id || null, message: error.message }); }
   }
   if (!accepted.length) {
