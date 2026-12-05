@@ -66,12 +66,14 @@ export function initializeUnifiedHistoryBundle({projectRoot,bundleDirectory=defa
     let previous=null;try{previous=parse(readFileSync(receiptPath));}catch{}
     if(previous?.schema!=='mquant.paper-unified-history-receipt.v1')previous=null;
     const target=name=>name.startsWith('unified/')?join(runtime,'unified-history',name.slice(8)):join(runtime,'after-hours/2026',name.slice(12));
-    const work=new Map(),matching={};
+    const work=new Map(),matching={},stamps={};
     for(const [name,f] of files){
       const path=target(name);
       if(!existsSync(path)){result.missing++;work.set(name,{path,priorHash:null});continue;}
-      const actual=hash(readFileSync(path));
-      if(actual===f.sha256){result.preserved++;matching[name]=actual;}
+      const stat=statSync(path),stamp={bytes:stat.size,mtime:stat.mtimeMs},priorStamp=previous?.stamps?.[name];
+      const unchanged=!checkOnly&&previous?.descriptor_sha256===descriptorHash&&previous.files?.[name]===f.sha256&&priorStamp?.bytes===stamp.bytes&&priorStamp?.mtime===stamp.mtime;
+      const actual=unchanged?f.sha256:hash(readFileSync(path));
+      if(actual===f.sha256){result.preserved++;matching[name]=actual;stamps[name]=stamp;}
       else if(previous?.files?.[name]===actual){work.set(name,{path,priorHash:actual});}
       else{result.preserved++;result.local_differences++;}
     }
@@ -107,7 +109,8 @@ export function initializeUnifiedHistoryBundle({projectRoot,bundleDirectory=defa
         }
         for(const [name,item] of work){
           if(!existsSync(item.path))continue;
-          if(hash(readFileSync(item.path))===files.get(name).sha256)matching[name]=files.get(name).sha256;
+          const stat=statSync(item.path);
+          if(hash(readFileSync(item.path))===files.get(name).sha256){matching[name]=files.get(name).sha256;stamps[name]={bytes:stat.size,mtime:stat.mtimeMs};}
           else result.local_differences++;
         }
       }
@@ -115,9 +118,9 @@ export function initializeUnifiedHistoryBundle({projectRoot,bundleDirectory=defa
     if(checkOnly)return {...result,state:work.size?'needs_initialization':result.local_differences?'local_data_preserved':'present',cache_complete:!work.size&&!result.local_differences,message:'随仓库合并历史包校验通过；缺失文件启动时恢复，已有本机修改保留。'};
     result.missing=[...files.keys()].filter(name=>!existsSync(target(name))).length;
     result.cache_complete=!result.missing&&!result.local_differences;
-    if(Object.keys(matching).length&&(work.size||previous?.descriptor_sha256!==descriptorHash)){
+    if(Object.keys(matching).length&&(work.size||previous?.descriptor_sha256!==descriptorHash||!previous?.stamps)){
       mkdirSync(join(receiptPath,'..'),{recursive:true});const temp=receiptPath+'.'+randomUUID()+'.tmp';
-      try{writeFileSync(temp,JSON.stringify({schema:'mquant.paper-unified-history-receipt.v1',bundle_id:d.id,descriptor_sha256:descriptorHash,installed_at:now().toISOString(),complete:result.cache_complete,files:matching},null,2)+'\n',{flag:'wx'});renameSync(temp,receiptPath);}finally{if(existsSync(temp))unlinkSync(temp);}
+      try{writeFileSync(temp,JSON.stringify({schema:'mquant.paper-unified-history-receipt.v1',bundle_id:d.id,descriptor_sha256:descriptorHash,installed_at:now().toISOString(),complete:result.cache_complete,files:matching,stamps},null,2)+'\n',{flag:'wx'});renameSync(temp,receiptPath);}finally{if(existsSync(temp))unlinkSync(temp);}
     }
     result.state=result.local_differences?'local_data_preserved':result.missing?'incomplete':result.imported||result.updated?'initialized':'already_present';
     result.message='合并历史包：'+d.stock_count+'只、'+d.daily_bars+'根日K；恢复'+result.imported+'个文件、更新'+result.updated+'个旧包文件，保留'+result.local_differences+'个本机差异；历史截至'+d.end+'。';return result;

@@ -1,8 +1,8 @@
 {
   "schema": "mquant.unified-distribution-verification.v1",
   "pass": true,
-  "at": "2026-12-05T07:58:28.936Z",
-  "method": "Empty-directory restoration using only repository ZIPs and stock configuration; no network or original runtime files",
+  "at": "2026-12-05T08:07:24.861Z",
+  "method": "Restored into an empty runtime from git archive of the committed repository; no original runtime files or network",
   "bundle_id": "unified-history-20261204-b1689caa8173868e",
   "archives": 17,
   "files_verified": 11165,
@@ -10,7 +10,7 @@
   "daily_bars": 6258863,
   "monthly_bars": 316187,
   "after_hours_known": 2555487,
-  "seconds": 65.343,
+  "seconds": 47.751,
   "initialization": {
     "state": "initialized",
     "source": "a-share-unified",
@@ -132,5 +132,6 @@
         "applicable": 0
       }
     }
-  ]
+  ],
+  "source_git_commit": "43072c336d8f28523b2cf3643d7fc8886b75e4d3"
 }
