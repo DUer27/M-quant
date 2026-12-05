@@ -35,7 +35,23 @@ function fixture(count=1){
 }
 test('年度默认全A连续2023—2025，不继承两周窗口，明确126日预热',()=>{
   const c=prepareLongConfig().config;assert.equal(c.universe.id,'all_a');assert.equal(c.period.start,'2023-01-01');assert.equal(c.period.end,'2025-12-31');assert.equal(c.universe.minListedTradingDays,126);
-  for(const input of [{period:{start:'2023-02-01'}},{period:{end:'2026-12-31'}},{universe:{minListedTradingDays:60}}])assert.throws(()=>prepareLongConfig(input));
+  assert.equal(prepareLongConfig({period:{start:'2023-02-01',end:'2024-05-17'}}).config.period.end,'2024-05-17');
+  for(const input of [{period:{start:'2022-12-31'}},{period:{end:'2026-12-31'}},{universe:{minListedTradingDays:60}},{strategy:{id:'kline_assisted_confirmation'}}])assert.throws(()=>prepareLongConfig(input));
+});
+
+test('原项目日期框可指定三年内任意日区间，跨年和单日均按实际交易日执行',async()=>{
+  for(const period of [
+    {start:'2023-03-13',end:'2023-04-07'},
+    {start:'2023-07-15',end:'2024-02-09'},
+    {start:'2025-10-11',end:'2025-12-11'},
+    {start:'2024-06-18',end:'2024-06-18'},
+  ]){
+    const store=fixture(),expected=store.calendar.filter(date=>date>=period.start&&date<=period.end);
+    const report=await runLongBacktest(store,{period},{runId:'partial-window-test-only',snapshotId:'synthetic-only'});
+    assert.equal(report.observations,expected.length);assert.equal(report.actualRange.start,expected[0]);assert.equal(report.actualRange.end,expected.at(-1));
+    assert.deepEqual(report.config.period,{...period,endPolicy:'explicit'});
+    assert.equal(report.yearly.reduce((n,row)=>n+row.observations,0),expected.length);assert.equal(report.checks.dailyPnlBalance,true);
+  }
 });
 test('印花税按2023-08-28生效日变化，过户费与佣金假设独立',()=>{
   assert.equal(feesOnDate('2023-08-25').stampDutySellRate,.001);assert.equal(feesOnDate('2023-08-28').stampDutySellRate,.0005);
@@ -177,6 +193,9 @@ test('完整三年SQLite快照由真实工作进程执行并归档年度报告�
   const service=createLongBacktestService({projectRoot:root}),job=service.create({});let state;
   const deadline=Date.now()+20000;do{await new Promise(r=>setTimeout(r,50));state=service.get(job.runId);}while(state.status==='running'&&Date.now()<deadline);
   assert.equal(state.status,'succeeded',state.error);const r=service.result(job.runId);
+  assert.equal(state.progress.phase,'completed');
+  const view=service.summary(job.runId);assert.deepEqual(view.metrics,r.metrics);assert.deepEqual(view.series,r.series);
+  assert.equal(view.counts.fills,r.fills.length);assert.ok(readFileSync(join(dir,'runs',job.runId,'summary.json'),'utf8').length>0);
   assert.equal(r.yearly.length,3);assert.equal(r.checks.dailyPnlBalance,true);assert.equal(r.provenance.codeHashes['long-engine.mjs'].length,64);
   assert.match(readFileSync(join(dir,'runs',job.runId,'REPORT.md'),'utf8'),/年度边界不清仓/);
   assert.ok(readFileSync(join(dir,'runs',job.runId,'yearly.csv'),'utf8').includes('2025'));

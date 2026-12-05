@@ -40,7 +40,7 @@ export function createChartPlaybackControls(){
 }
 
 /** 所有策略共用的已完成结果回放；不执行策略，不修改原始曲线或导出。 */
-export function mountChartPlayback({container,controls,fieldAttribute='data-playback',fieldPrefix='',compactTitle}={}){
+export function mountChartPlayback({container,controls,fieldAttribute='data-playback',fieldPrefix='',compactTitle,autoPlay=true}={}){
   if(!container)throw Error('日期回放缺少图表容器');
   if(!controls){controls=createChartPlaybackControls();container.before(controls);}
   container.classList.add('db-chart');
@@ -63,7 +63,7 @@ export function mountChartPlayback({container,controls,fieldAttribute='data-play
     toggle.disabled=replay.disabled=seek.disabled=speedInput.disabled=!report||lastIndex()===0;
     text(toggle,state==='complete'?'重播':intent?'暂停':'播放');
     toggle.setAttribute('aria-pressed',String(intent));
-    text(status,({empty:'等待回测结果',complete:'回放完成',paused:'已暂停',playing:'正在按日期回放',waiting:'图表显示后继续回放'})[state]);
+    text(status,({empty:'等待回测结果',complete:autoPlay?'回放完成':'已展示完整曲线',paused:'已暂停',playing:'正在按日期回放',waiting:'图表显示后继续回放'})[state]);
   }
   function pointAtX(points,x){
     if(!points.length||x<points[0].x)return null;
@@ -151,8 +151,8 @@ export function mountChartPlayback({container,controls,fieldAttribute='data-play
   return {
     setReport(result,nextMode='return'){
       if(!Array.isArray(result?.series)||!result.series.length)throw Error('本次结果没有可回放的净值序列');
-      stopFrame();report=result;mode=nextMode;progress=reducedMotion.matches?lastIndex():0;
-      intent=!reducedMotion.matches&&lastIndex()>0;seek.min='0';seek.max=String(lastIndex());
+      stopFrame();report=result;mode=nextMode;progress=!autoPlay||reducedMotion.matches?lastIndex():0;
+      intent=autoPlay&&!reducedMotion.matches&&lastIndex()>0;seek.min='0';seek.max=String(lastIndex());
       seek.step='1';controls.hidden=false;buildChart();updateVisibility();
     },
     setMode(nextMode){if(!report||nextMode===mode)return;stopFrame();mode=nextMode;buildChart();updateVisibility();},

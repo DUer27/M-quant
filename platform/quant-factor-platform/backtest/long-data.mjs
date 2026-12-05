@@ -28,7 +28,8 @@ const day=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite
 const knownAt=(value,at)=>typeof value==='string'&&Number.isFinite(Date.parse(value))&&Date.parse(value)<=Date.parse(at);
 export function prepareLongConfig(input={}){
   const prepared=prepareBacktestConfig({...input,period:{...LONG_DEFAULT_CONFIG.period,...input.period},universe:{...LONG_DEFAULT_CONFIG.universe,...input.universe}}),c=prepared.config;
-  if(c.period.endPolicy!=='explicit'||!c.period.start.endsWith('-01-01')||!c.period.end.endsWith('-12-31'))throw blocked('年度回测按完整自然年配置，例如2023-01-01至2025-12-31');
+  if(c.period.endPolicy!=='explicit')throw blocked('2023—2025历史回测请明确设置开始日期和结束日期');
+  if(c.strategy.id!==FIRST_STRATEGY_SPEC.id||c.strategy.variant!==FIRST_STRATEGY_SPEC.variant)throw blocked('该历史快照只接通核心量价趋势策略 v1，不能替代其他策略执行');
   if(c.period.start<'2023-01-01'||c.period.end>'2025-12-31')throw blocked('当前年度交易规则验收范围为2023—2025；其他年份须补齐对应有效期规则');
   if(c.benchmark.id!=='000300.XSHG')throw blocked('年度首版基准为沪深300价格指数');
   if(c.universe.minListedTradingDays<126)throw blocked('年度版原公式需要至少126条历史预热，最少上市交易日须明确设置为126或以上');
@@ -99,7 +100,7 @@ export function auditLongData(store,config,{onProgress=()=>{}}={}){
   const dates=calendar.filter(d=>d>=config.period.start&&d<=config.period.end),first=calendar.indexOf(dates[0]),baseDate=calendar[first-1];
   const startYear=Number(config.period.start.slice(0,4)),endYear=Number(config.period.end.slice(0,4));
   if(first<126||!baseDate||!dates.length)throw blocked('缺少完整年度交易日历或126日预热');
-  for(let y=startYear;y<=endYear;y++)if(meta.calendarYears?.[y]?.verified!==true||!meta.calendarYears[y].source||dates.filter(d=>d.startsWith(String(y))).length!==meta.calendarYears[y].sessions)throw blocked(y+'年交易日历不完整或未取得来源证明');
+  for(let y=startYear;y<=endYear;y++)if(meta.calendarYears?.[y]?.verified!==true||!meta.calendarYears[y].source||calendar.filter(d=>d.startsWith(String(y))).length!==meta.calendarYears[y].sessions)throw blocked(y+'年交易日历不完整或未取得来源证明');
   let minMembers=Infinity,maxMembers=0,barRows=0,factorRows=0,originalUndefinedRows=0;
   const seenMembers=new Set(),membersByDay={};
   for(const [index,date] of [baseDate,...dates].entries()){

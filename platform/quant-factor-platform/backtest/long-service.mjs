@@ -7,6 +7,7 @@ import {spawn} from 'node:child_process';
 import {LONG_DEFAULT_CONFIG,prepareLongConfig,inspectLongSnapshot,blocked} from './long-data.mjs';
 import {readAnnualPipeline} from './pipeline-status.mjs';
 import {csvText,createChartSvg} from '../assets/data-backtest-io.js';
+import {saveReportView,readReportView,completedProgress} from './report-view.mjs';
 const read=(path,fallback=null)=>existsSync(path)?JSON.parse(readFileSync(path,'utf8')):fallback;
 function atomic(path,value){mkdirSync(join(path,'..'),{recursive:true});const temp=path+'.'+randomUUID()+'.tmp';writeFileSync(temp,JSON.stringify(value,null,2));renameSync(temp,path);}
 
@@ -16,7 +17,7 @@ export function createLongBacktestService({projectRoot,python=process.env.PYTHON
   for(const id of readdirSync(runs))if(/^[a-f0-9-]{36}$/.test(id)){
     const job=read(join(runs,id,'job.json'));if(job&&['running','queued','cancelling'].includes(job.status))atomic(join(runs,id,'job.json'),{...job,status:'interrupted',error:'平台重启，年度任务中断；不发布部分收益'});
   }
-  const get=id=>{if(!/^[a-f0-9-]{36}$/.test(id||''))throw blocked('年度任务ID无效');const j=read(join(runs,id,'job.json'));if(!j)throw Object.assign(Error('未找到年度任务'),{status:404});return j;};
+  const get=id=>{if(!/^[a-f0-9-]{36}$/.test(id||''))throw blocked('年度任务ID无效');const j=read(join(runs,id,'job.json'));if(!j)throw Object.assign(Error('未找到年度任务'),{status:404});return completedProgress(j);};
   const list=()=>readdirSync(runs).filter(id=>/^[a-f0-9-]{36}$/.test(id)&&existsSync(join(runs,id,'job.json'))).map(get).sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).slice(0,20);
   function spec(){const availability=inspectLongSnapshot(projectRoot),manifest=availability.manifest,readiness=read(join(root,'readiness.json'));
     return {schema:'long-backtest-service.v1',defaults:LONG_DEFAULT_CONFIG,target:'历史沪深北全A，2023—2025连续三年，年度统计不重置账户',
@@ -43,6 +44,7 @@ export function createLongBacktestService({projectRoot,python=process.env.PYTHON
     table('fills.csv',['date','signalDate','code','side','quantity','price','commission','stampDuty','transferFee','cashAfter'],report.fills);
     atomic(join(directory,'corporate-actions.json'),{summary:report.corporateActions,entries:report.corporateActionLedger});
     atomic(join(directory,'result.json'),report);
+    saveReportView(directory,report);
     writeFileSync(join(directory,'return.svg'),createChartSvg(report,'return'));
     writeFileSync(join(directory,'REPORT.md'),`# 全A年度连续回测\n\n运行ID：${report.runId}\n\n请求区间：${report.config.period.start}至${report.config.period.end}\n\n实际交易区间：${report.actualRange.start}至${report.actualRange.end}，${report.observations}日\n\n初始资金：${report.config.account.initialCash}元；期末资产：${report.finalAccount.equity}元\n\n${report.yearly.map(r=>`${r.period}年：策略收益${(r.strategyReturn*100).toFixed(4)}%，基准${(r.benchmarkReturn*100).toFixed(4)}%`).join('\n\n')}\n\n年度边界不清仓、不重置账户或调仓周期。\n\n${report.corporateActions.taxNotice}\n\n${report.provenance.executionModel}\n\n快照SHA-256：${report.provenance.snapshotId}\n`);
     const fraction=report.corporateActions?.fractionalAllocation;
@@ -66,12 +68,21 @@ export function createLongBacktestService({projectRoot,python=process.env.PYTHON
     worker.on('message',event=>{if(active?.id!==id)return;try{
       if(event.type==='progress')atomic(jobPath,{...get(id),progress:event.progress});
       else if(event.type==='failure')finish('failed',{error:event.message,errorCode:event.code});
-      else if(event.type==='result'){const report={...event.report,createdAt:job.createdAt,finishedAt:new Date().toISOString()};save(directory,report);finish('succeeded',{checks:report.checks});atomic(join(root,'latest-run.json'),{runId:id});if(onCompleted)atomic(jobPath,{...get(id),database:onCompleted(get(id),report)});}
+      else if(event.type==='result'){
+        const report={...event.report,createdAt:job.createdAt,finishedAt:new Date().toISOString()};
+        atomic(jobPath,{...get(id),progress:{...get(id).progress,phase:'saving',processed:report.observations,total:report.observations}});
+        save(directory,report);
+        finish('succeeded',{checks:report.checks,progress:{phase:'completed',processed:report.observations,total:report.observations,date:report.actualRange.end}});
+        atomic(join(root,'latest-run.json'),{runId:id});
+        if(onCompleted){let database;try{database=onCompleted(get(id),report);}catch(error){database={status:'pending',error:error.message};}atomic(jobPath,{...get(id),database});}
+      }
     }catch(e){finish('failed',{error:e.message});}});
     worker.on('error',e=>finish('failed',{error:e.message}));worker.on('exit',code=>{if(active?.id===id)finish('failed',{error:'年度工作进程退出：'+code});});
     return get(id);
   }
   async function cancel(id){const job=get(id);if(active?.id!==id)return job;const current=active;active=null;await current.worker.terminate();const saved={...job,status:'cancelled',finishedAt:new Date().toISOString(),error:'用户取消，不发布部分收益'};atomic(join(runs,id,'job.json'),saved);return saved;}
   function result(id){if(get(id).status!=='succeeded')throw blocked('年度任务尚未成功，不展示收益');return read(join(runs,id,'result.json'));}
-  return {spec,prepare,create,list,get,cancel,result};
+  function resultFile(id){if(get(id).status!=='succeeded')throw blocked('年度任务尚未成功，不展示收益');const file=join(runs,id,'result.json');if(!existsSync(file))throw Object.assign(Error('年度完整报告文件缺失，请检查服务器归档'),{status:404});return file;}
+  function summary(id){resultFile(id);return readReportView(join(runs,id));}
+  return {spec,prepare,create,list,get,cancel,result,summary,resultFile,availability:()=>({...inspectLongSnapshot(projectRoot),activeRunId:active?.id||null})};
 }
