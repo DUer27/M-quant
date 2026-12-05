@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-05",
+  "mode": "unified-incremental",
+  "pilot": {
+    "started_at": "2026-12-05T17:16:43.105110+08:00",
+    "finished_at": "2026-12-05T17:17:48.500774+08:00",
+    "expected_date": "2026-12-04",
+    "stage_size": 50,
+    "universe_total": 5582,
+    "coverage": {
+      "total": 50,
+      "processed": 50,
+      "fresh": 50,
+      "stale": 0,
+      "failed": 0
+    },
+    "scope_complete": true,
+    "universe_complete": false,
+    "requests": 100,
+    "added_bars": 0,
+    "filled_fields": 0
+  },
+  "integrity": {
+    "base_files": 5582,
+    "base_changed": [],
+    "protected_files": 27,
+    "protected_changed": [
+      "platform\\quant-factor-platform\\config\\stock-library.json"
+    ]
+  },
+  "runtime": {
+    "ok": true,
+    "daily": {
+      "state": "ready",
+      "enabled": true,
+      "mode": "unified-incremental",
+      "expected_date": "2026-12-04",
+      "stage_size": 50,
+      "scope_complete": true,
+      "universe_complete": false,
+      "successful_days": 1,
+      "requests": 0,
+      "message": "日更阶段50/5582只：已检查50，通过50，待核实0，失败0；历史基包、账户和分钟缓存均未改写。"
+    },
+    "samples": [
+      {
+        "code": "000001",
+        "bars": 1212,
+        "latest": "2026-12-04"
+      },
+      {
+        "code": "600519",
+        "bars": 1212,
+        "latest": "2026-12-04"
+      },
+      {
+        "code": "300750",
+        "bars": 1212,
+        "latest": "2026-12-04"
+      },
+      {
+        "code": "688981",
+        "bars": 1206,
+        "latest": "2026-12-04"
+      },
+      {
+        "code": "920025",
+        "bars": 47,
+        "latest": "2026-12-04"
+      }
+    ]
+  }
+}

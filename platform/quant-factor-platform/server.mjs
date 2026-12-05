@@ -37,6 +37,9 @@ import { createPaperReplay } from './paper-replay.mjs';
 import {createIndependentDaily} from './independent-daily.mjs';
 import {paperWriteAllowed} from './paper-request-policy.mjs';
 import {initializePaperHistoryBundle} from './paper-history-bootstrap.mjs';
+import {initializePaperAshare2026Bundle} from './paper-a-share-bootstrap.mjs';
+import {initializeUnifiedHistoryBundle} from './paper-unified-bootstrap.mjs';
+import {createPaperIntraday} from './paper-intraday.mjs';
 import { createPaperDesk } from './paper-desk.mjs';
 import { createPaperLiveFeed,quoteWorker } from './paper-live-feed.mjs';
 import { createMarketCenter } from './market-center.mjs';
@@ -91,6 +94,10 @@ const stockLibrary = createStockLibrary({projectRoot,platformRoot:root});
 stockLibrary.initialize();
 const bundledHistory=initializePaperHistoryBundle({projectRoot});
 console.log('[paper-history] '+bundledHistory.message);
+const bundledAshare2026=initializePaperAshare2026Bundle({projectRoot});
+console.log('[paper-a-share-2026] '+bundledAshare2026.message);
+const bundledUnified=initializeUnifiedHistoryBundle({projectRoot});
+console.log('[paper-unified-history] '+bundledUnified.message);
 const sourceCatalog = createSourceCatalog({projectRoot});
 const tdxCollection = createTdxCollection({projectRoot,platformRoot:root,python:pythonExecutable,sourceCatalog,transport:'tq_local_http',configFile:'tdx-local.json'});
 const tdxHistory = createTdxHistory({projectRoot,python:pythonExecutable,busy:()=>tdxCollection.status().active});
@@ -103,8 +110,9 @@ const serviceHealth=createServiceHealth({projectRoot,collector:()=>intradayTrial
 const candleHistory=createCandleHistory({projectRoot,parseCsv:parseDelimitedCsv});
 const paperMarket = createPaperMarket({projectRoot, parseCsv:parseDelimitedCsv});
 const independentDaily=createIndependentDaily({projectRoot,python:pythonExecutable});
+const paperIntraday=createPaperIntraday({projectRoot,python:pythonExecutable});
 const sourceRefresh = createSourceRefresh({library:()=>JSON.parse(readFileSync(join(root,'config/stock-library.json'),'utf8').replace(/^\uFEFF/,'')),
-  sourceCatalog,tdx:tdxCollection,tdxHistory,intraday:intradayTrial,daily:marketData,independentDaily,market:paperMarket,bundledHistory});
+  sourceCatalog,tdx:tdxCollection,tdxHistory,intraday:intradayTrial,daily:marketData,independentDaily,market:paperMarket,bundledHistory,bundledAshare2026});
 const paperReplay = createPaperReplay({projectRoot,market:paperMarket});
 const paperDesk = createPaperDesk({projectRoot});
 const marketCenter = (()=>{try{return createMarketCenter({projectRoot,library:()=>JSON.parse(readFileSync(join(root,'config/stock-library.json'),'utf8').replace(/^\uFEFF/,'')),fetchQuotes:codes=>quoteWorker({projectRoot,python:pythonExecutable,codes})});}catch(error){console.error('Market center unavailable:',error.message);const fail=()=>{throw Error('统一行情中心不可用，原账户与文件保留：'+error.message);};return Object.fromEntries(['status','master','security','upsertMaster','syncLibrary','latest','history','ingest','cachedBatch','start','pause','once','cycle','subscribe'].map(k=>[k,fail]));}})();
@@ -8408,6 +8416,7 @@ function normalizeQuantEngineerResult(raw, payload) {
       chars: Number(result.meta?.chars || material.length),
       words: Number(result.meta?.words || material.trim().split(/\s+/).filter(Boolean).length),
       sourceCount: Number(result.meta?.sourceCount || payload.files?.length || 1),
+      skill_version: 'mquant-quant-engineer-v0.0.2',
       market: result.meta?.market || options.market || '中国 A 股',
       universe: result.meta?.universe || options.universe || quantEngineerUniverse,
       goal: result.meta?.goal || options.goal || 'factor_then_strategy',
@@ -8524,6 +8533,128 @@ function enrichQuantEngineerPayload(payload = {}) {
   return { ...payload, material: sections.join('\n\n') };
 }
 
+function generatedStrategyCode(strategy, factors, bindings) {
+  const factorIds = bindings.map(binding => String(binding.factor_id));
+  const weights = Object.fromEntries(bindings.map(binding => [String(binding.factor_id), Number(binding.weight)]));
+  return `"""Generated M-quant strategy. Research definition only; run through the project adapter and data gates before use."""
+from __future__ import annotations
+
+from typing import Mapping, Sequence
+
+FACTOR_IDS = ${JSON.stringify(factorIds)}
+FACTOR_WEIGHTS = ${JSON.stringify(weights, ensure_ascii=False)}
+
+
+def build_strategy_signals(factor_frame, *, top_n=30, max_single_weight=0.10):
+    """Combine validated factor columns into a ranked target portfolio.
+
+    factor_frame must be a pandas-like table indexed by symbol and contain one
+    numeric column per FACTOR_IDS. Missing columns/values are rejected rather
+    than silently filled.
+    """
+    missing = [name for name in FACTOR_IDS if name not in factor_frame.columns]
+    if missing:
+        raise ValueError(f"missing factor columns: {missing}")
+    values = factor_frame[FACTOR_IDS].copy()
+    if values.isna().any().any():
+        raise ValueError("factor inputs contain missing values")
+    ranks = values.rank(pct=True, method="average")
+    score = sum(ranks[name] * FACTOR_WEIGHTS[name] for name in FACTOR_IDS)
+    ranked = score.sort_values(ascending=False)
+    selected = ranked.head(int(top_n))
+    weight = min(float(max_single_weight), 1.0 / max(len(selected), 1))
+    return {
+        "score": score,
+        "ranked": ranked,
+        "target_weights": {str(symbol): weight for symbol in selected.index},
+        "factor_ids": list(FACTOR_IDS),
+        "factor_weights": dict(FACTOR_WEIGHTS),
+    }
+`;
+}
+
+function buildDeterministicStrategyProducts(normalized) {
+  const factors = Array.isArray(normalized.factors) ? normalized.factors : [];
+  const strategies = Array.isArray(normalized.strategies) ? normalized.strategies : [];
+  if (factors.length < 2 || !strategies.length) return [];
+  const factorIds = new Set(factors.map(factor => String(factor.id)));
+  return strategies.map((strategy, index) => {
+    const requested = Array.isArray(strategy.factor_inputs) ? strategy.factor_inputs.map(String).filter(id => factorIds.has(id)) : [];
+    const ids = [...new Set(requested.length >= 2 ? requested : factors.map(factor => String(factor.id)))];
+    if (ids.length < 2) return null;
+    const rawBindings = Array.isArray(strategy.factor_bindings) ? strategy.factor_bindings : [];
+    const validBindings = rawBindings.filter(binding => ids.includes(String(binding?.factor_id)) && typeof binding?.weight === 'number' && Number.isFinite(binding.weight) && binding.weight !== 0);
+    const bindings = validBindings.length >= 2
+      ? validBindings.map(binding => ({ factor_id: String(binding.factor_id), weight: Number(binding.weight), role: binding.role || 'combination_input' }))
+      : ids.map(id => ({ factor_id: id, weight: Number((1 / ids.length).toFixed(8)), role: 'equal_weight_baseline' }));
+    const universe = strategy.universe || normalized.meta?.universe || quantEngineerUniverse;
+    const ranking = strategy.ranking && !/^待/.test(String(strategy.ranking)) ? strategy.ranking : `weighted_rank_sum(${bindings.map(binding => `${binding.factor_id}*${binding.weight}`).join(' + ')})`;
+    const skeletonId = strategy.id || `strategy_${String(index + 1).padStart(2, '0')}`;
+    const version = strategy.version || strategy.contract_version || 'quant-engineer.blueprint.v3';
+    const code = strategy.implementation?.code || generatedStrategyCode(strategy, factors, bindings);
+    return {
+      id: `auto_assembled_${skeletonId}`,
+      kind: 'assembled_strategy',
+      name: `${strategy.name || '工程师策略'} · 完整组合`,
+      version,
+      universe,
+      ranking,
+      rebalance: strategy.rebalance || '按研究资料定义；待回测确认',
+      entry_rule: strategy.entry_rule || '按组合评分排序后，在下一交易日开盘执行',
+      exit_rule: strategy.exit_rule || '调仓时退出未入选持仓；交易限制时保留并复核',
+      risk: strategy.risk || strategy.risk_constraints || '按研究资料定义；待回测确认',
+      implementation: { language: 'python', function_name: strategy.implementation?.function_name || 'build_strategy_signals', code },
+      assembly: { status: 'completed', skeleton: { id: skeletonId, version }, combination_method: validBindings.length >= 2 ? 'model_weighted_combination' : 'equal_weight_baseline', factor_bindings: bindings },
+      validation_requirements: ['策略代码必须使用完整因子输入，并通过数据时点、缺失值、交易状态和回测门禁。'],
+      assembly_mode: validBindings.length >= 2 ? 'server_repaired_model_combination' : 'server_equal_weight_baseline',
+    };
+  }).filter(Boolean);
+}
+
+async function completeStrategyProducts(normalized, endpoint, constrainedPayload) {
+  const products = Array.isArray(normalized.strategy_products) ? normalized.strategy_products : [];
+  const required = ['id', 'kind', 'name', 'version', 'universe', 'ranking', 'rebalance', 'entry_rule', 'exit_rule'];
+  const productNeedsRepair = product => !product || product.kind !== 'assembled_strategy' || product.assembly?.status !== 'completed'
+    || required.some(key => !String(product[key] || '').trim())
+    || !String(product.implementation?.code || '').trim()
+    || !Array.isArray(product.assembly?.factor_bindings)
+    || product.assembly.factor_bindings.length < 2
+    || product.assembly.factor_bindings.some(binding => typeof binding?.weight !== 'number' || !Number.isFinite(binding.weight) || binding.weight === 0);
+  const needsComposition = normalized.factors?.length >= 2 && normalized.strategies?.length
+    && (!products.length || products.some(productNeedsRepair) || normalized.strategies.some(strategy => strategy.factor_link_status !== 'linked'));
+  if (!needsComposition) return normalized;
+  const compositionSystem = `你是 M-quant 的最终策略装配与修复器。请使用给定的 factors、strategies 和已有 strategy_products，生成真正可保存的完整策略成品。不得只返回骨架，不能返回空产品（除非材料确实无法形成策略，并在 validation 明确说明）。每个成品必须包含：id、kind=assembled_strategy、name、version、universe、ranking、rebalance、entry_rule、exit_rule、risk、完整 implementation.code；assembly 必须包含 status=completed、skeleton={id,version}、combination_method、factor_bindings。factor_bindings 至少使用两个不同的 factors，每个 factor_id 必须来自 factors，每个 weight 必须是明确非零数字，并且说明 role。策略的 ranking、过滤、入场、退出和风险规则必须实际引用这些因子。不要只输出三个因子，不要合并掉材料中的独立机制，不要编造回测结果。只输出 JSON：{strategy_products:[],validation:[]}。`;
+  const compositionUser = JSON.stringify({ factors: normalized.factors, strategies: normalized.strategies, strategy_products: products, meta: normalized.meta, constraints: constrainedPayload.constraints });
+  try {
+    const raw = await callQuantEngineerEndpoint(endpoint, constrainedPayload, compositionSystem, compositionUser);
+    if (Array.isArray(raw?.strategy_products) && raw.strategy_products.length) normalized.strategy_products = raw.strategy_products;
+    for (const product of normalized.strategy_products || []) {
+      const skeletonId = product.assembly?.skeleton?.id;
+      const strategy = normalized.strategies?.find(item => item.id === skeletonId);
+      if (!strategy || !Array.isArray(product.assembly?.factor_bindings)) continue;
+      const bindings = product.assembly.factor_bindings;
+      strategy.factor_inputs = [...new Set(bindings.map(binding => String(binding.factor_id || '')))].filter(Boolean);
+      strategy.factor_bindings = bindings;
+      strategy.factor_combination = product.assembly.combination_method || strategy.factor_combination;
+      strategy.factor_link_status = 'linked';
+      strategy.linked_factor_count = bindings.length;
+      strategy.missing_factor_inputs = [];
+    }
+    if (Array.isArray(raw?.validation) && raw.validation.length) normalized.validation = [...(normalized.validation || []), ...raw.validation];
+  } catch (error) {
+    normalized.validation = [...(normalized.validation || []), `策略装配阶段未完成：${error.message}`];
+  }
+  const stillInvalid = !Array.isArray(normalized.strategy_products) || !normalized.strategy_products.length || normalized.strategy_products.some(product => !product?.assembly?.status || !product.implementation?.code || !product.universe || !product.ranking);
+  if (stillInvalid) {
+    const fallbackProducts = buildDeterministicStrategyProducts(normalized);
+    if (fallbackProducts.length) {
+      normalized.strategy_products = fallbackProducts;
+      normalized.validation = [...(normalized.validation || []), '模型组合结果缺少必要字段；已由服务端使用本次因子与策略骨架生成明确标记的加权组合基线。该基线仍需真实数据回测验证。'];
+    }
+  }
+  return normalized;
+}
+
 async function analyzeWithQuantEngineerApi(payload) {
   if (!quantEngineerApiConfigured) {
     const error = new Error(quantEngineerApiKey ? '已配置 API 密钥，但缺少非官方 API Base URL' : '尚未配置量化工程 API 密钥');
@@ -8552,6 +8683,7 @@ async function analyzeWithQuantEngineerApi(payload) {
   for (const endpoint of endpoints) {
     try {
       const normalized = normalizeQuantEngineerResult(await callQuantEngineerEndpoint(endpoint, constrainedPayload, systemPrompt + productCompositionPrompt + ASSEMBLED_EXECUTION_PROMPT, userPrompt), constrainedPayload);
+      await completeStrategyProducts(normalized, endpoint, constrainedPayload);
       lastNormalized = normalized;
       if (!quantEngineerDb.hasAnalysisHash(quantEngineerResultHash(normalized))) return normalized;
       return { ...normalized, duplicate: true, duplicateReason: '模型结果与历史分析相同；已展示本次结果，但未重复写入分析记录。' };
@@ -8616,6 +8748,16 @@ function startQuantEngineerJob(payload) {
 async function handleApi(req, res, pathname) {
   if (await handleQuantEngineerPoolApi(req, res, pathname)) return true;
   if (await researchData.handle(req, res, pathname)) return true;
+  if(pathname==='/paper/api/intraday') {
+    try{
+      if(req.method==='GET'){const url=new URL(req.url,'http://localhost');sendJson(res,paperIntraday.status(url.searchParams.get('code'),url.searchParams.get('provider')||'sina'));return true;}
+      if(req.method==='POST'){
+        if(req.headers.origin&&new URL(req.headers.origin).host!==req.headers.host){sendError(res,'只允许本平台获取今日分时',403);return true;}
+        const body=await readJsonBody(req);sendJson(res,await paperIntraday.refresh(body.code,body.provider||'sina'));return true;
+      }
+      sendError(res,'只支持读取或刷新今日分时',405);return true;
+    }catch(error){sendError(res,error.message,400);return true;}
+  }
   if (pathname === '/market-data-api/source-options' || pathname === '/market-data-api/source-refresh' || pathname === '/market-data-api/source-data') {
     try {
       const url=new URL(req.url,'http://localhost');
@@ -9742,7 +9884,7 @@ function sendPaperPage(res) {
     sendError(res, '模拟盘页面未找到，请检查内置模块。', 404);
     return;
   }
-  const html = readFileSync(paperExecutionIndexPath, 'utf8').replace('id="paperApp"','id="paperApp" data-default-source="'+(bundledHistory.seeded_history?'sina-daily':'sina')+'"');
+  const html = readFileSync(paperExecutionIndexPath, 'utf8').replace('id="paperApp"','id="paperApp" data-default-source="'+(bundledUnified.cache_complete?'a-share-unified':bundledHistory.seeded_history?'sina-daily':'sina')+'"');
   res.writeHead(200, { 'Cache-Control': 'no-store', 'Content-Type': 'text/html; charset=utf-8' });
   res.end(html);
 }
@@ -9846,9 +9988,16 @@ function handlePaperRequest(req, res, pathname) {
   if(pathname==='/market-center'||pathname==='/market-center/'){res.writeHead(200,{'Cache-Control':'no-store','Content-Type':'text/html; charset=utf-8'});createReadStream(join(root,'market-center/index.html')).pipe(res);return true;}
   if (pathname === '/paper/api/market') {
     if (req.method !== 'GET') { sendError(res, '行情接口只支持读取', 405); return true; }
-    const mode = new URL(req.url, 'http://localhost').searchParams.get('source') || 'tdx';
-    try { sendJson(res, paperMarket.get(mode)); }
-    catch (e) { sendJson(res,{error:e.message,code:e.code==='SOURCE_NOT_READY'?e.code:undefined,source:e.source},e.status||(['tdx','network','history','tdx-history','sina','sina-daily'].includes(mode)?503:400)); }
+    const params=new URL(req.url, 'http://localhost').searchParams,mode = params.get('source') || 'tdx';
+    try { sendJson(res, paperMarket.get(mode,{code:params.get('code')})); }
+    catch (e) { sendJson(res,{error:e.message,code:e.code==='SOURCE_NOT_READY'?e.code:undefined,source:e.source},e.status||(['tdx','network','history','tdx-history','sina','sina-daily','a-share-daily','a-share-2026','a-share-unified'].includes(mode)?503:400)); }
+    return true;
+  }
+  if(pathname==='/paper/api/daily-universe'){
+    if(req.method!=='GET'){sendError(res,'全A历史名单接口只支持读取',405);return true;}
+    const params=new URL(req.url,'http://localhost').searchParams;
+    try{sendJson(res,paperMarket.dailyUniverse({query:params.get('q')||'',offset:params.get('offset')||0,limit:params.get('limit')||30}));}
+    catch(error){sendError(res,error.message,400);}
     return true;
   }
   if (pathname.startsWith('/paper/assets/') || pathname === '/paper/data/market.schema.json') {
@@ -9935,6 +10084,7 @@ createServer(async (req, res) => {
   }
   if (handlePaperRequest(req, res, pathname)) return;
   const isApiRequest = pathname.startsWith('/api/')
+    || pathname === '/paper/api/intraday'
     || pathname.startsWith('/factor-activity-api/')
     || pathname.startsWith('/research-data-api/')
     || pathname.startsWith('/strategy-backtest-api/')

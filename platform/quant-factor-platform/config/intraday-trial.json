@@ -51,7 +51,7 @@
     "300015",
     "300033"
   ],
-  "automatic_enabled": true,
+  "automatic_enabled": false,
   "split_collection": {
     "enabled": true,
     "quote_interval_seconds": 15,
@@ -66,9 +66,9 @@
     "000002",
     "000063"
   ],
-  "label": "50只核心股票 · 轻量分钟更新",
+  "label": "日更模式 · 分钟采集仅手动",
   "targeted_recovery": {
-    "enabled": true,
+    "enabled": false,
     "max_symbols": 3,
     "max_requests": 4,
     "delay_seconds": 2,
@@ -76,7 +76,7 @@
     "cooldown_seconds": 180
   },
   "backfill": {
-    "enabled": true,
+    "enabled": false,
     "max_requests_per_day": 20
   }
 }

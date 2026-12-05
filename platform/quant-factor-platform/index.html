@@ -107,6 +107,7 @@
           <p>先选择1—3只进行独立取数验证。保存名单不会启动采集，点击下方取数按钮后才请求行情。</p>
           <div class="intraday-toolbar"><label>搜索股票库 <input type="search" data-sources="search" placeholder="股票代码或名称"></label><strong data-sources="selected">0/3只</strong><button type="button" data-sources="library">进入股票库 / 添加股票</button></div>
           <div class="intraday-table-scroll source-selection-scroll"><table><thead><tr><th>试验选择</th><th>代码</th><th>名称</th><th>市场</th><th>入库分类</th></tr></thead><tbody data-sources="rows"></tbody></table></div>
+          <div class="intraday-toolbar" aria-label="数据来源股票分页"><button type="button" data-sources="previous">上一页</button><span data-sources="page-info" role="status" aria-live="polite"></span><button type="button" data-sources="next">下一页</button></div>
           <div class="market-data-actions"><button type="button" data-sources="save" disabled>保存通达信名单（不启动采集）</button><span data-sources="message" role="status" aria-live="polite"></span></div>
           <section class="tdx-observation" aria-label="通达信取数结果">
             <p class="library-source">此处保留3股报价/分钟权限试验的当轮样本。50只历史日线的下载、同步与逐股条数在本页“通达信历史：覆盖、修订与失败明细”查看，两类任务分开保存。</p>
@@ -279,8 +280,9 @@
             <div data-stock-library="gap-details"></div>
             <p>列出缺失日期，尝试其他来源。找到的行情先保存为候选；多个来源都缺失也不能单独证明停牌。不会补零或直接拼接到主历史。</p>
           </details>
-          <div class="intraday-toolbar"><label>搜索 <input data-stock-library="search" type="search" placeholder="股票代码或名称"></label><label>范围 <select data-stock-library="filter"><option value="all">全部股票</option><option value="original">原股票库</option><option value="tdx">通达信试验名单</option><option value="active">已选采集</option><option value="inactive">管理库备用</option></select></label><span>报价池最多100只，分钟池暂保留50只、核查最多3只；新增报价不自动启用分钟。通达信名单在“数据来源”单独设置。</span></div>
+          <div class="intraday-toolbar"><label>搜索 <input data-stock-library="search" type="search" placeholder="股票代码或名称"></label><label>范围 <select data-stock-library="filter"><option value="all">全部股票</option><option value="original">原股票库</option><option value="tdx">通达信试验名单</option><option value="active">已选采集</option><option value="inactive">管理库备用</option><option value="sh">上海A股</option><option value="sz">深圳A股</option><option value="bj">北京A股</option></select></label><span>管理库容量6000只；报价池最多100只，分钟池暂保留50只、核查最多3只。科创板与北交所可收录，当前采集通道待适配。</span></div>
           <div class="intraday-table-scroll"><table><thead><tr><th>代码</th><th>名称</th><th>日线</th><th>报价</th><th>分钟</th><th>核查</th><th>优先级</th><th>数据准备情况</th><th>操作</th></tr></thead><tbody data-stock-library="rows"></tbody></table></div>
+          <div class="intraday-toolbar" aria-label="股票管理库分页"><button type="button" data-stock-library="previous">上一页</button><span data-stock-library="page-info" role="status" aria-live="polite"></span><button type="button" data-stock-library="next">下一页</button></div>
           <details><summary>批量加入股票管理库</summary><label>每行：代码,名称<textarea data-stock-library="import" rows="4" placeholder="600519,贵州茅台&#10;600036,招商银行"></textarea></label><button type="button" data-stock-library="add">加入草稿（默认不采集）</button></details>
           <div class="market-data-actions"><button type="button" data-stock-library="preview">预览变更</button><button type="button" data-stock-library="apply" disabled>保存，下一轮生效</button></div>
           <div data-stock-library="changes" class="library-source"></div>
@@ -288,7 +290,7 @@
         </section>
         <section id="market-data-panel" class="panel market-data-panel" data-collection-pane="daily" role="tabpanel" aria-labelledby="collection-tab-daily" hidden>
           <section aria-label="全A日线自动更新" id="all-market-daily-panel">
-            <div class="panel-head"><div><h2>全A日线自动更新</h2><span>上海、深圳、北京交易所上市A股</span></div><div class="market-data-actions"><strong data-all-market="state">正在连接…</strong><button type="button" data-all-market="refresh">立即更新全部A股</button><button type="button" data-all-market="toggle">自动更新开关</button></div></div>
+            <div class="panel-head"><div><h2>收盘后日K自动更新</h2><span>沿用当前接口 · 分阶段扩量到沪深北全A</span></div><div class="market-data-actions"><strong data-all-market="state">正在连接…</strong><button type="button" data-all-market="refresh">立即日更当前阶段</button><button type="button" data-all-market="toggle">自动更新开关</button></div></div>
             <p data-all-market="coverage" aria-live="polite">正在读取全A覆盖情况</p>
             <p class="library-source" data-all-market="schedule"></p>
             <p data-all-market="message"></p>
@@ -535,17 +537,22 @@
               <article><span>资料库</span><strong id="quant-engineer-db-documents">0</strong><small>原始文件和文本资料</small></article>
               <article><span>分析记录</span><strong id="quant-engineer-db-analyses">0</strong><small>每次智能体运行的结果</small></article>
               <article><span>因子库</span><strong id="quant-engineer-db-factors">0</strong><small>候选和待验证因子</small></article>
-              <article><span>策略库</span><strong id="quant-engineer-db-strategies">0</strong><small>策略骨架与草案素材</small></article>
+              <article><span>策略骨架池</span><strong id="quant-engineer-db-strategies">0</strong><small>策略框架与草案素材</small></article>
             </div>
             <div class="quant-engineer-db-grid">
               <section><div class="quant-engineer-db-section-head"><h3>最近资料</h3><span>documents</span></div><div id="quant-engineer-db-document-list" class="quant-engineer-db-list"><span class="agent-empty-state">暂无资料</span></div></section>
               <section><div class="quant-engineer-db-section-head"><h3>最近因子</h3><span>factors</span></div><div id="quant-engineer-db-factor-list" class="quant-engineer-db-list"><span class="agent-empty-state">暂无因子</span></div></section>
               <section><div class="quant-engineer-db-section-head"><h3>最近策略</h3><span>strategies</span></div><div id="quant-engineer-db-strategy-list" class="quant-engineer-db-list"><span class="agent-empty-state">暂无策略</span></div></section>
             </div>
+            <section class="quant-engineer-complete-pool-section" aria-labelledby="quant-engineer-complete-pool-title">
+              <div class="quant-engineer-library-heading"><div><h3 id="quant-engineer-complete-pool-title">完整策略池</h3><span id="quant-engineer-complete-pool-count">0 个完整策略</span></div><span class="tag neutral">自动因子组合</span></div>
+              <p class="quant-engineer-result-summary">模型完成分析后，服务端自动把因子与策略骨架组合成完整策略；只有通过因子引用、权重、骨架、规则和代码校验的成品才会出现在这里。</p>
+              <div id="quant-engineer-complete-strategy-library" class="quant-engineer-strategy-library-grid"><div class="agent-empty-state">暂无完整策略，等待模型自动组合。</div></div>
+            </section>
           </section>
           <section class="panel quant-engineer-library-panel" aria-labelledby="quant-engineer-library-title">
             <div class="panel-head">
-              <div><p class="eyebrow">05 · Persistent Libraries</p><h2 id="quant-engineer-library-title">因子库与策略库</h2><p class="quant-engineer-result-summary">这里保存因子与策略骨架素材。整合后的完整策略，请在上方“生成结果”中确认加入回测池。</p></div>
+              <div><p class="eyebrow">05 · Persistent Libraries</p><h2 id="quant-engineer-library-title">因子池与策略骨架池</h2><p class="quant-engineer-result-summary">这里保存因子和策略骨架素材。模型自动组合后的完整策略，统一保存在下面的“完整策略池”。</p></div>
               <span class="tag neutral">可点击查看详情</span>
             </div>
             <section class="quant-engineer-library-section" aria-labelledby="quant-engineer-factor-library-title">
@@ -553,7 +560,7 @@
               <div id="quant-engineer-factor-library-grid" class="quant-engineer-factor-grid quant-engineer-library-scroll"><div class="agent-empty-state">暂无已保存因子</div></div>
             </section>
             <section class="quant-engineer-library-section" aria-labelledby="quant-engineer-strategy-library-title">
-              <div class="quant-engineer-library-heading"><div><h3 id="quant-engineer-strategy-library-title">策略库</h3><span id="quant-engineer-strategy-library-count">0 个策略</span></div><input id="quant-engineer-strategy-library-search" class="quant-engineer-library-search" type="search" placeholder="搜索策略名称、股票范围或逻辑" aria-label="搜索策略库" /></div>
+              <div class="quant-engineer-library-heading"><div><h3 id="quant-engineer-strategy-library-title">策略骨架池</h3><span id="quant-engineer-strategy-library-count">0 个策略</span></div><input id="quant-engineer-strategy-library-search" class="quant-engineer-library-search" type="search" placeholder="搜索策略名称、股票范围或逻辑" aria-label="搜索策略库" /></div>
               <div id="quant-engineer-strategy-library-grid" class="quant-engineer-strategy-library-grid quant-engineer-library-scroll"><div class="agent-empty-state">暂无已保存策略</div></div>
             </section>
           </section>

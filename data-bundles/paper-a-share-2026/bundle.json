@@ -1,0 +1,22 @@
+{
+  "schema": "mquant.paper-a-share-2026-bundle.v1",
+  "id": "paper-a-share-2026-full-universe-20261204",
+  "archive": "paper-a-share-2026-universe.zip",
+  "sha256": "a841911ada0ecfb1d480a8f07e8be6e8dc2c395bed0c5d9c3719e630b9869031",
+  "index_sha256": "8af3910c3534d1f01774465ba91a4e3b4ea7050a16e57de223a346f73d0aadb2",
+  "pool_id": "9d7340ac-3fc8-4123-b1c4-00bb14c69fe5",
+  "pool_version": 5,
+  "start": "2026-01-01",
+  "end": "2026-12-04",
+  "generated_at": "2026-12-05T13:04:54.913514+08:00",
+  "stock_count": 5582,
+  "daily_bars": 1227983,
+  "monthly_bars": 66272,
+  "entry_count": 11166,
+  "uncompressed_bytes": 161016328,
+  "archive_bytes": 37979556,
+  "source": "Tencent/Eastmoney historical daily; fixed single source per stock",
+  "adjust": "none",
+  "contains_accounts": false,
+  "contains_credentials": false
+}

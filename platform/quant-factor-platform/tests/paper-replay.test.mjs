@@ -11,10 +11,24 @@ const create=()=>newReplay(symbol(),{today:'2026-12-01',startDate:'2026-10-21',i
 test('historical session pins bars and exposes only data through cursor, never next open/high/low',()=>{
   const s=create(),v=replayView(s);assert.equal(v.date,'2026-10-21');assert.equal(v.feed.symbols[0].day.length,21);assert.equal(v.feed.symbols[0].day.at(-1).d,v.date);assert.equal(v.liveExecutionAllowed,false);assert.equal(v.feed.meta.executionAllowed,false);assert.equal(v.bars,undefined);
 });
+
+test('replay labels its pinned date range without changing progress, accounting or revealing future prices',()=>{
+  const state=create(),before=JSON.stringify(state),view=replayView(state),provenance=view.feed.symbols[0].provenance;
+  assert.equal(provenance.snapshotStart,state.bars[0].d);assert.equal(provenance.snapshotEnd,state.bars.at(-1).d);
+  assert.notEqual(provenance.sourceDate,provenance.snapshotEnd);assert.equal(view.feed.symbols[0].day.at(-1).d,view.date);
+  assert.equal(JSON.stringify(state),before);
+});
 test('today is excluded, adjusted data/ST/non-stock/invalid bars and insufficient warmup cannot trade',()=>{
   const src=symbol();assert.equal(validateReplaySymbol(src,'2026-10-30').at(-1).d,'2026-10-29');
   for(const bad of [s=>s.provenance.adjust='qfq',s=>s.name='*ST fixture',s=>s.code='../../path',s=>s.day[0].h=1,s=>s.day[1].d=s.day[0].d,s=>s.day[0].o=NaN]){const v=symbol();bad(v);assert.throws(()=>newReplay(v,{today:'2026-12-01'}));}
   assert.throws(()=>newReplay(src,{today:'2026-12-01',startDate:'2026-10-05'}),/起始日/);
+});
+test('the isolated 2026 A-share source can seed a pinned unadjusted local paper replay',()=>{
+  const src=symbol();src.provenance={daily:'mquant.a-share.2026.daily',adjust:'none'};
+  const account=newReplay(src,{today:'2026-12-01',startDate:'2026-10-21',id:'22222222-2222-4222-8222-222222222222',timestamp:'fixture'});
+  const view=replayView(account);
+  assert.equal(view.sourceId,'a-share-2026');assert.equal(view.adjust,'none');assert.equal(view.liveExecutionAllowed,false);
+  assert.equal(view.feed.symbols[0].day.at(-1).d,view.date);
 });
 test('submitting reserves cash, does not fill on current close, refuses double spending',()=>{
   const s=create(),o=replayOrder(s,{side:'buy',price:10,qty:90000,id:'one'});

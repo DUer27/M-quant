@@ -21,8 +21,28 @@ async function fixture(run){
     if(body?.action==='save'){version++;stocks.splice(0,stocks.length,...body.stocks);result={changed:true};}
     return{ok:true,json:async()=>result};
   };
-  try{const controller=mountStockLibrary();await new Promise(resolve=>setImmediate(resolve));await run({fields,calls,controller,preparation});}finally{Object.assign(globalThis,old);}
+  try{const controller=mountStockLibrary();await new Promise(resolve=>setImmediate(resolve));await run({fields,calls,controller,preparation,stocks});}finally{Object.assign(globalThis,old);}
 }
+
+test('large library renders only 50 rows, searches all records and retains edits across pages',async()=>fixture(async({fields,controller,stocks})=>{
+  for(let i=2;i<6000;i++)stocks.push({code:String(i+10).padStart(6,'0'),name:'分页样本'+i,daily:false,quote:false,minute:false,audit:false,priority:1});
+  await controller.refresh();assert.equal(fields.get('rows').children.length,50);assert.match(fields.get('page-info').textContent,/第1\/120页/);
+  const name=fields.get('rows').children[1].children[1].children[0];name.value='已编辑名称';name.handlers.change();
+  fields.get('next').handlers.click();assert.match(fields.get('page-info').textContent,/第2\/120页/);
+  fields.get('previous').handlers.click();assert.equal(fields.get('rows').children[1].children[1].children[0].value,'已编辑名称');
+  fields.get('search').value=stocks.at(-1).code;fields.get('search').handlers.input();assert.equal(fields.get('rows').children.length,1);
+  assert.equal(fields.get('rows').children[0].children[0].textContent,stocks.at(-1).code);
+  assert.equal(fields.get('next').disabled,true);assert.match(fields.get('summary').textContent,/草稿未保存/);
+}));
+
+test('STAR and Beijing imports are searchable with collection controls disabled',async()=>fixture(async({fields})=>{
+  fields.set('import',{value:'688001,科创样本\n920001,北京样本'});fields.get('add').handlers.click();
+  assert.match(fields.get('summary').textContent,/管理库4只/);
+  fields.get('filter').value='bj';fields.get('filter').handlers.change();assert.equal(fields.get('rows').children.length,1);
+  const row=fields.get('rows').children[0];assert.equal(row.children[0].textContent,'920001');
+  for(let i=2;i<=5;i++)assert.equal(row.children[i].children[0].disabled,true);
+  assert.match(row.children[7].textContent,/北交所已收录，采集通道待适配/);
+}));
 test('management UI loads counts, dependency switches and previews before saving',async()=>fixture(async({fields,calls})=>{
   assert.match(fields.get('summary').textContent,/管理库2只/);
   const row=fields.get('rows').children[1],quote=row.children[3].children[0];quote.checked=true;quote.handlers.change();

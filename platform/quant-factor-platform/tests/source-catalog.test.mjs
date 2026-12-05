@@ -63,3 +63,10 @@ test('invalid or absent source configuration fails explicitly instead of creatin
   writeFileSync(sp, '{broken'); assert.throws(() => controller.status());
   rmSync(sp); assert.throws(() => controller.status(), /配置缺失/);
 }));
+
+test('expanded library labels Beijing correctly and cannot route unsupported boards into TDX',()=>fixture(({controller,library,lp,sp})=>{
+  library.stocks.push({code:'920001',name:'北京样本',daily:false,quote:false,minute:false,audit:false,priority:1});writeFileSync(lp,JSON.stringify(library));
+  const row=controller.status().stocks.find(s=>s.code==='920001');assert.equal(row.market,'bj');assert.equal(row.collection_supported,false);
+  const before=readFileSync(sp,'utf8');assert.throws(()=>controller.save({codes:['920001'],expected_revision:1,expected_library_version:3}),/仅支持沪深普通股票/);
+  assert.equal(readFileSync(sp,'utf8'),before);
+}));

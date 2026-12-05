@@ -9,6 +9,19 @@ from intraday_backfill import BackfillQueue
 
 
 class StockLibraryTests(unittest.TestCase):
+    def test_inactive_star_and_beijing_members_do_not_break_existing_collection_pool(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);path=root/'platform/quant-factor-platform/config/stock-library.json';path.parent.mkdir(parents=True)
+            stock=lambda code,active:dict(code=code,name=code,daily=active,quote=active,minute=False,audit=False,priority=1)
+            records=[stock('000001',True),stock('688981',False),stock('920025',False)]
+            path.write_text(json.dumps(dict(id='fixture',version=5,stocks=records)),encoding='utf-8')
+            result=apply_stock_library({},'daily',root)
+            self.assertEqual([s['code'] for s in result['managed_symbols']],['000001'])
+            records[1]['quote']=True
+            path.write_text(json.dumps(dict(id='fixture',version=5,stocks=records)),encoding='utf-8')
+            with self.assertRaisesRegex(ValueError,'暂不支持'):
+                apply_stock_library({},'daily',root)
+
     def test_worker_projection_uses_management_library_and_snapshot_bypasses_future_edits(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);path=root/'platform/quant-factor-platform/config/stock-library.json';path.parent.mkdir(parents=True)

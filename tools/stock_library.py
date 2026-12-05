@@ -12,9 +12,10 @@ def apply_stock_library(config, kind, root):
     import re
     seen=set()
     for row in stocks:
-        if not re.fullmatch(r'(?:00|30|60)\d{4}',row['code']) or row['code'] in seen:raise ValueError('股票管理库代码无效或重复')
+        if not re.fullmatch(r'(?:(?:00|30|60|68)\d{4}|920\d{3}|43\d{4}|8[37]\d{4})',row['code']) or row['code'] in seen:raise ValueError('股票管理库代码无效或重复')
         seen.add(row['code'])
         if any(not isinstance(row[key],bool) for key in ('daily','quote','minute','audit')):raise ValueError('股票管理库开关无效')
+        if not re.fullmatch(r'(?:00|30|60)\d{4}',row['code']) and any(row[key] for key in ('daily','quote','minute','audit')):raise ValueError('该证券可入管理库，暂不支持启用既有采集通道')
         if row['minute'] and not row['quote'] or row['audit'] and not row['minute']:raise ValueError('股票管理库数据类型依赖无效')
     ordered=sorted(stocks,key=lambda row:(row.get('priority',1),row['code']))
     result={**config,'pool_version':library['version'],'pool_id':library['id']}

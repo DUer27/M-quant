@@ -31,6 +31,12 @@ test('fresh install has a normal empty account and guided, separate missing-sour
   assert.throws(()=>f.api.begin({source:'sina',codes:ids}),/独立历史/);
   for(const source of ['__proto__','constructor'])assert.throws(()=>f.api.begin({source,codes:ids}),/独立历史/);
 }));
+
+test('Sina history includes quote-only stocks without changing the TDX daily pool',()=>fixture(f=>{
+  f.lib.stocks[2].daily=false;f.write('platform/quant-factor-platform/config/stock-library.json',f.lib);f.prepare();
+  const feed=f.market.get('sina-daily');assert.equal(feed.meta.requested,3);assert.equal(feed.meta.available,3);assert.ok(feed.symbols.some(s=>s.code===ids[2]));
+  const lib=JSON.parse(readFileSync(join(f.root,'platform/quant-factor-platform/config/stock-library.json'),'utf8'));assert.equal(lib.stocks.filter(s=>s.daily).length,2);assert.equal(lib.version,4);
+}));
 test('Sina raw history opens a portfolio with TDX missing or corrupted and never reads adjusted cache',()=>fixture(f=>{
   f.prepare();f.write('outputs/live-market-data/tdx-history/latest.json','BROKEN');f.write('outputs/live-market-data/cache/000001.json','BROKEN');
   const v=f.api.begin({source:'sina-daily',codes:ids});assert.equal(v.source,'sina.daily.raw');assert.equal(v.sourceId,'sina-daily');assert.equal(v.integrity.ok,true);assert.equal(v.feed.symbols.length,3);

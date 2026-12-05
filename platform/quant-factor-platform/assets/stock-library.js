@@ -1,7 +1,9 @@
+import { STOCK_LIBRARY_LIMIT, collectionCodeSupported, stockMarket, stockLibraryPage } from './stock-library-rules.js';
+
 export function mountStockLibrary({isVisible=()=>true}={}) {
   const root=document.querySelector('#stock-library-panel');if(!root)return;
   const field=name=>root.querySelector(`[data-stock-library="${name}"]`);
-  let library=null,draft=[],preview=null,dirty=false,loading=false;
+  let library=null,draft=[],preview=null,dirty=false,loading=false,page=0;
   const message=text=>{field('message').textContent=text;};
   function changed(){dirty=true;preview=null;field('apply').disabled=true;field('prepare').disabled=true;field('review-gaps').disabled=true;field('preview').textContent='预览变更';message('有未保存修改。先预览变更，再保存供下一轮使用。');}
   function renderPreparation(){
@@ -32,21 +34,26 @@ export function mountStockLibrary({isVisible=()=>true}={}) {
   }
   function render(){
     const count=key=>draft.filter(stock=>stock[key]).length;
-    field('summary').textContent=`当前版本 v${library.version} · 管理库${draft.length}只 · 日线${count('daily')}只 · 报价${count('quote')}/100只 · 分钟${count('minute')}/50只 · 核查${count('audit')}/3只 · 通达信独立试验名单${draft.filter(s=>s.source_categories?.includes('tdx')).length}只${dirty?' · 草稿未保存':''}${library.source_catalog_error?' · 来源分类暂不可用':''}`;
+    field('summary').textContent=`当前版本 v${library.version} · 管理库${draft.length}只（容量${library.capacity||STOCK_LIBRARY_LIMIT}只） · 日线${count('daily')}只 · 报价${count('quote')}/100只 · 分钟${count('minute')}/50只 · 核查${count('audit')}/3只 · 通达信独立试验名单${draft.filter(s=>s.source_categories?.includes('tdx')).length}只${dirty?' · 草稿未保存':''}${library.source_catalog_error?' · 来源分类暂不可用':''}`;
     renderPreparation();
     const query=field('search').value?.trim()||'',filter=field('filter').value||'all';
+    const filtered=draft.filter(s=>(!query||s.code.includes(query)||s.name.includes(query)) &&
+      (filter!=='inactive'||!s.daily&&!s.quote) && (filter!=='active'||s.daily||s.quote) &&
+      (filter!=='tdx'||s.source_categories?.includes('tdx')) && (filter!=='original'||s.source_categories?.includes('original')) &&
+      (!['sh','sz','bj'].includes(filter)||stockMarket(s.code)===filter));
+    const view=stockLibraryPage(filtered,page);page=view.page;
+    field('page-info').textContent=`符合条件${view.total}只 · 第${page+1}/${view.pages}页 · 每页50只`;
+    field('previous').disabled=page===0;field('next').disabled=page+1>=view.pages;
     const body=field('rows');body.replaceChildren();
-    for(const stock of draft.filter(s=>!query||s.code.includes(query)||s.name.includes(query))){
-      if(filter==='inactive'&&(stock.daily||stock.quote))continue;
-      if(filter==='active'&&!stock.daily&&!stock.quote)continue;
-      if(filter==='tdx'&&!stock.source_categories?.includes('tdx'))continue;
-      if(filter==='original'&&!stock.source_categories?.includes('original'))continue;
+    for(const stock of view.records){
       const tr=document.createElement('tr');
       const codeCell=document.createElement('td');codeCell.textContent=stock.code;tr.append(codeCell);
       const nameCell=document.createElement('td'),nameInput=document.createElement('input');nameInput.type='text';nameInput.value=stock.name;
       nameInput.setAttribute('aria-label',stock.code+'股票名称');nameInput.addEventListener('change',()=>{stock.name=nameInput.value.trim();changed();});nameCell.append(nameInput);tr.append(nameCell);
       for(const key of ['daily','quote','minute','audit']){
         const td=document.createElement('td'),input=document.createElement('input');input.type='checkbox';input.checked=stock[key];
+        input.disabled=!collectionCodeSupported(stock.code);
+        if(input.disabled)input.title='已收录证券；当前采集通道尚未适配该板块';
         input.setAttribute('aria-label',`${stock.name}${{daily:'日线',quote:'报价',minute:'分钟',audit:'核查'}[key]}`);
         input.addEventListener('change',()=>{stock[key]=input.checked;if(key==='quote'&&!stock.quote){stock.minute=false;stock.audit=false;}
           if(key==='minute'){if(stock.minute)stock.quote=true;else stock.audit=false;}if(key==='audit'&&stock.audit){stock.minute=true;stock.quote=true;}
@@ -59,6 +66,7 @@ export function mountStockLibrary({isVisible=()=>true}={}) {
       const history=info.daily_history;
       const dailyText=history?.current?`历史校验${history.rows}条 · 截至${history.as_of}${history.fresh?' · 日线日期已达标':' · 日线待更新'}${history.missing_sessions?' · '+history.missing_sessions+'个交易日待核查':''}`:history?.state==='failed'?`历史准备失败：${(history.reason||'需检查来源').slice(0,80)}`:info.daily_cache?'日线有历史缓存，待校验':'日线待准备';
       availability.textContent=[stock.daily?dailyText:'',stock.quote?(info.quote_time?'报价有缓存':'报价待首次采集'):'',stock.minute?(info.minute_time?'分钟有缓存':'分钟待首次采集'):''].filter(Boolean).join(' · ')||'管理库备用，未启用采集';
+      if(!collectionCodeSupported(stock.code))availability.textContent+=` · ${stockMarket(stock.code)==='bj'?'北交所':'科创板'}已收录，采集通道待适配`;
       if(stock.source_categories?.includes('original'))availability.textContent+=' · 原股票库';
       if(stock.source_categories?.includes('tdx'))availability.textContent+=' · 通达信试验名单（结果见数据来源页）';
       availability.title=`历史准备：${history?.reason||history?.source||'未检查'}；报价源时间：${info.quote_time||'无'}；分钟源时间：${info.minute_time||'无'}。缓存存在不代表最新、完整或已闭合。`;tr.append(availability);
@@ -73,13 +81,16 @@ export function mountStockLibrary({isVisible=()=>true}={}) {
   async function showPreview(stocks=draft,reason='save'){
     try{const checked=await request({action:'preview',stocks,expected_version:library.version});preview={stocks:checked.stocks,reason};
       const list=field('changes');list.replaceChildren();
-      for(const change of checked.changes){const line=document.createElement('p');const types={daily:'日线',quote:'报价',minute:'分钟',audit:'核查',name:'名称',priority:'优先级',removed_from_library:'移出管理库'};
+      for(const change of checked.changes.slice(0,100)){const line=document.createElement('p');const types={daily:'日线',quote:'报价',minute:'分钟',audit:'核查',name:'名称',priority:'优先级',removed_from_library:'移出管理库'};
         line.textContent=`${change.code} ${change.name}：${change.fields.map(key=>`${types[key]||key} ${change.before?.[key]??'无'} → ${change.after?.[key]??'无'}`).join('；')}`;list.append(line);}
+      if(checked.changes.length>100){const rest=document.createElement('p');rest.textContent=`共${checked.changes.length}只变更，展示前100只；保存会包含全部变更。`;list.append(rest);}
       field('apply').disabled=!checked.changes.length;field('preview').textContent=`预览完成：${checked.changes.length}只变更`;
       message(`保存后生成v${checked.next_version}：日线${checked.counts.daily}只、报价${checked.counts.quote}只、分钟${checked.counts.minute}只。当前采集轮不改变；停采股票的历史保留。`);
     }catch(error){preview=null;field('apply').disabled=true;message(error.message);}
   }
-  field('search').addEventListener('input',()=>library&&render());field('filter').addEventListener('change',()=>library&&render());
+  field('search').addEventListener('input',()=>{page=0;if(library)render();});field('filter').addEventListener('change',()=>{page=0;if(library)render();});
+  field('previous').addEventListener('click',()=>{page--;if(library)render();});
+  field('next').addEventListener('click',()=>{page++;if(library)render();});
   field('reload').addEventListener('click',()=>refresh(true));
   field('prepare').addEventListener('click',async()=>{
     if(!library||dirty)return;field('prepare').disabled=true;
@@ -98,9 +109,10 @@ export function mountStockLibrary({isVisible=()=>true}={}) {
     try{await request({action:'save',expected_version:library.version,stocks:preview.stocks});await refresh(true);message('已保存，新配置供下一轮采集使用；新增股票等待首次采集，历史数据保留。');}catch(error){message(error.message);}});
   field('add').addEventListener('click',()=>{
     if(!library)return;
-    const rows=field('import').value.trim().split(/\r?\n/).filter(Boolean),newStocks=[];
-    try{for(const line of rows){const [code,name]=line.trim().split(/[,，\t ]+/);if(!/^(?:00|30|60)\d{4}$/.test(code)||!name)throw new Error('每行填写“6位代码,名称”，当前支持沪深主板和创业板股票');
-      if(draft.some(stock=>stock.code===code)||newStocks.some(stock=>stock.code===code))throw new Error(`${code}已在管理库，请直接修改其采集开关`);
+    const rows=field('import').value.trim().split(/\r?\n/).filter(Boolean),newStocks=[],codes=new Set(draft.map(s=>s.code));
+    try{if(draft.length+rows.length>STOCK_LIBRARY_LIMIT)throw new Error(`管理库最多${STOCK_LIBRARY_LIMIT}只，请减少本批数量`);
+      for(const line of rows){const [code,name]=line.trim().split(/[,，\t ]+/);if(!stockMarket(code)||!name)throw new Error('每行填写“6位代码,名称”，支持沪深北A股证券收录');
+      if(codes.has(code))throw new Error(`${code}已在管理库，请直接修改其采集开关`);codes.add(code);
       newStocks.push({code,name,daily:false,quote:false,minute:false,audit:false,priority:1});}
       draft.push(...newStocks);changed();render();field('import').value='';message(`已加入${newStocks.length}只到草稿；默认不采集，请按需打开开关并预览保存。`);
     }catch(error){message(error.message);}

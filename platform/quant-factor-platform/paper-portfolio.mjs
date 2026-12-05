@@ -1,7 +1,7 @@
 // Historical multi-symbol account. Uses the existing single-symbol order and fill rules.
 import {createHash,randomUUID} from 'node:crypto';
 import {auditOrderManagement} from './paper-order-management.mjs';
-import {historyBinding,validHistoryBinding,historySnapshotHash} from './paper-history-sources.mjs';
+import {historyBinding,validHistoryBinding,historySnapshotHash,historyDisplayFields} from './paper-history-sources.mjs';
 export const isPortfolio=s=>s?.schema==='paper-portfolio.v1';
 export const portfolioDate=s=>s.dates[s.cursor];
 const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
@@ -81,8 +81,8 @@ export function portfolioView(s,{audit,receipts}) {
     valuations.push({code:instrument.code,name:instrument.name,date:b.d,price:b.c/100,stale,qty:raw.qty,marketValue:raw.qty*b.c/100,canOrder:!stale&&s.cursor<s.dates.length-1});
     symbols.push({code:instrument.code,name:instrument.name,tag:stale?'历史估值待更新':'组合历史回放',type:'stock',prevClose:prev.c/100,
       quote:{last:b.c/100,open:b.o/100,high:b.h/100,low:b.l/100,volume:b.volumeShares/100,amount:b.amount,volRatio:null},
-      day:visible.map(r=>({d:r.d,o:r.o/100,h:r.h/100,l:r.l/100,c:r.c/100,v:r.volumeShares/100,amount:r.amount})),min:[],depth:{asks:[],bids:[]},
-      provenance:{daily:s.source,quote:'historical.replay',adjust:s.adjust,sourceDate:b.d,sourceTime:null,receivedAt:null,strategyEligible:false,valuationStale:stale}});
+      day:visible.map(r=>({d:r.d,o:r.o/100,h:r.h/100,l:r.l/100,c:r.c/100,v:r.volumeShares/100,amount:r.amount,...historyDisplayFields(r)})),min:[],depth:{asks:[],bids:[]},
+      provenance:{daily:s.source,quote:'historical.replay',adjust:s.adjust,sourceDate:b.d,sourceTime:null,receivedAt:null,strategyEligible:false,valuationStale:stale,snapshotStart:s.dates[0],snapshotEnd:s.dates.at(-1)}});
   }
   return {available:true,mode:'historical',accountType:'portfolio',source:s.source,sourceId:historyBinding(s.source)?.id,adjust:s.adjust,id:s.id,revision:s.revision,code:s.code,codes:s.instruments.map(i=>i.code),name:s.name,date,dataHash:s.dataHash,cursor:s.cursor,remaining:s.dates.length-s.cursor-1,liveExecutionAllowed:false,
     cash:s.cash/100,availableCash:(s.cash-cashReserved)/100,reservedCash:cashReserved/100,initialCash:s.initialCash/100,positions,position:positions[s.code],valuations,

@@ -500,6 +500,18 @@ export function createQuantEngineerDb({ platformRoot }) {
     if (extracted) db.prepare('UPDATE documents SET content_text = ?, updated_at = ? WHERE id = ?').run(extracted, now(), row.id);
   }
 
+  // Reconcile historical analyses after validator improvements. This repairs
+  // saved product candidates without rerunning the external model.
+  for (const row of db.prepare('SELECT id, result_json FROM analyses WHERE result_json LIKE ?').all('%strategy_products%')) {
+    try {
+      const result = JSON.parse(row.result_json);
+      const existing = Number(db.prepare('SELECT COUNT(*) AS count FROM strategy_products WHERE analysis_id = ?').get(row.id).count);
+      if (Array.isArray(result.strategy_products) && result.strategy_products.length && existing === 0) {
+        productStore.saveAnalysisProducts(row.id, productStore.prepare(result), now());
+      }
+    } catch { /* preserve the original analysis; the issue remains visible */ }
+  }
+
   return {
     databasePath,
     documentsRoot,

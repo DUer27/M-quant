@@ -16,6 +16,10 @@ import urllib.request
 import uuid
 from datetime import datetime, timezone
 
+# A cold installation verifies and restores the repository's full history before
+# HTTP listen. Keep the owned process alive during this bounded startup window.
+STARTUP_GRACE_SECONDS = 180
+
 def read_json(path, fallback=None):
     try:
         return json.loads(Path(path).read_text(encoding='utf-8-sig'))
@@ -146,6 +150,7 @@ class PlatformSupervisor:
         self.consecutive_exits = 0
         self.next_retry = 0
         self.started_child_at = None
+        self.child_responded = False
         self.last_server_id = None if saved.get('state') == 'stopped' else saved.get('server_instance_id')
         self.had_failure = saved.get('state') in ('retry_wait', 'restart_limited', 'checking')
         self.active_alerts = set()
@@ -259,6 +264,7 @@ class PlatformSupervisor:
         self.capture(self.child.stdout, 'server.stdout.log')
         self.capture(self.child.stderr, 'server.stderr.log')
         self.started_child_at = now
+        self.child_responded = False
         self.next_retry = 0
         self.failures = 0
         self.error = ''
@@ -284,6 +290,8 @@ class PlatformSupervisor:
             self.event('server_exited', self.error, exit_code=code)
         result = self.probe()
         if result:
+            if self.child:
+                self.child_responded = True
             alerts = collector_alerts(result, self.clock())
             fault = next((message for kind, message in alerts if kind == 'scheduler_unresponsive'), None)
             current = {kind for kind, _ in alerts}
@@ -308,7 +316,8 @@ class PlatformSupervisor:
             self.error = '平台健康检查未通过，不能视为正在正常采集'
         if self.clock() < self.next_retry:
             return self.publish('restart_limited' if self.state == 'restart_limited' else 'retry_wait')
-        if self.child and self.started_child_at is not None and self.clock() - self.started_child_at < 30:
+        startup_grace = 30 if self.child_responded else STARTUP_GRACE_SECONDS
+        if self.child and self.started_child_at is not None and self.clock() - self.started_child_at < startup_grace:
             return self.publish('starting')
         if self.child and self.failures >= 3:
             self.event('owned_service_restart', '连续3次健康检查失败，重启本守护启动的平台进程')

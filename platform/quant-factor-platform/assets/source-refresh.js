@@ -8,6 +8,18 @@ export function mountSourceRefresh({root,select:externalSelect,onData,onCache,on
     const r=await fetcher(url,options);if(r.status===401){onAuthRequired();throw Error('登录已失效，请重新登录后重试');}const v=await r.json();if(!r.ok)throw Error(v.error||v.reason||'请求失败');return v;
   };
   const describe=()=>{
+    if(select.value==='a-share-unified'){
+      field('description').textContent='已合并新浪独立日线、全A历史和2026日K；搜索股票后可查看日、周、月、季、年K及盘后量额。缺失字段按同股同日核验补充，未提供的值保留缺失。';
+      fetchButton.disabled=true;
+      const link=field('paper');if(link)link.href='/paper/?source=a-share-unified';
+      return;
+    }
+    if(select.value==='a-share-daily'||select.value==='a-share-2026'){
+      field('description').textContent=select.value==='a-share-2026'?'本地2026历史日线按月聚合；按需载入单只股票，来源不请求实时行情。':'本地五年历史按需载入；缺少五年档案时显示已保存的2026日线并标明区间不完整。成交额、换手率可从已保存的2026来源按同日成交量匹配补充；盘后量额只在来源提供时显示。';
+      fetchButton.disabled=true;
+      const link=field('paper');if(link)link.href='/paper/?source='+encodeURIComponent(select.value);
+      return;
+    }
     const item=config?.sources.find(s=>s.id===select.value);
     field('description').textContent=item?`${item.name} · 当前配置${item.count}只。${item.note}`:'导入数据只能本地观察，不能从来源获取。';
     fetchButton.disabled=busy||!item;

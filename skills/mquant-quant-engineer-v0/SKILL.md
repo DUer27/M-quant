@@ -1,9 +1,9 @@
 ---
 name: mquant-quant-engineer-v0
-description: M-quant 量化工程师 v0：从真实研究文件中完整提取研究机制，生成多因子组合、可运行策略代码、验证要求和回测入口；用于 PDF/DOC/DOCX/表格/文本研究资料分析，不允许只总结少量因子或生成与因子无关的策略。
+description: M-quant 量化工程师 v0.0.2：从真实研究文件生成多因子、因子组合和可交接给回测引擎的完整策略合同；不负责宣称回测通过或可实盘交易。
 ---
 
-# M-quant 量化工程师 Skill v0
+# M-quant 量化工程师 Skill v0.0.2
 
 ## 总目标
 
@@ -18,7 +18,8 @@ description: M-quant 量化工程师 v0：从真实研究文件中完整提取�
 → 一个或多个因子驱动策略
 → 完整 Python 实现
 → 数据与回测验证门禁
-→ 数据库、代码文件和策略池
+→ 数据库、代码文件和完整策略池
+→ 回测引擎交付合同
 ```
 
 ## 文件规则
@@ -126,3 +127,68 @@ description: M-quant 量化工程师 v0：从真实研究文件中完整提取�
 ```
 
 `strategies[*].factor_inputs` 和 `strategies[*].factor_bindings` 必须能够对应 `factors[*].id`。如果无法对应，策略必须标记为未关联/阻断，而不是假装为完整策略。
+
+
+## v0.0.1 装配补充
+
+组合成品可以从对应策略骨架继承明确的股票范围、排序、调仓、入场、退出和风险字段；因子、权重、组合方法和实现代码不能继承或臆造。继承后仍必须通过完整成品校验，才进入完整策略池。
+
+
+## v0.0.2 职责边界
+
+本 Skill 负责生成“可交接给回测引擎的完整策略”，不负责替代回测引擎。以下状态必须严格区分：
+
+```text
+factor_ready                 因子定义和代码已生成
+skeleton_ready               策略骨架已生成
+assembled_strategy_ready    因子、权重、规则和策略代码已组合
+awaiting_backtest_adapter    等待伙伴接入回测引擎
+backtest_ready               回测输入和适配器门禁通过
+backtest_passed              已由回测引擎实际执行并产出结果
+paper_ready                  已由模拟盘门禁确认
+```
+
+量化工程师最多负责到 `assembled_strategy_ready` 和 `awaiting_backtest_adapter`。生成代码不等于已回测，不等于模拟盘可用，不等于可真实交易。
+
+## 回测引擎交付合同
+
+每个完整策略必须输出以下结构，供伙伴的回测引擎接入：
+
+```json
+{
+  "strategy_id": "...",
+  "name": "...",
+  "universe": "...",
+  "factor_inputs": ["factor_id"],
+  "factor_bindings": [{"factor_id":"...","weight":0.2,"role":"ranking"}],
+  "factor_combination": {"method":"weighted_rank_sum","formula":"..."},
+  "ranking": "...",
+  "filters": [],
+  "rebalance": "...",
+  "entry_rule": "...",
+  "exit_rule": "...",
+  "position_sizing": {},
+  "risk": {},
+  "cost_model": {},
+  "implementation": {"language":"python","function_name":"build_strategy_signals","code":"..."},
+  "execution_status": "awaiting_backtest_adapter",
+  "validation_requirements": [],
+  "source_documents": []
+}
+```
+
+`factor_inputs`、`factor_bindings`、组合公式和实现代码必须相互对应。没有真实因子引用、非零权重、完整策略规则或代码时，只能进入策略骨架池，不能进入完整策略池。
+
+## 服务器修复基线的标记
+
+如果模型遗漏规则字段，服务端可以从同一策略骨架或本次分析 `meta` 继承明确的 `universe`、排序、调仓、入场、退出和风险字段；不能继承或编造因子、权重、组合公式、代码、绩效或交易结论。
+
+如果必须生成等权组合基线，必须标记：
+
+```text
+assembly_mode = server_equal_weight_baseline
+execution_status = awaiting_backtest_adapter
+backtest_status = not_run
+```
+
+这类结果是可审计的研究基线，不得标记为已验证策略。

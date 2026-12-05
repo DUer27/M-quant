@@ -7,7 +7,7 @@ import {normalizeInstruction,instructionHash,instructionDecision,instructionRece
 import {auditReplay,accountSummary,exportReplay} from './paper-account.mjs';
 import {isPortfolio,newPortfolio,portfolioView,portfolioOrder,stepPortfolio,portfolioInstructionContext} from './paper-portfolio.mjs';
 import {manageReplayOrder,batchReplayOrders,orderOperationImpact,recordOrderOperation} from './paper-order-management.mjs';
-import {historySource,historyBinding,historySnapshotHash} from './paper-history-sources.mjs';
+import {historySource,historyBinding,historySnapshotHash,historyDisplayFields} from './paper-history-sources.mjs';
 
 const copy=v=>structuredClone(v);
 const money=v=>Math.round(v);
@@ -28,7 +28,9 @@ export function validateReplaySymbol(symbol,today) {
     if(!/^\d{4}-\d{2}-\d{2}$/.test(b.d)||new Date(b.d).toISOString().slice(0,10)!==b.d)throw Error('回放日期无效');
     const [o,h,l,c]=[b.o,b.h,b.l,b.c].map(cents);
     if(h<Math.max(o,c)||l>Math.min(o,c)||h<l||!Number.isFinite(b.v)||b.v<0)throw Error('回放OHLC/成交量无效');
-    return {d:b.d,o,h,l,c,volumeShares:Math.floor(b.v*100),amount:b.amount??null};
+    const volumeShares=Math.round(b.v*100);
+    if(!Number.isSafeInteger(volumeShares)||Math.abs(volumeShares-b.v*100)>1e-4)throw Error('日成交量无法换算为整数股');
+    return {d:b.d,o,h,l,c,volumeShares,amount:b.amount??null,...historyDisplayFields(b)};
   });
   if(bars.length<25 || bars.some((b,i)=>i>0&&b.d<=bars[i-1].d))throw Error('至少需要25根不重复、按日期递增的过去日线');
   return bars;
@@ -95,9 +97,9 @@ export function stepReplay(state) {
 export function replayView(s) {
   if(!s)return {available:false,mode:'historical',liveExecutionAllowed:false};
   if(isPortfolio(s))return portfolioView(s,{audit:auditReplay,receipts:instructionReceipts});
-  const b=s.bars[s.cursor],prev=s.bars[s.cursor-1],held=reserved(s),day=s.bars.slice(0,s.cursor+1).map(b=>({d:b.d,o:b.o/100,h:b.h/100,l:b.l/100,c:b.c/100,v:b.volumeShares/100,amount:b.amount}));
+  const b=s.bars[s.cursor],prev=s.bars[s.cursor-1],held=reserved(s),day=s.bars.slice(0,s.cursor+1).map(b=>({d:b.d,o:b.o/100,h:b.h/100,l:b.l/100,c:b.c/100,v:b.volumeShares/100,amount:b.amount,...historyDisplayFields(b)}));
   const symbol={code:s.code,name:s.name,tag:'历史回放',type:'stock',prevClose:prev.c/100,quote:{last:b.c/100,open:b.o/100,high:b.h/100,low:b.l/100,volume:b.volumeShares/100,amount:b.amount,volRatio:null},day,min:[],depth:{asks:[],bids:[]},
-    provenance:{daily:s.source,quote:'historical.replay',adjust:s.adjust,sourceDate:b.d,sourceTime:null,receivedAt:null,strategyEligible:false}};
+    provenance:{daily:s.source,quote:'historical.replay',adjust:s.adjust,sourceDate:b.d,sourceTime:null,receivedAt:null,strategyEligible:false,snapshotStart:s.bars[0].d,snapshotEnd:s.bars.at(-1).d}};
   const mv=b.c*s.position.qty,total=s.cash+mv;
   return {available:true,mode:'historical',accountType:'single',source:s.source,sourceId:historyBinding(s.source)?.id,adjust:s.adjust,id:s.id,revision:s.revision,code:s.code,codes:[s.code],name:s.name,date:b.d,dataHash:s.dataHash,cursor:s.cursor,remaining:s.bars.length-s.cursor-1,liveExecutionAllowed:false,
     cash:s.cash/100,availableCash:(s.cash-held.cash)/100,reservedCash:held.cash/100,initialCash:s.initialCash/100,position:{qty:s.position.qty,availableToday:s.position.lots.filter(l=>l.day<b.d).reduce((n,l)=>n+l.qty,0),reservedShares:held.shares,
@@ -130,16 +132,18 @@ export function createPaperReplay({projectRoot,market,now=()=>new Date()}) {
     if(!source)throw Error('先选择独立历史日线来源（新浪或通达信），再新建历史模拟；综合观察数据不可直接成交');
     const previous=load();
     if(previous && (body.expected_revision!==previous.revision||body.expected_id!==previous.id))throw Error('已有回放状态变化，请刷新后新建；旧回放将保留');
-    const data=market.get(source.id);
+    const perStock=['a-share-unified','a-share-2026'].includes(source.id);
+    const data=perStock?null:market.get(source.id);
+    const find=code=>perStock?market.get(source.id,{code}).symbols.find(i=>i.code===code):data.symbols.find(i=>i.code===code);
     const bound=symbol=>{if(symbol.provenance?.daily!==source.provider||symbol.provenance?.adjust!==source.adjust)throw Error('行情与所选来源或复权口径不一致，未创建账户');return symbol;};
     const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(now());
     let s;
     if(Object.hasOwn(body,'codes')) {
       if(!Array.isArray(body.codes)||body.codes.length<2||body.codes.length>10||new Set(body.codes).size!==body.codes.length||body.codes.some(c=>typeof c!=='string'||!/^\d{6}$/.test(c)))throw Error('组合需选择2—10只不重复的六位股票代码');
-      const symbols=body.codes.map(code=>{const found=data.symbols.find(i=>i.code===code);if(!found)throw Error(code+'尚无当前版本的'+source.name+'，请先获取该来源数据');return bound(found);});
+      const symbols=body.codes.map(code=>{const found=find(code);if(!found)throw Error(code+'尚无当前版本的'+source.name+'，请先获取该来源数据');return bound(found);});
       s=newPortfolio(symbols,{today,startDate:body.start_date,timestamp:now().toISOString(),validate:validateReplaySymbol,rules:REPLAY_RULES});
     }else {
-      const symbol=data.symbols.find(i=>i.code===body.code);if(!symbol)throw Error('所选股票尚无当前版本的'+source.name+'，请先获取该来源数据');bound(symbol);
+      const symbol=find(body.code);if(!symbol)throw Error('所选股票尚无当前版本的'+source.name+'，请先获取该来源数据');bound(symbol);
       s=newReplay(symbol,{today,startDate:body.start_date,timestamp:now().toISOString()});
     }
     requireHealthy(s);

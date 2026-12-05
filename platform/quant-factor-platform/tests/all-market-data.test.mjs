@@ -11,9 +11,9 @@ function fixture(time='2026-11-30T19:00:00+08:00'){
   mkdirSync(join(platform,'config'),{recursive:true});mkdirSync(runtime,{recursive:true});
   writeFileSync(join(platform,'config/all-market-data.json'),JSON.stringify({enabled:true,schedule_time:'18:30',completed_bar_after:'16:30',retry_interval_minutes:30,max_auto_attempts_per_day:3}));
   writeFileSync(join(runtime,'calendar.json'),JSON.stringify({dates:['2026-11-27','2026-11-30','2026-12-01']}));
-  let spawns=0,clock=new Date(time);const children=[];
-  const controller=createAllMarketData({projectRoot:root,platformRoot:platform,python:'fixture-python',now:()=>clock,isAlive:()=>false,spawnProcess:()=>{spawns++;const child=new EventEmitter();children.push(child);return child;}});
-  return {controller,runtime,spawns:()=>spawns,children,advance:ms=>{clock=new Date(clock.getTime()+ms);},state:value=>writeFileSync(join(runtime,'status.json'),JSON.stringify(value))};
+  let spawns=0,clock=new Date(time);const children=[],calls=[];
+  const controller=createAllMarketData({projectRoot:root,platformRoot:platform,python:'fixture-python',now:()=>clock,isAlive:()=>false,spawnProcess:(...args)=>{spawns++;calls.push(args);const child=new EventEmitter();children.push(child);return child;}});
+  return {controller,runtime,spawns:()=>spawns,children,calls,config:extra=>{const path=join(platform,'config/all-market-data.json');writeFileSync(path,JSON.stringify({...JSON.parse(readFileSync(path)),...extra}));},advance:ms=>{clock=new Date(clock.getTime()+ms);},state:value=>writeFileSync(join(runtime,'status.json'),JSON.stringify(value))};
 }
 test('automatic update runs once and does not overlap',()=>{const f=fixture();f.controller.tick();f.controller.tick();assert.equal(f.spawns(),1);});
 test('no full market requests during trading hours',()=>{const f=fixture('2026-11-30T10:00:00+08:00');f.controller.tick();assert.equal(f.spawns(),0);});
@@ -24,3 +24,17 @@ test('failed attempts back off and stop at three per target day',()=>{const f=fi
 test('pause persists disabled config and requests cooperative stop',()=>{const f=fixture();f.controller.pause();f.controller.tick();assert.equal(f.spawns(),0);assert.equal(JSON.parse(readFileSync(join(f.runtime,'control.json'))).pause,true);});
 test('stale complete result becomes stale in status',()=>{const f=fixture();f.state({state:'ready',checked_date:'2026-11-27',universe_complete:true});assert.equal(f.controller.status().state,'stale');});
 test('completed refresh updates inventory once and busy inventories wait',()=>{const f=fixture();let starts=0,busy=true;f.state({state:'partial',run_id:'real-run',finished_at:'2026-11-30T10:45:00Z'});const catalog={status:()=>({job:{state:busy?'running':'completed'},config:{version:1},audit:null}),start:args=>{starts++;assert.equal(args.scope,'local');}};assert.equal(f.controller.syncCatalog(catalog),false);busy=false;assert.equal(f.controller.syncCatalog(catalog),true);assert.equal(f.controller.syncCatalog(catalog),false);assert.equal(starts,1);});
+
+test('incremental scheduler dispatches daily worker and leaves shared attempt accounting to its lock',()=>{
+  const f=fixture();f.config({mode:'unified-incremental',stage_sizes:[50,100,0]});f.controller.tick();
+  assert.match(f.calls[0][1][0],/unified_daily_update\.py$/);assert.ok(f.calls[0][1].includes('--automatic'));
+  assert.equal(f.controller.status().stage_size,50);assert.deepEqual(f.controller.status().scheduler,{});
+});
+test('a completed incremental stage does not require whole-universe completion to stop retrying',()=>{
+  const f=fixture();f.config({mode:'unified-incremental'});f.state({state:'ready',checked_date:'2026-11-30',scope_complete:true,universe_complete:false});
+  f.controller.tick();assert.equal(f.spawns(),0);assert.equal(f.controller.status().state,'ready');
+});
+test('failure before Python scheduling reports failure and still backs off',()=>{
+  const f=fixture();f.config({mode:'unified-incremental'});f.controller.tick();f.children[0].emit('close',1);f.controller.tick();
+  assert.equal(f.spawns(),1);assert.equal(f.controller.status().state,'failed');assert.equal(f.controller.status().scheduler.attempts,1);
+});

@@ -22,12 +22,14 @@ export function mountMarketDataPanel({ isVisible = () => true } = {}) {
     try {
       const status = await json('/market-data-api/all-market'); allState = status;
       const labels = { not_started:'等待首次检查', preparing:'正在准备', running:'更新中', ready:'全部已更新', partial:'部分待补齐', failed:'更新失败', interrupted:'等待恢复', paused:'已暂停', waiting:'等待历史补采结束', stale:'等待最新交易日更新' };
-      allField('state').textContent = labels[status.state] || status.state;
+      const incremental=status.mode==='unified-incremental';
+      allField('state').textContent = incremental&&status.state==='ready'?'本阶段已核验':labels[status.state] || status.state;
       const count = status.coverage || {}, exchanges = status.universe_counts;
-      allField('coverage').textContent = `目标交易日 ${status.expected_date || '待核验'} · 已检查 ${count.processed || 0}/${count.total || '待核验'}只 · 最新 ${count.fresh || 0}只 · 日期待核实 ${count.stale || 0}只 · 失败 ${count.failed || 0}只` + (exchanges ? `（沪${exchanges.sh}、深${exchanges.sz}、北${exchanges.bj}）` : '') + (status.universe_complete === false ? '；全市场名单完整性尚未确认' : '');
-      allField('schedule').textContent = `自动更新${status.enabled ? '已开启' : '已暂停'} · 北京时间 ${status.schedule_time} 收盘后检查，开机登录、后台运行时补查；失败间隔30分钟，单日目标最多3次。新上市自动纳入，退市档案保留。`;
+      allField('coverage').textContent = (incremental?`当前阶段 ${status.stage_size}只 / 股票库${status.universe_total||'待核验'}只 · `:'')+`目标交易日 ${status.expected_date || '待核验'} · 已检查 ${count.processed || 0}/${count.total || '待核验'}只 · 最新 ${count.fresh || 0}只 · 日期待核实 ${count.stale || 0}只 · 失败 ${count.failed || 0}只` + (exchanges ? `（沪${exchanges.sh}、深${exchanges.sz}、北${exchanges.bj}）` : '') + (!incremental&&status.universe_complete === false ? '；全市场名单完整性尚未确认' : '');
+      allField('schedule').textContent = `自动更新${status.enabled ? '已开启' : '已暂停'} · 北京时间 ${status.schedule_time} 收盘后检查；失败间隔${status.retry_interval_minutes||30}分钟，目标每日最多3次。`+(incremental?`${status.successful_days_per_stage}个不同交易日通过后逐级扩大；本阶段已通过${status.successful_days||0}日。`:'新上市自动纳入，退市档案保留。');
       allField('message').textContent = status.message || status.scope_note;
       allField('refresh').disabled = status.running;
+      if(incremental)allField('refresh').textContent='立即日更当前阶段';
       allField('toggle').textContent = status.enabled ? '暂停全A自动更新' : '开启全A自动更新';
       const list = allField('failures'); list.replaceChildren();
       for (const item of status.recent_failures || []) paragraph(list, `${item.code} ${item.name || ''}：${item.reason || item.state}${item.data_date ? '；数据截至' + item.data_date : ''}`);

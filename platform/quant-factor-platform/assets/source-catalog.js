@@ -1,10 +1,11 @@
 import { renderTdxResults, tdxStateLabels } from './tdx-results.js';
+import { stockLibraryPage } from './stock-library-rules.js';
 
 export function mountSourceCatalog({ isVisible = () => true } = {}) {
   const root = document.querySelector('#source-catalog-panel');
   if (!root) return;
   const field = name => root.querySelector(`[data-sources="${name}"]`);
-  let saved = null, selected = new Set(), dirty = false, busy = false;
+  let saved = null, selected = new Set(), dirty = false, busy = false, page = 0;
   const message = value => { field('message').textContent = value; };
   function counts() {
     field('selected').textContent = `通达信试验名单 ${selected.size}/3只${dirty ? ' · 有未保存修改' : ''}`;
@@ -26,9 +27,12 @@ export function mountSourceCatalog({ isVisible = () => true } = {}) {
     }
     field('warning').textContent = saved.unresolved_codes.length ? `待修复：${saved.unresolved_codes.join('、')}已移出股票库，请重新选择名单；不表示已连接。` : saved.note;
     const query = field('search').value?.trim() || '', rows = field('rows'); rows.replaceChildren();
-    for (const stock of saved.stocks.filter(stock => !query || stock.code.includes(query) || stock.name.includes(query))) {
+    const view=stockLibraryPage(saved.stocks.filter(stock=>!query||stock.code.includes(query)||stock.name.includes(query)),page);page=view.page;
+    field('page-info').textContent=`符合条件${view.total}只 · 第${page+1}/${view.pages}页 · 每页50只`;
+    field('previous').disabled=page===0;field('next').disabled=page+1>=view.pages;
+    for (const stock of view.records) {
       const row = document.createElement('tr'), choose = document.createElement('td'), box = document.createElement('input');
-      box.type = 'checkbox'; box.checked = selected.has(stock.code); box.disabled = busy;
+      box.type = 'checkbox'; box.checked = selected.has(stock.code); box.disabled = busy || stock.collection_supported===false;
       box.setAttribute('aria-label', `通达信试验选择${stock.code} ${stock.name}`);
       box.addEventListener('change', () => {
         if (box.checked && selected.size >= 3) { box.checked = false; message('首批最多3只，请先取消一只再替换。'); return; }
@@ -36,7 +40,7 @@ export function mountSourceCatalog({ isVisible = () => true } = {}) {
         dirty = JSON.stringify([...selected]) !== JSON.stringify(saved.tdx_codes); counts();
       });
       choose.append(box); row.append(choose);
-      for (const value of [stock.code, stock.name, stock.market === 'sh' ? '上海' : '深圳', stock.source_categories.includes('original') ? '原股票库' : '扩充备用']) {
+      for (const value of [stock.code, stock.name, {sh:'上海',sz:'深圳',bj:'北京'}[stock.market]||'待确认', stock.source_categories.includes('original') ? '原股票库' : stock.collection_supported===false?'已收录 · 采集待适配':'扩充备用']) {
         const cell = document.createElement('td'); cell.textContent = value; row.append(cell);
       }
       rows.append(row);
@@ -56,7 +60,9 @@ export function mountSourceCatalog({ isVisible = () => true } = {}) {
     finally { busy = false; if (saved) render(); }
   }
   field('reload').addEventListener('click', () => refresh(true));
-  field('search').addEventListener('input', () => saved && render());
+  field('search').addEventListener('input', () => {page=0;if(saved)render();});
+  field('previous').addEventListener('click',()=>{page--;if(saved)render();});
+  field('next').addEventListener('click',()=>{page++;if(saved)render();});
   field('library').addEventListener('click', () => document.querySelector('[data-collection-target="stocks"]')?.click());
   field('probe').addEventListener('click', async () => {
     if (!saved || busy || dirty || saved.tdx_collection?.active) return;

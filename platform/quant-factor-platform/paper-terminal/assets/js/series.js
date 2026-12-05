@@ -37,19 +37,23 @@ function weekKey(d) {
 function aggregate(bars, keyFn) {
   const out = [];
   let cur = null;
+  const finish=row=>{const reference=row.referenceClose;if(reference>0){row.changeAmount=row.c-reference;row.changePct=(row.c/reference-1)*100;row.amplitudePct=(row.h-row.l)/reference*100;}Object.assign(row,aggregateAfterHoursExtras(row._afterHoursRows));delete row._afterHoursRows;return row;};
   for (const b of bars) {
     const k = keyFn(b);
     if (!cur || cur.key !== k) {
-      if (cur) out.push(cur);
-      cur = { key: k, date: b.date, o: b.o, h: b.h, l: b.l, c: b.c, v: b.v };
+      if (cur) out.push(finish(cur));
+      cur = { key: k, date: b.date, endDate:b.date, o: b.o, h: b.h, l: b.l, c: b.c, v: b.v, amount:b.amount,turnoverRate:b.turnoverRate,afterHoursVolume:b.afterHoursVolume,afterHoursAmount:b.afterHoursAmount,referenceClose:b.referenceClose,_afterHoursRows:[b] };
     } else {
+      cur._afterHoursRows.push(b);
       cur.h = Math.max(cur.h, b.h);
       cur.l = Math.min(cur.l, b.l);
       cur.c = b.c;
       cur.v += b.v;
+      cur.endDate=b.date;
+      for(const field of ['amount','turnoverRate','afterHoursVolume','afterHoursAmount'])cur[field]=cur[field]==null||b[field]==null?null:cur[field]+b[field];
     }
   }
-  if (cur) out.push(cur);
+  if (cur) out.push(finish(cur));
   return out;
 }
 
@@ -85,7 +89,7 @@ function makeCandleData(s, tf) {
   let bars;
   if (tf === '日') bars = s.bars.slice();
   else if (tf === '周') bars = aggregate(s.bars, b => weekKey(b.date));
-  else if (tf === '月') bars = aggregate(s.bars, b => b.date.getFullYear() + '-' + b.date.getMonth());
+  else if (tf === '月') bars = s.monthlyBars?.length ? s.monthlyBars.slice() : aggregate(s.bars, b => b.date.getFullYear() + '-' + b.date.getMonth());
   else if (tf === '季') bars = aggregate(s.bars, b => b.date.getFullYear() + '-Q' + Math.floor(b.date.getMonth() / 3));
   else bars = aggregate(s.bars, b => String(b.date.getFullYear()));
   if (!bars.length) return null;
@@ -137,7 +141,7 @@ function makeMinuteCandleData(s, tf) {
   if (tf !== '1分') return null;
   const points = minuteGroups(s).slice(-MINUTE_DAYS).flatMap(g => g.pts);
   if (!points.length || points.some(m => !m.ohlc)) return null;
-  const bars = points.map(m => ({ date: m.date, ...m.ohlc, v: m.v, label: m.day + ' ' + m.hhmm }));
+  const bars = points.map(m => ({ date: m.date, ...m.ohlc, v: m.v, amount:m.amount,...normalizeTradingExtras(m), label: m.day + ' ' + m.hhmm }));
   const d = decorateCandles(bars, tf); d.labels = bars.map(b => b.label); return d;
 }
 
@@ -154,7 +158,7 @@ function makeLineData(s, days) {
     g.pts.forEach((m, i) => {
       const prev = g.pts[i - 1];
       if (prev && Date.parse(m.key.replace(' ', 'T') + ':00+08:00') - Date.parse(prev.key.replace(' ', 'T') + ':00+08:00') > 60000) splits.push(points.length);
-      points.push({ p: m.p, avg: m.avg, v: m.v, label: m.day + ' ' + m.hhmm });
+      points.push({ p: m.p, avg: m.avg, v: m.v, amount:m.amount,...normalizeTradingExtras(m), label: m.day + ' ' + m.hhmm });
     });
   });
 

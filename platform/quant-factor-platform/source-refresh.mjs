@@ -1,13 +1,13 @@
 // Shared actions for the collection page and paper terminal. Sources remain separate.
-export function createSourceRefresh({library, sourceCatalog, tdx, tdxHistory, intraday, daily, independentDaily, market,bundledHistory=null}) {
+export function createSourceRefresh({library, sourceCatalog, tdx, tdxHistory, intraday, daily, independentDaily, market,bundledHistory=null,bundledAshare2026=null}) {
   const ids=['tdx-history','tdx','sina','sina-daily','network','history'];
   function options() {
     const lib=library();let catalog,tdxError=null;try{catalog=sourceCatalog.status();}catch(e){catalog={revision:null,tdx_codes:[]};tdxError='通达信分类配置不可用，请核查配置；公网历史来源仍可使用';}
-    return {pool_version:lib.version,source_revision:catalog.revision,tdx_error:tdxError,bundled_history:bundledHistory,sources:[
+    return {pool_version:lib.version,source_revision:catalog.revision,tdx_error:tdxError,bundled_history:bundledHistory,bundled_a_share_2026:bundledAshare2026,sources:[
       {id:'tdx-history',name:'通达信 · 历史日线',count:lib.stocks.filter(s=>s.daily).length,note:'定向下载后读取，每股目标250根；不复权。'},
       {id:'tdx',name:'通达信 · 报价/权限试验',count:catalog.tdx_codes.length,note:'保留官方本地接口；分钟按实际权限返回，源时刻未知不用于实时成交。'},
-      {id:'sina-daily',name:'新浪独立历史日线 · 不复权',group:'public',history_replay:true,count:lib.stocks.filter(s=>s.daily).length,note:'无需通达信。独立下载今天之前最多250根日线；可新建历史单股/组合账户，不使用前复权观察缓存。'},
-      {id:'sina',name:'新浪综合 · 分时与全周期K线',count:lib.stocks.filter(s=>s.quote||s.daily).length,targets:{quotes:lib.stocks.filter(s=>s.quote).length,minutes:lib.stocks.filter(s=>s.minute).length,daily:lib.stocks.filter(s=>s.daily).length},note:`配置报价${lib.stocks.filter(s=>s.quote).length}只、分钟${lib.stocks.filter(s=>s.minute).length}只、日线${lib.stocks.filter(s=>s.daily).length}只；新增报价不自动增加分钟下载。分时/1分不复权，长周期前复权；各类覆盖分别核对。`}]};
+      {id:'sina-daily',name:'新浪独立历史日线 · 不复权',group:'public',history_replay:true,count:lib.stocks.filter(s=>s.daily||s.quote).length,note:'无需通达信。覆盖已选日线及报价股票，独立下载今天之前最多250根日线；可新建历史账户，不使用前复权观察缓存。'},
+      {id:'sina',name:'新浪综合 · 分时与全周期K线',count:lib.stocks.filter(s=>s.quote||s.daily).length,targets:{quotes:lib.stocks.filter(s=>s.quote).length,minutes:lib.stocks.filter(s=>s.minute).length,daily:lib.stocks.filter(s=>s.daily).length},note:`配置报价${lib.stocks.filter(s=>s.quote).length}只、自动分钟${lib.stocks.filter(s=>s.minute).length}只、基础日线${lib.stocks.filter(s=>s.daily).length}只；可同时展示已补采的今日分钟和新浪独立日线。新增报价不自动扩大分钟下载；长周期优先原前复权，缺少时读取明确标注的不复权日线。`}]};
   }
   function status(source) {
     if(!ids.includes(source))throw Error('不支持的数据来源');

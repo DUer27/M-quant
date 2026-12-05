@@ -50,17 +50,6 @@ export function createGeneratorFixture(options = {}) {
         return options.database.saveAnalysis(input);
       },
     },
-    fetch: async (url, request) => {
-      requests.push({ url, body: JSON.parse(request.body) });
-      if (controls.transportError) throw controls.transportError;
-      return {
-        ok: controls.providerStatus >= 200 && controls.providerStatus < 300,
-        status: controls.providerStatus,
-        json: async () => controls.providerStatus >= 400
-          ? { error: { message: 'fixture_provider_failure' } }
-          : { choices: [{ message: { content: JSON.stringify(controls.reply) } }] },
-      };
-    },
   });
   new vm.Script(source.slice(constantStart, constantEnd) + source.slice(functionStart, functionEnd) + '\nglobalThis.fixtureAnalyze = analyzeWithQuantEngineerApi; globalThis.fixtureStartJob = startQuantEngineerJob; globalThis.fixtureGetJob = id => quantEngineerJobView(quantEngineerJobs.get(id));').runInContext(context);
   return {

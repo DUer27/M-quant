@@ -45,6 +45,14 @@ def normalize_rows(records, today, count=250):
         if not math.isfinite(volume) or volume < 0 or not volume.is_integer() or amount is not None and (not math.isfinite(amount) or amount < 0):
             raise ValueError('日线成交量或成交额无效')
         row = dict(date=day, open=o, high=h, low=l, close=c, volume_shares=int(volume), amount_yuan=amount)
+        # AKShare's Sina daily turnover is a ratio, not percentage points.
+        for name, source, scale in [('turnover_rate_pct', 'turnover', 100), ('after_hours_volume_shares', 'after_hours_volume_shares', 1), ('after_hours_amount_yuan', 'after_hours_amount_yuan', 1)]:
+            value = raw.get(source)
+            if value is not None:
+                value = float(value)
+                if not math.isfinite(value) or value < 0:
+                    raise ValueError('日线附加量额或换手率无效')
+                row[name] = value * scale
         if day in rows and rows[day] != row:
             raise ValueError('相同日期存在冲突日线')
         rows[day] = row
@@ -66,7 +74,7 @@ def run(snapshot, runtime, fetch=fetch_raw, clock=lambda: datetime.now(CHINA), t
     runtime = Path(runtime)
     stocks = snapshot.get('stocks')
     import re
-    if not isinstance(stocks, list) or not 1 <= len(stocks) <= 50 or len({s['code'] for s in stocks}) != len(stocks) or any(not re.fullmatch(r'(00|30|60)\d{4}', s['code']) for s in stocks):
+    if not isinstance(stocks, list) or not 1 <= len(stocks) <= 150 or len({s['code'] for s in stocks}) != len(stocks) or any(not re.fullmatch(r'(00|30|60)\d{4}', s['code']) for s in stocks):
         raise ValueError('独立日线股票池无效')
     count = snapshot.get('count', 250)
     if not isinstance(count, int) or not 25 <= count <= 250:
@@ -130,6 +138,8 @@ def main():
         for row in frame.to_dict('records'):
             item = {k: str(row[k])[:10] if k == 'date' else float(row[k]) for k in ['date','open','high','low','close','volume']}
             item['amount'] = None if 'amount' not in row else float(row['amount'])
+            turnover = row.get('turnover')
+            item['turnover'] = float(turnover) if turnover is not None and math.isfinite(float(turnover)) else None
             records.append(item)
         print(json.dumps(records, allow_nan=False))
     else:

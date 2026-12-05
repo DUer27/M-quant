@@ -1,5 +1,5 @@
 {
-    "enabled":  true,
+    "enabled":  false,
     "profile":  "core50",
     "label":  "核心50股票池",
     "symbols_file":  "outputs/sources/akshare/symbols/core_liquid_50.csv",

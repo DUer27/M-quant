@@ -19,12 +19,16 @@ function fixture(t) {
   return { root, database };
 }
 
-test('单独因子和骨架没有入池记录，也不能调用成品发布接口', t => {
+test('因子和骨架可形成标记基线候选，未经确认不入池且骨架不能直接发布', t => {
   const { database } = fixture(t), result = makeProductResult();
   delete result.strategy_products;
   const analysis = database.saveAnalysis({ result });
   assert.equal(analysis.strategies.length, 1);
-  assert.deepEqual(analysis.strategyProducts, []);
+  assert.equal(analysis.strategyProducts.length,1);
+  assert.equal(analysis.strategyProducts[0].definition.assembly_mode,'server_repaired_model_combination');
+  assert.equal(analysis.strategyProducts[0].definition.assembly.combination_method,'model_weighted_combination');
+  assert.deepEqual(analysis.strategyProducts[0].definition.assembly.factor_bindings.map(b=>b.weight),[0.6,0.4]);
+  assert.match(analysis.productIssues[0].message,/服务器加权组合基线/);
   assert.deepEqual(database.listPoolStrategies(), []);
   assert.throws(() => database.publishStrategyProduct(analysis.strategies[0].id), error => error.status === 404);
 });
@@ -51,7 +55,7 @@ test('完成组合后独立保存成品；确认发布只入成品，冻结权�
   for (const key of ['metrics', 'trades', 'dailyNav']) assert.equal(published.strategy[key], undefined);
 });
 
-test('缺因子、缺权重、版本错配或装配未完成时保留研究结果但不给成品入池资格', t => {
+test('无效原成品保留错误证据，另存已知因子骨架的基线候选且不会自动入池', t => {
   const { database } = fixture(t);
   const mutations = [
     product => { product.assembly.status = 'draft'; },
@@ -69,11 +73,25 @@ test('缺因子、缺权重、版本错配或装配未完成时保留研究结�
   for (const mutate of mutations) {
     const result = makeProductResult(); mutate(result.strategy_products[0]);
     const analysis = database.saveAnalysis({ result });
-    assert.equal(analysis.strategyProducts.length, 0);
-    assert.equal(analysis.productIssues.length, 1);
+    assert.equal(analysis.strategyProducts.length, 1);
+    assert.equal(analysis.productIssues.length, 2);
     assert.equal(analysis.result.strategy_products.length, 1);
+    const candidate=analysis.strategyProducts[0];
+    assert.equal(candidate.productKey,'auto_test_skeleton');
+    assert.equal(candidate.definition.assembly_mode,'server_repaired_model_combination');
+    assert.deepEqual(candidate.definition.assembly.skeleton,{id:'test_skeleton',version:'1'});
+    assert.deepEqual(candidate.definition.assembly.factor_bindings.map(b=>b.factor_id),['f1','f2']);
+    assert.ok(candidate.definition.assembly.factor_bindings.every(b=>typeof b.weight==='number'&&b.weight!==0));
+    assert.match(analysis.productIssues[1].message,/需继续完成真实数据回测验证/);
   }
   assert.equal(database.listPoolStrategies().length, 0);
+});
+
+test('不足两个真实因子时无法生成基线，错误成品继续阻断且不入池',t=>{
+  const {database}=fixture(t),result=makeProductResult();result.factors.pop();
+  const analysis=database.saveAnalysis({result});
+  assert.equal(analysis.strategyProducts.length,0);assert.equal(analysis.productIssues.length,1);
+  assert.deepEqual(database.listPoolStrategies(),[]);
 });
 
 test('同一骨架产生不同组合成品；只发布指定组合且重复确认幂等', t => {

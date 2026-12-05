@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync, renameSync, readdirSync } from 'node:fs';
 import { createHash, randomUUID } from 'node:crypto';
 import { join, resolve } from 'node:path';
+import { STOCK_LIBRARY_LIMIT, collectionCodeSupported, stockMarket } from './assets/stock-library-rules.js';
 
 export const seedStocks = [
   ['600519','贵州茅台'], ['600036','招商银行'], ['601318','中国平安'], ['600276','恒瑞医药'], ['600887','伊利股份'],
@@ -16,20 +17,23 @@ export function readLibrary(root) {
 export function matchesHistoricalDailyPool(root,current,version) {
   if(version===current.version)return true;
   if(!current.id||!Number.isInteger(version)||version<1||version>=current.version)return false;
-  try{const prior=JSON.parse(readFileSync(join(root,'outputs/live-market-data/stock-library-history',version+'.json'),'utf8').replace(/^\uFEFF/,''));
+  const local=join(root,'outputs/live-market-data/stock-library-history',version+'.json');
+  const packaged=join(root,'data-bundles/stock-library-history',version+'.json');
+  try{const prior=JSON.parse(readFileSync(existsSync(local)?local:packaged,'utf8').replace(/^\uFEFF/,''));
     const selected=lib=>lib.stocks.filter(s=>s.daily).map(({code,name})=>({code,name}));
     return prior.id===current.id&&prior.version===version&&JSON.stringify(selected(prior))===JSON.stringify(selected(current));
   }catch{return false;}
 }
 export function validateStocks(stocks) {
-  if (!Array.isArray(stocks) || !stocks.length || stocks.length>500) throw new Error('管理库限定1—500只股票');
+  if (!Array.isArray(stocks) || !stocks.length || stocks.length>STOCK_LIBRARY_LIMIT) throw new Error(`管理库限定1—${STOCK_LIBRARY_LIMIT}只股票`);
   const seen=new Set();
   const result=stocks.map(stock=>{
     const code=String(stock.code || '').trim(),name=String(stock.name || '').trim();
-    if (!/^(?:00|30|60)\d{4}$/.test(code)) throw new Error(`暂不支持该证券代码：${code}`);
+    if (!stockMarket(code)) throw new Error(`暂不支持该证券代码：${code}`);
     if (seen.has(code)) throw new Error(`代码重复：${code}`);seen.add(code);
     if (!name || name.length>30 || /[\r\n\x00-\x1f]/.test(name)) throw new Error(`${code}股票名称无效`);
     for (const key of ['daily','quote','minute','audit']) if(typeof stock[key]!=='boolean')throw new Error(`${code}的${key}应为开关`);
+    if (!collectionCodeSupported(code) && ['daily','quote','minute','audit'].some(key=>stock[key])) throw new Error(`暂不支持该证券采集：${code}；可收入管理库，行情适配完成后再启用`);
     if(stock.minute&&!stock.quote)throw new Error(`${code}分钟采集需要同时启用报价`);
     if(stock.audit&&!stock.minute)throw new Error(`${code}分钟核查需要启用分钟采集`);
     const priority=Number(stock.priority ?? 1);if(![0,1,2].includes(priority))throw new Error('优先级应为0、1或2');
@@ -49,6 +53,14 @@ export function effectiveConfig(base, library, kind) {
     managed_symbols:ordered.filter(s=>s.daily).map(({code,name})=>({code,name})),priority_codes:ordered.filter(s=>s.daily&&s.priority===0).map(s=>s.code)};
   return {...base,...metadata,codes:ordered.filter(s=>s.quote).map(s=>s.code),minute_codes:ordered.filter(s=>s.minute).map(s=>s.code),
     minute_audit_codes:ordered.filter(s=>s.audit).map(s=>s.code),label:`盘中股票池 · ${stocks.filter(s=>s.quote).length}只`};
+}
+export function mergeInactiveStocks(existing, records) {
+  const stocks=validateStocks(existing),codes=new Set(stocks.map(s=>s.code));
+  for(const row of records){
+    if(row.listingStatus!=='listed'||!stockMarket(row.code)||codes.has(row.code))continue;
+    stocks.push({code:row.code,name:row.name,daily:false,quote:false,minute:false,audit:false,priority:1});codes.add(row.code);
+  }
+  return validateStocks(stocks);
 }
 export function snapshotConfig(root, config, kind) {
   const directory=join(root,'outputs/live-market-data/pool-config-snapshots');mkdirSync(directory,{recursive:true});
@@ -80,7 +92,8 @@ export function createStockLibrary({projectRoot,platformRoot,now=()=>new Date()}
     const current=read();if(expectedVersion!==current.version)throw new Error('股票池已被其他操作更新，请刷新后再保存');
     const next=validateStocks(stocks),old=new Map(current.stocks.map(s=>[s.code,s]));
     const changes=next.flatMap(stock=>{const before=old.get(stock.code);const fields=['name','daily','quote','minute','audit','priority'].filter(k=>before?.[k]!==stock[k]);return fields.length?[{code:stock.code,name:stock.name,fields,before:before||null,after:stock}]:[];});
-    for(const stock of current.stocks)if(!next.some(s=>s.code===stock.code))changes.push({code:stock.code,name:stock.name,fields:['removed_from_library'],before:stock,after:null});
+    const nextCodes=new Set(next.map(stock=>stock.code));
+    for(const stock of current.stocks)if(!nextCodes.has(stock.code))changes.push({code:stock.code,name:stock.name,fields:['removed_from_library'],before:stock,after:null});
     return {expected_version:current.version,next_version:current.version+1,changes,counts:{library:next.length,daily:next.filter(s=>s.daily).length,quote:next.filter(s=>s.quote).length,minute:next.filter(s=>s.minute).length,audit:next.filter(s=>s.audit).length},
       signature:createHash('sha256').update(JSON.stringify(next)).digest('hex'),stocks:next};
   }
@@ -98,7 +111,8 @@ export function createStockLibrary({projectRoot,platformRoot,now=()=>new Date()}
     const library=read(),runtime=join(projectRoot,'outputs/live-market-data');
     const optional=path=>{try{return JSON.parse(readFileSync(path,'utf8'));}catch{return null;}};
     const full=optional(join(runtime,'intraday-trial/status-light.json'));
-    return {...library,versions:readdirSync(history).filter(name=>/^\d+\.json$/.test(name)).map(name=>Number(name.split('.')[0])).sort((a,b)=>b-a).slice(0,20),stocks:library.stocks.map(stock=>{
+    return {...library,capacity:STOCK_LIBRARY_LIMIT,versions:readdirSync(history).filter(name=>/^\d+\.json$/.test(name)).map(name=>Number(name.split('.')[0])).sort((a,b)=>b-a).slice(0,20),stocks:library.stocks.map(stock=>{
+      if(!stock.daily&&!stock.quote&&!stock.minute&&!stock.audit)return {...stock,availability:{}};
       const quote=optional(join(runtime,`intraday-trial/quote-lane/quote-cache/sina-${stock.code}.json`))||optional(join(runtime,`intraday-trial/quote-cache/sina-${stock.code}.json`));
       const minute=optional(join(runtime,`intraday-trial/minute-cache/${stock.code}.meta.json`));
       return {...stock,availability:{daily_cache:existsSync(join(runtime,'cache',stock.code+'.csv')),quote_time:quote?.data?.source_time||null,
