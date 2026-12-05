@@ -539,7 +539,7 @@ if __name__ == '__main__':
         updater = DailyUpdate(args.root, verify=args.verify_current, automatic=args.automatic)
         result = updater.run()
     except Exception as error:
-        if '已有行情更新任务' in str(error):
+        if isinstance(error, BlockingIOError) or '已有行情更新任务' in str(error):
             result = {'state': 'skipped', 'message': str(error)}
         else:
             result = {'state': 'failed', 'scope_complete': False, 'message': str(error)[:300]}
@@ -547,7 +547,7 @@ if __name__ == '__main__':
             try:
                 with refresh_lock(folder):
                     atomic(folder / 'status.json', {**result, 'finished_at': datetime.now(TZ).isoformat()})
-            except RuntimeError:
+            except (RuntimeError, BlockingIOError):
                 pass
     print(json.dumps(result, ensure_ascii=True), flush=True)
     raise SystemExit(1 if result['state'] in ('failed', 'partial') else 0)
