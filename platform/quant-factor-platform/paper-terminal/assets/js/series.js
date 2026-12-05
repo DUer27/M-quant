@@ -37,12 +37,14 @@ function weekKey(d) {
 function aggregate(bars, keyFn) {
   const out = [];
   let cur = null;
+  const finish=row=>{const reference=row.referenceClose;if(reference>0){row.changeAmount=row.c-reference;row.changePct=(row.c/reference-1)*100;row.amplitudePct=(row.h-row.l)/reference*100;}Object.assign(row,aggregateAfterHoursExtras(row._afterHoursRows));delete row._afterHoursRows;return row;};
   for (const b of bars) {
     const k = keyFn(b);
     if (!cur || cur.key !== k) {
-      if (cur) out.push(cur);
-      cur = { key: k, date: b.date, endDate:b.date, o: b.o, h: b.h, l: b.l, c: b.c, v: b.v, amount:b.amount,turnoverRate:b.turnoverRate,afterHoursVolume:b.afterHoursVolume,afterHoursAmount:b.afterHoursAmount };
+      if (cur) out.push(finish(cur));
+      cur = { key: k, date: b.date, endDate:b.date, o: b.o, h: b.h, l: b.l, c: b.c, v: b.v, amount:b.amount,turnoverRate:b.turnoverRate,afterHoursVolume:b.afterHoursVolume,afterHoursAmount:b.afterHoursAmount,referenceClose:b.referenceClose,_afterHoursRows:[b] };
     } else {
+      cur._afterHoursRows.push(b);
       cur.h = Math.max(cur.h, b.h);
       cur.l = Math.min(cur.l, b.l);
       cur.c = b.c;
@@ -51,7 +53,7 @@ function aggregate(bars, keyFn) {
       for(const field of ['amount','turnoverRate','afterHoursVolume','afterHoursAmount'])cur[field]=cur[field]==null||b[field]==null?null:cur[field]+b[field];
     }
   }
-  if (cur) out.push(cur);
+  if (cur) out.push(finish(cur));
   return out;
 }
 

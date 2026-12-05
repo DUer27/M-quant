@@ -1,8 +1,8 @@
 // Server-backed historical simulation; the old T+0 matcher remains disabled.
 const replayUI={active:false,busy:false,current:null,error:null,instructionPreview:null,accountIndex:null,saved:null,overviewError:null,overviewLoading:false,overviewEpoch:0,overviewReadAt:null,portfolioSelection:[],portfolioPickerKey:null,orderEditor:null,showArchivedOrders:false,orderFilter:defaultOrderFilter(),selectedOrderIds:[],batchPreview:null,orderDetailId:null};
-const replaySourceIds=['sina-daily','tdx-history','a-share-2026'];
+const replaySourceIds=['sina-daily','tdx-history','a-share-2026','a-share-unified'];
 function selectedReplaySourceReady(){return replaySourceIds.includes(bridge.source)&&CFG?.meta?.mode===bridge.source&&!bootState.error;}
-function preferredReplaySource(){return bridge.source==='replay'?(replayUI.current?.sourceId||'sina-daily'):replaySourceIds.includes(bridge.source)?bridge.source:bridge.source==='tdx'?'tdx-history':'sina-daily';}
+function preferredReplaySource(){return bridge.source==='replay'?(replayUI.current?.sourceId||'a-share-unified'):replaySourceIds.includes(bridge.source)?bridge.source:bridge.source==='tdx'?'tdx-history':'a-share-unified';}
 function availableReplayCodes(){
   if(!selectedReplaySourceReady())return [];
   const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(new Date());
@@ -69,6 +69,7 @@ function renderReplayControls() {
   if(!active){status.textContent=replayUI.error||'使用所选股票的新账户和固定历史快照；已有回放记录保留。';return;}
   const position=replayPosition(v),stock=v.valuations?.find(i=>i.code===state.code);
   status.textContent=(replayUI.error?'操作未确认：'+replayUI.error+'；请恢复已保存回放核对。':'')+`回放日期 ${v.date} · 剩余${v.remaining}个数据日。${v.lastAction}。资金预留¥${fmt(v.reservedCash)}；所选${state.code}当日可卖${position.availableToday}股，次日可委托${position.nextDayOrderable}股。`;
+  status.textContent+=' 账户采用固定历史快照；退出账户可查看补采后的行情。';
   status.title=v.warning;
   els.tFlag.textContent='历史模拟 · 下一日开盘';els.btnSubmit.disabled=replayUI.busy||!v.remaining;
   els.btnSubmit.textContent='提交次日模拟'+(state.side==='buy'?'买入':'卖出');els.btnFlat.disabled=true;
@@ -346,7 +347,7 @@ function renderPortfolioControls(active) {
     const query=document.getElementById('portfolioStockFilter').value.trim().toLowerCase(),visible=codes.filter(c=>(c+' '+market.get(c).name).toLowerCase().includes(query));
     const key=JSON.stringify([codes,selected,query,replayUI.busy,paperUX.acquiring]);
     if(replayUI.portfolioPickerKey!==key){
-      document.getElementById('portfolioStockPicker').innerHTML=supported?(visible.length?visible.map(code=>'<label><input type="checkbox" data-portfolio-code="'+esc(code)+'"'+(selected.includes(code)?' checked':'')+(replayUI.busy||paperUX.acquiring?' disabled':'')+'><span>'+esc(market.get(code).name)+'<small>'+esc(code)+'</small></span></label>').join(''):'<p>没有符合搜索条件且历史足够的股票。清除搜索或获取更多日线后重试。</p>'):'<p>请选择“新浪独立历史日线”或“通达信历史日线”，获取该来源数据后再选择组合股票。其他来源失败不影响当前来源。</p>';
+      document.getElementById('portfolioStockPicker').innerHTML=supported?(visible.length?visible.map(code=>'<label><input type="checkbox" data-portfolio-code="'+esc(code)+'"'+(selected.includes(code)?' checked':'')+(replayUI.busy||paperUX.acquiring?' disabled':'')+'><span>'+esc(market.get(code).name)+'<small>'+esc(code)+'</small></span></label>').join(''):'<p>没有符合搜索条件且历史足够的股票。清除搜索或从全A股票库载入更多股票后重试。</p>'):'<p>请选择全A合并历史或独立历史日线，准备数据后再选择组合股票。</p>';
       replayUI.portfolioPickerKey=key;
     }
     document.getElementById('portfolioSelectionStatus').textContent='已选 '+selected.length+' / 10 只 · 共用100万元模拟资金';

@@ -117,6 +117,7 @@ function bindEvents() {
 
   /* 下单 */
   els.btnSubmit.addEventListener('click', submitOrder);
+  document.getElementById('latestChart').addEventListener('click',()=>{state.view.end=null;state.hover=null;draw();});
 
   /* 记录 tabs */
   els.recTabs.addEventListener('click', e => {
@@ -334,16 +335,18 @@ function showTip(e, idx, my) {
   } else {
     const b = d.bars[idx];
     const prev = d.bars[idx - 1];
-    const chg = prev?b.c - prev.c:null;
-    const pct = prev?chg / prev.c * 100:null;
+    const reference=b.referenceClose??prev?.c;
+    const chg = b.changeAmount??(reference>0?b.c-reference:null);
+    const pct = b.changePct??(reference>0?chg/reference*100:null);
+    const amplitude=b.amplitudePct??(reference>0?(b.h-b.l)/reference*100:null);
     const label = b.label?dateWithWeekday(b.label):dateWithWeekday(dayKey(b.date))+(b.endDate&&dayKey(b.endDate)!==dayKey(b.date)?' — '+dateWithWeekday(dayKey(b.endDate)):'');
     html = '<div class="th">' + esc(label) + '　' + esc(state.tf) + 'K</div>' +
       '<div class="tr"><span>开盘</span><b class="' + cls(prev?b.o - prev.c:0) + '">' + fmt(b.o, s.dp) + '</b></div>' +
       '<div class="tr"><span>最高</span><b class="up">' + fmt(b.h, s.dp) + '</b></div>' +
       '<div class="tr"><span>最低</span><b class="down">' + fmt(b.l, s.dp) + '</b></div>' +
       '<div class="tr"><span>收盘</span><b class="' + cls(chg) + '">' + fmt(b.c, s.dp) + '</b></div>' +
-      '<div class="tr"><span>涨跌</span><b class="' + cls(chg) + '">' + (prev?fmtSigned(chg, s.dp) + ' / ' + fmtSigned(pct, 2) + '%':'--（缺前收）') + '</b></div>' +
-      '<div class="tr"><span>振幅</span><b>'+(prev?fmt((b.h-b.l)/prev.c*100,2)+'%':'--（缺前收）')+'</b></div>'+
+      '<div class="tr"><span>涨跌</span><b class="' + cls(chg) + '">' + (chg!=null&&pct!=null?fmtSigned(chg, s.dp) + ' / ' + fmtSigned(pct, 2) + '%':'--（缺前收）') + '</b></div>' +
+      '<div class="tr"><span>振幅</span><b>'+(amplitude!=null?fmt(amplitude,2)+'%':'--（缺前收）')+'</b></div>'+
       '<div class="tr"><span>成交量</span><b>' + fmtHand(b.v) + '</b></div>'+tradingExtraTip(b,{aggregate:!['日','1分'].includes(state.tf),minute:state.tf==='1分'});
   }
 
@@ -359,9 +362,12 @@ function showTip(e, idx, my) {
 }
 function tradingExtraTip(row,{aggregate=false,minute=false}={}) {
   const item=(label,value)=>'<div class="tr"><span>'+label+'</span><b>'+value+'</b></div>';
+  const status=row.afterHoursStatus,unverified=row.afterHoursReason==='实施范围待核实',unavailable=status==='not_applicable'?'不适用':status==='pending'?(unverified?'未提供（适用性待核实）':'未提供（待补采）'):'未提供';
+  const labels={not_applicable:'不适用',zero:'真实0',reported:'已取得',pending:unverified?'适用性待核实':'待补采'};
   return item(minute?'分钟成交额':'成交额',row.amount==null?'未提供':fmtMoney(row.amount)+'元')+
     item(aggregate?'累计换手率':'换手率',row.turnoverRate==null?'未提供':fmt(row.turnoverRate,2)+'%')+
-    item('盘后量',row.afterHoursVolume==null?'未提供':fmtHand(row.afterHoursVolume))+
-    item('盘后额',row.afterHoursAmount==null?'未提供':fmtMoney(row.afterHoursAmount)+'元')+
-    '<div class="tip-note">量额对应所选'+(minute?'分钟':aggregate?'区间':'交易日')+'；未提供不等于0'+(aggregate?'，换手率为逐日累加':'')+'。</div>';
+    item('盘后量',row.afterHoursVolume==null?unavailable:fmt(row.afterHoursVolume,Number.isInteger(row.afterHoursVolume)?0:2)+'手')+
+    item('盘后额',row.afterHoursAmount==null?unavailable:fmtMoney(row.afterHoursAmount)+'元')+
+    (status?item('盘后状态',labels[status]+(row.afterHoursCounts?.pending>(row.afterHoursCounts?.unverified||0)?' · 缺'+(row.afterHoursCounts.pending-(row.afterHoursCounts.unverified||0))+'个交易日':'')+(row.afterHoursReason?' · '+esc(row.afterHoursReason):'')):'')+
+    '<div class="tip-note">量额对应所选'+(minute?'分钟':aggregate?'区间':'交易日')+'；未提供不等于0'+(aggregate?'，换手率为逐日累加':'')+'。'+(!minute&&CFG?.meta?.mode==='a-share-unified'?'涨跌与振幅按不复权前收计算。':'')+(!minute&&row.afterHoursAmount!=null?'盘后为固定价格交易的独立统计，不重复计入日成交总量。':'')+'</div>';
 }

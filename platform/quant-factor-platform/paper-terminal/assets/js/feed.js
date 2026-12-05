@@ -60,7 +60,22 @@ function normalizeBars(list) {
   }), r => dayKey(r.date));
 }
 function normalizeTradingExtras(r) {
-  return {turnoverRate:optionalNumber(r.turnoverRate,'换手率'),afterHoursVolume:optionalNumber(r.afterHoursVolume,'盘后量'),afterHoursAmount:optionalNumber(r.afterHoursAmount,'盘后额')};
+  const signed=(value,label)=>{if(value==null)return null;if(typeof value!=='number'||!Number.isFinite(value))throw Error(label+'无效');return value;};
+  const status=r.afterHoursStatus;
+  if(status!=null&&!['not_applicable','zero','reported','pending'].includes(status))throw Error('盘后状态无效');
+  return {turnoverRate:optionalNumber(r.turnoverRate,'换手率'),afterHoursVolume:optionalNumber(r.afterHoursVolume,'盘后量'),afterHoursAmount:optionalNumber(r.afterHoursAmount,'盘后额'),
+    referenceClose:optionalNumber(r.referenceClose,'前收',true),changeAmount:signed(r.changeAmount,'涨跌额'),changePct:signed(r.changePct,'涨跌幅'),amplitudePct:optionalNumber(r.amplitudePct,'振幅'),
+    ...(status?{afterHoursStatus:status}:{}),...(r.afterHoursCounts?{afterHoursCounts:r.afterHoursCounts}:{}),...(r.afterHoursReason?{afterHoursReason:String(r.afterHoursReason)}:{})};
+}
+function aggregateAfterHoursExtras(rows){
+  if(!rows.length||!rows.every(r=>r.afterHoursStatus))return {};
+  const counts={reported:0,zero:0,notApplicable:0,pending:0,unverified:0,total:rows.length};
+  for(const r of rows){counts[r.afterHoursStatus==='not_applicable'?'notApplicable':r.afterHoursStatus]++;if(r.afterHoursStatus==='pending'&&r.afterHoursReason==='实施范围待核实')counts.unverified++;}
+  if(counts.notApplicable===counts.total)return {afterHoursStatus:'not_applicable',afterHoursVolume:null,afterHoursAmount:null,afterHoursCounts:counts};
+  if(counts.pending)return {afterHoursStatus:'pending',afterHoursReason:counts.unverified===counts.pending?'实施范围待核实':'来源缺失',afterHoursVolume:null,afterHoursAmount:null,afterHoursCounts:counts};
+  const eligible=rows.filter(r=>r.afterHoursStatus!=='not_applicable');
+  return {afterHoursStatus:counts.reported?'reported':'zero',afterHoursVolume:eligible.reduce((n,r)=>n+Math.round(r.afterHoursVolume*100),0)/100,
+    afterHoursAmount:eligible.reduce((n,r)=>n+r.afterHoursAmount,0),afterHoursCounts:counts};
 }
 function normalizeMinutes(list) {
   const out = uniqueSorted((list || []).map(r => {
