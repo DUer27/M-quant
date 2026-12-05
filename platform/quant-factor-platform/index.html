@@ -537,17 +537,22 @@
               <article><span>资料库</span><strong id="quant-engineer-db-documents">0</strong><small>原始文件和文本资料</small></article>
               <article><span>分析记录</span><strong id="quant-engineer-db-analyses">0</strong><small>每次智能体运行的结果</small></article>
               <article><span>因子库</span><strong id="quant-engineer-db-factors">0</strong><small>候选和待验证因子</small></article>
-              <article><span>策略库</span><strong id="quant-engineer-db-strategies">0</strong><small>策略骨架与草案素材</small></article>
+              <article><span>策略骨架池</span><strong id="quant-engineer-db-strategies">0</strong><small>策略框架与草案素材</small></article>
             </div>
             <div class="quant-engineer-db-grid">
               <section><div class="quant-engineer-db-section-head"><h3>最近资料</h3><span>documents</span></div><div id="quant-engineer-db-document-list" class="quant-engineer-db-list"><span class="agent-empty-state">暂无资料</span></div></section>
               <section><div class="quant-engineer-db-section-head"><h3>最近因子</h3><span>factors</span></div><div id="quant-engineer-db-factor-list" class="quant-engineer-db-list"><span class="agent-empty-state">暂无因子</span></div></section>
               <section><div class="quant-engineer-db-section-head"><h3>最近策略</h3><span>strategies</span></div><div id="quant-engineer-db-strategy-list" class="quant-engineer-db-list"><span class="agent-empty-state">暂无策略</span></div></section>
             </div>
+            <section class="quant-engineer-complete-pool-section" aria-labelledby="quant-engineer-complete-pool-title">
+              <div class="quant-engineer-library-heading"><div><h3 id="quant-engineer-complete-pool-title">完整策略池</h3><span id="quant-engineer-complete-pool-count">0 个完整策略</span></div><span class="tag neutral">自动因子组合</span></div>
+              <p class="quant-engineer-result-summary">模型完成分析后，服务端自动把因子与策略骨架组合成完整策略；只有通过因子引用、权重、骨架、规则和代码校验的成品才会出现在这里。</p>
+              <div id="quant-engineer-complete-strategy-library" class="quant-engineer-strategy-library-grid"><div class="agent-empty-state">暂无完整策略，等待模型自动组合。</div></div>
+            </section>
           </section>
           <section class="panel quant-engineer-library-panel" aria-labelledby="quant-engineer-library-title">
             <div class="panel-head">
-              <div><p class="eyebrow">05 · Persistent Libraries</p><h2 id="quant-engineer-library-title">因子库与策略库</h2><p class="quant-engineer-result-summary">这里保存因子与策略骨架素材。整合后的完整策略，请在上方“生成结果”中确认加入回测池。</p></div>
+              <div><p class="eyebrow">05 · Persistent Libraries</p><h2 id="quant-engineer-library-title">因子池与策略骨架池</h2><p class="quant-engineer-result-summary">这里保存因子和策略骨架素材。模型自动组合后的完整策略，统一保存在下面的“完整策略池”。</p></div>
               <span class="tag neutral">可点击查看详情</span>
             </div>
             <section class="quant-engineer-library-section" aria-labelledby="quant-engineer-factor-library-title">
@@ -555,7 +560,7 @@
               <div id="quant-engineer-factor-library-grid" class="quant-engineer-factor-grid quant-engineer-library-scroll"><div class="agent-empty-state">暂无已保存因子</div></div>
             </section>
             <section class="quant-engineer-library-section" aria-labelledby="quant-engineer-strategy-library-title">
-              <div class="quant-engineer-library-heading"><div><h3 id="quant-engineer-strategy-library-title">策略库</h3><span id="quant-engineer-strategy-library-count">0 个策略</span></div><input id="quant-engineer-strategy-library-search" class="quant-engineer-library-search" type="search" placeholder="搜索策略名称、股票范围或逻辑" aria-label="搜索策略库" /></div>
+              <div class="quant-engineer-library-heading"><div><h3 id="quant-engineer-strategy-library-title">策略骨架池</h3><span id="quant-engineer-strategy-library-count">0 个策略</span></div><input id="quant-engineer-strategy-library-search" class="quant-engineer-library-search" type="search" placeholder="搜索策略名称、股票范围或逻辑" aria-label="搜索策略库" /></div>
               <div id="quant-engineer-strategy-library-grid" class="quant-engineer-strategy-library-grid quant-engineer-library-scroll"><div class="agent-empty-state">暂无已保存策略</div></div>
             </section>
           </section>
