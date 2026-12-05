@@ -14,7 +14,7 @@ const dataPath=/^(?:manifest\.json|daily\/\d{6}\.csv|monthly\/\d{6}\.json)$/;
 
 // Read only the fixed flat paths accepted by this importer. The archive SHA and
 // per-file hashes are checked before any runtime cache file is published.
-export function readAshare2026BundleEntries(bytes,{maxArchive=90*1024*1024,maxInflated=220*1024*1024,maxEntries=12000}={}) {
+export function readAshare2026BundleEntries(bytes,{maxArchive=90*1024*1024,maxInflated=220*1024*1024,maxEntries=12000,allowedPath=dataPath}={}) {
   demand(Buffer.isBuffer(bytes)&&bytes.length>=22&&bytes.length<=maxArchive,'全A历史包大小超出允许范围');
   let end=-1;
   for(let i=bytes.length-22;i>=Math.max(0,bytes.length-65557);i--)if(bytes.readUInt32LE(i)===0x06054b50&&i+22+bytes.readUInt16LE(i+20)===bytes.length){end=i;break;}
@@ -27,7 +27,7 @@ export function readAshare2026BundleEntries(bytes,{maxArchive=90*1024*1024,maxIn
     const flags=bytes.readUInt16LE(cursor+8),method=bytes.readUInt16LE(cursor+10),compressed=bytes.readUInt32LE(cursor+20),size=bytes.readUInt32LE(cursor+24),nameLength=bytes.readUInt16LE(cursor+28),extraLength=bytes.readUInt16LE(cursor+30),commentLength=bytes.readUInt16LE(cursor+32),offset=bytes.readUInt32LE(cursor+42);
     demand(cursor+46+nameLength+extraLength+commentLength<=end&&!(flags&1)&&[0,8].includes(method),'全A历史包条目格式不支持');
     const name=bytes.subarray(cursor+46,cursor+46+nameLength).toString('utf8');
-    demand((name==='bundle-index.json'||dataPath.test(name))&&!entries.has(name),'全A历史包包含重复条目或不允许的文件路径');
+    demand((name==='bundle-index.json'||allowedPath.test(name))&&!entries.has(name),'全A历史包包含重复条目或不允许的文件路径');
     demand(size>0&&size<=32*1024*1024&&(total+=size)<=maxInflated,'全A历史包解压大小超限');
     demand(offset+30<=directory&&bytes.readUInt32LE(offset)===0x04034b50,'全A历史包条目头无效');
     const localNameLength=bytes.readUInt16LE(offset+26),localExtraLength=bytes.readUInt16LE(offset+28),start=offset+30+localNameLength+localExtraLength;

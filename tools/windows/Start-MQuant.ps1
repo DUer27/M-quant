@@ -28,7 +28,7 @@ if ($task) {
     Start-Process -FilePath $pythonw -ArgumentList $arguments -WorkingDirectory $deployment.repository -WindowStyle Hidden | Out-Null
 }
 $watch = [Diagnostics.Stopwatch]::StartNew()
-while ($watch.Elapsed.TotalSeconds -lt 30) {
+while ($watch.Elapsed.TotalSeconds -lt 180) {
     try {
         $request = [Net.HttpWebRequest]::Create('http://127.0.0.1:' + $deployment.port + '/market-data-api/service/health')
         $request.Proxy = $null; $request.Timeout = 1500; $request.ReadWriteTimeout = 1500
@@ -46,4 +46,4 @@ while ($watch.Elapsed.TotalSeconds -lt 30) {
     } catch { }
     Start-Sleep -Milliseconds 250
 }
-throw 'Supervised startup was not confirmed within 30 seconds. Check outputs/live-market-data/service/.'
+throw 'Supervised startup was not confirmed within 180 seconds. Check outputs/live-market-data/service/.'
