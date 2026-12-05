@@ -8415,6 +8415,7 @@ function normalizeQuantEngineerResult(raw, payload) {
       chars: Number(result.meta?.chars || material.length),
       words: Number(result.meta?.words || material.trim().split(/\s+/).filter(Boolean).length),
       sourceCount: Number(result.meta?.sourceCount || payload.files?.length || 1),
+      skill_version: 'mquant-quant-engineer-v0.0.2',
       market: result.meta?.market || options.market || '中国 A 股',
       universe: result.meta?.universe || options.universe || quantEngineerUniverse,
       goal: result.meta?.goal || options.goal || 'factor_then_strategy',
