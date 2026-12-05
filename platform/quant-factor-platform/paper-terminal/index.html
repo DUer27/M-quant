@@ -44,11 +44,11 @@
   <section class="data-bridge" aria-label="模拟盘行情接入">
     <div class="terminal-modebar" role="group" aria-label="工作模式"><button id="modeObserve" type="button" aria-pressed="true">行情观察</button><button id="modeReplay" type="button" aria-pressed="false">历史模拟</button><a class="back-link" href="/paper/continuous/">连续模拟盘 · 虚拟演练</a><span id="modeHint">查看行情与图表，不生成成交。</span></div>
     <div class="bridge-controls"><label for="marketSource">行情来源</label>
-      <select id="marketSource"><optgroup label="公网来源 · 无需通达信"><option value="sina">新浪综合 · 行情观察</option><option value="sina-daily">新浪独立历史日线 · 不复权</option><option value="a-share-daily">全A股票库 · 五年K线</option><option value="a-share-2026">全A股票库 · 2026月K与模拟观察</option></optgroup><optgroup label="通达信 · 需后端本机客户端"><option value="tdx-history">通达信历史日线 · 日线股票池</option><option value="tdx">通达信本地行情</option></optgroup><option value="replay" hidden disabled>历史模拟回放（固定快照）</option><option value="import" hidden disabled>导入观察数据</option></select>
+      <select id="marketSource"><optgroup label="公网来源 · 无需通达信"><option value="a-share-unified">全A合并历史 · 日K/月K/盘后量</option><option value="sina">新浪综合 · 行情观察</option></optgroup><optgroup label="通达信 · 需后端本机客户端"><option value="tdx-history">通达信历史日线 · 日线股票池</option><option value="tdx">通达信本地行情</option></optgroup><option value="sina-daily" hidden>新浪独立历史日线（旧账户来源）</option><option value="a-share-daily" hidden>全A五年历史（旧入口）</option><option value="a-share-2026" hidden>全A2026历史（旧账户来源）</option><option value="replay" hidden disabled>历史模拟回放（固定快照）</option><option value="import" hidden disabled>导入观察数据</option></select>
       <span id="paperSourceControls"><button class="btn-ghost primary-action" type="button" data-source-control="fetch" disabled>获取最新数据</button><button id="refreshMarket" class="btn-ghost" type="button" data-source-control="cache">刷新显示</button><span data-source-control="description" hidden></span><span data-source-control="status" role="status"></span></span>
     </div><div id="feedStatus" class="terminal-data-status" role="status">正在连接本地数据…</div>
     <div id="paperLoginNotice" class="source-guide" role="alert" hidden>登录已失效，账户操作已暂停。<a id="paperLoginLink" href="/login?returnTo=%2Fpaper%2F">重新登录并返回模拟盘</a></div>
-    <div id="paperDataGuide" class="source-guide" role="status" hidden><strong>先准备所选来源的数据</strong><p>首次使用没有行情缓存属于正常状态。请选择来源，再点“获取最新数据”；历史模拟可选新浪独立日线，无需安装通达信。各来源独立保存，失败时不会用其他来源冒充成功。</p><button id="paperPrepareHistory" type="button">选择新浪独立历史日线</button></div>
+    <div id="paperDataGuide" class="source-guide" role="status" hidden><strong>先准备所选来源的数据</strong><p>全A合并历史提供已核验的日K、月K和盘后字段，可搜索并载入股票。其他来源可点“获取最新数据”准备缓存。</p><button id="paperPrepareHistory" type="button">选择全A合并历史</button></div>
     <details><summary>数据日期、覆盖与限制</summary><div id="feedDetails"></div></details>
     <div class="ticker" id="ticker" hidden></div>
   </section>
@@ -153,6 +153,7 @@
         <span class="ind-tab" data-ind="OBV">OBV</span>
         <button class="btn-ghost" id="openIntraday" type="button" title="查看当前股票最新数据日的分时线">分时弹窗</button>
         <button class="btn-ghost" id="openTodayIntraday" type="button" title="单独获取当前股票今日分钟数据，不改变历史账户">今日分时 ↻</button>
+        <button class="btn-ghost" id="latestChart" type="button" title="显示当前行情序列最后的K线；固定回放账户需先退出才能查看更新的行情">回到最新K线</button>
         <span class="hint">点击日K查看当日分时 · 滚轮围绕指针缩放 · 拖动平移 · 双击复位</span>
       </div>
     </section>

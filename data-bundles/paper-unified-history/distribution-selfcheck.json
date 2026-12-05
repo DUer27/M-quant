@@ -1,0 +1,137 @@
+{
+  "schema": "mquant.unified-distribution-verification.v1",
+  "pass": true,
+  "at": "2026-12-05T08:07:24.861Z",
+  "method": "Restored into an empty runtime from git archive of the committed repository; no original runtime files or network",
+  "bundle_id": "unified-history-20261204-b1689caa8173868e",
+  "archives": 17,
+  "files_verified": 11165,
+  "stocks": 5582,
+  "daily_bars": 6258863,
+  "monthly_bars": 316187,
+  "after_hours_known": 2555487,
+  "seconds": 47.751,
+  "initialization": {
+    "state": "initialized",
+    "source": "a-share-unified",
+    "imported": 11165,
+    "updated": 0,
+    "preserved": 0,
+    "missing": 0,
+    "local_differences": 0,
+    "cache_complete": true,
+    "bundle_id": "unified-history-20261204-b1689caa8173868e",
+    "stock_count": 5582,
+    "daily_bars": 6258863,
+    "monthly_bars": 316187,
+    "after_hours_known": 2555487,
+    "start": "2021-12-06",
+    "end": "2026-12-04",
+    "message": "合并历史包：5582只、6258863根日K；恢复11165个文件、更新0个旧包文件，保留0个本机差异；历史截至2026-12-04。"
+  },
+  "samples": [
+    {
+      "code": "000001",
+      "first": "2021-12-06",
+      "last": "2026-12-04",
+      "daily": 1212,
+      "monthly": 61,
+      "afterHours": {
+        "reported": 104,
+        "zero": 0,
+        "notApplicable": 1108,
+        "pending": 0,
+        "unverified": 0,
+        "total": 1212,
+        "known": 104,
+        "applicable": 104
+      }
+    },
+    {
+      "code": "600519",
+      "first": "2021-12-06",
+      "last": "2026-12-04",
+      "daily": 1212,
+      "monthly": 61,
+      "afterHours": {
+        "reported": 104,
+        "zero": 0,
+        "notApplicable": 1108,
+        "pending": 0,
+        "unverified": 0,
+        "total": 1212,
+        "known": 104,
+        "applicable": 104
+      }
+    },
+    {
+      "code": "300750",
+      "first": "2021-12-06",
+      "last": "2026-12-04",
+      "daily": 1212,
+      "monthly": 61,
+      "afterHours": {
+        "reported": 1086,
+        "zero": 125,
+        "notApplicable": 0,
+        "pending": 1,
+        "unverified": 0,
+        "total": 1212,
+        "known": 1211,
+        "applicable": 1212
+      }
+    },
+    {
+      "code": "688981",
+      "first": "2021-12-06",
+      "last": "2026-12-04",
+      "daily": 1206,
+      "monthly": 61,
+      "afterHours": {
+        "reported": 1023,
+        "zero": 182,
+        "notApplicable": 0,
+        "pending": 1,
+        "unverified": 0,
+        "total": 1206,
+        "known": 1205,
+        "applicable": 1206
+      }
+    },
+    {
+      "code": "302132",
+      "first": "2021-12-06",
+      "last": "2026-12-04",
+      "daily": 1202,
+      "monthly": 61,
+      "afterHours": {
+        "reported": 789,
+        "zero": 412,
+        "notApplicable": 0,
+        "pending": 1,
+        "unverified": 0,
+        "total": 1202,
+        "known": 1201,
+        "applicable": 1202
+      }
+    },
+    {
+      "code": "920025",
+      "first": "2026-09-23",
+      "last": "2026-12-04",
+      "daily": 47,
+      "monthly": 4,
+      "afterHours": {
+        "reported": 0,
+        "zero": 0,
+        "notApplicable": 0,
+        "pending": 47,
+        "unverified": 47,
+        "total": 47,
+        "known": 0,
+        "applicable": 0
+      }
+    }
+  ],
+  "source_git_commit": "43072c336d8f28523b2cf3643d7fc8886b75e4d3"
+}

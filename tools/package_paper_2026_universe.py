@@ -104,7 +104,7 @@ def main() -> int:
     archive_bytes = archive_path.read_bytes()
     descriptor = {
         "schema": "mquant.paper-a-share-2026-bundle.v1",
-        "id": "paper-a-share-2026-full-universe-20261203",
+        "id": "paper-a-share-2026-full-universe-" + str(manifest.get("end", "")).replace("-", ""),
         "archive": ARCHIVE,
         "sha256": sha256(archive_bytes),
         "index_sha256": sha256(index_bytes),

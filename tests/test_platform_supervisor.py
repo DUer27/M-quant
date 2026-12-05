@@ -50,6 +50,20 @@ class SupervisorTests(unittest.TestCase):
         self.assertEqual(result['state'], 'healthy'); self.assertEqual(result['mode'], 'observing_external')
         self.supervisor.launcher.assert_not_called()
 
+    def test_cold_history_installation_gets_bounded_startup_grace_before_restart(self):
+        self.supervisor.child = Mock(pid=1234)
+        self.supervisor.child.poll.return_value = None
+        self.supervisor.started_child_at = self.now - 65
+        self.supervisor.stop_owned = Mock()
+        self.supervisor.start_server = Mock(return_value={'state': 'restarted'})
+        for delta in (0, 60, 54):
+            self.now += delta
+            self.assertEqual(self.supervisor.step()['state'], 'starting')
+            self.supervisor.stop_owned.assert_not_called()
+        self.now += 2
+        self.assertEqual(self.supervisor.step()['state'], 'restarted')
+        self.supervisor.stop_owned.assert_called_once()
+
     def test_manual_stop_survives_a_new_supervisor_and_does_not_touch_foreign_process(self):
         atomic_json(self.supervisor.runtime / 'supervisor-control.json', {'enabled': False})
         self.supervisor.launcher = Mock()

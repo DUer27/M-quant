@@ -38,6 +38,7 @@ import {createIndependentDaily} from './independent-daily.mjs';
 import {paperWriteAllowed} from './paper-request-policy.mjs';
 import {initializePaperHistoryBundle} from './paper-history-bootstrap.mjs';
 import {initializePaperAshare2026Bundle} from './paper-a-share-bootstrap.mjs';
+import {initializeUnifiedHistoryBundle} from './paper-unified-bootstrap.mjs';
 import {createPaperIntraday} from './paper-intraday.mjs';
 import { createPaperDesk } from './paper-desk.mjs';
 import { createPaperLiveFeed,quoteWorker } from './paper-live-feed.mjs';
@@ -94,6 +95,8 @@ const bundledHistory=initializePaperHistoryBundle({projectRoot});
 console.log('[paper-history] '+bundledHistory.message);
 const bundledAshare2026=initializePaperAshare2026Bundle({projectRoot});
 console.log('[paper-a-share-2026] '+bundledAshare2026.message);
+const bundledUnified=initializeUnifiedHistoryBundle({projectRoot});
+console.log('[paper-unified-history] '+bundledUnified.message);
 const sourceCatalog = createSourceCatalog({projectRoot});
 const tdxCollection = createTdxCollection({projectRoot,platformRoot:root,python:pythonExecutable,sourceCatalog,transport:'tq_local_http',configFile:'tdx-local.json'});
 const tdxHistory = createTdxHistory({projectRoot,python:pythonExecutable,busy:()=>tdxCollection.status().active});
@@ -9880,7 +9883,7 @@ function sendPaperPage(res) {
     sendError(res, '模拟盘页面未找到，请检查内置模块。', 404);
     return;
   }
-  const html = readFileSync(paperExecutionIndexPath, 'utf8').replace('id="paperApp"','id="paperApp" data-default-source="'+(bundledHistory.seeded_history?'sina-daily':'sina')+'"');
+  const html = readFileSync(paperExecutionIndexPath, 'utf8').replace('id="paperApp"','id="paperApp" data-default-source="'+(bundledUnified.cache_complete?'a-share-unified':bundledHistory.seeded_history?'sina-daily':'sina')+'"');
   res.writeHead(200, { 'Cache-Control': 'no-store', 'Content-Type': 'text/html; charset=utf-8' });
   res.end(html);
 }
@@ -9986,7 +9989,7 @@ function handlePaperRequest(req, res, pathname) {
     if (req.method !== 'GET') { sendError(res, '行情接口只支持读取', 405); return true; }
     const params=new URL(req.url, 'http://localhost').searchParams,mode = params.get('source') || 'tdx';
     try { sendJson(res, paperMarket.get(mode,{code:params.get('code')})); }
-    catch (e) { sendJson(res,{error:e.message,code:e.code==='SOURCE_NOT_READY'?e.code:undefined,source:e.source},e.status||(['tdx','network','history','tdx-history','sina','sina-daily','a-share-daily','a-share-2026'].includes(mode)?503:400)); }
+    catch (e) { sendJson(res,{error:e.message,code:e.code==='SOURCE_NOT_READY'?e.code:undefined,source:e.source},e.status||(['tdx','network','history','tdx-history','sina','sina-daily','a-share-daily','a-share-2026','a-share-unified'].includes(mode)?503:400)); }
     return true;
   }
   if(pathname==='/paper/api/daily-universe'){

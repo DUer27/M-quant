@@ -1,6 +1,6 @@
 // 仅供接口结构验收，不执行代码，不构成真实因子、行情或回测绩效。
 export function makeProductResult(name = '接口测试组合成品') {
-  const skeleton = { id: 'test_skeleton', version: '1', name: '测试骨架', universe: '测试池', ranking: '组合分数', rebalance: '周频', risk: '仅测试' };
+  const skeleton = { id: 'test_skeleton', version: '1', name: '测试骨架', universe: '测试池', ranking: '组合分数', rebalance: '周频', risk: '仅测试', factor_inputs:['f1','f2'],factor_bindings:[{factor_id:'f1',weight:0.6},{factor_id:'f2',weight:0.4}],factor_combination:'weighted_sum' };
   const product = {
     id: 'test_product', kind: 'assembled_strategy', name, version: '1',
     universe: '测试池', ranking: '0.6 * f1 + 0.4 * f2', rebalance: '周频',

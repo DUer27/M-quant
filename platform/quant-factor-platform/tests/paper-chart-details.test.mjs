@@ -17,6 +17,15 @@ test('optional zero is known; missing values stay unknown; invalid extras reject
   assert.match(t.nodes.get('tip').innerHTML,/成交额.*未提供/);assert.match(t.nodes.get('tip').innerHTML,/换手率.*0\.00%/);assert.match(t.nodes.get('tip').innerHTML,/盘后量.*未提供/);assert.match(t.nodes.get('tip').innerHTML,/盘后额.*0\.00元/);
   const before=t.run('JSON.stringify(CFG)');for(const field of ['turnoverRate','afterHoursVolume','afterHoursAmount']){const bad=feed();bad.symbols[0].day[0][field]=Infinity;assert.equal(t.load(bad),false);assert.equal(t.run('JSON.stringify(CFG)'),before);}
 });
+
+test('odd-lot after-hours volume retains exact shares as two-decimal hands and shows coverage',()=>{
+  const t=ready(),f=feed();f.symbols[0].day[249].afterHoursVolume=286.39;
+  f.symbols[0].provenance.afterHoursCoverage={known:1,total:250};
+  f.symbols[0].provenance.afterHoursSource='sina.KC_MarketDataService.getKLineData';f.symbols[0].provenance.afterHoursAsOf='2026-12-04';
+  assert.equal(t.load(f),true);t.run('showTip({clientX:300,clientY:100},249,100)');
+  assert.match(t.nodes.get('tip').innerHTML,/盘后量.*286\.39手/);assert.match(t.nodes.get('feedStatus').textContent,/2026盘后 1\/250根/);
+  assert.match(t.nodes.get('feedDetails').innerHTML,/固定价格交易/);
+});
 test('weekly amount and after-hours sums retain unknown members; turnover is labeled cumulative',()=>{
   const t=ready();t.run("setTimeframe('周');draw();showTip({clientX:300,clientY:100},1,100)");
   assert.equal(t.run('state.data.bars[1].amount'),700000);assert.equal(t.run('state.data.bars[1].afterHoursVolume'),35);assert.match(t.nodes.get('tip').innerHTML,/累计换手率/);assert.match(t.nodes.get('tip').innerHTML,/ — .*星期/);
@@ -36,6 +45,18 @@ test('repeated zoom stays compact, respects axes, and sparse candles have correc
   const t=ready();for(let i=0;i<70;i++)t.nodes.get('chart').handlers.wheel({...point(t),deltaY:-120,preventDefault(){}});assert.ok(t.run('state.geom.step<=24'));assert.ok(t.run('state.geom.count>=Math.ceil(state.geom.plotW/24)'));
   const before=t.run('JSON.stringify(state.view)');t.nodes.get('chart').handlers.wheel({clientX:0,clientY:100,deltaY:-1,preventDefault(){throw Error('axis wheel intercepted');}});assert.equal(t.run('JSON.stringify(state.view)'),before);
   t.run("setTimeframe('年');draw()");assert.ok(t.run('state.geom.step<=24'));const event=point(t);t.nodes.get('chart').handlers.mousemove(event);assert.equal(t.run('state.hover'),0);t.nodes.get('chart').handlers.mousemove({clientX:10,clientY:100});assert.equal(t.run('state.hover'),null);t.balanced();
+});
+
+test('latest-candle control exits an old viewport without modifying the feed or account',()=>{
+  const t=ready(),before=t.run('JSON.stringify({CFG,acc})');
+  t.run('state.view.end=90;draw()');assert.ok(t.run('state.geom.end<200'));
+  t.nodes.get('latestChart').click();assert.equal(t.run('state.geom.end'),249);
+  assert.equal(t.run('JSON.stringify({CFG,acc})'),before);t.balanced();
+});
+
+test('replay progress and fixed snapshot end are distinct in the visible data status',()=>{
+  const t=ready(),data=feed();data.symbols[0].provenance={...data.symbols[0].provenance,quote:'historical.replay',sourceDate:'2026-08-31',snapshotEnd:'2026-12-04'};
+  t.load(data);assert.match(t.nodes.get('feedStatus').textContent,/回放日期 2026-08-31.*账户快照截至 2026-12-04/);
 });
 test('single-day popup zoom anchors at actual session time and restores a full day',()=>{
   const t=ready(),f=feed();f.symbols[0].min=Array.from({length:120},(_,i)=>({t:'2025-09-07 '+String(9+Math.floor((31+i)/60)).padStart(2,'0')+':'+String((31+i)%60).padStart(2,'0'),p:10,v:1,amount:1000}));t.load(f);t.run("openIntradayDialog({day:'2025-09-07'})");

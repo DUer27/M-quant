@@ -2,6 +2,13 @@
 
 > This file is the human-readable upgrade ledger. Every meaningful platform, data, factor, or strategy change should be recorded here with the matching local git commit.
 
+## 2026-12-05 · 历史字段补齐、盘后状态与五年全A数据分发
+
+- 保存本地历史补齐为`5083816e`，以`e7fed0a1`合并远端`7546b918`等4个提交，保留最新工程师成品功能，未发生冲突。
+- 五年全A合并历史共5,582只、6,258,863根日K、316,187根月K；新增成交额、日换手率各2,770,856条，独立盘后量额另补761天。2024年适用盘后数据齐全，2023年9月13日仍有1,857条真实缺口。
+- 新增17个普通Git ZIP和逐文件校验索引，完整拉取后启动即自动恢复规范化五年日K和盘后补充。旧包未修改文件可升级，本机修改和账户保留；无需LFS或外部链接。
+- 数据范围、剩余缺口、恢复步骤和最终同步验证见[本次工作备注](docs/本次工作备注-历史K线与GitHub同步-20261205.md)。
+
 ## 2026-12-04
 
 ### 六个日线组合接入短期回测
