@@ -103,6 +103,7 @@ export function createResultsDatabase({projectRoot,now=()=>new Date()}={}){
     if(!job.config||hash(canonical(job.config))!==hash(canonical(report.config)))throw fail('报告参数与提交任务不一致',409);
     if((job.strategyId&&job.strategyId!==report.strategy?.id)||(job.config.strategy?.id&&job.config.strategy.id!==report.strategy?.id)||(job.config.strategyId&&job.config.strategyId!==report.strategy?.id))throw fail('报告策略与提交任务不一致',409);
     if(job.configHash&&job.configHash!==report.configHash)throw fail('报告参数指纹与任务不一致',409);
+    for(const key of ['strategySnapshotSha256','executionConfigHash','publishedDefinitionSha256'])if(job[key]&&job[key]!==report.provenance?.[key])throw fail('组合策略报告来源指纹与任务不一致：'+key,409);
     const id=engine+':'+job.runId,reportHash=hash(report),old=db.prepare('SELECT report_hash FROM backtest_runs WHERE id=?').get(id);
     if(old){if(old.report_hash!==reportHash)throw fail('相同运行ID的报告已变化，保留原归档并拒绝覆盖：'+id,409);return {id,added:false};}
     if(report.provenance?.source!=='strategy_execution'||!report.strategy?.id||!report.strategy?.name||!Array.isArray(report.daily)||!report.initial)throw fail('缺少策略执行来源、日净值或起始基点，不能作为真实回测归档',409);

@@ -9,6 +9,7 @@ import { createResultsDatabase } from './results-database.mjs';
 import { createResultsApi } from './results-api.mjs';
 import {poolStrategy} from './pool-strategies.mjs';
 import {readPoolSnapshot,preparePoolConfig} from './pool-data.mjs';
+import {createLiveComparisonService,createLiveComparisonApi} from './live-comparison-service.mjs';
 
 export function createStrategyBacktestService({ sendJson, readJsonBody, projectRoot, getLiveStrategies, getDefinitions }) {
   const database=projectRoot?createResultsDatabase({projectRoot}):null;
@@ -19,12 +20,15 @@ export function createStrategyBacktestService({ sendJson, readJsonBody, projectR
   const catalog=projectRoot?createProjectStrategyCatalog({projectRoot,getLiveStrategies,getDefinitions}):null;
   const handleDatabase=createResultsApi({database,sendJson,readJsonBody,getStrategies:()=>catalog?.list().strategies||[]});
   const short=projectRoot?createShortBacktestService({projectRoot,onCompleted:completed('short')}):null;
-  const core=projectRoot?createCoreBacktestService({projectRoot,onCompleted:completed('core')}):null;
+  const core=projectRoot?createCoreBacktestService({projectRoot,onCompleted:completed('core'),getDefinitions}):null;
   const annual=projectRoot?createLongBacktestService({projectRoot,onCompleted:completed('annual')}):null;
+  const liveComparison=projectRoot?createLiveComparisonService({projectRoot,getStrategies:()=>catalog?.list().strategies||[],getExecutionStatus:()=>core.spec(),getDefinitions}):null;
+  const handleLiveComparison=createLiveComparisonApi({service:liveComparison,sendJson,readJsonBody});
   database?.sync();
   return async function handleStrategyBacktestApi(req, res, pathname) {
     if (!pathname.startsWith('/strategy-backtest-api/')) return false;
     try {
+      if(await handleLiveComparison(req,res,pathname))return true;
       if(await handleDatabase(req,res,pathname))return true;
       if(pathname.startsWith('/strategy-backtest-api/annual/')){
         if(!annual){sendJson(res,{error:'年度执行器尚未连接项目目录'},503);return true;}
@@ -71,13 +75,13 @@ export function createStrategyBacktestService({ sendJson, readJsonBody, projectR
       if(req.method==='GET'&&pathname==='/strategy-backtest-api/strategies'){
         const list=catalog?catalog.list():{strategies:[],canRunBacktest:false};const status=core?.spec();
         list.canRunBacktest=!!status?.strategies?.some(strategy=>strategy.canRunBacktest);
-        list.strategies=list.strategies.map(row=>{const execution=status?.strategies?.find(strategy=>strategy.id===row.id);return execution?{...row,canConfigure:true,canRunBacktest:execution.canRunBacktest,availableRange:execution.availableRange,defaultConfig:execution.defaultConfig,executionReason:execution.reason,executionBoundary:execution.audit?.limitations||[],adaptation:{...row.adaptation,canRunBacktest:execution.canRunBacktest,stage:execution.canRunBacktest?'execution_connected':'awaiting_data',statusLabel:execution.canRunBacktest?'本策略规则与共用账户引擎已接通，已核验当前输入区间':execution.reason}}:row;});
+        list.strategies=list.strategies.map(row=>{const execution=status?.strategies?.find(strategy=>strategy.id===row.id);return execution?{...row,canConfigure:execution.canConfigure??true,canRunBacktest:execution.canRunBacktest,availableRange:execution.availableRange,defaultConfig:execution.defaultConfig,lockedStrategyRules:!!execution.lockedStrategyRules,executionReason:execution.reason,executionBoundary:execution.audit?.limitations||[],adaptation:{...row.adaptation,canRunBacktest:execution.canRunBacktest,stage:execution.canRunBacktest?'execution_connected':'awaiting_data',statusLabel:execution.canRunBacktest?'本策略规则与共用账户引擎已接通，已核验当前输入区间':execution.reason}}:row;});
         sendJson(res,list);return true;
       }
       if(req.method==='POST'&&pathname==='/strategy-backtest-api/preflight'){
         if(req.headers.origin&&new URL(req.headers.origin).host!==req.headers.host){sendJson(res,{error:'只允许从本平台检查策略数据'},403);return true;}
         if(!catalog){sendJson(res,{error:'项目策略池尚未连接'},503);return true;}
-        const body=await readJsonBody(req);sendJson(res,core&&(dailyStrategySpec(body.strategyId)||poolStrategy(body.strategyId))?core.preflight(body):catalog.preflight(body));return true;
+        const body=await readJsonBody(req);sendJson(res,core&&(dailyStrategySpec(body.strategyId)||poolStrategy(body.strategyId)||core.isAssembled(body.strategyId))?core.preflight(body):catalog.preflight(body));return true;
       }
       if (req.method === 'GET' && pathname === '/strategy-backtest-api/spec') {
         const execution=core?.spec();
@@ -95,7 +99,7 @@ export function createStrategyBacktestService({ sendJson, readJsonBody, projectR
       }
       if (req.method === 'POST' && pathname === '/strategy-backtest-api/validate-config') {
         const config = await readJsonBody(req);
-        const prepared=poolStrategy(config.strategy?.id)?preparePoolConfig(config,readPoolSnapshot(projectRoot,config.strategy.id).snapshot):prepareBacktestConfig(config);
+        const prepared=core?.isAssembled(config.strategy?.id)?core.prepareConfig(config):poolStrategy(config.strategy?.id)?preparePoolConfig(config,readPoolSnapshot(projectRoot,config.strategy.id).snapshot):prepareBacktestConfig(config);
         sendJson(res, { valid: true, ...prepared, canRunBacktest: false });
         return true;
       }

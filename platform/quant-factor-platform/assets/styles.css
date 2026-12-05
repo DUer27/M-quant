@@ -2946,6 +2946,8 @@ meter {
 .quant-engineer-detail-backdrop { background: rgba(16,26,40,.42); inset: 0; position: absolute; }
 .quant-engineer-detail-dialog { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 24px 70px rgba(16,26,40,.24); left: 50%; max-height: min(720px, 86vh); max-width: 720px; overflow: auto; padding: 18px; position: absolute; top: 50%; transform: translate(-50%, -50%); width: min(92vw, 720px); }
 .quant-engineer-detail-body { display: grid; gap: 10px; }
+.quant-engineer-execution-check { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.quant-engineer-execution-check .quant-engineer-code { min-width: 0; max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; }
 .quant-engineer-detail-row { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; display: grid; gap: 4px; padding: 11px 12px; }
 .quant-engineer-detail-row span { color: var(--muted); font-size: 11px; }
 .quant-engineer-detail-row strong, .quant-engineer-detail-row code { font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; white-space: pre-wrap; }

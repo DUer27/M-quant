@@ -1,5 +1,11 @@
+import { ASSEMBLED_EXECUTION_CONTRACT, assessAssembledExecution } from './backtest/assembled-contract.mjs';
+
 export function createQuantEngineerPoolApi({ database, sendJson, readJsonBody }) {
   return async function handleQuantEngineerPoolApi(req, res, pathname) {
+    if (req.method === 'GET' && pathname === '/quant-engineer-api/execution-contract') {
+      sendJson(res, ASSEMBLED_EXECUTION_CONTRACT);
+      return true;
+    }
     if (req.method === 'GET' && pathname === '/quant-engineer-api/strategy-pool-contract') {
       sendJson(res, {
         version: 'quant-engineer-product-pool.v1',
@@ -15,16 +21,21 @@ export function createQuantEngineerPoolApi({ database, sendJson, readJsonBody })
       sendJson(res, database.listStrategyProducts());
       return true;
     }
-    const match = pathname.match(/^\/quant-engineer-api\/strategy-products\/([^/]+)(\/publish)?$/);
+    const match = pathname.match(/^\/quant-engineer-api\/strategy-products\/([^/]+)(\/(?:publish|execution))?$/);
     if (!match || !['GET', 'POST'].includes(req.method)) return false;
     try {
       const productId = decodeURIComponent(match[1]);
+      if (req.method === 'GET' && match[2] === '/execution') {
+        const product = database.getStrategyProduct(productId);
+        sendJson(res, product ? { productId, ...assessAssembledExecution(product.definition), scope: ASSEMBLED_EXECUTION_CONTRACT.scope } : { error: '组合成品不存在' }, product ? 200 : 404);
+        return true;
+      }
       if (req.method === 'GET' && !match[2]) {
         const product = database.getStrategyProduct(productId);
         sendJson(res, product || { error: '组合成品不存在' }, product ? 200 : 404);
         return true;
       }
-      if (req.method !== 'POST' || !match[2]) return false;
+      if (req.method !== 'POST' || match[2] !== '/publish') return false;
       if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) {
         sendJson(res, { error: '只允许从本平台确认组合策略入池' }, 403);
         return true;

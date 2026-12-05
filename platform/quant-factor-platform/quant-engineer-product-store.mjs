@@ -1,5 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { buildCompletedStrategyProducts } from './quant-engineer-product.mjs';
+import { assessAssembledExecution } from './backtest/assembled-contract.mjs';
 
 export function createStrategyProductStore({ db, getAnalysis, getStrategy }) {
   db.exec(`
@@ -18,7 +19,10 @@ export function createStrategyProductStore({ db, getAnalysis, getStrategy }) {
   `);
   if (!db.prepare('PRAGMA table_info(analyses)').all().some(column => column.name === 'product_validation_json')) db.exec("ALTER TABLE analyses ADD COLUMN product_validation_json TEXT NOT NULL DEFAULT '[]'");
   const poolEntry = row => row ? { id: row.pool_id, sourceProductId: row.source_product_id, analysisId: row.analysis_id, definitionSha256: row.definition_sha256, publishedAt: row.published_at, status: 'pending_backtest' } : null;
-  const rowToProduct = row => ({ id: row.id, analysisId: row.analysis_id, productKey: row.product_key, name: row.name, version: row.version, status: row.status, definition: JSON.parse(row.definition_json), poolEntry: poolEntry(db.prepare('SELECT * FROM strategy_pool_entries WHERE source_product_id = ?').get(row.id)), createdAt: row.created_at });
+  const rowToProduct = row => {
+    const definition = JSON.parse(row.definition_json);
+    return { id: row.id, analysisId: row.analysis_id, productKey: row.product_key, name: row.name, version: row.version, status: row.status, definition, executionReadiness: assessAssembledExecution(definition), poolEntry: poolEntry(db.prepare('SELECT * FROM strategy_pool_entries WHERE source_product_id = ?').get(row.id)), createdAt: row.created_at };
+  };
   const getStrategyProduct = productId => { const row = db.prepare('SELECT * FROM strategy_products WHERE id = ?').get(productId); return row ? rowToProduct(row) : null; };
   const listStrategyProducts = () => db.prepare('SELECT * FROM strategy_products ORDER BY created_at DESC, id').all().map(rowToProduct);
   const listPoolStrategies = () => db.prepare('SELECT * FROM strategy_pool_entries ORDER BY published_at, pool_id').all().map(row => ({ ...JSON.parse(row.definition_json), poolEntry: poolEntry(row) }));
@@ -67,7 +71,8 @@ export function createStrategyProductStore({ db, getAnalysis, getStrategy }) {
         strategyDefinition: product.definition,
         generationMeta: analysis.result.meta || {},
         documentIds: analysis.documents.map(document => document.id),
-        currentRealDataState: { effectiveNow: ['完整组合成品、因子权重与骨架快照已保存'], notEffectiveYet: ['本策略执行适配', '对应历史数据核验与实际交易回测'] },
+        executionReadiness: product.executionReadiness,
+        currentRealDataState: { effectiveNow: ['完整组合成品、因子权重与骨架快照已保存', ...(product.executionReadiness.localAdapterReady ? ['已登记骨架的结构化执行配置与信号适配器'] : [])], notEffectiveYet: [...(product.executionReadiness.localAdapterReady ? [] : ['本策略执行适配']), '对应历史数据核验与实际交易回测'] },
         canRunBacktest: false,
       };
       const serialized = JSON.stringify(definition), hash = createHash('sha256').update(serialized).digest('hex');

@@ -10,10 +10,10 @@ import {computeKlineFactors,KLINE_FORMULA_SHA256} from './kline-factors.mjs';
 const fail=message=>{throw Object.assign(Error(message),{status:409,code:'CORE_DATA_BLOCKED'});};
 export const CORE_WINDOW={start:'2026-11-02',end:'2026-11-27'};
 export const CORE_DEFAULT_CONFIG={...structuredClone(DEFAULT_BACKTEST_CONFIG),period:{...CORE_WINDOW,endPolicy:'explicit'}};
-export function prepareCoreConfig(input={}){
+export function prepareCoreConfig(input={},options={}){
   const patch={...input,period:{...CORE_DEFAULT_CONFIG.period,...input.period}};
   if(patch.period.endPolicy==='previous_trading_day')fail('当前原策略只对已验收快照区间开放，请明确选择结束日期');
-  const result=prepareBacktestConfig(patch),c=result.config;
+  const result=prepareBacktestConfig(patch,options),c=result.config;
   if(c.period.start<CORE_WINDOW.start||c.period.end>CORE_WINDOW.end)fail(`当前交易费用规则覆盖${CORE_WINDOW.start}至${CORE_WINDOW.end}；其他日期须准备快照并验收对应时期规则`);
   if(c.benchmark.id!=='000300.XSHG')fail('本次快照只提供沪深300价格指数基准，其他基准须单独准备数据');
   if(c.universe.minListedTradingDays!==60)fail('本次快照按上市满60交易日筛选，不允许静默改变历史因子截面');
@@ -27,9 +27,9 @@ export function snapshotUniverse(snapshot){
 }
 export function readCoreManifest(root){const m=JSON.parse(readFileSync(join(root,'outputs/core-backtest/latest-snapshot.json'),'utf8'));if(!/^[a-f0-9]{64}$/.test(m.snapshotId)||m.sha256!==m.snapshotId)fail('核心策略快照清单无效');return m;}
 export function readCoreSnapshot(root){const manifest=readCoreManifest(root),payload=readFileSync(join(root,'outputs/core-backtest/snapshots',manifest.snapshotId,'data.json'));if(createHash('sha256').update(payload).digest('hex')!==manifest.sha256)fail('核心策略快照SHA-256不符');return {manifest,snapshot:JSON.parse(payload)};}
-export function validateCoreData(snapshot,config){
+export function validateCoreData(snapshot,config,{strategySpec:trustedStrategy}={}){
   if(snapshot.schema!=='core-backtest-snapshot.v1'||snapshot.strategyId!==FIRST_STRATEGY_SPEC.id||snapshot.variant!==FIRST_STRATEGY_SPEC.variant||snapshot.source!=='baostock')fail('数据来源或核心策略重建口径不匹配');
-  const strategySpec=dailyStrategySpec(config.strategy.id);if(!strategySpec)fail('本策略尚未接通短期执行器');
+  const strategySpec=dailyStrategySpec(config.strategy.id)||(trustedStrategy?.id===config.strategy.id?trustedStrategy:null);if(!strategySpec)fail('本策略尚未接通短期执行器');
   const universe=snapshotUniverse(snapshot);
   if(strategySpec.id===KLINE_STRATEGY_SPEC.id&&universe.id!=='csi300')fail('当前K线原脚本只验收沪深300历史截面');
   if(universe.id!==config.universe.id)fail('所选股票池与已准备的历史快照不匹配；需要对应股票池的完整历史成分及重算因子');

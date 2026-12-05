@@ -37,11 +37,12 @@ function updateBenchmarkCaption() {
 
 function updateStrategyState(){
   const strategy=state.catalog.find(row=>row.id===field('strategy').value);
+  for(const id of ['universe','benchmark','rebalance','selection','holdings','max-weight','end-policy'])field(id).disabled=!!strategy?.lockedStrategyRules;
   field('strategy-source').textContent=strategy?`策略ID：${strategy.id}；来源：${strategy.sources.join('；')}；${strategy.implementation}`:'项目策略池未找到所选策略';
   const adaptation=strategy?.adaptation;
   field('strategy-adaptation').textContent=adaptation?`类型：${adaptation.familyLabel}；${adaptation.statusLabel}。${strategy.canRunBacktest?(strategy.executionBoundary?.length?strategy.executionBoundary.join('；'):'当前连接的是已核验快照区间；三年全A任务请使用上方年度入口。'):strategy.executionReason||'请按本路线的规则和数据缺口处理。'}`:'正在读取策略适配状态';
   field('validate').disabled=!strategy?.canConfigure;
-  field('config-help').textContent=strategy?.canRunBacktest?`已接通${strategy.name}。可运行${strategy.availableRange.start}至${strategy.availableRange.end}，可单独运行或批量运行全部已接通策略。`:strategy?.canConfigure?'已连接项目策略定义，可先检查所选历史范围和配置。':'该策略的执行接口和专属参数尚未适配；可先检查数据。';
+  field('config-help').textContent=strategy?.canRunBacktest?`已接通${strategy.name}。可运行${strategy.availableRange.start}至${strategy.availableRange.end}。${strategy.lockedStrategyRules?'选股、调仓、股票池及仓位采用已确认成品配置；修改策略规则请保存并确认新成品版本。':'可单独运行或批量运行全部已接通策略。'}`:strategy?.canConfigure?'已连接项目策略定义，可先检查所选历史范围和配置。':'该策略的执行接口和专属参数尚未适配；可先检查数据。';
   coreExecution?.updateAvailability(strategy);
   field('preflight').hidden=true;state.preflightRevision++;
 }
@@ -121,6 +122,8 @@ async function refreshStrategyCatalog(strategyId = null) {
     renderStrategyOptions(state.pendingStrategyId || previous);
     state.pendingStrategyId = null;
     if (field('strategy').value !== previous) {
+      const chosen=state.catalog.find(row=>row.id===field('strategy').value);
+      if(chosen?.defaultConfig){const current=readForm(),config=clone(chosen.defaultConfig);config.account=current.account;config.costs=current.costs;config.statistics=current.statistics;if(current.period.endPolicy==='explicit'&&current.period.start>=chosen.availableRange.start&&current.period.end<=chosen.availableRange.end)config.period=current.period;setForm(config);}
       invalidate();
       updateStrategyState();
       message('已选中入池策略，请查看执行适配状态及数据检查结果。');
@@ -182,7 +185,7 @@ field('check-data').addEventListener('click',async()=>{
   try{
     const result=await request('preflight',{method:'POST',body:JSON.stringify({strategyId:field('strategy').value,start:field('start').value,end:field('end-policy').value==='explicit'?field('end').value:null})});
     if(revision!==state.preflightRevision)return;
-    field('preflight').innerHTML=`<strong>${esc(result.strategy.name)}：${result.canRunBacktest?'本策略区间检查通过':'实际回测未放行'}</strong><p>请求 ${esc(result.requestedRange.start)}—${esc(result.requestedRange.end)}。${['core_strategy_snapshot','pool_strategy_snapshot'].includes(result.archive?.scope)?`本次冻结输入包含${result.archive.files}只股票，已核对请求区间行情、状态、因子和数据哈希；股票池口径见下方说明。`:result.archive?`已有清单记录${Number(result.archive.files).toLocaleString('zh-CN')}个文件；旧清单不替代本次区间核验。`:'未找到可用快照。'}</p><ul>${result.blockers.map(row=>`<li>${esc(row.message)}</li>`).join('')}</ul><p>${esc(result.note)}</p>`;
+    field('preflight').innerHTML=`<strong>${esc(result.strategy.name)}：${result.canRunBacktest?'本策略区间检查通过':'实际回测未放行'}</strong><p>请求 ${esc(result.requestedRange.start)}—${esc(result.requestedRange.end)}。${['core_strategy_snapshot','pool_strategy_snapshot','assembled_strategy_snapshot'].includes(result.archive?.scope)?`本次冻结输入包含${result.archive.files}只股票，已核对请求区间行情、状态、因子和数据哈希；股票池口径见下方说明。`:result.archive?`已有清单记录${Number(result.archive.files).toLocaleString('zh-CN')}个文件；旧清单不替代本次区间核验。`:'未找到可用快照。'}</p><ul>${result.blockers.map(row=>`<li>${esc(row.message)}</li>`).join('')}</ul><p>${esc(result.note)}</p>`;
   }catch(error){if(revision===state.preflightRevision)field('preflight').textContent='检查失败：'+error.message;}
   finally{field('check-data').disabled=false;}
 });

@@ -1,4 +1,4 @@
-import './quant-engineer-product-pool.js';
+import './quant-engineer-product-pool.js?v=20261204-incomplete-records';
 
 const QUANT_ENGINEER_MARKET = '中国 A 股';
 const QUANT_ENGINEER_UNIVERSE = '全部 A 股（沪市、深市、北交所）；排除 ST、退市风险股、上市不足一年';

@@ -45,6 +45,7 @@ import { createHistoryCatalog } from './history-catalog.mjs';
 import { createHistoryBackfill } from './history-backfill.mjs';
 import { createQuantEngineerDb } from './quant-engineer-db.mjs';
 import { createQuantEngineerPoolApi } from './quant-engineer-pool-api.mjs';
+import { ASSEMBLED_EXECUTION_PROMPT } from './backtest/assembled-contract.mjs';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 
@@ -8550,7 +8551,7 @@ async function analyzeWithQuantEngineerApi(payload) {
   // successful analysis three times just because its normalized result matches.
   for (const endpoint of endpoints) {
     try {
-      const normalized = normalizeQuantEngineerResult(await callQuantEngineerEndpoint(endpoint, constrainedPayload, systemPrompt + productCompositionPrompt, userPrompt), constrainedPayload);
+      const normalized = normalizeQuantEngineerResult(await callQuantEngineerEndpoint(endpoint, constrainedPayload, systemPrompt + productCompositionPrompt + ASSEMBLED_EXECUTION_PROMPT, userPrompt), constrainedPayload);
       lastNormalized = normalized;
       if (!quantEngineerDb.hasAnalysisHash(quantEngineerResultHash(normalized))) return normalized;
       return { ...normalized, duplicate: true, duplicateReason: '模型结果与历史分析相同；已展示本次结果，但未重复写入分析记录。' };

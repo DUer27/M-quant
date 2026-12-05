@@ -41,15 +41,15 @@ export function shanghaiDate(now = new Date()) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
 }
 
-export function validateBacktestConfig(input = {}, { asOfDate = shanghaiDate() } = {}) {
+export function validateBacktestConfig(input = {}, { asOfDate = shanghaiDate(), strategySpec: trustedStrategy, allowCashRemainder = false } = {}) {
   const c = mergeKnown(DEFAULT_BACKTEST_CONFIG, input);
   isoDate(asOfDate, '校验日期');
   oneOf(c.contractVersion, [CONTRACT_VERSION], '契约版本');
   oneOf(c.market, ['CN_A'], '市场');
   oneOf(c.frequency, ['1d'], '第一版频率');
-  oneOf(c.strategy.id, DAILY_STRATEGY_SPECS.map(strategy => strategy.id), '已接通日线策略');
-  const strategySpec = DAILY_STRATEGY_SPECS.find(strategy => strategy.id === c.strategy.id);
-  oneOf(c.strategy.version, ['v1'], '策略版本');
+  const strategySpec = DAILY_STRATEGY_SPECS.find(strategy => strategy.id === c.strategy.id) || (trustedStrategy?.id === c.strategy.id ? trustedStrategy : null);
+  if (!strategySpec) throw fail('已接通日线策略中没有该策略。');
+  oneOf(c.strategy.version, [strategySpec.version || 'v1'], '策略版本');
   if (input.strategy?.variant === undefined) c.strategy.variant = strategySpec.variant;
   oneOf(c.strategy.variant, [strategySpec.variant], '策略重建口径');
   isoDate(c.period.start, '开始日期');
@@ -82,7 +82,7 @@ export function validateBacktestConfig(input = {}, { asOfDate = shanghaiDate() }
   range(c.portfolio.maxSingleWeight, '单股权重上限', 0.0001, 1);
   range(c.portfolio.rebalanceEveryTradingDays, '调仓间隔', 1, 252, true);
   if (c.portfolio.selectionCount > c.portfolio.maxHoldings) throw fail('选股数量不能超过最大持仓数量。');
-  if (Math.min(c.portfolio.selectionCount, c.portfolio.maxHoldings) * c.portfolio.maxSingleWeight + 1e-12 < c.portfolio.targetExposure) {
+  if (!allowCashRemainder && Math.min(c.portfolio.selectionCount, c.portfolio.maxHoldings) * c.portfolio.maxSingleWeight + 1e-12 < c.portfolio.targetExposure) {
     throw fail('选股数量与单股权重上限无法满足目标仓位。');
   }
   for (const key of ['signalTime', 'fillTime', 'settlement', 'priceBasis', 'partialFillPolicy', 'endPositionPolicy']) {

@@ -8,14 +8,21 @@ import {FIRST_STRATEGY_SPEC,METRIC_DEFINITIONS,DAILY_STRATEGY_SPECS,dailyStrateg
 import {POOL_STRATEGIES,poolStrategy} from './pool-strategies.mjs';
 import {readPoolSnapshot,poolDefaultConfig,preparePoolConfig,validatePoolData} from './pool-data.mjs';
 import {csvText,createChartSvg} from '../assets/data-backtest-io.js';
+import {assembledDefaultConfig,prepareAssembledConfig,validateAssembledData,publishedAssembledStrategy} from './assembled-data.mjs';
 const read=path=>JSON.parse(readFileSync(path,'utf8'));
 const atomic=(path,value)=>{mkdirSync(join(path,'..'),{recursive:true});const temp=path+'.'+randomUUID()+'.tmp';writeFileSync(temp,JSON.stringify(value,null,2));renameSync(temp,path);};
 const error=(message,status=400)=>Object.assign(Error(message),{status});
-export function createCoreBacktestService({projectRoot,now=()=>new Date(),workerFactory,onCompleted}={}){
+export function createCoreBacktestService({projectRoot,now=()=>new Date(),workerFactory,onCompleted,getDefinitions=()=>[]}={}){
   const root=join(projectRoot,'outputs/core-backtest'),runs=join(root,'runs');mkdirSync(runs,{recursive:true});let active=null,cache=null;
   const poolAudits=new WeakMap();
   for(const id of readdirSync(runs))if(/^[a-f0-9-]{36}$/.test(id)&&existsSync(join(runs,id,'job.json'))){const job=read(join(runs,id,'job.json'));if(['queued','running','cancelling'].includes(job.status))atomic(join(runs,id,'job.json'),{...job,status:'interrupted',finishedAt:now().toISOString(),error:'平台重启，任务中断；未发布部分结果'});}
-  function load(){const manifest=readCoreManifest(projectRoot),path=join(root,'snapshots',manifest.snapshotId,'data.json'),stat=statSync(path),key=manifest.snapshotId+':'+stat.size+':'+stat.mtimeMs;if(cache?.key!==key)cache={key,...readCoreSnapshot(projectRoot)};return cache;}
+  const assembled=id=>(getDefinitions()||[]).find(row=>row?.id===id&&row.source?.module==='quant-engineer');
+  function load(verify=false){const manifest=readCoreManifest(projectRoot),path=join(root,'snapshots',manifest.snapshotId,'data.json'),stat=statSync(path),key=manifest.snapshotId+':'+stat.size+':'+stat.mtimeMs;if(verify||cache?.key!==key)cache={key,...readCoreSnapshot(projectRoot)};return cache;}
+  function prepareConfig(input={}){
+    const definition=assembled(input.strategy?.id);
+    if(!definition)throw error('未找到已确认入池的组合策略',404);
+    return prepareAssembledConfig(input,definition);
+  }
   function get(id){if(!/^[a-f0-9-]{36}$/.test(id||''))throw error('任务ID无效');const path=join(runs,id,'job.json');if(!existsSync(path))throw error('未找到原策略回测任务',404);return read(path);}
   function list(){return readdirSync(runs).filter(id=>/^[a-f0-9-]{36}$/.test(id)&&existsSync(join(runs,id,'job.json'))).map(get).sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).slice(0,20);}
   function result(id){if(get(id).status!=='succeeded')throw error('该任务未成功完成，不展示收益',409);return read(join(runs,id,'result.json'));}
@@ -39,6 +46,17 @@ export function createCoreBacktestService({projectRoot,now=()=>new Date(),worker
         if(!audits.has(prepared.configHash))audits.set(prepared.configHash,validatePoolData(current.snapshot,prepared.config).audit);checked=audits.get(prepared.configHash);available=true;}catch(e){error=e.message;}
       strategies.push({id:strategy.id,name:strategy.name,variant:config.strategy.variant,canRunBacktest:available,availableRange:config.period,defaultConfig:config,audit:checked,reason:error});
     }
+    for(const definition of (getDefinitions()||[]).filter(row=>row?.source?.module==='quant-engineer')){
+      let config=null,available=false,checked=null,error=null,configurable=false;
+      try{
+        const published=publishedAssembledStrategy(definition);config=assembledDefaultConfig(definition);configurable=true;
+        const current=load(),prepared=prepareAssembledConfig(config,definition);current.assembledAudits??=new Map();
+        const key=published.definitionSha256+':'+prepared.configHash;
+        if(!current.assembledAudits.has(key))current.assembledAudits.set(key,validateAssembledData(current.snapshot,prepared.config,definition).audit);
+        checked=current.assembledAudits.get(key);available=true;
+      }catch(e){error=e.message;}
+      strategies.push({id:definition.id,name:definition.name,variant:config?.strategy.variant,canConfigure:configurable,canRunBacktest:available,availableRange:CORE_WINDOW,defaultConfig:config,audit:checked,reason:error,lockedStrategyRules:true});
+    }
     return {canRun:canRun||strategies.some(row=>row.canRunBacktest),canRunBacktest:strategies.some(row=>row.canRunBacktest),strategy:FIRST_STRATEGY_SPEC,strategies,availableRange:CORE_WINDOW,defaults,metricDefinitions:METRIC_DEFINITIONS,
       snapshot:manifest,audit,reason,preparation,activeRunId:active?.id||null,recentRuns:list(),
       availableUniverses:canRun?[defaults.universe.id]:[],supportedSnapshotUniverses:['csi300','csi500','all_a'],
@@ -46,6 +64,18 @@ export function createCoreBacktestService({projectRoot,now=()=>new Date(),worker
       conditionalBlock:'未知公司行动、冲突明细、缺少上市日的送转、零碎股或ST专门规则涉及持仓时停止；红利税为显式固定税率模拟'};
   }
   function preflight(body){
+    const definition=assembled(body?.strategyId);
+    if(definition){
+      try{
+        if(Object.keys(body).some(key=>!['strategyId','start','end','universeId'].includes(key)))throw error('组合策略数据检查只接受策略ID、日期和股票池');
+        const {snapshot,manifest}=load(true),config=assembledDefaultConfig(definition);
+        if(body.start!=null)config.period.start=body.start;if(body.end!=null)config.period.end=body.end;if(body.universeId!=null)config.universe.id=body.universeId;
+        const prepared=prepareAssembledConfig(config,definition),audit=validateAssembledData(snapshot,prepared.config,definition).audit;
+        return {strategy:{id:definition.id,name:definition.name},requestedRange:prepared.config.period,decision:'ready',canRunBacktest:true,blockers:[],dataAudit:audit,
+          archive:{scope:'assembled_strategy_snapshot',runId:manifest.snapshotId,files:Object.keys(snapshot.stocks).length,rangeCoverageVerified:true,currentFileHashesVerified:true},
+          metrics:null,trades:null,dailyNav:null,signalTiming:'after_close',executionTiming:'next_open',note:'已核对冻结成品、原公式、逐日历史成分、126条因子预热日线、交易状态及公司行动；只放行本次区间。'+audit.limitations.join('；')};
+      }catch(e){return {strategy:{id:definition.id,name:definition.name},requestedRange:{start:body.start,end:body.end},decision:'blocked',canRunBacktest:false,blockers:[{code:e.code||'ASSEMBLED_DATA_BLOCKED',message:e.message}],metrics:null,trades:null,dailyNav:null};}
+    }
     if(poolStrategy(body?.strategyId)){
       try{if(Object.keys(body).some(key=>!['strategyId','start','end','universeId'].includes(key)))throw error('策略数据检查只接受策略ID、日期和股票池');
         const current=readPoolSnapshot(projectRoot,body.strategyId),config=poolDefaultConfig(poolStrategy(body.strategyId),current.snapshot.period);
@@ -75,20 +105,22 @@ export function createCoreBacktestService({projectRoot,now=()=>new Date(),worker
   }
   function create(input={}){
     if(active)throw error('已有原策略任务正在运行',409);
-    const isPool=!!poolStrategy(input.strategy?.id),current=isPool?readPoolSnapshot(projectRoot,input.strategy.id):load(),{snapshot,manifest}=current;
-    const prepared=isPool?preparePoolConfig(input,snapshot):prepareCoreConfig({...input,universe:{id:snapshotUniverse(snapshot).id,...input.universe}}),audit=(isPool?validatePoolData(snapshot,prepared.config):validateCoreData(snapshot,prepared.config)).audit,id=randomUUID(),directory=join(runs,id),jobPath=join(directory,'job.json');
-    const files=['core-data.mjs','core-engine.mjs','core-worker.mjs','core-service.mjs','account-engine.mjs','corporate-actions.mjs','metrics.mjs','contracts.mjs','short-data.mjs','adapters/core-volume-price.mjs','adapters/kline-confirmation.mjs','adapters/index.mjs','kline-factors.mjs','adapters/data-access.mjs','spec.mjs',...(isPool?['pool-strategies.mjs','ohlcv-strategies.mjs','ohlcv-strategies.json','pool-adapter.mjs','pool-data.mjs','pool-engine.mjs','pool-worker.mjs','market-rules.mjs']:[])];
+    const definition=assembled(input.strategy?.id),isPool=!!poolStrategy(input.strategy?.id),current=isPool?readPoolSnapshot(projectRoot,input.strategy.id):load(!!definition),{snapshot,manifest}=current;
+    const prepared=definition?prepareAssembledConfig(input,definition):isPool?preparePoolConfig(input,snapshot):prepareCoreConfig({...input,universe:{id:snapshotUniverse(snapshot).id,...input.universe}}),audit=(definition?validateAssembledData(snapshot,prepared.config,definition):isPool?validatePoolData(snapshot,prepared.config):validateCoreData(snapshot,prepared.config)).audit,id=randomUUID(),directory=join(runs,id),jobPath=join(directory,'job.json');
+    const files=['core-data.mjs','core-engine.mjs','core-worker.mjs','core-service.mjs','account-engine.mjs','corporate-actions.mjs','metrics.mjs','contracts.mjs','short-data.mjs','adapters/core-volume-price.mjs','adapters/kline-confirmation.mjs','adapters/index.mjs','kline-factors.mjs','adapters/data-access.mjs','spec.mjs',...(definition?['assembled-contract.mjs','assembled-data.mjs','assembled-engine.mjs','adapters/assembled-rank.mjs']:[]),...(isPool?['pool-strategies.mjs','ohlcv-strategies.mjs','ohlcv-strategies.json','pool-adapter.mjs','pool-data.mjs','pool-engine.mjs','pool-worker.mjs','market-rules.mjs']:[])];
     const codeHashes=Object.fromEntries(files.map(name=>[name,createHash('sha256').update(readFileSync(fileURLToPath(new URL(name,import.meta.url)))).digest('hex')]));
-    const job={runId:id,status:'queued',createdAt:now().toISOString(),strategyId:prepared.config.strategy.id,config:prepared.config,configHash:prepared.configHash,snapshotId:manifest.snapshotId,codeHashes,progress:{processed:0,total:audit.tradingDays}};atomic(jobPath,job);
+    let strategyFile=null,strategySnapshotSha256=null;
+    if(definition){strategyFile=join(directory,'strategy-snapshot.json');atomic(strategyFile,definition);strategySnapshotSha256=createHash('sha256').update(readFileSync(strategyFile)).digest('hex');}
+    const job={runId:id,status:'queued',createdAt:now().toISOString(),strategyId:prepared.config.strategy.id,config:prepared.config,configHash:prepared.configHash,snapshotId:manifest.snapshotId,codeHashes,...(definition?{strategySnapshotSha256,executionConfigHash:prepared.executionConfigHash,publishedDefinitionSha256:definition.poolEntry.definitionSha256}:{}),progress:{processed:0,total:audit.tradingDays}};atomic(jobPath,job);
     let worker;
-    try{worker=workerFactory?workerFactory({id,config:prepared.config}):new Worker(new URL(isPool?'./pool-worker.mjs':'./core-worker.mjs',import.meta.url),{execArgv:[],workerData:{runId:id,config:prepared.config,snapshotId:manifest.snapshotId,snapshotFile:isPool?current.file:join(root,'snapshots',manifest.snapshotId,'data.json'),codeHashes}});}
+    try{worker=workerFactory?workerFactory({id,config:prepared.config}):new Worker(new URL(isPool?'./pool-worker.mjs':'./core-worker.mjs',import.meta.url),{execArgv:[],workerData:{runId:id,config:prepared.config,snapshotId:manifest.snapshotId,snapshotFile:isPool?current.file:join(root,'snapshots',manifest.snapshotId,'data.json'),codeHashes,strategyFile,strategySnapshotSha256}});}
     catch(e){atomic(jobPath,{...job,status:'failed',error:e.message,finishedAt:now().toISOString()});throw error('原策略工作进程启动失败：'+e.message,500);}
     active={id,worker};atomic(jobPath,{...job,status:'running',startedAt:now().toISOString()});
     const finish=(status,extra={})=>{const saved=get(id);if(['succeeded','failed','cancelled','interrupted'].includes(saved.status))return;atomic(jobPath,{...saved,...extra,status,finishedAt:now().toISOString()});if(active?.id===id)active=null;};
     worker.on('message',event=>{if(active?.id!==id)return;try{
       if(event.type==='progress')atomic(jobPath,{...get(id),progress:event.progress});
       else if(event.type==='result'){
-        const report={...event.report,createdAt:job.createdAt,finishedAt:now().toISOString(),artifacts:['result.json','REPORT.md','fills.csv','orders.csv','daily.csv','corporate-actions.csv','corporate-actions.json','events.json','signals.json','data-audit.json','return.svg','drawdown.svg']};
+        const report={...event.report,createdAt:job.createdAt,finishedAt:now().toISOString(),artifacts:['result.json','REPORT.md','fills.csv','orders.csv','daily.csv','corporate-actions.csv','corporate-actions.json','events.json','signals.json','data-audit.json','return.svg','drawdown.svg',...(definition?['strategy-snapshot.json']:[])]};
         saveArtifacts(directory,report);atomic(join(directory,'result.json'),report);finish('succeeded',{checks:report.checks,progress:{processed:report.observations,total:report.observations}});atomic(join(root,'latest-run.json'),{runId:id});
         if(onCompleted)atomic(jobPath,{...get(id),database:onCompleted(get(id),report)});
       }else if(event.type==='failure')finish('failed',{error:event.message,errorCode:event.code});
@@ -97,5 +129,5 @@ export function createCoreBacktestService({projectRoot,now=()=>new Date(),worker
     return get(id);
   }
   async function cancel(id){const job=get(id);if(active?.id!==id)return job;const current=active;active=null;atomic(join(runs,id,'job.json'),{...job,status:'cancelling'});await current.worker.terminate();const result={...job,status:'cancelled',finishedAt:now().toISOString(),error:'用户取消，未发布部分结果'};atomic(join(runs,id,'job.json'),result);return result;}
-  return {spec,preflight,create,list,get,result,cancel};
+  return {spec,preflight,create,list,get,result,cancel,prepareConfig,isAssembled:id=>!!assembled(id)};
 }

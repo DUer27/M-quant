@@ -1,16 +1,18 @@
 import { notifyStrategyPoolUpdated, STRATEGY_POOL_UPDATED } from './strategy-pool-events.js';
+import { assessStrategyProduct } from './quant-engineer-product-status.js';
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 let products = [], issues = [], activeProductId = null;
 let currentProductIds = [], generating = false, resultReceived = false, resultError = '';
 const publishing = new Set(), failures = new Map();
-const isCompleteProduct = product => product.definition?.kind === 'assembled_strategy' && product.definition.assembly?.status === 'completed';
+const isCompleteProduct = product => assessStrategyProduct(product).complete;
+const missingNotice = assessment => `<div class="agent-empty-state"><strong>定义尚未完整，暂不可作为完整策略入池</strong><ul>${assessment.issues.map(issue => `<li>${esc(issue.message)}</li>`).join('')}</ul><p>请依据原始资料补齐定义后重新生成。字段齐全仍需执行适配和历史数据核验。</p></div>`;
 
 function renderResultAction() {
   const button = document.querySelector('#quant-engineer-add-to-pool');
   const status = document.querySelector('#quant-engineer-pool-status');
   if (!button || !status) return;
-  const current = products.filter(product => currentProductIds.includes(product.id) && isCompleteProduct(product));
+  const current = products.filter(product => currentProductIds.includes(product?.id) && isCompleteProduct(product));
   const busy = current.some(product => publishing.has(product.id));
   button.disabled = generating || busy || !current.length;
   button.textContent = busy ? '正在加入…' : current.length === 1 && current[0].poolEntry ? '前往回测池' : current.length > 1 ? '选择策略加入回测池' : '加入回测池';
@@ -42,6 +44,7 @@ async function request(path, options = {}) {
 }
 
 function actions(product) {
+  if (!isCompleteProduct(product)) return `<button type="button" disabled>待补齐，暂不可入池</button>${product?.poolEntry ? '<span>此记录曾由旧版加入策略池，当前定义仍不完整；保留原记录，需补齐后再生成。</span>' : ''}`;
   if (product.poolEntry) return `<span class="tag good">成品已入池</span><button type="button" data-product-open-pool="${esc(product.poolEntry.id)}">前往回测策略池</button>`;
   return `<button type="button" class="primary" data-product-publish="${esc(product.id)}" ${publishing.has(product.id) ? 'disabled' : ''}>${publishing.has(product.id) ? '正在加入…' : '加入回测池'}</button><span role="status" data-product-status="${esc(product.id)}">${esc(failures.get(product.id) || '加入此完整策略；执行适配与历史数据通过检查后才能回测')}</span>`;
 }
@@ -49,32 +52,42 @@ function actions(product) {
 function render() {
   renderResultAction();
   const completedProducts = products.filter(isCompleteProduct);
-  const legacyCount = products.length - completedProducts.length;
+  const incompleteProducts = products.filter(product => !isCompleteProduct(product));
+  const emptyMessage = incompleteProducts.length ? '尚无定义完整的组合策略。请先补齐下方记录，或依据原始资料生成组合策略。' : '尚未生成完整组合策略。请先提供可解析资料，生成因子、组合定义和策略代码。';
   const badge = document.querySelector('#quant-engineer-product-badge');
   if (badge) badge.textContent = String(completedProducts.length);
   const target = document.querySelector('#quant-engineer-products');
   if (!target) return;
-  target.innerHTML = (legacyCount ? `<p class="quant-engineer-result-summary">另有 ${legacyCount} 条历史骨架记录，请在策略库管理。</p>` : '') + (issues.length ? `<div class="agent-empty-state">${issues.map(issue => `<p>${esc(issue.productKey || '组合结果')}：${esc(issue.message)}</p>`).join('')}</div>` : '') + (completedProducts.length ? `<div class="quant-engineer-strategy-library-grid">${completedProducts.map(product => {
+  target.innerHTML = (issues.length ? `<div class="agent-empty-state">${issues.map(issue => `<p>${esc(issue.productKey || '组合结果')}：${esc(issue.message)}</p>`).join('')}</div>` : '') + (completedProducts.length ? `<div class="quant-engineer-strategy-library-grid">${completedProducts.map(product => {
     const assembly = product.definition.assembly;
-    return `<article class="quant-engineer-strategy-card" data-product-card="${esc(product.id)}"><div class="quant-engineer-card-head"><span class="tag good">组合已完成</span></div><h3>${esc(product.name)}</h3><p>骨架：${esc(assembly.skeleton.id)} · ${esc(assembly.skeleton.version)}</p><p>组合：${assembly.factor_bindings.map(binding => `${esc(binding.factor_id)} × ${esc(binding.weight)}`).join(' ＋ ')}</p><p>成品版本：${esc(product.version)}</p><div class="quant-engineer-strategy-actions"><button type="button" data-product-code="${esc(product.id)}">查看生成代码</button><button type="button" data-product-detail="${esc(product.id)}">查看完整定义</button></div><div class="quant-engineer-strategy-actions">${actions(product)}</div></article>`;
-  }).join('')}</div>` : '<div class="agent-empty-state">等待工程师完成“因子组合 → 装入策略骨架 → 生成新策略”。单独因子和策略骨架不会进入回测策略池。</div>');
+    return `<article class="quant-engineer-strategy-card" data-product-card="${esc(product.id)}"><div class="quant-engineer-card-head"><span class="tag good">组合已完成</span></div><h3>${esc(product.name)}</h3><p>骨架：${esc(assembly.skeleton.id)} · ${esc(assembly.skeleton.version)}</p><p>组合：${assembly.factor_bindings.map(binding => `${esc(binding.factor_id)} × ${esc(binding.weight)}`).join(' ＋ ')}</p><p>成品版本：${esc(product.version)}</p><p data-product-execution-state>${esc(product.executionReadiness?.label || '执行配置尚未检查')}</p><div class="quant-engineer-strategy-actions"><button type="button" data-product-code="${esc(product.id)}">查看生成代码</button><button type="button" data-product-detail="${esc(product.id)}">查看完整定义</button><button type="button" data-product-execution="${esc(product.id)}">检查执行配置</button></div><div class="quant-engineer-strategy-actions">${actions(product)}</div></article>`;
+  }).join('')}</div>` : `<div class="agent-empty-state">${emptyMessage}</div>`) + (incompleteProducts.length ? `<section aria-label="待补齐记录"><h3>待补齐记录（${incompleteProducts.length}）</h3><p>以下记录已读取成功，但定义尚未完整；保留原始内容，逐条说明缺项。</p><div class="quant-engineer-strategy-library-grid">${incompleteProducts.map(product => {
+    const assessment = assessStrategyProduct(product), definition = product?.definition;
+    return `<article class="quant-engineer-strategy-card" data-incomplete-product="${esc(product?.id || '')}"><div class="quant-engineer-card-head"><span class="tag pending">${esc(assessment.label)}</span></div><h3>${esc(product?.name || definition?.name || '未命名记录')}</h3>${missingNotice(assessment)}<div class="quant-engineer-strategy-actions">${product?.id ? `<button type="button" data-product-detail="${esc(product.id)}">查看已有定义</button>${typeof definition?.implementation?.code === 'string' && definition.implementation.code.trim() ? `<button type="button" data-product-code="${esc(product.id)}">查看已有代码</button>` : ''}` : ''}${actions(product)}</div></article>`;
+  }).join('')}</div></section>` : '');
 }
 
 async function refresh() {
-  try { products = await request('/strategy-products'); render(); }
+  try {
+    const received = await request('/strategy-products');
+    if (!Array.isArray(received)) throw Error('服务返回的成品列表格式不正确，请检查接口版本');
+    products = received; render();
+  }
   catch (error) { const target = document.querySelector('#quant-engineer-products'); if (target) target.textContent = `组合成品读取失败：${error.message}`; }
 }
 
 async function openProduct(productId, showCode = false) {
   try {
     const product = await request('/strategy-products/' + encodeURIComponent(productId));
+    const assessment = assessStrategyProduct(product);
+    const code = product?.definition?.implementation?.code;
     activeProductId = productId;
     document.querySelector('[data-view-target="quant-engineer"]')?.click();
-    document.querySelector('#quant-engineer-detail-kind').textContent = 'Assembled Strategy';
-    document.querySelector('#quant-engineer-detail-title').textContent = product.name;
-    document.querySelector('#quant-engineer-detail-body').innerHTML = showCode
-      ? `<p>生成器返回并保存的代码；尚未证明可在当前回测引擎执行，也未产生回测绩效。</p><pre class="quant-engineer-code"><code>${esc(product.definition.implementation.code)}</code></pre><div class="quant-engineer-strategy-actions"><button type="button" data-product-download-code="${esc(product.id)}">下载生成代码</button>${actions(product)}</div>`
-      : `<div class="quant-engineer-detail-row"><span>完整组合成品</span><strong>${esc(JSON.stringify(product.definition, null, 2))}</strong></div><div class="quant-engineer-strategy-actions">${actions(product)}</div>`;
+    document.querySelector('#quant-engineer-detail-kind').textContent = assessment.complete ? '组合策略定义' : '待补齐记录';
+    document.querySelector('#quant-engineer-detail-title').textContent = product?.name || product?.definition?.name || '未命名记录';
+    document.querySelector('#quant-engineer-detail-body').innerHTML = (assessment.complete ? '' : missingNotice(assessment)) + (showCode
+      ? `<p>已保存的代码；尚未证明可在当前回测引擎执行，也未产生回测绩效。</p><pre class="quant-engineer-code"><code>${esc(code || '此记录尚无实现代码')}</code></pre><div class="quant-engineer-strategy-actions">${code ? `<button type="button" data-product-download-code="${esc(product.id)}">下载已有代码</button>` : ''}${actions(product)}</div>`
+      : `<div class="quant-engineer-detail-row"><span>${assessment.complete ? '完整组合定义' : '已有定义（尚未完整）'}</span><strong>${esc(JSON.stringify(product?.definition ?? null, null, 2))}</strong></div><div class="quant-engineer-strategy-actions">${actions(product)}</div>`);
     document.querySelector('#quant-engineer-detail-modal').hidden = false;
     document.querySelector('#quant-engineer-detail-close')?.focus();
   } catch (error) { document.querySelector('#quant-engineer-input-status').textContent = error.message; }
@@ -83,22 +96,42 @@ async function openProduct(productId, showCode = false) {
 async function downloadCode(productId) {
   try {
     const product = await request('/strategy-products/' + encodeURIComponent(productId));
-    const language = product.definition.implementation.language;
+    const implementation = product?.definition?.implementation;
+    if (typeof implementation?.code !== 'string' || !implementation.code.trim()) throw Error('此记录尚无可下载的实现代码');
+    const language = implementation.language;
     const extension = language === 'python' ? 'py' : ['javascript', 'js'].includes(language) ? 'js' : 'txt';
-    const url = URL.createObjectURL(new Blob([product.definition.implementation.code], { type: 'text/plain;charset=utf-8' }));
+    const url = URL.createObjectURL(new Blob([implementation.code], { type: 'text/plain;charset=utf-8' }));
     const link = document.createElement('a');
-    link.href = url; link.download = `${product.name.replace(/[^\w\u4e00-\u9fff.-]+/g, '_').slice(0, 96)}.${extension}`;
+    link.href = url; link.download = `${String(product.name || product.definition?.name || 'strategy').replace(/[^\w\u4e00-\u9fff.-]+/g, '_').slice(0, 96)}.${extension}`;
     link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
   } catch (error) { document.querySelector('#quant-engineer-input-status').textContent = `代码下载失败：${error.message}`; }
 }
 
+async function inspectExecution(productId) {
+  try {
+    const readiness = await request('/strategy-products/' + encodeURIComponent(productId) + '/execution');
+    activeProductId = productId;
+    document.querySelector('#quant-engineer-detail-kind').textContent = '首版执行配置检查';
+    document.querySelector('#quant-engineer-detail-title').textContent = readiness.label;
+    document.querySelector('#quant-engineer-detail-body').innerHTML = `<div class="quant-engineer-execution-check"><p>${esc(readiness.scope)}</p>` + (readiness.configReady
+      ? `<p>配置已通过，信号适配器已接通。请前往回测策略池检查当前历史区间并运行；实际成交和绩效以成功任务为准。</p><p>配置SHA-256：<code>${esc(readiness.configHash)}</code></p><pre class="quant-engineer-code"><code>${esc(JSON.stringify({ factors: readiness.factors, execution: readiness.effectiveConfig }, null, 2))}</code></pre>`
+      : `<ul>${readiness.issues.map(issue => `<li><code>${esc(issue.field)}</code>：${esc(issue.message)}</li>`).join('')}</ul><p>请依据原始资料补齐受支持的结构化规则后重新生成；已有记录继续保留。</p>`) + '</div>';
+    document.querySelector('#quant-engineer-detail-modal').hidden = false;
+    document.querySelector('#quant-engineer-detail-close')?.focus();
+  } catch (error) { document.querySelector('#quant-engineer-input-status').textContent = `执行配置检查失败：${error.message}`; }
+}
+
 async function publish(productId) {
   if (publishing.has(productId)) return;
+  if (!isCompleteProduct(products.find(product => product?.id === productId))) {
+    document.querySelector('#quant-engineer-input-status').textContent = '该记录定义尚未完整，请先查看待补齐项。';
+    return;
+  }
   publishing.add(productId); failures.delete(productId); render();
   document.querySelectorAll('#quant-engineer-detail-body [data-product-publish]').forEach(button => { button.disabled = true; });
   try {
     const result = await request(`/strategy-products/${encodeURIComponent(productId)}/publish`, { method: 'POST', body: JSON.stringify({ confirmed: true }) });
-    const product = products.find(item => item.id === productId);
+    const product = products.find(item => item?.id === productId);
     if (product) product.poolEntry = result.poolEntry;
     notifyStrategyPoolUpdated({ strategyId: result.strategy.id, sourceProductId: productId });
     document.querySelector('#quant-engineer-input-status').textContent = `组合成品“${result.strategy.name}”已加入回测策略池。`;
@@ -113,7 +146,7 @@ async function publish(productId) {
 if (document.querySelector('#quant-engineer-view')) {
   document.addEventListener('click', event => {
     if (event.target.closest('#quant-engineer-add-to-pool')) {
-      const current = products.filter(product => currentProductIds.includes(product.id) && isCompleteProduct(product));
+      const current = products.filter(product => currentProductIds.includes(product?.id) && isCompleteProduct(product));
       if (generating || !current.length) return;
       if (current.length === 1 && current[0].poolEntry) { openPool(current[0].poolEntry.id); return; }
       showProducts();
@@ -126,6 +159,8 @@ if (document.querySelector('#quant-engineer-view')) {
     if (publishButton) { publish(publishButton.dataset.productPublish); return; }
     const code = event.target.closest('[data-product-code]');
     if (code) { openProduct(code.dataset.productCode, true); return; }
+    const execution = event.target.closest('[data-product-execution]');
+    if (execution) { inspectExecution(execution.dataset.productExecution); return; }
     const download = event.target.closest('[data-product-download-code]');
     if (download) { downloadCode(download.dataset.productDownloadCode); return; }
     const detail = event.target.closest('[data-product-detail], [data-quant-open-product]');

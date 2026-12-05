@@ -27,6 +27,14 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || path.join(os.homed
   let engineConfigured = false;
   const generator = createGeneratorFixture({ database });
   const checks = [], errors = [];
+  const incomplete = structuredClone(makeProductResult('缺少绑定的组合').strategy_products[0]);
+  delete incomplete.assembly.skeleton;
+  delete incomplete.assembly.factor_bindings;
+  const legacyProducts = [
+    { id: 'legacy_draft', name: '旧版本直接发布的骨架', status: 'published', poolEntry: { id: 'old_pool_entry' }, definition: { kind: 'engineer_strategy', implementation: { language: 'python', code: 'def solve_exposure_skeleton():\n    raise ValueError("specification required")\n' } } },
+    { id: 'incomplete_assembly', name: '缺少绑定的组合', definition: incomplete },
+    { id: 'unparsed_placeholder', name: '待解析资料后生成策略', definition: null },
+  ];
   // 只挂载本次验收的真实前端模块；写入仅发生在临时数据库。
   const html = fs.readFileSync(path.join(platform, 'index.html'), 'utf8').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace('</body>', `<script>
     document.querySelectorAll('[data-view-target]').forEach(button => button.addEventListener('click', () => {
@@ -38,7 +46,11 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || path.join(os.homed
   const server = http.createServer(async (req, res) => {
     try {
       const pathname = new URL(req.url, 'http://localhost').pathname;
-      if (req.method === 'GET' && pathname === '/quant-engineer-api/strategy-products') return sendJson(res, [...database.listStrategyProducts(), { id: 'legacy_draft', name: '旧版本直接发布的骨架', definition: { kind: 'engineer_strategy' } }]);
+      if (req.method === 'GET' && pathname === '/quant-engineer-api/strategy-products') return sendJson(res, [...database.listStrategyProducts(), ...legacyProducts]);
+      if (req.method === 'GET' && pathname.startsWith('/quant-engineer-api/strategy-products/')) {
+        const legacy = legacyProducts.find(product => product.id === pathname.split('/').pop());
+        if (legacy) return sendJson(res, legacy);
+      }
       if (failNextPublish && req.method === 'POST' && pathname.endsWith('/publish')) { failNextPublish = false; return sendJson(res, { error: '临时测试故障' }, 503); }
       if (await publishApi(req, res, pathname) || await resultsApi(req, res, pathname)) return;
       if (pathname === '/quant-engineer-api/status') return sendJson(res, { configured: engineConfigured, reason: engineConfigured ? null : 'missing_api_key', model: 'fixture-model' });
@@ -93,6 +105,36 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || path.join(os.homed
     assert.equal(await page.locator('.quant-engineer-results-panel #quant-engineer-add-to-pool').count(), 1);
     assert.equal(await page.locator('[data-product-card="legacy_draft"]').count(), 0);
     assert.equal(database.listStrategyProducts().length, 0); assert.equal(database.listPoolStrategies().length, 0);
+    await page.locator('[data-quant-result-tab="products"]').click();
+    await page.locator('[data-incomplete-product="legacy_draft"]').waitFor();
+    assert.equal(await page.locator('[data-incomplete-product]').count(), 3);
+    assert.equal(await page.locator('#quant-engineer-product-badge').innerText(), '0');
+    const legacyCard = page.locator('[data-incomplete-product="legacy_draft"]');
+    assert.match(await legacyCard.innerText(), /缺少组合定义/);
+    assert.match(await legacyCard.innerText(), /曾由旧版加入策略池/);
+    assert.equal(await legacyCard.locator('[data-product-publish], [data-product-open-pool]').count(), 0);
+    assert.equal(await legacyCard.getByRole('button', { name: '待补齐，暂不可入池' }).isDisabled(), true);
+    assert.match(await page.locator('[data-incomplete-product="incomplete_assembly"]').innerText(), /缺少来源骨架编号/);
+    assert.match(await page.locator('[data-incomplete-product="incomplete_assembly"]').innerText(), /缺少至少两个不同因子/);
+    assert.match(await page.locator('[data-incomplete-product="unparsed_placeholder"]').innerText(), /缺少策略定义/);
+    await legacyCard.locator('[data-product-code]').click();
+    await page.locator('#quant-engineer-detail-modal:not([hidden])').waitFor();
+    assert.match(await page.locator('#quant-engineer-detail-body').innerText(), /缺少组合定义/);
+    assert.match(await page.locator('.quant-engineer-code code').innerText(), /solve_exposure_skeleton/);
+    assert.equal(await page.locator('#quant-engineer-detail-body [data-product-publish]').count(), 0);
+    await page.locator('#quant-engineer-detail-close').click();
+    fs.mkdirSync(output, { recursive: true });
+    await legacyCard.scrollIntoViewIfNeeded();
+    await page.screenshot({ path: path.join(output, 'desktop-incomplete-records.png') });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await legacyCard.scrollIntoViewIfNeeded();
+    const incompleteBounds = await legacyCard.boundingBox();
+    assert.ok(incompleteBounds.x >= 0 && incompleteBounds.x + incompleteBounds.width <= 391, JSON.stringify(incompleteBounds));
+    await page.screenshot({ path: path.join(output, 'mobile-incomplete-records.png') });
+    await page.setViewportSize({ width: 1440, height: 1100 });
+    await page.locator('[data-product-refresh]').click();
+    assert.equal(await page.locator('[data-incomplete-product]').count(), 3);
+    checks.push('线上同形旧骨架、缺骨架与绑定的组合、空定义分别显示缺项；旧入池状态不冒充完整，桌面和手机可查看原代码且不再整页读取失败');
     checks.push('未配置生成API时明确阻断，不生成固定样例、不保存分析或策略');
 
     engineConfigured = true; generator.controls.providerStatus = 503;

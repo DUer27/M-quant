@@ -4,17 +4,18 @@ import {computeKlineFactors,KLINE_FORMULA_SHA256} from './kline-factors.mjs';
 import {createStrategyDataAccess,timestamp} from './adapters/data-access.mjs';
 import {accountSteps} from './account-engine.mjs';
 import {FIRST_STRATEGY_SPEC,dailyStrategySpec} from './spec.mjs';
-export function createCoreMarketProvider(snapshot,snapshotId,strategyId=FIRST_STRATEGY_SPEC.id,strategyFactors=null){
-  const strategy=dailyStrategySpec(strategyId);if(!strategy)throw Error('未接通的日线策略');
+export function createCoreMarketProvider(snapshot,snapshotId,strategyId=FIRST_STRATEGY_SPEC.id,strategyFactors=null,trustedStrategy=null){
+  const strategy=dailyStrategySpec(strategyId)||(trustedStrategy?.id===strategyId?trustedStrategy:null);if(!strategy)throw Error('未接通的日线策略');
+  const usesCoreFactors=strategy.variant===FIRST_STRATEGY_SPEC.variant;
   return {async getFactorsAsOf(query){
     if(query.dataSnapshotId!==snapshotId||query.strategyId!==strategyId||query.universeId!==snapshotUniverse(snapshot).id)throw Error('量价提供者拒绝跨快照、跨策略或跨股票池查询');
     const day=query.sessionDate,record=snapshot.factors[day];
     const localDay=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(timestamp(query.asOf)));
     if(!record||timestamp(query.asOf)<timestamp(day+'T18:30:00+08:00')||localDay!==day)throw Error('禁止读取尚未收盘或未来日期的因子');
     if(query.codes.length!==record.codes.length||query.codes.some(c=>!record.codes.includes(c)))throw Error('因子请求不等于当日合格历史截面');
-    const factors=strategyId===FIRST_STRATEGY_SPEC.id?record:strategyFactors?.[day]||computeKlineFactors(snapshot,day,record.codes);
+    const factors=usesCoreFactors?record:strategyFactors?.[day]||computeKlineFactors(snapshot,day,record.codes);
     return {dataSnapshotId:snapshotId,variant:strategy.variant,sessionDate:day,universeId:snapshotUniverse(snapshot).id,asOf:query.asOf,
-      sourceVersion:strategyId===FIRST_STRATEGY_SPEC.id?snapshot.formula.formulaSha256:KLINE_FORMULA_SHA256,rows:factors.rows.map(row=>({...row,dataAsOf:day+'T15:00:00+08:00',availableAt:day+'T18:30:00+08:00'}))};
+      sourceVersion:usesCoreFactors?snapshot.formula.formulaSha256:KLINE_FORMULA_SHA256,rows:factors.rows.map(row=>({...row,dataAsOf:day+'T15:00:00+08:00',availableAt:day+'T18:30:00+08:00'}))};
   }};
 }
 export async function runCoreBacktest(snapshot,input={},identity={},onProgress=()=>{}){

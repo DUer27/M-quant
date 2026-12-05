@@ -1,6 +1,6 @@
 import {readFileSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
-import {DEFAULT_BACKTEST_CONFIG,dailyStrategySpec} from './spec.mjs';
+import {DEFAULT_BACKTEST_CONFIG,dailyStrategySpec,DAILY_STRATEGY_SPECS} from './spec.mjs';
 import {describeProjectAdapter} from './adapters/index.mjs';
 import {poolStrategy,POOL_DEFERRED,POOL_STRATEGIES} from './pool-strategies.mjs';
 
@@ -29,6 +29,8 @@ const descriptions={
   historical_sentiment_coefficients:'需要原策略的情绪系数历史与可见时点，当前日线档案不足。',
   position_module_only:'这是仓位模块，不是包含选股、买卖和账户规则的独立策略。',
   strategy_adapter:'该策略尚未注册本地执行适配器；已有定义或旧报告不能代替本次逐日执行。',
+  assembled_history_snapshot:'组合策略信号适配已实现；尚未核验本次组合所需的历史因子、公式SHA-256、历史股票池和请求区间快照。',
+  assembled_account_connection:'组合策略目前输出排序、选股及退出意图；尚未接入本策略的账户撮合任务、实际成交及绩效归档。',
 };
 export function createProjectStrategyCatalog({projectRoot,getLiveStrategies=()=>[],getDefinitions}={}){
   const runtime=join(projectRoot,'outputs/live-market-data/history-backfill');
@@ -38,17 +40,18 @@ export function createProjectStrategyCatalog({projectRoot,getLiveStrategies=()=>
     const add=(row,origin)=>{
       if(!row?.id||typeof row.name!=='string')return;
       const previous=byId.get(row.id),sources=[...(previous?.sources||[]),origin];
+      const generated=row.source?.module==='quant-engineer',adaptation=describeProjectAdapter(row.id,generated?{strategyDefinition:row}:{});
       byId.set(row.id,{id:row.id,name:row.name,status:row.status||previous?.status||'unknown',sources,
-        implementation:row.source?.module==='quant-engineer'?'量化工程开发师已确认策略快照；本策略执行规则待适配':poolStrategy(row.id)?'backtest/pool-engine.mjs；原始规则：'+poolStrategy(row.id).source:row.id==='core_volume_price_trend_v1'?'backtest/adapters/core-volume-price.mjs:createCorePriceAdapter':row.id==='kline_assisted_confirmation'?'backtest/adapters/kline-confirmation.mjs:createKlineConfirmationAdapter':'项目内定义/信号路线，执行入口待逐项适配',
-        adaptation:row.source?.module==='quant-engineer'?{...describeProjectAdapter(row.id),family:'generated_strategy',familyLabel:'工程师生成策略',statusLabel:'已确认入池，等待本策略执行适配和数据核验'}:describeProjectAdapter(row.id),
+        implementation:generated?(adaptation.localAdapterReady?'backtest/adapters/assembled-rank.mjs:createAssembledRankAdapter；待历史数据准入与账户接入':'量化工程开发师已确认策略快照；执行配置待补齐'):poolStrategy(row.id)?'backtest/pool-engine.mjs；原始规则：'+poolStrategy(row.id).source:row.id==='core_volume_price_trend_v1'?'backtest/adapters/core-volume-price.mjs:createCorePriceAdapter':row.id==='kline_assisted_confirmation'?'backtest/adapters/kline-confirmation.mjs:createKlineConfirmationAdapter':'项目内定义/信号路线，执行入口待逐项适配',
+        adaptation,
         ...(row.poolEntry?{poolEntry:row.poolEntry,source:row.source}:{}),
         canConfigure:!!dailyStrategySpec(row.id)||!!poolStrategy(row.id),canRunBacktest:false,
         ...(POOL_DEFERRED[row.id]?{executionReason:POOL_DEFERRED[row.id].reason}:{}),
-        requirements:needs[row.id]||['strategy_adapter','historical_universe',...defaultNeeds]});
+        requirements:needs[row.id]||(generated&&adaptation.localAdapterReady?['adjustment_factors','historical_universe','assembled_history_snapshot','assembled_account_connection',...defaultNeeds.filter(key=>key!=='execution_engine')]:['strategy_adapter','historical_universe',...defaultNeeds])});
     };
     for(const row of getLiveStrategies()||[])add(row,'platform/quant-factor-platform/server.mjs:buildLiveStrategySignals');
     for(const row of definitions()||[])add(row,row.source?.module==='quant-engineer'?'platform/quant-factor-platform/data/quant-engineer/quant-engineer.sqlite:strategy_pool_entries':'platform/quant-factor-platform/data/strategy-definitions.json');
-    for(const row of POOL_STRATEGIES.filter(spec=>spec.mode==='ohlcv_rank'))if(!byId.has(row.id))add({...row,status:'research_candidate'},row.source);
+    for(const row of [...DAILY_STRATEGY_SPECS,...POOL_STRATEGIES])if(!byId.has(row.id))add({...row,status:'research_candidate'},row.source);
     return {strategies:[...byId.values()],scope:'market_daily_first',financialSupport:'reserved_for_future',canRunBacktest:false,note:'首版优先日线量价适配；财报型保留并暂缓。清单来自项目现有策略池与定义，不把旧报告当作本次回测结果。'};
   }
   function preflight(body){

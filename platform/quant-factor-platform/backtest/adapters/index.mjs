@@ -3,6 +3,8 @@ import {KLINE_ADAPTER,createKlineConfirmationAdapter} from './kline-confirmation
 import {DATA_ACCESS_CONTRACT} from './data-access.mjs';
 import {poolStrategy,POOL_DEFERRED} from '../pool-strategies.mjs';
 import {createPoolStrategyAdapter} from '../pool-adapter.mjs';
+import {assessAssembledExecution} from '../assembled-contract.mjs';
+import {createAssembledRankAdapter} from './assembled-rank.mjs';
 const families={
   core_volume_price_trend_v1:['market_daily','日线量价'],
   kline_assisted_confirmation:['market_daily','日线量价'],
@@ -18,7 +20,11 @@ const families={
   huafu_emotion_weighted_kline:['sentiment','情绪与量价'],
   akshare_index_enhancement_volume_confirmation_v0:['factor_research','日线因子研究'],
 };
-export function describeProjectAdapter(id){
+export function describeProjectAdapter(id,{strategyDefinition}={}){
+  if(strategyDefinition?.kind==='assembled_strategy'||strategyDefinition?.source?.module==='quant-engineer'){
+    const readiness=assessAssembledExecution(strategyDefinition);
+    return {...readiness,family:'generated_strategy',familyLabel:'工程师生成策略',requiresFinancials:readiness.configReady?false:null,statusLabel:readiness.label,outputs:readiness.localAdapterReady?['rankedCandidates','rebalanceSignals']:[]};
+  }
   if(poolStrategy(id))return {family:'market_daily',familyLabel:'策略池量价路线',requiresFinancials:false,localAdapterReady:true,stage:'awaiting_strategy_snapshot',statusLabel:'原规则执行已接入，需本策略冻结输入通过核验',outputs:['rankedCandidates','selectedCodes'],canRunBacktest:false};
   if(POOL_DEFERRED[id])return {family:families[id]?.[0]||'unclassified',familyLabel:families[id]?.[1]||'待完善路线',requiresFinancials:id==='jq_quality_profit_liquidity_v1',localAdapterReady:false,stage:id==='jq_quality_profit_liquidity_v1'?'deferred_financial':POOL_DEFERRED[id].stage,statusLabel:POOL_DEFERRED[id].reason,outputs:[],canRunBacktest:false};
   const [family,familyLabel]=families[id]||['unclassified','待声明数据类型'];
@@ -30,7 +36,8 @@ export function describeProjectAdapter(id){
     statusLabel:ready?'信号适配已实现；交易引擎待接通':family==='financial'?'首版暂缓；财报接口已预留':pendingReason,
     outputs:ready?adapter.outputs:[],canRunBacktest:false};
 }
-export function createProjectStrategyAdapter(id,options){
+export function createProjectStrategyAdapter(id,options={}){
+  if(options.strategyDefinition?.kind==='assembled_strategy'||options.strategyDefinition?.source?.module==='quant-engineer')return createAssembledRankAdapter({...options,strategyId:id});
   if(poolStrategy(id))return createPoolStrategyAdapter({strategyId:id,...options});
   if(id===CORE_PRICE_ADAPTER.id)return createCorePriceAdapter(options);
   if(id===KLINE_ADAPTER.id)return createKlineConfirmationAdapter(options);
