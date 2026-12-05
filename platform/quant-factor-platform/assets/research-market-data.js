@@ -1,11 +1,10 @@
 const API = '/research-data-api';
 const SOURCES = [
   ['sina', '新浪'],
-  ['eastmoney', '东方财富'],
-  ['tencent', '腾讯'],
   ['legacy', '旧缓存（legacy）'],
 ];
-const labels = new Map(SOURCES);
+const labels = new Map([...SOURCES, ['eastmoney', '东方财富'], ['tencent', '腾讯']]);
+const selectableSources = new Set(SOURCES.map(([id]) => id));
 const wait = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
 
 export function researchReportData(report) {
@@ -45,7 +44,8 @@ export function createResearchMarketDataController({
   try {
     storage ??= globalThis.localStorage;
     const preferred = storage?.getItem(key);
-    if (labels.has(preferred)) source = preferred;
+    if (selectableSources.has(preferred)) source = preferred;
+    else if (preferred) storage?.setItem(key, source);
   } catch { /* Source selection still works for this page without storage. */ }
 
   const state = { source, providers: [], ready: null, job: null, busy: false, phase: 'idle', error: '' };
@@ -93,7 +93,7 @@ export function createResearchMarketDataController({
   }
 
   async function select(selected) {
-    if (state.busy || !labels.has(selected) || selected === state.source) return;
+    if (state.busy || !selectableSources.has(selected) || selected === state.source) return;
     statusVersion++;
     try { storage?.setItem(key, selected); } catch { /* This page retains its selection. */ }
     update({ source: selected, ready: null, job: null, phase: 'idle', error: '' });
@@ -166,11 +166,10 @@ export function mountResearchMarketDataPanel(root, {
   root.innerHTML = `<section class="research-market-data" aria-label="研究行情">
     <h3>研究行情</h3>
     <div class="research-market-data-controls">
-      <label>行情来源<select data-research-source>${SOURCES.map(([id, label]) => `<option value="${id}">${label}</option>`).join('')}<option value="tdx" disabled>通达信（不可用）</option></select></label>
+      <label>行情来源<select data-research-source>${SOURCES.map(([id, label]) => `<option value="${id}">${label}</option>`).join('')}</select></label>
       <button type="button" class="primary" data-research-fetch>拉取并计算</button>
       <button type="button" data-research-reuse hidden>使用已核验快照重算</button>
     </div>
-    <p class="research-market-data-note"></p>
     <dl class="research-market-data-facts">
       <div><dt>来源</dt><dd>—</dd></div>
       <div><dt data-research-cutoff-label>快照行情截止</dt><dd>—</dd></div>
@@ -188,7 +187,6 @@ export function mountResearchMarketDataPanel(root, {
   const reuse = panel.querySelector('[data-research-reuse]');
   const facts = panel.querySelectorAll('.research-market-data-facts dd');
   const cutoffLabel = panel.querySelector('[data-research-cutoff-label]');
-  const note = panel.querySelector('.research-market-data-note');
   const reportNote = panel.querySelector('.research-market-data-report');
   const message = panel.querySelector('.research-market-data-status');
   const failures = panel.querySelector('.research-market-data-failures');
@@ -210,9 +208,6 @@ export function mountResearchMarketDataPanel(root, {
     reuse.hidden = legacy || !ready;
     reuse.disabled = blocked;
     controls.setAttribute('aria-busy', String(busy));
-    const tdx = providers.find(value => value.id === 'tdx');
-    note.textContent = '通达信' + (tdx?.reason || '目前提供约 250 根不复权日线，无法满足研究口径。')
-      + (source === 'tencent' ? ' 腾讯前复权日线缺少真实成交额。' : '');
 
     const snapshot = (legacy ? getLegacyData() : ready) || {};
     cutoffLabel.textContent = legacy ? '行情截止' : '快照行情截止';
