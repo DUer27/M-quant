@@ -21,23 +21,35 @@ export function createAllMarketData({projectRoot,platformRoot,python,now=()=>new
     const cfg=config(),raw=read(statusPath,{state:'not_started',coverage:{},message:'等待首次全A检查'}),active=running(),target=expected();
     let state=active?'running':['preparing','running'].includes(raw.state)?'interrupted':raw.state;
     if(state==='ready'&&(!target||raw.checked_date!==target))state='stale';
-    return {...raw,state,running:active,enabled:cfg.enabled,schedule_time:cfg.schedule_time,expected_date:target||raw.expected_date,
-      scheduler:read(schedulerPath),scope_note:'沪深北上市A股；自动刷新新上市名单，保留退市历史。原价按来源隔离保存，停牌或来源缺失单独显示，已有回测报告需另行运行。'};
+    const incremental=cfg.mode==='unified-incremental';
+    return {...raw,state,running:active,enabled:cfg.enabled,mode:cfg.mode,schedule_time:cfg.schedule_time,expected_date:target||raw.expected_date,
+      stage_size:raw.stage_size||(incremental?cfg.stage_sizes?.[0]||50:null),successful_days_per_stage:cfg.successful_days_per_stage||3,retry_interval_minutes:cfg.retry_interval_minutes,
+      scheduler:read(schedulerPath),scope_note:incremental?'沿用腾讯/新浪接口，收盘后增量更新合并日K；分阶段扩量，未知停牌不填造K线。原始基包与旧账户保留。':'沪深北上市A股；自动刷新新上市名单，保留退市历史。原价按来源隔离保存，停牌或来源缺失单独显示，已有回测报告需另行运行。'};
   }
   function start(source='manual'){
     if(running())return {accepted:false,message:'全A更新已在运行',status:status()};
     mkdirSync(directory,{recursive:true});atomic(join(directory,'control.json'),{pause:false,requested_at:now().toISOString()});
     const stamp=now().toISOString(),ownedRun=randomUUID();
-    atomic(statusPath,{schema:'all-market-daily.v1',state:'preparing',run_id:ownedRun,started_at:stamp,coverage:{},message:'全A更新进程启动中，正在核验交易所名单'});
+    const priorStatus=JSON.stringify(read(statusPath)),priorSchedule=JSON.stringify(read(schedulerPath));
+    if(config().mode!=='unified-incremental')atomic(statusPath,{schema:'all-market-daily.v1',state:'preparing',run_id:ownedRun,started_at:stamp,coverage:{},message:'全A更新进程启动中，正在核验交易所名单'});
     const fd=openSync(join(directory,'worker.log'),'a');
-    try{child=spawnProcess(python,[join(projectRoot,'tools/all_market_daily.py'),'--root',projectRoot],{cwd:projectRoot,detached:true,windowsHide:true,stdio:['ignore',fd,fd],env:{...process.env,PYTHONIOENCODING:'utf-8',PYTHONDONTWRITEBYTECODE:'1'}});}
+    const worker=config().mode==='unified-incremental'?'unified_daily_update.py':'all_market_daily.py';
+    try{child=spawnProcess(python,[join(projectRoot,'tools',worker),'--root',projectRoot,...(source==='automatic'&&worker==='unified_daily_update.py'?['--automatic']:[])],{cwd:projectRoot,detached:true,windowsHide:true,stdio:['ignore',fd,fd],env:{...process.env,PYTHONIOENCODING:'utf-8',PYTHONDONTWRITEBYTECODE:'1'}});}
     catch(error){atomic(statusPath,{state:'failed',message:'全A更新启动失败：'+error.message,finished_at:now().toISOString()});throw error;}
     finally{closeSync(fd);}
     const launched=child;
     launched.once('error',error=>{if(child===launched)child=null;atomic(statusPath,{state:'failed',message:'全A更新启动失败：'+error.message,finished_at:now().toISOString()});});
-    launched.once('close',code=>{if(child===launched)child=null;const raw=read(statusPath);if(['preparing','running'].includes(raw.state)&&!running())atomic(statusPath,{...raw,state:'interrupted',finished_at:now().toISOString(),message:`全A更新进程退出（${code}），已完成文件保留，等待重试`});});
+    launched.once('close',code=>{
+      if(child===launched)child=null;const raw=read(statusPath);if(running())return;
+      if(['preparing','running'].includes(raw.state))atomic(statusPath,{...raw,state:'interrupted',finished_at:now().toISOString(),message:`全A更新进程退出（${code}），已完成文件保留，等待重试`});
+      else if(code!==0&&JSON.stringify(raw)===priorStatus)atomic(statusPath,{...raw,state:'failed',scope_complete:false,finished_at:now().toISOString(),message:`日更进程未能启动或提前退出（${code}），请查看worker.log`});
+      if(source==='automatic'&&worker==='unified_daily_update.py'&&code!==0&&JSON.stringify(read(schedulerPath))===priorSchedule){
+        const cfg=config(),parts=local(now()),key=`${parts.year}-${parts.month}-${parts.day}:`+(expected()||'calendar'),saved=read(schedulerPath);
+        atomic(schedulerPath,{key,attempts:saved.key===key?(saved.attempts||0)+1:1,last_started_at:stamp,next_retry_at:new Date(now().getTime()+cfg.retry_interval_minutes*60000).toISOString()});
+      }
+    });
     launched.unref?.();
-    return {accepted:true,source,message:'沪深北全部A股日线更新已启动',status:status()};
+    return {accepted:true,source,message:worker==='unified_daily_update.py'?'收盘后日K当前阶段更新已启动':'沪深北全部A股日线更新已启动',status:status()};
   }
   function setEnabled(enabled){if(typeof enabled!=='boolean')throw Error('enabled必须为布尔值');atomic(configPath,{...config(),enabled});return status();}
   function pause(){atomic(join(directory,'control.json'),{pause:true,requested_at:now().toISOString()});setEnabled(false);return {message:'全A自动更新已暂停，当前请求结束后保留进度',status:status()};}
@@ -48,10 +60,10 @@ export function createAllMarketData({projectRoot,platformRoot,python,now=()=>new
     const weekday=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Shanghai',weekday:'short'}).format(now());
     if(!['Sat','Sun'].includes(weekday)&&clock>='09:15'&&clock<cfg.completed_bar_after)return;
     const target=expected();if(target===day&&clock<cfg.schedule_time)return;
-    const raw=read(statusPath);if(target&&raw.checked_date===target&&raw.state==='ready'&&raw.universe_complete)return;
+    const raw=read(statusPath);if(target&&raw.checked_date===target&&raw.state==='ready'&&(cfg.mode==='unified-incremental'?raw.scope_complete:raw.universe_complete))return;
     const key=day+':'+(target||'calendar'),saved=read(schedulerPath);
     if(saved.key===key&&((saved.attempts||0)>=cfg.max_auto_attempts_per_day||Date.parse(saved.next_retry_at)>now().getTime()))return;
-    atomic(schedulerPath,{key,attempts:saved.key===key?(saved.attempts||0)+1:1,last_started_at:now().toISOString(),next_retry_at:new Date(now().getTime()+cfg.retry_interval_minutes*60000).toISOString()});
+    if(cfg.mode!=='unified-incremental')atomic(schedulerPath,{key,attempts:saved.key===key?(saved.attempts||0)+1:1,last_started_at:now().toISOString(),next_retry_at:new Date(now().getTime()+cfg.retry_interval_minutes*60000).toISOString()});
     start('automatic');
   }
   function syncCatalog(catalog){

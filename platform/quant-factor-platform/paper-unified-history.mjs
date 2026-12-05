@@ -1,6 +1,8 @@
 import {readFileSync,statSync} from 'node:fs';
 import {join} from 'node:path';
 import {classifyAfterHours,summarizeAfterHours,aggregateAfterHours,AFTER_HOURS_POLICY_VERSION} from './after-hours-policy.mjs';
+import {readDailyUpdate} from './paper-daily-update.mjs';
+import {expectedDailyDate} from './market-data.mjs';
 
 export const UNIFIED_PROVIDER='mquant.unified.daily.raw';
 const day=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;
@@ -8,8 +10,9 @@ const numeric=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0;
 const optional=v=>v==null||numeric(v);
 const signedOptional=v=>v==null||typeof v==='number'&&Number.isFinite(v);
 
-export function validateUnifiedHistory(saved,code,today) {
-  if(saved?.schema!=='mquant.unified-history.v1'||saved.provider!==UNIFIED_PROVIDER||saved.code!==code||saved.adjust!=='none'||saved.volume_unit!=='shares'||saved.amount_unit!=='yuan'||!day(saved.as_of)||saved.as_of>=today||!Array.isArray(saved.rows)||saved.rows.length<2||saved.rows.length>20000||saved.count!==saved.rows.length)throw Error('合并历史的代码、复权、单位或条数无效');
+export function validateUnifiedHistory(saved,code,today,{closedThrough=null}={}) {
+  const closed=closedThrough&&day(closedThrough)&&closedThrough<=today?closedThrough:new Date(Date.parse(today)-86400000).toISOString().slice(0,10);
+  if(saved?.schema!=='mquant.unified-history.v1'||saved.provider!==UNIFIED_PROVIDER||saved.code!==code||saved.adjust!=='none'||saved.volume_unit!=='shares'||saved.amount_unit!=='yuan'||!day(saved.as_of)||saved.as_of>closed||!Array.isArray(saved.rows)||saved.rows.length<1||saved.rows.length>20000||saved.count!==saved.rows.length)throw Error('合并历史的代码、复权、单位、闭合日期或条数无效');
   let previous='';
   return saved.rows.map(row=>{
     if(!day(row.d)||row.d<=previous||row.d>saved.as_of||row.d<saved.target_start||!['o','h','l','c'].every(k=>numeric(row[k])&&row[k]>0)||row.h<Math.max(row.o,row.c,row.l)-1e-8||row.l>Math.min(row.o,row.c)+1e-8||!Number.isSafeInteger(row.volume_shares)||row.volume_shares<0||!optional(row.amount)||!optional(row.turnoverRate))throw Error('合并日K存在日期、OHLC或成交量错误');
@@ -50,21 +53,23 @@ export function createUnifiedHistory({projectRoot,runtimeRoot,now=()=>new Date()
     const stocks=code==null?library.stocks.filter(s=>s.daily||s.quote).slice(0,100):library.stocks.filter(s=>s.code===code);
     if(!stocks.length)throw Error('该股票不在当前A股主表中');
     const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(now()),symbols=[],unavailable=[],warnings=[];
+    let closedThrough=null;try{const calendar=JSON.parse(readFileSync(join(runtimeRoot,'calendar.json'),'utf8'));closedThrough=expectedDailyDate(calendar.dates||[],now(),'16:30');}catch{}
     for(const stock of stocks){
       try{
         const path=join(runtimeRoot,'unified-history',stock.code+'.json');
-        if(statSync(path).size>12*1024*1024)throw Error('合并历史文件过大');
-        const saved=JSON.parse(readFileSync(path,'utf8')),daily=validateUnifiedHistory(saved,stock.code,today);
+        let base=null;try{if(statSync(path).size>12*1024*1024)throw Error('合并历史文件过大');base=JSON.parse(readFileSync(path,'utf8'));}catch(error){if(error.code!=='ENOENT')throw error;}
+        const saved=readDailyUpdate(runtimeRoot,stock.code,base),daily=validateUnifiedHistory(saved,stock.code,today,{closedThrough});
         const months=aggregateUnifiedMonths(daily),first=daily[0],last=daily.at(-1),prior=daily.at(-2);
         const sources=[...new Set(saved.rows.map(r=>r.source))].sort();
         const firstGap=(Date.parse(first.d)-Date.parse(saved.target_start))/86400000;
-        symbols.push({code:stock.code,name:stock.name,tag:'全A合并历史',type:'stock',dp:2,tick:.01,prevClose:prior.c,
+        symbols.push({code:stock.code,name:stock.name,tag:'全A合并历史',type:'stock',dp:2,tick:.01,prevClose:prior?.c??last.referenceClose??last.c,
           quote:{last:last.c,open:last.o,high:last.h,low:last.l,volume:last.v,amount:last.amount,volRatio:null},day:daily,monthly:months,min:[],depth:{asks:[],bids:[]},
           provenance:{daily:UNIFIED_PROVIDER,quote:'historical.close',adjust:'none',sourceDate:last.d,sourceTime:null,receivedAt:null,
             historyStart:first.d,dailyAsOf:last.d,historyBars:daily.length,historyTargetStart:saved.target_start,historyComplete:firstGap>=0&&firstGap<=7,
             historySources:sources,historyAfterHoursCoverage:{...summarizeAfterHours(daily)},afterHoursPolicyVersion:AFTER_HOURS_POLICY_VERSION,historyConflicts:saved.conflicts?.length||0,
             monthlyBars:months.length,missingAmount:daily.filter(r=>r.amount==null).length,missingTurnover:daily.filter(r=>r.turnoverRate==null).length,
             strategyEligible:false,closureVerified:false}});
+        if(saved.daily_update)symbols.at(-1).provenance.dailyUpdate=saved.daily_update;
         if(saved.conflicts?.length)warnings.push(stock.code+' 有'+saved.conflicts.length+'项来源差异，采用优先日K并隔离冲突的补充值；详见合并核查报告。');
       }catch(error){unavailable.push({code:stock.code,reason:error.code==='ENOENT'?'尚未构建该股合并历史':error.message});}
     }

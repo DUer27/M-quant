@@ -1,9 +1,9 @@
 {
   "schema": "stock-library.v1",
   "id": "9d7340ac-3fc8-4123-b1c4-00bb14c69fe5",
-  "version": 5,
-  "updated_at": "2026-12-04T06:40:43.862Z",
-  "reason": "扩充沪深北上市股票备用库，保持原采集名单和数据范围",
+  "version": 6,
+  "updated_at": "2026-12-05T09:26:25.762Z",
+  "reason": "收盘后日更核验交易所名单，新增备用证券，保留原采集名单与历史名称",
   "stocks": [
     {
       "code": "000001",
@@ -50237,6 +50237,16 @@
     {
       "code": "302132",
       "name": "中航成飞",
+      "daily": false,
+      "quote": false,
+      "minute": false,
+      "audit": false,
+      "priority": 1
+    },
+    {
+      "code": "920319",
+      "name": "天广实",
+      "listed_date": "2026-12-03",
       "daily": false,
       "quote": false,
       "minute": false,
