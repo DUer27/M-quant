@@ -8,6 +8,7 @@ import {FIRST_STRATEGY_SPEC,METRIC_DEFINITIONS,DAILY_STRATEGY_SPECS,dailyStrateg
 import {POOL_STRATEGIES,poolStrategy} from './pool-strategies.mjs';
 import {readPoolSnapshot,poolDefaultConfig,preparePoolConfig,validatePoolData} from './pool-data.mjs';
 import {csvText,createChartSvg} from '../assets/data-backtest-io.js';
+import {saveReportView,readReportView,completedProgress} from './report-view.mjs';
 import {assembledDefaultConfig,prepareAssembledConfig,validateAssembledData,publishedAssembledStrategy} from './assembled-data.mjs';
 const read=path=>JSON.parse(readFileSync(path,'utf8'));
 const atomic=(path,value)=>{mkdirSync(join(path,'..'),{recursive:true});const temp=path+'.'+randomUUID()+'.tmp';writeFileSync(temp,JSON.stringify(value,null,2));renameSync(temp,path);};
@@ -23,9 +24,11 @@ export function createCoreBacktestService({projectRoot,now=()=>new Date(),worker
     if(!definition)throw error('未找到已确认入池的组合策略',404);
     return prepareAssembledConfig(input,definition);
   }
-  function get(id){if(!/^[a-f0-9-]{36}$/.test(id||''))throw error('任务ID无效');const path=join(runs,id,'job.json');if(!existsSync(path))throw error('未找到原策略回测任务',404);return read(path);}
+  function get(id){if(!/^[a-f0-9-]{36}$/.test(id||''))throw error('任务ID无效');const path=join(runs,id,'job.json');if(!existsSync(path))throw error('未找到原策略回测任务',404);return completedProgress(read(path));}
   function list(){return readdirSync(runs).filter(id=>/^[a-f0-9-]{36}$/.test(id)&&existsSync(join(runs,id,'job.json'))).map(get).sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).slice(0,20);}
   function result(id){if(get(id).status!=='succeeded')throw error('该任务未成功完成，不展示收益',409);return read(join(runs,id,'result.json'));}
+  function resultFile(id){if(get(id).status!=='succeeded')throw error('该任务未成功完成，不展示收益',409);const file=join(runs,id,'result.json');if(!existsSync(file))throw error('完整报告文件缺失，请检查服务器归档',404);return file;}
+  function summary(id){resultFile(id);return readReportView(join(runs,id));}
   function spec(){
     let canRun=false,manifest=null,audit=null,reason=null,preparation=null;const defaults=structuredClone(CORE_DEFAULT_CONFIG);
     try{const data=load();manifest=data.manifest;defaults.universe.id=snapshotUniverse(data.snapshot).id;audit=validateCoreData(data.snapshot,prepareCoreConfig(defaults).config).audit;canRun=true;}catch(e){reason=e.message;if(existsSync(join(root,'preparation/status.json')))preparation=read(join(root,'preparation/status.json'));}
@@ -121,7 +124,8 @@ export function createCoreBacktestService({projectRoot,now=()=>new Date(),worker
       if(event.type==='progress')atomic(jobPath,{...get(id),progress:event.progress});
       else if(event.type==='result'){
         const report={...event.report,createdAt:job.createdAt,finishedAt:now().toISOString(),artifacts:['result.json','REPORT.md','fills.csv','orders.csv','daily.csv','corporate-actions.csv','corporate-actions.json','events.json','signals.json','data-audit.json','return.svg','drawdown.svg',...(definition?['strategy-snapshot.json']:[])]};
-        saveArtifacts(directory,report);atomic(join(directory,'result.json'),report);finish('succeeded',{checks:report.checks,progress:{processed:report.observations,total:report.observations}});atomic(join(root,'latest-run.json'),{runId:id});
+        atomic(jobPath,{...get(id),progress:{...get(id).progress,phase:'saving'}});
+        saveArtifacts(directory,report);atomic(join(directory,'result.json'),report);saveReportView(directory,report);finish('succeeded',{checks:report.checks,progress:{phase:'completed',processed:report.observations,total:report.observations}});atomic(join(root,'latest-run.json'),{runId:id});
         if(onCompleted)atomic(jobPath,{...get(id),database:onCompleted(get(id),report)});
       }else if(event.type==='failure')finish('failed',{error:event.message,errorCode:event.code});
     }catch(e){finish('failed',{error:e.message});}});
@@ -129,5 +133,5 @@ export function createCoreBacktestService({projectRoot,now=()=>new Date(),worker
     return get(id);
   }
   async function cancel(id){const job=get(id);if(active?.id!==id)return job;const current=active;active=null;atomic(join(runs,id,'job.json'),{...job,status:'cancelling'});await current.worker.terminate();const result={...job,status:'cancelled',finishedAt:now().toISOString(),error:'用户取消，未发布部分结果'};atomic(join(runs,id,'job.json'),result);return result;}
-  return {spec,preflight,create,list,get,result,cancel,prepareConfig,isAssembled:id=>!!assembled(id)};
+  return {spec,preflight,create,list,get,result,summary,resultFile,cancel,prepareConfig,activeRunId:()=>active?.id||null,isAssembled:id=>!!assembled(id)};
 }

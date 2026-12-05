@@ -931,36 +931,6 @@
             <dialog data-br="detail" class="db-log-dialog br-dialog" aria-labelledby="br-detail-title"><div class="db-log-heading"><h3 id="br-detail-title">回测归档详情</h3><button data-br="close-detail" class="db-button" type="button">关闭</button></div><div data-br="detail-body"></div></dialog>
           </section>
 
-          <section id="annual-backtest-panel" class="panel sb-panel" aria-labelledby="annual-backtest-title">
-            <div class="panel-head"><h3 id="annual-backtest-title">全A年度回测 · 2023—2025</h3><span class="tag neutral">连续三年</span></div>
-            <p class="db-help">沪深北历史A股候选池；跨年保持持仓、现金和调仓周期连续。数据缺口会列明，只有通过完整检查才生成收益。</p>
-            <form data-annual="form">
-              <div class="db-field-pair">
-                <label>开始年度<select data-annual="start"><option selected>2023</option><option>2024</option><option>2025</option></select></label>
-                <label>结束年度<select data-annual="end"><option>2023</option><option>2024</option><option selected>2025</option></select></label>
-              </div>
-              <div class="db-field-pair">
-                <label>初始资金（元）<input data-annual="capital" type="number" value="1000000" min="10000" max="100000000" step="0.01" required /></label>
-                <label>最多选股／持仓<input data-annual="selection" type="number" value="30" min="10" max="6000" required /></label>
-              </div>
-              <div class="db-field-pair">
-                <label>调仓间隔（交易日）<input data-annual="rebalance" type="number" value="5" min="1" max="252" required /></label>
-                <label>最少上市交易日<input data-annual="listed" type="number" value="126" min="126" max="1000" required /></label>
-              </div>
-              <label>模拟红利税率（%）<input data-annual="tax" type="number" value="0" min="0" max="100" step="any" required /></label>
-              <label>零碎送转股处理<select data-annual="fractional"><option value="block" selected>严格保护：缺少分配明细时停止</option><option value="floor_with_audit">向下取整并逐笔披露（回测近似）</option></select></label>
-              <p class="db-help">向下取整是明确选择的回测近似，会披露舍去股数及发生日估值差；不代表实际登记结算分配，也不保证最终收益误差。</p>
-              <p class="db-help">默认红利税0%表示税前红利，未实现自然人按持有期补税。默认佣金万分之2.5、最低5元、滑点5bp；印花税与过户费按成交日期匹配。</p>
-              <div class="db-config-actions"><button data-annual="prepare" type="button" class="db-button">检查年度全A数据</button><button data-annual="run" type="button" class="db-button db-button-primary" aria-describedby="annual-backtest-status" disabled>运行年度回测</button><button data-annual="cancel" type="button" class="db-button" disabled>取消回测</button><button data-annual="refresh" type="button" class="db-button">刷新年度状态</button></div>
-            </form>
-            <p id="annual-backtest-status" data-annual="message" class="db-message" role="status" aria-live="polite">年度回测组件正在加载；若长时间没有变化，请强制刷新页面。</p>
-            <p data-annual="readiness" class="db-help"></p><div data-annual="pipeline" class="db-help" aria-label="全A补采阶段与替代来源"></div><ul data-annual="blockers" class="db-help"></ul>
-            <label>年度历史任务<select data-annual="history"><option value="">暂无年度任务</option></select></label>
-            <div data-annual="result" hidden><p data-annual="summary" class="db-help"></p><div class="db-chart-tabs" role="tablist" aria-label="年度回测图表类型"><button type="button" class="active" data-annual-chart="return" role="tab" aria-selected="true">累计收益</button><button type="button" data-annual-chart="drawdown" role="tab" aria-selected="false">回撤</button></div><div data-annual="chart" class="db-chart" style="max-width:100%;overflow:hidden"></div><div data-annual="years" class="sb-table"></div></div>
-            <button data-annual="export" type="button" class="db-button" disabled>导出年度完整报告</button>
-            <div class="db-result-save"><button data-annual="save-result" type="button" class="db-button db-button-primary" disabled>保存回测结果</button><button data-annual="compare-result" type="button" class="db-button" disabled>按此区间对比</button><p data-annual="save-status" class="db-help" role="status" aria-live="polite">实际回测成功完成后可保存。</p></div>
-          </section>
-
           <details class="db-validation-example"><summary>查看三银行引擎验证示例（非项目原策略）</summary>
           <section id="short-backtest-panel" class="panel sb-panel" aria-labelledby="sb-title">
             <div class="panel-head"><div><h3 id="sb-title">短区间完整回测 · 独立引擎验证</h3><p class="db-help">固定名单：浦发银行、招商银行、平安银行。10日原价动量择一、每5交易日调仓、目标90%仓位；收盘后产生信号，次交易日开盘撮合。</p></div><span class="tag neutral">真实行情 · 日线</span></div>
@@ -995,7 +965,7 @@
           <h3>项目原策略回测</h3>
           <div class="db-notice" role="status">
             <span class="db-notice-icon" aria-hidden="true">i</span>
-            <span>选择项目已有策略并检查数据。已接通的核心量价策略仅在已验收短区间开放，其他策略保留独立准入；收益、成交和日志来自本次重新执行。</span>
+            <span>选择项目已有策略，设置开始日期、结束日期后运行；收益、成交和日志显示在本区域，数据与交易规则按所选区间核验。</span>
           </div>
 
           <section id="db-primary-metrics" class="db-primary-metrics" aria-label="核心回测指标">
@@ -1043,6 +1013,7 @@
                         <label>无风险年利率（%）<input id="db-risk-free" name="riskFree" type="number" min="-99" max="100" step="any" value="0" required /></label>
                       </div>
                       <label>模拟红利税率（%）<input id="db-dividend-tax" name="dividendTax" type="number" min="0" max="100" step="any" value="0" required /></label>
+                      <label>零碎送转股处理<select id="db-fractional" name="fractional"><option value="block">缺少明细时停止</option><option value="floor_with_audit">向下取整并披露（模拟近似）</option></select></label>
                       <p class="db-help">无风险利率默认0为计算假设。红利税采用固定税率模拟；默认0%为税前红利，未实现自然人按持有期补税。印花税与过户费按成交日期匹配规则。</p>
                     </div>
                   </details>
@@ -1052,6 +1023,8 @@
               </form>
               <p id="db-message" class="db-message" role="status" aria-live="polite">首次进入时加载参数配置。</p>
               <button id="db-retry" type="button" class="db-button" hidden>重新加载</button>
+              <button id="db-retry-result" type="button" class="db-button" hidden>重新读取结果</button>
+              <button id="db-retry-status" type="button" class="db-button" hidden>重新读取任务状态</button>
               <div class="db-footer-actions"><button id="db-export" type="button" class="db-button" disabled>导出参数</button><button id="db-run" type="button" class="db-button db-button-primary" disabled>运行所选策略</button><button id="db-run-all" type="button" class="db-button" disabled>批量回测已接通策略</button><button id="db-cancel" type="button" class="db-button" disabled>取消任务</button></div>
               <p id="db-batch-status" class="db-help" role="status" aria-live="polite" hidden></p>
               <label class="db-help">原策略运行记录<select id="db-history"><option value="">尚无记录</option></select></label>
@@ -1645,8 +1618,7 @@
         console.error('Return mapping interface failed to load', error);
       });
     </script>
-    <script type="module" src="/assets/data-backtest.js?v=20261204-ohlcv-six"></script>
-    <script src="/assets/annual-backtest-loader.js?v=20261204-feedback"></script>
+    <script type="module" src="/assets/data-backtest.js?v=20261205-project-range"></script>
     <script type="module" src="/assets/live-comparison.js?v=20261205-live-disabled"></script>
     <script type="module" src="/assets/quant-engineer.js?v=20261204-incomplete-records"></script>
     <script>

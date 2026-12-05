@@ -1,24 +1,26 @@
 import {createChartSvg,metricsCsv,csvText} from './data-backtest-io.js';
-import {mountChartPlayback} from './chart-playback.js?v=20261201-all';
-import {mountBacktestResultSave} from './backtest-result-save.js';
+import {mountChartPlayback} from './chart-playback.js?v=20261205-results';
+import {mountBacktestResultSave} from './backtest-result-save.js?v=20261205-project-range';
+import {waitForBacktest,backtestProgressText} from './backtest-task-client.js?v=20261205-results';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct=value=>Number.isFinite(value)?(value*100).toFixed(2)+'%':'--';
 const num=value=>Number.isFinite(value)?value.toLocaleString('zh-CN',{maximumFractionDigits:2}):'--';
 const clock=value=>new Date(value).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false});
 export function mountCoreBacktest({root,field,request,message,readForm,setForm,getState}){
-  const playback=mountChartPlayback({container:field('chart')});
+  const playback=mountChartPlayback({container:field('chart'),autoPlay:false});
   const saving=mountBacktestResultSave({button:field('save-result'),compareButton:field('compare-result'),status:field('save-status'),engine:'core'});
-  let report=null,selected=null,status=null,activeId=null,revision=0,chartMode='return',detailMode='year',loading=false,loaded=false,batchActive=false,batchCancelled=false;
+  let report=null,selected=null,status=null,activeId=null,revision=0,chartMode='return',detailMode='year',loading=false,loaded=false,batchActive=false,batchCancelled=false,lastResultId=null,polling=false,loadingResult=false;
   const states={queued:'排队',running:'运行中',succeeded:'已完成',failed:'失败',cancelled:'已取消',cancelling:'正在取消',interrupted:'中断'};
   const logBody=document.createElement('div');logBody.className='db-execution-log';field('log-dialog').append(logBody);
+  const retryResult=field('retry-result'),retryStatus=field('retry-status');
   const exports=['export-svg','export-png','export-metrics','export-report','export-trades'];
   function busy(value){const blocked=value||batchActive;field('run').disabled=blocked||!selected?.canRunBacktest;const batch=field('run-all');if(batch)batch.disabled=blocked||!getState().catalog.some(strategy=>strategy.canRunBacktest);field('cancel').disabled=!blocked;field('fields').disabled=blocked;field('history').disabled=blocked;}
-  function invalidate(){revision++;report=null;saving.reset();playback.clear();field('execution-summary').hidden=true;exports.forEach(id=>{field(id).disabled=true;});root.querySelectorAll('#db-primary-metrics article>strong,#db-secondary-metrics article>strong').forEach(e=>e.textContent='--');field('chart').hidden=true;root.querySelector('.db-chart-empty').hidden=false;field('detail-table').hidden=true;field('detail-empty').hidden=false;field('actual-range').textContent='待运行';field('run-status').textContent='参数已变更';logBody.replaceChildren();root.querySelector('.db-log-empty').hidden=false;}
+  function invalidate(){revision++;report=null;lastResultId=null;if(retryResult)retryResult.hidden=true;if(retryStatus)retryStatus.hidden=true;saving.reset();playback.clear();field('execution-summary').hidden=true;exports.forEach(id=>{field(id).disabled=true;});root.querySelectorAll('#db-primary-metrics article>strong,#db-secondary-metrics article>strong').forEach(e=>e.textContent='--');field('chart').hidden=true;root.querySelector('.db-chart-empty').hidden=false;field('detail-table').hidden=true;field('detail-empty').hidden=false;field('actual-range').textContent='待运行';field('run-status').textContent='参数已变更';logBody.replaceChildren();root.querySelector('.db-log-empty').hidden=false;}
   function table(headers,rows){return `<table><thead><tr>${headers.map(v=>`<th>${esc(v)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;}
   function draw({restart=false}={}){if(!report)return;field('chart').hidden=false;root.querySelector('.db-chart-empty').hidden=true;if(restart)playback.setReport(report,chartMode);else playback.setMode(chartMode);}
   function details(){
     if(!report)return;field('detail-empty').hidden=true;field('detail-table').hidden=false;
-    field('detail-table').innerHTML=detailMode==='trades'?table(['成交日','证券','方向','数量','成交价','佣金','印花税','过户费','成交后现金'],report.fills.map(f=>[f.date,f.code+' '+f.name,f.side==='buy'?'买入':'卖出',f.quantity,num(f.price),num(f.commission),num(f.stampDuty),num(f.transferFee),num(f.cashAfter)])):
+    field('detail-table').innerHTML=detailMode==='trades'?`<p class="db-help">成交共${report.counts?.fills??report.fills.length}笔，显示最近${report.fills.length}笔；导出成交CSV包含全部记录。</p>`+table(['成交日','证券','方向','数量','成交价','佣金','印花税','过户费','成交后现金'],report.fills.map(f=>[f.date,f.code+' '+f.name,f.side==='buy'?'买入':'卖出',f.quantity,num(f.price),num(f.commission),num(f.stampDuty),num(f.transferFee),num(f.cashAfter)])):
       table(['区间','观察日','策略收益','基准收益','相对净值超额'],report.periods[detailMode==='year'?'yearly':'monthly'].map(p=>[p.period,p.observations,pct(p.strategyReturn),pct(p.benchmarkReturn),pct(p.excessReturn)]));
   }
   function render(result){
@@ -28,36 +30,53 @@ export function mountCoreBacktest({root,field,request,message,readForm,setForm,g
     root.querySelectorAll('#db-primary-metrics article>small')[1].textContent=`${result.observations}日公式外推，非长期收益预测`;
     for(const definition of definitions){const item=root.querySelector(`[data-db-metric="${definition.id}"] strong`);if(!item)continue;const value=result.metrics[definition.id];item.textContent=value===null?'--':definition.unit==='percent'?pct(value):typeof value==='object'?`${value.start}—${value.end}`:num(value);item.title=result.metricAvailability[definition.id].reason||'本次执行结果';}
     field('actual-range').textContent=`${result.actualRange.start}—${result.actualRange.end}（${result.observations}交易日）`;
-    field('run-status').textContent=`已完成 · ${result.fills.length}笔成交`;
+    field('run-status').textContent=`已完成 · ${result.counts?.fills??result.fills.length}笔成交`;
     const corporate=result.corporateActions;
     field('execution-summary').textContent=`运行ID ${result.runId}；${result.strategy.name}；股票池${result.config.universe.id}，口径${result.config.universe.membership}。期末资产¥${num(result.finalAccount.equity)}，交易费用¥${num(result.fees.accountingFees)}；账户对账通过。${corporate?`税前红利¥${num(corporate.grossDividends)}，模拟红利税¥${num(corporate.dividendTax)}，应收红利¥${num(corporate.dividendsReceivable)}。${corporate.taxNotice}`:''}${result.provenance.boundary||''} 数据SHA-256 ${result.provenance.snapshotId}。`;
     field('execution-summary').hidden=false;
-    logBody.innerHTML=result.events.map(e=>`<p><time>${esc(e.date)}</time> <strong>${esc(({signal:'信号',order:'委托',fill:'成交',cancel:'撤单',unfilled:'未成交',valuation:'估值',expired:'到期',corporate_action:'公司行动',quantity_constraint:'交易单位约束'})[e.type]||e.type)}</strong> ${esc(e.message)}</p>`).join('');
+    logBody.innerHTML=`<p class="db-help">日志共${result.counts?.events??result.events.length}条，显示最近${result.events.length}条；完整日志保留在完整报告中。</p>`+result.events.map(e=>`<p><time>${esc(e.date)}</time> <strong>${esc(({signal:'信号',order:'委托',fill:'成交',cancel:'撤单',unfilled:'未成交',valuation:'估值',expired:'到期',corporate_action:'公司行动',quantity_constraint:'交易单位约束'})[e.type]||e.type)}</strong> ${esc(e.message)}</p>`).join('');
     root.querySelector('.db-log-empty').hidden=true;draw({restart:true});details();exports.forEach(id=>{field(id).disabled=false;});
   }
   async function history(){const data=await request('runs');field('history').innerHTML='<option value="">选择已归档的原策略运行</option>'+data.runs.filter(r=>!selected||r.strategyId===selected.id).map(r=>`<option value="${esc(r.runId)}">${esc(clock(r.createdAt))} · ${esc(states[r.status]||r.status)} · ${esc(r.config.period.start)}—${esc(r.config.period.end)} · ¥${num(r.config.account.initialCash)}</option>`).join('');}
-  async function poll(id,token){
-    try{const job=await request('runs/'+id);if(token!==revision)return;
-      field('run-status').textContent=states[job.status]||job.status;message(`${states[job.status]||job.status} · ${job.progress?.processed||0}/${job.progress?.total||0}个交易日${job.error?' · '+job.error:''}`);
-      if(['queued','running','cancelling'].includes(job.status)){await new Promise(resolve=>setTimeout(resolve,500));return poll(id,token);}
-      activeId=null;busy(false);await history();
-      if(job.status==='succeeded'){const result=await request('runs/'+id+'/result');if(token!==revision)return;render(result);field('history').value=id;document.dispatchEvent(new Event('backtest-results-updated'));message(result.strategy.name+'本次重新执行完成；信号、成交、账户与费用已归档。','success');}
-      else{report=null;field('execution-summary').hidden=true;message(job.error||'本次任务没有成功结果','error');}
-      return job;
-    }catch(e){if(token!==revision)return;message('任务状态暂不可读：'+e.message,'error');await new Promise(resolve=>setTimeout(resolve,2000));return poll(id,token);}
+  async function loadResult(id,token){
+    if(loadingResult)return false;loadingResult=true;busy(true);
+    lastResultId=id;if(retryResult)retryResult.hidden=true;field('run-status').textContent='计算已完成 · 读取报告';
+    message('计算已完成，正在读取已保存的结果…');
+    try{const result=await request('runs/'+id+'/summary');if(token!==revision)return false;
+      render(result);field('history').value=id;document.dispatchEvent(new Event('backtest-results-updated'));
+      message(result.strategy.name+'本次执行完成；完整信号、成交、账户与费用已归档。','success');return true;
+    }catch(error){if(token===revision){report=null;saving.reset();playback.clear();field('chart').hidden=true;field('detail-table').hidden=true;exports.forEach(id=>{field(id).disabled=true;});field('execution-summary').hidden=true;field('run-status').textContent='计算完成 · 报告读取失败';if(retryResult)retryResult.hidden=false;message('计算已完成，但报告读取或展示失败：'+error.message+'。已停止自动重试，可重新读取结果，无需重跑。','error');}return false;}
+    finally{loadingResult=false;busy(!!activeId);}
   }
+  async function poll(id,token){
+    if(polling)return;polling=true;if(retryStatus)retryStatus.hidden=true;
+    try{
+      const job=await waitForBacktest({readJob:()=>request('runs/'+id),isCurrent:()=>token===revision,interval:1000,
+        onProgress:job=>{field('run-status').textContent=states[job.status]||job.status;message(backtestProgressText(job));},
+        onReadError:(error,count)=>message(`任务状态读取失败（${count}/3）：${error.message}`,'error')});
+      if(!job||token!==revision)return;
+      activeId=null;
+      if(job.status==='succeeded')await loadResult(id,token);
+      else{busy(false);report=null;field('execution-summary').hidden=true;message(job.error||'本次任务没有成功结果','error');}
+      history().then(()=>{if(token===revision)field('history').value=id;}).catch(()=>{});
+      return job;
+    }catch(error){if(token===revision){if(retryStatus)retryStatus.hidden=false;message(error.message,'error');}throw error;}
+    finally{polling=false;}
+  }
+  retryResult?.addEventListener('click',()=>lastResultId&&loadResult(lastResultId,revision));
+  retryStatus?.addEventListener('click',()=>activeId&&poll(activeId,revision).catch(()=>{}));
   function updateAvailability(strategy){selected=strategy;busy(!!activeId);field('run').title=strategy?.canRunBacktest?'在已验收历史快照上重新运行此策略':'本策略或所选范围尚未接通，先检查数据';if(strategy?.id!==report?.strategy.id&&report)invalidate();if(loaded&&!activeId)history().catch(error=>message(error.message,'error'));}
   async function refresh(){
     if(loading||loaded)return;loading=true;
     try{status=await request('execution-status');await history();loaded=true;
-      if(status.activeRunId){activeId=status.activeRunId;const job=await request('runs/'+activeId);setForm(job.config);updateAvailability(getState().catalog.find(s=>s.id===job.strategyId));busy(true);poll(activeId,++revision);}
-      else{const recent=status.recentRuns.find(r=>r.status==='succeeded'&&r.strategyId===selected?.id);if(recent&&selected?.id===recent.strategyId){setForm(recent.config);render(await request('runs/'+recent.runId+'/result'));field('history').value=recent.runId;message('已恢复原策略已归档结果；点击运行会重新计算并生成新任务。');}}
+      if(status.activeRunId){activeId=status.activeRunId;const job=await request('runs/'+activeId);setForm(job.config);updateAvailability(getState().catalog.find(s=>s.id===job.strategyId));busy(true);poll(activeId,++revision).catch(()=>{});}
+      else{const configured=readForm();const recent=status.recentRuns.find(r=>r.status==='succeeded'&&r.strategyId===selected?.id&&(!configured.period||(r.config.period.start===configured.period.start&&r.config.period.end===configured.period.end&&r.config.universe.id===configured.universe.id)));if(recent&&selected?.id===recent.strategyId){setForm(recent.config);await loadResult(recent.runId,revision);}}
     }catch(e){message('原策略任务读取失败：'+e.message,'error');}finally{loading=false;}
   }
   field('run').addEventListener('click',async()=>{
-    if(!selected?.canRunBacktest||!field('form').reportValidity())return;
+    if(activeId||batchActive||loadingResult||polling||!selected?.canRunBacktest||!field('form').reportValidity())return;
     invalidate();const token=revision;busy(true);field('execution-summary').hidden=true;message('正在检查历史成分、因子版本与数据快照…');
-    try{const job=await request('runs',{method:'POST',body:JSON.stringify(readForm())});activeId=job.runId;poll(job.runId,token);}catch(e){busy(false);message('运行未开始：'+e.message,'error');}
+    try{const job=await request('runs',{method:'POST',body:JSON.stringify(readForm())});activeId=job.runId;poll(job.runId,token).catch(()=>{});}catch(e){busy(false);message('运行未开始：'+e.message,'error');}
   });
   field('run-all')?.addEventListener('click',async()=>{
     if(batchActive||activeId||!field('form').reportValidity())return;
@@ -77,13 +96,13 @@ export function mountCoreBacktest({root,field,request,message,readForm,setForm,g
     finally{batchActive=false;busy(!!activeId);document.dispatchEvent(new Event('backtest-results-updated'));}
   });
   field('cancel').addEventListener('click',async()=>{if(batchActive)batchCancelled=true;if(!activeId)return;try{await request('runs/'+activeId+'/cancel',{method:'POST',body:'{}'});}catch(e){message(e.message,'error');}});
-  field('history').addEventListener('change',async()=>{const id=field('history').value;if(!id)return;invalidate();const token=revision;try{const job=await request('runs/'+id);if(token!==revision)return;setForm(job.config);updateAvailability(getState().catalog.find(s=>s.id===job.strategyId));if(job.status!=='succeeded'){message(job.error||states[job.status],'error');return;}const result=await request('runs/'+id+'/result');if(token!==revision)return;render(result);message('正在查看原策略历史运行 '+id);}catch(e){message(e.message,'error');}});
+  field('history').addEventListener('change',async()=>{const id=field('history').value;if(!id)return;invalidate();const token=revision;try{const job=await request('runs/'+id);if(token!==revision)return;setForm(job.config);updateAvailability(getState().catalog.find(s=>s.id===job.strategyId));if(job.status!=='succeeded'){message(job.error||states[job.status],'error');return;}await loadResult(id,token);}catch(e){message(e.message,'error');}});
   root.querySelectorAll('[data-db-chart]').forEach(button=>button.addEventListener('click',()=>{chartMode=button.dataset.dbChart;draw();}));
   root.querySelectorAll('[data-db-detail]').forEach(button=>button.addEventListener('click',()=>{detailMode=button.dataset.dbDetail;details();}));
   function download(content,type,extension){if(!report)return;const url=URL.createObjectURL(content instanceof Blob?content:new Blob([content],{type})),a=document.createElement('a');a.href=url;a.download=`m-quant-core-${report.runId}.${extension}`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-  field('export-report').addEventListener('click',()=>report&&download(JSON.stringify(report,null,2),'application/json','json'));
+  field('export-report').addEventListener('click',()=>{if(!report)return;const a=document.createElement('a');a.href='/strategy-backtest-api/runs/'+encodeURIComponent(report.runId)+'/export';a.download='m-quant-core-'+report.runId+'.json';a.click();});
   field('export-metrics').addEventListener('click',()=>report&&download(metricsCsv(report,getState().spec.metrics),'text/csv;charset=utf-8','metrics.csv'));
-  field('export-trades').addEventListener('click',()=>report&&download(csvText([['运行ID','信号日','成交日','证券','方向','数量','成交价','佣金','印花税','过户费'],...report.fills.map(f=>[report.runId,f.signalDate,f.date,f.code,f.side,f.quantity,f.price,f.commission,f.stampDuty,f.transferFee])]),'text/csv;charset=utf-8','trades.csv'));
+  field('export-trades').addEventListener('click',async()=>{if(!report)return;const id=report.runId;field('export-trades').disabled=true;try{const complete=await request('runs/'+id+'/result',{timeoutMs:120000});if(report?.runId!==id)return;download(csvText([['运行ID','信号日','成交日','证券','方向','数量','成交价','佣金','印花税','过户费'],...complete.fills.map(f=>[id,f.signalDate,f.date,f.code,f.side,f.quantity,f.price,f.commission,f.stampDuty,f.transferFee])]),'text/csv;charset=utf-8','trades.csv');}catch(error){message('完整成交导出失败：'+error.message,'error');}finally{if(report?.runId===id)field('export-trades').disabled=false;}});
   field('export-svg').addEventListener('click',()=>report&&download(createChartSvg(report,chartMode),'image/svg+xml','svg'));
   field('export-png').addEventListener('click',async()=>{if(!report)return;try{const image=new Image(),url=URL.createObjectURL(new Blob([createChartSvg(report,chartMode)],{type:'image/svg+xml'}));image.src=url;await image.decode();const canvas=document.createElement('canvas');canvas.width=1100;canvas.height=440;canvas.getContext('2d').drawImage(image,0,0);const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));URL.revokeObjectURL(url);if(blob)download(blob,'image/png','png');}catch(e){message('PNG导出失败：'+e.message,'error');}});
   return {updateAvailability,refresh,invalidate};
