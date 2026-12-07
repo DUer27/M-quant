@@ -28,7 +28,7 @@ export function feeFor(side,priceCents,quantity,rules=FEE_RULES){
   const transferFee=Math.round(gross*rules.transferRate);
   return {gross,commission,stampDuty,transferFee,total:commission+stampDuty+transferFee};
 }
-export function* accountSteps({snapshot,data,config,strategy:STRATEGY,portfolio,rules=FEE_RULES,executionRule,identity={},signalMode='first_close',onProgress=()=>{}}){
+export function* accountSteps({snapshot,data,config,strategy:STRATEGY,portfolio,rules=FEE_RULES,executionRule,identity={},signalMode='first_close',onProgress=()=>{},onDay=null}){
   const runId=identity.runId||'standalone',symbols=STRATEGY.symbols;
   const initialCash=fen(config.initialCash);let cash=initialCash,orderSeq=0,eventSeq=0,fillSeq=0,cycleSeq=0,realizedTotal=0;
   const positions=Object.fromEntries(symbols.map(code=>[code,{code,lots:[],cycle:null}]));
@@ -138,6 +138,8 @@ export function* accountSteps({snapshot,data,config,strategy:STRATEGY,portfolio,
     log(day,'valuation',`日终资产${yuan(equity)}，现金${yuan(cash)}，持仓市值${yuan(market)}，应收红利${yuan(corporate.receivable)}`,{equity:yuan(equity),cash:yuan(cash),dividendsReceivable:yuan(corporate.receivable),holdings});
     onProgress({processed:i+1,total:data.dates.length,date:day});
     if(i<data.dates.length-1&&(signalMode==='first_close'||(i+1)%portfolio.rebalanceEveryTradingDays===0))applySignal(day,yield decisionContext(day,i,data.dates[i+1]));
+    // Capture state now: final report orders may be changed by later fills or cancellations.
+    onDay?.(structuredClone({date:day,account:daily.at(-1),orders,fills,signals,events,corporateActionLedger:corporate.entries}));
   }
   for(const order of pending()){order.status='expired';log(config.end,'expired','区间结束，剩余委托到期；持仓按市值保留',{orderId:order.id,remaining:order.remaining});}
   for(const cycle of closedPositions)cycle.netPnl=yuan(cycle.sellNet+(cycle.income||0)-cycle.buyCost);

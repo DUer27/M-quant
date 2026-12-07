@@ -18,7 +18,7 @@ export function createCoreMarketProvider(snapshot,snapshotId,strategyId=FIRST_ST
       sourceVersion:usesCoreFactors?snapshot.formula.formulaSha256:KLINE_FORMULA_SHA256,rows:factors.rows.map(row=>({...row,dataAsOf:day+'T15:00:00+08:00',availableAt:day+'T18:30:00+08:00'}))};
   }};
 }
-export async function runCoreBacktest(snapshot,input={},identity={},onProgress=()=>{}){
+export async function runCoreBacktest(snapshot,input={},identity={},onProgress=()=>{},onDay=null){
   const prepared=prepareCoreConfig(input),config=prepared.config,data=validateCoreData(snapshot,config),snapshotId=identity.snapshotId;
   if(!snapshotId)throw Error('核心策略运行必须固定数据快照ID');
   const strategySpec=dailyStrategySpec(config.strategy.id);
@@ -26,7 +26,7 @@ export async function runCoreBacktest(snapshot,input={},identity={},onProgress=(
   adapter.initialize({dataSnapshotId:snapshotId});
   const strategy={...strategySpec,symbols:Object.keys(snapshot.stocks).sort(),boundary:strategySpec.dataBoundary+'；仅运行本次历史快照覆盖的股票池和区间，非原始全字段或策略晋级证明'};
   const runner=accountSteps({snapshot,data,strategy,portfolio:config.portfolio,rules:coreFeeRules(config),
-    config:{start:config.period.start,end:config.period.end,initialCash:config.account.initialCash,statistics:config.statistics,corporateActions:config.corporateActions},identity,onProgress,signalMode:'first_close'});
+    config:{start:config.period.start,end:config.period.end,initialCash:config.account.initialCash,statistics:config.statistics,corporateActions:config.corporateActions},identity,onProgress,onDay,signalMode:'first_close'});
   let step=runner.next(),callbacks=0;
   while(!step.done){
     const ctx=step.value,day=ctx.date,universe=data.universes[day];

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>M-quant · 回测联动日K模拟</title><link rel="stylesheet" href="/paper/assets/css/backtest.css"></head>
+<body><main class="workspace">
+  <header class="page-head"><div><p class="eyebrow">M-QUANT / PAPER</p><h1>回测联动 · 日K模拟</h1><p>固定策略与数据，逐个交易日观察信号、成交与账户变化。</p></div><nav aria-label="工作台"><a href="/#data-backtest">数据回测</a><a href="/paper/">行情与历史模拟</a><button id="refresh" type="button">刷新</button></nav></header>
+  <p id="notice" role="status" aria-live="polite">正在检测数据与账户…</p>
+  <div class="grid">
+    <section class="card" aria-labelledby="data-title"><div class="card-head"><h2 id="data-title">数据与模拟进度</h2><span class="tag">历史策略回放</span></div>
+      <p id="source-state">核验快照中…</p><p class="muted" id="annual-state"></p>
+      <label for="reference">从成功回测导入配置</label><select id="reference"><option value="">读取归档…</option></select>
+      <div class="actions"><button id="create" class="primary" type="button" disabled>创建独立日K模拟账户</button></div>
+      <label for="accounts">已保存的联动账户</label><select id="accounts"><option value="">尚未选择账户</option></select>
+      <div class="progress-head"><strong id="current-date">尚未开始</strong><span id="progress-text">0 / 0 交易日</span></div><progress id="progress" max="1" value="0"></progress>
+      <div class="actions"><button id="advance" class="primary" type="button" disabled>推进下一交易日</button><button id="export" type="button" disabled>导出截至当日记录</button></div>
+      <details><summary>数据绑定与执行口径</summary><p id="binding" class="hash muted">选择账户后显示固定身份。</p><p class="muted">后台使用固定快照独立重算，前台按交易日揭示。收盘生成信号，下一交易日开盘代理成交；遵守T+1、板块交易单位、涨跌停与历史成交量约束。手工下单请使用原有历史模拟入口。</p></details>
+    </section>
+    <section class="card" aria-labelledby="account-title"><div class="card-head"><h2 id="account-title">账户与持仓</h2><span class="tag" id="account-state">未选择</span></div>
+      <div class="metrics" id="metrics"><article><span>总资产 / 元</span><strong id="equity">—</strong></article><article><span>可用现金 / 元</span><strong id="cash">—</strong></article><article><span>持仓市值 / 元</span><strong id="market-value">—</strong></article><article><span>累计收益</span><strong id="return">—</strong></article></div>
+      <svg id="curve" viewBox="0 0 620 145" role="img" aria-label="截至模拟日期的账户净值曲线"></svg>
+      <p class="muted" id="receivable">应收红利 —</p><div class="scroll" id="holdings"><p class="empty">选择或创建账户后查看持仓。</p></div>
+    </section>
+    <section class="card" aria-labelledby="strategy-title"><div class="card-head"><h2 id="strategy-title">策略、委托与成交</h2><span class="tag" id="strategy-name">—</span></div>
+      <p id="signal" class="muted">当前没有已揭示的信号。</p>
+      <div class="tabs" role="group" aria-label="策略记录"><button type="button" data-tab="fills" aria-pressed="true">成交</button><button type="button" data-tab="orders" aria-pressed="false">委托</button><button type="button" data-tab="events" aria-pressed="false">日志</button></div>
+      <div class="scroll records" id="records"><p class="empty">记录随交易日推进显示。</p></div>
+    </section>
+    <section class="card" aria-labelledby="comparison-title"><div class="card-head"><h2 id="comparison-title">同策略回测对照</h2><span class="tag" id="comparison-state">待核查</span></div>
+      <p class="muted">比较独立执行与原回测截至同一交易日的状态。</p><div id="comparison"><p class="empty">选择账户后显示逐项核查。</p></div>
+      <p id="fee-summary" class="muted"></p><details><summary>配置详情</summary><pre id="config">尚未选择账户</pre></details>
+    </section>
+  </div><footer>历史策略回放仅覆盖已验收的固定区间；不接入实时自动交易。旧模拟账户继续通过原入口使用。</footer>
+</main><script type="module" src="/paper/assets/js/backtest-ui.js"></script></body></html>

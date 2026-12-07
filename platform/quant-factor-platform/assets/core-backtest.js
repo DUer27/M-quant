@@ -14,8 +14,10 @@ export function mountCoreBacktest({root,field,request,message,readForm,setForm,g
   const logBody=document.createElement('div');logBody.className='db-execution-log';field('log-dialog').append(logBody);
   const retryResult=field('retry-result'),retryStatus=field('retry-status');
   const exports=['export-svg','export-png','export-metrics','export-report','export-trades'];
+  const paperLink=document.createElement('a');paperLink.className='db-button';paperLink.textContent='用此配置创建日K模拟';paperLink.hidden=true;field('save-result').after(paperLink);
+  function updatePaperLink(){const supported=report&&['core_volume_price_trend_v1','kline_assisted_confirmation'].includes(report.strategy.id);paperLink.hidden=!supported;paperLink.href=supported?'/paper/backtest/?reference='+encodeURIComponent(report.runId):'/paper/backtest/';}
   function busy(){const locked=submitting||loadingResult;field('run').disabled=locked||!selected?.canRunBacktest;field('run').textContent=activeId||batchActive?'运行新回测（中断旧任务）':'运行所选策略';const batch=field('run-all');if(batch)batch.disabled=locked||batchActive||!!activeId||!getState().catalog.some(strategy=>strategy.canRunBacktest);field('cancel').disabled=locked||!activeId&&!batchActive;field('fields').disabled=locked||batchActive;field('history').disabled=locked||!!activeId||batchActive;}
-  function invalidate(){revision++;report=null;lastResultId=null;if(retryResult)retryResult.hidden=true;if(retryStatus)retryStatus.hidden=true;saving.reset();playback.clear();field('execution-summary').hidden=true;exports.forEach(id=>{field(id).disabled=true;});root.querySelectorAll('#db-primary-metrics article>strong,#db-secondary-metrics article>strong').forEach(e=>e.textContent='--');field('chart').hidden=true;root.querySelector('.db-chart-empty').hidden=false;field('detail-table').hidden=true;field('detail-empty').hidden=false;field('actual-range').textContent='待运行';field('run-status').textContent='参数已变更';logBody.replaceChildren();root.querySelector('.db-log-empty').hidden=false;}
+  function invalidate(){revision++;report=null;updatePaperLink();lastResultId=null;if(retryResult)retryResult.hidden=true;if(retryStatus)retryStatus.hidden=true;saving.reset();playback.clear();field('execution-summary').hidden=true;exports.forEach(id=>{field(id).disabled=true;});root.querySelectorAll('#db-primary-metrics article>strong,#db-secondary-metrics article>strong').forEach(e=>e.textContent='--');field('chart').hidden=true;root.querySelector('.db-chart-empty').hidden=false;field('detail-table').hidden=true;field('detail-empty').hidden=false;field('actual-range').textContent='待运行';field('run-status').textContent='参数已变更';logBody.replaceChildren();root.querySelector('.db-log-empty').hidden=false;}
   function table(headers,rows){return `<table><thead><tr>${headers.map(v=>`<th>${esc(v)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;}
   function draw({restart=false}={}){if(!report)return;field('chart').hidden=false;root.querySelector('.db-chart-empty').hidden=true;if(restart)playback.setReport(report,chartMode);else playback.setMode(chartMode);}
   function details(){
@@ -24,7 +26,7 @@ export function mountCoreBacktest({root,field,request,message,readForm,setForm,g
       table(['区间','观察日','策略收益','基准收益','相对净值超额'],report.periods[detailMode==='year'?'yearly':'monthly'].map(p=>[p.period,p.observations,pct(p.strategyReturn),pct(p.benchmarkReturn),pct(p.excessReturn)]));
   }
   function render(result){
-    report=result;saving.setReport(result);const definitions=getState().spec.metrics;
+    report=result;updatePaperLink();saving.setReport(result);const definitions=getState().spec.metrics;
     const values=['strategy_return','strategy_annual_return','excess_return','benchmark_return'];
     root.querySelectorAll('#db-primary-metrics article>strong').forEach((node,i)=>node.textContent=pct(result.metrics[values[i]]));
     root.querySelectorAll('#db-primary-metrics article>small')[1].textContent=`${result.observations}日公式外推，非长期收益预测`;
@@ -45,7 +47,7 @@ export function mountCoreBacktest({root,field,request,message,readForm,setForm,g
     try{const result=await request('runs/'+id+'/summary');if(token!==revision)return false;
       render(result);field('history').value=id;document.dispatchEvent(new Event('backtest-results-updated'));
       message(result.strategy.name+'本次执行完成；完整信号、成交、账户与费用已归档。','success');return true;
-    }catch(error){if(token===revision){report=null;saving.reset();playback.clear();field('chart').hidden=true;field('detail-table').hidden=true;exports.forEach(id=>{field(id).disabled=true;});field('execution-summary').hidden=true;field('run-status').textContent='计算完成 · 报告读取失败';if(retryResult)retryResult.hidden=false;message('计算已完成，但报告读取或展示失败：'+error.message+'。已停止自动重试，可重新读取结果，无需重跑。','error');}return false;}
+    }catch(error){if(token===revision){report=null;updatePaperLink();saving.reset();playback.clear();field('chart').hidden=true;field('detail-table').hidden=true;exports.forEach(id=>{field(id).disabled=true;});field('execution-summary').hidden=true;field('run-status').textContent='计算完成 · 报告读取失败';if(retryResult)retryResult.hidden=false;message('计算已完成，但报告读取或展示失败：'+error.message+'。已停止自动重试，可重新读取结果，无需重跑。','error');}return false;}
     finally{loadingResult=false;busy(!!activeId);}
   }
   async function poll(id,token){
@@ -57,7 +59,7 @@ export function mountCoreBacktest({root,field,request,message,readForm,setForm,g
       if(!job||token!==revision)return;
       activeId=null;
       if(job.status==='succeeded')await loadResult(id,token);
-      else{busy(false);report=null;field('execution-summary').hidden=true;message(job.status==='cancelled'?job.error||'本次回测已中断':job.errorCode?`Error [${job.errorCode}]: ${job.error}`:job.error||'本次任务没有成功结果',job.status==='cancelled'?'':'error');}
+      else{busy(false);report=null;updatePaperLink();field('execution-summary').hidden=true;message(job.status==='cancelled'?job.error||'本次回测已中断':job.errorCode?`Error [${job.errorCode}]: ${job.error}`:job.error||'本次任务没有成功结果',job.status==='cancelled'?'':'error');}
       history().then(()=>{if(token===revision)field('history').value=id;}).catch(()=>{});
       return job;
     }catch(error){if(token===revision){if(retryStatus)retryStatus.hidden=false;message(error.message,'error');}throw error;}
