@@ -22,19 +22,26 @@ export function createAllMarketData({projectRoot,platformRoot,python,now=()=>new
     let state=active?'running':['preparing','running'].includes(raw.state)?'interrupted':raw.state;
     if(state==='ready'&&(!target||raw.checked_date!==target))state='stale';
     const incremental=cfg.mode==='unified-incremental';
+    const stages=cfg.stage_sizes||[50,100,500,1000,0],stage=raw.stage_index||0,nextSize=stages[stage+1],expansionSize=stage+1<stages.length?Math.min(nextSize||raw.universe_total||0,raw.universe_total||Infinity):null;
+    const canExpand=incremental&&!active&&state==='ready'&&raw.scope_complete===true&&raw.checked_date===target&&raw.universe_review?.complete===true&&expansionSize>raw.stage_size;
+    const initialSize=incremental?(cfg.stage_sizes?.[0]||50):null,poolSize=raw.stage_size||(incremental?initialSize:null),published=read(join(base,'paper-market/daily-records.json'),null);
+    const publishedCount=published?.schema==='mquant.paper-daily-records.v1'&&published.codes&&typeof published.codes==='object'&&!Array.isArray(published.codes)?Object.keys(published.codes).filter(code=>/^\d{6}$/.test(code)).length:0;
     return {...raw,state,running:active,enabled:cfg.enabled,mode:cfg.mode,schedule_time:cfg.schedule_time,expected_date:target||raw.expected_date,
+      expansion:{initial_size:initialSize,pool_size:poolSize,added_size:initialSize&&poolSize?Math.max(0,poolSize-initialSize):null,published_size:publishedCount,published_target:published?.target||null,published_at:published?.updated_at||null},
+      can_expand:canExpand,expansion_size:expansionSize,
       stage_size:raw.stage_size||(incremental?cfg.stage_sizes?.[0]||50:null),successful_days_per_stage:cfg.successful_days_per_stage||3,retry_interval_minutes:cfg.retry_interval_minutes,
       scheduler:read(schedulerPath),scope_note:incremental?'沿用腾讯/新浪接口，收盘后增量更新合并日K；分阶段扩量，未知停牌不填造K线。原始基包与旧账户保留。':'沪深北上市A股；自动刷新新上市名单，保留退市历史。原价按来源隔离保存，停牌或来源缺失单独显示，已有回测报告需另行运行。'};
   }
   function start(source='manual'){
     if(running())return {accepted:false,message:'全A更新已在运行',status:status()};
+    if(source==='expand'&&!status().can_expand)throw Error('请先完成最近交易日的当前阶段和完整名单核验，再扩量');
     mkdirSync(directory,{recursive:true});atomic(join(directory,'control.json'),{pause:false,requested_at:now().toISOString()});
     const stamp=now().toISOString(),ownedRun=randomUUID();
     const priorStatus=JSON.stringify(read(statusPath)),priorSchedule=JSON.stringify(read(schedulerPath));
     if(config().mode!=='unified-incremental')atomic(statusPath,{schema:'all-market-daily.v1',state:'preparing',run_id:ownedRun,started_at:stamp,coverage:{},message:'全A更新进程启动中，正在核验交易所名单'});
     const fd=openSync(join(directory,'worker.log'),'a');
     const worker=config().mode==='unified-incremental'?'unified_daily_update.py':'all_market_daily.py';
-    try{child=spawnProcess(python,[join(projectRoot,'tools',worker),'--root',projectRoot,...(source==='automatic'&&worker==='unified_daily_update.py'?['--automatic']:[])],{cwd:projectRoot,detached:true,windowsHide:true,stdio:['ignore',fd,fd],env:{...process.env,PYTHONIOENCODING:'utf-8',PYTHONDONTWRITEBYTECODE:'1'}});}
+    try{child=spawnProcess(python,[join(projectRoot,'tools',worker),'--root',projectRoot,...(source==='automatic'&&worker==='unified_daily_update.py'?['--automatic']:[]),...(source==='expand'?['--expand-stage']:[])],{cwd:projectRoot,detached:true,windowsHide:true,stdio:['ignore',fd,fd],env:{...process.env,PYTHONIOENCODING:'utf-8',PYTHONDONTWRITEBYTECODE:'1'}});}
     catch(error){atomic(statusPath,{state:'failed',message:'全A更新启动失败：'+error.message,finished_at:now().toISOString()});throw error;}
     finally{closeSync(fd);}
     const launched=child;

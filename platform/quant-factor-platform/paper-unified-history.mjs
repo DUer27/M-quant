@@ -3,6 +3,7 @@ import {join} from 'node:path';
 import {classifyAfterHours,summarizeAfterHours,aggregateAfterHours,AFTER_HOURS_POLICY_VERSION} from './after-hours-policy.mjs';
 import {readDailyUpdate} from './paper-daily-update.mjs';
 import {expectedDailyDate} from './market-data.mjs';
+import {createHash} from 'node:crypto';
 
 export const UNIFIED_PROVIDER='mquant.unified.daily.raw';
 const day=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;
@@ -50,15 +51,23 @@ export function createUnifiedHistory({projectRoot,runtimeRoot,now=()=>new Date()
   function get(code) {
     const library=JSON.parse(readFileSync(join(projectRoot,'platform/quant-factor-platform/config/stock-library.json'),'utf8').replace(/^\uFEFF/,''));
     if(code!=null&&(typeof code!=='string'||!/^\d{6}$/.test(code)))throw Error('股票代码须为6位数字');
-    const stocks=code==null?library.stocks.filter(s=>s.daily||s.quote).slice(0,100):library.stocks.filter(s=>s.code===code);
+    let publication=null,index=null;
+    try{publication=JSON.parse(readFileSync(join(runtimeRoot,'paper-market/daily-records.json'),'utf8'));}catch(error){if(error.code!=='ENOENT')throw error;}
+    if(publication){
+      if(publication.schema!=='mquant.paper-daily-records.v1'||!publication.codes||typeof publication.codes!=='object'||Array.isArray(publication.codes)||!Array.isArray(publication.last_codes)||publication.last_codes.length>8000)throw Error('模拟盘日K记录索引无效');
+      index=JSON.parse(readFileSync(join(runtimeRoot,'daily-updates/index.json'),'utf8'));
+    }
+    const publishedCodes=new Set((publication?.last_codes||[]).filter(c=>/^\d{6}$/.test(c)&&publication.codes[c])),ordered=publication?[...library.stocks.filter(s=>publishedCodes.has(s.code)),...library.stocks.filter(s=>!publishedCodes.has(s.code)&&(s.daily||s.quote))]:library.stocks.filter(s=>s.daily||s.quote);
+    const stocks=code==null?ordered.slice(0,100):library.stocks.filter(s=>s.code===code);
     if(!stocks.length)throw Error('该股票不在当前A股主表中');
     const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(now()),symbols=[],unavailable=[],warnings=[];
     let closedThrough=null;try{const calendar=JSON.parse(readFileSync(join(runtimeRoot,'calendar.json'),'utf8'));closedThrough=expectedDailyDate(calendar.dates||[],now(),'16:30');}catch{}
     for(const stock of stocks){
       try{
         const path=join(runtimeRoot,'unified-history',stock.code+'.json');
-        let base=null;try{if(statSync(path).size>12*1024*1024)throw Error('合并历史文件过大');base=JSON.parse(readFileSync(path,'utf8'));}catch(error){if(error.code!=='ENOENT')throw error;}
+        let base=null,baseHash=null;try{if(statSync(path).size>12*1024*1024)throw Error('合并历史文件过大');const bytes=readFileSync(path);baseHash=createHash('sha256').update(bytes).digest('hex');base=JSON.parse(bytes);}catch(error){if(error.code!=='ENOENT')throw error;}
         const saved=readDailyUpdate(runtimeRoot,stock.code,base),daily=validateUnifiedHistory(saved,stock.code,today,{closedThrough});
+        const receipt=publication?.codes[stock.code];if(receipt&&(receipt.fingerprint?.base!==baseHash||receipt.fingerprint?.overlay!==(index?.codes?.[stock.code]?.sha256||null)))throw Error('模拟盘日K记录与已保存数据指纹不一致，等待重新核验');
         const months=aggregateUnifiedMonths(daily),first=daily[0],last=daily.at(-1),prior=daily.at(-2);
         const sources=[...new Set(saved.rows.map(r=>r.source))].sort();
         const firstGap=(Date.parse(first.d)-Date.parse(saved.target_start))/86400000;
@@ -70,12 +79,14 @@ export function createUnifiedHistory({projectRoot,runtimeRoot,now=()=>new Date()
             monthlyBars:months.length,missingAmount:daily.filter(r=>r.amount==null).length,missingTurnover:daily.filter(r=>r.turnoverRate==null).length,
             strategyEligible:false,closureVerified:false}});
         if(saved.daily_update)symbols.at(-1).provenance.dailyUpdate=saved.daily_update;
+        if(receipt)symbols.at(-1).provenance.dailyCollection={runId:receipt.run_id,checkedThrough:receipt.checked_through,checkedAt:receipt.checked_at,reused:receipt.reused,evidence:receipt.evidence};
         if(saved.conflicts?.length)warnings.push(stock.code+' 有'+saved.conflicts.length+'项来源差异，采用优先日K并隔离冲突的补充值；详见合并核查报告。');
       }catch(error){unavailable.push({code:stock.code,reason:error.code==='ENOENT'?'尚未构建该股合并历史':error.message});}
     }
     if(!symbols.length)throw Object.assign(Error(unavailable.map(s=>s.code+' '+s.reason).join('；')),{code:'SOURCE_NOT_READY',source:'a-share-unified',status:409});
     return {meta:{schema:'mquant.paper-market.v1',mode:'a-share-unified',source:'全A合并历史 · 日K/月K/盘后量',builtAt:now().toISOString(),poolVersion:library.version,
       requested:library.stocks.length,available:symbols.length,unavailable,executionAllowed:false,
+      ...(publication?{publication:{runId:publication.last_run,at:publication.updated_at,target:publication.target,stocks:publishedCodes.size,totalStocks:Object.keys(publication.codes).length},acquisitionRequested:publishedCodes.size}:{}),
       coverage:{daily:symbols.length,total:library.stocks.length},warnings:[
         '新浪独立日线、原始历史与2026日K按股票代码和交易日期核对，统一为不复权；每个日期只保留一根K线。',
         '成交量显示为手（100股），成交额为元；腾讯整手精度与新浪整数股差异只用于核对，原日K量不改写。',

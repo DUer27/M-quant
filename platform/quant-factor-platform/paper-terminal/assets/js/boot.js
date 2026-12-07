@@ -100,11 +100,11 @@ function start(raw, label) {
 const bridge = { source: 'sina', busy: false, generation: 0 };
 const isFullMarketSource = source => ['a-share-daily','a-share-2026','a-share-unified'].includes(source);
 function retainUnifiedSymbols(feed){
-  if(feed.meta?.mode!=='a-share-unified'||CFG?.meta?.mode!=='a-share-unified'||feed.meta.poolVersion!==CFG.meta.poolVersion)return feed;
+  if(feed.meta?.mode!=='a-share-unified'||CFG?.meta?.mode!=='a-share-unified'||feed.meta.poolVersion!==CFG.meta.poolVersion||feed.meta.publication?.runId!==CFG.meta.publication?.runId)return feed;
   const stocks=new Map(CFG.symbols.map(s=>[s.code,s]));
   for(const symbol of feed.symbols)stocks.set(symbol.code,symbol);
   // Keep a small working list for portfolio selection, while loading charts on demand.
-  while(stocks.size>100){const removable=[...stocks.keys()].find(code=>code!==feed.defaultSymbol&&!(typeof replayUI!=='undefined'&&replayUI.portfolioSelection.includes(code)));if(!removable)break;stocks.delete(removable);}
+  while(stocks.size>100){const removable=[...stocks.keys()].find(code=>code!==feed.defaultSymbol&&code!==state.code&&!(typeof replayUI!=='undefined'&&replayUI.portfolioSelection.includes(code)));if(!removable)break;stocks.delete(removable);}
   const symbols=[...stocks.values()];
   return {...feed,meta:{...feed.meta,available:symbols.length},symbols,watchlist:symbols.map(s=>s.code)};
 }
@@ -139,7 +139,7 @@ function renderDataStatus() {
     m.mode==='a-share-daily'?' · 五年日线'+(p.historyBars||s.bars.length)+'根 · '+(p.historyStart||'未知')+'—'+(p.dailyAsOf||p.sourceDate||'未知')+(p.historyComplete?'':' · 本地缓存未覆盖完整五年'):
     m.mode==='a-share-2026'?' · 2026月K'+(p.monthlyBars||0)+'根 · 完整月'+(p.completedMonthlyBars||0)+'根 · '+(p.historyStart||'未知')+'—'+(p.dailyAsOf||p.sourceDate||'未知')+(p.partialCurrentMonth?' · 当月未收盘':''):'';
   const coverageText=m.mode==='a-share-2026'?' · 股票库'+m.coverage.total+'只 · 已载入'+m.available+'只 · 月K'+(p.monthlyBars||0)+'根':m.coverage&&m.coverage.quotes!=null?' · 可看报价'+m.coverage.quotes+'只 / 分时'+m.coverage.minutes+'只 / 日线'+m.coverage.daily+'只':'';
-  const loadedText=m.mode==='a-share-unified'?' · 股票库'+m.requested+'只 · 本页已载入'+m.available+'只':' · '+(m.available||market.size)+'/'+(m.requested||market.size)+'只';
+  const loadedText=m.mode==='a-share-unified'?' · '+(m.publication?'已同步模拟盘'+m.publication.stocks+'只 · ':'')+'股票库'+m.requested+'只 · 本页已载入'+m.available+'只':' · '+(m.available||market.size)+'/'+(m.requested||market.size)+'只';
   const afterHoursText=p.afterHoursCoverage?' · 2026盘后 '+afterHoursCoverageText(p.afterHoursCoverage):'';
   el.textContent = (m.source || '导入观察数据') + loadedText + coverageText + historyText + afterHoursText + ' · ' + ageText + ' · ' + (p.adjust === 'qfq' ? '前复权' : p.adjust === 'none' ? '不复权' : p.adjust === 'by_series' ? '分时不复权 / 长周期前复权' : '口径待核实');
   const summary = document.getElementById('feedDetails');
@@ -162,7 +162,11 @@ async function refreshSaved() {
   const generation = bridge.generation, source = bridge.source;
   bridge.busy = true; document.getElementById('refreshMarket').disabled = true;
   try {
-    const query=new URLSearchParams({source,...(isFullMarketSource(source)?{code:bridge.marketCode||'000001'}:{})});
+    let publicationChanged=false;
+    if(source==='a-share-unified'){
+      try{const response=await fetch('/market-data-api/source-refresh?source=a-share-unified',{cache:'no-store'});paperAuthResponse(response);if(response.ok){const saved=await response.json();publicationChanged=!!saved.paper_publication&&saved.paper_publication.run_id!==CFG?.meta?.publication?.runId;}}catch(error){if(error.code==='AUTH_REQUIRED')throw error;}
+    }
+    const query=new URLSearchParams({source,...(isFullMarketSource(source)&&!publicationChanged?{code:bridge.marketCode||'000001'}:{})});
     const result = await loadFeedFromUrl('/paper/api/market?' + query.toString());
     if (generation !== bridge.generation) return;
     if (!result.ok) { reportFeedError(result.errors.join('；')); if (!bootState.started) setLoaderError(result.errors); return; }
@@ -212,7 +216,7 @@ async function loadDailyUniversePage(){
     document.getElementById('fullDailyNext').disabled=fullDailyOffset+data.records.length>=fullDailyTotal;
     const cached=data.records.filter(stock=>stock.hasLocalHistory).length;
     const annualCached=data.records.filter(stock=>(stock.year2026?.months||0)>0).length;
-    status.textContent=fullDailyTotal?'股票库共'+fullDailyTotal+'只；本页'+cached+'/'+data.records.length+'只有历史缓存，'+annualCached+'只有2026月K索引，可按代码或名称搜索并载入单股。':'没有匹配股票';
+    status.textContent=fullDailyTotal?'股票库共'+fullDailyTotal+'只；'+(bridge.source==='a-share-unified'&&data.publication?'本轮已同步模拟盘'+data.publication.stocks+'只；':'')+'本页'+cached+'/'+data.records.length+'只有历史缓存，'+annualCached+'只有2026月K索引，可按代码或名称搜索并载入单股。':'没有匹配股票';
   }catch(error){if(request===fullDailyRequest)status.textContent=error.message;}
 }
 async function loadFullDailyCode(code){

@@ -1,15 +1,33 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {validateUnifiedHistory,aggregateUnifiedMonths,UNIFIED_PROVIDER} from '../paper-unified-history.mjs';
+import {validateUnifiedHistory,aggregateUnifiedMonths,UNIFIED_PROVIDER,createUnifiedHistory} from '../paper-unified-history.mjs';
 import {validateReplaySymbol} from '../paper-replay.mjs';
 import {terminal} from './paper-terminal-harness.mjs';
 import {createPaperReplay} from '../paper-replay.mjs';
-import {mkdtempSync,rmSync} from 'node:fs';
+import {mkdtempSync,rmSync,mkdirSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 
 const row=(d,extra={})=>({d,o:10,h:11,l:9,c:10,volume_shares:28639,amount:286390,turnoverRate:1.2,source:'test',...extra});
 const saved=()=>({schema:'mquant.unified-history.v1',provider:UNIFIED_PROVIDER,code:'000001',adjust:'none',volume_unit:'shares',amount_unit:'yuan',target_start:'2026-01-01',as_of:'2026-12-04',count:2,rows:[row('2026-01-05'),row('2026-01-06')]});
+
+test('published securities outside the observation pool load after restart, and a changed fingerprint stays blocked',()=>{
+  const root=mkdtempSync(join(tmpdir(),'published-history-')),runtime=join(root,'outputs/live-market-data');
+  const write=(relative,data)=>{const file=join(root,relative);mkdirSync(join(file,'..'),{recursive:true});const text=JSON.stringify(data);writeFileSync(file,text);return createHash('sha256').update(text).digest('hex');};
+  try{
+    write('platform/quant-factor-platform/config/stock-library.json',{version:1,stocks:[{code:'000001',name:'未勾选样本',daily:false,quote:false}]});
+    const base=write('outputs/live-market-data/unified-history/000001.json',saved());
+    write('outputs/live-market-data/daily-updates/index.json',{schema:'mquant.daily-update-index.v1',codes:{}});
+    const publication={schema:'mquant.paper-daily-records.v1',last_run:'published-run',target:'2026-12-04',last_codes:['000001'],codes:{'000001':{run_id:'published-run',checked_through:'2026-12-04',fingerprint:{base,overlay:null}}}};
+    write('outputs/live-market-data/paper-market/daily-records.json',publication);
+    const reader=createUnifiedHistory({projectRoot:root,runtimeRoot:runtime,now:()=>new Date('2026-12-05T12:00:00+08:00')});
+    assert.equal(reader.get().symbols[0].code,'000001');assert.equal(reader.get().meta.publication.stocks,1);
+    assert.equal(reader.get('000001').symbols[0].provenance.dailyCollection.runId,'published-run');
+    publication.codes['000001'].fingerprint.base='0'.repeat(64);write('outputs/live-market-data/paper-market/daily-records.json',publication);
+    assert.throws(()=>reader.get('000001'),/指纹不一致/);
+  }finally{rmSync(root,{recursive:true,force:true});}
+});
 
 test('unified history converts shares once and refuses duplicate dates or wrong unit declarations',()=>{
   const data=saved();assert.equal(validateUnifiedHistory(data,'000001','2026-12-05')[0].v,286.39);

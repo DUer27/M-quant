@@ -112,7 +112,7 @@ const paperMarket = createPaperMarket({projectRoot, parseCsv:parseDelimitedCsv})
 const independentDaily=createIndependentDaily({projectRoot,python:pythonExecutable});
 const paperIntraday=createPaperIntraday({projectRoot,python:pythonExecutable});
 const sourceRefresh = createSourceRefresh({library:()=>JSON.parse(readFileSync(join(root,'config/stock-library.json'),'utf8').replace(/^\uFEFF/,'')),
-  sourceCatalog,tdx:tdxCollection,tdxHistory,intraday:intradayTrial,daily:marketData,independentDaily,market:paperMarket,bundledHistory,bundledAshare2026});
+  sourceCatalog,tdx:tdxCollection,tdxHistory,intraday:intradayTrial,daily:marketData,independentDaily,market:paperMarket,allMarketData,bundledHistory,bundledAshare2026});
 const paperReplay = createPaperReplay({projectRoot,market:paperMarket});
 const paperDesk = createPaperDesk({projectRoot});
 const marketCenter = (()=>{try{return createMarketCenter({projectRoot,library:()=>JSON.parse(readFileSync(join(root,'config/stock-library.json'),'utf8').replace(/^\uFEFF/,'')),fetchQuotes:codes=>quoteWorker({projectRoot,python:pythonExecutable,codes})});}catch(error){console.error('Market center unavailable:',error.message);const fail=()=>{throw Error('统一行情中心不可用，原账户与文件保留：'+error.message);};return Object.fromEntries(['status','master','security','upsertMaster','syncLibrary','latest','history','ingest','cachedBatch','start','pause','once','cycle','subscribe'].map(k=>[k,fail]));}})();
@@ -9006,7 +9006,7 @@ async function handleApi(req, res, pathname) {
       if (req.method === 'POST') {
         if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) { sendError(res, '只允许从本平台操作全A更新', 403); return true; }
         const body = await readJsonBody(req);
-        const result = body.action === 'refresh' ? allMarketData.start() : body.action === 'pause' ? allMarketData.pause() : typeof body.enabled === 'boolean' ? allMarketData.setEnabled(body.enabled) : null;
+        const result = body.action === 'refresh' ? allMarketData.start() : body.action === 'expand' ? allMarketData.start('expand') : body.action === 'pause' ? allMarketData.pause() : typeof body.enabled === 'boolean' ? allMarketData.setEnabled(body.enabled) : null;
         if (!result) { sendError(res, '请选择更新、暂停或修改自动更新开关', 400); return true; }
         sendJson(res, result, result.accepted ? 202 : 200); return true;
       }
