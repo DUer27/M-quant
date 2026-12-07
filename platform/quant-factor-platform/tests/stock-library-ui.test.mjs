@@ -8,6 +8,8 @@ async function fixture(run){
   const panel={querySelector(selector){const name=selector.match(/"([^"]+)"/)[1];if(!fields.has(name))fields.set(name,element());return fields.get(name);}};
   const stocks=[{code:'000001',name:'平安银行',daily:true,quote:true,minute:true,audit:false,priority:1,source_categories:['original','tdx']},
     {code:'600519',name:'贵州茅台',daily:false,quote:false,minute:false,audit:false,priority:1,source_categories:['original']}];
+  let pendingResponse=null;
+  const pauseNextResponse=(action=null)=>{let release;const promise=new Promise(resolve=>{release=resolve;});pendingResponse={action,promise};return release;};
   let version=1,preparation={state:'checked',enabled:true,quiet_time:true,coverage:{total:1,checked:1,failed:0,queued:0},message:'fixture'};
   stocks[0].availability={daily_cache:true,daily_history:{current:true,rows:700,as_of:'2026-11-23',fresh:false}};
   globalThis.document={querySelector:()=>panel,createElement:element};globalThis.setInterval=()=>0;
@@ -18,11 +20,43 @@ async function fixture(run){
     if(body?.action==='review-daily-gaps')result={accepted:true};
     if(body?.action==='history-automatic'){preparation={...preparation,enabled:body.enabled};result=preparation;}
     if(body?.action==='preview')result={stocks:body.stocks,changes:[{code:'600519',name:'贵州茅台',fields:['quote'],before:stocks[1],after:body.stocks[1]}],next_version:version+1,counts:{daily:1,quote:2,minute:1}};
-    if(body?.action==='save'){version++;stocks.splice(0,stocks.length,...body.stocks);result={changed:true};}
-    return{ok:true,json:async()=>result};
+    if(body?.action==='save'){version++;stocks.splice(0,stocks.length,...body.stocks);result={changed:true,library:{version}};}
+    const snapshot=JSON.parse(JSON.stringify(result));
+    if(pendingResponse&&pendingResponse.action===(body?.action??null)){const pending=pendingResponse;pendingResponse=null;await pending.promise;}
+    return{ok:true,json:async()=>snapshot};
   };
-  try{const controller=mountStockLibrary();await new Promise(resolve=>setImmediate(resolve));await run({fields,calls,controller,preparation,stocks});}finally{Object.assign(globalThis,old);}
+  try{const controller=mountStockLibrary();await new Promise(resolve=>setImmediate(resolve));await run({fields,calls,controller,preparation,stocks,pauseNextResponse});}finally{Object.assign(globalThis,old);}
 }
+
+for(const force of [false,true])test(`edits made during an in-flight ${force?'explicit':'background'} reload are retained`,async()=>fixture(async({fields,controller,pauseNextResponse})=>{
+  const release=pauseNextResponse(),refresh=controller.refresh(force);
+  const box=fields.get('rows').children[1].children[3].children[0];box.checked=true;box.handlers.change();
+  release();await refresh;
+  assert.equal(fields.get('rows').children[1].children[3].children[0].checked,true);
+  assert.match(fields.get('summary').textContent,/草稿未保存/);assert.match(fields.get('message').textContent,/未保存/);
+  assert.equal(fields.get('apply').disabled,true);assert.equal(fields.get('prepare').disabled,true);
+}));
+
+test('a preview response cannot authorize saving edits made after the preview started',async()=>fixture(async({fields,pauseNextResponse})=>{
+  const box=fields.get('rows').children[1].children[3].children[0];box.checked=true;box.handlers.change();
+  const release=pauseNextResponse('preview');fields.get('preview').handlers.click();
+  const name=fields.get('rows').children[1].children[1].children[0];name.value='新草稿';name.handlers.change();
+  release();await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(fields.get('apply').disabled,true);assert.match(fields.get('message').textContent,/重新预览/);
+}));
+
+test('editing while a save is pending keeps the later draft against the saved version',async()=>fixture(async({fields,calls,pauseNextResponse})=>{
+  const box=fields.get('rows').children[1].children[3].children[0];box.checked=true;box.handlers.change();
+  fields.get('preview').handlers.click();await new Promise(resolve=>setImmediate(resolve));
+  const release=pauseNextResponse('save'),saving=fields.get('apply').handlers.click();
+  const name=fields.get('rows').children[1].children[1].children[0];name.value='保存期间的新草稿';name.handlers.change();
+  release();await saving;
+  assert.equal(fields.get('rows').children[1].children[1].children[0].value,'保存期间的新草稿');
+  assert.match(fields.get('summary').textContent,/v2.*草稿未保存/);assert.equal(fields.get('apply').disabled,true);
+  assert.match(fields.get('message').textContent,/新编辑仍是未保存草稿/);
+  fields.get('preview').handlers.click();await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(calls.filter(call=>call.body?.action==='preview').at(-1).body.expected_version,2);
+}));
 
 test('large library renders only 50 rows, searches all records and retains edits across pages',async()=>fixture(async({fields,controller,stocks})=>{
   for(let i=2;i<6000;i++)stocks.push({code:String(i+10).padStart(6,'0'),name:'分页样本'+i,daily:false,quote:false,minute:false,audit:false,priority:1});
@@ -41,7 +75,8 @@ test('STAR and Beijing imports are searchable with collection controls disabled'
   fields.get('filter').value='bj';fields.get('filter').handlers.change();assert.equal(fields.get('rows').children.length,1);
   const row=fields.get('rows').children[0];assert.equal(row.children[0].textContent,'920001');
   for(let i=2;i<=5;i++)assert.equal(row.children[i].children[0].disabled,true);
-  assert.match(row.children[7].textContent,/北交所已收录，采集通道待适配/);
+  assert.match(row.children[7].textContent,/本表旧通道未适配/);
+  assert.match(row.children[7].title,/全市场日K另行核验/);
 }));
 test('management UI loads counts, dependency switches and previews before saving',async()=>fixture(async({fields,calls})=>{
   assert.match(fields.get('summary').textContent,/管理库2只/);
@@ -68,7 +103,8 @@ test('hidden stock manager does not fetch until selected',async()=>{
 test('library filters original and TDX memberships without replacing the master list',async()=>fixture(async({fields})=>{
   fields.get('filter').value='tdx';fields.get('filter').handlers.change();
   assert.equal(fields.get('rows').children.length,1);assert.equal(fields.get('rows').children[0].children[0].textContent,'000001');
-  assert.match(fields.get('rows').children[0].children[7].textContent,/通达信试验名单（结果见数据来源页）/);
+  assert.match(fields.get('rows').children[0].children[7].title,/名单分类：original、tdx/);
+  assert.doesNotMatch(fields.get('rows').children[0].children[7].textContent,/通达信试验名单/);
   fields.get('filter').value='original';fields.get('filter').handlers.change();assert.equal(fields.get('rows').children.length,2);
   assert.match(fields.get('summary').textContent,/管理库2只/);
 }));

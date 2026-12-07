@@ -30,6 +30,30 @@ test('the investor research entry opens the existing research center and tolerat
   }
 });
 
+test('page navigation preserves collection subroutes while switching mathematical and other views safely', () => {
+  const source = readFileSync(new URL('../assets/app.js', import.meta.url), 'utf8');
+  const start = source.indexOf('  const linkedHash = resolvedView');
+  const end = source.indexOf("  window.dispatchEvent(new CustomEvent('platform:viewchange'", start);
+  assert.ok(start >= 0 && end > start);
+  const updates = [];
+  const window = {
+    location: { hash: '#data-collection/config/stocks', pathname: '/', search: '' },
+    history: { replaceState: (_state, _title, url) => updates.push(url) },
+  };
+  const navigate = resolvedView => runInNewContext(source.slice(start, end), {
+    window, resolvedView, parseDeepLinkHash: routeModule.parseDeepLinkHash,
+  });
+  navigate('data-collection');
+  assert.deepEqual(updates, []);
+  navigate('backtest-center');
+  assert.deepEqual(updates, ['#investor-research']);
+  window.location.hash = '#investor-research';
+  navigate('backtest-center');
+  assert.equal(updates.length, 1);
+  navigate('dashboard');
+  assert.deepEqual(updates, ['#investor-research', '/']);
+});
+
 test('unrecognized, malformed and partial hashes never become known routes', () => {
   for (const hash of ['', '#', null, undefined, {}, '#factor-activity-other', '#factor-activity/x', '#factor-activity?x=1', '#factor-activity!', '# factor-activity', 'factor-activity', '##factor-activity', '#factor-activity%zz', '#factor-activity%2560', '#other`。']) {
     assert.equal(parse(hash), null, `unexpected route for ${String(hash)}`);

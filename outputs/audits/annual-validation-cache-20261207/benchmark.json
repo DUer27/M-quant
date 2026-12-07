@@ -1,0 +1,44 @@
+{
+  "schema": "annual-validation-cache-benchmark.v1",
+  "createdAt": "2026-12-07T10:10:13.377Z",
+  "scope": "local_database_open_and_audit_only",
+  "snapshotId": "5965519cec9743fd1c922fc96671ad830fb3f881d9b56d1e9c9b9b7823390f09",
+  "databaseBytes": 5159571456,
+  "period": {
+    "start": "2023-01-01",
+    "end": "2025-12-31",
+    "endPolicy": "explicit"
+  },
+  "cold": {
+    "openMs": 4783,
+    "auditMs": 242308,
+    "totalMs": 247091,
+    "validation": {
+      "mode": "full",
+      "integrity": "full",
+      "cacheStored": true
+    },
+    "days": 727,
+    "barRows": 3880107,
+    "factorRows": 3693557,
+    "universeSha256": "e2632a13489425ab37d0491a47483130daa9a0947cb9794b5c8ea1f2e874d1da",
+    "auditSha256": "9f6cb5127f0f9589056641ea0e7807fabc8c98183d6da76b9db832c8be1b2807"
+  },
+  "warm": {
+    "openMs": 278,
+    "auditMs": 518,
+    "totalMs": 796,
+    "validation": {
+      "mode": "cached",
+      "integrity": "cached",
+      "verifiedAt": "2026-12-07T10:10:12.180Z"
+    },
+    "days": 727,
+    "barRows": 3880107,
+    "factorRows": 3693557,
+    "universeSha256": "e2632a13489425ab37d0491a47483130daa9a0947cb9794b5c8ea1f2e874d1da",
+    "auditSha256": "9f6cb5127f0f9589056641ea0e7807fabc8c98183d6da76b9db832c8be1b2807"
+  },
+  "sourceUnchanged": true,
+  "equivalent": true
+}

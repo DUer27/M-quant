@@ -27,7 +27,7 @@ export async function executeLiveComparisonStrategy(plan,runId,onProgress=()=>{}
   if(strategyId===FIRST_STRATEGY_SPEC.id&&input.start>='2023-01-01'&&input.end<='2025-12-31'){
     let dataset;
     try{
-      dataset=openLongDataset(projectRoot);
+      dataset=openLongDataset(projectRoot,{validationCache:false});
       const config=structuredClone(LONG_DEFAULT_CONFIG);config.period={start:input.start,end:input.end,endPolicy:'explicit'};config.account.initialCash=input.initialCash;
       if(input.fractionalSharePolicy)config.corporateActions.fractionalSharePolicy=input.fractionalSharePolicy;
       report=await runLongBacktest(dataset.store,config,{runId,snapshotId:dataset.manifest.snapshotId},onProgress);

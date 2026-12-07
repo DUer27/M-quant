@@ -36,7 +36,8 @@ function fixture(count=1){
 test('年度默认全A连续2023—2025，不继承两周窗口，明确126日预热',()=>{
   const c=prepareLongConfig().config;assert.equal(c.universe.id,'all_a');assert.equal(c.period.start,'2023-01-01');assert.equal(c.period.end,'2025-12-31');assert.equal(c.universe.minListedTradingDays,126);
   assert.equal(prepareLongConfig({period:{start:'2023-02-01',end:'2024-05-17'}}).config.period.end,'2024-05-17');
-  for(const input of [{period:{start:'2022-12-31'}},{period:{end:'2026-12-31'}},{universe:{minListedTradingDays:60}},{strategy:{id:'kline_assisted_confirmation'}}])assert.throws(()=>prepareLongConfig(input));
+  for(const input of [{period:{start:'2022-12-31'}},{period:{end:'2026-12-31'}},{universe:{minListedTradingDays:60}},{strategy:{id:'unregistered_strategy'}}])assert.throws(()=>prepareLongConfig(input));
+  assert.equal(prepareLongConfig({strategy:{id:'kline_assisted_confirmation'}}).config.strategy.id,'kline_assisted_confirmation');
 });
 
 test('原项目日期框可指定三年内任意日区间，跨年和单日均按实际交易日执行',async()=>{
@@ -52,6 +53,26 @@ test('原项目日期框可指定三年内任意日区间，跨年和单日均�
     assert.deepEqual(report.config.period,{...period,endPolicy:'explicit'});
     assert.equal(report.yearly.reduce((n,row)=>n+row.observations,0),expected.length);assert.equal(report.checks.dailyPnlBalance,true);
   }
+});
+
+test('年度K线按自己的公式重算，核心因子缺失不拦截；保留沪深300历史截面与原账户检查',async()=>{
+  const store=fixture(300),original=store.loadDay,codes=Object.keys(store.stocks),indices=new Map(store.calendar.map((day,index)=>[day,index]));
+  store.meta.universe.id='csi300';store.meta.formula={};delete store.meta.evidence.factorWarmup;
+  const barFor=(code,date)=>{const i=indices.get(date),close=10+i*.01,open=close-.02,preclose=close-.01;return {code,date,open,high:close+.01,low:open-.01,close,preclose,volume:1e9,amount:close*1e9,adjustflag:'3',tradestatus:'1',isST:'0',listedSessions:1000,limitUp:preclose*1.1,limitDown:preclose*.9,ruleEvidence:'synthetic-test-only',ruleAvailableAt:date+'T09:00:00+08:00'};};
+  store.loadDay=date=>({...original(date),bars:Object.fromEntries(codes.map(code=>[code,barFor(code,date)])),factors:[]});
+  store.bars=Object.fromEntries(codes.map(code=>[code,new Proxy({}, {get:(_target,date)=>barFor(code,date)})]));
+  store.loadHistoryWindow=(code,date,count)=>store.calendar.filter(day=>day<=date).slice(-count).reverse().map(day=>barFor(code,day));
+  const config={strategy:{id:'kline_assisted_confirmation'},universe:{id:'csi300',minListedTradingDays:60},period:{start:'2023-12-25',end:'2024-01-05'}};
+  const report=await runLongBacktest(store,config,{runId:'synthetic-annual-kline',snapshotId:'synthetic-test-only'});
+  assert.equal(report.strategy.id,'kline_assisted_confirmation');assert.equal(report.config.universe.id,'csi300');assert.ok(report.fills.length>0);
+  assert.equal(report.yearly.length,2);assert.equal(report.provenance.strategyAdapter.id,'kline_assisted_confirmation');
+  assert.equal(report.checks.cashLedger,true);assert.equal(report.checks.dailyPnlBalance,true);assert.equal(report.dataAudit.factorRows,0);
+  const originalHistory=store.loadHistoryWindow;store.loadHistoryWindow=(code,date,count)=>originalHistory(code,date,count).slice(1);
+  await assert.rejects(runLongBacktest(store,config,{runId:'synthetic-missing-history',snapshotId:'synthetic-test-only'}),error=>error.code==='KLINE_HISTORY_REQUIRED');
+});
+
+test('全A行情不冒充K线策略所需的沪深300逐日历史成分',async()=>{
+  await assert.rejects(runLongBacktest(fixture(),{strategy:{id:'kline_assisted_confirmation'},universe:{id:'csi300',minListedTradingDays:60}},{snapshotId:'synthetic-only'}),error=>error.code==='HISTORICAL_UNIVERSE_REQUIRED');
 });
 test('印花税按2023-08-28生效日变化，过户费与佣金假设独立',()=>{
   assert.equal(feesOnDate('2023-08-25').stampDutySellRate,.001);assert.equal(feesOnDate('2023-08-28').stampDutySellRate,.0005);

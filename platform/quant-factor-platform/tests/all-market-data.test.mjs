@@ -38,3 +38,29 @@ test('failure before Python scheduling reports failure and still backs off',()=>
   const f=fixture();f.config({mode:'unified-incremental'});f.controller.tick();f.children[0].emit('close',1);f.controller.tick();
   assert.equal(f.spawns(),1);assert.equal(f.controller.status().state,'failed');assert.equal(f.controller.status().scheduler.attempts,1);
 });
+
+
+test('manual daily expansion dispatches only the next verified stage and cannot overlap',()=>{
+  const f=fixture();f.config({mode:'unified-incremental',stage_sizes:[50,100,500,0]});
+  assert.equal(f.controller.status().can_expand,false);assert.throws(()=>f.controller.start('expand'),/核验/);assert.equal(f.spawns(),0);
+  f.state({state:'ready',checked_date:'2026-11-30',scope_complete:true,stage_index:0,stage_size:50,universe_total:5582,universe_review:{complete:true}});
+  assert.equal(f.controller.status().can_expand,true);assert.equal(f.controller.status().expansion_size,100);
+  assert.equal(f.controller.start('expand').accepted,true);assert.ok(f.calls[0][1].includes('--expand-stage'));assert.ok(!f.calls[0][1].includes('--automatic'));
+  assert.equal(f.controller.status().can_expand,false);assert.equal(f.controller.start('expand').accepted,false);assert.equal(f.spawns(),1);
+});
+
+test('partial, outdated, unverified or full-universe results never authorize manual expansion',()=>{
+  const f=fixture();f.config({mode:'unified-incremental',stage_sizes:[50,100,0]});
+  const base={state:'ready',checked_date:'2026-11-30',scope_complete:true,stage_index:0,stage_size:50,universe_total:5582,universe_review:{complete:true}};
+  for(const extra of [{state:'partial'},{checked_date:'2026-11-27'},{universe_review:{}},{stage_size:5582},{stage_index:2}]){f.state({...base,...extra});assert.equal(f.controller.status().can_expand,false);}
+});
+
+test('global expansion summary counts the configured pool separately from persisted simulation records',()=>{
+  const f=fixture();f.config({mode:'unified-incremental',stage_sizes:[50,100,500,1000,0]});
+  mkdirSync(join(f.runtime,'../paper-market'),{recursive:true});
+  writeFileSync(join(f.runtime,'../paper-market/daily-records.json'),JSON.stringify({schema:'mquant.paper-daily-records.v1',target:'2026-11-30',codes:Object.fromEntries(Array.from({length:500},(_,i)=>[String(i+1).padStart(6,'0'),{}]))}));
+  f.state({state:'ready',stage_size:500,coverage:{fresh:500,total:500},checked_date:'2026-11-30'});
+  let s=f.controller.status().expansion;assert.equal(s.initial_size,50);assert.equal(s.pool_size,500);assert.equal(s.added_size,450);assert.equal(s.published_size,500);
+  f.state({state:'running',stage_size:1000,coverage:{fresh:600,total:1000}});s=f.controller.status().expansion;
+  assert.equal(s.pool_size,1000);assert.equal(s.added_size,950);assert.equal(s.published_size,500);assert.equal(s.published_target,'2026-11-30');
+});

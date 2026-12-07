@@ -164,13 +164,16 @@ export function createPaperMarket({ projectRoot, parseCsv, now = () => new Date(
   }
   function dailyUniverse({query='',offset=0,limit=30}={}) {
     const library=json(join(projectRoot,'platform/quant-factor-platform/config/stock-library.json'));
+    let published=null;try{published=json(join(savedRoot,'paper-market/daily-records.json'));if(published.schema!=='mquant.paper-daily-records.v1'||!published.codes||Array.isArray(published.codes)||!Array.isArray(published.last_codes))throw Error('模拟盘日K记录索引无效');}catch(error){if(error.code!=='ENOENT')throw error;}
     query=String(query||'').trim().toLocaleLowerCase();offset=Number(offset);limit=Number(limit);
     if(!Number.isInteger(offset)||offset<0||!Number.isInteger(limit)||limit<1||limit>100)throw Error('全A历史股票列表分页参数无效');
     const stocks=library.stocks.filter(s=>!query||s.code.includes(query)||s.name.toLocaleLowerCase().includes(query));
     const index=yearIndex(),annual=new Map((index?.stocks||[]).map(row=>[row.code,row]));
     return {schema:'paper.daily-universe.v1',source:'本地股票管理库',poolVersion:library.version,total:stocks.length,offset,limit,
+      publication:published?{runId:published.last_run,target:published.target,stocks:published.last_codes.length,totalStocks:Object.keys(published.codes).length}:null,
       records:stocks.slice(offset,offset+limit).map(({code,name,daily,quote,minute})=>({code,name,enabledDaily:!!daily,enabledQuote:!!quote,enabledMinute:!!minute,
-        hasLocalHistory:dailyHistorySources(code).some(source=>existsSync(source.path)),
+        hasLocalHistory:!!published?.codes[code]||existsSync(join(savedRoot,'unified-history',code+'.json'))||dailyHistorySources(code).some(source=>existsSync(source.path)),
+        dailyCollection:published?.codes[code]?{runId:published.codes[code].run_id,checkedThrough:published.codes[code].checked_through,rows:published.codes[code].rows}:null,
         year2026:annual.get(code)?{dailyBars:annual.get(code).dailyBars||0,months:annual.get(code).months||0,completedMonths:annual.get(code).completedMonths||0,
           firstDate:annual.get(code).firstDate||null,lastDate:annual.get(code).lastDate||null,state:annual.get(code).state||'unknown',availabilityNote:annual.get(code).availabilityNote||null,
           paperReplaySupported:/^(00|30|60)\d{4}$/.test(code)&&!/ST|退/i.test(name)}:null}))};

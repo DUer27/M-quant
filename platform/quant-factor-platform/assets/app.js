@@ -3762,9 +3762,9 @@ function showView(viewName) {
   });
   const linkedHash = resolvedView === 'backtest-center' ? '#investor-research'
     : ['data-collection', 'factor-activity'].includes(resolvedView) ? `#${resolvedView}` : null;
-  if (linkedHash && window.location.hash !== linkedHash) {
+  if (linkedHash && parseDeepLinkHash(window.location.hash) !== resolvedView) {
     window.history.replaceState(null, '', linkedHash);
-  } else if (!linkedHash && ['#data-collection', '#factor-activity', '#investor-research', '#backtest-center'].includes(window.location.hash)) {
+  } else if (!linkedHash && parseDeepLinkHash(window.location.hash)) {
     window.history.replaceState(null, '', window.location.pathname + window.location.search);
   }
   window.dispatchEvent(new CustomEvent('platform:viewchange', { detail: { view: resolvedView } }));

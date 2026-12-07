@@ -23,7 +23,8 @@ export function renderBackfillReport(data){
 }
 export function mountHistoryData({isVisible=()=>true}={}){
   const root=document.querySelector('#history-data-panel');if(!root)return;
-  const field=name=>root.querySelector(`[data-history="${name}"]`);
+  const scope=document.querySelector('#data-collection-view')||root;
+  const field=name=>scope.querySelector(`[data-history="${name}"]`);
   let page=1,revision=null,loading=false,requestNumber=0,poll=null,backfillPoll=null,backfillLoading=false,lastBackfillState=null;
   for(let year=2009;year<=2026;year++){const option=document.createElement('option');option.value=String(year);option.textContent=String(year);field('year').append(option);}
   const message=(text,tone='')=>{field('message').textContent=text;field('message').dataset.tone=tone;};
@@ -82,5 +83,5 @@ export function mountHistoryData({isVisible=()=>true}={}){
   field('previous').addEventListener('click',()=>{page=Math.max(1,page-1);refresh();});field('next').addEventListener('click',()=>{page++;refresh();});
   field('rows').addEventListener('click',async event=>{const button=event.target.closest('[data-history-dataset]');if(!button)return;try{const data=await request('/preview?'+new URLSearchParams({id:button.dataset.historyDataset,year:field('year').value}));field('preview').open=true;field('preview-title').textContent=`${data.code} ${data.name} · 真实记录预览，最多50行 · ${data.note}`;const keys=data.columns;field('preview-rows').innerHTML=data.rows.length?`<table><thead><tr>${keys.map(key=>`<th>${esc(columnLabels[key]||key)}</th>`).join('')}</tr></thead><tbody>${data.rows.map(row=>`<tr>${keys.map(key=>`<td>${esc(key==='adjust'?({none:'不复权',qfq:'前复权',hfq:'后复权'})[row[key]]||row[key]:row[key])}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'<p>所选年份没有可预览记录。</p>';}catch(error){message(error.message,'error');}});
   field('export').addEventListener('click',async()=>{try{const data=await request('/export?'+query());const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download='m-quant-history-coverage.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch(error){message(error.message,'error');}});
-  return {refresh};
+  return {refresh,filterByCode(code){if(!/^\d{6}$/.test(code))return;field('search').value=code;page=1;return refresh();}};
 }

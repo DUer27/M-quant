@@ -124,6 +124,25 @@ def advance_stage(rollout, target, stage, passed, stages, required=3):
     return value
 
 
+def expand_stage(rollout, previous, target, stages, at):
+    stage, size = stage_for(rollout, target, stages)
+    total = previous.get('universe_total', 0)
+    if (previous.get('state') != 'ready' or not previous.get('scope_complete') or
+            previous.get('checked_date') != target or previous.get('stage_index', 0) != stage):
+        raise ValueError('请先完成最近交易日的当前阶段日 K 核验，再扩量')
+    if previous.get('universe_review', {}).get('complete') is not True:
+        raise ValueError('交易所名单尚未完整核验，暂不能扩量')
+    if stage + 1 >= len(stages) or not size or not total or previous.get('stage_size', 0) >= total:
+        raise ValueError('当前已覆盖可用名单，没有下一扩量阶段')
+    value = copy.deepcopy(rollout)
+    value.update(stage_index=stage + 1, previous_stage_index=stage, promoted_on=None,
+                 successful_days=0, last_counted_date='', last_counted_passed=False)
+    event = {'at': at, 'target': target, 'from_size': previous['stage_size'],
+             'to_size': min(stages[stage + 1] or total, total), 'reason': '用户手动扩到下一阶段'}
+    value['manual_expansions'] = [*value.get('manual_expansions', []), event][-20:]
+    return value
+
+
 def parse_tx(raw, code, target, calendar):
     text = raw.decode('utf-8'); payload = json.loads(text[text.index('{'):text.rindex('}') + 1])
     block = payload.get('data', {}).get(symbol(code), {})
@@ -321,13 +340,15 @@ class Http:
 
 
 class DailyUpdate:
-    def __init__(self, root, now=None, verify=False, automatic=False):
+    def __init__(self, root, now=None, verify=False, automatic=False, expand=False):
         self.root = Path(root).resolve(); self.now = now or datetime.now(TZ)
         self.config = load(self.root / 'platform/quant-factor-platform/config/all-market-data.json', {})
         self.runtime = self.root / 'outputs/live-market-data'
         self.folder = self.runtime / 'all-market-daily'; self.folder.mkdir(parents=True, exist_ok=True)
         self.overlay = self.runtime / 'daily-updates'
-        self.run_id = uuid.uuid4().hex; self.verify = verify; self.automatic = automatic; self.stop = threading.Event()
+        if automatic and expand:
+            raise ValueError('自动日更不能触发手动扩量')
+        self.run_id = uuid.uuid4().hex; self.verify = verify; self.automatic = automatic; self.expand = expand; self.stop = threading.Event()
         self.deadline = time.monotonic() + min(3, max(.1, float(self.config.get('max_runtime_hours', 2.5)))) * 3600
         self.http = Http(max(.6, float(self.config.get('source_interval_seconds', .6))), self.stop)
         self.calendar = set(load(self.runtime / 'calendar.json', {'dates': []})['dates'])
@@ -367,6 +388,32 @@ class DailyUpdate:
     def persist(self):
         self.state['heartbeat_at'] = datetime.now(TZ).isoformat()
         atomic(self.folder / 'status.json', self.state)
+
+    def publish_paper(self, results, index):
+        path = self.runtime / 'paper-market/daily-records.json'
+        saved = load(path, {'schema': 'mquant.paper-daily-records.v1', 'codes': {}})
+        if saved.get('schema') != 'mquant.paper-daily-records.v1' or not isinstance(saved.get('codes'), dict):
+            raise ValueError('模拟盘日 K 记录索引无效，保留此前记录')
+        records = copy.deepcopy(saved['codes']); published = []; stamp = datetime.now(TZ).isoformat()
+        for result in results:
+            if result['state'] != 'fresh':
+                continue
+            code = result['code']; fingerprint = result.get('fingerprint', {})
+            base = self.runtime / 'unified-history' / (code + '.json')
+            actual = sha(base.read_bytes()) if base.exists() else None
+            entry = index['codes'].get(code)
+            if actual != fingerprint.get('base') or (entry.get('sha256') if entry else None) != fingerprint.get('overlay'):
+                raise ValueError(code + ' 的合并日 K 在发布前发生变化，等待重新核验')
+            records[code] = {'code': code, 'name': result['name'], 'run_id': self.run_id,
+                             'checked_through': self.target, 'data_date': result['data_date'],
+                             'rows': result['rows'], 'checked_at': stamp, 'reused': result.get('reused', False),
+                             'fingerprint': fingerprint, 'evidence': result.get('evidence')}
+            published.append(code)
+        saved.update(codes=records, last_run=self.run_id, updated_at=stamp, target=self.target,
+                     last_codes=sorted(published))
+        atomic(path, saved)
+        return {'state': 'published', 'run_id': self.run_id, 'stocks': len(published),
+                'total_stocks': len(records), 'target': self.target, 'at': stamp}
 
     def one(self, stock):
         code = stock['code']
@@ -449,14 +496,20 @@ class DailyUpdate:
             # The OS task and web scheduler may race; reload publication state under the lock.
             self.index = load_index(self.overlay)
             self.rollout = load(self.folder / 'rollout.json', {})
+            if self.expand:
+                self.rollout = expand_stage(self.rollout, load(self.folder / 'status.json', {}), self.target,
+                                            self.stages, self.now.isoformat())
+                atomic(self.folder / 'rollout.json', self.rollout)
             self.stage, self.size = stage_for(self.rollout, self.target, self.stages)
-            self.state['stage_index'] = self.stage
+            self.stocks = select_stocks(self.library['stocks'], self.size)
+            self.state.update(stage_index=self.stage, stage_size=len(self.stocks))
+            self.state['coverage']['total'] = len(self.stocks)
             if self.automatic:
                 today = self.now.astimezone(TZ).date().isoformat(); clock = self.now.astimezone(TZ).strftime('%H:%M')
                 if today in self.calendar and ('09:15' <= clock < self.config.get('completed_bar_after', '16:30') or self.target == today and clock < self.config.get('schedule_time', '18:30')):
                     return {'state': 'skipped', 'message': '等待收盘后日更时段'}
                 previous = load(self.folder / 'status.json', {})
-                if previous.get('checked_date') == self.target and previous.get('scope_complete'):
+                if previous.get('checked_date') == self.target and previous.get('scope_complete') and previous.get('stage_index', 0) == self.stage:
                     return {'state': 'skipped', 'message': '该交易日本阶段已通过，不重复采集'}
                 schedule = load(self.folder / 'scheduler.json', {}); key = today + ':' + self.target
                 attempts = schedule.get('attempts', 0) if schedule.get('key') == key else 0
@@ -499,6 +552,7 @@ class DailyUpdate:
                         current['codes'][result['code']] = result['_entry']
                 current.update(updated_at=datetime.now(TZ).isoformat(), last_run=self.run_id)
                 atomic(self.overlay / 'index.json', current)
+                self.state['paper_publication'] = self.publish_paper(results, current)
                 count = self.state['coverage']; passed = count['fresh'] == count['total'] and not self.stop.is_set()
                 promotion_ok = passed and (master.get('complete') is True or self.config.get('refresh_universe') is False)
                 rollout = advance_stage(self.rollout, self.target, self.stage, promotion_ok, self.stages, self.config.get('successful_days_per_stage', 3))
@@ -507,7 +561,7 @@ class DailyUpdate:
                                   scope_complete=passed, universe_complete=passed and master.get('complete') is True and len(self.stocks) == len(active),
                                   finished_at=datetime.now(TZ).isoformat(), successful_days=rollout.get('successful_days', 0),
                                   next_stage_size=self.stages[rollout.get('stage_index', 0)], requests=self.http.requests)
-                self.state['message'] += '；历史基包、账户和分钟缓存均未改写。'
+                self.state['message'] += f'；已合并到模拟盘 {self.state["paper_publication"]["stocks"]} 只；历史基包、账户和分钟缓存均未改写。'
                 public = [{k:v for k,v in r.items() if not k.startswith('_')} for r in results]
                 atomic(self.folder / 'results.json', {'run_id': self.run_id, 'expected_date': self.target, 'stocks': public})
                 atomic(self.folder / 'runs' / (self.run_id + '.json'), {**self.state, 'stocks': public})
@@ -531,12 +585,13 @@ if __name__ == '__main__':
     parser.add_argument('--root', type=Path, required=True)
     parser.add_argument('--verify-current', action='store_true')
     parser.add_argument('--automatic', action='store_true')
+    parser.add_argument('--expand-stage', action='store_true', help='当前阶段核验完成后，仅扩到下一阶段并检查')
     args = parser.parse_args()
     cfg = load(args.root / 'platform/quant-factor-platform/config/all-market-data.json', {})
     if args.automatic and not cfg.get('enabled'):
         print(json.dumps({'state': 'skipped', 'message': '收盘后日更已暂停'})); raise SystemExit(0)
     try:
-        updater = DailyUpdate(args.root, verify=args.verify_current, automatic=args.automatic)
+        updater = DailyUpdate(args.root, verify=args.verify_current, automatic=args.automatic, expand=args.expand_stage)
         result = updater.run()
     except Exception as error:
         if isinstance(error, BlockingIOError) or '已有行情更新任务' in str(error):
