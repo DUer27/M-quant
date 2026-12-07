@@ -149,3 +149,24 @@ test('a future-dated publication is not advertised as a completed daily input',a
   assert.equal(api.status('factor-activity','published').providers.find(p=>p.id==='published').available,false);
   assert.equal((await refresh()).status,422);
 });
+
+test('changing only collection priority preserves the same named research pool and archived report input', async t => {
+  const { api, refresh, done, cfg, platformRoot } = setup(t);
+  assert.equal((await refresh()).status, 202);
+  const { ready } = await done();
+  const signature = api.signature(ready);
+  const libraryPath = join(platformRoot, 'config/stock-library.json');
+  const library = JSON.parse(readFileSync(libraryPath));
+  library.version++;
+  library.stocks[1].priority = 0;
+  write(libraryPath, library);
+  assert.equal(api.status('factor-activity', 'published').ready?.snapshotId, ready.snapshotId);
+  assert.equal(api.resolveInput('factor-activity', { source: 'published', snapshotId: ready.snapshotId }, cfg).snapshotId, ready.snapshotId);
+  assert.equal(api.signature(ready), signature);
+  assert.equal((await refresh()).status, 202);
+  assert.equal((await done()).job.state, 'succeeded');
+  library.stocks[1].name = '真实名称已改';
+  write(libraryPath, library);
+  assert.equal(api.status('factor-activity', 'published').ready, null);
+  assert.throws(() => api.resolveInput('factor-activity', { source: 'published', snapshotId: ready.snapshotId }, cfg), /股票池不一致/);
+});

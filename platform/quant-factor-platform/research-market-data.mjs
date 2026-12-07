@@ -44,8 +44,15 @@ const plain = value => value && typeof value==='object' && !Array.isArray(value)
 const needAmount = config => config.factors?.some(f=>f.id==='liquidity' && f.enabled);
 const day = value => typeof value==='string' && value.length===10 && historyDate(value,'1d')===value;
 const json = (path,fallback) => existsSync(path) ? JSON.parse(readFileSync(path,'utf8').replace(/^\uFEFF/,'')) : fallback;
-const matchStocks = (a,b) => Array.isArray(a) && a.length===b.length &&
-  a.every((s,i)=>s?.code===b[i].code && s?.name===b[i].name);
+function matchStocks(a,b) {
+  if(!Array.isArray(a)||!Array.isArray(b)||a.length!==b.length)return false;
+  const valid = stock => typeof stock?.code==='string' && /^\d{6}$/.test(stock.code)
+    && typeof stock.name==='string' && stock.name.trim().length>0;
+  if(!a.every(valid)||!b.every(valid))return false;
+  const names=new Map(a.map(stock=>[stock.code,stock.name]));
+  return names.size===a.length && new Set(b.map(stock=>stock.code)).size===b.length
+    && b.every(stock=>names.get(stock.code)===stock.name);
+}
 const initialProgress = n => ({requested:n,completed:0,failed:0,failures:[]});
 
 function providerFor(scope,source) {
