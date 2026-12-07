@@ -3,13 +3,14 @@ import {join} from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {spawn} from 'node:child_process';
 import {expectedDailyDate} from './market-data.mjs';
+import {readDailyCompletion} from './daily-completion.mjs';
 
 const read=(path,fallback={})=>{try{return JSON.parse(readFileSync(path,'utf8').replace(/^\uFEFF/,''));}catch{return fallback;}};
 const atomic=(path,data)=>{mkdirSync(join(path,'..'),{recursive:true});const tmp=path+'.'+randomUUID()+'.tmp';writeFileSync(tmp,JSON.stringify(data,null,2)+'\n');renameSync(tmp,path);};
 const alive=pid=>{if(!Number.isInteger(pid)||pid<=0)return false;try{process.kill(pid,0);return true;}catch(error){return error.code==='EPERM';}};
 const local=now=>Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(now).map(p=>[p.type,p.value]));
 
-export function createAllMarketData({projectRoot,platformRoot,python,now=()=>new Date(),spawnProcess=spawn,isAlive=alive}={}){
+export function createAllMarketData({projectRoot,platformRoot,python,now=()=>new Date(),spawnProcess=spawn,isAlive=alive,onCompleted=()=>{}}={}){
   const configPath=join(platformRoot,'config/all-market-data.json');
   const base=process.env.M_QUANT_MARKET_DATA_DIR||join(projectRoot,'outputs/live-market-data');
   const directory=join(base,'all-market-daily'),statusPath=join(directory,'status.json'),schedulerPath=join(directory,'scheduler.json');
@@ -28,6 +29,7 @@ export function createAllMarketData({projectRoot,platformRoot,python,now=()=>new
     const publishedCount=published?.schema==='mquant.paper-daily-records.v1'&&published.codes&&typeof published.codes==='object'&&!Array.isArray(published.codes)?Object.keys(published.codes).filter(code=>/^\d{6}$/.test(code)).length:0;
     const configuredPolicy={requested_workers:Math.min(3,Math.max(1,cfg.max_workers||2)),global_interval_seconds:Math.max(.6,cfg.source_interval_seconds||.6),canary_required:cfg.adaptive_workers?.canary_stocks||20};
     return {...raw,state,running:active,enabled:cfg.enabled,mode:cfg.mode,schedule_time:cfg.schedule_time,expected_date:target||raw.expected_date,
+      last_completed:readDailyCompletion(base),daily_bundle:read(join(base,'daily-bundle/archive-status.json'),null),
       fetch_policy:raw.fetch_policy||{...configuredPolicy,state:active?'next_run':'configured',applied:false,effective_workers:null},next_fetch_policy:configuredPolicy,
       expansion:{initial_size:initialSize,pool_size:poolSize,added_size:initialSize&&poolSize?Math.max(0,poolSize-initialSize):null,published_size:publishedCount,published_target:published?.target||null,published_at:published?.updated_at||null},
       can_expand:canExpand,expansion_size:expansionSize,
@@ -56,6 +58,7 @@ export function createAllMarketData({projectRoot,platformRoot,python,now=()=>new
         const cfg=config(),parts=local(now()),key=`${parts.year}-${parts.month}-${parts.day}:`+(expected()||'calendar'),saved=read(schedulerPath);
         atomic(schedulerPath,{key,attempts:saved.key===key?(saved.attempts||0)+1:1,last_started_at:stamp,next_retry_at:new Date(now().getTime()+cfg.retry_interval_minutes*60000).toISOString()});
       }
+      if(['ready','partial'].includes(read(statusPath).state))try{onCompleted();}catch(error){console.error('[all-market-daily archive]',error.message);}
     });
     launched.unref?.();
     return {accepted:true,source,message:worker==='unified_daily_update.py'?'收盘后日K当前阶段更新已启动':'沪深北全部A股日线更新已启动',status:status()};

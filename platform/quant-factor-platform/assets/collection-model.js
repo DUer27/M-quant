@@ -10,10 +10,13 @@ export function collectionIssueKind(row,target){
   return '待核验';
 }
 export function collectionDailyView(status={}){
-  const coverage=status.coverage||{},running=status.running||['running','preparing'].includes(status.state);
-  const target=status.expected_date||null,checked=running?target:status.checked_date||target;
+  const taskRunning=status.running||['running','preparing'].includes(status.state),saved=status.last_completed;
+  const usingSaved=!!(saved&&saved.run_id!==status.run_id&&(['running','preparing','interrupted','failed','paused','not_started'].includes(status.state)||saved.checked_date>(status.checked_date||'')));
+  const displayed=usingSaved?saved:status,coverage=displayed.coverage||{},running=!usingSaved&&taskRunning;
+  const target=status.expected_date||null,checked=running?target:displayed.checked_date||target;
   return {target,checked,coverage,running,previous:!!(target&&checked&&target!==checked&&!running),
-    state:({ready:'最近轮次已通过',partial:'部分记录待核验',running:'核验中',preparing:'准备中',stale:'等待目标交易日更新',failed:'任务失败',paused:'已暂停',interrupted:'等待恢复',not_started:'尚未运行'})[status.state]||'状态待确认',
+    usingSaved,taskRunning,taskState:status.state,taskCoverage:status.coverage||{},issues:displayed.recent_failures||[],
+    state:({ready:'最近轮次已通过',partial:'部分记录待核验',running:'核验中',preparing:'准备中',stale:'等待目标交易日更新',failed:'任务失败',paused:'已暂停',interrupted:'等待恢复',not_started:'尚未运行'})[displayed.state]||'状态待确认',
     pool:status.expansion?.pool_size??status.stage_size,published:status.expansion?.published_size,publishedDate:status.expansion?.published_target,
     fresh:coverage.fresh,total:coverage.total,held:(Number.isSafeInteger(coverage.stale)&&Number.isSafeInteger(coverage.failed))?coverage.stale+coverage.failed:null};
 }

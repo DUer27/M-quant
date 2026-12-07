@@ -56,6 +56,32 @@ def load_index(folder):
     return value
 
 
+def pending_receipt_entry(folder, code, target, base_hash, receipt, base_rows):
+    """Recover a verified immutable result that had not reached the batch index."""
+    fingerprint = receipt.get('fingerprint') or {}
+    digest = fingerprint.get('overlay')
+    if (receipt.get('state') != 'fresh' or receipt.get('code') != code or
+            fingerprint.get('base') != base_hash or not isinstance(digest, str) or
+            not re.fullmatch(r'[a-f0-9]{64}', digest)):
+        return None
+    filename = f'overlays/{code}.{digest}.json'
+    try:
+        payload = (Path(folder) / filename).read_bytes()
+    except FileNotFoundError:
+        return None
+    if sha(payload) != digest:
+        raise ValueError('断点回执覆盖层SHA-256不符，不能复用')
+    overlay = json.loads(payload)
+    if (overlay.get('schema') != 'mquant.daily-update-overlay.v1' or overlay.get('code') != code or
+            overlay.get('base_sha256') != base_hash or overlay.get('checked_through') != target or
+            overlay.get('adjust') != 'none' or overlay.get('volume_unit') != 'shares' or overlay.get('amount_unit') != 'yuan'):
+        raise ValueError('断点回执覆盖层的来源、日期或单位不符')
+    _, observed, conflicts = merge_rows(base_rows, overlay['rows'], {})
+    if conflicts or target not in observed or max(observed) != target or receipt.get('data_date') != target or receipt.get('rows') != len(observed):
+        raise ValueError('断点回执与实际K线不一致，不能复用')
+    return {'file': filename, 'sha256': digest, 'as_of': target, 'rows': len(observed)}
+
+
 def atomic(path, value, binary=False):
     path = Path(path); path.parent.mkdir(parents=True, exist_ok=True)
     temp = path.with_name(path.name + '.' + uuid.uuid4().hex + '.tmp')
@@ -460,6 +486,10 @@ class DailyUpdate:
         fingerprint = {'base': base_hash, 'overlay': entry.get('sha256') if entry else None}
         if not self.verify and previous_result.get('state') == 'fresh' and previous_result.get('fingerprint') == fingerprint and self.target in before and not old_conflicts:
             return {**previous_result, 'added_bars': 0, 'filled_fields': 0, 'reused': True, '_entry': entry}
+        if not self.verify and previous_result.get('fingerprint') != fingerprint and (not entry or entry.get('as_of', '') <= self.target):
+            recovered = pending_receipt_entry(self.overlay, code, self.target, base_hash, previous_result, base)
+            if recovered:
+                return {**previous_result, 'added_bars': 0, 'filled_fields': 0, 'reused': True, 'restored_receipt': True, '_entry': recovered}
         # Request enough recent bars to cross-check overlap; extend only for real gaps.
         last = max(before) if before else self.target
         start = min(last, (date.fromisoformat(self.target) - timedelta(days=14)).isoformat())
@@ -546,6 +576,12 @@ class DailyUpdate:
                 return {'state': 'paused', 'message': '自动日更已暂停'}
             atomic(self.folder / 'worker-lock.json', {'pid': os.getpid(), 'run_id': self.run_id})
             self.persist()
+            last_checkpoint = 0
+            def checkpoint():
+                nonlocal last_checkpoint
+                public_rows = [{k: v for k, v in item.items() if not k.startswith("_")} for item in results]
+                atomic(self.folder / "checkpoints" / (self.run_id + ".json"), {"schema": "mquant.daily-checkpoint.v1", "run_id": self.run_id, "expected_date": self.target, "coverage": copy.deepcopy(self.state["coverage"]), "stocks": public_rows})
+                last_checkpoint = time.monotonic()
             try:
                 master = load(self.folder / 'universe.json', {})
                 if self.config.get('refresh_universe', True) and master.get('checked_date') != self.target:
@@ -582,6 +618,8 @@ class DailyUpdate:
                             self.fetch_policy.observe(result, metrics)
                             self.state['message'] = f'日更阶段{len(self.stocks)}/{len(active)}只：已检查{count["processed"]}，通过{count["fresh"]}，待核实{count["stale"]}，失败{count["failed"]}'
                             self.persist()
+                            if count["processed"] % 100 == 0 or time.monotonic() - last_checkpoint >= 10:
+                                checkpoint()
                         fill_queue()
                 current = copy.deepcopy(self.index)
                 for result in results:
@@ -602,6 +640,7 @@ class DailyUpdate:
                 public = [{k:v for k,v in r.items() if not k.startswith('_')} for r in results]
                 atomic(self.folder / 'results.json', {'run_id': self.run_id, 'expected_date': self.target, 'stocks': public})
                 atomic(self.folder / 'runs' / (self.run_id + '.json'), {**self.state, 'stocks': public})
+                checkpoint()
                 self.persist(); return self.state
             except Exception as error:
                 self.state.update(state='failed', scope_complete=False, universe_complete=False,

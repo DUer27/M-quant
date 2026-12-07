@@ -13,8 +13,9 @@ import {poolStrategy} from './pool-strategies.mjs';
 import {readPoolSnapshot,preparePoolConfig} from './pool-data.mjs';
 import {createLiveComparisonService,createLiveComparisonApi} from './live-comparison-service.mjs';
 import {createBacktestRunCoordinator} from './run-coordinator.mjs';
+import {createPaperInputService} from './paper-input-service.mjs';
 
-export function createStrategyBacktestService({ sendJson, readJsonBody, projectRoot, getLiveStrategies, getDefinitions, workerFactories={} }) {
+export function createStrategyBacktestService({ sendJson, readJsonBody, projectRoot, getLiveStrategies, getDefinitions, workerFactories={},python=process.env.PYTHON||'python' }) {
   const database=projectRoot?createResultsDatabase({projectRoot}):null;
   const completed=engine=>(job,report)=>{
     try{return {status:'saved',...database.archive(engine,job,report)};}
@@ -26,9 +27,11 @@ export function createStrategyBacktestService({ sendJson, readJsonBody, projectR
   const core=projectRoot?createCoreBacktestService({projectRoot,onCompleted:completed('core'),getDefinitions,workerFactory:workerFactories.core}):null;
   const annual=projectRoot?createLongBacktestService({projectRoot,onCompleted:completed('annual'),workerFactory:workerFactories.annual}):null;
   const execution=core&&annual?createProjectExecution({core,annual}):null;
+  const paperInputs=projectRoot?createPaperInputService({projectRoot,python,workerFactory:workerFactories.paperInput}):null;
   const liveComparison=projectRoot?createLiveComparisonService({projectRoot,getStrategies:()=>catalog?.list().strategies||[],getDefinitions,getExecutionStatus:()=>core.spec(),workerFactory:workerFactories.comparison}):null;
   const coordinator=createBacktestRunCoordinator();
-  const start=(service,input,afterRunId)=>coordinator.start({create:()=>service.create(input),get:id=>service.get(id),cancel:(id,options)=>service.cancel(id,options),afterRunId});
+  const start=(service,input,afterRunId,options)=>coordinator.start({create:()=>service.create(input,options),get:id=>service.get(id),cancel:(id,options)=>service.cancel(id,options),afterRunId});
+  function inputOptions(req){const source=req.headers['x-backtest-data-source'],snapshotId=req.headers['x-backtest-paper-snapshot'];if(!source&&!snapshotId)return {};if(source!=='paper-daily'||!snapshotId)throw Object.assign(Error('模拟盘回测必须同时指定来源和冻结快照ID'),{status:400});return {inputSnapshot:paperInputs.resolve(snapshotId)};}
   const cancel=(service,id)=>coordinator.cancel(id,id=>service.cancel(id));
   const handleLiveComparison=createLiveComparisonApi({service:liveComparison,sendJson,readJsonBody,
     startRun:input=>start(liveComparison,input),cancelRun:id=>cancel(liveComparison,id)});
@@ -36,6 +39,13 @@ export function createStrategyBacktestService({ sendJson, readJsonBody, projectR
   return async function handleStrategyBacktestApi(req, res, pathname) {
     if (!pathname.startsWith('/strategy-backtest-api/')) return false;
     try {
+      if(req.method==='POST'&&(req.headers['x-backtest-data-source']||req.headers['x-backtest-paper-snapshot'])&&!['/strategy-backtest-api/runs','/strategy-backtest-api/preflight'].includes(pathname))throw Object.assign(Error('此入口不支持模拟盘冻结输入，请使用项目策略回测入口'),{status:400});
+      if(pathname.startsWith('/strategy-backtest-api/paper-inputs/')){
+        if(req.method==='POST'&&req.headers.origin&&new URL(req.headers.origin).host!==req.headers.host){sendJson(res,{error:'只允许从本平台准备模拟盘回测输入'},403);return true;}
+        if(req.method==='GET'&&pathname==='/strategy-backtest-api/paper-inputs/status'){sendJson(res,paperInputs.status());return true;}
+        if(req.method==='POST'&&pathname==='/strategy-backtest-api/paper-inputs/prepare'){sendJson(res,paperInputs.prepare(await readJsonBody(req)),202);return true;}
+        sendJson(res,{error:'模拟盘回测输入接口不存在'},404);return true;
+      }
       if(await handleLiveComparison(req,res,pathname))return true;
       if(await handleDatabase(req,res,pathname))return true;
       if(pathname.startsWith('/strategy-backtest-api/annual/')){
@@ -59,7 +69,7 @@ export function createStrategyBacktestService({ sendJson, readJsonBody, projectR
         if(!core){sendJson(res,{error:'尚未连接原策略执行器'},503);return true;}
         if(req.method==='POST'&&req.headers.origin&&new URL(req.headers.origin).host!==req.headers.host){sendJson(res,{error:'只允许从本平台运行或取消策略'},403);return true;}
         if(req.method==='GET'&&pathname==='/strategy-backtest-api/runs'){sendJson(res,{runs:execution.list()});return true;}
-        if(req.method==='POST'&&pathname==='/strategy-backtest-api/runs'){sendJson(res,await start(execution,await readJsonBody(req),req.headers['x-backtest-previous-run']),202);return true;}
+        if(req.method==='POST'&&pathname==='/strategy-backtest-api/runs'){const config=await readJsonBody(req),options=inputOptions(req);if(options.inputSnapshot)paperInputs.validateConfig(config,req.headers['x-backtest-paper-snapshot']);sendJson(res,await start(execution,config,req.headers['x-backtest-previous-run'],options),202);return true;}
         const match=pathname.match(/^\/strategy-backtest-api\/runs\/([a-f0-9-]{36})(?:\/(result|summary|export|cancel))?$/);
         if(match&&req.method==='GET'&&!match[2]){sendJson(res,execution.get(match[1]));return true;}
         if(match&&req.method==='GET'&&match[2]==='result'){sendJson(res,execution.result(match[1]));return true;}
@@ -93,7 +103,7 @@ export function createStrategyBacktestService({ sendJson, readJsonBody, projectR
       if(req.method==='POST'&&pathname==='/strategy-backtest-api/preflight'){
         if(req.headers.origin&&new URL(req.headers.origin).host!==req.headers.host){sendJson(res,{error:'只允许从本平台检查策略数据'},403);return true;}
         if(!catalog){sendJson(res,{error:'项目策略池尚未连接'},503);return true;}
-        const body=await readJsonBody(req);sendJson(res,execution?.usesLongData({period:{start:body.start}})?execution.preflight(body):core&&(dailyStrategySpec(body.strategyId)||poolStrategy(body.strategyId)||core.isAssembled(body.strategyId))?core.preflight(body):catalog.preflight(Object.fromEntries(Object.entries(body).filter(([key])=>key!=='universeId'))));return true;
+        const body=await readJsonBody(req);if(req.headers['x-backtest-data-source']||req.headers['x-backtest-paper-snapshot']){inputOptions(req);sendJson(res,paperInputs.preflight(body,req.headers['x-backtest-paper-snapshot']));return true;}sendJson(res,execution?.usesLongData({period:{start:body.start}})?execution.preflight(body):core&&(dailyStrategySpec(body.strategyId)||poolStrategy(body.strategyId)||core.isAssembled(body.strategyId))?core.preflight(body):catalog.preflight(Object.fromEntries(Object.entries(body).filter(([key])=>key!=='universeId'))));return true;
       }
       if (req.method === 'GET' && pathname === '/strategy-backtest-api/spec') {
         const executionState=execution?.spec();

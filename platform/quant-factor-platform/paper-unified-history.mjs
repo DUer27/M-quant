@@ -51,11 +51,10 @@ export function createUnifiedHistory({projectRoot,runtimeRoot,now=()=>new Date()
   function get(code) {
     const library=JSON.parse(readFileSync(join(projectRoot,'platform/quant-factor-platform/config/stock-library.json'),'utf8').replace(/^\uFEFF/,''));
     if(code!=null&&(typeof code!=='string'||!/^\d{6}$/.test(code)))throw Error('股票代码须为6位数字');
-    let publication=null,index=null;
+    let publication=null;
     try{publication=JSON.parse(readFileSync(join(runtimeRoot,'paper-market/daily-records.json'),'utf8'));}catch(error){if(error.code!=='ENOENT')throw error;}
     if(publication){
       if(publication.schema!=='mquant.paper-daily-records.v1'||!publication.codes||typeof publication.codes!=='object'||Array.isArray(publication.codes)||!Array.isArray(publication.last_codes)||publication.last_codes.length>8000)throw Error('模拟盘日K记录索引无效');
-      index=JSON.parse(readFileSync(join(runtimeRoot,'daily-updates/index.json'),'utf8'));
     }
     const publishedCodes=new Set((publication?.last_codes||[]).filter(c=>/^\d{6}$/.test(c)&&publication.codes[c])),ordered=publication?[...library.stocks.filter(s=>publishedCodes.has(s.code)),...library.stocks.filter(s=>!publishedCodes.has(s.code)&&(s.daily||s.quote))]:library.stocks.filter(s=>s.daily||s.quote);
     const stocks=code==null?ordered.slice(0,100):library.stocks.filter(s=>s.code===code);
@@ -66,8 +65,9 @@ export function createUnifiedHistory({projectRoot,runtimeRoot,now=()=>new Date()
       try{
         const path=join(runtimeRoot,'unified-history',stock.code+'.json');
         let base=null,baseHash=null;try{if(statSync(path).size>12*1024*1024)throw Error('合并历史文件过大');const bytes=readFileSync(path);baseHash=createHash('sha256').update(bytes).digest('hex');base=JSON.parse(bytes);}catch(error){if(error.code!=='ENOENT')throw error;}
-        const saved=readDailyUpdate(runtimeRoot,stock.code,base),daily=validateUnifiedHistory(saved,stock.code,today,{closedThrough});
-        const receipt=publication?.codes[stock.code];if(receipt&&(receipt.fingerprint?.base!==baseHash||receipt.fingerprint?.overlay!==(index?.codes?.[stock.code]?.sha256||null)))throw Error('模拟盘日K记录与已保存数据指纹不一致，等待重新核验');
+        const receipt=publication?.codes[stock.code];
+        if(receipt&&(!receipt.fingerprint||receipt.fingerprint.base!==baseHash))throw Error('模拟盘日K记录与已保存数据指纹不一致，等待重新核验');
+        const saved=readDailyUpdate(runtimeRoot,stock.code,base,receipt?{fingerprint:receipt.fingerprint}:{}),daily=validateUnifiedHistory(saved,stock.code,today,{closedThrough});
         const months=aggregateUnifiedMonths(daily),first=daily[0],last=daily.at(-1),prior=daily.at(-2);
         const sources=[...new Set(saved.rows.map(r=>r.source))].sort();
         const firstGap=(Date.parse(first.d)-Date.parse(saved.target_start))/86400000;
@@ -80,6 +80,7 @@ export function createUnifiedHistory({projectRoot,runtimeRoot,now=()=>new Date()
             strategyEligible:false,closureVerified:false}});
         if(saved.daily_update)symbols.at(-1).provenance.dailyUpdate=saved.daily_update;
         if(receipt)symbols.at(-1).provenance.dailyCollection={runId:receipt.run_id,checkedThrough:receipt.checked_through,checkedAt:receipt.checked_at,reused:receipt.reused,evidence:receipt.evidence};
+        if(receipt&&receipt.run_id!==publication.last_run)warnings.push(stock.code+' 本轮未更新发布，继续读取已核验至'+receipt.checked_through+'的历史版本。');
         if(saved.conflicts?.length)warnings.push(stock.code+' 有'+saved.conflicts.length+'项来源差异，采用优先日K并隔离冲突的补充值；详见合并核查报告。');
       }catch(error){unavailable.push({code:stock.code,reason:error.code==='ENOENT'?'尚未构建该股合并历史':error.message});}
     }

@@ -35,6 +35,9 @@ import { createPaperMarket } from './paper-market.mjs';
 import { createTdxHistory } from './tdx-history.mjs';
 import { createSourceRefresh } from './source-refresh.mjs';
 import { createPaperReplay } from './paper-replay.mjs';
+import {createPaperBacktest} from './paper-backtest.mjs';
+import {initializeDailyDataBundle} from './daily-data-bundle.mjs';
+import {createDailyBundleManager} from './daily-data-bundle-manager.mjs';
 import {createIndependentDaily} from './independent-daily.mjs';
 import {paperWriteAllowed} from './paper-request-policy.mjs';
 import {initializePaperHistoryBundle} from './paper-history-bootstrap.mjs';
@@ -85,7 +88,7 @@ const quantEngineerSkillText = existsSync(quantEngineerSkillPath) ? readFileSync
 const outputPath = (...parts) => join(projectRoot, 'outputs', ...parts);
 const bundledPythonPath = '/Users/Admin/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3';
 const pythonExecutable = existsSync(bundledPythonPath) ? bundledPythonPath : (process.env.PYTHON || 'python3');
-const handleStrategyBacktestApi = createStrategyBacktestService({ sendJson, readJsonBody,projectRoot,
+const handleStrategyBacktestApi = createStrategyBacktestService({ sendJson, readJsonBody,projectRoot,python:pythonExecutable,
   getLiveStrategies:()=>{const pack=buildLiveStrategySignals();return [...(pack.formalStrategies||[]),...(pack.strategies||[])];},
   getDefinitions:()=>getStrategyDefinitions() });
 const researchData = createResearchMarketData({ projectRoot, platformRoot: root, pythonExecutable, sendJson });
@@ -100,11 +103,14 @@ const bundledAshare2026=initializePaperAshare2026Bundle({projectRoot});
 console.log('[paper-a-share-2026] '+bundledAshare2026.message);
 const bundledUnified=initializeUnifiedHistoryBundle({projectRoot});
 console.log('[paper-unified-history] '+bundledUnified.message);
+const bundledDaily=initializeDailyDataBundle({projectRoot});
+console.log('[paper-daily-bundle] '+bundledDaily.message);
+const dailyBundleManager=createDailyBundleManager({projectRoot});
 const sourceCatalog = createSourceCatalog({projectRoot});
 const tdxCollection = createTdxCollection({projectRoot,platformRoot:root,python:pythonExecutable,sourceCatalog,transport:'tq_local_http',configFile:'tdx-local.json'});
 const tdxHistory = createTdxHistory({projectRoot,python:pythonExecutable,busy:()=>tdxCollection.status().active});
 const marketData = createMarketDataController({ projectRoot, platformRoot: root, python: pythonExecutable });
-const allMarketData = createAllMarketData({ projectRoot, platformRoot: root, python: pythonExecutable });
+const allMarketData = createAllMarketData({ projectRoot, platformRoot: root, python: pythonExecutable,onCompleted:()=>dailyBundleManager.sync() });
 const intradayTrial = createIntradayTrial({ projectRoot, platformRoot: root, python: pythonExecutable });
 const minuteReadiness = createMinuteReadiness({projectRoot});
 const minuteSourceVerification=createMinuteSourceVerification({projectRoot});
@@ -116,6 +122,7 @@ const paperIntraday=createPaperIntraday({projectRoot,python:pythonExecutable});
 const sourceRefresh = createSourceRefresh({library:()=>JSON.parse(readFileSync(join(root,'config/stock-library.json'),'utf8').replace(/^\uFEFF/,'')),
   sourceCatalog,tdx:tdxCollection,tdxHistory,intraday:intradayTrial,daily:marketData,independentDaily,market:paperMarket,allMarketData,bundledHistory,bundledAshare2026});
 const paperReplay = createPaperReplay({projectRoot,market:paperMarket});
+const paperBacktest = createPaperBacktest({projectRoot});
 const paperDesk = createPaperDesk({projectRoot});
 const marketCenter = (()=>{try{return createMarketCenter({projectRoot,library:()=>JSON.parse(readFileSync(join(root,'config/stock-library.json'),'utf8').replace(/^\uFEFF/,'')),fetchQuotes:codes=>quoteWorker({projectRoot,python:pythonExecutable,codes})});}catch(error){console.error('Market center unavailable:',error.message);const fail=()=>{throw Error('统一行情中心不可用，原账户与文件保留：'+error.message);};return Object.fromEntries(['status','master','security','upsertMaster','syncLibrary','latest','history','ingest','cachedBatch','start','pause','once','cycle','subscribe'].map(k=>[k,fail]));}})();
 const marketRegistry = createMarketRegistry({projectRoot,python:pythonExecutable,marketCenter});
@@ -9908,13 +9915,17 @@ function handlePaperRequest(req, res, pathname) {
     '/paper/api/replay/instruction-contract':()=>paperReplay.instructionContract(),
     '/paper/api/replay/accounts':()=>paperReplay.accounts(),
     '/paper/api/replay/export':()=>paperReplay.exportAccount(),
+    '/paper/api/backtest/readiness':()=>paperBacktest.readiness(),
+    '/paper/api/backtest/accounts':()=>({accounts:paperBacktest.list()}),
+    '/paper/api/backtest/state':()=>paperBacktest.view(new URL(req.url,'http://localhost').searchParams.get('id')),
+    '/paper/api/backtest/export':()=>paperBacktest.exportAccount(new URL(req.url,'http://localhost').searchParams.get('id')),
   };
   if(Object.hasOwn(paperReads,pathname)) {
     if(req.method!=='GET'){sendError(res,'仅支持读取',405);return true;}
     try{
       if(pathname.endsWith('/export'))res.setHeader('Content-Disposition','attachment; filename="paper-ledger.json"');
       sendJson(res,paperReads[pathname]());
-    }catch(e){sendError(res,e.message,400);}return true;
+    }catch(e){sendError(res,e.message,e.status||400);}return true;
   }
   if(pathname==='/paper/api/replay/state') {
     if(req.method!=='GET'){sendError(res,'仅支持读取',405);return true;}
@@ -9941,12 +9952,14 @@ function handlePaperRequest(req, res, pathname) {
     '/paper/api/replay/instruction-preview':body=>paperReplay.previewInstruction(body),
     '/paper/api/replay/instruction-submit':body=>paperReplay.submitInstruction(body),
     '/paper/api/replay/restore':body=>paperReplay.restore(body),
+    '/paper/api/backtest/begin':body=>paperBacktest.begin(body),
+    '/paper/api/backtest/advance':body=>paperBacktest.advance(body),
   };
   if(Object.hasOwn(paperWrites,pathname)) {
     if(req.method!=='POST'){sendError(res,'仅支持POST',405);return true;}
     if(!paperWriteAllowed(req,{remoteEnabled:process.env.MQUANT_PAPER_REMOTE==='1',publicOrigin:process.env.MQUANT_PUBLIC_ORIGIN||''})){sendError(res,'当前部署未开放此地址的模拟账户操作；服务端可配置 MQUANT_PAPER_REMOTE 与 MQUANT_PUBLIC_ORIGIN。已保存账户保留。',403);return true;}
     readPaperBody(req).then(async body=>{
-      try{sendJson(res,await paperWrites[pathname](body));}catch(e){sendError(res,e.message,400);}
+      try{sendJson(res,await paperWrites[pathname](body));}catch(e){sendError(res,e.message,e.status||400);}
     }).catch(e=>sendError(res,e.message,400));return true;
   }
   if (pathname === '/paper') {
@@ -9975,6 +9988,10 @@ function handlePaperRequest(req, res, pathname) {
     if (!existsSync(path) || !statSync(path).isFile()) { sendError(res, '资源不存在', 404); return true; }
     res.writeHead(200, {'Cache-Control':'no-store', 'Content-Type':contentTypes[extname(path)] || 'application/json; charset=utf-8'});
     createReadStream(path).pipe(res); return true;
+  }
+  if(pathname==='/paper/backtest/'||pathname==='/paper/backtest'){
+    res.writeHead(200,{'Cache-Control':'no-store','Content-Type':'text/html; charset=utf-8'});
+    createReadStream(join(paperTerminalRoot,'backtest.html')).pipe(res);return true;
   }
   if (pathname === '/paper/continuous/' || pathname === '/paper/continuous') {
     res.writeHead(200, {'Cache-Control':'no-store', 'Content-Type':'text/html; charset=utf-8'});
@@ -10103,6 +10120,7 @@ createServer(async (req, res) => {
   if (process.env.MQUANT_RESEARCH_PREVIEW !== '1') {
     marketData.schedule();
     allMarketData.schedule();
+    dailyBundleManager.schedule();
     intradayTrial.schedule();
     historyPreparation.schedule();
   }

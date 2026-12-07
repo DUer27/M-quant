@@ -67,7 +67,7 @@ test('changed source units, duplicate paths and stock-library mismatch cannot in
 test('a new bundle updates only unchanged seed files and preserves local edits and account bytes',()=>{
   const f=fixture();try{
     assert.equal(initializeUnifiedHistoryBundle(f.options).cache_complete,true);
-    f.saved.rows[0].amount=286391;f.build();const updated=initializeUnifiedHistoryBundle(f.options);assert.equal(updated.updated,2);assert.equal(updated.cache_complete,true);
+    f.saved.rows[0].amount=286391;f.build();const updated=initializeUnifiedHistoryBundle(f.options);assert.equal(updated.updated,2,JSON.stringify(updated));assert.equal(updated.cache_complete,true);
     const local=JSON.parse(readFileSync(f.cache));local.rows[0].amount=42;writeFileSync(f.cache,JSON.stringify(local));
     const account=join(f.root,'outputs/live-market-data/paper-replay/active.json');mkdirSync(join(account,'..'),{recursive:true});writeFileSync(account,'private account bytes');
     f.saved.rows[0].amount=286392;f.build();const r=initializeUnifiedHistoryBundle(f.options);assert.equal(r.state,'local_data_preserved');assert.equal(r.local_differences,1);assert.equal(r.cache_complete,false);
