@@ -1,1 +1,30 @@
 #message{position:sticky;top:0;z-index:10;padding:10px 15px;background:#1a3048;border:1px solid #385b7d;border-radius:7px;min-height:44px}#message.bad{background:#40232c;color:#ffabb3}#targetCodes{width:350px}#scope{max-width:250px;white-space:normal}#providerSummary>span{padding:8px 12px;border:1px solid #39506c;border-radius:7px}#masterPage,#quotePage{color:#a4b1c7;font-size:12px}.row{margin-bottom:10px}#capabilities{max-height:380px;overflow:auto}.two-col{align-items:start}td .bad{white-space:normal}button[disabled]{pointer-events:none}
+
+#quoteTable .snapshot{color:#dfbf7a}
+
+.embedded{color-scheme:light;--bg:#f4f6f9;--panel:#fff;--line:#d9e0ea;--muted:#667085;--text:#172b4d;--accent:#175cd3;--red:#b42318;--green:#067647}
+.embedded body{background:var(--bg)}
+.embedded header{justify-content:flex-end;padding:10px 4px;background:transparent;border:0}
+.embedded header>div,.embedded header nav a,.embedded .intro .badge,.embedded footer{display:none}
+.embedded main{max-width:none;padding:0;gap:14px}
+.embedded .panel{padding:16px;border-radius:8px}
+.embedded .metrics article{background:#f5f8fc}
+.embedded input,.embedded select,.embedded button{background:#fff;border-color:#bcc8d8;color:var(--text)}
+.embedded .primary{background:#175cd3;color:#fff;border-color:#175cd3}
+.embedded th{background:#eef3f9}
+.embedded pre{background:#f5f8fc}
+.embedded #message{position:static;background:#eef5ff;border-color:#b7cff1;overflow-wrap:anywhere}
+.embedded #message.bad{background:#fff0f0;color:#b42318;border-color:#f0b8bd}
+.embedded .warning{background:#fffaeb;border-color:#f4d68a;color:#854a0e}
+.embedded summary{color:#175cd3}
+.embedded #quoteTable .snapshot{color:#935f0d}
+
+/* Embedded workspace sections keep the shared engine but show one subject. */
+.embedded,.embedded body{height:auto;min-height:0}.embedded body{font-family:Inter,'Microsoft YaHei',sans-serif;font-size:13px;background:#fff;margin:0;overflow-x:hidden}
+.embedded header{min-height:0;height:auto;padding:0 0 7px}.embedded header button{font-size:12px;min-height:28px;padding:4px 9px}.embedded main{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;min-width:0}.embedded .panel{padding:11px;margin:0;min-width:0}.embedded h2{font-size:14px;margin:0 0 8px}.embedded .hint,.embedded p{font-size:12px;line-height:1.6;margin:6px 0}.embedded .row{gap:8px;margin-bottom:8px;flex-wrap:wrap}.embedded label{font-size:12px}.embedded input,.embedded select,.embedded button{font-size:13px;min-height:30px;padding:4px 8px}.embedded #targetCodes{max-width:100%;width:300px}.embedded #message{font-size:12px;min-height:0;padding:7px 9px}.embedded .warning{padding:8px;font-size:12px}.embedded .two-col{display:contents}.embedded table{font-size:12px;min-width:560px}.embedded th,.embedded td{padding:6px 8px;line-height:1.45}.embedded th{position:sticky;top:0;z-index:2}.embedded #masterTable,.embedded #quoteTable,.embedded #batchTable,.embedded #consumerTable{max-height:430px;overflow:auto;border:1px solid var(--line);border-radius:5px}.embedded #providerSummary>span{font-size:12px;padding:5px 8px}.embedded body[data-center-section] .intro,.embedded body[data-center-section] .metrics{display:none}
+.embedded body[data-center-section="registry"] #center-collector,.embedded body[data-center-section="registry"] #center-quotes,.embedded body[data-center-section="registry"] #center-consumers,.embedded body[data-center-section="registry"] #center-batches{display:none}
+.embedded body[data-center-section="collector"] #center-registry,.embedded body[data-center-section="collector"] #center-master,.embedded body[data-center-section="collector"] #center-quotes,.embedded body[data-center-section="collector"] #center-consumers,.embedded body[data-center-section="collector"] #center-batches{display:none}
+.embedded body[data-center-section="quotes"] #center-registry,.embedded body[data-center-section="quotes"] #center-master,.embedded body[data-center-section="quotes"] #center-collector,.embedded body[data-center-section="quotes"] #center-consumers,.embedded body[data-center-section="quotes"] #center-batches{display:none}
+.embedded body[data-center-section="consumers"] #center-registry,.embedded body[data-center-section="consumers"] #center-master,.embedded body[data-center-section="consumers"] #center-collector,.embedded body[data-center-section="consumers"] #center-quotes,.embedded body[data-center-section="consumers"] #center-batches{display:none}
+.embedded body[data-center-section="batches"] #center-registry,.embedded body[data-center-section="batches"] #center-master,.embedded body[data-center-section="batches"] #center-collector,.embedded body[data-center-section="batches"] #center-quotes,.embedded body[data-center-section="batches"] #center-consumers{display:none}
+@media(max-width:600px){.embedded input,.embedded button,.embedded select{min-height:36px}.embedded .panel{padding:9px}.embedded #targetCodes{width:100%}}

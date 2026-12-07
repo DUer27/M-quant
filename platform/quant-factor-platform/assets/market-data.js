@@ -8,27 +8,29 @@ export function chinaTime(value) {
   return new Date(value).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false });
 }
 
-export function mountMarketDataPanel({ isVisible = () => true } = {}) {
+export function mountMarketDataPanel({ isVisible = () => true,onAllMarketStatus=()=>{} } = {}) {
   const panel = document.querySelector('#market-data-panel');
   if (!panel) return;
-  const field = (name) => panel.querySelector(`[data-market="${name}"]`);
+  const field = (name) => panel.querySelector(`[data-market="${name}"]`)||document.querySelector(`[data-market="${name}"]`);
   const refreshButton = field('refresh');
   const details = field('signals');
   const allPanel = document.querySelector('#all-market-daily-panel');
   let allState = null;
-  const allField = name => allPanel?.querySelector(`[data-all-market="${name}"]`);
+  const allField = name => allPanel?.querySelector(`[data-all-market="${name}"]`)||document.querySelector(`[data-all-market="${name}"]`);
   async function refreshAllMarket() {
     if (!allPanel) return;
     try {
-      const status = await json('/market-data-api/all-market'); allState = status;
+      const status = await json('/market-data-api/all-market'); allState = status;onAllMarketStatus(status);
       const labels = { not_started:'等待首次检查', preparing:'正在准备', running:'更新中', ready:'全部已更新', partial:'部分待补齐', failed:'更新失败', interrupted:'等待恢复', paused:'已暂停', waiting:'等待历史补采结束', stale:'等待最新交易日更新' };
       const incremental=status.mode==='unified-incremental';
       allField('state').textContent = incremental&&status.state==='ready'?'本阶段已核验':labels[status.state] || status.state;
       const count = status.coverage || {}, exchanges = status.universe_counts;
-      allField('coverage').textContent = (incremental?`当前阶段 ${status.stage_size}只 / 股票库${status.universe_total||'待核验'}只 · `:'')+`目标交易日 ${status.expected_date || '待核验'} · 已检查 ${count.processed || 0}/${count.total || '待核验'}只 · 最新 ${count.fresh || 0}只 · 日期待核实 ${count.stale || 0}只 · 失败 ${count.failed || 0}只` + (exchanges ? `（沪${exchanges.sh}、深${exchanges.sz}、北${exchanges.bj}）` : '') + (!incremental&&status.universe_complete === false ? '；全市场名单完整性尚未确认' : '');
+      const checked=status.running?status.expected_date:status.checked_date||status.expected_date;
+      allField('coverage').textContent = (incremental?`获取范围 ${status.stage_size}只 / 名单${status.universe_total||'待核验'}只 · `:'')+`当前目标 ${status.expected_date || '待核验'} · 最近核验 ${checked||'待核验'} · 已检查 ${count.processed || 0}/${count.total || '待核验'}只 · 通过 ${count.fresh || 0}只 · 待核验 ${count.stale || 0}只 · 失败 ${count.failed || 0}只` + (exchanges ? `（沪${exchanges.sh}、深${exchanges.sz}、北${exchanges.bj}）` : '') + (!incremental&&status.universe_complete === false ? '；全市场名单完整性尚未确认' : '');
       allField('schedule').textContent = `自动更新${status.enabled ? '已开启' : '已暂停'} · 北京时间 ${status.schedule_time} 收盘后检查；失败间隔${status.retry_interval_minutes||30}分钟，目标每日最多3次。`+(incremental?`${status.successful_days_per_stage}个不同交易日通过后逐级扩大；本阶段已通过${status.successful_days||0}日。`:'新上市自动纳入，退市档案保留。');
       allField('message').textContent = status.message || status.scope_note;
       allField('refresh').disabled = status.running;
+      const expand=allField('expand');if(expand){expand.hidden=!incremental;expand.disabled=!status.can_expand;expand.textContent=status.expansion_size?'扩到 '+status.expansion_size+' 只并检查':'已到全名单阶段';}
       if(incremental)allField('refresh').textContent='立即日更当前阶段';
       allField('toggle').textContent = status.enabled ? '暂停全A自动更新' : '开启全A自动更新';
       const list = allField('failures'); list.replaceChildren();
@@ -41,6 +43,7 @@ export function mountMarketDataPanel({ isVisible = () => true } = {}) {
     catch (error) { allField('message').textContent = error.message; }
   }
   allField('refresh')?.addEventListener('click', () => updateAllMarket({action:'refresh'}));
+  allField('expand')?.addEventListener('click', () => updateAllMarket({action:'expand'}));
   allField('toggle')?.addEventListener('click', () => updateAllMarket(allState?.enabled ? {action:'pause'} : {enabled:true}));
   const sourceNames = { eastmoney: '东方财富', tencent: '腾讯', sina: '新浪' };
   function paragraph(parent, value) {

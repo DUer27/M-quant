@@ -3,14 +3,15 @@ export function mountSourceRefresh({root,select:externalSelect,onData,onCache,on
   if(!root)return;
   const field=name=>root.querySelector(`[data-source-control="${name}"]`),select=externalSelect||field('select');
   const status=field('status'),fetchButton=field('fetch'),cacheButton=field('cache');
-  let config=null,busy=false,generation=0,latest=null;
+  let config=null,busy=false,generation=0,latest=null,loadedCount=0;
   const request=async(url,options)=>{
     const r=await fetcher(url,options);if(r.status===401){onAuthRequired();throw Error('登录已失效，请重新登录后重试');}const v=await r.json();if(!r.ok)throw Error(v.error||v.reason||'请求失败');return v;
   };
   const describe=()=>{
+    const item=config?.sources.find(s=>s.id===select.value);
     if(select.value==='a-share-unified'){
-      field('description').textContent='已合并新浪独立日线、全A历史和2026日K；搜索股票后可查看日、周、月、季、年K及盘后量额。缺失字段按同股同日核验补充，未提供的值保留缺失。';
-      fetchButton.disabled=true;
+      field('description').textContent='点击获取当前阶段日K，核验通过后自动合并到模拟盘；日、周、月、季、年K从同一记录生成。重复日期复用，新增日期追加，缺失字段保留缺失。';
+      fetchButton.disabled=busy||!item;
       const link=field('paper');if(link)link.href='/paper/?source=a-share-unified';
       return;
     }
@@ -20,20 +21,20 @@ export function mountSourceRefresh({root,select:externalSelect,onData,onCache,on
       const link=field('paper');if(link)link.href='/paper/?source='+encodeURIComponent(select.value);
       return;
     }
-    const item=config?.sources.find(s=>s.id===select.value);
     field('description').textContent=item?`${item.name} · 当前配置${item.count}只。${item.note}`:'导入数据只能本地观察，不能从来源获取。';
     fetchButton.disabled=busy||!item;
     const link=field('paper');if(link)link.href='/paper/?source='+encodeURIComponent(select.value);
   };
   const formatTime=value=>!value?'未知':/^\d{4}-\d{2}-\d{2}$/.test(value)?value:new Date(value).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false});
   function preview(data) {
+    loadedCount=data.meta.available;
     if(onData)return onData(data)!==false;
     latest=data;
     const overview=field('overview');
     if(overview){
       overview.replaceChildren();
       const dates=[...new Set(data.symbols.map(s=>s.provenance?.sourceDate).filter(Boolean))].sort();
-      for(const [label,value] of [['当前来源',data.meta.source],['可用股票',data.meta.available+'/'+data.meta.requested],['数据日期',dates.length===1?dates[0]:dates.length?dates[0]+' — '+dates.at(-1):'未知'],['待核对',String(data.meta.unavailable?.length||0)+'只']]){
+      for(const [label,value] of [['当前来源',data.meta.source],[data.meta.publication?'模拟盘已同步':'可用股票',data.meta.publication?data.meta.publication.stocks+'只':data.meta.available+'/'+(data.meta.acquisitionRequested||data.meta.requested)],['数据日期',dates.length===1?dates[0]:dates.length?dates[0]+' — '+dates.at(-1):'未知'],['待核对',String(data.meta.unavailable?.length||0)+'只']]){
         const card=document.createElement('div'),title=document.createElement('span'),v=document.createElement('strong');title.textContent=label;v.textContent=value;card.append(title,v);overview.append(card);
       }
     }
@@ -54,7 +55,7 @@ export function mountSourceRefresh({root,select:externalSelect,onData,onCache,on
       const data=await request('/market-data-api/source-data?source='+encodeURIComponent(source),{cache:'no-store'});
       if(token!==generation||select.value!==source)return false;
       if(preview(data)===false)throw Error('行情未通过页面校验，旧数据保留');
-      if(!quiet)status.textContent=`状态已更新 · 可用${data.meta.available}/${data.meta.requested}只 · 本次仅读取缓存，未发起取数。`;
+      if(!quiet)status.textContent=data.meta.publication?`状态已更新 · 模拟盘已同步${data.meta.publication.stocks}只 · 当前载入${data.meta.available}只，其余可搜索读取 · 本次仅读取缓存，未发起取数。`:`状态已更新 · 可用${data.meta.available}/${data.meta.acquisitionRequested||data.meta.requested}只 · 本次仅读取缓存，未发起取数。`;
       return true;
     }catch(e){if(token===generation)status.textContent='读取失败：'+e.message+'；保留旧显示，请勿当作本轮新数据。';return false;}
   }
@@ -68,7 +69,7 @@ export function mountSourceRefresh({root,select:externalSelect,onData,onCache,on
         setTimer(()=>poll(source,before,deadline,attempt+1),2000);return;
       }
       const loaded=await cache({quiet:true});if(!loaded){release();return;}
-      status.textContent=s.run&&s.run!==before?`新取数轮次已结束：${({partial:'部分完成',failed:'失败',synced:'同步完成',sample_available:'已取得样本',ready:'已完成'})[s.state]||s.state}${s.error?' · '+s.error:''}。已重新读取缓存，请核对源时间和覆盖；任务结束不代表全部成功或实时更新。`:'未确认新的完成轮次，旧数据保持；请在采集监控核查。';
+      status.textContent=s.paper_publication?.run_id===s.run&&s.paper_publication.state==='published'?`已合并到模拟盘 ${s.paper_publication.stocks} 只股票，数据截至 ${s.paper_publication.target}；当前载入 ${loadedCount} 只，其余可按股票搜索读取。`:s.run&&s.run!==before?`新取数轮次已结束：${({partial:'部分完成',failed:'失败',synced:'同步完成',sample_available:'已取得样本',ready:'已完成'})[s.state]||s.state}${s.error?' · '+s.error:''}。已重新读取缓存，请核对源时间和覆盖；任务结束不代表全部成功或实时更新。`:'未确认新的完成轮次，旧数据保持；请在采集监控核查。';
       release();
     }catch(e){status.textContent='同步状态读取失败：'+e.message+'；未确认本轮完成。';release();}
   }
@@ -86,7 +87,7 @@ export function mountSourceRefresh({root,select:externalSelect,onData,onCache,on
   async function initialize() {
     try{
       config=await request('/market-data-api/source-options',{cache:'no-store'});
-      if(!externalSelect){select.replaceChildren();const groups=new Map();for(const source of config.sources){const group=source.id.startsWith('tdx')?'通达信 · 需后端本机客户端':'公网来源 · 无需通达信';if(!groups.has(group)){const node=document.createElement('optgroup');node.label=group;groups.set(group,node);select.append(node);}const o=document.createElement('option');o.value=source.id;o.textContent=source.name;groups.get(group).append(o);}select.value=config.sources.some(s=>s.id==='sina')?'sina':config.sources[0]?.id;}
+      if(!externalSelect){select.replaceChildren();const groups=new Map();for(const source of config.sources){const group=source.id.startsWith('tdx')?'通达信 · 需后端本机客户端':'公网来源 · 无需通达信';if(!groups.has(group)){const node=document.createElement('optgroup');node.label=group;groups.set(group,node);select.append(node);}const o=document.createElement('option');o.value=source.id;o.textContent=source.name;groups.get(group).append(o);}select.value=config.sources.some(s=>s.id==='a-share-unified')?'a-share-unified':config.sources.some(s=>s.id==='sina')?'sina':config.sources[0]?.id;}
       else for(const source of config.sources){const option=[...select.options].find(o=>o.value===source.id);if(option)option.textContent=source.name;}
       describe();if(!externalSelect&&isVisible())await cache();
     }catch(e){status.textContent='来源列表读取失败：'+e.message;fetchButton.disabled=true;}

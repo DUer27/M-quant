@@ -10,7 +10,7 @@
       }
     </script>
     <title>量化因子策略平台</title>
-    <link rel="stylesheet" href="/assets/styles.css?v=20261127-merged-data-model" />
+    <link rel="stylesheet" href="/assets/styles.css?v=20261207-workspace" />
     <script src="/config/app-config.js"></script>
     <link rel="stylesheet" href="/assets/return-mapping.css?v=20261130-collapsible-notes-v1" />
     <link rel="stylesheet" href="/assets/factor-activity-lab.css?v=20261130-summary-v1" />
@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="/assets/backtest-database.css?v=20261207-runtime-exceptions" />
     <link rel="stylesheet" href="/assets/comparison-charts.css?v=20261201" />
     <link rel="stylesheet" href="/assets/history-data.css?v=20261128" />
+    <link rel="stylesheet" href="/assets/collection-workspace.css?v=20261207-workspace" />
   </head>
   <body>
     <div class="app-shell">
@@ -66,250 +67,202 @@
           </div>
         </header>
 
-        <div id="data-collection-view" class="view" aria-labelledby="data-collection-title">
-          <section class="panel collection-center-intro">
-            <div><p class="eyebrow">数据服务</p><h2 id="data-collection-title">数据采集中心</h2><p>集中查看行情采集、更新进度、图表和质量检查。切换页面不会停止后台采集。</p></div>
-            <div><a class="paper-nav-link" href="/market-center/">打开统一行情中心 · 股票主表与共享行情</a><span class="collection-center-note">原采集与历史补采入口保留 · 分钟闭合仍待核实</span></div>
-          </section>
-          <section class="panel unified-source-panel" id="collection-source-controls" aria-label="选择来源与刷新获取">
-            <div class="panel-head"><div><h2>取数与覆盖</h2><p>选择来源 → 获取最新数据 → 核对覆盖与日期。自动采集的开关在采集监控中管理。</p></div></div>
-            <div class="intraday-toolbar"><label>数据来源 <select data-source-control="select"></select></label><button type="button" data-source-control="fetch" disabled>获取最新数据</button><button type="button" data-source-control="cache">刷新状态</button><a data-source-control="paper" href="/paper/">在模拟盘查看</a></div>
-            <div data-source-control="overview" class="source-overview" aria-label="当前来源覆盖"></div><p data-source-control="status" class="source-action-status" role="status"></p>
-            <details class="source-detail"><summary>查看逐股数据与来源说明</summary><p data-source-control="description" class="library-source"></p><label>筛选股票 <input type="search" data-source-control="filter" placeholder="名称或代码"></label><div data-source-control="preview" class="intraday-table-scroll"></div></details>
-          </section>
-
-          <div class="collection-center-tabs view-subnav-actions" role="tablist" aria-label="数据采集中心功能">
-            <button id="collection-tab-sources" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="source-catalog-panel" data-collection-target="sources">数据来源</button>
-            <button id="collection-tab-history" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="history-data-panel" data-collection-target="history">历史数据</button>
-            <button id="collection-tab-stocks" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="stock-library-panel" data-collection-target="stocks">股票数据管理库</button>
-            <button id="collection-tab-monitor" type="button" role="tab" class="active" aria-selected="true" aria-controls="collection-monitor-pane" data-collection-target="monitor">采集监控</button>
-            <button id="collection-tab-charts" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="collection-charts-pane" data-collection-target="charts">行情图表</button>
-            <button id="collection-tab-quality" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="collection-quality-pane" data-collection-target="quality">质量与记录</button>
-            <button id="collection-tab-daily" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="market-data-panel" data-collection-target="daily">日线更新</button>
-          </div>
-        <section id="source-catalog-panel" class="panel market-data-panel" data-collection-pane="sources" role="tabpanel" aria-labelledby="collection-tab-sources" hidden>
-          <div class="panel-head"><div><h2>数据采集来源</h2><p>现有网络行情与通达信直连分开管理。来源分类不代表已成功接入。</p></div><button type="button" data-sources="reload">重新加载 / 丢弃草稿</button></div>
-          <p data-sources="summary">读取来源分类…</p>
-          <div data-sources="categories" class="source-category-grid"></div>
-          <p data-sources="warning" class="library-source"></p>
-          <details class="collection-advanced"><summary>通达信历史：覆盖、修订与失败明细</summary>
-        <section class="paper-side-card history-evidence" id="tdx-history-panel" aria-label="通达信历史日线同步">
-          <h3>通达信日线同步记录</h3><p>在上方选择通达信历史日线，点击“获取最新数据”启动同步；此处只核对结果。</p>
-          <strong data-tdx-history="state" role="status">正在连接…</strong>
-          <div class="paper-side-metrics"><span>目标股票<strong data-tdx-history="total">—</strong></span><span>本轮达标<strong data-tdx-history="ready">—</strong></span></div>
-          <p data-tdx-history="summary"></p><p data-tdx-history="time" class="library-source"></p>
-          <p data-tdx-history="message" role="status" aria-live="polite"></p>
-          <details><summary>逐股条数、日期与失败原因</summary><div data-tdx-history="results" class="paper-history-results"></div></details>
-          <small>每批5只，目标每股最近250根；独立不复权缓存。下载会使客户端短暂显示加载窗口。仅手动同步，不改变原自动采集开关。</small>
-        </section>
-          </details>
-          <h3>通达信官方客户端 · 首批试验股票</h3>
-          <p>先选择1—3只进行独立取数验证。保存名单不会启动采集，点击下方取数按钮后才请求行情。</p>
-          <div class="intraday-toolbar"><label>搜索股票库 <input type="search" data-sources="search" placeholder="股票代码或名称"></label><strong data-sources="selected">0/3只</strong><button type="button" data-sources="library">进入股票库 / 添加股票</button></div>
-          <div class="intraday-table-scroll source-selection-scroll"><table><thead><tr><th>试验选择</th><th>代码</th><th>名称</th><th>市场</th><th>入库分类</th></tr></thead><tbody data-sources="rows"></tbody></table></div>
-          <div class="intraday-toolbar" aria-label="数据来源股票分页"><button type="button" data-sources="previous">上一页</button><span data-sources="page-info" role="status" aria-live="polite"></span><button type="button" data-sources="next">下一页</button></div>
-          <div class="market-data-actions"><button type="button" data-sources="save" disabled>保存通达信名单（不启动采集）</button><span data-sources="message" role="status" aria-live="polite"></span></div>
-          <section class="tdx-observation" aria-label="通达信取数结果">
-            <p class="library-source">此处保留3股报价/分钟权限试验的当轮样本。50只历史日线的下载、同步与逐股条数在本页“通达信历史：覆盖、修订与失败明细”查看，两类任务分开保存。</p>
-            <div class="panel-head"><h3>通达信独立取数</h3><strong data-sources="tdx-state" role="status">等待首次取数</strong><button type="button" data-sources="probe">开始一次通达信取数</button></div>
-            <p>经本机通达信官方接口读取报价、盘口、最近5条日线，并尝试最近240根分钟K线。分钟按客户端实际权限返回；每轮至少间隔60秒。本批只读、手动观察，不调用账户或下单接口。原公共直连试验记录独立保留。</p>
-            <p data-sources="tdx-summary" aria-live="polite"></p><div data-sources="tdx-results"></div>
-            <details open><summary>站点、失败原因与响应证据</summary><div data-sources="tdx-attempts"></div></details>
-          </section>
-        </section>
-          <section id="history-data-panel" class="panel history-data-panel" data-collection-pane="history" role="tabpanel" aria-labelledby="collection-tab-history" hidden>
-            <div class="panel-head"><div><p class="eyebrow">历史行情档案</p><h2>历史数据</h2><p>统一查看本机历史库存、逐年覆盖与待补齐项目，供后续回测选择数据版本。</p></div><button type="button" data-history="refresh">刷新目录</button></div>
-            <p class="history-notice">2009—2026是管理目标，不代表已经下载完整。库存检查只读取本机文件，不触发联网补采；2026年尚未发生的日期不计入待补齐。</p>
-            <div data-history="cards" class="history-cards" aria-live="polite"></div>
-            <section class="history-backfill" aria-label="2009年以来真实日线补采"><div class="history-section-head"><h3>真实历史补采</h3><span data-history="backfill-state">读取任务状态</span></div><div data-history="backfill-summary" role="status" aria-live="polite"></div><progress data-history="backfill-progress" max="100" value="0" aria-label="历史补采进度"></progress><p data-history="backfill-note"></p><div class="history-actions"><button type="button" data-history="backfill-resume">开始 / 继续补采</button><button type="button" data-history="backfill-pause" disabled>暂停补采</button><button type="button" data-history="backfill-audit">将已补采数据更新到库存</button><button type="button" data-history="backfill-report">查看完成核验清单</button></div><details><summary>最近补采失败项目</summary><ul data-history="backfill-errors"><li>暂无任务记录</li></ul></details><details data-history="backfill-review" hidden><summary>本轮文件核验与待处理项</summary><div data-history="backfill-review-content"></div></details></section>
-            <form data-history="target-form" class="history-target"><strong>管理范围</strong><label>起始年份<input data-history="start" type="number" value="2009" min="2009" max="2026" step="1" required></label><label>结束年份<input data-history="end" type="number" value="2026" min="2009" max="2026" step="1" required></label><button type="submit">保存管理范围</button><span data-history="cutoff"></span></form>
-            <div class="history-actions"><label>检查范围<select data-history="scope"><option value="managed">管理库中的日线股票</option><option value="local">本机已存的全部股票文件</option></select></label><button type="button" data-history="audit">检查本机历史库存</button><button type="button" data-history="cancel" disabled>停止本次检查</button><button type="button" data-history="export">导出覆盖清单</button></div>
-            <p data-history="message" role="status" aria-live="polite">打开本页后读取历史目录。</p>
-            <div data-history="progress" class="history-progress" hidden></div>
-            <details class="history-file-errors"><summary>查看库存检查中的文件问题</summary><ul data-history="errors"><li>尚未检查。</li></ul></details>
-            <div class="history-section-head"><h3>逐年库存</h3><span>点击年份筛选。已发现记录不等于当年覆盖完整。</span></div>
-            <div data-history="years" class="history-years" aria-label="2009年至2026年历史库存"></div>
-            <form data-history="filter-form" class="history-filters"><label>年份<select data-history="year"><option value="all">全部年份</option></select></label><label>频率<select data-history="frequency"><option value="all">日线与分钟</option><option value="1d">日线</option><option value="1m">分钟候选</option></select></label><label>复权口径<select data-history="adjust"><option value="all">全部口径</option><option value="none">不复权</option><option value="qfq">前复权</option><option value="hfq">后复权</option></select></label><label>股票搜索<input data-history="search" type="search" placeholder="代码或名称" maxlength="60"></label><button type="submit">查询</button><button type="button" data-history="reset">重置筛选</button></form>
-            <div class="history-table-scroll"><table><thead><tr><th>股票 / 数据集</th><th>频率 / 口径</th><th>实际记录区间</th><th>库存记录</th><th>来源</th><th>质量与回测准入</th><th>查看</th></tr></thead><tbody data-history="rows"><tr><td colspan="7">尚未读取库存目录。</td></tr></tbody></table></div>
-            <div class="history-pagination"><button type="button" data-history="previous">上一页</button><span data-history="page"></span><button type="button" data-history="next">下一页</button></div>
-            <details data-history="preview" class="history-preview"><summary>原始记录预览</summary><p data-history="preview-title">选择数据集的“查看记录”。</p><div class="history-table-scroll" data-history="preview-rows"></div></details>
-            <div class="history-bottom"><section><h3>回测数据准备清单</h3><div data-history="requirements"></div></section><section><h3>数据保存与版本</h3><p data-history="storage"></p><p>页面负责管理；原始行情保留在本机目录。每次检查保存独立清单和文件指纹，不修改行情，也不将旧回测净值当作历史行情。</p><p>通过“开始 / 继续补采”执行2009年以来真实原价日线下载；来源拒绝或限流时暂停，失败单独保留。复权因子、历史状态和分钟历史仍需补充核验。</p></section></div>
-          </section>
-        <section id="intraday-trial-panel" class="panel market-data-panel" aria-label="盘中数据采集">
-          <div class="panel-head">
-            <div><h2>盘中数据</h2><span>报价、五档盘口与分钟走势 · 仅观察</span></div>
-            <div class="market-data-actions"><strong data-intraday="state">正在连接…</strong></div>
-          </div>
-          <div id="collection-monitor-pane" data-collection-pane="monitor" role="tabpanel" aria-labelledby="collection-tab-monitor">
-          <section class="service-health-card" data-service="card" data-tone="waiting" aria-label="后台常驻与中断告警">
-            <div class="panel-head"><h3>后台常驻与中断告警</h3><strong data-service="state" role="status">读取守护状态…</strong></div>
-            <p data-service="description">服务与行情来源分开检查。</p><p class="library-source"><span data-service="heartbeat"></span> · <span data-service="retry"></span></p>
-            <details><summary>查看最近中断、恢复与停止记录</summary><ol data-service="events"></ol></details>
-          </section>
-          <section id="automatic-collection-monitor" class="collection-monitor" data-monitor="card" data-tone="waiting" aria-label="自动采集监控">
-            <div class="collection-monitor-head">
-              <div><p class="collection-eyebrow" data-intraday="pool-label">自动采集监控</p><h3 data-monitor="status" role="status" aria-live="polite">正在连接后台…</h3><p data-monitor="description">读取真实后台状态和采集记录。</p></div>
-              <div class="market-data-actions"><button type="button" data-intraday="automatic" disabled>读取开关中…</button><button type="button" data-intraday="probe">手动采集一次</button></div>
-            </div>
-            <div class="collection-kpis">
-              <div><span>自动采集开关</span><strong data-monitor="enabled">—</strong><small>仅在交易时段自动请求</small></div>
-              <div><span>当前采集间隔</span><strong data-monitor="interval">—</strong><small>按数据类型分别调度，异常自动降频</small></div>
-              <div><span>下一次盘中自动采集</span><strong data-monitor="next">等待后台确认</strong><small data-monitor="next-at"></small><small data-monitor="next-reason"></small></div>
-              <div><span>今日自动完成</span><strong data-monitor="auto-count">—</strong><small data-monitor="last-auto">仅统计自动触发的盘中轮次</small></div>
-            </div>
-            <div class="collection-progress-grid">
-              <div><div class="collection-progress-label"><span>本轮报价与盘口</span><strong data-monitor="quotes">—</strong></div><div class="collection-progress-track"><div data-monitor="quote-progress" role="progressbar" aria-label="本轮报价覆盖" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div></div></div>
-              <div><div class="collection-progress-label"><span>本轮分钟数据</span><strong data-monitor="minutes">—</strong></div><div class="collection-progress-track"><div data-monitor="minute-progress" role="progressbar" aria-label="本轮分钟覆盖" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div></div></div>
-            </div>
-            <p class="collection-result">最近完成：<strong data-monitor="result">尚无记录</strong></p>
-            <div class="split-lane-grid" data-intraday="lanes" hidden></div>
-            <div class="market-data-actions"><button type="button" data-intraday="probe-quote" disabled>只更新报价</button><button type="button" data-intraday="probe-minute" disabled>只更新分钟</button></div>
-            <p data-monitor="scope" class="library-source"></p>
-            <div class="collection-timeline"><h4>最近自动采集动态</h4><ol data-monitor="timeline"><li>读取中…</li></ol></div>
-            <div class="collection-monitor-footer"><span data-monitor="heartbeat">等待后台状态</span><span>网页每5秒同步状态 · 倒计时每秒变化 · 服务需保持运行</span></div>
-            <span data-intraday="monitor-connection" class="library-source"></span>
-          </section>
-          <p data-intraday="summary"></p>
-          <p data-intraday="pool-version" class="library-source"></p>
-          <p data-intraday="freshness"></p>
-          <p data-intraday="source-health" class="library-source" role="status"></p>
-          <p data-intraday="notice" role="status" aria-live="polite"></p>
-          <p data-intraday="schedule" class="library-source"></p>
-          </div>
-          <div id="collection-charts-pane" data-collection-pane="charts" role="tabpanel" aria-labelledby="collection-tab-charts" hidden>
-          <div class="intraday-toolbar">
-            <label>选择股票 <select data-intraday="stock" aria-label="选择图表股票"></select></label>
-            <label>报价来源 <select data-intraday="quote-source" aria-label="选择报价来源"><option value="sina.quote">新浪</option><option value="tencent.quote">腾讯</option></select></label>
-            <label>量额指标 <select data-intraday="activity-metric" aria-label="选择成交指标"><option value="volume">成交量</option><option value="amount">成交额</option></select></label>
-            <label>走势 <select data-intraday="price-view" aria-label="选择走势类型"><option value="candles">K线</option><option value="line">分时线</option></select></label>
-            <label>周期 <select data-intraday="candle-period" aria-label="选择K线周期"><option value="intraday">日内 · 1分钟</option><option value="week">周K · 最近12周</option><option value="month">月K · 最近12月</option></select></label>
-            <label>日内范围 <select data-intraday="candle-window" aria-label="选择日内K线显示范围"><option value="all">当天全部</option><option value="60">最近60根</option><option value="30">最近30根</option><option value="custom" disabled>自定义缩放范围</option></select></label>
-            <label>筛选列表 <input data-intraday="chart-filter" type="search" placeholder="股票名称或代码" aria-label="筛选图表股票列表"></label>
-            <span>点击排行或状态卡切换股票 · 红涨绿跌 · 概览始终统计当前来源的整个股票池</span>
-          </div>
-          <div data-chart="overview" class="intraday-overview" aria-label="股票池概览"></div>
-          <p data-chart="scope-note" class="library-source"></p>
-          <div class="intraday-chart-grid intraday-overview-grid">
-            <section class="intraday-chart-card"><h3>股票池涨跌分布 <small>仅当前股票池，非全市场</small></h3><div data-chart="breadth"></div></section>
-            <section class="intraday-chart-card"><h3>累计成交额 Top 6 <small>单一报价来源 · 元</small></h3><div data-chart="turnover"></div></section>
-          </div>
-          <div class="intraday-chart-grid">
-            <section class="intraday-chart-card"><h3>股票池涨跌排行 <small>较昨收 · 列表内滚动</small></h3><p data-chart="ranking-note" class="library-source"></p><div data-chart="changes" class="intraday-ranking-scroll" tabindex="0" aria-label="股票池涨跌排行列表"></div></section>
-            <section class="intraday-chart-card intraday-price-card">
-              <div data-chart="selected" class="intraday-selected"></div>
-              <div data-chart="selected-metrics" class="intraday-selected-metrics" aria-label="所选股票行情摘要"></div>
-              <p data-chart="minute-note" class="library-source"></p>
-              <p data-intraday="chart-error" class="library-source" role="status"></p>
-              <h3 data-chart="price-title">日内一分钟K线 · 元 · 红涨绿跌，灰色平盘</h3>
-              <div data-chart="viewport-controls" class="candle-viewport-controls" aria-label="K线缩放与平移">
-                <button type="button" data-intraday="candle-zoom-in" aria-label="放大K线">＋ 放大</button><button type="button" data-intraday="candle-zoom-out" aria-label="缩小K线">− 缩小</button>
-                <button type="button" data-intraday="candle-earlier">← 前移</button><button type="button" data-intraday="candle-later">后移 →</button>
-                <button type="button" data-intraday="candle-latest">回到最新</button><button type="button" data-intraday="candle-reset">重置</button>
-                <span data-chart="viewport-status" role="status"></span><small>价格和量额同步缩放 · Ctrl＋滚轮也可缩放</small>
-              </div>
-              <div data-chart="price" class="intraday-price-plot"></div>
-              <p data-chart="candle-inspector" class="candle-inspector" role="status">悬停、点选或键盘聚焦K线查看原始数值。</p>
-              <h3 data-chart="activity-title">分钟成交量（股）</h3><div data-chart="volume" class="intraday-volume-plot"></div>
-            </section>
-          </div>
-          <div class="intraday-chart-grid intraday-secondary-grid">
-            <section class="intraday-chart-card"><h3>所选股票五档盘口 <small>价格：元 · 数量：股</small></h3><div data-chart="book"></div></section>
-            <section class="intraday-chart-card"><h3>报价与分钟采集耗时 <small>独立展示最近20轮</small></h3><div data-chart="latency"></div></section>
-          </div>
-          <section class="intraday-chart-card intraday-health-card"><h3>数据覆盖与新鲜度 <small>当前选择的报价来源</small></h3><div data-chart="health-summary" class="intraday-health-summary"></div><details><summary>展开逐股状态与更新时间</summary><div data-chart="health" class="intraday-health-grid"></div></details></section>
-          </div>
-          <div id="collection-quality-pane" data-collection-pane="quality" role="tabpanel" aria-labelledby="collection-tab-quality" hidden>
-          <p data-intraday="storage" class="library-source" role="status"></p>
-          <section class="intraday-chart-card" aria-label="独立补采队列">
-            <div class="panel-head"><h3>独立补采队列 <small data-intraday="backfill-state">等待连接</small></h3><div class="market-data-actions"><button type="button" data-intraday="backfill-run" disabled>休市执行一项</button><button type="button" data-intraday="backfill-toggle">读取补采开关</button></div></div>
-            <p data-intraday="backfill-summary"></p><p data-intraday="backfill-note" class="library-source"></p>
-            <p data-intraday="backfill-explanation" class="backfill-explanation" role="status"></p>
-            <details><summary>查看最近20项任务与未完成原因</summary><div class="intraday-toolbar"><label>记录范围 <select data-intraday="backfill-filter"><option value="latest">最近数据日 · 当前股票池</option><option value="all">全部记录（含历史/移出股票）</option></select></label><span data-intraday="backfill-list-scope"></span></div><div class="intraday-table-scroll backfill-table"><table><thead><tr><th>股票</th><th>来源</th><th>日期</th><th>目标标签时段</th><th>未覆盖/目标标签</th><th>状态</th><th>请求尝试</th><th>原因与处理</th></tr></thead><tbody data-intraday="backfill-tasks"></tbody></table></div></details>
-          </section>
-          <section class="intraday-chart-card" aria-label="逐股更新诊断与定向恢复">
-            <div class="panel-head"><h3>逐股更新诊断与定向恢复</h3><label>显示 <select data-intraday="diagnostics-filter"><option value="attention">需关注与复查</option><option value="all">全部观测</option></select></label></div>
-            <p data-intraday="diagnostics-summary">等待逐股诊断</p>
-            <div class="intraday-table-scroll"><table><thead><tr><th>股票</th><th>来源 / 类型</th><th>阶段</th><th>观察结果</th><th>前次源时间</th><th>本次源时间</th><th>接收时间</th><th>内容</th><th>接收时源时间差</th></tr></thead><tbody data-intraday="diagnostics-entries"></tbody></table></div>
-            <details open><summary>定向恢复过程与预算</summary><div data-intraday="diagnostics-recovery"></div></details>
-          </section>
-          <div class="intraday-validation" aria-label="分钟标签与缺口核查">
-            <div class="panel-head"><h3>分钟标签与缺口核查 <small data-intraday="audit-state">等待样本</small></h3></div>
-            <p data-intraday="audit-summary"></p>
-            <details><summary>查看核查样本的时间标签、修订与疑似缺口</summary><div data-intraday="audit-details"></div></details>
-          </div>
-          <section class="intraday-chart-card" aria-label="分钟K线状态与策略准入">
-            <div class="panel-head"><h3>分钟K线状态与策略准入</h3><span class="tag neutral">观察与策略取数分开</span></div>
-            <p data-intraday="readiness-summary">等待使用规则检查…</p>
-            <details><summary>查看分钟池各股状态数量</summary><div class="intraday-table-scroll"><table><thead><tr><th>股票</th><th>时效状态</th><th>观察标签</th><th>可能形成中</th><th>边界标签待核实</th><th>闭合待验证</th><th>隔离候选</th><th>内部疑似缺失标签</th><th>边界待核查标签</th><th>策略使用</th></tr></thead><tbody data-intraday="readiness-rows"></tbody></table></div></details>
-            <div class="intraday-toolbar"><label>核查样本 <select data-intraday="readiness-stock" aria-label="选择分钟状态核查样本"></select></label><span>只读取已有数据，不额外请求行情。</span></div>
-            <p data-intraday="readiness-error" role="status"></p><div class="intraday-table-scroll" data-intraday="readiness-details"></div>
-            <details open><summary>来源核实与边界观测</summary>
-              <p data-intraday="source-review-summary">读取来源核实进度…</p>
-              <div data-intraday="source-review-references" class="library-source"></div>
-              <div data-intraday="source-review-records"></div>
-              <details><summary>尚缺哪些确认依据</summary><div data-intraday="source-review-pending"></div></details>
-              <p class="library-source">被动记录现有采集的3只核查样本，不增加行情请求；导入历史响应不计作新的盘中证据，不触发策略准入或统一连续验收。</p>
-            </details>
-          </section>
-          <section class="intraday-chart-card intraday-validation-card">
-            <div class="panel-head"><h3>盘中连续验收 <small data-intraday="validation-state">等待盘中记录</small></h3><div class="market-data-actions"><button type="button" data-intraday="begin-validation">开始新验收窗口</button><a data-intraday="validation-download" href="/market-data-api/intraday/validation?download=1">下载当前验收报告</a><a href="/market-data-api/intraday/validation?download=1">查看全天记录</a></div></div>
-            <p data-intraday="validation-window" class="library-source"></p>
-            <p data-intraday="validation-summary"></p><p class="library-source" data-intraday="validation-timing"></p>
-            <details><summary>查看验收条件与未通过原因</summary><div data-intraday="validation-reasons"></div></details>
-          </section>
-          <details><summary>查看两路报价原始数值</summary><div class="intraday-table-scroll"><table><tbody data-intraday="quotes"></tbody></table></div></details>
-          <p class="library-source" data-intraday="timestamp-note"></p>
-          <details><summary>查看一分钟接口样本</summary><div data-intraday="minutes"></div></details>
-          <details><summary>查看各来源接入耗时与失败记录</summary><div data-intraday="results"></div></details>
-          <details><summary>查看自动降频、恢复与暂停记录</summary><div data-intraday="events"></div></details>
-          <details><summary>查看最近20轮采集验收记录</summary><div data-intraday="history"></div></details>
-          </div>
-          <div class="intraday-toast-wrap"><div data-intraday="toast" class="intraday-toast" role="status" aria-live="polite" hidden></div><button type="button" data-intraday="dismiss-toast">清除弹出提示</button></div>
-        </section>
-        <section id="stock-library-panel" class="panel market-data-panel" data-collection-pane="stocks" role="tabpanel" aria-labelledby="collection-tab-stocks" hidden>
-          <div class="panel-head"><div><h2>股票数据管理库</h2><p>选择采集对象与数据类型。备用股票是采集示例，不代表投资建议。</p></div><button type="button" data-stock-library="reload">重新加载 / 丢弃草稿</button></div>
-          <p data-stock-library="summary">读取股票管理库…</p><p data-stock-library="message" role="status" aria-live="polite"></p>
-          <div class="stock-history-preparation">
-            <h3>换股后的历史数据准备</h3>
-            <p data-stock-library="preparation" role="status" aria-live="polite">读取准备进度…</p>
-            <div class="market-data-actions"><button type="button" data-stock-library="prepare">检查并准备历史</button><button type="button" data-stock-library="history-toggle">暂停自动准备</button></div>
-            <p>保存名单后，休市时自动检查历史并分批补采，每批最多3只。已通过校验的旧历史继续复用；当日更新状态另行显示。缺口可能涉及停牌，仍需核实。分钟数据是否闭合继续在质量页检查。</p>
-          </div>
-          <details class="stock-history-preparation" open><summary>历史日线缺口交叉核查</summary>
-            <p data-stock-library="gap-summary">等待核查记录…</p><button type="button" data-stock-library="review-gaps">核查历史缺口（每批最多3只）</button>
-            <div data-stock-library="gap-details"></div>
-            <p>列出缺失日期，尝试其他来源。找到的行情先保存为候选；多个来源都缺失也不能单独证明停牌。不会补零或直接拼接到主历史。</p>
-          </details>
-          <div class="intraday-toolbar"><label>搜索 <input data-stock-library="search" type="search" placeholder="股票代码或名称"></label><label>范围 <select data-stock-library="filter"><option value="all">全部股票</option><option value="original">原股票库</option><option value="tdx">通达信试验名单</option><option value="active">已选采集</option><option value="inactive">管理库备用</option><option value="sh">上海A股</option><option value="sz">深圳A股</option><option value="bj">北京A股</option></select></label><span>管理库容量6000只；报价池最多100只，分钟池暂保留50只、核查最多3只。科创板与北交所可收录，当前采集通道待适配。</span></div>
-          <div class="intraday-table-scroll"><table><thead><tr><th>代码</th><th>名称</th><th>日线</th><th>报价</th><th>分钟</th><th>核查</th><th>优先级</th><th>数据准备情况</th><th>操作</th></tr></thead><tbody data-stock-library="rows"></tbody></table></div>
-          <div class="intraday-toolbar" aria-label="股票管理库分页"><button type="button" data-stock-library="previous">上一页</button><span data-stock-library="page-info" role="status" aria-live="polite"></span><button type="button" data-stock-library="next">下一页</button></div>
-          <details><summary>批量加入股票管理库</summary><label>每行：代码,名称<textarea data-stock-library="import" rows="4" placeholder="600519,贵州茅台&#10;600036,招商银行"></textarea></label><button type="button" data-stock-library="add">加入草稿（默认不采集）</button></details>
-          <div class="market-data-actions"><button type="button" data-stock-library="preview">预览变更</button><button type="button" data-stock-library="apply" disabled>保存，下一轮生效</button></div>
-          <div data-stock-library="changes" class="library-source"></div>
-          <details><summary>恢复此前股票池名单</summary><label>版本 <select data-stock-library="restore-version"></select></label><button type="button" data-stock-library="restore">恢复所选名单</button><p>恢复会生成新版本。停采不会删除历史行情、缓存或运行记录。</p></details>
-        </section>
-        <section id="market-data-panel" class="panel market-data-panel" data-collection-pane="daily" role="tabpanel" aria-labelledby="collection-tab-daily" hidden>
-          <section aria-label="全A日线自动更新" id="all-market-daily-panel">
-            <div class="panel-head"><div><h2>收盘后日K自动更新</h2><span>沿用当前接口 · 分阶段扩量到沪深北全A</span></div><div class="market-data-actions"><strong data-all-market="state">正在连接…</strong><button type="button" data-all-market="refresh">立即日更当前阶段</button><button type="button" data-all-market="toggle">自动更新开关</button></div></div>
-            <p data-all-market="coverage" aria-live="polite">正在读取全A覆盖情况</p>
-            <p class="library-source" data-all-market="schedule"></p>
-            <p data-all-market="message"></p>
-            <details><summary>查看最新待补齐项目</summary><div data-all-market="failures"></div></details>
-          </section>
-          <div class="panel-head">
-            <div><h2>策略观察股票池日线</h2><span data-market="scope">当前日线股票池</span></div>
-            <div class="market-data-actions"><strong data-market="state">正在连接…</strong><button type="button" data-market="refresh">立即更新行情</button></div>
-          </div>
-          <p>数据截至 <strong data-market="date">尚未校验</strong> · <span data-market="coverage">等待校验</span></p>
-          <p class="library-source" data-market="schedule"></p>
-          <p data-market="message">按真实数据日期和覆盖率检查，不以文件生成时间代替行情时间。</p>
-          <p class="library-source" data-market="timing"></p>
-          <p class="library-source" data-market="scheduler"></p>
-          <details data-market="diagnostics"><summary>查看更新耗时、数据源与待补齐明细</summary><div data-market="diagnostic-list"></div></details>
-          <details><summary>最近10轮更新记录</summary><div data-market="run-list"></div></details>
-          <details data-market="signals"><summary>查看本轮观察信号</summary><div data-market="signal-list">新数据通过完整性检查后，才会展示本轮观察信号。</div></details>
-        </section>
-        </div>
+        <div aria-labelledby="data-collection-title" class="view" id="data-collection-view">
+<section class="panel collection-center-intro"><div><p class="eyebrow">DATA WORKSPACE</p><h2 id="data-collection-title">数据采集中心</h2><p>配置 → 执行 → 核验 → 查看数据。切换模块不会停止后台任务。</p></div><div class="collection-workspace-meta"><span data-workspace="connection">读取后台连接…</span><br/><span data-workspace="read-time">状态尚未读取</span></div></section>
+<div aria-label="数据采集中心功能" class="collection-center-tabs" role="tablist"><button aria-controls="collection-overview-module" aria-selected="true" class="active" data-collection-target="overview" id="collection-tab-overview" role="tab" tabindex="0" type="button">数据总览</button><button aria-controls="collection-config-module" aria-selected="false" data-collection-target="config" id="collection-tab-config" role="tab" tabindex="-1" type="button">采集配置</button><button aria-controls="collection-tasks-module" aria-selected="false" data-collection-target="tasks" id="collection-tab-tasks" role="tab" tabindex="-1" type="button">采集任务</button><button aria-controls="collection-assets-module" aria-selected="false" data-collection-target="assets" id="collection-tab-assets" role="tab" tabindex="-1" type="button">数据目录</button><button aria-controls="collection-quality-module" aria-selected="false" data-collection-target="quality" id="collection-tab-quality" role="tab" tabindex="-1" type="button">质量检查</button><button aria-controls="collection-charts-module" aria-selected="false" data-collection-target="charts" id="collection-tab-charts" role="tab" tabindex="-1" type="button">行情查看</button></div>
+<section aria-labelledby="collection-tab-overview" data-collection-pane="overview" id="collection-overview-module" role="tabpanel"><div class="collection-page-heading"><div><h2>数据总览</h2><p>查看范围、最近核验和发布结果，分别确认各条采集任务的状态。</p></div></div><div data-collection-leaf="overview/overview" id="collection-leaf-overview-overview"><section aria-labelledby="collection-expansion-title" class="panel collection-expansion" data-state="loading" id="collection-expansion">
+<div class="panel-head"><div><h3 id="collection-expansion-title">全市场日K · 范围与发布</h3><span aria-live="polite" data-expansion="state" role="status">正在读取扩展数量…</span></div><button data-expansion="details" type="button">查看日K任务</button></div>
+<div class="collection-expansion-grid">
+<article><span>当前日 K 获取池</span><strong data-expansion="pool">—</strong><small data-expansion="verified">等待核验状态</small></article>
+<article><span>较初始扩展</span><strong data-expansion="added">—</strong><small data-expansion="baseline">读取初始与当前数量</small></article>
+<article><span>已同步模拟盘</span><strong data-expansion="published">—</strong><small data-expansion="target">读取同步记录日期</small></article>
+</div>
+<p class="library-source" data-expansion="note">自动读取后台状态，不会启动取数任务。</p>
+</section><div class="collection-grid">
+<section class="collection-card collection-task-card"><h3>最近日K核验</h3><strong data-workspace="daily-state">读取中…</strong><p data-workspace="daily-summary"></p><p class="library-source" data-workspace="daily-dates"></p><button data-collection-jump="quality/daily" type="button">查看日K异常</button></section>
+<section class="collection-card collection-task-card"><h3>观察与分时通道</h3><strong data-workspace="intraday-state">读取中…</strong><p data-workspace="intraday-summary"></p><p class="library-source">分路报价、分钟采集独立于全市场日K。</p><button data-collection-jump="tasks/intraday" type="button">查看报价与分钟任务</button></section>
+<section class="collection-card collection-task-card"><h3>共享报价中心</h3><strong data-workspace="center-state">读取中…</strong><p data-workspace="center-summary"></p><p class="library-source">共享报价的目标数、新鲜度与日K覆盖分别统计。</p><button data-collection-jump="charts/quotes" type="button">查看共享报价</button></section>
+<section class="collection-card collection-task-card"><h3>已发布数据</h3><strong data-workspace="publication-state">读取中…</strong><p data-workspace="publication-summary"></p><p class="library-source">页面载入数、发布股票数与证券名录数量各自独立。</p><button data-collection-jump="assets/publication" type="button">查看发布与使用</button></section></div></div></section><section aria-labelledby="collection-tab-config" data-collection-pane="config" hidden="" id="collection-config-module" role="tabpanel"><div class="collection-page-heading"><div><h2>采集配置</h2><p>配置股票范围、来源与自动计划；保存配置不会立即发起取数。</p></div></div><div aria-label="采集配置分区" class="collection-section-nav" role="tablist"><button aria-controls="collection-leaf-config-stocks" aria-selected="true" data-collection-section="config/stocks" role="tab" tabindex="0" type="button">股票范围</button><button aria-controls="collection-leaf-config-sources" aria-selected="false" data-collection-section="config/sources" role="tab" tabindex="-1" type="button">数据来源</button><button aria-controls="collection-leaf-config-plans" aria-selected="false" data-collection-section="config/plans" role="tab" tabindex="-1" type="button">自动计划</button><button aria-controls="collection-leaf-config-directory" aria-selected="false" data-collection-section="config/directory" role="tab" tabindex="-1" type="button">证券目录</button></div><div data-collection-leaf="config/stocks" id="collection-leaf-config-stocks"><section class="stock-library-workspace" id="stock-library-panel"><section class="collection-card stock-config-overview"><div class="panel-head"><div><h2>观察与分时计划 · 股票范围</h2><p>本表开关仅作用于策略观察及旧分时通道，全市场日K按独立名单更新。</p></div><button data-stock-library="reload" type="button">撤销草稿 / 重载配置</button></div><p data-stock-library="summary">读取股票管理库…</p><div aria-label="本表计划配置数量" class="collection-metrics"><article class="collection-metric"><span>策略观察日线</span><strong data-stock-library="count-daily">—</strong></article><article class="collection-metric"><span>报价 · 上限100只</span><strong data-stock-library="count-quote">—</strong></article><article class="collection-metric"><span>分钟 · 上限50只</span><strong data-stock-library="count-minute">—</strong></article><article class="collection-metric"><span>分钟核查 · 上限3只</span><strong data-stock-library="count-audit">—</strong></article></div><p class="collection-scope-note" data-workspace="stock-scope">全市场日K范围与本表勾选分别统计。</p></section><section class="collection-card stock-config-editor"><h3>股票列表</h3><div class="intraday-toolbar"><label>搜索 <input data-stock-library="search" placeholder="股票代码或名称" type="search"/></label><label>范围 <select data-stock-library="filter"><option value="all">全部股票</option><option value="original">原股票库</option><option value="tdx">通达信试验名单</option><option value="active">已选采集</option><option value="inactive">管理库备用</option><option value="sh">上海A股</option><option value="sz">深圳A股</option><option value="bj">北京A股</option></select></label><span>仅编辑本表计划。科创板 / 北交所的全市场日K不受本表旧通道限制。</span></div><div class="intraday-table-scroll collection-scroll"><table class="stock-config-table"><thead><tr><th>代码</th><th>名称</th><th>观察日线</th><th>报价</th><th>分钟</th><th>核查</th><th>优先级</th><th>本表计划状态</th><th>详情 / 停选</th></tr></thead><tbody data-stock-library="rows"></tbody></table></div><div class="stock-config-footer"><div aria-label="股票管理库分页" class="intraday-toolbar"><button data-stock-library="previous" type="button">上一页</button><span aria-live="polite" data-stock-library="page-info" role="status"></span><button data-stock-library="next" type="button">下一页</button></div><div class="market-data-actions"><button data-stock-library="preview" type="button">预览变更</button><button data-stock-library="apply" disabled="" type="button">保存，下一轮生效</button></div></div><p aria-live="polite" data-stock-library="message" role="status"></p><div class="library-source" data-stock-library="changes"></div></section><details class="collection-card"><summary>导入与版本恢复（高级）</summary><details><summary>批量加入股票管理库</summary><label>每行：代码,名称<textarea data-stock-library="import" placeholder="600519,贵州茅台
+600036,招商银行" rows="4"></textarea></label><button data-stock-library="add" type="button">加入草稿（默认不采集）</button></details><details><summary>恢复此前股票池名单</summary><label>版本 <select data-stock-library="restore-version"></select></label><button data-stock-library="restore" type="button">恢复所选名单</button><p>恢复会生成新版本。停采不会删除历史行情、缓存或运行记录。</p></details></details><dialog aria-labelledby="collection-stock-detail-title" class="collection-stock-dialog" data-stock-library="detail"><div class="panel-head"><h3 data-stock-library="detail-title" id="collection-stock-detail-title">股票明细</h3><button aria-label="关闭股票明细" data-stock-library="detail-close" type="button">关闭</button></div><p data-stock-library="detail-plan"></p><p class="collection-scope-note" data-stock-library="detail-daily">读取全市场日K发布记录…</p><p data-stock-library="detail-history"></p><p class="library-source" data-stock-library="detail-channel"></p><div class="market-data-actions"><button data-stock-library="detail-inventory" type="button">查看该股历史目录</button><a href="/paper/?source=a-share-unified">打开模拟盘</a></div></dialog></section></div><div data-collection-leaf="config/sources" hidden="" id="collection-leaf-config-sources"><section class="panel market-data-panel" id="source-catalog-panel">
+<div class="panel-head"><div><h2>数据来源与独立通道</h2><p>查看来源能力并配置通达信试验名单；实际取数统一在采集任务中执行。</p></div><button data-sources="reload" type="button">重新加载 / 丢弃草稿</button></div>
+<p data-sources="summary">读取来源分类…</p>
+<div class="source-category-grid" data-sources="categories"></div>
+<p class="library-source" data-sources="warning"></p>
+<h3>通达信官方客户端 · 首批试验股票</h3>
+<p>先选择1—3只进行独立取数验证。保存名单不会启动采集，点击下方取数按钮后才请求行情。</p>
+<div class="intraday-toolbar"><label>搜索股票库 <input data-sources="search" placeholder="股票代码或名称" type="search"/></label><strong data-sources="selected">0/3只</strong><button data-sources="library" type="button">进入股票库 / 添加股票</button></div>
+<div class="intraday-table-scroll source-selection-scroll"><table><thead><tr><th>试验选择</th><th>代码</th><th>名称</th><th>市场</th><th>入库分类</th></tr></thead><tbody data-sources="rows"></tbody></table></div>
+<div aria-label="数据来源股票分页" class="intraday-toolbar"><button data-sources="previous" type="button">上一页</button><span aria-live="polite" data-sources="page-info" role="status"></span><button data-sources="next" type="button">下一页</button></div>
+<div class="market-data-actions"><button data-sources="save" disabled="" type="button">保存通达信名单（不启动采集）</button><span aria-live="polite" data-sources="message" role="status"></span></div>
+</section></div><div data-collection-leaf="config/plans" hidden="" id="collection-leaf-config-plans"><p class="collection-scope-note">每项开关仅控制对应通道。日K、分路报价/分钟、共享中心及补采计划互不替代。</p><div class="collection-grid" id="collection-plan-grid"><section class="collection-card"><h3>全市场日K自动计划</h3><p class="library-source">保留现有收盘后时刻与限速。关闭会暂停该任务的后续自动更新。</p><button data-all-market="toggle" type="button">自动更新开关</button><p class="library-source" data-all-market="schedule"></p></section><section class="collection-card"><h3>分路报价 / 分钟自动计划</h3><p class="library-source">仅影响分路采集，不控制共享报价中心或日K。</p><button data-intraday="automatic" disabled="" type="button">读取开关中…</button><p class="library-source" data-intraday="schedule"></p></section><section class="collection-card"><h3>观察计划历史自动准备</h3><p class="library-source">仅使用已保存名单；草稿不会进入历史准备任务。</p><button data-stock-library="history-toggle" type="button">暂停自动准备</button></section><section class="collection-card"><h3>历史库存管理范围</h3><p class="library-source">这里只设置库存检查的目标区间；保存范围不会启动联网下载。</p><form class="history-target" data-history="target-form"><strong>管理范围</strong><label>起始年份<input data-history="start" max="2026" min="2009" required="" step="1" type="number" value="2009"/></label><label>结束年份<input data-history="end" max="2026" min="2009" required="" step="1" type="number" value="2026"/></label><button type="submit">保存管理范围</button><span data-history="cutoff"></span></form></section></div></div><div data-collection-leaf="config/directory" hidden="" id="collection-leaf-config-directory"><section class="collection-card"><h3>证券身份与交易所名录</h3><p class="library-source">维护代码、名称和上市资料。收录证券不会自动扩大各通道采集范围；采集范围在对应计划中配置。</p><div data-center-host="registry"></div></section></div></section><section aria-labelledby="collection-tab-tasks" data-collection-pane="tasks" hidden="" id="collection-tasks-module" role="tabpanel"><div class="collection-page-heading"><div><h2>采集任务</h2><p>按任务执行更新和补齐；各通道的开关、范围与运行记录分别保留。</p></div></div><div aria-label="采集任务分区" class="collection-section-nav" role="tablist"><button aria-controls="collection-leaf-tasks-daily" aria-selected="true" data-collection-section="tasks/daily" role="tab" tabindex="0" type="button">日线更新</button><button aria-controls="collection-leaf-tasks-intraday" aria-selected="false" data-collection-section="tasks/intraday" role="tab" tabindex="-1" type="button">报价与分钟</button><button aria-controls="collection-leaf-tasks-history" aria-selected="false" data-collection-section="tasks/history" role="tab" tabindex="-1" type="button">历史补齐</button><button aria-controls="collection-leaf-tasks-manual" aria-selected="false" data-collection-section="tasks/manual" role="tab" tabindex="-1" type="button">按来源执行</button><button aria-controls="collection-leaf-tasks-records" aria-selected="false" data-collection-section="tasks/records" role="tab" tabindex="-1" type="button">运行记录</button></div><div data-collection-leaf="tasks/daily" id="collection-leaf-tasks-daily"><section aria-label="全A日线自动更新" class="panel" id="all-market-daily-panel">
+<div class="panel-head"><div><h2>全市场不复权日K更新</h2><span>沿用当前接口 · 分阶段扩量到沪深北全A</span></div><div class="market-data-actions"><strong data-all-market="state">正在连接…</strong><button data-all-market="refresh" type="button">立即日更当前阶段</button><button data-all-market="expand" disabled="" type="button">扩到下一阶段并检查</button></div></div>
+<p aria-live="polite" data-all-market="coverage">正在读取全A覆盖情况</p>
+<p data-all-market="message"></p>
+<details><summary>查看最新待补齐项目</summary><div data-all-market="failures"></div></details>
+</section><section class="panel market-data-panel" id="market-data-panel">
+<div class="panel-head">
+<div><h2>策略观察股票池日线</h2><span data-market="scope">当前日线股票池</span></div>
+<div class="market-data-actions"><strong data-market="state">正在连接…</strong><button data-market="refresh" type="button">立即更新行情</button></div>
+</div>
+<p class="library-source">本区是策略观察池的前复权日线；上方是全 A 不复权日 K 增量池，分别显示各自的采集范围与检查结果。</p>
+<p>数据截至 <strong data-market="date">尚未校验</strong> · <span data-market="coverage">等待校验</span></p>
+<p class="library-source" data-market="schedule"></p>
+<p data-market="message">按真实数据日期和覆盖率检查，不以文件生成时间代替行情时间。</p>
+<p class="library-source" data-market="timing"></p>
+<p class="library-source" data-market="scheduler"></p>
+<details data-market="diagnostics"><summary>查看更新耗时、数据源与待补齐明细</summary><div data-market="diagnostic-list"></div></details>
+<details><summary>最近10轮更新记录</summary><div data-market="run-list"></div></details>
+</section></div><div data-collection-leaf="tasks/intraday" hidden="" id="collection-leaf-tasks-intraday"><div class="collection-card" id="intraday-trial-panel"><div class="panel-head"><h3>分路报价与分钟任务</h3><strong data-intraday="state">正在连接…</strong></div>
+<section aria-label="自动采集监控" class="collection-monitor" data-monitor="card" data-tone="waiting" id="automatic-collection-monitor">
+<div class="collection-monitor-head">
+<div><p class="collection-eyebrow" data-intraday="pool-label">自动采集监控</p><h3 aria-live="polite" data-monitor="status" role="status">正在连接后台…</h3><p data-monitor="description">读取真实后台状态和采集记录。</p></div>
+<div class="market-data-actions"><button data-intraday="probe" type="button">手动采集一次</button></div>
+</div>
+<div class="collection-kpis">
+<div><span>自动采集开关</span><strong data-monitor="enabled">—</strong><small>仅在交易时段自动请求</small></div>
+<div><span>当前采集间隔</span><strong data-monitor="interval">—</strong><small>按数据类型分别调度，异常自动降频</small></div>
+<div><span>下一次盘中自动采集</span><strong data-monitor="next">等待后台确认</strong><small data-monitor="next-at"></small><small data-monitor="next-reason"></small></div>
+<div><span>今日自动完成</span><strong data-monitor="auto-count">—</strong><small data-monitor="last-auto">仅统计自动触发的盘中轮次</small></div>
+</div>
+<div class="collection-progress-grid">
+<div><div class="collection-progress-label"><span>本轮报价与盘口</span><strong data-monitor="quotes">—</strong></div><div class="collection-progress-track"><div aria-label="本轮报价覆盖" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" data-monitor="quote-progress" role="progressbar"></div></div></div>
+<div><div class="collection-progress-label"><span>本轮分钟数据</span><strong data-monitor="minutes">—</strong></div><div class="collection-progress-track"><div aria-label="本轮分钟覆盖" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" data-monitor="minute-progress" role="progressbar"></div></div></div>
+</div>
+<p class="collection-result">最近完成：<strong data-monitor="result">尚无记录</strong></p>
+<div class="split-lane-grid" data-intraday="lanes" hidden=""></div>
+<div class="market-data-actions"><button data-intraday="probe-quote" disabled="" type="button">只更新报价</button><button data-intraday="probe-minute" disabled="" type="button">只更新分钟</button></div>
+<p class="library-source" data-monitor="scope"></p>
+<div class="collection-monitor-footer"><span data-monitor="heartbeat">等待后台状态</span><span>网页每5秒同步状态 · 倒计时每秒变化 · 服务需保持运行</span></div>
+<span class="library-source" data-intraday="monitor-connection"></span>
+</section>
+<p data-intraday="summary"></p>
+<p class="library-source" data-intraday="pool-version"></p>
+<p data-intraday="freshness"></p>
+<p class="library-source" data-intraday="source-health" role="status"></p>
+<p aria-live="polite" data-intraday="notice" role="status"></p>
+</div><section class="collection-card"><h3>共享报价任务 · 独立通道</h3><p class="library-source">开启或暂停仅作用于共享报价中心，实际目标与权限在下方单独显示。</p><div data-center-host="collector"></div></section></div><div data-collection-leaf="tasks/history" hidden="" id="collection-leaf-tasks-history"><div class="collection-card">
+<h3>观察计划 · 历史准备</h3>
+<p aria-live="polite" data-stock-library="preparation" role="status">读取准备进度…</p>
+<div class="market-data-actions"><button data-stock-library="prepare" type="button">检查并准备历史</button></div>
+<p>保存名单后，休市时自动检查历史并分批补采，每批最多3只。已通过校验的旧历史继续复用；当日更新状态另行显示。缺口可能涉及停牌，仍需核实。分钟数据是否闭合继续在质量页检查。</p>
+</div><section aria-label="2009年以来真实日线补采" class="history-backfill collection-card"><div class="history-section-head"><h3>真实历史补采</h3><span data-history="backfill-state">读取任务状态</span></div><div aria-live="polite" data-history="backfill-summary" role="status"></div><progress aria-label="历史补采进度" data-history="backfill-progress" max="100" value="0"></progress><p data-history="backfill-note"></p><div class="history-actions"><button data-history="backfill-resume" type="button">开始 / 继续补采</button><button data-history="backfill-pause" disabled="" type="button">暂停补采</button><button data-history="backfill-audit" type="button">将已补采数据更新到库存</button><button data-history="backfill-report" type="button">查看完成核验清单</button></div><details><summary>最近补采失败项目</summary><ul data-history="backfill-errors"><li>暂无任务记录</li></ul></details><details data-history="backfill-review" hidden=""><summary>本轮文件核验与待处理项</summary><div data-history="backfill-review-content"></div></details></section><section aria-label="独立补采队列" class="collection-card">
+<div class="panel-head"><h3>独立补采队列 <small data-intraday="backfill-state">等待连接</small></h3><div class="market-data-actions"><button data-intraday="backfill-run" disabled="" type="button">休市执行一项</button><button data-intraday="backfill-toggle" type="button">读取补采开关</button></div></div>
+<p data-intraday="backfill-summary"></p><p class="library-source" data-intraday="backfill-note"></p>
+<p class="backfill-explanation" data-intraday="backfill-explanation" role="status"></p>
+<details><summary>查看最近20项任务与未完成原因</summary><div class="intraday-toolbar"><label>记录范围 <select data-intraday="backfill-filter"><option value="latest">最近数据日 · 当前股票池</option><option value="all">全部记录（含历史/移出股票）</option></select></label><span data-intraday="backfill-list-scope"></span></div><div class="intraday-table-scroll backfill-table"><table><thead><tr><th>股票</th><th>来源</th><th>日期</th><th>目标标签时段</th><th>未覆盖/目标标签</th><th>状态</th><th>请求尝试</th><th>原因与处理</th></tr></thead><tbody data-intraday="backfill-tasks"></tbody></table></div></details>
+</section></div><div data-collection-leaf="tasks/manual" hidden="" id="collection-leaf-tasks-manual"><section aria-label="选择来源与刷新获取" class="panel unified-source-panel" id="collection-source-controls">
+<div class="panel-head"><div><h2>按来源手动执行</h2><p>选择已有数据通道后执行一次。刷新状态只读缓存，不会启动取数。</p></div></div>
+<div class="intraday-toolbar"><label>数据来源 <select data-source-control="select"></select></label><button data-source-control="fetch" disabled="" type="button">获取最新数据</button><button data-source-control="cache" type="button">刷新状态</button><a data-source-control="paper" href="/paper/">在模拟盘查看</a></div>
+<div aria-label="当前来源覆盖" class="source-overview" data-source-control="overview"></div><p class="source-action-status" data-source-control="status" role="status"></p>
+<details class="source-detail"><summary>查看逐股数据与来源说明</summary><p class="library-source" data-source-control="description"></p><label>筛选股票 <input data-source-control="filter" placeholder="名称或代码" type="search"/></label><div class="intraday-table-scroll" data-source-control="preview"></div></details>
+</section><section aria-label="通达信历史日线同步" class="collection-card history-evidence" id="tdx-history-panel">
+<h3>通达信日线同步记录</h3><p>在上方选择通达信历史日线，点击“获取最新数据”启动同步；此处只核对结果。</p>
+<strong data-tdx-history="state" role="status">正在连接…</strong>
+<div class="paper-side-metrics"><span>目标股票<strong data-tdx-history="total">—</strong></span><span>本轮达标<strong data-tdx-history="ready">—</strong></span></div>
+<p data-tdx-history="summary"></p><p class="library-source" data-tdx-history="time"></p>
+<p aria-live="polite" data-tdx-history="message" role="status"></p>
+<details><summary>逐股条数、日期与失败原因</summary><div class="paper-history-results" data-tdx-history="results"></div></details>
+<small>每批5只，目标每股最近250根；独立不复权缓存。下载会使客户端短暂显示加载窗口。仅手动同步，不改变原自动采集开关。</small>
+</section><section aria-label="通达信取数结果" class="collection-card tdx-observation">
+<p class="library-source">此处保留3股报价/分钟权限试验的当轮样本。50只历史日线的下载、同步与逐股条数在本页“通达信历史：覆盖、修订与失败明细”查看，两类任务分开保存。</p>
+<div class="panel-head"><h3>通达信独立取数</h3><strong data-sources="tdx-state" role="status">等待首次取数</strong><button data-sources="probe" type="button">开始一次通达信取数</button></div>
+<p>经本机通达信官方接口读取报价、盘口、最近5条日线，并尝试最近240根分钟K线。分钟按客户端实际权限返回；每轮至少间隔60秒。本批只读、手动观察，不调用账户或下单接口。原公共直连试验记录独立保留。</p>
+<p aria-live="polite" data-sources="tdx-summary"></p><div data-sources="tdx-results"></div>
+<details><summary>站点、失败原因与响应证据</summary><div data-sources="tdx-attempts"></div></details>
+</section></div><div data-collection-leaf="tasks/records" hidden="" id="collection-leaf-tasks-records"><section aria-label="后台常驻与中断告警" class="service-health-card" data-service="card" data-tone="waiting">
+<div class="panel-head"><h3>后台常驻与中断告警</h3><strong data-service="state" role="status">读取守护状态…</strong></div>
+<p data-service="description">服务与行情来源分开检查。</p><p class="library-source"><span data-service="heartbeat"></span> · <span data-service="retry"></span></p>
+<details><summary>查看最近中断、恢复与停止记录</summary><ol data-service="events"></ol></details>
+</section><section class="collection-card"><h3>最近自动采集动态</h3><div class="collection-timeline"><h4>最近自动采集动态</h4><ol data-monitor="timeline"><li>读取中…</li></ol></div></section><details class="collection-card"><summary>查看各来源接入耗时与失败记录</summary><div data-intraday="results"></div></details><details class="collection-card"><summary>查看自动降频、恢复与暂停记录</summary><div data-intraday="events"></div></details><details class="collection-card"><summary>查看最近20轮采集验收记录</summary><div data-intraday="history"></div></details><section class="collection-card"><h3>共享报价 · 最近接收批次</h3><div data-center-host="batches"></div></section></div></section><section aria-labelledby="collection-tab-assets" data-collection-pane="assets" hidden="" id="collection-assets-module" role="tabpanel"><div class="collection-page-heading"><div><h2>数据目录</h2><p>查看实际保存区间、核验状态和发布结果；有历史不等于目标日已通过。</p></div></div><div aria-label="数据目录分区" class="collection-section-nav" role="tablist"><button aria-controls="collection-leaf-assets-inventory" aria-selected="true" data-collection-section="assets/inventory" role="tab" tabindex="0" type="button">历史库存</button><button aria-controls="collection-leaf-assets-publication" aria-selected="false" data-collection-section="assets/publication" role="tab" tabindex="-1" type="button">发布与使用</button></div><div data-collection-leaf="assets/inventory" id="collection-leaf-assets-inventory"><section class="panel history-data-panel" id="history-data-panel">
+<div class="panel-head"><div><p class="eyebrow">历史行情档案</p><h2>历史库存与数据集</h2><p>统一查看本机历史库存、逐年覆盖与待补齐项目，供后续回测选择数据版本。</p></div><button data-history="refresh" type="button">刷新目录</button></div>
+<p class="history-notice">2009—2026是管理目标，不代表已经下载完整。库存检查只读取本机文件，不触发联网补采；2026年尚未发生的日期不计入待补齐。</p>
+<div aria-live="polite" class="history-cards" data-history="cards"></div>
+<div class="history-actions"><label>检查范围<select data-history="scope"><option value="managed">管理库中的日线股票</option><option value="local">本机已存的全部股票文件</option></select></label><button data-history="audit" type="button">检查本机历史库存</button><button data-history="cancel" disabled="" type="button">停止本次检查</button><button data-history="export" type="button">导出覆盖清单</button></div>
+<p aria-live="polite" data-history="message" role="status">打开本页后读取历史目录。</p>
+<div class="history-progress" data-history="progress" hidden=""></div>
+<details class="history-file-errors"><summary>查看库存检查中的文件问题</summary><ul data-history="errors"><li>尚未检查。</li></ul></details>
+<div class="history-section-head"><h3>逐年库存</h3><span>点击年份筛选。已发现记录不等于当年覆盖完整。</span></div>
+<div aria-label="2009年至2026年历史库存" class="history-years" data-history="years"></div>
+<form class="history-filters" data-history="filter-form"><label>年份<select data-history="year"><option value="all">全部年份</option></select></label><label>频率<select data-history="frequency"><option value="all">日线与分钟</option><option value="1d">日线</option><option value="1m">分钟候选</option></select></label><label>复权口径<select data-history="adjust"><option value="all">全部口径</option><option value="none">不复权</option><option value="qfq">前复权</option><option value="hfq">后复权</option></select></label><label>股票搜索<input data-history="search" maxlength="60" placeholder="代码或名称" type="search"/></label><button type="submit">查询</button><button data-history="reset" type="button">重置筛选</button></form>
+<div class="history-table-scroll"><table><thead><tr><th>股票 / 数据集</th><th>频率 / 口径</th><th>实际记录区间</th><th>库存记录</th><th>来源</th><th>质量与回测准入</th><th>查看</th></tr></thead><tbody data-history="rows"><tr><td colspan="7">尚未读取库存目录。</td></tr></tbody></table></div>
+<div class="history-pagination"><button data-history="previous" type="button">上一页</button><span data-history="page"></span><button data-history="next" type="button">下一页</button></div>
+<details class="history-preview" data-history="preview"><summary>原始记录预览</summary><p data-history="preview-title">选择数据集的“查看记录”。</p><div class="history-table-scroll" data-history="preview-rows"></div></details>
+<div class="history-bottom"><section><h3>回测数据准备清单</h3><div data-history="requirements"></div></section><section><h3>数据保存与版本</h3><p data-history="storage"></p><p>页面负责管理；原始行情保留在本机目录。每次检查保存独立清单和文件指纹，不修改行情，也不将旧回测净值当作历史行情。</p><p>通过“开始 / 继续补采”执行2009年以来真实原价日线下载；来源拒绝或限流时暂停，失败单独保留。复权因子、历史状态和分钟历史仍需补充核验。</p></section></div>
+</section><p class="library-source" data-intraday="storage" role="status"></p></div><div data-collection-leaf="assets/publication" hidden="" id="collection-leaf-assets-publication"><section class="collection-card"><h3>全市场日K · 发布记录</h3><div class="collection-metrics"><article class="collection-metric"><span>采集目标</span><strong data-workspace="asset-target">—</strong></article><article class="collection-metric"><span>实际已发布</span><strong data-workspace="asset-published">—</strong></article><article class="collection-metric"><span>最近核验待处理</span><strong data-workspace="asset-held">—</strong></article><article class="collection-metric"><span>模拟盘首屏上限</span><strong>100 只</strong></article></div><p data-workspace="asset-dates"></p><p class="library-source">已发布股票可搜索逐只载入。发布成功不代表每个使用方已读取，也不代表策略准入。</p><a href="/paper/?source=a-share-unified">在模拟盘读取已发布日K</a></section><section class="collection-card"><h3>共享报价 · 使用方接收状态</h3><p class="library-source">以下为共享报价的转发回执，与日K发布索引分别保存。</p><div data-center-host="consumers"></div></section></div></section><section aria-labelledby="collection-tab-quality" data-collection-pane="quality" hidden="" id="collection-quality-module" role="tabpanel"><div class="collection-page-heading"><div><h2>质量检查</h2><p>按日期缺口、来源差异和分钟核验分类查看依据。</p></div></div><div aria-label="质量检查分区" class="collection-section-nav" role="tablist"><button aria-controls="collection-leaf-quality-daily" aria-selected="true" data-collection-section="quality/daily" role="tab" tabindex="0" type="button">日K异常</button><button aria-controls="collection-leaf-quality-minute" aria-selected="false" data-collection-section="quality/minute" role="tab" tabindex="-1" type="button">分钟核验</button><button aria-controls="collection-leaf-quality-gaps" aria-selected="false" data-collection-section="quality/gaps" role="tab" tabindex="-1" type="button">历史缺口</button><button aria-controls="collection-leaf-quality-validation" aria-selected="false" data-collection-section="quality/validation" role="tab" tabindex="-1" type="button">验收与证据</button></div><div data-collection-leaf="quality/daily" id="collection-leaf-quality-daily"><section class="collection-card"><div class="panel-head"><div><h3>最近日K核验 · 异常清单</h3><p data-workspace="quality-date">读取最近核验轮次…</p></div><button data-collection-jump="tasks/daily" type="button">查看日K任务</button></div><div class="collection-metrics"><article class="collection-metric"><span>核验通过</span><strong data-workspace="quality-fresh">—</strong></article><article class="collection-metric"><span>日期缺口（已列出）</span><strong data-workspace="quality-gaps">—</strong></article><article class="collection-metric"><span>来源差异（已列出）</span><strong data-workspace="quality-conflicts">—</strong></article><article class="collection-metric"><span>最近轮次待处理</span><strong data-workspace="quality-held">—</strong></article></div><p class="library-source" data-workspace="quality-note"></p><div class="collection-scroll"><table><thead><tr><th>股票</th><th>异常分类</th><th>实际数据日期</th><th>核验依据</th></tr></thead><tbody data-workspace="quality-rows"><tr><td colspan="4">读取中…</td></tr></tbody></table></div></section></div><div data-collection-leaf="quality/minute" hidden="" id="collection-leaf-quality-minute"><section aria-label="逐股更新诊断与定向恢复" class="intraday-chart-card collection-card">
+<div class="panel-head"><h3>逐股更新诊断与定向恢复</h3><label>显示 <select data-intraday="diagnostics-filter"><option value="attention">需关注与复查</option><option value="all">全部观测</option></select></label></div>
+<p data-intraday="diagnostics-summary">等待逐股诊断</p>
+<div class="intraday-table-scroll"><table><thead><tr><th>股票</th><th>来源 / 类型</th><th>阶段</th><th>观察结果</th><th>前次源时间</th><th>本次源时间</th><th>接收时间</th><th>内容</th><th>接收时源时间差</th></tr></thead><tbody data-intraday="diagnostics-entries"></tbody></table></div>
+<details><summary>定向恢复过程与预算</summary><div data-intraday="diagnostics-recovery"></div></details>
+</section><div aria-label="分钟标签与缺口核查" class="collection-card intraday-validation">
+<div class="panel-head"><h3>分钟标签与缺口核查 <small data-intraday="audit-state">等待样本</small></h3></div>
+<p data-intraday="audit-summary"></p>
+<details><summary>查看核查样本的时间标签、修订与疑似缺口</summary><div data-intraday="audit-details"></div></details>
+</div><section aria-label="分钟K线状态与策略准入" class="intraday-chart-card collection-card">
+<div class="panel-head"><h3>分钟K线状态与策略准入</h3><span class="tag neutral">观察与策略取数分开</span></div>
+<p data-intraday="readiness-summary">等待使用规则检查…</p>
+<details><summary>查看分钟池各股状态数量</summary><div class="intraday-table-scroll"><table><thead><tr><th>股票</th><th>时效状态</th><th>观察标签</th><th>可能形成中</th><th>边界标签待核实</th><th>闭合待验证</th><th>隔离候选</th><th>内部疑似缺失标签</th><th>边界待核查标签</th><th>策略使用</th></tr></thead><tbody data-intraday="readiness-rows"></tbody></table></div></details>
+<div class="intraday-toolbar"><label>核查样本 <select aria-label="选择分钟状态核查样本" data-intraday="readiness-stock"></select></label><span>只读取已有数据，不额外请求行情。</span></div>
+<p data-intraday="readiness-error" role="status"></p><div class="intraday-table-scroll" data-intraday="readiness-details"></div>
+<details><summary>来源核实与边界观测</summary>
+<p data-intraday="source-review-summary">读取来源核实进度…</p>
+<div class="library-source" data-intraday="source-review-references"></div>
+<div data-intraday="source-review-records"></div>
+<details><summary>尚缺哪些确认依据</summary><div data-intraday="source-review-pending"></div></details>
+<p class="library-source">被动记录现有采集的3只核查样本，不增加行情请求；导入历史响应不计作新的盘中证据，不触发策略准入或统一连续验收。</p>
+</details>
+</section></div><div data-collection-leaf="quality/gaps" hidden="" id="collection-leaf-quality-gaps"><details class="collection-card" open=""><summary>历史日线缺口交叉核查</summary>
+<p data-stock-library="gap-summary">等待核查记录…</p><button data-stock-library="review-gaps" type="button">核查历史缺口（每批最多3只）</button>
+<div data-stock-library="gap-details"></div>
+<p>列出缺失日期，尝试其他来源。找到的行情先保存为候选；多个来源都缺失也不能单独证明停牌。不会补零或直接拼接到主历史。</p>
+</details></div><div data-collection-leaf="quality/validation" hidden="" id="collection-leaf-quality-validation"><section class="intraday-chart-card collection-card intraday-validation-card">
+<div class="panel-head"><h3>盘中连续验收 <small data-intraday="validation-state">等待盘中记录</small></h3><div class="market-data-actions"><button data-intraday="begin-validation" type="button">开始新验收窗口</button><a data-intraday="validation-download" href="/market-data-api/intraday/validation?download=1">下载当前验收报告</a><a href="/market-data-api/intraday/validation?download=1">查看全天记录</a></div></div>
+<p class="library-source" data-intraday="validation-window"></p>
+<p data-intraday="validation-summary"></p><p class="library-source" data-intraday="validation-timing"></p>
+<details><summary>查看验收条件与未通过原因</summary><div data-intraday="validation-reasons"></div></details>
+</section><details class="collection-card"><summary>查看两路报价原始数值</summary><div class="intraday-table-scroll"><table><tbody data-intraday="quotes"></tbody></table></div></details><details class="collection-card"><summary>查看一分钟接口样本</summary><div data-intraday="minutes"></div></details></div></section><section aria-labelledby="collection-tab-charts" data-collection-pane="charts" hidden="" id="collection-charts-module" role="tabpanel"><div class="collection-page-heading"><div><h2>行情查看</h2><p>仅读取已保存行情；图表的数据来源、日期与可用范围分别标明。</p></div></div><div aria-label="行情查看分区" class="collection-section-nav" role="tablist"><button aria-controls="collection-leaf-charts-charts" aria-selected="true" data-collection-section="charts/charts" role="tab" tabindex="0" type="button">图表与股票池</button><button aria-controls="collection-leaf-charts-quotes" aria-selected="false" data-collection-section="charts/quotes" role="tab" tabindex="-1" type="button">共享报价</button></div><div data-collection-leaf="charts/charts" id="collection-leaf-charts-charts"><p class="library-source" data-intraday="timestamp-note"></p><div id="collection-charts-pane">
+<div class="intraday-toolbar">
+<label>选择股票 <select aria-label="选择图表股票" data-intraday="stock"></select></label>
+<label>报价来源 <select aria-label="选择报价来源" data-intraday="quote-source"><option value="sina.quote">新浪</option><option value="tencent.quote">腾讯</option></select></label>
+<label>量额指标 <select aria-label="选择成交指标" data-intraday="activity-metric"><option value="volume">成交量</option><option value="amount">成交额</option></select></label>
+<label>走势 <select aria-label="选择走势类型" data-intraday="price-view"><option value="candles">K线</option><option value="line">分时线</option></select></label>
+<label>周期 <select aria-label="选择K线周期" data-intraday="candle-period"><option value="intraday">日内 · 1分钟</option><option value="week">周K · 最近12周</option><option value="month">月K · 最近12月</option></select></label>
+<label>日内范围 <select aria-label="选择日内K线显示范围" data-intraday="candle-window"><option value="all">当天全部</option><option value="60">最近60根</option><option value="30">最近30根</option><option disabled="" value="custom">自定义缩放范围</option></select></label>
+<label>筛选列表 <input aria-label="筛选图表股票列表" data-intraday="chart-filter" placeholder="股票名称或代码" type="search"/></label>
+<span>点击排行或状态卡切换股票 · 红涨绿跌 · 概览始终统计当前来源的整个股票池</span>
+</div>
+<div aria-label="股票池概览" class="intraday-overview" data-chart="overview"></div>
+<p class="library-source" data-chart="scope-note"></p>
+<div class="intraday-chart-grid intraday-overview-grid">
+<section class="intraday-chart-card"><h3>股票池涨跌分布 <small>仅当前股票池，非全市场</small></h3><div data-chart="breadth"></div></section>
+<section class="intraday-chart-card"><h3>累计成交额 Top 6 <small>单一报价来源 · 元</small></h3><div data-chart="turnover"></div></section>
+</div>
+<div class="intraday-chart-grid">
+<section class="intraday-chart-card"><h3>股票池涨跌排行 <small>较昨收 · 列表内滚动</small></h3><p class="library-source" data-chart="ranking-note"></p><div aria-label="股票池涨跌排行列表" class="intraday-ranking-scroll" data-chart="changes" tabindex="0"></div></section>
+<section class="intraday-chart-card intraday-price-card">
+<div class="intraday-selected" data-chart="selected"></div>
+<div aria-label="所选股票行情摘要" class="intraday-selected-metrics" data-chart="selected-metrics"></div>
+<p class="library-source" data-chart="minute-note"></p>
+<p class="library-source" data-intraday="chart-error" role="status"></p>
+<h3 data-chart="price-title">日内一分钟K线 · 元 · 红涨绿跌，灰色平盘</h3>
+<div aria-label="K线缩放与平移" class="candle-viewport-controls" data-chart="viewport-controls">
+<button aria-label="放大K线" data-intraday="candle-zoom-in" type="button">＋ 放大</button><button aria-label="缩小K线" data-intraday="candle-zoom-out" type="button">− 缩小</button>
+<button data-intraday="candle-earlier" type="button">← 前移</button><button data-intraday="candle-later" type="button">后移 →</button>
+<button data-intraday="candle-latest" type="button">回到最新</button><button data-intraday="candle-reset" type="button">重置</button>
+<span data-chart="viewport-status" role="status"></span><small>价格和量额同步缩放 · Ctrl＋滚轮也可缩放</small>
+</div>
+<div class="intraday-price-plot" data-chart="price"></div>
+<p class="candle-inspector" data-chart="candle-inspector" role="status">悬停、点选或键盘聚焦K线查看原始数值。</p>
+<h3 data-chart="activity-title">分钟成交量（股）</h3><div class="intraday-volume-plot" data-chart="volume"></div>
+</section>
+</div>
+<div class="intraday-chart-grid intraday-secondary-grid">
+<section class="intraday-chart-card"><h3>所选股票五档盘口 <small>价格：元 · 数量：股</small></h3><div data-chart="book"></div></section>
+<section class="intraday-chart-card"><h3>报价与分钟采集耗时 <small>独立展示最近20轮</small></h3><div data-chart="latency"></div></section>
+</div>
+<section class="intraday-chart-card intraday-health-card"><h3>数据覆盖与新鲜度 <small>当前选择的报价来源</small></h3><div class="intraday-health-summary" data-chart="health-summary"></div><details><summary>展开逐股状态与更新时间</summary><div class="intraday-health-grid" data-chart="health"></div></details></section>
+</div></div><div data-collection-leaf="charts/quotes" hidden="" id="collection-leaf-charts-quotes"><section class="collection-card"><h3>共享最新报价</h3><p class="library-source">仅读取共享缓存，分别标注盘中新鲜报价、休市快照与过期数据。</p><div data-center-host="quotes"></div></section></div></section>
+<div hidden="" id="collection-market-center-pane"><iframe class="collection-market-center-frame" id="collection-market-center-frame" title="统一行情中心：证券主表与共享行情"></iframe></div>
+<div class="intraday-toast-wrap"><div aria-live="polite" class="intraday-toast" data-intraday="toast" hidden="" role="status"></div><button data-intraday="dismiss-toast" type="button">清除弹出提示</button></div></div>
 
         <div id="research-strategy-subnav" class="view-subnav" data-view-subnav="research-strategy" aria-label="研究与策略子页面">
           <div class="view-subnav-heading">
@@ -772,7 +725,7 @@
           </section>
         </div>
 
-        <div id="strategy-library-view" class="view">
+        <div id="strategy-library-view" class="view"><section class="panel collection-research-signals"><h3>策略观察池 · 最近数据与信号</h3><p>来自策略观察池前复权日线任务，单独核对其更新日期，不与全市场原价日K覆盖混用。</p><details data-market="signals"><summary>查看本轮观察信号</summary><div data-market="signal-list">新数据通过完整性检查后，才会展示本轮观察信号。</div></details></section>
           <section class="metrics-grid" aria-label="策略池指标">
             <article class="metric">
               <span>策略路线</span>
@@ -1595,11 +1548,11 @@
     <script type="module" src="/assets/paper-sidebar.js?v=20261201-history"></script>
     <script type="module">
       import { mountSourceRefresh } from '/assets/source-refresh.js';
-      const sourceView=()=>!document.hidden&&document.querySelector('#data-collection-view').classList.contains('active');
+      const sourceView=()=>!document.hidden&&document.querySelector('#data-collection-view').classList.contains('active')&&document.querySelector('#collection-source-controls').getClientRects().length>0;
       const controls=mountSourceRefresh({root:document.querySelector('#collection-source-controls'),isVisible:sourceView});
       window.addEventListener('platform:viewchange',()=>{if(sourceView())controls?.cache();});
     </script>
-    <script type="module" src="/assets/app.js?v=20261203-remove-result-panels"></script>
+    <script type="module" src="/assets/app.js?v=20261207-workspace"></script>
     <script type="module">
       import('/assets/factor-activity-lab.js?v=20261202-report-provenance')
         .then(({ mountFactorActivityLab }) => mountFactorActivityLab({

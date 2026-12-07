@@ -4,7 +4,9 @@ import { stockLibraryPage } from './stock-library-rules.js';
 export function mountSourceCatalog({ isVisible = () => true } = {}) {
   const root = document.querySelector('#source-catalog-panel');
   if (!root) return;
-  const field = name => root.querySelector(`[data-sources="${name}"]`);
+  const workspace=document.querySelector('#data-collection-view');
+  const scope=workspace?.querySelector?workspace:root;
+  const field = name => scope.querySelector(`[data-sources="${name}"]`);
   let saved = null, selected = new Set(), dirty = false, busy = false, page = 0;
   const message = value => { field('message').textContent = value; };
   function counts() {
@@ -46,7 +48,7 @@ export function mountSourceCatalog({ isVisible = () => true } = {}) {
       rows.append(row);
     }
     counts();
-    renderTdxResults(root, saved.tdx_collection);
+    renderTdxResults(scope, saved.tdx_collection);
   }
   async function request(body) {
     const response = await fetch('/market-data-api/source-catalog', body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : undefined);

@@ -3760,9 +3760,9 @@ function showView(viewName) {
     button.classList.toggle('active', isActive);
     button.setAttribute('aria-selected', String(isActive));
   });
-  if (['data-collection', 'factor-activity'].includes(resolvedView) && window.location.hash !== `#${resolvedView}`) {
+  if (['data-collection', 'factor-activity'].includes(resolvedView) && parseDeepLinkHash(window.location.hash) !== resolvedView) {
     window.history.replaceState(null, '', `#${resolvedView}`);
-  } else if (!['data-collection', 'factor-activity'].includes(resolvedView) && ['#data-collection', '#factor-activity'].includes(window.location.hash)) {
+  } else if (!['data-collection', 'factor-activity'].includes(resolvedView) && parseDeepLinkHash(window.location.hash)) {
     window.history.replaceState(null, '', window.location.pathname + window.location.search);
   }
   window.dispatchEvent(new CustomEvent('platform:viewchange', { detail: { view: resolvedView } }));

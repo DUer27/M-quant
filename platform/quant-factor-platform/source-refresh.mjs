@@ -1,9 +1,10 @@
 // Shared actions for the collection page and paper terminal. Sources remain separate.
-export function createSourceRefresh({library, sourceCatalog, tdx, tdxHistory, intraday, daily, independentDaily, market,bundledHistory=null,bundledAshare2026=null}) {
-  const ids=['tdx-history','tdx','sina','sina-daily','network','history'];
+export function createSourceRefresh({library, sourceCatalog, tdx, tdxHistory, intraday, daily, independentDaily, market,allMarketData=null,bundledHistory=null,bundledAshare2026=null}) {
+  const ids=['a-share-unified','tdx-history','tdx','sina','sina-daily','network','history'];
   function options() {
     const lib=library();let catalog,tdxError=null;try{catalog=sourceCatalog.status();}catch(e){catalog={revision:null,tdx_codes:[]};tdxError='通达信分类配置不可用，请核查配置；公网历史来源仍可使用';}
     return {pool_version:lib.version,source_revision:catalog.revision,tdx_error:tdxError,bundled_history:bundledHistory,bundled_a_share_2026:bundledAshare2026,sources:[
+      ...(allMarketData?[{id:'a-share-unified',name:'全A合并行情 · 日K采集与模拟盘',group:'public',history_replay:true,count:allMarketData.status().stage_size,note:'获取当前阶段日K，核验后自动发布到模拟盘；按股票和交易日合并，重复记录复用，已有模拟账户使用各自的固定快照。'}]:[]),
       {id:'tdx-history',name:'通达信 · 历史日线',count:lib.stocks.filter(s=>s.daily).length,note:'定向下载后读取，每股目标250根；不复权。'},
       {id:'tdx',name:'通达信 · 报价/权限试验',count:catalog.tdx_codes.length,note:'保留官方本地接口；分钟按实际权限返回，源时刻未知不用于实时成交。'},
       {id:'sina-daily',name:'新浪独立历史日线 · 不复权',group:'public',history_replay:true,count:lib.stocks.filter(s=>s.daily||s.quote).length,note:'无需通达信。覆盖已选日线及报价股票，独立下载今天之前最多250根日线；可新建历史账户，不使用前复权观察缓存。'},
@@ -11,6 +12,10 @@ export function createSourceRefresh({library, sourceCatalog, tdx, tdxHistory, in
   }
   function status(source) {
     if(!ids.includes(source))throw Error('不支持的数据来源');
+    if(source==='a-share-unified'){
+      if(!allMarketData)throw Error('合并日K采集尚未配置');const s=allMarketData.status();
+      return {source,active:s.running,state:s.state,can_start:!s.running,run:s.run_id||null,coverage:s.coverage,error:s.state==='failed'?s.message:null,finished_at:s.finished_at||null,paper_publication:s.paper_publication||null};
+    }
     if(source==='sina-daily')return independentDaily.status();
     if(source==='sina') {
       const n=status('network'),d=status('history');
@@ -40,7 +45,8 @@ export function createSourceRefresh({library, sourceCatalog, tdx, tdxHistory, in
     if(!ids.includes(source))throw Error('不支持的数据来源');
     if(body.expected_pool_version!==cfg.pool_version || ['tdx','tdx-history'].includes(source)&&(cfg.source_revision===null||body.expected_source_revision!==cfg.source_revision))throw Error('股票池或来源名单版本变化，请刷新后重试');
     let result;
-    if(source==='sina-daily')result=independentDaily.start({expected_library_version:cfg.pool_version,codes:body.codes});
+    if(source==='a-share-unified'){if(!allMarketData)throw Error('合并日K采集尚未配置');const started=allMarketData.start();result={...started,reason:started.message};}
+    else if(source==='sina-daily')result=independentDaily.start({expected_library_version:cfg.pool_version,codes:body.codes});
     else if(source==='tdx-history')result=tdxHistory.start({expected_library_version:cfg.pool_version});
     else if(source==='tdx')result=tdxHistory.isBusy()?{accepted:false,reason:'通达信日线同步中，请稍后取报价'}:tdx.start({expected_revision:cfg.source_revision,expected_library_version:cfg.pool_version});
     else if(source==='network')result=intraday.start('manual','both');

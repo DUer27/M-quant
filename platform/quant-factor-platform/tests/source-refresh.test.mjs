@@ -1,6 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createSourceRefresh} from '../source-refresh.mjs';
+
+test('unified daily refresh retains the publication contract without starting a job on reads',()=>{
+  let starts=0;const state={stage_size:5582,state:'partial',run_id:'checked-run',running:false,paper_publication:{state:'published',run_id:'checked-run',stocks:5569}};
+  const api=createSourceRefresh({library:()=>({version:3,stocks:[]}),sourceCatalog:{status:()=>({revision:2,tdx_codes:[]})},allMarketData:{status:()=>state,start:()=>{starts++;return {accepted:true,message:'开始日K核验'};}},market:{get:()=>({meta:{available:100}})}});
+  assert.equal(api.options().sources[0].count,5582);assert.equal(api.status('a-share-unified').paper_publication.stocks,5569);assert.equal(starts,0);
+  assert.equal(api.start({source:'a-share-unified',expected_pool_version:3}).accepted,true);assert.equal(starts,1);
+});
 function fixture() {
   const calls=[],lib={version:3,stocks:[{code:'000001',daily:true,quote:true}]},cat={revision:2,tdx_codes:['000001']};
   const controller=name=>({status:()=>({active:false,can_start:true,state:'synced',run_id:name,report:{run_id:name,coverage:{ready:1,total:1}},lanes:{quote:{run_id:'q'},minute:{run_id:'m'}}}),start:(...args)=>{calls.push([name,...args]);return{accepted:true};},isBusy:()=>false,isRunning:()=>false});
