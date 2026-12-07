@@ -88,7 +88,7 @@ const quantEngineerSkillText = existsSync(quantEngineerSkillPath) ? readFileSync
 const outputPath = (...parts) => join(projectRoot, 'outputs', ...parts);
 const bundledPythonPath = '/Users/Admin/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3';
 const pythonExecutable = existsSync(bundledPythonPath) ? bundledPythonPath : (process.env.PYTHON || 'python3');
-const handleStrategyBacktestApi = createStrategyBacktestService({ sendJson, readJsonBody,projectRoot,
+const handleStrategyBacktestApi = createStrategyBacktestService({ sendJson, readJsonBody,projectRoot,python:pythonExecutable,
   getLiveStrategies:()=>{const pack=buildLiveStrategySignals();return [...(pack.formalStrategies||[]),...(pack.strategies||[])];},
   getDefinitions:()=>getStrategyDefinitions() });
 const researchData = createResearchMarketData({ projectRoot, platformRoot: root, pythonExecutable, sendJson });

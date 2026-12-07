@@ -5,6 +5,7 @@ platform/quant-factor-platform/data/return-mapping/
 node_modules/
 outputs/backtest-database/
 outputs/pool-backtest/
+outputs/paper-backtest-inputs/
 outputs/live-market-data/
 outputs/research-market-data/
 outputs/investor-research/

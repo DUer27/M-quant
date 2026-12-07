@@ -32,6 +32,14 @@ const jobFor=report=>({runId:report.runId,status:'succeeded',snapshotId:report.p
 function temporary(t){const root=mkdtempSync(join(tmpdir(),'mquant-results-'));const db=createResultsDatabase({projectRoot:root});t.after(()=>{db.close();rmSync(root,{recursive:true,force:true});});return {root,db};}
 const closeTo=(actual,expected)=>assert.ok(Math.abs(actual-expected)<1e-10,`${actual} != ${expected}`);
 
+test('模拟盘行情来源随归档保存，跨来源和不同冻结快照不进入同一拼接组',t=>{
+  const {db}=temporary(t),audit=reportFixture(),paper=reportFixture(),other=reportFixture();
+  paper.provenance.inputDataSource='paper-daily';other.provenance.inputDataSource='paper-daily';other.provenance.snapshotId='b'.repeat(64);
+  assert.throws(()=>db.archive('core',jobFor(paper),paper),/行情来源/);
+  const a=db.archive('core',jobFor(audit),audit),p=db.archive('core',{...jobFor(paper),dataSource:'paper-daily'},paper),o=db.archive('core',{...jobFor(other),dataSource:'paper-daily'},other);
+  assert.equal(db.detail(p.id).provenance.inputDataSource,'paper-daily');assert.notEqual(db.detail(a.id).comparisonKey,db.detail(p.id).comparisonKey);assert.notEqual(db.detail(p.id).comparisonKey,db.detail(o.id).comparisonKey);
+});
+
 test('对比策略池合并全部注册策略与归档；未回测策略保留，选择名称不附指数',()=>{
   const pool=buildResultsStrategyPool([{id:'core',name:'核心策略'},{id:'other',name:'中证500低拥挤反转指数增强策略 v1'},{id:'new',name:'资金跟随策略'}],
     [{id:'core',name:'核心策略重建版',engine:'core',runs:2},{id:'core',name:'核心策略重建版',engine:'annual',runs:1},{id:'validation',name:'独立验证',engine:'short',runs:5}]);

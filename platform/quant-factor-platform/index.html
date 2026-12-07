@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="/assets/factor-activity-lab.css?v=20261130-summary-v1" />
     <link rel="stylesheet" href="/assets/research-market-data.css?v=20261202" />
     <link rel="stylesheet" href="/assets/investor-research.css?v=20261207" />
-    <link rel="stylesheet" href="/assets/data-backtest.css?v=20261201-all-playback" />
+    <link rel="stylesheet" href="/assets/data-backtest.css?v=20261207-paper-input" />
     <link rel="stylesheet" href="/assets/backtest-database.css?v=20261207-runtime-exceptions" />
     <link rel="stylesheet" href="/assets/comparison-charts.css?v=20261201" />
     <link rel="stylesheet" href="/assets/history-data.css?v=20261128" />
@@ -933,6 +933,11 @@
             <section class="panel db-config-panel" aria-labelledby="db-config-title">
               <div class="panel-head"><h3 id="db-config-title">回测配置</h3><span class="tag neutral">日线</span></div>
               <p class="db-help" id="db-config-help">正在读取项目真实策略池。</p>
+              <section class="db-input-panel" aria-label="回测行情输入">
+                <label>行情输入来源<select id="db-data-source"><option value="audited">原策略审计快照</option><option value="paper-daily">模拟盘已发布日K · 冻结输入</option></select></label>
+                <div id="db-paper-input-box" hidden><p class="db-help" id="db-paper-coverage"></p><label>固定输入版本<select id="db-paper-snapshot"><option value="">尚未准备冻结输入</option></select></label><div class="db-config-actions"><button id="db-paper-prepare" class="db-button" type="button" disabled>校验并冻结模拟盘日K</button><button id="db-paper-refresh" class="db-button" type="button">刷新输入状态</button></div><p class="db-help" id="db-paper-status" role="status"></p><details><summary>全A与其他区间的准入条件</summary><p class="db-help" id="db-paper-blockers"></p></details></div>
+                <p class="db-help" id="db-input-notice" role="status">当前使用原策略审计快照。</p>
+              </section>
               <form id="db-form">
                 <fieldset id="db-fields" disabled>
                   <label>项目已有策略<select id="db-strategy" name="strategy"><option value="core_volume_price_trend_v1">核心量价趋势策略 v1</option></select><small id="db-strategy-source">读取策略来源后显示</small><small id="db-strategy-adaptation" aria-live="polite">正在读取策略适配状态</small></label>
@@ -1586,7 +1591,7 @@
         console.error('Return mapping interface failed to load', error);
       });
     </script>
-    <script type="module" src="/assets/data-backtest.js?v=20261207-replace-running"></script>
+    <script type="module" src="/assets/data-backtest.js?v=20261207-paper-input"></script>
     <script type="module" src="/assets/live-comparison.js?v=20261207-replace-running"></script>
     <script type="module" src="/assets/quant-engineer.js?v=20261204-incomplete-records"></script>
     <script>

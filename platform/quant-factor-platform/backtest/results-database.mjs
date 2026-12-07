@@ -103,6 +103,7 @@ export function createResultsDatabase({projectRoot,now=()=>new Date()}={}){
     if(!job.config||hash(canonical(job.config))!==hash(canonical(report.config)))throw fail('报告参数与提交任务不一致',409);
     if((job.strategyId&&job.strategyId!==report.strategy?.id)||(job.config.strategy?.id&&job.config.strategy.id!==report.strategy?.id)||(job.config.strategyId&&job.config.strategyId!==report.strategy?.id))throw fail('报告策略与提交任务不一致',409);
     if(job.configHash&&job.configHash!==report.configHash)throw fail('报告参数指纹与任务不一致',409);
+    if((job.dataSource==='paper-daily')!==(report.provenance?.inputDataSource==='paper-daily'))throw fail('报告行情来源与任务不一致',409);
     for(const key of ['strategySnapshotSha256','executionConfigHash','publishedDefinitionSha256'])if(job[key]&&job[key]!==report.provenance?.[key])throw fail('组合策略报告来源指纹与任务不一致：'+key,409);
     const id=engine+':'+job.runId,reportHash=hash(report),old=db.prepare('SELECT report_hash FROM backtest_runs WHERE id=?').get(id);
     if(old){if(old.report_hash!==reportHash)throw fail('相同运行ID的报告已变化，保留原归档并拒绝覆盖：'+id,409);return {id,added:false};}
@@ -126,6 +127,7 @@ export function createResultsDatabase({projectRoot,now=()=>new Date()}={}){
     if(!finite(initialCash)||initialCash<=0)throw fail('报告缺少有效初始资金',409);
     const snapshot=report.provenance.snapshotId;
     const comparison={engine,strategy:{id:report.strategy.id,version:config.strategy?.version||report.strategy.version||report.provenance.strategyAdapter?.version||'未声明',variant:report.strategy.variant||report.provenance.variant||'未声明'},
+      ...(report.provenance.inputDataSource==='paper-daily'?{inputDataSource:'paper-daily',paperInputSnapshotId:snapshot}:{}),
       config:Object.fromEntries(Object.entries(config).filter(([k])=>!['period','start','end'].includes(k))),statistics:report.statistics,feeRules:report.feeRules,
       formula:report.provenance.formulaSha256,engineVersion:report.engineVersion,calculationVersion:report.calculationVersion,
       executionModel:report.provenance.executionModel,ruleVersion:report.provenance.ruleVersion,

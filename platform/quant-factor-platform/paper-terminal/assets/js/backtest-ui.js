@@ -12,7 +12,7 @@ async function api(path,body){
 function notice(message,error=false){$('notice').textContent=message;$('notice').className=error?'bad':'';}
 function locks(){
   const ref=catalog?.references.find(row=>row.runId===$('reference').value);
-  $('create').disabled=busy||!catalog?.core.available||!ref?.available||ref.snapshotId!==catalog.core.snapshotId||!!catalog.activeAccountId;
+  $('create').disabled=busy||!ref?.available||(ref.dataSource==='paper-daily'?!ref.snapshotAvailable:!catalog?.core.available||ref.snapshotId!==catalog.core.snapshotId)||!!catalog.activeAccountId;
   $('create').title=ref?.reason||'使用归档配置独立执行；不修改原回测与旧模拟账户';
   $('advance').disabled=busy||current?.status!=='ready';$('export').disabled=busy||!current?.frame;
   $('refresh').disabled=busy;$('accounts').disabled=busy;$('reference').disabled=busy;
@@ -71,7 +71,7 @@ async function loadCatalog(preferred=current?.id||query.get('account')){
   const data=await api('readiness'),oldRef=$('reference').value||query.get('reference');catalog=data;
   $('source-state').textContent=data.core.available?`${data.core.stocks}只股票 · ${data.core.period.start}—${data.core.period.end} · 文件校验通过`:data.core.message;
   $('annual-state').textContent='年度数据：'+data.annual.message;
-  $('reference').innerHTML='<option value="">选择成功的回测记录</option>'+data.references.map(row=>`<option value="${esc(row.runId)}" ${!row.available||row.snapshotId!==data.core.snapshotId?'disabled':''}>${esc(row.name)} · ${esc(row.period.start)}—${esc(row.period.end)} · ¥${num(row.initialCash)} · ${esc(row.runId.slice(0,8))}${row.reason?'（'+esc(row.reason)+'）':''}${row.available&&row.snapshotId!==data.core.snapshotId?'（快照未部署）':''}</option>`).join('');
+  $('reference').innerHTML='<option value="">选择成功的回测记录</option>'+data.references.map(row=>`<option value="${esc(row.runId)}" ${!row.available||(row.dataSource==='paper-daily'?!row.snapshotAvailable:row.snapshotId!==data.core.snapshotId)?'disabled':''}>${esc(row.name)}${row.dataSource==='paper-daily'?'（模拟盘日K输入）':''} · ${esc(row.period.start)}—${esc(row.period.end)} · ¥${num(row.initialCash)} · ${esc(row.runId.slice(0,8))}${row.reason?'（'+esc(row.reason)+'）':''}${row.available&&row.dataSource!=='paper-daily'&&row.snapshotId!==data.core.snapshotId?'（快照未部署）':''}</option>`).join('');
   if(data.references.some(row=>row.runId===oldRef))$('reference').value=oldRef;
   $('accounts').innerHTML='<option value="">选择已保存的联动账户</option>'+data.accounts.map(row=>`<option value="${esc(row.id)}">${esc(row.strategyName)} · ${esc(row.currentDate||states[row.status])} · ${esc(row.id.slice(0,8))}</option>`).join('');
   if(data.accounts.some(row=>row.id===preferred))$('accounts').value=preferred;

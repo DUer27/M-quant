@@ -18,6 +18,10 @@
 .db-primary-card small { font-size: 11px; color: #8793a2; }
 .db-layout { display: grid; grid-template-columns: 310px minmax(0, 1fr); gap: 18px; align-items: start; }
 .db-config-panel, .db-results { min-width: 0; }
+.db-input-panel { display:grid; gap:10px; padding:12px; margin:12px 0 16px; border:1px solid var(--border); border-radius:6px; background:#f8fafd; }
+.db-input-panel label, #db-paper-input-box { display:grid; gap:8px; }
+.db-input-panel p { margin:0; overflow-wrap:anywhere; }
+.db-input-panel .db-config-actions { grid-template-columns:minmax(0, 1.25fr) minmax(0, 1fr); }
 .db-page h3 { font-size: 15px; margin: 0; }
 .db-page .panel-head { min-height: 28px; }
 .db-results { display: grid; gap: 18px; }

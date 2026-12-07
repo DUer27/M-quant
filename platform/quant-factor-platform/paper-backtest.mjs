@@ -8,6 +8,7 @@ import {inspectLongSnapshot} from './backtest/long-data.mjs';
 import {dailyStrategySpec} from './backtest/spec.mjs';
 import {canonicalJson} from './backtest/contracts.mjs';
 import {KLINE_FORMULA_SHA256} from './backtest/kline-factors.mjs';
+import {loadPaperInput} from './backtest/paper-input-service.mjs';
 
 const UUID=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -64,6 +65,7 @@ export function createPaperBacktest({projectRoot,storageRoot=join(projectRoot,'o
     const job=read(jobFile),bytes=readFileSync(resultFile),report=JSON.parse(bytes);
     if(job.status!=='succeeded'||report.status!=='succeeded'||job.runId!==id||report.runId!==id)fail('只接受成功完成且身份一致的回测');
     if(!dailyStrategySpec(job.strategyId))fail('此策略尚未接通日K联动执行器；请使用核心量价或K线辅助确认策略');
+    if((job.dataSource==='paper-daily')!==(report.provenance?.inputDataSource==='paper-daily'))fail('回测归档的行情来源身份不一致');
     if(job.strategyId==='kline_assisted_confirmation'&&report.provenance?.formulaSha256!==KLINE_FORMULA_SHA256)fail('原K线辅助回测的公式版本与当前执行器不同，请重新运行回测后再创建模拟账户');
     const prepared=prepareCoreConfig(job.config);
     if(prepared.configHash!==job.configHash||prepared.configHash!==report.configHash||!same(prepared.config,report.config)||job.snapshotId!==report.provenance?.snapshotId)fail('回测配置或数据身份不一致');
@@ -76,9 +78,10 @@ export function createPaperBacktest({projectRoot,storageRoot=join(projectRoot,'o
       try{const job=read(join(base,id,'job.json'));if(job.status!=='succeeded')return [];
         const supported=!!dailyStrategySpec(job.strategyId),full=existsSync(join(base,id,'result.json'));
         const formulaChanged=supported&&full&&job.strategyId==='kline_assisted_confirmation'&&read(join(base,id,'result.json')).provenance?.formulaSha256!==KLINE_FORMULA_SHA256;
-        return [{runId:id,strategyId:job.strategyId,name:dailyStrategySpec(job.strategyId)?.name||job.strategyId,createdAt:job.createdAt,
-          period:job.config.period,initialCash:job.config.account.initialCash,snapshotId:job.snapshotId,available:supported&&full&&!formulaChanged,
-          reason:!supported?'此策略尚未接通联动执行器':!full?'完整回测归档缺失':formulaChanged?'公式版本已变化，请重新运行回测':null}];
+        const snapshotAvailable=job.dataSource==='paper-daily'?existsSync(join(projectRoot,'outputs/paper-backtest-inputs/snapshots',job.snapshotId,'data.json')):null;
+        return [{runId:id,strategyId:job.strategyId,name:dailyStrategySpec(job.strategyId)?.name||job.strategyId,createdAt:job.createdAt,dataSource:job.dataSource||'audited-core',snapshotAvailable,
+          period:job.config.period,initialCash:job.config.account.initialCash,snapshotId:job.snapshotId,available:supported&&full&&!formulaChanged&&snapshotAvailable!==false,
+          reason:!supported?'此策略尚未接通联动执行器':!full?'完整回测归档缺失':formulaChanged?'公式版本已变化，请重新运行回测':snapshotAvailable===false?'此回测的模拟盘冻结输入缺失':null}];
       }catch{return [];}
     }).sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
   }
@@ -101,7 +104,7 @@ export function createPaperBacktest({projectRoot,storageRoot=join(projectRoot,'o
     if(Object.keys(body).some(key=>!['referenceRunId','requestId'].includes(key))||!UUID.test(body.requestId||''))fail('创建仅接受回测任务ID和唯一请求ID',400);
     if(existsSync(storageRoot))for(const id of readdirSync(storageRoot).filter(id=>UUID.test(id))){const path=join(storageRoot,id,'account.json');if(existsSync(path)){const previous=read(path);if(previous.requestId===body.requestId){if(previous.referenceRunId!==body.referenceRunId)fail('请求ID已绑定另一回测');return view(id);}}}
     if(active)fail('已有联动账户正在准备，请等待完成');
-    const ref=reference(body.referenceRunId),{manifest,snapshot}=readCoreSnapshot(projectRoot);
+    const ref=reference(body.referenceRunId),current=ref.job.dataSource==='paper-daily'?loadPaperInput(projectRoot,ref.job.snapshotId):readCoreSnapshot(projectRoot),{manifest,snapshot}=current;
     if(ref.job.snapshotId!==manifest.snapshotId)fail('此回测快照与当前已部署快照不同，请先准备对应数据');
     if(ref.job.strategyId==='core_volume_price_trend_v1'&&ref.report.provenance?.formulaSha256!==snapshot.formula?.formulaSha256)fail('原核心量价回测的公式身份与当前快照不同，请重新运行回测');
     const data=validateCoreData(snapshot,ref.prepared.config),id=randomUUID(),directory=folder(id);
@@ -114,7 +117,7 @@ export function createPaperBacktest({projectRoot,storageRoot=join(projectRoot,'o
     const finishFailure=message=>{try{const current=meta(id);if(current.status==='preparing')atomic(join(directory,'account.json'),{...current,status:'failed',error:message,revision:current.revision+1});}catch{/* Preserve a damaged account; never crash the shared service or publish partial state. */}finally{if(active?.id===id)active=null;}};
     try{
       const worker=(workerFactory||((url,options)=>new Worker(url,options)))(new URL('./paper-backtest-worker.mjs',import.meta.url),{workerData:{accountId:id,config:account.config,snapshotId:account.snapshotId,
-        snapshotFile:join(projectRoot,'outputs/core-backtest/snapshots',account.snapshotId,'data.json'),codeHashes:account.codeHashes}});
+        snapshotFile:current.file||join(projectRoot,'outputs/core-backtest/snapshots',account.snapshotId,'data.json'),codeHashes:account.codeHashes}});
       active={id,worker};
       worker.on('message',event=>{if(active?.id!==id)return;try{
         if(event.type==='result'){

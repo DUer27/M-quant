@@ -38,10 +38,10 @@ export function createProjectExecution({core,annual}){
       defaults:long.available?structuredClone(LONG_DEFAULT_CONFIG):original.defaults,
       activeRunId:original.activeRunId||long.activeRunId||null,recentRuns:list()};
   }
-  function create(config){
-    const prepared=prepare(config);
+  function create(config,options={}){
+    const prepared=options.inputSnapshot?null:prepare(config);
     if(core.activeRunId()||annual.availability().activeRunId)throw blocked('已有项目回测任务运行中，请先等待完成或取消','PROJECT_RUN_BUSY');
-    return prepared?identity(annual.create(prepared.config),'annual'):identity(core.create(config),'core');
+    return prepared?identity(annual.create(prepared.config),'annual'):identity(core.create(config,options),'core');
   }
   function get(id){const {service,engine}=owner(id);return identity(service.get(id),engine);}
   function result(id){return owner(id).service.result(id);}

@@ -1,5 +1,6 @@
 import {mountShortBacktest} from './short-backtest.js?v=20261207-replace-running';
-import {mountCoreBacktest} from './core-backtest.js?v=20261207-paper-bridge';
+import {mountCoreBacktest} from './core-backtest.js?v=20261207-paper-input';
+import {mountPaperInputs} from './paper-inputs-ui.js';
 import {strategySelectionName} from './strategy-labels.js';
 import {STRATEGY_POOL_UPDATED} from './strategy-pool-events.js';
 const root = document.querySelector('#data-backtest-view');
@@ -7,15 +8,17 @@ mountShortBacktest();
 const field = (id) => root.querySelector(`#db-${id}`);
 const state = { spec: null, catalog: [], loading: false, approved: null, revision: 0, preflightRevision: 0, pendingStrategyId: null, catalogRefreshRequested: false, catalogRevision: 0 };
 let coreExecution=null;
+state.paperInput=null;
 const primaryIds = ['strategy_return', 'strategy_annual_return', 'excess_return', 'benchmark_return'];
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const clone = (value) => JSON.parse(JSON.stringify(value));
 
 async function request(path, options = {}) {
   const {timeoutMs=30000,...fetchOptions}=options;
+  const inputHeaders=fetchOptions.method==='POST'&&['runs','preflight'].includes(path)?state.paperInput?.headers()||{}:{};
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeoutMs);
   try{
-    const response=await fetch(`/strategy-backtest-api/${path}`,{...fetchOptions,cache:'no-store',signal:controller.signal,headers:{'Content-Type':'application/json',...fetchOptions.headers}});
+    const response=await fetch(`/strategy-backtest-api/${path}`,{...fetchOptions,cache:'no-store',signal:controller.signal,headers:{'Content-Type':'application/json',...fetchOptions.headers,...inputHeaders}});
     const data=await response.json();
     if(!response.ok)throw Object.assign(new Error(data.error||`请求失败（${response.status}）`),{status:response.status,code:data.code});
     return data;
@@ -48,6 +51,11 @@ function updateStrategyState(){
   field('strategy-adaptation').textContent=adaptation?`类型：${adaptation.familyLabel}；${adaptation.statusLabel}。${strategy.canRunBacktest?(strategy.executionBoundary?.length?strategy.executionBoundary.join('；'):'按所选日期核验历史输入并执行策略。'):strategy.executionReason||'请按本路线的规则和数据缺口处理。'}`:'正在读取策略适配状态';
   field('validate').disabled=!strategy?.canConfigure;
   field('config-help').textContent=strategy?.canRunBacktest?`已接通${strategy.name}。可运行${strategy.availableRange.start}至${strategy.availableRange.end}。${strategy.lockedStrategyRules?'选股、调仓、股票池及仓位采用已确认成品配置；修改策略规则请保存并确认新成品版本。':'可单独运行或批量运行全部已接通策略。'}`:strategy?.canConfigure?'已连接项目策略定义，可先检查所选历史范围和配置。':'该策略的执行接口和专属参数尚未适配；可先检查数据。';
+  if(state.paperInput?.isPaper()){
+    const supported=['core_volume_price_trend_v1','kline_assisted_confirmation'].includes(strategy?.id);
+    field('config-help').textContent=supported?'模拟盘日K输入：沪深300，2026-11-02至2026-11-27。可单独运行，或批量运行两条已接通策略。':'当前策略尚未接通模拟盘冻结输入，请选择核心量价或K线辅助确认。';
+    field('strategy-adaptation').textContent=supported?'行情：模拟盘已发布不复权日K；历史交易/ST状态、成分、公司行动及基准：固定审计快照。保留本策略原规则，按当日及以前数据重算因子，收盘后生成信号，下一交易日开盘代理成交。':'当前策略缺少本来源的执行适配与审计，不运行其他来源代替。';
+  }
   coreExecution?.updateAvailability(strategy);
   field('preflight').hidden=true;state.preflightRevision++;
 }
@@ -89,6 +97,7 @@ function readForm() {
   c.period.end = c.period.endPolicy === 'explicit' ? field('end').value : null;
   const range=state.catalog.find(row=>row.id===c.strategy.id)?.availableRanges?.find(row=>c.period.endPolicy==='explicit'&&c.period.start>=row.start&&c.period.end<=row.end&&row.universes?.includes(c.universe.id));
   if(range)c.universe.minListedTradingDays=range.minListedTradingDays;
+  if(state.paperInput?.isPaper())c.universe.minListedTradingDays=60;
   c.account.initialCash = field('capital').valueAsNumber;
   c.portfolio.rebalanceEveryTradingDays = field('rebalance').valueAsNumber;
   c.portfolio.selectionCount = field('selection').valueAsNumber;
@@ -184,6 +193,7 @@ field('strategy').addEventListener('change',()=>{
   const chosen=state.catalog.find(strategy=>strategy.id===field('strategy').value);
   if(chosen?.defaultConfig){const current=readForm(),config=clone(chosen.defaultConfig);config.account=current.account;config.costs=current.costs;config.statistics=current.statistics;
     if(current.period.endPolicy==='explicit'&&current.period.start>=chosen.availableRange.start&&current.period.end<=chosen.availableRange.end&&current.universe.id===config.universe.id)config.period=current.period;
+    if(state.paperInput?.isPaper()&&['core_volume_price_trend_v1','kline_assisted_confirmation'].includes(chosen.id)){config.period={start:'2026-11-02',end:'2026-11-27',endPolicy:'explicit'};config.universe.id='csi300';config.universe.minListedTradingDays=60;}
     setForm(config);message('已载入该策略的股票池和可用区间，资金与费用设置保留。');}
   updateStrategyState();invalidate();
 });
@@ -194,7 +204,7 @@ field('check-data').addEventListener('click',async()=>{
   try{
     const result=await request('preflight',{method:'POST',body:JSON.stringify({strategyId:field('strategy').value,start:field('start').value,end:field('end-policy').value==='explicit'?field('end').value:null,universeId:field('universe').value})});
     if(revision!==state.preflightRevision)return;
-    field('preflight').innerHTML=`<strong>${esc(result.strategy.name)}：${result.requiresRuntimeAudit?'可提交，运行时完整核验':result.canRunBacktest?'本策略区间检查通过':'实际回测未放行'}</strong><p>请求 ${esc(result.requestedRange.start)}—${esc(result.requestedRange.end)}。${['core_strategy_snapshot','pool_strategy_snapshot','assembled_strategy_snapshot'].includes(result.archive?.scope)?`本次冻结输入包含${result.archive.files}只股票，已核对请求区间行情、状态、因子和数据哈希；股票池口径见下方说明。`:result.archive?`已有清单记录${Number(result.archive.files).toLocaleString('zh-CN')}个文件；旧清单不替代本次区间核验。`:'未找到可用快照。'}</p><ul>${result.blockers.map(row=>`<li>${esc(row.message)}</li>`).join('')}</ul><p>${esc(result.note)}</p>`;
+    field('preflight').innerHTML=`<strong>${esc(result.strategy.name)}：${result.requiresRuntimeAudit?'可提交，运行时完整核验':result.canRunBacktest?'本策略区间检查通过':'实际回测未放行'}</strong><p>请求 ${esc(result.requestedRange.start)}—${esc(result.requestedRange.end)}。${['core_strategy_snapshot','pool_strategy_snapshot','assembled_strategy_snapshot','paper_daily_snapshot'].includes(result.archive?.scope)?`本次冻结输入包含${result.archive.files}只股票，已核对请求区间行情、状态、因子和数据哈希；股票池口径见下方说明。`:result.archive?`已有清单记录${Number(result.archive.files).toLocaleString('zh-CN')}个文件；旧清单不替代本次区间核验。`:'未找到可用快照。'}</p><ul>${result.blockers.map(row=>`<li>${esc(row.message)}</li>`).join('')}</ul><p>${esc(result.note)}</p>`;
   }catch(error){if(revision===state.preflightRevision)field('preflight').textContent='检查失败：'+error.message;}
   finally{field('check-data').disabled=false;}
 });
@@ -266,7 +276,13 @@ root.querySelectorAll('[data-db-detail]').forEach((button) => button.addEventLis
 field('open-log').addEventListener('click', () => field('log-dialog').showModal());
 field('close-log').addEventListener('click', () => field('log-dialog').close());
 
+state.paperInput=mountPaperInputs({field,request,getStrategyId:()=>field('strategy').value,onChange:({sourceChanged=false,reportObserved=false}={})=>{
+  if(sourceChanged){invalidate();if(state.spec&&state.paperInput.isPaper()&&['core_volume_price_trend_v1','kline_assisted_confirmation'].includes(field('strategy').value)){const config=readForm();config.period={start:'2026-11-02',end:'2026-11-27',endPolicy:'explicit'};config.universe.id='csi300';config.universe.minListedTradingDays=60;setForm(config);}}
+  if(state.spec&&(sourceChanged||reportObserved))updateStrategyState();
+  coreExecution?.updateAvailability(state.catalog.find(row=>row.id===field('strategy').value));
+}});
 coreExecution=mountCoreBacktest({root,field,request,message,readForm,setForm,getState:()=>state});
+state.paperInput.refresh();
 new MutationObserver(() => {
   if (root.classList.contains('active')) load();
 }).observe(root, { attributes: true, attributeFilter: ['class'] });
