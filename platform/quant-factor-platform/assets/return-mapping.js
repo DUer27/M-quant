@@ -133,7 +133,12 @@ function jump(view, anchor) {
     document.querySelector(`[data-view-target="${group}"]`)?.click();
     document.querySelector(`[data-subview-target="${view}"]`)?.click();
   }
-  if (anchor) document.getElementById(anchor)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  if (anchor) {
+    const target = document.getElementById(anchor);
+    const details = target?.closest('details');
+    if (details) details.open = true;
+    target?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  }
 }
 
 function renderConfig() {

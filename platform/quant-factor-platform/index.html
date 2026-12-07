@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="/assets/return-mapping.css?v=20261130-collapsible-notes-v1" />
     <link rel="stylesheet" href="/assets/factor-activity-lab.css?v=20261130-summary-v1" />
     <link rel="stylesheet" href="/assets/research-market-data.css?v=20261202" />
+    <link rel="stylesheet" href="/assets/investor-research.css?v=20261207" />
     <link rel="stylesheet" href="/assets/data-backtest.css?v=20261201-all-playback" />
     <link rel="stylesheet" href="/assets/backtest-database.css?v=20261207-runtime-exceptions" />
     <link rel="stylesheet" href="/assets/comparison-charts.css?v=20261201" />
@@ -1431,10 +1432,20 @@
         </div>
 
         <div id="backtest-center-view" class="view">
+          <section id="investor-research" aria-label="数学建模">
+            <div id="investor-research-lab"><p class="library-source">正在准备数学建模工作台…</p></div>
+          </section>
+          <details id="investor-advanced-tools" class="irl-professional-tools">
+            <summary>专业建模工具 <span>收益映射、收益分解与完整统计参数</span></summary>
           <section id="return-mapping-config" class="panel rm-panel" aria-labelledby="rm-config-title">
             <div class="panel-head"><div><div class="rm-explain-title-row"><h2 id="rm-config-title">信号到收益</h2><button type="button" class="rm-context-link" data-rm-explain="mapping">查看模型解释</button></div><p class="rm-intro">用同一套参数连接因子暴露、预期收益与样本外检验。</p></div><span class="tag pending" data-rm-version>等待模型</span></div>
             <div data-rm-config-content aria-live="polite"><p class="rm-empty">正在读取映射参数与真实数据范围。</p></div>
           </section>
+          <section id="return-mapping-attribution" class="panel rm-panel" aria-labelledby="rm-attribution-title">
+            <div class="panel-head"><div><div class="rm-explain-title-row"><h2 id="rm-attribution-title">收益分解</h2><button type="button" class="rm-context-link" data-rm-explain="attribution">查看模型解释</button></div><p class="rm-intro">使用预测当时冻结的参数核对收益，不以事后拟合替代预测。</p></div><span class="tag pending" data-rm-version>等待模型</span></div>
+            <div data-rm-attribution-content aria-live="polite"><p class="rm-empty">模型估计完成后，这里展示样本外收益与因子贡献。</p></div>
+          </section>
+          </details>
           <section class="metrics-grid" aria-label="复测中心指标">
             <article class="metric">
               <span>可导出样本</span>
@@ -1522,10 +1533,6 @@
             </section>
 
           </section>
-          <section id="return-mapping-attribution" class="panel rm-panel" aria-labelledby="rm-attribution-title">
-            <div class="panel-head"><div><div class="rm-explain-title-row"><h2 id="rm-attribution-title">收益分解</h2><button type="button" class="rm-context-link" data-rm-explain="attribution">查看模型解释</button></div><p class="rm-intro">使用预测当时冻结的参数核对收益，不以事后拟合替代预测。</p></div><span class="tag pending" data-rm-version>等待模型</span></div>
-            <div data-rm-attribution-content aria-live="polite"><p class="rm-empty">模型估计完成后，这里展示样本外收益与因子贡献。</p></div>
-          </section>
         </div>
 
 
@@ -1599,7 +1606,15 @@
       const controls=mountSourceRefresh({root:document.querySelector('#collection-source-controls'),isVisible:sourceView});
       window.addEventListener('platform:viewchange',()=>{if(sourceView())controls?.cache();});
     </script>
-    <script type="module" src="/assets/app.js?v=20261203-remove-result-panels"></script>
+    <script type="module" src="/assets/app.js?v=20261207-investor-research"></script>
+    <script type="module">
+      import('/assets/investor-research.js?v=20261207')
+        .then(({ mountInvestorResearch }) => mountInvestorResearch(document.getElementById('investor-research-lab')))
+        .catch((error) => {
+          const root = document.getElementById('investor-research-lab');
+          if (root) root.textContent = `数学建模未能载入，请刷新页面重试。${error.message}`;
+        });
+    </script>
     <script type="module">
       import('/assets/factor-activity-lab.js?v=20261202-report-provenance')
         .then(({ mountFactorActivityLab }) => mountFactorActivityLab({

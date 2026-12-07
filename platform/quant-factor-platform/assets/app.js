@@ -3760,9 +3760,11 @@ function showView(viewName) {
     button.classList.toggle('active', isActive);
     button.setAttribute('aria-selected', String(isActive));
   });
-  if (['data-collection', 'factor-activity'].includes(resolvedView) && window.location.hash !== `#${resolvedView}`) {
-    window.history.replaceState(null, '', `#${resolvedView}`);
-  } else if (!['data-collection', 'factor-activity'].includes(resolvedView) && ['#data-collection', '#factor-activity'].includes(window.location.hash)) {
+  const linkedHash = resolvedView === 'backtest-center' ? '#investor-research'
+    : ['data-collection', 'factor-activity'].includes(resolvedView) ? `#${resolvedView}` : null;
+  if (linkedHash && window.location.hash !== linkedHash) {
+    window.history.replaceState(null, '', linkedHash);
+  } else if (!linkedHash && ['#data-collection', '#factor-activity', '#investor-research', '#backtest-center'].includes(window.location.hash)) {
     window.history.replaceState(null, '', window.location.pathname + window.location.search);
   }
   window.dispatchEvent(new CustomEvent('platform:viewchange', { detail: { view: resolvedView } }));
@@ -3963,6 +3965,8 @@ elements.savePreferences?.addEventListener('click', async () => {
 
 elements.runBacktest?.addEventListener('click', () => {
   showView('backtest-center');
+  const tools = document.querySelector('#investor-advanced-tools');
+  if (tools) tools.open = true;
   document.querySelector('#return-mapping-config')?.scrollIntoView({
     behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
     block: 'start',
@@ -4588,6 +4592,8 @@ window.addEventListener('resize', () => {
 
 import { mountDataCollectionCenter } from './data-collection.js';
 mountDataCollectionCenter();
+import { bindInvestorResearchNavigation } from './investor-research-navigation.js';
+bindInvestorResearchNavigation({ showView, syncCollapsibleData });
 import { parseDeepLinkHash } from './view-route.js';
 const openDeepLinkView = () => {
   const view = parseDeepLinkHash(window.location.hash);

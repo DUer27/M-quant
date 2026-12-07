@@ -21,6 +21,15 @@ test('known deep links accept canonical hashes and trailing copied punctuation',
   assert.equal(parse('#data-collection.%20'), 'data-collection');
 });
 
+test('the investor research entry opens the existing research center and tolerates copied punctuation', () => {
+  assert.equal(parse('#investor-research'), 'backtest-center');
+  assert.equal(parse('#backtest-center'), 'backtest-center');
+  assert.equal(parse('#investor-research%60%E3%80%82'), 'backtest-center');
+  for (const hash of ['#investor-research-unknown', '#investor-research?run=1', '#investor-research/other']) {
+    assert.equal(parse(hash), null);
+  }
+});
+
 test('unrecognized, malformed and partial hashes never become known routes', () => {
   for (const hash of ['', '#', null, undefined, {}, '#factor-activity-other', '#factor-activity/x', '#factor-activity?x=1', '#factor-activity!', '# factor-activity', 'factor-activity', '##factor-activity', '#factor-activity%zz', '#factor-activity%2560', '#other`。']) {
     assert.equal(parse(hash), null, `unexpected route for ${String(hash)}`);

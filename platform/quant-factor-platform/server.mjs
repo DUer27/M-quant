@@ -18,6 +18,7 @@ import { createStrategyBacktestService } from "./backtest/service.mjs";
 import { createReturnMappingService } from './return-mapping-service.mjs';
 import { createFactorActivityService } from './factor-activity-service.mjs';
 import { createResearchMarketData } from './research-market-data.mjs';
+import { createInvestorResearchService } from './investor-research-service.mjs';
 import { createMarketDataController } from './market-data.mjs';
 import { createAllMarketData } from './all-market-data.mjs';
 import { createIntradayTrial } from './intraday-trial.mjs';
@@ -88,6 +89,7 @@ const handleStrategyBacktestApi = createStrategyBacktestService({ sendJson, read
   getLiveStrategies:()=>{const pack=buildLiveStrategySignals();return [...(pack.formalStrategies||[]),...(pack.strategies||[])];},
   getDefinitions:()=>getStrategyDefinitions() });
 const researchData = createResearchMarketData({ projectRoot, platformRoot: root, pythonExecutable, sendJson });
+const handleInvestorResearchApi = createInvestorResearchService({ projectRoot, pythonExecutable, sendJson });
 const handleReturnMappingApi = createReturnMappingService({ root, projectRoot, pythonExecutable, sendJson, researchData });
 const handleFactorActivityApi = createFactorActivityService({ projectRoot, pythonExecutable, sendJson, researchData });
 const stockLibrary = createStockLibrary({projectRoot,platformRoot:root});
@@ -120,8 +122,10 @@ const marketRegistry = createMarketRegistry({projectRoot,python:pythonExecutable
 const paperLiveFeed = createPaperLiveFeed({projectRoot,python:pythonExecutable,desk:paperDesk,marketCenter});
 const historyCatalog=createHistoryCatalog({projectRoot,platformRoot:root});
 const historyBackfill=createHistoryBackfill({projectRoot});
-const historyBackfillSync=setInterval(()=>{try{historyBackfill.syncCatalog(historyCatalog);allMarketData.syncCatalog(historyCatalog);}catch(error){console.error('历史补采库存更新失败：',error.message);}},30000);
-historyBackfillSync.unref();
+if (process.env.MQUANT_RESEARCH_PREVIEW !== '1') {
+  const historyBackfillSync=setInterval(()=>{try{historyBackfill.syncCatalog(historyCatalog);allMarketData.syncCatalog(historyCatalog);}catch(error){console.error('历史补采库存更新失败：',error.message);}},30000);
+  historyBackfillSync.unref();
+}
 const historyPreparation = createHistoryPreparation({projectRoot,platformRoot:root,python:pythonExecutable,
   busy:()=>marketData.isRunning()||intradayTrial.backgroundBusy()});
 const realFactorResultsPath = outputPath('real-factors', 'yiwan-real-factor-results.json');
@@ -8708,6 +8712,7 @@ function startQuantEngineerJob(payload) {
 }
 
 async function handleApi(req, res, pathname) {
+  if (await handleInvestorResearchApi(req, res, pathname)) return true;
   if (await handleQuantEngineerPoolApi(req, res, pathname)) return true;
   if (await researchData.handle(req, res, pathname)) return true;
   if(pathname==='/paper/api/intraday') {
@@ -10049,6 +10054,7 @@ createServer(async (req, res) => {
     || pathname === '/paper/api/intraday'
     || pathname.startsWith('/factor-activity-api/')
     || pathname.startsWith('/research-data-api/')
+    || pathname.startsWith('/investor-research-api/')
     || pathname.startsWith('/strategy-backtest-api/')
     || pathname.startsWith('/return-mapping-api/')
     || pathname.startsWith('/factor-api/')
@@ -10093,8 +10099,11 @@ createServer(async (req, res) => {
   createReadStream(fullPath).pipe(res);
 }).listen(port, host, () => {
   console.log(`Quant factor platform is running at http://${host}:${port}`);
-  marketData.schedule();
-  allMarketData.schedule();
-  intradayTrial.schedule();
-  historyPreparation.schedule();
+  // An isolated UI/research preview must not create a second set of collection timers.
+  if (process.env.MQUANT_RESEARCH_PREVIEW !== '1') {
+    marketData.schedule();
+    allMarketData.schedule();
+    intradayTrial.schedule();
+    historyPreparation.schedule();
+  }
 });

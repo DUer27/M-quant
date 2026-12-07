@@ -7,6 +7,7 @@ outputs/backtest-database/
 outputs/pool-backtest/
 outputs/live-market-data/
 outputs/research-market-data/
+outputs/investor-research/
 tools/windows/deployment.json
 tools/windows/logs/
 .env.local

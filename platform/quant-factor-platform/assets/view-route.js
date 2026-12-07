@@ -1,4 +1,4 @@
-const deepLinkViews = new Set(['data-collection', 'factor-activity']);
+const deepLinkViews = new Set(['data-collection', 'factor-activity', 'backtest-center']);
 
 export function parseDeepLinkHash(hash) {
   if (typeof hash !== 'string' || !hash.startsWith('#')) return null;
@@ -8,5 +8,5 @@ export function parseDeepLinkHash(hash) {
   } catch {
     return null;
   }
-  return deepLinkViews.has(view) ? view : null;
+  return view === 'investor-research' ? 'backtest-center' : deepLinkViews.has(view) ? view : null;
 }
