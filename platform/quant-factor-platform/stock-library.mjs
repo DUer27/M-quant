@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync, renameSync, readdir
 import { createHash, randomUUID } from 'node:crypto';
 import { join, resolve } from 'node:path';
 import { STOCK_LIBRARY_LIMIT, collectionCodeSupported, stockMarket } from './assets/stock-library-rules.js';
+import {collectionFocus} from './collection-focus.mjs';
 
 export const seedStocks = [
   ['600519','贵州茅台'], ['600036','招商银行'], ['601318','中国平安'], ['600276','恒瑞医药'], ['600887','伊利股份'],
@@ -46,12 +47,12 @@ export function validateStocks(stocks) {
   return result;
 }
 export function effectiveConfig(base, library, kind) {
-  if(!library)return base;
+  if(!library)return base.automation_sealed?{...base,automatic_enabled:false,backfill:{...base.backfill,enabled:false}}:base;
   const stocks=validateStocks(library.stocks),ordered=[...stocks].sort((a,b)=>a.priority-b.priority||a.code.localeCompare(b.code));
   const metadata={pool_version:library.version,pool_id:library.id};
   if(kind==='daily')return {...base,...metadata,label:`日线股票池 · ${stocks.filter(s=>s.daily).length}只`,
     managed_symbols:ordered.filter(s=>s.daily).map(({code,name})=>({code,name})),priority_codes:ordered.filter(s=>s.daily&&s.priority===0).map(s=>s.code)};
-  return {...base,...metadata,codes:ordered.filter(s=>s.quote).map(s=>s.code),minute_codes:ordered.filter(s=>s.minute).map(s=>s.code),
+  return {...base,...metadata,...(base.automation_sealed?{automatic_enabled:false,backfill:{...base.backfill,enabled:false}}:{}),codes:ordered.filter(s=>s.quote).map(s=>s.code),minute_codes:ordered.filter(s=>s.minute).map(s=>s.code),
     minute_audit_codes:ordered.filter(s=>s.audit).map(s=>s.code),label:`盘中股票池 · ${stocks.filter(s=>s.quote).length}只`};
 }
 export function mergeInactiveStocks(existing, records) {
@@ -111,11 +112,13 @@ export function createStockLibrary({projectRoot,platformRoot,now=()=>new Date()}
     const library=read(),runtime=join(projectRoot,'outputs/live-market-data');
     const optional=path=>{try{return JSON.parse(readFileSync(path,'utf8'));}catch{return null;}};
     const full=optional(join(runtime,'intraday-trial/status-light.json'));
-    return {...library,capacity:STOCK_LIBRARY_LIMIT,versions:readdirSync(history).filter(name=>/^\d+\.json$/.test(name)).map(name=>Number(name.split('.')[0])).sort((a,b)=>b-a).slice(0,20),stocks:library.stocks.map(stock=>{
-      if(!stock.daily&&!stock.quote&&!stock.minute&&!stock.audit)return {...stock,availability:{}};
+    const publication=optional(join(runtime,'paper-market/daily-records.json'));
+    const collection=stock=>{const receipt=publication?.codes?.[stock.code];return receipt?{daily_collection:{checked_through:receipt.checked_through,rows:receipt.rows,run_id:receipt.run_id}}:{};};
+    return {...library,focus:collectionFocus(projectRoot),priority_count:library.stocks.filter(s=>s.priority===0).length,capacity:STOCK_LIBRARY_LIMIT,versions:readdirSync(history).filter(name=>/^\d+\.json$/.test(name)).map(name=>Number(name.split('.')[0])).sort((a,b)=>b-a).slice(0,20),stocks:library.stocks.map(stock=>{
+      if(!stock.daily&&!stock.quote&&!stock.minute&&!stock.audit)return {...stock,availability:collection(stock)};
       const quote=optional(join(runtime,`intraday-trial/quote-lane/quote-cache/sina-${stock.code}.json`))||optional(join(runtime,`intraday-trial/quote-cache/sina-${stock.code}.json`));
       const minute=optional(join(runtime,`intraday-trial/minute-cache/${stock.code}.meta.json`));
-      return {...stock,availability:{daily_cache:existsSync(join(runtime,'cache',stock.code+'.csv')),quote_time:quote?.data?.source_time||null,
+      return {...stock,availability:{...collection(stock),daily_cache:existsSync(join(runtime,'cache',stock.code+'.csv')),quote_time:quote?.data?.source_time||null,
         minute_time:minute?.data?.source_time||null,minute_source:minute?.data?.source||null}};
     }),last_intraday_version:full?.pool_version||null,note:'保存后下一轮使用新配置；移出仅停止请求，历史缓存和运行记录保留。'};
   }

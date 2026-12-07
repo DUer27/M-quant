@@ -182,6 +182,8 @@ def market_context(now, calendar):
 
 
 def collect(config, runtime, rounds=1, session_factory=requests.Session, automatic=False, lane='combined'):
+    if automatic and config.get('automation_sealed'):
+        return {'state': 'skipped', 'reason': config.get('sealed_reason', '分时自动采集已封存'), 'requests': 0}
     if lane not in ('combined','quote','minute'):
         raise ValueError('采集类型应为combined、quote或minute')
     runtime = Path(runtime).resolve()

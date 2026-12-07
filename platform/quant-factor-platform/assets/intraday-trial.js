@@ -175,8 +175,10 @@ export function mountIntradayTrial({ isVisible = () => true, isChartVisible = ()
         : '自动更新已暂停，仍可手动采集；未接账户或自动下单。');
       if(status.split_collection&&status.automatic_enabled&&!status.error&&!status.warning)field('notice').textContent=`交易时段报价目标${status.lanes.quote.target_seconds}秒、分钟目标${status.lanes.minute.target_seconds}秒更新；超时各自退避。目标频率不等于来源时间按同频率推进。`;
       const automatic = field('automatic');
-      automatic.textContent = status.automatic_enabled ? '暂停自动更新' : '启用自动更新';
-      automatic.disabled = false;
+      const sealed=status.automation_sealed??panel.classList?.contains('daily-first');
+      automatic.textContent = sealed?'分时自动采集已封存':status.automatic_enabled ? '暂停自动更新' : '启用自动更新';
+      automatic.disabled = !!sealed;
+      if(sealed)field('notice').textContent=status.sealed_reason||'当前优先发展日K；分时自动采集已封存，历史和手动读取保留。';
       field('schedule').textContent = `当前${status.automatic_enabled ? '已启用' : '已暂停'} · ${status.scheduler?.waiting_for_session ? '等待交易时段（午休及非交易日暂停）' : status.state === 'running' ? '本轮执行中' : `下一轮 ${chinaTime(status.scheduler?.next_start_at)}`} · 恢复要求：连续两轮完整新数据在60秒内完成。`;
       if(status.split_collection)field('schedule').textContent='报价与分钟分别调度；各类型连续两轮完整、来源时间推进且在自身目标内完成，才恢复该类型的目标间隔。平台服务需保持运行，网页可关闭。';
       const notice = status.scheduler?.notices?.at(-1);
@@ -256,6 +258,7 @@ export function mountIntradayTrial({ isVisible = () => true, isChartVisible = ()
     } catch (error) { field('notice').textContent = error.message; }
   });
   field('automatic').addEventListener('click', async () => {
+    if(currentStatus?.automation_sealed??panel.classList?.contains('daily-first'))return;
     const button = field('automatic'); button.disabled = true;
     try {
       const response = await fetch('/market-data-api/intraday/automatic', { method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -263,7 +266,7 @@ export function mountIntradayTrial({ isVisible = () => true, isChartVisible = ()
       if (!response.ok) throw new Error('修改自动更新失败');
       await refresh();
     } catch (e) { field('notice').textContent = e.message; }
-    finally { button.disabled = false; }
+    finally { button.disabled = !!(currentStatus?.automation_sealed??panel.classList?.contains('daily-first')); }
   });
   field('probe').addEventListener('click', async () => {
     field('probe').disabled = true;

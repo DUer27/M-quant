@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {mountStockLibrary} from '../assets/stock-library.js';
 
-async function fixture(run){
+async function fixture(run,{dailyFocus=false}={}){
   const fields=new Map(),calls=[],old={document:globalThis.document,fetch:globalThis.fetch,setInterval:globalThis.setInterval};
   const element=()=>({textContent:'',value:'',children:[],attrs:{},handlers:{},append(...nodes){this.children.push(...nodes);},replaceChildren(){this.children=[];},setAttribute(k,v){this.attrs[k]=v;},addEventListener(k,f){this.handlers[k]=f;}});
-  const panel={querySelector(selector){const name=selector.match(/"([^"]+)"/)[1];if(!fields.has(name))fields.set(name,element());return fields.get(name);}};
+  const panel={classList:{contains:()=>dailyFocus},querySelector(selector){const name=selector.match(/"([^"]+)"/)[1];if(!fields.has(name))fields.set(name,element());return fields.get(name);}};
   const stocks=[{code:'000001',name:'平安银行',daily:true,quote:true,minute:true,audit:false,priority:1,source_categories:['original','tdx']},
     {code:'600519',name:'贵州茅台',daily:false,quote:false,minute:false,audit:false,priority:1,source_categories:['original']}];
   let pendingResponse=null;
@@ -27,6 +27,16 @@ async function fixture(run){
   };
   try{const controller=mountStockLibrary();await new Promise(resolve=>setImmediate(resolve));await run({fields,calls,controller,preparation,stocks,pauseNextResponse});}finally{Object.assign(globalThis,old);}
 }
+
+test('daily focus edits priority only and leaves sealed quote/minute/audit and legacy daily flags intact',async()=>fixture(async({fields,calls})=>{
+  const before=fields.get('rows').children[1],checkbox=before.children[2].children[0];checkbox.checked=true;checkbox.handlers.change();
+  for(const i of [3,4,5])assert.equal(fields.get('rows').children[1].children[i].children[0].disabled,true);
+  fields.get('preview').handlers.click();await new Promise(resolve=>setImmediate(resolve));
+  const stock=calls.filter(call=>call.body?.action==='preview').at(-1).body.stocks[1];
+  assert.equal(stock.priority,0);for(const key of ['daily','quote','minute','audit'])assert.equal(stock[key],false);
+  fields.get('rows').children[1].children[8].children[1].handlers.click();
+  assert.equal(fields.get('rows').children[1].children[2].children[0].checked,false);
+},{dailyFocus:true}));
 
 for(const force of [false,true])test(`edits made during an in-flight ${force?'explicit':'background'} reload are retained`,async()=>fixture(async({fields,controller,pauseNextResponse})=>{
   const release=pauseNextResponse(),refresh=controller.refresh(force);

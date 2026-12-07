@@ -26,7 +26,9 @@ export function createAllMarketData({projectRoot,platformRoot,python,now=()=>new
     const canExpand=incremental&&!active&&state==='ready'&&raw.scope_complete===true&&raw.checked_date===target&&raw.universe_review?.complete===true&&expansionSize>raw.stage_size;
     const initialSize=incremental?(cfg.stage_sizes?.[0]||50):null,poolSize=raw.stage_size||(incremental?initialSize:null),published=read(join(base,'paper-market/daily-records.json'),null);
     const publishedCount=published?.schema==='mquant.paper-daily-records.v1'&&published.codes&&typeof published.codes==='object'&&!Array.isArray(published.codes)?Object.keys(published.codes).filter(code=>/^\d{6}$/.test(code)).length:0;
+    const configuredPolicy={requested_workers:Math.min(3,Math.max(1,cfg.max_workers||2)),global_interval_seconds:Math.max(.6,cfg.source_interval_seconds||.6),canary_required:cfg.adaptive_workers?.canary_stocks||20};
     return {...raw,state,running:active,enabled:cfg.enabled,mode:cfg.mode,schedule_time:cfg.schedule_time,expected_date:target||raw.expected_date,
+      fetch_policy:raw.fetch_policy||{...configuredPolicy,state:active?'next_run':'configured',applied:false,effective_workers:null},next_fetch_policy:configuredPolicy,
       expansion:{initial_size:initialSize,pool_size:poolSize,added_size:initialSize&&poolSize?Math.max(0,poolSize-initialSize):null,published_size:publishedCount,published_target:published?.target||null,published_at:published?.updated_at||null},
       can_expand:canExpand,expansion_size:expansionSize,
       stage_size:raw.stage_size||(incremental?cfg.stage_sizes?.[0]||50:null),successful_days_per_stage:cfg.successful_days_per_stage||3,retry_interval_minutes:cfg.retry_interval_minutes,

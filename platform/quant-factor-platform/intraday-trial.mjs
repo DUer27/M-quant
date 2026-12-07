@@ -227,7 +227,7 @@ function createLegacyIntradayTrial({ projectRoot, platformRoot, python, spawnPro
       state: running ? 'running' : error ? 'failed' : report.state === 'running' ? 'interrupted' : report.state,
       error, current_context: market, fresh: !!codes.length && readyCodes.size === codes.length, fresh_stocks: readyCodes.size,
       current_quote_stocks: new Set(quoteRows.filter((q) => !q.cached).map((q) => q.code)).size,
-      automatic_enabled: !!cfg.automatic_enabled, account_connected: false, minutes,
+      automatic_enabled: !!cfg.automatic_enabled, automation_sealed:!!cfg.automation_sealed, sealed_reason:cfg.sealed_reason||'', account_connected: false, minutes,
       scheduler: { interval_seconds: policy.interval_seconds, next_start_at: cfg.automatic_enabled && market === 'trading' ? policy.next_start_at : null,
         last_tick_at: lastTickAt,
         next_session_at: cfg.automatic_enabled && market !== 'trading' ? nextTradingStart(now(), read(join(projectRoot, 'outputs', 'live-market-data', 'calendar.json'), {}).dates) : null,
@@ -361,7 +361,7 @@ function createLegacyIntradayTrial({ projectRoot, platformRoot, python, spawnPro
     return () => { clearInterval(timer); timer = null; };
   }
   function setAutomatic(enabled) {
-    const cfg = read(configPath,{}); cfg.automatic_enabled = !!enabled; write(configPath, cfg);
+    const cfg = read(configPath,{});if(enabled&&cfg.automation_sealed)throw Error(cfg.sealed_reason||'分时自动采集已封存，请先解除封存');cfg.automatic_enabled = !!enabled; write(configPath, cfg);
     notify(policy, enabled ? 'enabled' : 'paused', enabled ? '交易时段自动更新已启用。' : '自动更新已暂停；当前采集可完成。', now());
     persist(); return { enabled: !!enabled };
   }

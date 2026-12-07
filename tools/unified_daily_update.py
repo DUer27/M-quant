@@ -16,7 +16,7 @@ import re
 import threading
 import time
 import uuid
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
@@ -26,6 +26,7 @@ import requests
 from backfill_after_hours import parse_payload, symbol
 from build_unified_paper_history import encode, same_prices, same_volume, validate
 from market_data_refresh import refresh_lock
+from daily_fetch_policy import DailyFetchPolicy
 
 TZ = timezone(timedelta(hours=8))
 TX = 'tencent.extended.daily.raw'
@@ -96,7 +97,7 @@ def board(code):
 
 def select_stocks(stocks, size):
     """Stable nested stages, including every board before filling the daily pool."""
-    ordered = sorted(stocks, key=lambda s: (not s.get('daily', False), s['code']))
+    ordered = sorted(stocks, key=lambda s: (s.get('priority', 1), not s.get('daily', False), s['code']))
     selected, seen = [], set()
     for group in ('sh', 'sz', 'chinext', 'star', 'bj'):
         for stock in [s for s in ordered if board(s['code']) == group][:3]:
@@ -307,36 +308,52 @@ def refresh_universe(root, target, library):
 
 class Http:
     def __init__(self, interval=.6, stop=None):
-        self.interval, self.lock, self.local = interval, threading.Lock(), threading.local()
+        self.interval, self.lock, self.local = max(.6, float(interval)), threading.Lock(), threading.local()
+        self.schedule_lock = threading.Lock()
         self.next = 0.; self.failures = 0; self.requests = 0; self.stop = stop or threading.Event()
+        self.source_errors = 0; self.successes = 0; self.throttled = False
 
     def get(self, url, params=None):
-        with self.lock:
+        with self.schedule_lock:
             if self.stop.is_set():
                 raise RuntimeError('来源已熔断或任务暂停')
             delay = self.next - time.monotonic()
             if delay > 0:
                 time.sleep(delay)
-            self.next = time.monotonic() + self.interval; self.requests += 1
+            if self.stop.is_set():
+                raise RuntimeError('来源已熔断或任务暂停')
+            self.next = time.monotonic() + self.interval
+            with self.lock:
+                self.requests += 1
         if not hasattr(self.local, 'session'):
             self.local.session = requests.Session()
             self.local.session.headers.update({'User-Agent': 'Mozilla/5.0', 'Referer': 'https://finance.sina.com.cn/'})
         try:
             response = self.local.session.get(url, params=params, timeout=(5, 20))
             if response.status_code in (403, 429):
+                with self.lock:
+                    self.throttled = True
                 self.stop.set()
             response.raise_for_status()
             if len(response.content) > 4_000_000:
                 raise ValueError('来源响应超过4MB')
             with self.lock:
                 self.failures = 0
+                self.successes += 1
             return response.content
         except Exception:
             with self.lock:
                 self.failures += 1
+                self.source_errors += 1
                 if self.failures >= 5:
                     self.stop.set()
             raise
+
+    def metrics(self):
+        with self.lock:
+            return {'requests': self.requests, 'successes': self.successes,
+                    'source_errors': self.source_errors, 'throttled': self.throttled,
+                    'global_interval_seconds': self.interval}
 
 
 class DailyUpdate:
@@ -351,6 +368,7 @@ class DailyUpdate:
         self.run_id = uuid.uuid4().hex; self.verify = verify; self.automatic = automatic; self.expand = expand; self.stop = threading.Event()
         self.deadline = time.monotonic() + min(3, max(.1, float(self.config.get('max_runtime_hours', 2.5)))) * 3600
         self.http = Http(max(.6, float(self.config.get('source_interval_seconds', .6))), self.stop)
+        self.fetch_policy = DailyFetchPolicy(self.config)
         self.calendar = set(load(self.runtime / 'calendar.json', {'dates': []})['dates'])
         if not self.calendar or max(self.calendar) < self.now.astimezone(TZ).date().isoformat():
             import akshare as ak
@@ -387,6 +405,9 @@ class DailyUpdate:
 
     def persist(self):
         self.state['heartbeat_at'] = datetime.now(TZ).isoformat()
+        self.state['fetch_policy'] = self.fetch_policy.snapshot()
+        if hasattr(self.http, 'metrics'):
+            self.state['network'] = self.http.metrics()
         atomic(self.folder / 'status.json', self.state)
 
     def publish_paper(self, results, index):
@@ -420,8 +441,11 @@ class DailyUpdate:
         if self.stop.is_set() or time.monotonic() >= self.deadline or load(self.folder / 'control.json', {}).get('pause'):
             self.stop.set(); return {'code': code, 'state': 'failed', 'reason': '任务暂停或来源熔断'}
         base_path = self.runtime / 'unified-history' / (code + '.json')
-        saved = load(base_path, {'rows': []}); base = saved['rows']
-        base_hash = sha(base_path.read_bytes()) if base_path.exists() else None
+        try:
+            base_bytes = base_path.read_bytes(); saved = json.loads(base_bytes); base_hash = sha(base_bytes)
+        except FileNotFoundError:
+            saved = {'rows': []}; base_hash = None
+        base = saved['rows']
         prior, entry = [], self.index.get('codes', {}).get(code)
         if entry:
             path = (self.overlay / entry['file']).resolve()
@@ -532,20 +556,33 @@ class DailyUpdate:
                 self.stocks = select_stocks(active, self.size)
                 self.state.update(stage_size=len(self.stocks), universe_total=len(active), universe_review={k:v for k,v in master.items() if k!='stocks'})
                 self.state['coverage']['total'] = len(self.stocks)
-                with ThreadPoolExecutor(max_workers=min(2, max(1, self.config.get('max_workers', 2)))) as pool:
-                    futures = {pool.submit(self.one, stock): stock for stock in self.stocks}
-                    for future in as_completed(futures):
-                        stock = futures[future]
-                        try:
-                            result = future.result()
-                        except Exception as error:
-                            result = {'code': stock['code'], 'name': stock['name'], 'state': 'failed', 'reason': str(error)[:220]}
-                        results.append(result); count = self.state['coverage']; count['processed'] += 1; count[result['state']] += 1
-                        self.state['added_bars'] += result.get('added_bars', 0); self.state['filled_fields'] += result.get('filled_fields', 0)
-                        if result['state'] != 'fresh':
-                            self.state['recent_failures'] = (self.state['recent_failures'] + [{k:v for k,v in result.items() if not k.startswith('_')}])[-20:]
-                        self.state['message'] = f'日更阶段{len(self.stocks)}/{len(active)}只：已检查{count["processed"]}，通过{count["fresh"]}，待核实{count["stale"]}，失败{count["failed"]}'
-                        self.persist()
+                with ThreadPoolExecutor(max_workers=self.fetch_policy.requested) as pool:
+                    queue = iter(self.stocks)
+                    futures = {}
+                    def fill_queue():
+                        while len(futures) < self.fetch_policy.workers and not self.stop.is_set():
+                            stock = next(queue, None)
+                            if stock is None:
+                                break
+                            futures[pool.submit(self.one, stock)] = stock
+                    fill_queue()
+                    while futures:
+                        completed, _ = wait(futures, return_when=FIRST_COMPLETED)
+                        for future in completed:
+                            stock = futures.pop(future)
+                            try:
+                                result = future.result()
+                            except Exception as error:
+                                result = {'code': stock['code'], 'name': stock['name'], 'state': 'failed', 'reason': str(error)[:220]}
+                            results.append(result); count = self.state['coverage']; count['processed'] += 1; count[result['state']] += 1
+                            self.state['added_bars'] += result.get('added_bars', 0); self.state['filled_fields'] += result.get('filled_fields', 0)
+                            if result['state'] != 'fresh':
+                                self.state['recent_failures'] = (self.state['recent_failures'] + [{k:v for k,v in result.items() if not k.startswith('_')}])[-20:]
+                            metrics = self.http.metrics() if hasattr(self.http, 'metrics') else {'requests': self.http.requests, 'source_errors': 0}
+                            self.fetch_policy.observe(result, metrics)
+                            self.state['message'] = f'日更阶段{len(self.stocks)}/{len(active)}只：已检查{count["processed"]}，通过{count["fresh"]}，待核实{count["stale"]}，失败{count["failed"]}'
+                            self.persist()
+                        fill_queue()
                 current = copy.deepcopy(self.index)
                 for result in results:
                     if result.get('_entry'):

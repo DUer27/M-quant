@@ -45,13 +45,15 @@ const {chromium}=require('playwright');
     assert.deepEqual(await page.locator('[data-collection-target]').allTextContents(),['数据总览','采集配置','采集任务','数据目录','质量检查','行情查看']);
     await screenshot('overview-desktop');
     await go('config','stocks');await page.waitForFunction(()=>document.querySelector('[data-stock-library="rows"]').children.length===50);
+    const dailyFocus=await page.locator('#data-collection-view').evaluate(node=>node.classList.contains('daily-first'));
     const metrics=await page.locator('.stock-config-table').evaluate(table=>({font:parseFloat(getComputedStyle(table).fontSize),rowHeight:table.tBodies[0].rows[0].getBoundingClientRect().height,inputHeight:table.querySelector('input[type=text]').getBoundingClientRect().height,observationHeaderWidth:table.tHead.rows[0].cells[2].getBoundingClientRect().width,scrollHeight:table.parentElement.clientHeight,rows:table.tBodies[0].rows.length}));
     assert.ok(metrics.font>=12&&metrics.font<=14);assert.ok(metrics.rowHeight<=48&&metrics.rowHeight>=34);assert.ok(metrics.inputHeight<=32);assert.ok(metrics.observationHeaderWidth>=64);assert.ok(metrics.scrollHeight<=482);assert.equal(metrics.rows,50);
     assert.equal(await page.locator('[data-stock-library="prepare"]').isVisible(),false);
     assert.equal(await page.locator('[data-stock-library="review-gaps"]').isVisible(),false);
     await screenshot('stocks-desktop');
     await page.locator('[data-stock-library="search"]').fill('920892');await page.waitForFunction(()=>document.querySelector('[data-stock-library="rows"]').children.length===1);
-    assert.match(await page.locator('[data-stock-library="rows"]').textContent(),/本表旧通道未适配/);
+    if(dailyFocus){assert.equal(await page.locator('[data-stock-library="rows"] input[type=checkbox]').first().isDisabled(),false);for(const index of [1,2,3])assert.equal(await page.locator('[data-stock-library="rows"] input[type=checkbox]').nth(index).isDisabled(),true);}
+    else assert.match(await page.locator('[data-stock-library="rows"]').textContent(),/本表旧通道未适配/);
     await page.getByRole('button',{name:'查看920892 广咨国际的数据明细'}).click();await page.waitForFunction(()=>!document.querySelector('[data-stock-library="detail-daily"]').textContent.includes('读取全市场'));
     assert.match(await page.locator('[data-stock-library="detail-daily"]').textContent(),/发布回执|历史文件/);
     await page.locator('[data-stock-library="detail-close"]').click();await screenshot('stocks-beijing');
