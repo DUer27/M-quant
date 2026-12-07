@@ -34,7 +34,7 @@ export function createLiveComparisonService({projectRoot,getStrategies=()=>[],ge
   }
   const timer=setInterval(sweep,30000);timer.unref?.();
   function getSession(id){sweep();const session=sessions.get(id);if(!session)throw fail('本次临时对比已释放或不存在，请重新运行',404);return session;}
-  function snapshot(session){return {id:session.id,status:session.status,persisted:false,createdAt:session.createdAt,error:session.error||null,
+  function snapshot(session){return {id:session.id,status:session.status,persisted:false,createdAt:session.createdAt,error:session.error||null,...(session.errorCode?{errorCode:session.errorCode}:{}),
     progress:{processed:session.completed,total:session.items.length,strategies:session.items.map(({strategy,status,progress,error,code,exception})=>({id:strategy.id,name:strategy.name,status,progress,error,code,exception}))}};}
   function create(input){
     sweep();if(closed)throw fail('实时对比服务已关闭',503);if(active)throw fail('已有实时对比正在计算，请等待完成或取消',409);
@@ -86,12 +86,27 @@ export function createLiveComparisonService({projectRoot,getStrategies=()=>[],ge
   }
   const get=id=>snapshot(getSession(id));
   function takeResult(id){const session=getSession(id);if(session.status!=='succeeded')throw fail(session.error||'本次实时对比尚未完成',409);const result=session.result;sessions.delete(id);return result;}
-  async function cancel(id){const session=sessions.get(id);if(!session)return {id,status:'cancelled',persisted:false};session.status='cancelled';await Promise.allSettled([...session.workers].map(worker=>worker.terminate()));sessions.delete(id);if(active===id)active=null;return {id,status:'cancelled',persisted:false};}
-  async function close(){closed=true;clearInterval(timer);await Promise.allSettled([...sessions.keys()].map(cancel));}
+  async function cancel(id,{reason,code}={}){
+    const session=sessions.get(id);if(!session)return {id,status:'cancelled',persisted:false};
+    if(session.stopping)return session.stopping;
+    session.status='cancelling';session.error=reason||'用户取消本次对比';
+    session.stopping=Promise.resolve().then(()=>Promise.all([...session.workers].map(worker=>worker.terminate()))).then(()=>{
+      session.status='cancelled';session.workers.clear();session.reports=[];session.definitions=[];delete session.result;
+      if(code){
+        // 仅在内存短暂保留取消状态，旧页面可得知任务被替换；不保留或写入对比结果。
+        session.errorCode=code;session.finished=now();session.input=null;
+        session.items=session.items.map(({strategy})=>({strategy:{id:strategy.id,name:strategy.name},status:'cancelled',progress:null}));
+      }else sessions.delete(id);
+      if(active===id)active=null;
+      return {id,status:'cancelled',persisted:false,...(reason?{error:reason,errorCode:code}:{})};
+    }).catch(error=>{session.stopping=null;throw error;});
+    return session.stopping;
+  }
+  async function close(){closed=true;clearInterval(timer);await Promise.allSettled([...sessions.keys()].map(id=>cancel(id)));sessions.clear();}
   return {spec,create,get,takeResult,cancel,close};
 }
 
-export function createLiveComparisonApi({service,sendJson,readJsonBody}){
+export function createLiveComparisonApi({service,sendJson,readJsonBody,startRun=input=>service.create(input),cancelRun=id=>service.cancel(id)}){
   const prefix='/strategy-backtest-api/live-comparisons';
   return async(req,res,pathname)=>{
     if(pathname!==prefix&&!pathname.startsWith(prefix+'/'))return false;
@@ -101,11 +116,11 @@ export function createLiveComparisonApi({service,sendJson,readJsonBody}){
       if(req.method==='POST'&&req.headers.origin&&new URL(req.headers.origin).host!==req.headers.host)throw fail('只允许从本平台提交实时对比',403);
       const route=pathname.slice(prefix.length);
       if(req.method==='GET'&&route==='/spec'){sendJson(res,service.spec());return true;}
-      if(req.method==='POST'&&route===''){sendJson(res,service.create(await readJsonBody(req)),202);return true;}
+      if(req.method==='POST'&&route===''){sendJson(res,await startRun(await readJsonBody(req)),202);return true;}
       const match=route.match(/^\/([a-f0-9-]{36})(?:\/(result|cancel))?$/);
       if(match&&req.method==='GET'&&!match[2]){sendJson(res,service.get(match[1]));return true;}
       if(match&&req.method==='GET'&&match[2]==='result'){sendJson(res,service.takeResult(match[1]));return true;}
-      if(match&&req.method==='POST'&&match[2]==='cancel'){sendJson(res,await service.cancel(match[1]));return true;}
+      if(match&&req.method==='POST'&&match[2]==='cancel'){sendJson(res,await cancelRun(match[1]));return true;}
       throw fail('实时对比接口不存在',404);
     }catch(error){const exception=comparisonRuntimeError(error,'LIVE_COMPARISON_REQUEST_FAILED');sendJson(res,{error:exception.message,code:exception.code,name:exception.name,stack:exception.stack},error.status||(error instanceof SyntaxError?400:500));}
     return true;

@@ -8,7 +8,7 @@ export function mountShortBacktest(){
   const root=document.querySelector('#short-backtest-panel');if(!root)return;
   const field=name=>root.querySelector(`[data-sb="${name}"]`);
   const playback=mountShortChartPlayback({container:field('chart'),controls:field('playback')});
-  let spec=null,report=null,activeId=null,timer=null,loaded=false,revision=0,mode='return';
+  let spec=null,report=null,activeId=null,timer=null,loaded=false,revision=0,mode='return',submitting=false;
   const labels={queued:'排队',running:'运行中',succeeded:'已完成',failed:'失败',cancelled:'已取消',cancelling:'正在取消',interrupted:'运行中断'};
   async function api(path,options={}){const response=await fetch('/strategy-backtest-api/short/'+path,{...options,headers:{'Content-Type':'application/json',...options.headers}});const data=await response.json();if(!response.ok)throw Error(data.error||'请求失败');return data;}
   const message=text=>{field('message').textContent=text;};
@@ -34,7 +34,7 @@ export function mountShortBacktest(){
     playback.setReport(result,mode);for(const id of ['json','csv','svg'])field(id).disabled=false;
   }
   async function refreshHistory(){const data=await api('runs');field('history').innerHTML='<option value="">选择本次保存的运行</option>'+data.runs.map(r=>`<option value="${esc(r.runId)}">${esc(chinaTime(r.createdAt))} 北京时间 · ${esc(labels[r.status]||r.status)} · ${esc(r.config.start)}—${esc(r.config.end)} · ¥${money(r.config.initialCash)}</option>`).join('');}
-  function busy(value){field('run').disabled=value||!spec?.canRun;field('cancel').disabled=!value;for(const id of ['start','end','capital','history'])field(id).disabled=value;}
+  function busy(value){field('run').disabled=submitting||!spec?.canRun;field('run').textContent=activeId?'运行新回测（中断旧任务）':'运行回测';field('cancel').disabled=submitting||!activeId;for(const id of ['start','end','capital'])field(id).disabled=submitting;field('history').disabled=submitting||value;}
   async function poll(id,token){
     try{
       const job=await api('runs/'+id);if(token!==revision)return;
@@ -43,7 +43,7 @@ export function mountShortBacktest(){
       activeId=null;busy(false);await refreshHistory();
       if(job.status==='succeeded'){const result=await api('runs/'+id+'/result');if(token!==revision)return;render(result);document.dispatchEvent(new Event('backtest-results-updated'));message('本次策略逐日执行完成，账户、成交及净值已保存。'+result.strategy.boundary);}
       else clear();
-    }catch(error){message('任务状态读取失败：'+error.message);busy(false);}
+    }catch(error){if(token!==revision)return;message('任务状态读取失败：'+error.message);busy(false);}
   }
   async function load(){
     if(loaded)return;loaded=true;
@@ -57,10 +57,11 @@ export function mountShortBacktest(){
   }
   field('form').addEventListener('submit',async event=>{
     event.preventDefault();if(!field('form').reportValidity())return;
-    clear();busy(true);const token=++revision;message('正在创建任务并校验不可变数据快照…');
-    try{const job=await api('runs',{method:'POST',body:JSON.stringify(inputs())});activeId=job.runId;poll(job.runId,token);}catch(error){busy(false);message('运行未开始：'+error.message);}
+    if(submitting)return;const config=inputs();clearTimeout(timer);clear();submitting=true;busy(true);const token=++revision;message('正在中断旧回测，等待退出后启动本次任务…');
+    try{const job=await api('runs',{method:'POST',body:JSON.stringify(config)});if(token!==revision)return;activeId=job.runId;poll(job.runId,token);}catch(error){if(token===revision)message('运行未开始：'+error.message);}
+    finally{if(token===revision){submitting=false;busy(!!activeId);}}
   });
-  field('cancel').addEventListener('click',async()=>{if(!activeId)return;try{await api('runs/'+activeId+'/cancel',{method:'POST',body:'{}'});}catch(error){message(error.message);}});
+  field('cancel').addEventListener('click',async()=>{const id=activeId;if(!id)return;try{await api('runs/'+id+'/cancel',{method:'POST',body:'{}'});if(activeId===id){activeId=null;clearTimeout(timer);busy(false);message('本次回测已中断，计算资源已释放。');}}catch(error){message(error.message);}});
   for(const id of ['start','end','capital'])field(id).addEventListener('input',()=>{revision++;clear();message('参数已变更，请重新运行；旧结果未当作新结果展示。');});
   field('history').addEventListener('change',async()=>{const id=field('history').value;if(!id)return;const token=++revision;clear();try{const job=await api('runs/'+id);if(token!==revision)return;setInputs(job.config);if(job.status!=='succeeded'){message((labels[job.status]||job.status)+'：'+(job.error||'该任务没有成功结果'));return;}const result=await api('runs/'+id+'/result');if(token!==revision)return;render(result);message('正在查看已归档运行 '+id);}catch(error){if(token===revision)message(error.message);}});
   for(const type of ['return','drawdown'])field(type).addEventListener('click',()=>{mode=type;playback.setMode(mode);});

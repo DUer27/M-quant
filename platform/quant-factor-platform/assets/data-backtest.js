@@ -1,5 +1,5 @@
-import {mountShortBacktest} from './short-backtest.js?v=20261201-all-playback';
-import {mountCoreBacktest} from './core-backtest.js?v=20261205-project-range';
+import {mountShortBacktest} from './short-backtest.js?v=20261207-replace-running';
+import {mountCoreBacktest} from './core-backtest.js?v=20261207-replace-running';
 import {strategySelectionName} from './strategy-labels.js';
 import {STRATEGY_POOL_UPDATED} from './strategy-pool-events.js';
 const root = document.querySelector('#data-backtest-view');
@@ -17,7 +17,7 @@ async function request(path, options = {}) {
   try{
     const response=await fetch(`/strategy-backtest-api/${path}`,{...fetchOptions,cache:'no-store',signal:controller.signal,headers:{'Content-Type':'application/json',...fetchOptions.headers}});
     const data=await response.json();
-    if(!response.ok)throw Object.assign(new Error(data.error||`请求失败（${response.status}）`),{status:response.status});
+    if(!response.ok)throw Object.assign(new Error(data.error||`请求失败（${response.status}）`),{status:response.status,code:data.code});
     return data;
   }catch(error){if(controller.signal.aborted)throw Error('请求超时；服务器任务状态需重新查询，不会自动重新提交回测。');throw error;}
   finally{clearTimeout(timer);}
