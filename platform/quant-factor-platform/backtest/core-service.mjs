@@ -120,7 +120,7 @@ export function createCoreBacktestService({projectRoot,now=()=>new Date(),worker
     catch(e){atomic(jobPath,{...job,status:'failed',error:e.message,finishedAt:now().toISOString()});throw error('原策略工作进程启动失败：'+e.message,500);}
     active={id,worker};atomic(jobPath,{...job,status:'running',startedAt:now().toISOString()});
     const finish=(status,extra={})=>{const saved=get(id);if(['succeeded','failed','cancelled','interrupted'].includes(saved.status))return;atomic(jobPath,{...saved,...extra,status,finishedAt:now().toISOString()});if(active?.id===id)active=null;};
-    worker.on('message',event=>{if(active?.id!==id)return;try{
+    worker.on('message',event=>{if(active?.id!==id||active.stopping)return;try{
       if(event.type==='progress')atomic(jobPath,{...get(id),progress:event.progress});
       else if(event.type==='result'){
         const report={...event.report,createdAt:job.createdAt,finishedAt:now().toISOString(),artifacts:['result.json','REPORT.md','fills.csv','orders.csv','daily.csv','corporate-actions.csv','corporate-actions.json','events.json','signals.json','data-audit.json','return.svg','drawdown.svg',...(definition?['strategy-snapshot.json']:[])]};
@@ -129,9 +129,17 @@ export function createCoreBacktestService({projectRoot,now=()=>new Date(),worker
         if(onCompleted)atomic(jobPath,{...get(id),database:onCompleted(get(id),report)});
       }else if(event.type==='failure')finish('failed',{error:event.message,errorCode:event.code});
     }catch(e){finish('failed',{error:e.message});}});
-    worker.on('error',e=>finish('failed',{error:e.message}));worker.on('exit',code=>{if(active?.id===id)finish('failed',{error:`原策略执行进程中断（${code}），未发布收益`});});
+    worker.on('error',e=>{if(active?.id===id&&!active.stopping)finish('failed',{error:e.message});});worker.on('exit',code=>{if(active?.id===id&&!active.stopping)finish('failed',{error:`原策略执行进程中断（${code}），未发布收益`});});
     return get(id);
   }
-  async function cancel(id){const job=get(id);if(active?.id!==id)return job;const current=active;active=null;atomic(join(runs,id,'job.json'),{...job,status:'cancelling'});await current.worker.terminate();const result={...job,status:'cancelled',finishedAt:now().toISOString(),error:'用户取消，未发布部分结果'};atomic(join(runs,id,'job.json'),result);return result;}
+  async function cancel(id,{reason='用户取消，未发布部分结果',code}={}){
+    const job=get(id);if(active?.id!==id)return job;const current=active;if(current.stopping)return current.stopping;
+    atomic(join(runs,id,'job.json'),{...job,status:'cancelling'});
+    current.stopping=Promise.resolve().then(()=>current.worker.terminate()).then(()=>{
+      const result={...job,status:'cancelled',finishedAt:now().toISOString(),error:reason,...(code?{errorCode:code}:{})};
+      atomic(join(runs,id,'job.json'),result);if(active===current)active=null;return result;
+    }).catch(error=>{current.stopping=null;throw error;});
+    return current.stopping;
+  }
   return {spec,preflight,create,list,get,result,summary,resultFile,cancel,prepareConfig,activeRunId:()=>active?.id||null,isAssembled:id=>!!assembled(id)};
 }
