@@ -18,7 +18,7 @@ const args=process.argv.slice(2);
 if(args.length&&(args.length!==2||args[0]!=='--fractional-share-policy'))throw Error('仅接受--fractional-share-policy block|floor_with_audit');
 const fractionalSharePolicy=args[1]||'block';
 const prepared=prepareLongConfig({period:{start:'2023-01-01',end:'2025-12-31',endPolicy:'explicit'},universe:{id:'all_a',minListedTradingDays:126},corporateActions:{fractionalSharePolicy}});
-const files=['long-data.mjs','long-engine.mjs','long-worker.mjs','account-engine.mjs','corporate-actions.mjs','market-rules.mjs','metrics.mjs','contracts.mjs','spec.mjs','adapters/core-volume-price.mjs','factor-availability.mjs'];
+const files=['long-data.mjs','long-validation-cache.mjs','long-engine.mjs','long-worker.mjs','account-engine.mjs','corporate-actions.mjs','market-rules.mjs','metrics.mjs','contracts.mjs','spec.mjs','adapters/core-volume-price.mjs','factor-availability.mjs'];
 const codePaths=Object.fromEntries(files.map(name=>[name,join(projectRoot,'platform/quant-factor-platform/backtest',name)]));
 const codeHashes=Object.fromEntries(Object.entries(codePaths).map(([name,path])=>[name,hash(path)]));
 let dataset,database,job;

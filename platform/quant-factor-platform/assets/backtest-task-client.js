@@ -26,6 +26,8 @@ export async function waitForBacktest({readJob,onProgress,isCurrent=()=>true,onR
 export function backtestProgressText(job){
   if(job.status==='succeeded')return '计算完成，正在读取已保存结果…';
   const phase=job.progress?.phase;
+  if(phase==='verifying_snapshot')return '正在校验数据库完整性，完成后自动缓存…';
+  if(phase==='loading_verified_data')return '正在复用已核验数据，跳过重复全量扫描…';
   const title=phase==='auditing'?'数据核验':phase==='saving'?'正在保存报告':phase==='reporting'?'正在汇总统计':'正在计算';
   return `${title} · ${job.progress?.processed||0}/${job.progress?.total||0}个交易日${job.progress?.date?' · '+job.progress.date:''}${job.error?' · '+job.error:''}`;
 }

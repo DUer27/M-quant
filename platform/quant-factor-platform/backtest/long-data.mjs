@@ -7,6 +7,7 @@ import {DEFAULT_BACKTEST_CONFIG,FIRST_STRATEGY_SPEC} from './spec.mjs';
 import {prepareCorporateActions} from './corporate-actions.mjs';
 import {historicalExecutionRule} from './market-rules.mjs';
 import {validateFactorAvailability} from './factor-availability.mjs';
+import {createLongValidationCache} from './long-validation-cache.mjs';
 
 export const LONG_DEFAULT_CONFIG={...structuredClone(DEFAULT_BACKTEST_CONFIG),
   period:{start:'2023-01-01',end:'2025-12-31',endPolicy:'explicit'},
@@ -29,10 +30,9 @@ const knownAt=(value,at)=>typeof value==='string'&&Number.isFinite(Date.parse(va
 export function prepareLongConfig(input={}){
   const prepared=prepareBacktestConfig({...input,period:{...LONG_DEFAULT_CONFIG.period,...input.period},universe:{...LONG_DEFAULT_CONFIG.universe,...input.universe}}),c=prepared.config;
   if(c.period.endPolicy!=='explicit')throw blocked('2023—2025历史回测请明确设置开始日期和结束日期');
-  if(c.strategy.id!==FIRST_STRATEGY_SPEC.id||c.strategy.variant!==FIRST_STRATEGY_SPEC.variant)throw blocked('该历史快照只接通核心量价趋势策略 v1，不能替代其他策略执行');
   if(c.period.start<'2023-01-01'||c.period.end>'2025-12-31')throw blocked('当前年度交易规则验收范围为2023—2025；其他年份须补齐对应有效期规则');
   if(c.benchmark.id!=='000300.XSHG')throw blocked('年度首版基准为沪深300价格指数');
-  if(c.universe.minListedTradingDays<126)throw blocked('年度版原公式需要至少126条历史预热，最少上市交易日须明确设置为126或以上');
+  if(c.strategy.id===FIRST_STRATEGY_SPEC.id&&c.universe.minListedTradingDays<126)throw blocked('年度版原公式需要至少126条历史预热，最少上市交易日须明确设置为126或以上');
   return prepared;
 }
 export function fileSha256(file){
@@ -50,15 +50,27 @@ export function inspectLongSnapshot(projectRoot){
   try{const info=statSync(file);if(info.isFile()&&info.size>0)return {available:true,manifest,file,bytes:info.size};}catch{}
   return {available:false,manifest,code:'LONG_SNAPSHOT_FILE_MISSING',message:'年度快照清单已更新，但服务器缺少对应的 data.sqlite 数据库或文件为空；请先迁移年度数据，Git代码更新不会自动同步本机数据库。'};
 }
-export function openLongDataset(projectRoot,{verifyHash=true}={}){
+export function openLongDataset(projectRoot,{verifyHash=true,includeFactors=true,validationCache=true,onProgress=()=>{}}={}){
   const inspected=inspectLongSnapshot(projectRoot);
   if(!inspected.available)throw blocked(inspected.message,inspected.code);
   const {manifest,file}=inspected;
-  if(verifyHash&&fileSha256(file)!==manifest.sha256)throw blocked('年度SQLite快照SHA-256不匹配，停止执行');
+  const validation=verifyHash&&validationCache?createLongValidationCache({projectRoot,database:file,snapshotId:manifest.snapshotId}):null;
+  const reusedHash=validation?.hashVerified()===true;
+  if(verifyHash){
+    onProgress({phase:reusedHash?'loading_verified_data':'verifying_snapshot',processed:0,total:0});
+    if(!reusedHash&&fileSha256(file)!==manifest.sha256)throw blocked('年度SQLite快照SHA-256不匹配，停止执行');
+    if(validation&&!validation.unchanged())throw blocked('年度快照在核验期间发生变化，请重新提交','LONG_SNAPSHOT_CHANGED');
+    if(!reusedHash)validation?.saveHash();
+  }
   const db=new DatabaseSync(file,{readOnly:true});
-  try{return {manifest,store:createLongStore(db),close:()=>db.close()};}catch(e){db.close();throw e;}
+  try{
+    const store=createLongStore(db,{includeFactors});
+    store.integrityValidation=verifyHash?(reusedHash?'cached':'full'):'skipped';
+    if(validation)store.validationCache=validation;
+    return {manifest,store,close:()=>db.close()};
+  }catch(e){db.close();throw e;}
 }
-export function createLongStore(db){
+export function createLongStore(db,{includeFactors=true}={}){
   const meta=Object.fromEntries(db.prepare('SELECT key,value FROM meta').all().map(r=>[r.key,JSON.parse(r.value)]));
   if(meta.schema!=='mquant-long-snapshot.v1')throw blocked('不支持的年度快照结构');
   const calendar=db.prepare('SELECT date FROM calendar ORDER BY date').all().map(r=>r.date);
@@ -77,10 +89,10 @@ export function createLongStore(db){
   function loadDay(date){
     if(cache.has(date))return cache.get(date);
     const result={bars:Object.fromEntries(barQuery.all(date).map(r=>[r.code,JSON.parse(r.payload)])),
-      members:memberQuery.all(date),factors:factorQuery.all(date).map(r=>{
+      members:memberQuery.all(date),factors:includeFactors?factorQuery.all(date).map(r=>{
         const payload=JSON.parse(r.payload);
         return {code:r.code,...(payload.schema==='mquant-factor-values.v2'?{values:payload.values,availability:payload.availability}:{values:payload}),availableAt:r.available_at};
-      })};
+      }):[]};
     cache.set(date,result);while(cache.size>3)cache.delete(cache.keys().next().value);return result;
   }
   const bars=Object.fromEntries(Object.keys(stocks).map(code=>[code,new Proxy({}, {get:(_,date)=>typeof date==='string'?loadDay(date).bars[code]:undefined})]));
@@ -88,12 +100,14 @@ export function createLongStore(db){
   return {meta,calendar,stocks,bars,benchmark,loadDay,cacheSize:()=>cache.size,
     loadHistoryWindow:(code,date,count)=>historyQuery.all(code,date,count).map(r=>({date:r.date,...JSON.parse(r.payload)}))};
 }
-export function auditLongData(store,config,{onProgress=()=>{}}={}){
+function auditLongDataUncached(store,config,{onProgress=()=>{},factorMode='snapshot'}={}){
   const {meta,calendar,stocks}=store;
-  if(meta.strategyId!==FIRST_STRATEGY_SPEC.id||meta.variant!==FIRST_STRATEGY_SPEC.variant||meta.universe?.id!==config.universe.id
-      ||meta.universe?.membership!=='point_in_time'||meta.minListedTradingDays!==config.universe.minListedTradingDays)throw blocked('年度快照策略、历史股票池或上市过滤与本次配置不符');
-  if(!/^[a-f0-9]{64}$/.test(meta.formula?.formulaSha256||'')||Object.entries(FIRST_STRATEGY_SPEC.factorWeights).some(([k,v])=>meta.formula.factorWeights?.[k]!==v))throw blocked('年度快照缺少原公式版本或权重不一致');
-  const required=['historicalMembership','delistedCoverage','symbolHistory','corporateActions','tradingStatus','dailyPriceLimits','factorWarmup','benchmark'];
+  if(!['snapshot','computed'].includes(factorMode))throw TypeError('未知年度因子读取方式');
+  const sourceFactors=factorMode==='snapshot';
+  if(meta.universe?.id!==config.universe.id||meta.universe?.membership!=='point_in_time')throw blocked(`策略请求历史股票池 ${config.universe.id}，年度数据提供 ${meta.universe?.id||'未知'}；缺少匹配的逐日历史成分，不能替换股票池`,'HISTORICAL_UNIVERSE_REQUIRED');
+  if(sourceFactors&&(meta.strategyId!==FIRST_STRATEGY_SPEC.id||meta.variant!==FIRST_STRATEGY_SPEC.variant||meta.minListedTradingDays!==config.universe.minListedTradingDays))throw blocked('年度快照策略或因子上市过滤与本次配置不符');
+  if(sourceFactors&&(!/^[a-f0-9]{64}$/.test(meta.formula?.formulaSha256||'')||Object.entries(FIRST_STRATEGY_SPEC.factorWeights).some(([k,v])=>meta.formula.factorWeights?.[k]!==v)))throw blocked('年度快照缺少原公式版本或权重不一致');
+  const required=['historicalMembership','delistedCoverage','symbolHistory','corporateActions','tradingStatus','dailyPriceLimits','benchmark',...(sourceFactors?['factorWarmup']:[])];
   const missing=required.filter(k=>meta.evidence?.[k]?.verified!==true||!meta.evidence[k].source);
   if(missing.length)throw blocked('年度数据证据未齐：'+missing.join('、'));
   if(!Array.isArray(calendar)||!calendar.length||calendar.some((d,i)=>!day(d)||i&&d<=calendar[i-1]))throw blocked('年度交易日历无效');
@@ -124,6 +138,7 @@ export function auditLongData(store,config,{onProgress=()=>{}}={}){
       seenMembers.add(r.code);barRows++;
     }
     if(date!==baseDate){
+      if(sourceFactors){
       const factorMap=new Map(data.factors.map(r=>[r.code,r]));
       if(factorMap.size!==eligible.length||data.factors.length!==eligible.length)throw blocked(date+'年度因子截面不完整，不静默删股票');
       for(const code of eligible){
@@ -137,6 +152,7 @@ export function auditLongData(store,config,{onProgress=()=>{}}={}){
         }
         factorRows++;
       }
+      }
       membersByDay[date]=eligible;minMembers=Math.min(minMembers,members.length);maxMembers=Math.max(maxMembers,members.length);
     }
     if(!(store.benchmark[date]>0))throw blocked(date+'缺少沪深300基准');
@@ -147,4 +163,24 @@ export function auditLongData(store,config,{onProgress=()=>{}}={}){
     audit:{status:'verified_long_snapshot',universe:meta.universe.id,requestedRange:config.period,tradingDays:dates.length,
       symbols:seenMembers.size,minMembers,maxMembers,barRows,factorRows,originalUndefinedRows,formula:meta.formula,corporateActions:corporate.audit,
       evidence:meta.evidence,calendarYears:meta.calendarYears}};
+}
+
+export function auditLongData(store,config,{onProgress=()=>{},factorMode='snapshot'}={}){
+  const validation=store.validationCache;
+  if(validation&&!validation.unchanged())throw blocked('年度快照在运行前发生变化，请重新提交','LONG_SNAPSHOT_CHANGED');
+  const cached=validation?.readAudit(config,factorMode);
+  const dates=store.calendar.filter(date=>date>=config.period.start&&date<=config.period.end);
+  if(cached&&cached.dates.length===dates.length&&cached.dates.every((date,index)=>date===dates[index])
+    &&cached.baseDate===store.calendar[store.calendar.indexOf(dates[0])-1]){
+    const corporate=prepareCorporateActions(store.stocks,store.calendar,config.period.start,config.period.end);
+    onProgress({phase:'loading_verified_data',processed:dates.length,total:dates.length});
+    return {dates:cached.dates,baseDate:cached.baseDate,historyDates:store.calendar,bars:store.bars,benchmark:store.benchmark,
+      corporateSchedule:corporate.schedule,universes:cached.universes,
+      audit:{...cached.audit,corporateActions:corporate.audit,validation:{mode:'cached',integrity:store.integrityValidation,verifiedAt:cached.verifiedAt}}};
+  }
+  const data=auditLongDataUncached(store,config,{onProgress,factorMode});
+  if(validation&&!validation.unchanged())throw blocked('年度快照在核验期间发生变化，请重新提交','LONG_SNAPSHOT_CHANGED');
+  const saved=validation?.saveAudit(config,factorMode,data)===true;
+  data.audit.validation={mode:'full',integrity:store.integrityValidation||'uncached',cacheStored:saved};
+  return data;
 }

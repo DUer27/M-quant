@@ -25,11 +25,15 @@ const mean=(rows,key,window,offset=0)=>{
   }
   const count=Math.min(window,end);return consecutive>=count?previous:sum/count;
 };
+export {mean as rollingMean};
 function historyFor(snapshot,code,day){
   const stock=snapshot.stocks[code];if(!stock)blocked(code+'缺少证券历史');
   const raw=stock.bars.filter(row=>row.date<=day);
   const expected=snapshot.calendar.filter(date=>date>=stock.ipoDate&&date<=day&&(!stock.outDate||date<stock.outDate));
   if(raw.length<121||raw.length!==expected.length||raw.some((row,i)=>row.date!==expected[i]))blocked(code+' '+day+'K线窗口不足或历史交易日缺失');
+  return adjustKlineHistory(raw,stock,day,code);
+}
+export function adjustKlineHistory(raw,stock,day,code=stock.security){
   const adjustments=stock.adjustments.filter(event=>event.dividOperateDate<=day).sort((a,b)=>a.dividOperateDate.localeCompare(b.dividOperateDate));
   const factorAt=date=>{let factor=1;for(const event of adjustments){if(event.dividOperateDate>date)break;factor=Number(event.backAdjustFactor);if(!Number.isFinite(factor)||factor<=0)blocked(code+'复权因子无效');}return factor;};
   const anchor=factorAt(day);
@@ -48,8 +52,14 @@ function historyFor(snapshot,code,day){
 }
 export function computeKlineFactors(snapshot,day,codes){
   if(codes.length<80)blocked(day+'K线策略历史截面不足80只');
+  const histories=Object.fromEntries(codes.map(code=>[code,historyFor(snapshot,code,day)]));
+  return computeKlineFromHistories(histories,day,codes);
+}
+export function computeKlineFromHistories(histories,day,codes,{minimumCrossSection=80}={}){
+  if(codes.length<minimumCrossSection)blocked(day+'K线截面不足'+minimumCrossSection+'只');
   const rows=codes.map(code=>{
-    const history=historyFor(snapshot,code,day),bar=history.at(-1),previous=history.at(-2);
+    const history=histories[code],bar=history?.at(-1),previous=history?.at(-2);
+    if(!history||history.length<121)blocked(code+'K线历史不足');
     if(bar.date!==day)blocked(code+'缺少决策日行情');
     const volume20=mean(history,'volume',20),volume240=mean(history,'volume',240),money240=mean(history,'amount',240);
     if(!(volume20>0&&volume240>0&&money240>0))blocked(code+'成交量或金额窗口无效');

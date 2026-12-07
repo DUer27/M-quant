@@ -55,5 +55,6 @@ outputs/savepoints/
 outputs/release-bundles/
 outputs/long-backtest/downloads/
 outputs/long-backtest/manifest-history/
+outputs/long-backtest/validation-cache/
 outputs/long-backtest/.annual-data-install.lock
 outputs/long-backtest/snapshots/*/*.installing
