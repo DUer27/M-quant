@@ -55,3 +55,5 @@ node tools/verify_daily_history_distribution.mjs C:/temp/mquant-clean-restore
 浏览器1440和390宽度通过，已保存核验5568/5582与当前复核1127/5582分别显示；14项异常保留，自动包状态可见。73项相关Node回归、21项Python检查通过。一次原基包更新测试在并行检查时未达预期，单项复核及整组重跑均通过，断言已补充实际结果诊断。
 
 证据目录：`outputs/live-market-data/qa/daily-bundle-20261207/`，重点为`restored-from-git/distribution-selfcheck.json`、`browser-validation.json`、`node-tests-final.log`、`python-tests.log`及`protected-before.json`。
+
+正式部署于2026-12-07约21:47完成，服务健康。正式页面已核对已保存5568/5582、当前中断1127/5582及14项异常分列；21只在线日/月K与本地reader一致，20份原账户相关文件哈希未变。`node tools/package_daily_history.mjs --check`返回already_present，当前数据包与本机验证证明一致。
