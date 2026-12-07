@@ -10,7 +10,11 @@ export function mountCollectionWorkspace({root,isVisible=()=>true,readDaily=()=>
     set('daily-state',v.state);set('daily-summary',v.running?`已检查 ${count(v.coverage.processed)} / ${count(v.total)} 只 · 通过 ${count(v.fresh)} 只 · 已发现异常 ${count(v.held)} 只`:`核验通过 ${count(v.fresh)} / ${count(v.total)} 只 · 待处理 ${count(v.held)} 只`);
     set('daily-dates',`${dateLabel}：${checked}；当前目标：${target}${v.previous?'（尚待更新）':''}`);
     set('publication-state',count(v.published)+' 只已发布');set('publication-summary',`发布数据日 ${publishedDate} · 首屏最多100只，其余可搜索载入`);
-    set('stock-scope',`全市场日K独立范围：${count(v.pool)}只；已发布记录 ${count(v.published)}只（${publishedDate}）。本表勾选只控制观察与分时计划。`);
+    set('stock-scope',`全市场日K范围：${count(v.pool)}只；已发布 ${count(v.published)}只（${publishedDate}）。日K自选影响下轮核验顺序；分时配置暂存。`);
+    set('focus-pool',count(v.pool)+' 只');
+    const policy=status.fetch_policy,next=status.next_fetch_policy;
+    set('focus-policy',policy?.applied?`${policy.effective_workers} 并发${policy.state==='canary'?' · 小批验证':policy.state==='fallback'?' · 已回退':''}`:next?'下轮 2 → '+next.requested_workers+' 并发':'当前任务保持原设置');
+    set('focus-policy-note',policy?.applied?`已实测 ${count(policy.canary_verified)} 只；全局请求间隔不低于 ${policy.global_interval_seconds} 秒。`:'当前日更不中断；新策略先验证20只，再评估升档，来源报错即回退。');
     set('asset-target',count(v.pool)+' 只');set('asset-published',count(v.published)+' 只');set('asset-held',count(v.held)+' 只');
     set('asset-dates',`当前目标交易日 ${target} · ${dateLabel} ${checked} · 最近发布数据日 ${publishedDate}`);
     const rows=status.recent_failures||[],gaps=rows.filter(row=>collectionIssueKind(row,checked)==='日期缺口'),conflicts=rows.filter(row=>collectionIssueKind(row,checked)==='来源差异');

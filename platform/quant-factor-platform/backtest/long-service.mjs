@@ -65,7 +65,7 @@ export function createLongBacktestService({projectRoot,python=process.env.PYTHON
     catch(e){atomic(jobPath,{...job,status:'failed',error:e.message});throw e;}
     active={id,worker};
     function finish(status,extra={}){if(active?.id!==id)return;atomic(jobPath,{...get(id),...extra,status,finishedAt:new Date().toISOString()});active=null;}
-    worker.on('message',event=>{if(active?.id!==id)return;try{
+    worker.on('message',event=>{if(active?.id!==id||active.stopping)return;try{
       if(event.type==='progress')atomic(jobPath,{...get(id),progress:event.progress});
       else if(event.type==='failure')finish('failed',{error:event.message,errorCode:event.code});
       else if(event.type==='result'){
@@ -77,10 +77,18 @@ export function createLongBacktestService({projectRoot,python=process.env.PYTHON
         if(onCompleted){let database;try{database=onCompleted(get(id),report);}catch(error){database={status:'pending',error:error.message};}atomic(jobPath,{...get(id),database});}
       }
     }catch(e){finish('failed',{error:e.message});}});
-    worker.on('error',e=>finish('failed',{error:e.message}));worker.on('exit',code=>{if(active?.id===id)finish('failed',{error:'年度工作进程退出：'+code});});
+    worker.on('error',e=>{if(active?.id===id&&!active.stopping)finish('failed',{error:e.message});});worker.on('exit',code=>{if(active?.id===id&&!active.stopping)finish('failed',{error:'年度工作进程退出：'+code});});
     return get(id);
   }
-  async function cancel(id){const job=get(id);if(active?.id!==id)return job;const current=active;active=null;await current.worker.terminate();const saved={...job,status:'cancelled',finishedAt:new Date().toISOString(),error:'用户取消，不发布部分收益'};atomic(join(runs,id,'job.json'),saved);return saved;}
+  async function cancel(id,{reason='用户取消，不发布部分收益',code}={}){
+    const job=get(id);if(active?.id!==id)return job;const current=active;if(current.stopping)return current.stopping;
+    atomic(join(runs,id,'job.json'),{...job,status:'cancelling'});
+    current.stopping=Promise.resolve().then(()=>current.worker.terminate()).then(()=>{
+      const saved={...job,status:'cancelled',finishedAt:new Date().toISOString(),error:reason,...(code?{errorCode:code}:{})};
+      atomic(join(runs,id,'job.json'),saved);if(active===current)active=null;return saved;
+    }).catch(error=>{current.stopping=null;throw error;});
+    return current.stopping;
+  }
   function result(id){if(get(id).status!=='succeeded')throw blocked('年度任务尚未成功，不展示收益');return read(join(runs,id,'result.json'));}
   function resultFile(id){if(get(id).status!=='succeeded')throw blocked('年度任务尚未成功，不展示收益');const file=join(runs,id,'result.json');if(!existsSync(file))throw Object.assign(Error('年度完整报告文件缺失，请检查服务器归档'),{status:404});return file;}
   function summary(id){resultFile(id);return readReportView(join(runs,id));}

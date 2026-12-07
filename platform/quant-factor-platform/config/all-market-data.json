@@ -6,7 +6,7 @@
   "completed_bar_after": "16:30",
   "timezone": "Asia/Shanghai",
   "start_date": "2009-01-01",
-  "max_workers": 2,
+  "max_workers": 3,
   "source_interval_seconds": 0.6,
   "retry_interval_minutes": 30,
   "max_auto_attempts_per_day": 3,
@@ -20,5 +20,9 @@
     0
   ],
   "successful_days_per_stage": 3,
-  "refresh_universe": true
+  "refresh_universe": true,
+  "adaptive_workers": {
+    "enabled": true,
+    "canary_stocks": 20
+  }
 }

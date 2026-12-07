@@ -38,7 +38,7 @@ export function createShortBacktestService({projectRoot,now=()=>new Date(),worke
     active={id,worker};atomic(jobPath,{...job,status:'running',startedAt:now().toISOString()});
     const finish=(status,extra={})=>{const saved=get(id);if(['cancelled','interrupted','succeeded','failed'].includes(saved.status))return;atomic(jobPath,{...saved,...extra,status,finishedAt:now().toISOString()});if(active?.id===id)active=null;};
     worker.on('message',event=>{
-      if(active?.id!==id)return;
+      if(active?.id!==id||active.stopping)return;
       try{
         if(event.type==='progress')atomic(jobPath,{...get(id),progress:event.progress});
         else if(event.type==='result'){
@@ -55,10 +55,18 @@ export function createShortBacktestService({projectRoot,now=()=>new Date(),worke
         }else if(event.type==='failure')finish('failed',{error:event.message});
       }catch(e){finish('failed',{error:'结果保存失败：'+e.message});}
     });
-    worker.on('error',error=>finish('failed',{error:error.message}));
-    worker.on('exit',code=>{if(active?.id===id)finish('failed',{error:`工作进程中断（${code}），没有成功结果`});});
+    worker.on('error',error=>{if(active?.id===id&&!active.stopping)finish('failed',{error:error.message});});
+    worker.on('exit',code=>{if(active?.id===id&&!active.stopping)finish('failed',{error:`工作进程中断（${code}），没有成功结果`});});
     return get(id);
   }
-  async function cancel(id){const job=get(id);if(active?.id!==id)return job;const current=active;atomic(join(runs,id,'job.json'),{...job,status:'cancelling'});active=null;await current.worker.terminate();const done={...job,status:'cancelled',finishedAt:now().toISOString(),error:'用户取消任务；未发布收益'};atomic(join(runs,id,'job.json'),done);return done;}
+  async function cancel(id,{reason='用户取消任务；未发布收益',code}={}){
+    const job=get(id);if(active?.id!==id)return job;const current=active;if(current.stopping)return current.stopping;
+    atomic(join(runs,id,'job.json'),{...job,status:'cancelling'});
+    current.stopping=Promise.resolve().then(()=>current.worker.terminate()).then(()=>{
+      const done={...job,status:'cancelled',finishedAt:now().toISOString(),error:reason,...(code?{errorCode:code}:{})};
+      atomic(join(runs,id,'job.json'),done);if(active===current)active=null;return done;
+    }).catch(error=>{current.stopping=null;throw error;});
+    return current.stopping;
+  }
   return {spec,create,get,result,cancel,list};
 }

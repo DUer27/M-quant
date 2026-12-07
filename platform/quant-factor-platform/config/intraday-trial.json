@@ -78,5 +78,7 @@
   "backfill": {
     "enabled": false,
     "max_requests_per_day": 20
-  }
+  },
+  "automation_sealed": true,
+  "sealed_reason": "当前优先发展日K；分时自动采集暂时封存，历史缓存和手动读取保留。"
 }

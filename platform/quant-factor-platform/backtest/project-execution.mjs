@@ -47,7 +47,7 @@ export function createProjectExecution({core,annual}){
   function result(id){return owner(id).service.result(id);}
   function summary(id){const {service,engine}=owner(id);return {...service.summary(id),archiveEngine:engine};}
   function resultFile(id){return owner(id).service.resultFile(id);}
-  async function cancel(id){const {service,engine}=owner(id);return identity(await service.cancel(id),engine);}
+  async function cancel(id,options){const {service,engine}=owner(id);return identity(await service.cancel(id,options),engine);}
   function preflight(body){
     if(!usesLongData({period:{start:body?.start}}))return core.preflight(body);
     if(Object.keys(body).some(k=>!['strategyId','start','end','universeId'].includes(k)))throw blocked('数据检查仅接受策略ID、日期和股票池');

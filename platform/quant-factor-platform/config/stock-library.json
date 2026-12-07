@@ -1,9 +1,9 @@
 {
   "schema": "stock-library.v1",
   "id": "9d7340ac-3fc8-4123-b1c4-00bb14c69fe5",
-  "version": 6,
-  "updated_at": "2026-12-05T09:26:25.762Z",
-  "reason": "收盘后日更核验交易所名单，新增备用证券，保留原采集名单与历史名称",
+  "version": 7,
+  "updated_at": "2026-12-07T11:32:18.367Z",
+  "reason": "用户修改采集股票池",
   "stocks": [
     {
       "code": "000001",
@@ -12,7 +12,7 @@
       "quote": true,
       "minute": true,
       "audit": true,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000002",
@@ -21,7 +21,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000063",
@@ -30,7 +30,7 @@
       "quote": true,
       "minute": true,
       "audit": true,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000100",
@@ -39,7 +39,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000157",
@@ -48,7 +48,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000166",
@@ -57,7 +57,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000333",
@@ -66,7 +66,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000338",
@@ -75,7 +75,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000425",
@@ -84,7 +84,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000538",
@@ -93,7 +93,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000568",
@@ -102,7 +102,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000596",
@@ -111,7 +111,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000625",
@@ -120,7 +120,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000651",
@@ -129,7 +129,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000725",
@@ -138,7 +138,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000776",
@@ -147,7 +147,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000786",
@@ -156,7 +156,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000858",
@@ -165,7 +165,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000876",
@@ -183,7 +183,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000938",
@@ -192,7 +192,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000963",
@@ -201,7 +201,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000977",
@@ -210,7 +210,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000999",
@@ -219,7 +219,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "001979",
@@ -228,7 +228,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "002001",
@@ -237,7 +237,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "002007",
@@ -246,7 +246,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "002027",
@@ -255,7 +255,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "002049",
@@ -264,7 +264,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "002129",
@@ -273,7 +273,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "002142",
@@ -282,7 +282,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "002179",
@@ -291,7 +291,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "002230",
@@ -300,7 +300,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "002236",
@@ -309,7 +309,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "002241",
@@ -318,7 +318,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "002271",
@@ -327,7 +327,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "002304",
@@ -336,7 +336,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "002352",
@@ -345,7 +345,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "002415",
@@ -354,7 +354,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "002460",
@@ -363,7 +363,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "002466",
@@ -372,7 +372,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "002475",
@@ -381,7 +381,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "002594",
@@ -390,7 +390,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "002601",
@@ -399,7 +399,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "002714",
@@ -408,7 +408,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "002812",
@@ -417,7 +417,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "002841",
@@ -426,7 +426,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "300014",
@@ -435,7 +435,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "300015",
@@ -444,7 +444,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "300033",
@@ -453,7 +453,7 @@
       "quote": true,
       "minute": true,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "600519",
@@ -24825,7 +24825,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000007",
@@ -24834,7 +24834,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000008",
@@ -24843,7 +24843,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000009",
@@ -24852,7 +24852,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000010",
@@ -24861,7 +24861,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000011",
@@ -24870,7 +24870,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000012",
@@ -24879,7 +24879,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000014",
@@ -24888,7 +24888,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000017",
@@ -24897,7 +24897,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000019",
@@ -24906,7 +24906,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000020",
@@ -24915,7 +24915,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000021",
@@ -24924,7 +24924,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000025",
@@ -24933,7 +24933,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000026",
@@ -24942,7 +24942,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000028",
@@ -24951,7 +24951,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000029",
@@ -24960,7 +24960,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000030",
@@ -24969,7 +24969,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000031",
@@ -24978,7 +24978,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000032",
@@ -24987,7 +24987,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000034",
@@ -24996,7 +24996,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000035",
@@ -25005,7 +25005,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000036",
@@ -25014,7 +25014,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000037",
@@ -25023,7 +25023,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000042",
@@ -25032,7 +25032,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000045",
@@ -25041,7 +25041,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000048",
@@ -25050,7 +25050,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000049",
@@ -25059,7 +25059,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000055",
@@ -25068,7 +25068,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000056",
@@ -25077,7 +25077,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000058",
@@ -25086,7 +25086,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000059",
@@ -25095,7 +25095,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000061",
@@ -25104,7 +25104,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000062",
@@ -25113,7 +25113,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000065",
@@ -25122,7 +25122,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000068",
@@ -25131,7 +25131,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000070",
@@ -25140,7 +25140,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000078",
@@ -25149,7 +25149,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000088",
@@ -25158,7 +25158,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000090",
@@ -25167,7 +25167,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000096",
@@ -25176,7 +25176,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000099",
@@ -25185,7 +25185,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000151",
@@ -25194,7 +25194,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000153",
@@ -25203,7 +25203,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000155",
@@ -25212,7 +25212,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000156",
@@ -25221,7 +25221,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000158",
@@ -25230,7 +25230,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000159",
@@ -25239,7 +25239,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000301",
@@ -25248,7 +25248,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000400",
@@ -25257,7 +25257,7 @@
       "quote": false,
       "minute": false,
       "audit": false,
-      "priority": 1
+      "priority": 0
     },
     {
       "code": "000401",
@@ -50246,7 +50246,6 @@
     {
       "code": "920319",
       "name": "天广实",
-      "listed_date": "2026-12-03",
       "daily": false,
       "quote": false,
       "minute": false,

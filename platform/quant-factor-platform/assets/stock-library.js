@@ -3,6 +3,7 @@ import { STOCK_LIBRARY_LIMIT, collectionCodeSupported, stockMarket, stockLibrary
 export function mountStockLibrary({isVisible=()=>true}={}) {
   const root=document.querySelector('#stock-library-panel');if(!root)return;
   const scope=document.querySelector('#data-collection-view')||root;
+  const dailyFocus=!!scope.classList?.contains('daily-first');
   const field=name=>scope.querySelector(`[data-stock-library="${name}"]`);
   let library=null,draft=[],preview=null,dirty=false,loading=false,page=0,editRevision=0;
   let detailCode=null,detailRequest=0;
@@ -35,13 +36,14 @@ export function mountStockLibrary({isVisible=()=>true}={}) {
     }
   }
   function render(){
-    const count=key=>draft.filter(stock=>stock[key]).length;
+    const count=key=>draft.filter(stock=>dailyFocus&&key==='daily'?stock.priority===0:stock[key]).length;
     field('summary').textContent=`版本 v${library.version} · 管理库${draft.length}只 · ${dirty?'草稿未保存':'配置已保存，后续轮次使用'}${library.source_catalog_error?' · 来源分类暂不可用':''}`;
     for(const key of ['daily','quote','minute','audit']){const node=field('count-'+key);if(node)node.textContent=count(key)+' 只';}
+    if(dailyFocus&&field('count-legacy-daily'))field('count-legacy-daily').textContent=draft.filter(stock=>stock.daily).length+' 只';
     renderPreparation();
     const query=field('search').value?.trim()||'',filter=field('filter').value||'all';
     const filtered=draft.filter(s=>(!query||s.code.includes(query)||s.name.includes(query)) &&
-      (filter!=='inactive'||!s.daily&&!s.quote) && (filter!=='active'||s.daily||s.quote) &&
+      (filter!=='inactive'||(dailyFocus?s.priority!==0:!s.daily&&!s.quote)) && (filter!=='active'||(dailyFocus?s.priority===0:s.daily||s.quote)) &&
       (filter!=='tdx'||s.source_categories?.includes('tdx')) && (filter!=='original'||s.source_categories?.includes('original')) &&
       (!['sh','sz','bj'].includes(filter)||stockMarket(s.code)===filter));
     const view=stockLibraryPage(filtered,page);page=view.page;
@@ -54,25 +56,28 @@ export function mountStockLibrary({isVisible=()=>true}={}) {
       const nameCell=document.createElement('td'),nameInput=document.createElement('input');nameInput.type='text';nameInput.value=stock.name;
       nameInput.setAttribute('aria-label',stock.code+'股票名称');nameInput.addEventListener('change',()=>{stock.name=nameInput.value.trim();changed();});nameCell.append(nameInput);tr.append(nameCell);
       for(const key of ['daily','quote','minute','audit']){
-        const td=document.createElement('td'),input=document.createElement('input');input.type='checkbox';input.checked=stock[key];
-        input.disabled=!collectionCodeSupported(stock.code);
-        if(input.disabled)input.title='本表旧通道未适配该板块；不影响独立全市场日K的获取与发布';
-        input.setAttribute('aria-label',`${stock.name}${{daily:'观察日线',quote:'报价',minute:'分钟',audit:'核查'}[key]}`);
-        input.addEventListener('change',()=>{stock[key]=input.checked;if(key==='quote'&&!stock.quote){stock.minute=false;stock.audit=false;}
+        const td=document.createElement('td'),input=document.createElement('input');input.type='checkbox';input.checked=dailyFocus&&key==='daily'?stock.priority===0:stock[key];
+        input.disabled=dailyFocus?key!=='daily':!collectionCodeSupported(stock.code);
+        if(input.disabled)input.title=dailyFocus?'分时配置已封存，只读保留':'本表旧通道未适配该板块；不影响独立全市场日K的获取与发布';
+        input.setAttribute('aria-label',`${stock.name}${dailyFocus&&key==='daily'?'日K优先自选':{daily:'观察日线',quote:'报价',minute:'分钟',audit:'核查'}[key]}`);
+        input.addEventListener('change',()=>{if(dailyFocus){if(key==='daily'){stock.priority=input.checked?0:1;changed();render();}return;}stock[key]=input.checked;if(key==='quote'&&!stock.quote){stock.minute=false;stock.audit=false;}
           if(key==='minute'){if(stock.minute)stock.quote=true;else stock.audit=false;}if(key==='audit'&&stock.audit){stock.minute=true;stock.quote=true;}
           changed();render();});td.append(input);tr.append(td);
       }
       const priority=document.createElement('td'),select=document.createElement('select');
       for(const [value,text]of [[0,'优先'],[1,'普通'],[2,'低优先']]){const option=document.createElement('option');option.value=String(value);option.textContent=text;select.append(option);}
-      select.value=String(stock.priority);select.setAttribute('aria-label',stock.name+'采集优先级');select.addEventListener('change',()=>{stock.priority=Number(select.value);changed();});priority.append(select);tr.append(priority);
+      select.value=String(stock.priority);select.setAttribute('aria-label',stock.name+'采集优先级');select.addEventListener('change',()=>{stock.priority=Number(select.value);changed();if(dailyFocus)render();});priority.append(select);tr.append(priority);
       const availability=document.createElement('td'),info=stock.availability||{};
       const history=info.daily_history;
       const dailyText=history?.current?`历史校验${history.rows}条 · 截至${history.as_of}${history.fresh?' · 日线日期已达标':' · 日线待更新'}${history.missing_sessions?' · '+history.missing_sessions+'个交易日待核查':''}`:history?.state==='failed'?`历史准备失败：${(history.reason||'需检查来源').slice(0,80)}`:info.daily_cache?'日线有历史缓存，待校验':'日线待准备';
       availability.textContent=[stock.daily?dailyText:'',stock.quote?(info.quote_time?'报价有缓存':'报价待首次采集'):'',stock.minute?(info.minute_time?'分钟有缓存':'分钟待首次采集'):''].filter(Boolean).join(' · ')||'本表计划未选';
       if(!collectionCodeSupported(stock.code))availability.textContent='本表旧通道未适配';
+      if(dailyFocus)availability.textContent=info.daily_collection?`已发布日K · 截至${info.daily_collection.checked_through}`:'日K发布状态请查看明细';
       availability.title=`仅本表计划：${availability.textContent}；历史准备：${history?.reason||history?.source||'未检查'}；报价源时间：${info.quote_time||'无'}；分钟源时间：${info.minute_time||'无'}；名单分类：${(stock.source_categories||[]).join('、')||'备用'}。全市场日K另行核验，请点明细查看发布回执。`;tr.append(availability);
+      if(dailyFocus)availability.title=availability.textContent+'；当前目标日是否已通过，以日K任务和发布回执为准。分时旧配置封存保留。';
       const action=document.createElement('td'),detail=document.createElement('button'),stop=document.createElement('button');detail.type='button';detail.textContent='详情';detail.setAttribute('aria-label','查看'+stock.code+' '+stock.name+'的数据明细');detail.addEventListener('click',()=>showDetail(stock));
-      stop.type='button';stop.textContent=stock.daily||stock.quote||stock.minute||stock.audit?'停选':'未选';stop.disabled=!stock.daily&&!stock.quote&&!stock.minute&&!stock.audit;stop.title='清空本表四项勾选，不影响全市场日K';stop.addEventListener('click',()=>{for(const key of ['daily','quote','minute','audit'])stock[key]=false;changed();render();});action.append(detail,stop);tr.append(action);body.append(tr);
+      const selected=dailyFocus?stock.priority===0:stock.daily||stock.quote||stock.minute||stock.audit;
+      stop.type='button';stop.textContent=dailyFocus?(selected?'取消优先':'普通'):(selected?'停选':'未选');stop.disabled=!selected;stop.title=dailyFocus?'仅取消日K优先顺序，保留历史与封存配置':'清空本表四项勾选，不影响全市场日K';stop.addEventListener('click',()=>{if(dailyFocus)stock.priority=1;else for(const key of ['daily','quote','minute','audit'])stock[key]=false;changed();render();});action.append(detail,stop);tr.append(action);body.append(tr);
     }
     field('restore-version').replaceChildren();
     for(const version of library.versions||[library.version]){const option=document.createElement('option');option.value=String(version);option.textContent=`v${version}`;field('restore-version').append(option);}
@@ -81,10 +86,12 @@ export function mountStockLibrary({isVisible=()=>true}={}) {
     const dialog=field('detail');if(!dialog)return;detailCode=stock.code;const token=++detailRequest;
     field('detail-title').textContent=stock.code+' '+stock.name;
     field('detail-plan').textContent='本表计划：'+['daily','quote','minute','audit'].map(key=>({daily:'观察日线',quote:'报价',minute:'分钟',audit:'核查'})[key]+' '+(stock[key]?'已选':'未选')).join(' · ')+(dirty?'（含未保存草稿）':'');
+    if(dailyFocus)field('detail-plan').textContent='日K优先自选：'+(stock.priority===0?'已选':'未选')+'；旧观察及分时配置已封存。'+(dirty?'（含未保存草稿）':'');
     field('detail-daily').textContent='读取全市场日K发布回执…';
     const history=stock.availability?.daily_history;
     field('detail-history').textContent=history?.current?`本表旧历史准备：${history.rows}条，截至${history.as_of}；${history.fresh?'日期已达标':'日期待更新'}。`:'本表历史准备尚无已校验结果；这不代表全市场日K没有数据。';
     field('detail-channel').textContent=collectionCodeSupported(stock.code)?'本表开关只影响观察及分时计划；报价、分钟与全市场日K的范围分别管理。':'本表旧观察/分时通道未适配该板块；全市场日K是独立通道，以发布回执和数据目录为准。';
+    if(dailyFocus)field('detail-channel').textContent='日K优先自选只影响后续核验顺序；范围仍以全市场名单为准。封存的分时配置与历史保留。';
     if(!dialog.open)dialog.showModal?.();
     try{
       const response=await fetch('/paper/api/daily-universe?'+new URLSearchParams({q:stock.code,limit:'30'}));const result=await response.json();if(!response.ok)throw Error(result.error||'发布状态暂不可读');if(token!==detailRequest)return;

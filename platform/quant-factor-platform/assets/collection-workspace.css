@@ -129,6 +129,12 @@
 .collection-page-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; }
 .collection-page-heading p { color:var(--muted); margin:3px 0 0!important; }
 .collection-explainer { max-width:85ch; }
+#data-collection-view.daily-first .stock-config-table th:nth-child(n+4):nth-child(-n+6),#data-collection-view.daily-first .stock-config-table td:nth-child(n+4):nth-child(-n+6){display:none}
+#data-collection-view.daily-first .stock-config-table{min-width:700px}
+#data-collection-view.daily-first .daily-priority-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+#data-collection-view .collection-intraday-archive .collection-archive-inner{padding:8px 0 0;margin:0;border:0}
+#data-collection-view .collection-intraday-archive>summary{font-weight:600;color:#63768b}
+@media(max-width:600px){#data-collection-view.daily-first .daily-priority-metrics{grid-template-columns:1fr}}
 @media(min-width:1600px) { #stock-library-panel .stock-config-table td:nth-child(8) { max-width:360px; } }
 @media(max-width:1050px) { .collection-grid { grid-template-columns:1fr; }.collection-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }#data-collection-view .history-years { grid-template-columns:repeat(6,minmax(0,1fr)); } }
 @media(max-width:600px) {

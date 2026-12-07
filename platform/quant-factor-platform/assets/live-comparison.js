@@ -9,7 +9,7 @@ const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;
 const number=value=>Number.isFinite(value)?value.toLocaleString('zh-CN',{maximumFractionDigits:2}):'--';
 const percent=value=>Number.isFinite(value)?(value*100).toFixed(2)+'%':'--';
 const metricIds=['strategy_return','benchmark_return','excess_return','strategy_annual_return','max_drawdown','sharpe','sortino','strategy_volatility','trade_win_rate'];
-let offset=0,total=0,revision=0,comparisonRevision=0,selectedStrategies=new Set(),strategyPool=[],comparison=null,loading=false,activeId=null,busy=false,initialized=false;
+let offset=0,total=0,revision=0,comparisonRevision=0,selectedStrategies=new Set(),strategyPool=[],comparison=null,loading=false,activeId=null,busy=false,submitting=false,initialized=false;
 let comparisonCharts=null;
 let renderedErrors='';
 
@@ -22,11 +22,11 @@ const period=()=>({start:f('live-start').value,end:f('live-end').value});
 function message(text){f('message').textContent=text;}
 function updateSelection(){
   const count=selectedStrategies.size;f('selected').textContent=`已选${count}条策略`;
-  f('compare').disabled=busy||!count;f('clear').disabled=busy||!count;f('cancel-live').disabled=!busy;
+  f('compare').disabled=submitting||!count;f('compare').textContent=busy?'重新对比（中断旧任务）':'实时回测对比';f('clear').disabled=busy||!count;f('cancel-live').disabled=!busy;
   for(const input of root.querySelectorAll('[data-br="live-controls"] input,[data-br="live-controls"] select,[data-br="select-all"]'))input.disabled=busy;
 }
 function invalidateComparison(){
-  comparisonRevision++;comparison=null;comparisonCharts?.clear();f('comparison').hidden=true;
+  comparisonRevision++;comparison=null;busy=false;submitting=false;comparisonCharts?.clear();f('comparison').hidden=true;
   renderedErrors='';f('unavailable').replaceChildren();f('warnings').replaceChildren();f('comparison-rows').replaceChildren();f('comparison-note').textContent='';
   f('detail-body').replaceChildren();if(f('detail').open)f('detail').close();
   if(activeId){const id=activeId;activeId=null;live('/'+id+'/cancel',{}).catch(()=>{});}
@@ -95,14 +95,14 @@ function showLiveDetail(id){
 }
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function runComparison(){
-  if(busy||!selectedStrategies.size)return;
+  if(submitting||!selectedStrategies.size)return;
   const input={strategyIds:[...selectedStrategies],...period(),initialCash:f('live-capital').valueAsNumber,groupBy:f('group').value,fractionalSharePolicy:f('live-fractional').value};
   if(!input.start||!input.end||input.start>input.end||!Number.isFinite(input.initialCash)||input.initialCash<10000||input.initialCash>100000000){message('请填写有效日期和1万至1亿元的初始资金。');return;}
-  invalidateComparison();const token=comparisonRevision;busy=true;renderPool();message('正在提交全部所选策略，逐条运行并返回结果或错误…');
+  invalidateComparison();const token=comparisonRevision;busy=true;submitting=true;renderPool();message('正在中断旧回测，等待退出后重新执行全部所选策略…');
   let ownId=null;
   try{
     const created=await live('',input);ownId=created.id;
-    if(token!==comparisonRevision){await live('/'+ownId+'/cancel',{});return;}activeId=ownId;
+    if(token!==comparisonRevision){await live('/'+ownId+'/cancel',{});return;}activeId=ownId;submitting=false;renderPool();
     for(;;){
       const job=await live('/'+ownId);if(token!==comparisonRevision)return;
       const running=job.progress.strategies.filter(row=>row.status==='running').map(row=>row.name+(row.progress?.phase==='loading_inputs'?' 正在读取本次输入':row.progress?.total?` ${row.progress.processed}/${row.progress.total}日`:''));
@@ -110,11 +110,12 @@ async function runComparison(){
       if(failed.length){f('comparison').hidden=false;renderRuntimeErrors(failed);f('comparison-note').textContent='本次计算中：错误来自当前实际执行，其余策略继续运行。';}
       message(`本次计算 ${job.progress.processed}/${job.progress.total}条完成${running.length?'；'+running.join('；'):''}${failed.length?'；'+failed.length+'条报错，见下方错误代码':''}。结果仅在当前页面展示。`);
       if(job.status==='succeeded'){const result=await live('/'+ownId+'/result');if(token!==comparisonRevision)return;activeId=null;renderComparison(result);message(`本次已重新执行${result.rows.length?new Set(result.rows.map(row=>row.strategyId)).size:0}条策略${result.unavailable.length?'；'+result.unavailable.length+'条失败，具体错误见下方':''}。结果未保存。`);break;}
-      if(['failed','cancelled'].includes(job.status))throw Error(job.error||'本次计算已取消');
+      if(job.status==='cancelled'){activeId=null;message(job.error||'本次对比已中断');break;}
+      if(job.status==='failed')throw Error(job.error||'本次计算失败');
       await delay(600);
     }
   }catch(error){if(token===comparisonRevision)message('本次对比未完成：'+error.message);}
-  finally{if(ownId&&activeId===ownId){activeId=null;live('/'+ownId+'/cancel',{}).catch(()=>{});}busy=false;renderPool();}
+  finally{if(ownId&&activeId===ownId){activeId=null;live('/'+ownId+'/cancel',{}).catch(()=>{});}if(token===comparisonRevision){busy=false;submitting=false;renderPool();}}
 }
 if(root){
   const host=document.createElement('section');host.dataset.br='comparison-charts';f('unavailable').after(host);comparisonCharts=mountComparisonCharts({container:host});
