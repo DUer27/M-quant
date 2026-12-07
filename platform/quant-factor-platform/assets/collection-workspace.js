@@ -6,20 +6,21 @@ export function mountCollectionWorkspace({root,isVisible=()=>true,readDaily=()=>
   let reading=false;
   function acceptDaily(status){
     const v=collectionDailyView(status),checked=v.checked||'待确认',target=v.target||'待确认',publishedDate=v.publishedDate||'未发布';
-    set('daily-state',v.state);set('daily-summary',`核验通过 ${count(v.fresh)} / ${count(v.total)} 只 · 待处理 ${count(v.held)} 只`);
-    set('daily-dates',`最近核验：${checked}；当前目标：${target}${v.previous?'（尚待更新）':''}`);
+    const dateLabel=v.running?'本轮核验目标':'最近核验';
+    set('daily-state',v.state);set('daily-summary',v.running?`已检查 ${count(v.coverage.processed)} / ${count(v.total)} 只 · 通过 ${count(v.fresh)} 只 · 已发现异常 ${count(v.held)} 只`:`核验通过 ${count(v.fresh)} / ${count(v.total)} 只 · 待处理 ${count(v.held)} 只`);
+    set('daily-dates',`${dateLabel}：${checked}；当前目标：${target}${v.previous?'（尚待更新）':''}`);
     set('publication-state',count(v.published)+' 只已发布');set('publication-summary',`发布数据日 ${publishedDate} · 首屏最多100只，其余可搜索载入`);
     set('stock-scope',`全市场日K独立范围：${count(v.pool)}只；已发布记录 ${count(v.published)}只（${publishedDate}）。本表勾选只控制观察与分时计划。`);
     set('asset-target',count(v.pool)+' 只');set('asset-published',count(v.published)+' 只');set('asset-held',count(v.held)+' 只');
-    set('asset-dates',`当前目标交易日 ${target} · 最近核验 ${checked} · 最近发布数据日 ${publishedDate}`);
+    set('asset-dates',`当前目标交易日 ${target} · ${dateLabel} ${checked} · 最近发布数据日 ${publishedDate}`);
     const rows=status.recent_failures||[],gaps=rows.filter(row=>collectionIssueKind(row,checked)==='日期缺口'),conflicts=rows.filter(row=>collectionIssueKind(row,checked)==='来源差异');
-    set('quality-date',`最近核验数据日 ${checked} · 当前目标 ${target} · ${v.state}`);
+    set('quality-date',`${dateLabel}数据日 ${checked} · 当前目标 ${target} · ${v.state}`);
     set('quality-fresh',count(v.fresh)+' 只');set('quality-held',count(v.held)+' 只');set('quality-gaps',count(gaps.length)+' 只');set('quality-conflicts',count(conflicts.length)+' 只');
     set('quality-note',`下方为接口保留的最近${rows.length}项记录（最多20项）；待处理总数以上方计数为准。日期缺口、来源差异与请求失败分别处理，历史可读不等于本轮已通过。`);
     const body=field('quality-rows');if(body)body.innerHTML=rows.length?rows.map(row=>{
       const kind=collectionIssueKind(row,checked),evidence=[row.reason,...(row.provider_errors||[]),...(row.conflicts||[]).map(c=>(c.date||'')+' '+(c.reason||'')),row.evidence?'证据：'+row.evidence:''].filter(Boolean);
       return `<tr><td><strong>${esc(row.code)}</strong><br><small>${esc(row.name)}</small></td><td><span class="collection-badge">${esc(kind)}</span></td><td>${esc(row.data_date||'无有效记录')}</td><td><details><summary>查看原因与依据</summary>${evidence.map(text=>'<p>'+esc(text)+'</p>').join('')}</details></td></tr>`;
-    }).join(''):'<tr><td colspan="4" class="collection-empty">最近轮次没有列出的异常；是否已达到当前目标仍以核验日期和状态为准。</td></tr>';
+    }).join(''):`<tr><td colspan="4" class="collection-empty">${v.running?'本轮仍在核验，已检查记录中暂未列出异常；未检查股票不能当作通过。':'最近轮次没有列出的异常；是否已达到当前目标仍以核验日期和状态为准。'}</td></tr>`;
   }
   async function request(path){const response=await fetcher(path,{cache:'no-store',signal:AbortSignal.timeout(10000)});if(!response.ok)throw Error(response.status===401?'登录已失效':'状态暂不可读');return response.json();}
   async function refresh(){

@@ -21,7 +21,7 @@ export function mountCollectionExpansion({root,isVisible=()=>true,onOpen=()=>{},
       set('published',count(scope.published_size)+' 只');
       set('target',scope.published_target?'模拟盘数据截至 '+scope.published_target:'等待首次同步到模拟盘');
       set('verified','核验通过 '+count(coverage.fresh)+' / '+count(coverage.total??pool)+' 只 · '+(status.checked_date||status.expected_date||'日期待确认'));
-      const labels={ready:'本阶段核验完成',running:'扩量核验中',preparing:'正在准备',partial:'部分记录待补齐',failed:'本轮更新失败',paused:'采集已暂停',interrupted:'等待恢复',stale:'等待最新交易日核验',not_started:'等待首次采集'};
+      const labels={ready:'本阶段核验完成',running:'日K核验中',preparing:'正在准备',partial:'部分记录待核验',failed:'本轮更新失败',paused:'采集已暂停',interrupted:'等待恢复',stale:'等待最新交易日核验',not_started:'等待首次采集'};
       set('state',labels[status.state]||'读取扩展状态');
       set('note','日 K 获取池与模拟盘同步记录分别计数；模拟盘每次最多载入 100 只，其余已同步股票可搜索读取。');
       root.dataset.state=status.state;

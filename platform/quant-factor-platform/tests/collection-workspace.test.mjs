@@ -39,6 +39,9 @@ test('workspace refresh is read-only, escapes evidence, and preserves counts whe
   const status={state:'partial',checked_date:'2026-12-04',expected_date:'2026-12-04',coverage:{total:2,fresh:1,stale:1,failed:0},expansion:{pool_size:2,published_size:1,published_target:'2026-12-04'},recent_failures:[{code:'920001',name:'<img src=x>',data_date:'2026-12-04',conflicts:[{date:'2026-11-20',reason:'price mismatch'}]}]};
   const ui=mountCollectionWorkspace({root,isVisible:()=>visible,setPoll:()=>0,fetcher:async(url,options)=>{calls.push({url,options});return{ok:!fail,status:fail?503:200,json:async()=>url.includes('all-market')?status:{ok:true}};}});
   await ui.refresh();assert.equal(nodes.get('asset-published').textContent,'1 只');assert.match(nodes.get('quality-rows').innerHTML,/来源差异/);assert.match(nodes.get('quality-rows').innerHTML,/&lt;img/);assert.doesNotMatch(nodes.get('quality-rows').innerHTML,/<img/);
+  ui.acceptDaily({...status,state:'running',running:true,expected_date:'2026-12-07',coverage:{total:2,processed:1,fresh:1,stale:0,failed:0},recent_failures:[]});
+  assert.match(nodes.get('daily-summary').textContent,/已检查 1 \/ 2.*已发现异常 0/);assert.match(nodes.get('daily-dates').textContent,/本轮核验目标：2026-12-07/);
+  assert.match(nodes.get('quality-rows').innerHTML,/未检查股票不能当作通过/);
   fail=true;await ui.refresh();assert.equal(nodes.get('asset-published').textContent,'1 只');assert.match(nodes.get('quality-note').textContent,/保留此前显示/);
   const before=calls.length;visible=false;await ui.refresh();assert.equal(calls.length,before);assert.ok(calls.every(call=>!call.options.method));
 });
