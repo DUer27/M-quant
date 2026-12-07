@@ -8,6 +8,7 @@ from pathlib import Path
 from unified_daily_update import (TZ, DailyUpdate, advance_stage, expand_stage, board, closed_target, combine,
                                  load_index, merge_rows, parse_sina, parse_tx,
                                  select_stocks, stage_for)
+from unified_daily_update import pending_receipt_entry, sha, encode
 
 
 def row(d='2026-12-04', **extras):
@@ -15,6 +16,22 @@ def row(d='2026-12-04', **extras):
 
 
 class DailyTests(unittest.TestCase):
+    def test_verified_pending_overlay_recovers_before_batch_index_and_rejects_corruption(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            folder = Path(temporary); (folder / 'overlays').mkdir()
+            overlay = dict(schema='mquant.daily-update-overlay.v1', code='000001', base_sha256='base', checked_through='2026-12-04',
+                           adjust='none', volume_unit='shares', amount_unit='yuan', rows=[row()])
+            payload = encode(overlay); digest = sha(payload); path = folder / f'overlays/000001.{digest}.json'; path.write_bytes(payload)
+            receipt = dict(code='000001', state='fresh', fingerprint={'base': 'base', 'overlay': digest}, rows=1, data_date='2026-12-04')
+            self.assertEqual(pending_receipt_entry(folder, '000001', '2026-12-04', 'base', receipt, [])['sha256'], digest)
+            self.assertIsNone(pending_receipt_entry(folder, '000001', '2026-12-04', 'other', receipt, []))
+            self.assertIsNone(pending_receipt_entry(folder, '000001', '2026-12-04', 'base', {**receipt, 'state': 'stale'}, []))
+            with self.assertRaises(ValueError):
+                pending_receipt_entry(folder, '000001', '2026-12-03', 'base', receipt, [])
+            path.write_bytes(payload + b' ')
+            with self.assertRaises(ValueError):
+                pending_receipt_entry(folder, '000001', '2026-12-04', 'base', receipt, [])
+
     def test_closed_dates_and_calendar_exhaustion(self):
         dates = {'2026-12-03', '2026-12-04', '2026-12-07'}
         self.assertEqual(closed_target(dates, datetime(2026, 12, 4, 15, tzinfo=TZ)), '2026-12-03')

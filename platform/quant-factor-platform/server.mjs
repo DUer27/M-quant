@@ -36,6 +36,8 @@ import { createTdxHistory } from './tdx-history.mjs';
 import { createSourceRefresh } from './source-refresh.mjs';
 import { createPaperReplay } from './paper-replay.mjs';
 import {createPaperBacktest} from './paper-backtest.mjs';
+import {initializeDailyDataBundle} from './daily-data-bundle.mjs';
+import {createDailyBundleManager} from './daily-data-bundle-manager.mjs';
 import {createIndependentDaily} from './independent-daily.mjs';
 import {paperWriteAllowed} from './paper-request-policy.mjs';
 import {initializePaperHistoryBundle} from './paper-history-bootstrap.mjs';
@@ -101,11 +103,14 @@ const bundledAshare2026=initializePaperAshare2026Bundle({projectRoot});
 console.log('[paper-a-share-2026] '+bundledAshare2026.message);
 const bundledUnified=initializeUnifiedHistoryBundle({projectRoot});
 console.log('[paper-unified-history] '+bundledUnified.message);
+const bundledDaily=initializeDailyDataBundle({projectRoot});
+console.log('[paper-daily-bundle] '+bundledDaily.message);
+const dailyBundleManager=createDailyBundleManager({projectRoot});
 const sourceCatalog = createSourceCatalog({projectRoot});
 const tdxCollection = createTdxCollection({projectRoot,platformRoot:root,python:pythonExecutable,sourceCatalog,transport:'tq_local_http',configFile:'tdx-local.json'});
 const tdxHistory = createTdxHistory({projectRoot,python:pythonExecutable,busy:()=>tdxCollection.status().active});
 const marketData = createMarketDataController({ projectRoot, platformRoot: root, python: pythonExecutable });
-const allMarketData = createAllMarketData({ projectRoot, platformRoot: root, python: pythonExecutable });
+const allMarketData = createAllMarketData({ projectRoot, platformRoot: root, python: pythonExecutable,onCompleted:()=>dailyBundleManager.sync() });
 const intradayTrial = createIntradayTrial({ projectRoot, platformRoot: root, python: pythonExecutable });
 const minuteReadiness = createMinuteReadiness({projectRoot});
 const minuteSourceVerification=createMinuteSourceVerification({projectRoot});
@@ -10115,6 +10120,7 @@ createServer(async (req, res) => {
   if (process.env.MQUANT_RESEARCH_PREVIEW !== '1') {
     marketData.schedule();
     allMarketData.schedule();
+    dailyBundleManager.schedule();
     intradayTrial.schedule();
     historyPreparation.schedule();
   }

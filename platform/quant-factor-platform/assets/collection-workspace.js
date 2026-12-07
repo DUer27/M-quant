@@ -6,9 +6,12 @@ export function mountCollectionWorkspace({root,isVisible=()=>true,readDaily=()=>
   let reading=false;
   function acceptDaily(status){
     const v=collectionDailyView(status),checked=v.checked||'待确认',target=v.target||'待确认',publishedDate=v.publishedDate||'未发布';
-    const dateLabel=v.running?'本轮核验目标':'最近核验';
+    const dateLabel=v.usingSaved?'已保存核验':v.running?'本轮核验目标':'最近核验';
     set('daily-state',v.state);set('daily-summary',v.running?`已检查 ${count(v.coverage.processed)} / ${count(v.total)} 只 · 通过 ${count(v.fresh)} 只 · 已发现异常 ${count(v.held)} 只`:`核验通过 ${count(v.fresh)} / ${count(v.total)} 只 · 待处理 ${count(v.held)} 只`);
     set('daily-dates',`${dateLabel}：${checked}；当前目标：${target}${v.previous?'（尚待更新）':''}`);
+    set('daily-progress',v.usingSaved?`当前复核${v.taskRunning?'进行中':'等待恢复'}：已检查 ${count(v.taskCoverage.processed)} / ${count(v.taskCoverage.total)} 只；上方为已保存的完整轮次结果。`:'核验结果与采集进度分别保存，重新复核不会清空已有历史。');
+    const backup=status.daily_bundle;
+    set('daily-backup',backup?.state==='saved'?`自动数据包：${backup.target} · ${count(backup.stocks)}只 · ${(backup.bytes/1048576).toFixed(2)} MiB；随仓库推送分发。`:backup?.state==='building'?'自动数据包：正在归档已完成核验的数据。':backup?.state==='failed'?'自动数据包：'+backup.message:'自动数据包：等待首次归档，已有行情文件保留。');
     set('publication-state',count(v.published)+' 只已发布');set('publication-summary',`发布数据日 ${publishedDate} · 首屏最多100只，其余可搜索载入`);
     set('stock-scope',`全市场日K范围：${count(v.pool)}只；已发布 ${count(v.published)}只（${publishedDate}）。日K自选影响下轮核验顺序；分时配置暂存。`);
     set('focus-pool',count(v.pool)+' 只');
@@ -17,7 +20,7 @@ export function mountCollectionWorkspace({root,isVisible=()=>true,readDaily=()=>
     set('focus-policy-note',policy?.applied?`已实测 ${count(policy.canary_verified)} 只；全局请求间隔不低于 ${policy.global_interval_seconds} 秒。`:'当前日更不中断；新策略先验证20只，再评估升档，来源报错即回退。');
     set('asset-target',count(v.pool)+' 只');set('asset-published',count(v.published)+' 只');set('asset-held',count(v.held)+' 只');
     set('asset-dates',`当前目标交易日 ${target} · ${dateLabel} ${checked} · 最近发布数据日 ${publishedDate}`);
-    const rows=status.recent_failures||[],gaps=rows.filter(row=>collectionIssueKind(row,checked)==='日期缺口'),conflicts=rows.filter(row=>collectionIssueKind(row,checked)==='来源差异');
+    const rows=v.issues,gaps=rows.filter(row=>collectionIssueKind(row,checked)==='日期缺口'),conflicts=rows.filter(row=>collectionIssueKind(row,checked)==='来源差异');
     set('quality-date',`${dateLabel}数据日 ${checked} · 当前目标 ${target} · ${v.state}`);
     set('quality-fresh',count(v.fresh)+' 只');set('quality-held',count(v.held)+' 只');set('quality-gaps',count(gaps.length)+' 只');set('quality-conflicts',count(conflicts.length)+' 只');
     set('quality-note',`下方为接口保留的最近${rows.length}项记录（最多20项）；待处理总数以上方计数为准。日期缺口、来源差异与请求失败分别处理，历史可读不等于本轮已通过。`);
