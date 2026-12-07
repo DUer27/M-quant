@@ -55,3 +55,19 @@ test('loader keeps the current incomplete trading day unavailable until close',(
     assert.equal(loader('2026-12-04T17:00:00+08:00').get('000001').symbols[0].day.length,2);
   }finally{rmSync(root,{recursive:true,force:true});}
 });
+
+test('published fingerprints pin the approved immutable version while a newer incomplete overlay waits',()=>{
+  const root=mkdtempSync(join(tmpdir(),'daily-published-pin-'));
+  try{
+    mkdirSync(join(root,'daily-updates/overlays'),{recursive:true});mkdirSync(join(root,'unified-history'));
+    const original=JSON.stringify(base()),baseHash=sha(original);writeFileSync(join(root,'unified-history/000001.json'),original);
+    const payload=JSON.stringify({...delta(),base_sha256:baseHash,run_id:'approved'}),digest=sha(payload),file=join(root,`daily-updates/overlays/000001.${digest}.json`);writeFileSync(file,payload);
+    writeFileSync(join(root,'daily-updates/index.json'),JSON.stringify({schema:'mquant.daily-update-index.v1',codes:{'000001':{file:'../unapproved',sha256:'0'.repeat(64)}}}));
+    assert.equal(readDailyUpdate(root,'000001',base(),{fingerprint:{base:baseHash,overlay:null}}).count,1);
+    assert.equal(readDailyUpdate(root,'000001',base(),{fingerprint:{base:baseHash,overlay:digest}}).daily_update.run_id,'approved');
+    assert.throws(()=>readDailyUpdate(root,'000001',base()),/路径/);
+    writeFileSync(file,payload+' ');assert.throws(()=>readDailyUpdate(root,'000001',base(),{fingerprint:{base:baseHash,overlay:digest}}),/SHA/);
+    assert.throws(()=>readDailyUpdate(root,'000001',base(),{fingerprint:{base:baseHash,overlay:'../bad'}}),/指纹无效/);
+    writeFileSync(join(root,'unified-history/000001.json'),original+' ');assert.throws(()=>readDailyUpdate(root,'000001',base(),{fingerprint:{base:baseHash,overlay:null}}),/指纹不一致/);
+  }finally{rmSync(root,{recursive:true,force:true});}
+});
