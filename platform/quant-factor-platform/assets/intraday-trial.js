@@ -12,8 +12,9 @@ import {createCandleLoader} from './candle-loader.js';
 import {changeCandleViewport} from './candle-viewport.js';
 
 export function mountIntradayTrial({ isVisible = () => true, isChartVisible = () => true, isQualityVisible=()=>true } = {}) {
-  const panel = document.querySelector('#intraday-trial-panel');
-  if (!panel) return;
+  const origin = document.querySelector('#intraday-trial-panel');
+  if (!origin) return;
+  const panel = document.querySelector('#data-collection-view')||origin;
   const field = (name) => panel.querySelector(`[data-intraday="${name}"]`);
   const minuteReadiness=mountMinuteReadiness(panel,{isVisible:()=>isVisible()&&isQualityVisible()});
   const sourceName = { sina: '新浪', tencent: '腾讯', eastmoney: '东方财富' };
