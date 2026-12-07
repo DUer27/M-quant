@@ -46,3 +46,12 @@ node tools/verify_daily_history_distribution.mjs C:/temp/mquant-clean-restore
 首个数据快照为`83a25502710ed7ed67ccb241ec5bdbfb35b034f82da2620bd7500b00fc87ccac`，来自完整核验轮次`122e2426f56541b8823ae65fb54045d7`，目标2026-12-07。覆盖5571只已发布股票，最新通过5568只；2个gzip增量分包共3351261字节，另有SHA清单。原五年基包共381368553字节不重复改写。
 
 八项新增隔离测试覆盖压缩等价、无原机依赖恢复、异常阻断、断点、中断显示、重复启动和账户保护。Python测试包含尚未切索引的已核验覆盖层恢复。完整基包加增量的空目录恢复及正式上线结果记录在`outputs/live-market-data/qa/daily-bundle-20261207/`；验收后更新交接记录。
+
+
+## 完成验收
+
+2026-12-07已从实现提交`9f8dd37b`使用`git archive`导出代码、原17个ZIP和新增量包，再在全新目录离线恢复，未使用原机运行缓存或网络。基包11165个文件恢复，日K增量5571只全部按行与哈希核对通过，共6250652条已发布历史日K；最新目标日通过5568只，14项异常保留。重复初始化不改发布索引，隔离账户保护通过，耗时约191秒。后续正常启动使用已验证文件证明，不重复进行这次完整解压。
+
+浏览器1440和390宽度通过，已保存核验5568/5582与当前复核1127/5582分别显示；14项异常保留，自动包状态可见。73项相关Node回归、21项Python检查通过。一次原基包更新测试在并行检查时未达预期，单项复核及整组重跑均通过，断言已补充实际结果诊断。
+
+证据目录：`outputs/live-market-data/qa/daily-bundle-20261207/`，重点为`restored-from-git/distribution-selfcheck.json`、`browser-validation.json`、`node-tests-final.log`、`python-tests.log`及`protected-before.json`。
