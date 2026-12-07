@@ -3,7 +3,7 @@ import { activityModelMath } from './factor-activity-math.js';
 import { replaceMathContent } from './return-mapping-math.js';
 import { renderStrategyEvidence, renderParameterTrials } from './strategy-evidence-view.js';
 import { renderActivitySummary } from './factor-activity-summary.js?v=20261202-report-provenance';
-import { createResearchMarketDataController, mountResearchMarketDataPanel, researchDataFacts, researchReportData } from './research-market-data.js?v=20261202-report-provenance';
+import { createResearchMarketDataController, mountResearchMarketDataPanel, researchDataFacts, researchReportData } from './research-market-data.js?v=20261207-published-data';
 
 const API = '/factor-activity-api';
 const list = value => Array.isArray(value) ? value : [];

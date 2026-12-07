@@ -1,5 +1,6 @@
 const API = '/research-data-api';
 const SOURCES = [
+  ['published', '采集中心已发布日线'],
   ['sina', '新浪'],
   ['legacy', '旧缓存（legacy）'],
 ];
@@ -40,15 +41,15 @@ export function createResearchMarketDataController({
   scope, save, run, fetchImpl = globalThis.fetch, storage, delay = wait, onChange = () => {},
 }) {
   const key = `mquant.research-market-data.${scope}`;
-  let source = 'sina';
+  let source = scope === 'factor-activity' ? 'published' : 'sina';
   try {
     storage ??= globalThis.localStorage;
     const preferred = storage?.getItem(key);
     if (selectableSources.has(preferred)) source = preferred;
-    else if (preferred) storage?.setItem(key, source);
+    else if (preferred) { source = 'sina'; storage?.setItem(key, source); }
   } catch { /* Source selection still works for this page without storage. */ }
 
-  const state = { source, providers: [], ready: null, job: null, busy: false, phase: 'idle', error: '' };
+  const state = { source, providers: [], ready: null, publication: null, job: null, busy: false, phase: 'idle', error: '' };
   let statusVersion = 0;
   const getState = () => ({ ...state });
   const emit = () => onChange(getState());
@@ -73,6 +74,7 @@ export function createResearchMarketDataController({
     update({
       providers: Array.isArray(payload.providers) ? payload.providers : [],
       ready: matches(ready, selected) && ready.snapshotId ? ready : null,
+      publication: matches(payload.publication, selected) ? payload.publication : null,
       job: matches(job, selected) ? job : null,
       ...extra,
     });
@@ -96,7 +98,7 @@ export function createResearchMarketDataController({
     if (state.busy || !selectableSources.has(selected) || selected === state.source) return;
     statusVersion++;
     try { storage?.setItem(key, selected); } catch { /* This page retains its selection. */ }
-    update({ source: selected, ready: null, job: null, phase: 'idle', error: '' });
+    update({ source: selected, ready: null, publication: null, job: null, phase: 'idle', error: '' });
     await refreshStatus();
   }
 
@@ -129,6 +131,10 @@ export function createResearchMarketDataController({
     statusVersion++;
     update({ phase: 'saving', busy: true, error: '' });
     try {
+      const provider = state.providers.find(value => value.id === selected);
+      if (!cached && provider?.available === false && selected !== 'legacy') {
+        throw new Error(provider.reason || '此来源当前不可用于本次研究。');
+      }
       if (cached && !pinned) throw new Error('当前来源没有可重算的已核验快照。');
       const saved = await save();
       if (!saved) throw new Error('请先保存有效的研究参数。');
@@ -193,8 +199,9 @@ export function mountResearchMarketDataPanel(root, {
   const failedStocks = failures.querySelector('ul');
 
   function render() {
-    const { source, phase, busy, error, job, ready, providers } = controller.getState();
+    const { source, phase, busy, error, job, ready, publication, providers } = controller.getState();
     const legacy = source === 'legacy';
+    const published = source === 'published';
     const provider = providers.find(value => value.id === source);
     const unavailable = !legacy && provider?.available === false;
     const locked = busy || isModelBusy();
@@ -202,15 +209,15 @@ export function mountResearchMarketDataPanel(root, {
 
     picker.value = source;
     picker.disabled = locked;
-    primary.textContent = legacy ? '使用旧缓存计算' : '拉取并计算';
+    primary.textContent = legacy ? '使用旧缓存计算' : published ? '使用已发布日线计算' : '拉取并计算';
     primary.disabled = blocked || unavailable;
     reuse.textContent = ready?.lastDate ? `使用已核验快照重算（${ready.lastDate}）` : '使用已核验快照重算';
     reuse.hidden = legacy || !ready;
     reuse.disabled = blocked;
     controls.setAttribute('aria-busy', String(busy));
 
-    const snapshot = (legacy ? getLegacyData() : ready) || {};
-    cutoffLabel.textContent = legacy ? '行情截止' : '快照行情截止';
+    const snapshot = (legacy ? getLegacyData() : ready || (published ? publication : null)) || {};
+    cutoffLabel.textContent = legacy ? '行情截止' : published && !ready ? '待核验行情截止' : '快照行情截止';
     researchDataFacts(snapshot, source).forEach(([, value], index) => { facts[index].textContent = value; });
     const report = getReportData();
     const matchesSelection = report?.source === source && report.lastDate === snapshot.lastDate
@@ -228,19 +235,24 @@ export function mountResearchMarketDataPanel(root, {
     const messages = {
       reading: '正在读取本地行情状态…',
       saving: '正在保存当前研究参数…',
-      fetching: `正在从${labels.get(source)}拉取日线${progressText ? `，${progressText}` : '…'}`,
+      fetching: published ? `正在本地核验已发布日线${progressText ? `，${progressText}` : '…'}`
+        : `正在从${labels.get(source)}拉取日线${progressText ? `，${progressText}` : '…'}`,
       calculating: `正在使用${legacy ? '旧缓存' : `${snapshot.lastDate} 的已核验快照`}计算…`,
       done: calculationStatus() || '计算已返回，请查看结果。',
     };
     let status = messages[phase];
     if (error || unavailable) status = error || provider.reason || '此来源当前不可用。';
-    else if (!status && job?.state === 'running') status = `本地已有取数任务${progressText ? `，${progressText}` : '。'}`;
-    else if (!status && job?.state === 'failed') status = `上次取数失败，${job.error || progressText || '请查看失败明细。'}`;
+    else if (!status && job?.state === 'running') status = `本地已有${published ? '核验' : '取数'}任务${progressText ? `，${progressText}` : '。'}`;
+    else if (!status && job?.state === 'failed') status = `上次${published ? '本地核验' : '取数'}失败，${job.error || progressText || '请查看失败明细。'}`;
     if (error && job?.state === 'failed' && job.error === error && progressText) status += ` ${progressText}。`;
     message.dataset.tone = error || unavailable || (phase === 'idle' && job?.state === 'failed') ? 'error' : '';
-    message.textContent = status || (legacy ? '旧缓存沿用原本的本地数据口径。' : ready ? '已核验快照可重算。' : '此来源暂无已核验快照。');
+    message.textContent = status || (legacy ? '旧缓存沿用原本的本地数据口径。' : ready ? '已核验快照可重算。'
+      : published ? '核验采集中心已完整发布的前复权日线，不联网取数。' : '此来源暂无已核验快照。');
 
-    const rows = job?.state === 'failed' && Array.isArray(progress?.failures) ? progress.failures : [];
+    const missingCodes = published && unavailable && Array.isArray(publication?.missingCodes) ? publication.missingCodes : [];
+    const rows = job?.state === 'failed' && Array.isArray(progress?.failures) ? progress.failures
+      : missingCodes.map(code => ({ code, error: '当前发布缺少此股票，不能自动替换研究池。' }));
+    failures.querySelector('summary').textContent = missingCodes.length ? '查看缺失股票明细' : '查看取数失败明细';
     failedStocks.replaceChildren(...rows.map(row => {
       const item = root.ownerDocument.createElement('li');
       item.textContent = [row.code, row.name, row.error].filter(Boolean).join(' · ');

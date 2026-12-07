@@ -289,7 +289,9 @@ class Downloader:
         return selected
 
     def sina(self, stock):
-        module = importlib.import_module('akshare.stock.stock_zh_a_sina')
+        import akshare as ak
+        # Follow AKShare's installed module layout while retaining raw decoding.
+        module = importlib.import_module(ak.stock_zh_a_daily.__module__)
         if not hasattr(self.local, 'decoder'):
             context = module.py_mini_racer.MiniRacer()
             context.eval(module.hk_js_decode)
