@@ -120,7 +120,7 @@ function createLegacyIntradayTrial({ projectRoot, platformRoot, python, spawnPro
     return { accepted: true };
   }
   function setBackfillEnabled(enabled) {
-    const cfg = read(configPath,{}); cfg.backfill = { ...cfg.backfill, enabled: !!enabled }; write(configPath, cfg);
+    const cfg = read(configPath,{});if(enabled&&cfg.automation_sealed)return {enabled:false,accepted:false,automation_sealed:true,reason:cfg.sealed_reason||'分时自动补采已封存'};cfg.backfill = { ...cfg.backfill, enabled: !!enabled }; write(configPath, cfg);
     if (!enabled) stopBackfill('paused');
     return { enabled: !!enabled };
   }
@@ -361,7 +361,7 @@ function createLegacyIntradayTrial({ projectRoot, platformRoot, python, spawnPro
     return () => { clearInterval(timer); timer = null; };
   }
   function setAutomatic(enabled) {
-    const cfg = read(configPath,{});if(enabled&&cfg.automation_sealed)throw Error(cfg.sealed_reason||'分时自动采集已封存，请先解除封存');cfg.automatic_enabled = !!enabled; write(configPath, cfg);
+    const cfg = read(configPath,{});if(enabled&&cfg.automation_sealed)return {enabled:false,accepted:false,automation_sealed:true,reason:cfg.sealed_reason||'分时自动采集已封存，请先解除封存'};cfg.automatic_enabled = !!enabled; write(configPath, cfg);
     notify(policy, enabled ? 'enabled' : 'paused', enabled ? '交易时段自动更新已启用。' : '自动更新已暂停；当前采集可完成。', now());
     persist(); return { enabled: !!enabled };
   }
