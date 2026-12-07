@@ -1,1 +1,1 @@
-import "./live-comparison.js?v=20261205-live-disabled";
+import "./live-comparison.js?v=20261207-runtime-exceptions";

@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="/assets/factor-activity-lab.css?v=20261130-summary-v1" />
     <link rel="stylesheet" href="/assets/research-market-data.css?v=20261202" />
     <link rel="stylesheet" href="/assets/data-backtest.css?v=20261201-all-playback" />
-    <link rel="stylesheet" href="/assets/backtest-database.css?v=20261205-live-disabled" />
+    <link rel="stylesheet" href="/assets/backtest-database.css?v=20261207-runtime-exceptions" />
     <link rel="stylesheet" href="/assets/comparison-charts.css?v=20261201" />
     <link rel="stylesheet" href="/assets/history-data.css?v=20261128" />
   </head>
@@ -914,9 +914,9 @@
             </form>
             <p data-br="message" class="db-message" role="status" aria-live="polite">正在读取回测结果数据库。</p>
             <p data-br="sync-notice" class="db-help"></p>
-            <div class="br-pool-heading"><h4>选择对比策略 <span data-br="pool-count" class="tag neutral">读取中</span></h4><p class="db-help">列出完整项目策略池。当前日期范围内缺数据或规则不完整的策略置灰，不可勾选；可用策略点击后重新回测。本次对比不保存。</p></div>
+            <div class="br-pool-heading"><h4>选择对比策略 <span data-br="pool-count" class="tag neutral">读取中</span></h4><p class="db-help">全部策略可勾选，点击后逐条实际运行。失败项当场显示错误代码、报错信息和Traceback，其他策略继续计算；不预存失败原因，也不保存本次对比结果。</p></div>
             <div class="br-compare-controls" data-br="live-controls"><label>共同开始日期<input data-br="live-start" type="date" required></label><label>共同结束日期<input data-br="live-end" type="date" required></label><label>共同初始资金（元）<input data-br="live-capital" type="number" min="10000" max="100000000" step="0.01" value="1000000" required></label><label>零碎送转股<select data-br="live-fractional"><option value="block">缺明细时停止</option><option value="floor_with_audit">向下取整并披露（模拟近似）</option></select></label><label>显示分组<select data-br="group"><option value="full">共同完整区间</option><option value="year">按自然年切片</option><option value="month">按月切片</option><option value="decade">按年代切片</option></select></label></div>
-            <div class="db-config-actions"><button data-br="select-all" class="db-button" type="button">全选当前可回测策略</button><button data-br="compare" class="db-button db-button-primary" type="button" disabled>实时回测对比</button><button data-br="cancel-live" class="db-button" type="button" disabled>取消本次计算</button><button data-br="clear" class="db-button" type="button" disabled>清空选择</button><span data-br="selected" class="db-help">已选0条策略</span></div>
+            <div class="db-config-actions"><button data-br="select-all" class="db-button" type="button">全选策略</button><button data-br="compare" class="db-button db-button-primary" type="button" disabled>实时回测对比</button><button data-br="cancel-live" class="db-button" type="button" disabled>取消本次计算</button><button data-br="clear" class="db-button" type="button" disabled>清空选择</button><span data-br="selected" class="db-help">已选0条策略</span></div>
             <div data-br="strategy-pool" class="br-strategy-pool" aria-label="对比策略池"></div>
             <details data-br="run-history" class="br-run-history"><summary>查看以前已保存的历史记录</summary><p class="db-help">此处仅查询历史归档，不作为本次实时对比的数据来源。</p>
               <div class="br-scroll br-run-scroll" tabindex="0" role="region" aria-label="已归档回测记录"><table class="br-table"><thead><tr><th>策略／运行</th><th>类别</th><th>实际交易区间</th><th>交易日</th><th>记录</th></tr></thead><tbody data-br="runs"></tbody></table></div>
@@ -1619,7 +1619,7 @@
       });
     </script>
     <script type="module" src="/assets/data-backtest.js?v=20261205-project-range"></script>
-    <script type="module" src="/assets/live-comparison.js?v=20261205-live-disabled"></script>
+    <script type="module" src="/assets/live-comparison.js?v=20261207-runtime-exceptions"></script>
     <script type="module" src="/assets/quant-engineer.js?v=20261204-incomplete-records"></script>
     <script>
       document.querySelector('#mquant-logout')?.addEventListener('click', async () => {

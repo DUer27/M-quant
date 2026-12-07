@@ -1,7 +1,7 @@
 import {STRATEGY_POOL_UPDATED} from './strategy-pool-events.js';
 import {strategySelectionName,benchmarkLabel,universeLabel} from './strategy-labels.js';
 import {mountComparisonCharts} from './comparison-charts.js?v=20261201-bars';
-import {comparisonEligibility} from './live-comparison-selection.js?v=20261205-live';
+import {comparisonEligibility} from './live-comparison-selection.js?v=20261207-runtime-exceptions';
 
 const root=document.querySelector('#backtest-database-panel');
 const f=id=>root?.querySelector(`[data-br="${id}"]`);
@@ -11,6 +11,7 @@ const percent=value=>Number.isFinite(value)?(value*100).toFixed(2)+'%':'--';
 const metricIds=['strategy_return','benchmark_return','excess_return','strategy_annual_return','max_drawdown','sharpe','sortino','strategy_volatility','trade_win_rate'];
 let offset=0,total=0,revision=0,comparisonRevision=0,selectedStrategies=new Set(),strategyPool=[],comparison=null,loading=false,activeId=null,busy=false,initialized=false;
 let comparisonCharts=null;
+let renderedErrors='';
 
 async function request(route='',body,prefix='/strategy-backtest-api/database'){
   const response=await fetch(prefix+route,body===undefined?{cache:'no-store'}:{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -26,15 +27,24 @@ function updateSelection(){
 }
 function invalidateComparison(){
   comparisonRevision++;comparison=null;comparisonCharts?.clear();f('comparison').hidden=true;
+  renderedErrors='';f('unavailable').replaceChildren();f('warnings').replaceChildren();f('comparison-rows').replaceChildren();f('comparison-note').textContent='';
+  f('detail-body').replaceChildren();if(f('detail').open)f('detail').close();
   if(activeId){const id=activeId;activeId=null;live('/'+id+'/cancel',{}).catch(()=>{});}
+}
+function renderRuntimeErrors(rows){
+  const markup=rows.map(row=>{
+    const exception=row.exception||{},code=exception.code||row.code||row.status||'LIVE_EXECUTION_FAILED',name=exception.name||'Error',message=exception.message||row.reason||row.error||'Unknown error';
+    return `<li data-br-runtime-error="${esc(row.strategyId||row.id)}"><strong>${esc(row.displayName||row.name)}</strong><pre class="br-runtime-error"><code>${esc(name+' ['+code+']: '+message)}</code></pre>${exception.stack?`<details><summary>Traceback</summary><pre class="br-runtime-stack"><code>${esc(exception.stack)}</code></pre></details>`:''}</li>`;
+  }).join('');
+  if(markup!==renderedErrors){renderedErrors=markup;f('unavailable').innerHTML=markup;}
 }
 function renderPool(){
   for(const id of selectedStrategies)if(!strategyPool.some(row=>row.id===id&&comparisonEligibility(row,period()).enabled))selectedStrategies.delete(id);
   const enabled=strategyPool.filter(row=>comparisonEligibility(row,period()).enabled).length;
-  f('pool-count').textContent=`${strategyPool.length}条策略 · 当前区间${enabled}条可选`;
+  f('pool-count').textContent=`${strategyPool.length}条策略 · ${enabled}条可选，运行时检查`;
   f('strategy-pool').innerHTML=strategyPool.map(strategy=>{
     const status=comparisonEligibility(strategy,period());
-    return `<label class="br-strategy-choice${status.enabled?'':' br-strategy-unavailable'}" title="${esc(status.reason)}"><input type="checkbox" data-br-strategy-select="${esc(strategy.id)}" aria-label="选择 ${esc(strategy.displayName)}" ${selectedStrategies.has(strategy.id)?'checked':''} ${!status.enabled||busy?'disabled':''}><span><strong>${esc(strategy.displayName)}</strong><small>${esc(status.reason)}</small></span></label>`;
+    return `<label class="br-strategy-choice" title="${esc(status.reason)}"><input type="checkbox" data-br-strategy-select="${esc(strategy.id)}" aria-label="选择 ${esc(strategy.displayName)}" ${selectedStrategies.has(strategy.id)?'checked':''} ${busy?'disabled':''}><span><strong>${esc(strategy.displayName)}</strong><small>${esc(status.reason)}</small></span></label>`;
   }).join('')||'<p class="db-help">尚未读取到项目策略池。</p>';
   updateSelection();
 }
@@ -64,7 +74,7 @@ async function refresh(){
     const spec=await live('/spec');if(token!==revision)return;strategyPool=spec.strategies||[];
     if(!f('live-start').value||!f('live-end').value){const range=spec.defaultRange||strategyPool.find(row=>row.canRunBacktest)?.availableRange;if(range){f('live-start').value=range.start;f('live-end').value=range.end;}}
     if(!initialized){selectedStrategies=new Set(strategyPool.filter(row=>comparisonEligibility(row,period()).enabled).map(row=>row.id));initialized=true;}
-    renderPool();message(`已连接完整策略池；当前区间${strategyPool.filter(row=>comparisonEligibility(row,period()).enabled).length}条可选。点击后实时重算，结果不保存。`);
+    renderPool();message(`已连接完整策略池；${strategyPool.length}条均可直接运行。失败项当场显示错误代码和Traceback，其余继续计算；结果和错误不保存。`);
   }catch(error){if(token===revision)message('实时策略池读取失败：'+error.message);}
   finally{if(token===revision)loading=false;}
   try{await refreshHistory();}catch(error){f('sync-notice').textContent='历史记录读取失败：'+error.message+'；实时对比仍可使用。';}
@@ -73,7 +83,7 @@ function cell(row,id){return `<td title="${esc(row.metricAvailability?.[id]?.rea
 function renderComparison(data){
   comparison=data;f('comparison').hidden=false;
   f('warnings').innerHTML=data.warnings.map(text=>`<li>${esc(text)}</li>`).join('');
-  f('unavailable').innerHTML=(data.unavailable||[]).map(row=>`<li><strong>${esc(row.displayName)}</strong>：${esc(row.reason)}</li>`).join('');
+  renderRuntimeErrors(data.unavailable||[]);
   f('comparison-rows').innerHTML=data.rows.length?data.rows.map(row=>`<tr><td>${esc(row.period)}<small>${row.partial?'部分区间':'本次重算'}</small></td><td class="br-strategy">${esc(row.strategyName)}<small>${esc(row.runId.slice(0,8))} · ${row.evidence.fills}笔成交</small><button type="button" class="db-button" data-br-live-detail="${esc(row.id)}">查看本次指标</button></td><td>${esc(universeLabel(row.universeId))}</td><td>${esc(benchmarkLabel(row.benchmarkId))}</td><td>${esc(row.start)}<br>至 ${esc(row.end)}</td><td>${row.observations}</td>${metricIds.map(id=>cell(row,id)).join('')}</tr>`).join(''):'<tr><td colspan="15" class="br-empty">本次没有成功执行的策略，未生成或补填收益。</td></tr>';
   f('comparison-note').textContent=`本次计算：${new Date(data.computedAt).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false})}。${data.selectionNote} ${data.note}`;
   comparisonCharts?.setComparison(data);
@@ -88,16 +98,18 @@ async function runComparison(){
   if(busy||!selectedStrategies.size)return;
   const input={strategyIds:[...selectedStrategies],...period(),initialCash:f('live-capital').valueAsNumber,groupBy:f('group').value,fractionalSharePolicy:f('live-fractional').value};
   if(!input.start||!input.end||input.start>input.end||!Number.isFinite(input.initialCash)||input.initialCash<10000||input.initialCash>100000000){message('请填写有效日期和1万至1亿元的初始资金。');return;}
-  invalidateComparison();const token=comparisonRevision;busy=true;renderPool();message('正在核验本次数据并启动独立回测计算…');
+  invalidateComparison();const token=comparisonRevision;busy=true;renderPool();message('正在提交全部所选策略，逐条运行并返回结果或错误…');
   let ownId=null;
   try{
     const created=await live('',input);ownId=created.id;
     if(token!==comparisonRevision){await live('/'+ownId+'/cancel',{});return;}activeId=ownId;
     for(;;){
       const job=await live('/'+ownId);if(token!==comparisonRevision)return;
-      const running=job.progress.strategies.filter(row=>row.status==='running').map(row=>row.name+(row.progress?` ${row.progress.processed}/${row.progress.total}日`:''));
-      message(`本次计算 ${job.progress.processed}/${job.progress.total}条完成${running.length?'；'+running.join('；'):''}。结果仅在当前页面展示。`);
-      if(job.status==='succeeded'){const result=await live('/'+ownId+'/result');if(token!==comparisonRevision)return;activeId=null;renderComparison(result);message(`本次已重新执行${result.rows.length?new Set(result.rows.map(row=>row.strategyId)).size:0}条策略${result.unavailable.length?'；'+result.unavailable.length+'条执行未完成，原因见下方':''}。结果未保存。`);break;}
+      const running=job.progress.strategies.filter(row=>row.status==='running').map(row=>row.name+(row.progress?.phase==='loading_inputs'?' 正在读取本次输入':row.progress?.total?` ${row.progress.processed}/${row.progress.total}日`:''));
+      const failed=job.progress.strategies.filter(row=>row.status==='failed');
+      if(failed.length){f('comparison').hidden=false;renderRuntimeErrors(failed);f('comparison-note').textContent='本次计算中：错误来自当前实际执行，其余策略继续运行。';}
+      message(`本次计算 ${job.progress.processed}/${job.progress.total}条完成${running.length?'；'+running.join('；'):''}${failed.length?'；'+failed.length+'条报错，见下方错误代码':''}。结果仅在当前页面展示。`);
+      if(job.status==='succeeded'){const result=await live('/'+ownId+'/result');if(token!==comparisonRevision)return;activeId=null;renderComparison(result);message(`本次已重新执行${result.rows.length?new Set(result.rows.map(row=>row.strategyId)).size:0}条策略${result.unavailable.length?'；'+result.unavailable.length+'条失败，具体错误见下方':''}。结果未保存。`);break;}
       if(['failed','cancelled'].includes(job.status))throw Error(job.error||'本次计算已取消');
       await delay(600);
     }

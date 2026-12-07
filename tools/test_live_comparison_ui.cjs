@@ -6,10 +6,11 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||path.join(os.homedir(),'
   const project=path.resolve(__dirname,'..'),platform=path.join(project,'platform/quant-factor-platform'),root=fs.mkdtempSync(path.join(os.tmpdir(),'mquant-live-ui-'));
   const load=file=>import(pathToFileURL(path.join(platform,file)));
   const {createStrategyBacktestService}=await load('backtest/service.mjs'),{POOL_STRATEGIES,POOL_DEFERRED}=await load('backtest/pool-strategies.mjs');
+  const dataRoot=process.env.MQUANT_TEST_DATA_ROOT||project;
   const output=process.env.MQUANT_UI_OUTPUT||path.join(project,'outputs/audits/live-comparison-20261205');fs.mkdirSync(output,{recursive:true});
-  const core=JSON.parse(fs.readFileSync(path.join(project,'outputs/core-backtest/latest-snapshot.json'))),coreDir=path.join(root,'outputs/core-backtest/snapshots',core.snapshotId);fs.mkdirSync(coreDir,{recursive:true});
-  fs.copyFileSync(path.join(project,'outputs/core-backtest/snapshots',core.snapshotId,'data.json'),path.join(coreDir,'data.json'));fs.writeFileSync(path.join(root,'outputs/core-backtest/latest-snapshot.json'),JSON.stringify(core));
-  for(const spec of POOL_STRATEGIES){const source=path.join(project,'outputs/pool-backtest/inputs',spec.id),manifest=JSON.parse(fs.readFileSync(path.join(source,'latest.json'))),target=path.join(root,'outputs/pool-backtest/inputs',spec.id);fs.mkdirSync(target,{recursive:true});fs.copyFileSync(path.join(source,manifest.snapshotId+'.json'),path.join(target,manifest.snapshotId+'.json'));fs.copyFileSync(path.join(source,'latest.json'),path.join(target,'latest.json'));}
+  const core=JSON.parse(fs.readFileSync(path.join(dataRoot,'outputs/core-backtest/latest-snapshot.json'))),coreDir=path.join(root,'outputs/core-backtest/snapshots',core.snapshotId);fs.mkdirSync(coreDir,{recursive:true});
+  fs.copyFileSync(path.join(dataRoot,'outputs/core-backtest/snapshots',core.snapshotId,'data.json'),path.join(coreDir,'data.json'));fs.writeFileSync(path.join(root,'outputs/core-backtest/latest-snapshot.json'),JSON.stringify(core));
+  for(const spec of POOL_STRATEGIES){const source=path.join(dataRoot,'outputs/pool-backtest/inputs',spec.id),manifest=JSON.parse(fs.readFileSync(path.join(source,'latest.json'))),target=path.join(root,'outputs/pool-backtest/inputs',spec.id);fs.mkdirSync(target,{recursive:true});fs.copyFileSync(path.join(source,manifest.snapshotId+'.json'),path.join(target,manifest.snapshotId+'.json'));fs.copyFileSync(path.join(source,'latest.json'),path.join(target,'latest.json'));}
   const definitions=[{id:'core_volume_price_trend_v1',name:'核心量价趋势策略 v1'},{id:'kline_assisted_confirmation',name:'K线辅助确认策略'},...POOL_STRATEGIES,...Object.entries(POOL_DEFERRED).map(([id,row])=>({id,name:id,status:row.stage}))];
   const sendJson=(res,data,status=200)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(data));};
   const readJsonBody=async req=>{const chunks=[];for await(const chunk of req)chunks.push(chunk);return JSON.parse(Buffer.concat(chunks).toString()||'{}');};
@@ -21,26 +22,31 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||path.join(os.homedir(),'
   const get=async route=>{const response=await fetch(base+'/strategy-backtest-api/'+route);assert.equal(response.status,200);return response.json();};
   try{
     browser=await chromium.launch({headless:true,channel:'msedge'});const context=await browser.newContext({viewport:{width:1440,height:1050}}),page=await context.newPage();page.on('pageerror',error=>errors.push(error.message));
+    await page.route('**/strategy-backtest-api/live-comparisons/spec',async route=>{const response=await route.fetch(),data=await response.json();for(const row of data.strategies){row.canSelect=false;row.canRunBacktest=false;row.reason='OLD_DENIAL_MUST_NOT_APPEAR';}await route.fulfill({response,json:data});});
     page.on('request',request=>{if(request.method()==='POST')requests.push(request.url());});
     page.on('response',async response=>{if(/live-comparisons\/[a-f0-9-]+\/result$/.test(response.url())&&response.status()===200)completed.push(await response.json());});
     await page.goto(base,{waitUntil:'networkidle'});await page.locator('[data-view-target="data-backtest"]').click();await page.locator('[data-br="pool-count"]').filter({hasText:'条可选'}).waitFor({timeout:60000});
     const count=await page.locator('[data-br-strategy-select]').count();assert.equal(count,definitions.length);assert.ok(count>2);
-    assert.equal(await page.locator('[data-br-strategy-select]:not(:disabled)').count(),8);assert.equal(await page.locator('[data-br-strategy-select]:checked').count(),8);
-    const missing=page.locator('[data-br-strategy-select="capital_follow_v0"]');assert.equal(await missing.isDisabled(),true);assert.equal(await missing.isChecked(),false);
+    assert.equal(await page.locator('[data-br-strategy-select]:not(:disabled)').count(),count);assert.equal(await page.locator('[data-br-strategy-select]:checked').count(),count);
+    assert.equal(await page.locator('.br-strategy-choice.br-strategy-unavailable').count(),0);
+    assert.ok(!(await page.locator('[data-br="strategy-pool"]').innerText()).includes('OLD_DENIAL_MUST_NOT_APPEAR'));
+    const missing=page.locator('[data-br-strategy-select="capital_follow_v0"]');assert.equal(await missing.isDisabled(),false);assert.equal(await missing.isChecked(),true);
     const before=files(),databaseBefore=await get('database');assert.equal(databaseBefore.runs,0);
     await page.locator('[data-br="compare"]').click();await page.locator('[data-br="message"]').filter({hasText:'本次已重新执行8条策略'}).waitFor({timeout:120000});
-    assert.equal(await page.locator('[data-br="comparison-rows"] tr').count(),8);assert.equal(completed.length,1);assert.equal(completed[0].unavailable.length,0);assert.ok(completed[0].rows.every(row=>row.evidence.fills>0&&row.evidence.checks.cashLedger));
+    assert.equal(await page.locator('[data-br="comparison-rows"] tr').count(),8);assert.equal(completed.length,1);assert.equal(completed[0].unavailable.length,count-8);assert.ok(completed[0].rows.every(row=>row.evidence.fills>0&&row.evidence.checks.cashLedger));
+    assert.equal(await page.locator('[data-br="unavailable"] li').count(),count-8);assert.match(await page.locator('[data-br="unavailable"]').innerText(),/Error \[.*\]:/);assert.equal(await page.locator('[data-br-runtime-error]').count(),count-8);assert.ok(completed[0].unavailable.every(row=>row.exception?.code&&row.exception?.stack));assert.equal(await page.locator('[data-br="unavailable"] details').count(),count-8);
     assert.equal((await get('database')).runs,0);assert.deepEqual(files(),before);assert.equal(await page.locator('[data-br="export"]').count(),0);
     await page.locator('[data-br-live-detail]').first().click();assert.match(await page.locator('[data-br="detail-body"]').innerText(),/不写入历史结果库/);await page.locator('[data-br="close-detail"]').click();
     await page.locator('[data-br="strategy-pool"]').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(output,'desktop-live-comparison.png')});
     await page.locator('[data-br="live-start"]').fill('2025-10-09');await page.locator('[data-br="live-end"]').fill('2025-12-31');
-    assert.equal(await page.locator('[data-br-strategy-select]:not(:disabled)').count(),4);assert.equal(await page.locator('[data-br-strategy-select]:checked').count(),0);assert.equal(await page.locator('[data-br="compare"]').isDisabled(),true);
-    await page.locator('[data-br="select-all"]').click();assert.equal(await page.locator('[data-br-strategy-select]:checked').count(),4);
+    assert.equal(await page.locator('[data-br-strategy-select]:not(:disabled)').count(),count);assert.equal(await page.locator('[data-br-strategy-select]:checked').count(),count);assert.equal(await page.locator('[data-br="compare"]').isDisabled(),false);
+    await page.locator('[data-br="select-all"]').click();assert.equal(await page.locator('[data-br-strategy-select]:checked').count(),count);
     await page.locator('[data-br="compare"]').click();await page.locator('[data-br="message"]').filter({hasText:'本次已重新执行4条策略'}).waitFor({timeout:120000});
-    assert.equal(completed[1].unavailable.length,0);assert.equal(completed[1].rows.length,4);assert.ok(completed[1].rows.every(row=>row.evidence.fills>0&&row.evidence.checks.cashLedger));
+    assert.equal(completed[1].unavailable.length,count-4);assert.equal(completed[1].rows.length,4);assert.ok(completed[1].rows.every(row=>row.evidence.fills>0&&row.evidence.checks.cashLedger));
     assert.equal((await get('database')).runs,0);assert.deepEqual(files(),before);
-    await page.locator('[data-br="live-start"]').fill('2023-01-01');assert.equal(await page.locator('[data-br-strategy-select]:not(:disabled)').count(),0);assert.equal(await page.locator('[data-br-strategy-select]:checked').count(),0);
-    await page.setViewportSize({width:390,height:844});await page.locator('[data-br="strategy-pool"]').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(output,'mobile-disabled-strategies.png')});
+    await page.locator('[data-br="live-start"]').fill('2023-01-01');assert.equal(await page.locator('[data-br-strategy-select]:not(:disabled)').count(),count);assert.equal(await page.locator('[data-br-strategy-select]:checked').count(),count);
+    assert.equal(await page.locator('.br-strategy-choice.br-strategy-unavailable').count(),0);
+    await page.setViewportSize({width:390,height:844});await page.locator('[data-br="strategy-pool"]').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(output,'mobile-runtime-strategies.png')});
     assert.deepEqual(errors,[]);assert.ok(!requests.some(url=>url.includes('/database/compare')||url.includes('/database/save')||/\/runs$/.test(url)));
     await page.reload({waitUntil:'networkidle'});assert.equal(await page.locator('[data-br="comparison"]').isHidden(),true);
     assert.deepEqual(await page.evaluate(()=>({local:localStorage.length,session:sessionStorage.length})),{local:0,session:0});

@@ -1,14 +1,11 @@
 import {randomUUID} from 'node:crypto';
-import {join} from 'node:path';
-import {readFileSync} from 'node:fs';
 import {Worker} from 'node:worker_threads';
-import {dailyStrategySpec,DAILY_STRATEGY_SPECS} from './spec.mjs';
-import {poolStrategy,POOL_STRATEGIES} from './pool-strategies.mjs';
-import {readPoolSnapshot} from './pool-data.mjs';
-import {publishedAssembledStrategy} from './assembled-data.mjs';
+import {DAILY_STRATEGY_SPECS} from './spec.mjs';
+import {POOL_STRATEGIES} from './pool-strategies.mjs';
+import {CORE_WINDOW} from './core-data.mjs';
 import {strategySelectionName} from '../assets/strategy-labels.js';
 import {buildLiveComparison} from './live-comparison-metrics.mjs';
-import {comparisonEligibility} from '../assets/live-comparison-selection.js';
+import {comparisonRuntimeError} from './live-comparison-error.mjs';
 
 const fail=(message,status=400)=>Object.assign(Error(message),{status});
 const validDate=value=>typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value))&&new Date(value+'T00:00:00Z').toISOString().slice(0,10)===value;
@@ -16,17 +13,18 @@ const TERMINAL=new Set(['succeeded','failed','cancelled']);
 const TTL=10*60*1000,MAX_DURATION=60*60*1000;
 
 /** 临时计算会话。全部状态在内存；读取结果、取消或过期时释放。 */
-export function createLiveComparisonService({projectRoot,getStrategies=()=>[],getExecutionStatus=()=>({strategies:[]}),getDefinitions=()=>[],workerFactory,now=()=>Date.now(),maxParallel=2}={}){
+export function createLiveComparisonService({projectRoot,getStrategies=()=>[],getDefinitions=()=>[],workerFactory,now=()=>Date.now(),maxParallel=2}={}){
   const sessions=new Map();let active=null,closed=false;
   function spec(){
-    const execution=getExecutionStatus(),byId=new Map();
-    for(const row of [...DAILY_STRATEGY_SPECS,...POOL_STRATEGIES,...getStrategies(),...(execution.strategies||[])]){
-      const old=byId.get(row.id)||{};byId.set(row.id,{...old,...row});
+    const byId=new Map();
+    for(const row of [...DAILY_STRATEGY_SPECS,...POOL_STRATEGIES,...(getStrategies()||[]),...(getDefinitions()||[])]){
+      if(!row?.id||typeof row.name!=='string')continue;
+      byId.set(row.id,{id:row.id,name:row.name});
     }
     return {mode:'fresh_strategy_execution',persisted:false,maxStrategies:100,
-      strategies:[...byId.values()].map(row=>({id:row.id,name:row.name,displayName:strategySelectionName(row.name),canRunBacktest:!!row.canRunBacktest,canSelect:!!row.canRunBacktest&&!!row.defaultConfig,
-        availableRange:row.availableRange||null,defaultConfig:row.defaultConfig||null,reason:row.reason||row.executionReason||row.adaptation?.statusLabel||'执行规则或所需历史输入尚未齐备'})),
-      defaultRange:execution.availableRange||null,note:'全部项目策略均可选择；每次重新执行。缺数据或缺完整规则逐项说明，不读取旧收益。'};
+      // 列表只包含策略身份；不读取输入做预检，也不复制旧失败原因或ready标记。
+      strategies:[...byId.values()].map(row=>({id:row.id,name:row.name,displayName:strategySelectionName(row.name),canSelect:true})),
+      defaultRange:CORE_WINDOW,note:'池内所有策略可直接提交；每条独立执行，缺数据、规则不支持或计算失败逐条报错，成功结果继续对比。'};
   }
   function sweep(){
     for(const [id,session] of sessions){
@@ -37,28 +35,7 @@ export function createLiveComparisonService({projectRoot,getStrategies=()=>[],ge
   const timer=setInterval(sweep,30000);timer.unref?.();
   function getSession(id){sweep();const session=sessions.get(id);if(!session)throw fail('本次临时对比已释放或不存在，请重新运行',404);return session;}
   function snapshot(session){return {id:session.id,status:session.status,persisted:false,createdAt:session.createdAt,error:session.error||null,
-    progress:{processed:session.completed,total:session.items.length,strategies:session.items.map(({strategy,status,progress,error})=>({id:strategy.id,name:strategy.name,status,progress,error}))}};}
-  function plan(strategy,input,definitions){
-    if(!strategy.defaultConfig||!strategy.canRunBacktest)throw Object.assign(fail(strategy.reason||'缺少本策略可执行定义或历史输入',409),{code:'STRATEGY_NOT_READY'});
-    const range=strategy.availableRange;
-    if(!range||input.start<range.start||input.end>range.end)throw Object.assign(fail(`请求${input.start}至${input.end}，本策略数据覆盖${range?.start||'未知'}至${range?.end||'未知'}；未改用其他区间`,409),{code:'DATA_RANGE_MISSING'});
-    const config=structuredClone(strategy.defaultConfig);config.period={start:input.start,end:input.end,endPolicy:'explicit'};config.account.initialCash=input.initialCash;
-    if(input.fractionalSharePolicy)config.corporateActions.fractionalSharePolicy=input.fractionalSharePolicy;
-    const definition=definitions.find(row=>row.id===strategy.id);
-    if(definition?.kind==='assembled_strategy'){
-      publishedAssembledStrategy(definition);
-      const manifest=JSON.parse(readFileSync(join(projectRoot,'outputs/core-backtest/latest-snapshot.json'),'utf8'));
-      return {kind:'assembled',config,definition,snapshotId:manifest.snapshotId,snapshotFile:join(projectRoot,'outputs/core-backtest/snapshots',manifest.snapshotId,'data.json')};
-    }
-    if(poolStrategy(strategy.id)){
-      const data=readPoolSnapshot(projectRoot,strategy.id);return {kind:'pool',config,snapshotId:data.manifest.snapshotId,snapshotFile:data.file};
-    }
-    if(dailyStrategySpec(strategy.id)){
-      const manifest=JSON.parse(readFileSync(join(projectRoot,'outputs/core-backtest/latest-snapshot.json'),'utf8'));
-      return {kind:'core',config,snapshotId:manifest.snapshotId,snapshotFile:join(projectRoot,'outputs/core-backtest/snapshots',manifest.snapshotId,'data.json')};
-    }
-    throw Object.assign(fail('本策略尚缺完整执行定义；不能用其他策略结果替代',409),{code:'STRATEGY_RULES_REQUIRED'});
-  }
+    progress:{processed:session.completed,total:session.items.length,strategies:session.items.map(({strategy,status,progress,error,code,exception})=>({id:strategy.id,name:strategy.name,status,progress,error,code,exception}))}};}
   function create(input){
     sweep();if(closed)throw fail('实时对比服务已关闭',503);if(active)throw fail('已有实时对比正在计算，请等待完成或取消',409);
     if(!input||typeof input!=='object'||Array.isArray(input)||Object.keys(input).some(key=>!['strategyIds','start','end','initialCash','groupBy','fractionalSharePolicy'].includes(key)))throw fail('实时对比只接受策略、日期、资金、分组和零碎股处理参数');
@@ -67,16 +44,20 @@ export function createLiveComparisonService({projectRoot,getStrategies=()=>[],ge
     if(typeof input.initialCash!=='number'||!Number.isFinite(input.initialCash)||input.initialCash<10000||input.initialCash>100000000)throw fail('初始资金必须为1万至1亿元');
     if(!['full','year','month','decade'].includes(input.groupBy??'full'))throw fail('实时对比分组无效');
     if(input.fractionalSharePolicy!==undefined&&!['block','floor_with_audit'].includes(input.fractionalSharePolicy))throw fail('零碎股处理参数无效');
-    const catalog=spec().strategies,definitions=structuredClone(getDefinitions()),strategies=input.strategyIds.map(id=>{const row=catalog.find(row=>row.id===id);if(!row)throw fail('策略池中没有策略：'+id,404);const eligibility=comparisonEligibility(row,input);if(!eligibility.enabled)throw fail(row.name+'：'+eligibility.reason,409);return row;});
+    const catalog=spec().strategies,definitions=structuredClone(getDefinitions()),strategies=input.strategyIds.map(id=>{const row=catalog.find(row=>row.id===id);if(!row)throw fail('策略池中没有策略：'+id,404);return row;});
     const id=randomUUID(),createdAt=new Date(now()).toISOString();
     const session={id,createdAt,started:now(),status:'running',items:strategies.map(strategy=>({strategy,status:'queued',progress:null})),workers:new Set(),reports:[],completed:0,input:{...input,groupBy:input.groupBy??'full'},definitions};
     sessions.set(id,session);active=id;
     const complete=()=>{
       if(session.status!=='running'||session.completed!==session.items.length)return;
-      const unavailable=session.items.filter(row=>row.status==='failed').map(row=>({strategyId:row.strategy.id,displayName:row.strategy.displayName,status:row.code||'execution_failed',reason:row.error}));
+      const unavailable=session.items.filter(row=>row.status==='failed').map(row=>({strategyId:row.strategy.id,displayName:row.strategy.displayName,status:row.code||'LIVE_EXECUTION_FAILED',reason:row.error,exception:row.exception}));
       // 严格按用户选择顺序输出，避免工作进程完成顺序改变基准交易日历。
       const reports=session.items.flatMap(row=>row.report?[row.report]:[]);
-      try{session.result=buildLiveComparison(reports,{...session.input,unavailable,comparisonId:id,createdAt});session.status='succeeded';}
+      try{
+        session.result=buildLiveComparison(reports,{...session.input,unavailable,comparisonId:id,createdAt});
+        for(const failed of session.result.unavailable){const item=session.items.find(item=>item.strategy.id===failed.strategyId);if(item?.status==='succeeded')Object.assign(item,{status:'failed',error:failed.reason,code:failed.status,exception:failed.exception});}
+        session.result.executionSummary={requested:session.items.length,succeeded:session.items.filter(item=>item.status==='succeeded').length,failed:session.items.filter(item=>item.status==='failed').length};session.status='succeeded';
+      }
       catch(error){session.status='failed';session.error=error.message;}
       for(const item of session.items){delete item.report;delete item.strategy.defaultConfig;}
       session.reports=[];session.definitions=[];session.finished=now();if(active===id)active=null;
@@ -85,8 +66,8 @@ export function createLiveComparisonService({projectRoot,getStrategies=()=>[],ge
       if(session.status!=='running')return;
       while(session.workers.size<maxParallel){
         const item=session.items.find(row=>row.status==='queued');if(!item)break;
-        let execution;
-        try{execution=plan(item.strategy,session.input,session.definitions);}catch(error){item.status='failed';item.error=error.message;item.code=error.code;session.completed++;continue;}
+        const execution={projectRoot,strategyId:item.strategy.id,strategyName:item.strategy.name,
+          definition:session.definitions.find(row=>row.id===item.strategy.id)||null,input:{start:session.input.start,end:session.input.end,initialCash:session.input.initialCash,fractionalSharePolicy:session.input.fractionalSharePolicy}};
         item.status='running';const runId=randomUUID();let worker,settled=false;
         const finish=(status,extra={})=>{
           if(settled||session.status!=='running')return;settled=true;Object.assign(item,extra,{status});session.completed++;session.workers.delete(worker);worker.terminate();pump();
@@ -94,9 +75,10 @@ export function createLiveComparisonService({projectRoot,getStrategies=()=>[],ge
         try{
           worker=workerFactory?workerFactory({plan:execution,runId}):new Worker(new URL('./live-comparison-worker.mjs',import.meta.url),{execArgv:[],workerData:{plan:execution,runId}});
           session.workers.add(worker);
-          worker.on('message',event=>{if(settled||session.status!=='running')return;if(event.type==='progress')item.progress=event.progress;else if(event.type==='result')finish('succeeded',{report:event.report});else if(event.type==='failure')finish('failed',{error:event.message,code:event.code});});
-          worker.on('error',error=>finish('failed',{error:error.message}));worker.on('exit',code=>{if(!settled)finish('failed',{error:'策略执行进程退出：'+code});});
-        }catch(error){if(worker)session.workers.delete(worker);item.status='failed';item.error=error.message;session.completed++;}
+          const failItem=error=>{const exception=comparisonRuntimeError(error);finish('failed',{error:exception.message,code:exception.code,exception});};
+          worker.on('message',event=>{if(settled||session.status!=='running')return;if(event.type==='progress')item.progress=event.progress;else if(event.type==='result'){if(event.report?.strategy?.id!==item.strategy.id)failItem(Object.assign(Error('执行结果的策略ID与所选策略不一致'),{code:'STRATEGY_ID_MISMATCH'}));else finish('succeeded',{report:event.report});}else if(event.type==='failure')failItem(event.exception||{message:event.message,code:event.code});});
+          worker.on('error',failItem);worker.on('exit',code=>{if(!settled)failItem(Object.assign(Error('策略执行进程退出：'+code),{code:'WORKER_EXIT'}));});
+        }catch(error){if(worker)session.workers.delete(worker);const exception=comparisonRuntimeError(error);Object.assign(item,{status:'failed',error:exception.message,code:exception.code,exception});session.completed++;}
       }
       complete();
     };
@@ -125,7 +107,7 @@ export function createLiveComparisonApi({service,sendJson,readJsonBody}){
       if(match&&req.method==='GET'&&match[2]==='result'){sendJson(res,service.takeResult(match[1]));return true;}
       if(match&&req.method==='POST'&&match[2]==='cancel'){sendJson(res,await service.cancel(match[1]));return true;}
       throw fail('实时对比接口不存在',404);
-    }catch(error){sendJson(res,{error:error.message},error.status||(error instanceof SyntaxError?400:500));}
+    }catch(error){const exception=comparisonRuntimeError(error,'LIVE_COMPARISON_REQUEST_FAILED');sendJson(res,{error:exception.message,code:exception.code,name:exception.name,stack:exception.stack},error.status||(error instanceof SyntaxError?400:500));}
     return true;
   };
 }
