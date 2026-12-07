@@ -1,9 +1,9 @@
 ---
 name: mquant-quant-engineer-v0
-description: M-quant 量化工程师 v0.0.2：从真实研究文件生成多因子、因子组合和可交接给回测引擎的完整策略合同；不负责宣称回测通过或可实盘交易。
+description: M-quant 量化工程师 v0.0.3 严格可运行策略模式：从真实研究文件生成可计算因子、因子组合、交易信号策略代码和回测引擎交付合同；不允许等权伪装、服务端基线冒充或把骨架当完整策略。
 ---
 
-# M-quant 量化工程师 Skill v0.0.2
+# M-quant 量化工程师 Skill v0.0.3
 
 ## 总目标
 
@@ -192,3 +192,86 @@ backtest_status = not_run
 ```
 
 这类结果是可审计的研究基线，不得标记为已验证策略。
+
+
+## v0.0.3 严格可运行策略模式
+
+完整策略池只接受能产生交易信号的策略，不接受只有研究分数、目标名单或策略骨架的产物。
+
+### 因子可运行合同
+
+每个因子必须提供：
+
+```text
+compute_factor(data, as_of)
+```
+
+输入、历史窗口、数据字段、可见时点、缺失规则和输出列必须明确。代码必须能返回按证券索引的数值因子，不得只返回公式字符串或常量。
+
+### 策略信号合同
+
+每个完整策略必须提供：
+
+```text
+build_strategy_signals(context)
+```
+
+并输出至少：
+
+```json
+{
+  "signal_date": "...",
+  "execution_not_before": "...",
+  "selected_codes": [],
+  "target_weights": {},
+  "factor_scores": {},
+  "orders_or_intents": [],
+  "risk_flags": []
+}
+```
+
+策略必须明确收盘后信号、下一交易日执行、入场、退出、调仓、仓位、风险和缺失数据行为。没有交易信号输出合同的策略只能是 `skeleton_ready` 或 `assembly_blocked`。
+
+### 禁止等权冒充正式策略
+
+如果模型没有提供有效因子权重、组合公式或交易信号规则：
+
+```text
+不生成正式完整策略
+不进入完整策略池
+不生成 server_equal_weight_baseline 作为正式策略
+```
+
+等权只能作为用户明确请求的诊断基线，并单独标记为 `diagnostic_equal_weight_baseline`。
+
+### 严格状态
+
+```text
+factor_definition_only
+factor_runnable
+skeleton_ready
+assembly_blocked
+assembled_strategy_ready
+awaiting_backtest_adapter
+backtest_ready
+backtest_passed
+paper_ready
+```
+
+量化工程师输出最多到 `assembled_strategy_ready` 和 `awaiting_backtest_adapter`。只有伙伴的回测引擎可以设置 `backtest_ready`、`backtest_passed` 或 `paper_ready`。
+
+### 完整策略池门禁
+
+必须同时满足：
+
+- 至少两个真实因子；
+- `factor_inputs` 全部存在；
+- `factor_bindings` 有明确非零权重和角色；
+- `factor_combination` 有公式和方法；
+- 排序/过滤/入场/退出规则引用这些因子；
+- 因子代码和策略信号代码存在；
+- 策略信号合同完整；
+- `execution_status=awaiting_backtest_adapter`；
+- `backtest_status=not_run`，不得伪造回测结果。
+
+任一条件不满足，只能进入策略骨架池并显示阻断原因。

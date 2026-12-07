@@ -8381,7 +8381,9 @@ function normalizeQuantEngineerResult(raw, payload) {
       cost_model: strategyInput.cost_model || { commission: '待配置', stamp_duty: '待配置', slippage: '待配置' },
       risk: quantEngineerValueText(strategyInput.risk || strategyInput.risk_constraints || strategyInput.constraints, '暂不约束'),
       implementation: { language: strategyImplementation.language || 'python', function_name: strategyImplementation.function_name || 'build_strategy_signals', code: strategyCode },
-      executable_status: strategyCode && (strategyInput.entry_rule || strategyInput.entry) && (strategyInput.exit_rule || strategyInput.exit) && factorLinkStatus === 'linked' ? 'ready' : 'blocked',
+      signal_contract: strategyInput.signal_contract || strategyInput.execution_signal_contract || null,
+      execution_status: strategyInput.execution_status || 'awaiting_backtest_adapter',
+      executable_status: strategyCode && (strategyInput.entry_rule || strategyInput.entry) && (strategyInput.exit_rule || strategyInput.exit) && factorLinkStatus === 'linked' && strategyInput.signal_contract ? 'ready' : 'blocked',
       validation_requirements: [...factorLinkValidation, ...quantEngineerArray(strategyInput.validation_requirements || strategyInput.validation)],
     };
   });
@@ -8573,57 +8575,20 @@ def build_strategy_signals(factor_frame, *, top_n=30, max_single_weight=0.10):
 `;
 }
 
-function buildDeterministicStrategyProducts(normalized) {
-  const factors = Array.isArray(normalized.factors) ? normalized.factors : [];
-  const strategies = Array.isArray(normalized.strategies) ? normalized.strategies : [];
-  if (factors.length < 2 || !strategies.length) return [];
-  const factorIds = new Set(factors.map(factor => String(factor.id)));
-  return strategies.map((strategy, index) => {
-    const requested = Array.isArray(strategy.factor_inputs) ? strategy.factor_inputs.map(String).filter(id => factorIds.has(id)) : [];
-    const ids = [...new Set(requested.length >= 2 ? requested : factors.map(factor => String(factor.id)))];
-    if (ids.length < 2) return null;
-    const rawBindings = Array.isArray(strategy.factor_bindings) ? strategy.factor_bindings : [];
-    const validBindings = rawBindings.filter(binding => ids.includes(String(binding?.factor_id)) && typeof binding?.weight === 'number' && Number.isFinite(binding.weight) && binding.weight !== 0);
-    const bindings = validBindings.length >= 2
-      ? validBindings.map(binding => ({ factor_id: String(binding.factor_id), weight: Number(binding.weight), role: binding.role || 'combination_input' }))
-      : ids.map(id => ({ factor_id: id, weight: Number((1 / ids.length).toFixed(8)), role: 'equal_weight_baseline' }));
-    const universe = strategy.universe || normalized.meta?.universe || quantEngineerUniverse;
-    const ranking = strategy.ranking && !/^待/.test(String(strategy.ranking)) ? strategy.ranking : `weighted_rank_sum(${bindings.map(binding => `${binding.factor_id}*${binding.weight}`).join(' + ')})`;
-    const skeletonId = strategy.id || `strategy_${String(index + 1).padStart(2, '0')}`;
-    const version = strategy.version || strategy.contract_version || 'quant-engineer.blueprint.v3';
-    const code = strategy.implementation?.code || generatedStrategyCode(strategy, factors, bindings);
-    return {
-      id: `auto_assembled_${skeletonId}`,
-      kind: 'assembled_strategy',
-      name: `${strategy.name || '工程师策略'} · 完整组合`,
-      version,
-      universe,
-      ranking,
-      rebalance: strategy.rebalance || '按研究资料定义；待回测确认',
-      entry_rule: strategy.entry_rule || '按组合评分排序后，在下一交易日开盘执行',
-      exit_rule: strategy.exit_rule || '调仓时退出未入选持仓；交易限制时保留并复核',
-      risk: strategy.risk || strategy.risk_constraints || '按研究资料定义；待回测确认',
-      implementation: { language: 'python', function_name: strategy.implementation?.function_name || 'build_strategy_signals', code },
-      assembly: { status: 'completed', skeleton: { id: skeletonId, version }, combination_method: validBindings.length >= 2 ? 'model_weighted_combination' : 'equal_weight_baseline', factor_bindings: bindings },
-      validation_requirements: ['策略代码必须使用完整因子输入，并通过数据时点、缺失值、交易状态和回测门禁。'],
-      assembly_mode: validBindings.length >= 2 ? 'server_repaired_model_combination' : 'server_equal_weight_baseline',
-    };
-  }).filter(Boolean);
-}
-
 async function completeStrategyProducts(normalized, endpoint, constrainedPayload) {
   const products = Array.isArray(normalized.strategy_products) ? normalized.strategy_products : [];
   const required = ['id', 'kind', 'name', 'version', 'universe', 'ranking', 'rebalance', 'entry_rule', 'exit_rule'];
   const productNeedsRepair = product => !product || product.kind !== 'assembled_strategy' || product.assembly?.status !== 'completed'
     || required.some(key => !String(product[key] || '').trim())
     || !String(product.implementation?.code || '').trim()
+    || !product.signal_contract
     || !Array.isArray(product.assembly?.factor_bindings)
     || product.assembly.factor_bindings.length < 2
     || product.assembly.factor_bindings.some(binding => typeof binding?.weight !== 'number' || !Number.isFinite(binding.weight) || binding.weight === 0);
   const needsComposition = normalized.factors?.length >= 2 && normalized.strategies?.length
     && (!products.length || products.some(productNeedsRepair) || normalized.strategies.some(strategy => strategy.factor_link_status !== 'linked'));
   if (!needsComposition) return normalized;
-  const compositionSystem = `你是 M-quant 的最终策略装配与修复器。请使用给定的 factors、strategies 和已有 strategy_products，生成真正可保存的完整策略成品。不得只返回骨架，不能返回空产品（除非材料确实无法形成策略，并在 validation 明确说明）。每个成品必须包含：id、kind=assembled_strategy、name、version、universe、ranking、rebalance、entry_rule、exit_rule、risk、完整 implementation.code；assembly 必须包含 status=completed、skeleton={id,version}、combination_method、factor_bindings。factor_bindings 至少使用两个不同的 factors，每个 factor_id 必须来自 factors，每个 weight 必须是明确非零数字，并且说明 role。策略的 ranking、过滤、入场、退出和风险规则必须实际引用这些因子。不要只输出三个因子，不要合并掉材料中的独立机制，不要编造回测结果。只输出 JSON：{strategy_products:[],validation:[]}。`;
+  const compositionSystem = `你是 M-quant 的最终策略装配与修复器。请使用给定的 factors、strategies 和已有 strategy_products，生成真正可保存的完整策略成品。不得只返回骨架，不能返回空产品（除非材料确实无法形成策略，并在 validation 明确说明）。每个成品必须包含：id、kind=assembled_strategy、name、version、universe、ranking、rebalance、entry_rule、exit_rule、risk、完整 implementation.code 和 signal_contract（包含输入因子、signal_date、execution_not_before、selected_codes、target_weights、orders_or_intents、risk_flags）；assembly 必须包含 status=completed、skeleton={id,version}、combination_method、factor_bindings。factor_bindings 至少使用两个不同的 factors，每个 factor_id 必须来自 factors，每个 weight 必须是明确非零数字，并且说明 role。策略的 ranking、过滤、入场、退出和风险规则必须实际引用这些因子。不要只输出三个因子，不要合并掉材料中的独立机制，不要编造回测结果。只输出 JSON：{strategy_products:[],validation:[]}。`;
   const compositionUser = JSON.stringify({ factors: normalized.factors, strategies: normalized.strategies, strategy_products: products, meta: normalized.meta, constraints: constrainedPayload.constraints });
   try {
     const raw = await callQuantEngineerEndpoint(endpoint, constrainedPayload, compositionSystem, compositionUser);
@@ -8644,13 +8609,10 @@ async function completeStrategyProducts(normalized, endpoint, constrainedPayload
   } catch (error) {
     normalized.validation = [...(normalized.validation || []), `策略装配阶段未完成：${error.message}`];
   }
-  const stillInvalid = !Array.isArray(normalized.strategy_products) || !normalized.strategy_products.length || normalized.strategy_products.some(product => !product?.assembly?.status || !product.implementation?.code || !product.universe || !product.ranking);
+  const stillInvalid = !Array.isArray(normalized.strategy_products) || !normalized.strategy_products.length || normalized.strategy_products.some(product => !product?.assembly?.status || !product.implementation?.code || !product.universe || !product.ranking || !product.signal_contract);
   if (stillInvalid) {
-    const fallbackProducts = buildDeterministicStrategyProducts(normalized);
-    if (fallbackProducts.length) {
-      normalized.strategy_products = fallbackProducts;
-      normalized.validation = [...(normalized.validation || []), '模型组合结果缺少必要字段；已由服务端使用本次因子与策略骨架生成明确标记的加权组合基线。该基线仍需真实数据回测验证。'];
-    }
+    normalized.strategy_products = [];
+    normalized.validation = [...(normalized.validation || []), '严格策略模式：模型未提供完整因子组合、交易信号合同或策略代码，未生成完整策略。因子和策略骨架已保留在各自素材池。'];
   }
   return normalized;
 }

@@ -5,6 +5,7 @@ export function makeProductResult(name = '接口测试组合成品') {
     id: 'test_product', kind: 'assembled_strategy', name, version: '1',
     universe: '测试池', ranking: '0.6 * f1 + 0.4 * f2', rebalance: '周频',
     entry_rule: '测试入场', exit_rule: '测试退出', risk: '仅测试',
+    signal_contract: { inputs: ['f1','f2'], outputs: ['signal_date','execution_not_before','selected_codes','target_weights','orders_or_intents','risk_flags'], timing: { signalTime: 'after_close', fillTime: 'next_open' } },
     assembly: { status: 'completed', skeleton: { id: skeleton.id, version: skeleton.version }, combination_method: 'weighted_sum', factor_bindings: [{ factor_id: 'f1', weight: 0.6 }, { factor_id: 'f2', weight: 0.4 }] },
     implementation: { language: 'python', function_name: 'build_strategy_signals', code: 'def build_strategy_signals(data):\n    return 0.6 * data["f1"] + 0.4 * data["f2"]' },
   };

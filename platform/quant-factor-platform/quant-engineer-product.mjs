@@ -35,6 +35,7 @@ export function buildCompletedStrategyProducts(result = {}, history = {}) {
       };
       for (const key of ['name', 'version', 'universe', 'ranking', 'rebalance', 'entry_rule', 'exit_rule']) if (!text(completed[key])) fail(`组合成品缺少 ${key}，且来源骨架也未提供`);
       if (!text(completed.implementation?.code)) fail('组合成品缺少组合后的策略实现代码');
+      if (!completed.signal_contract || typeof completed.signal_contract !== 'object') fail('组合成品缺少交易信号合同，不能证明可产生交易信号');
       if (!text(assembly.combination_method)) fail('组合成品缺少因子合成方法');
       const bindings = assembly.factor_bindings;
       if (!Array.isArray(bindings) || bindings.length < 2) fail('组合成品至少需要两个已绑定的不同因子');
@@ -50,47 +51,6 @@ export function buildCompletedStrategyProducts(result = {}, history = {}) {
       accepted.push({ productKey: completed.id, name: completed.name, version: completed.version, definition: { ...completed, skeletonDefinition: skeleton, factors: boundFactors, execution_status: completed.execution_status || 'awaiting_backtest_adapter', backtest_status: completed.backtest_status || 'not_run', paper_status: completed.paper_status || 'blocked' } });
     } catch (error) { issues.push({ productKey: product?.id || null, message: error.message }); }
   }
-  if (!accepted.length) {
-    const fallback = buildFallbackAssemblyProducts(result, skeletons, factors);
-    accepted.push(...fallback);
-    if (fallback.length) issues.push({ productKey: null, message: '模型组合字段不完整；已生成服务器加权组合基线，需继续完成真实数据回测验证。' });
-  }
+  if (!accepted.length && Array.isArray(rawProducts) && rawProducts.length) issues.push({ productKey: null, message: '严格策略模式：组合候选缺少交易信号合同、真实权重或完整策略代码，未生成等权兜底策略。' });
   return { accepted, issues };
-}
-
-function buildFallbackAssemblyProducts(result, skeletons, factors) {
-  if (factors.length < 2 || !skeletons.length) return [];
-  const factorIds = factors.map(factor => String(factor.id));
-  return skeletons.map((skeleton, index) => {
-    const rawBindings = Array.isArray(skeleton.factor_bindings) ? skeleton.factor_bindings : [];
-    const valid = rawBindings.filter(binding => factorIds.includes(String(binding?.factor_id)) && typeof binding?.weight === 'number' && Number.isFinite(binding.weight) && binding.weight !== 0);
-    const bindings = valid.length >= 2 ? valid.map(binding => ({ factor_id: String(binding.factor_id), weight: Number(binding.weight), role: binding.role || 'combination_input' })) : factorIds.map(id => ({ factor_id: id, weight: Number((1 / factorIds.length).toFixed(8)), role: 'equal_weight_baseline' }));
-    const version = String(skeleton.version || skeleton.contract_version || 'quant-engineer.blueprint.v3');
-    const universe = skeleton.universe || result.meta?.universe;
-    if (!universe || bindings.length < 2) return null;
-    const ranking = skeleton.ranking || `weighted_rank_sum(${bindings.map(binding => `${binding.factor_id}*${binding.weight}`).join(' + ')})`;
-    const code = skeleton.implementation?.code || `"""M-quant generated factor-combination strategy baseline."""\n\nFACTOR_IDS = ${JSON.stringify(bindings.map(binding => binding.factor_id))}\nFACTOR_WEIGHTS = ${JSON.stringify(Object.fromEntries(bindings.map(binding => [binding.factor_id, binding.weight])))}\n\ndef build_strategy_signals(factor_frame, top_n=30):\n    missing = [name for name in FACTOR_IDS if name not in factor_frame.columns]\n    if missing:\n        raise ValueError(f"missing factor columns: {missing}")\n    values = factor_frame[FACTOR_IDS]\n    if values.isna().any().any():\n        raise ValueError("factor inputs contain missing values")\n    score = sum(values[name].rank(pct=True) * FACTOR_WEIGHTS[name] for name in FACTOR_IDS)\n    ranked = score.sort_values(ascending=False)\n    selected = ranked.head(int(top_n))\n    return {"score": score, "ranked": ranked, "selected": list(selected.index), "factor_ids": FACTOR_IDS, "weights": FACTOR_WEIGHTS}\n`;
-    return {
-      productKey: `auto_${skeleton.id || `strategy_${index + 1}`}`,
-      name: `${skeleton.name || '工程师策略'} · 自动因子组合基线`,
-      version,
-      definition: {
-        ...skeleton,
-        id: `auto_assembled_${skeleton.id || `strategy_${index + 1}`}`,
-        kind: 'assembled_strategy',
-        name: `${skeleton.name || '工程师策略'} · 自动因子组合基线`,
-        version,
-        universe,
-        ranking,
-        rebalance: skeleton.rebalance || '按研究资料定义；待回测确认',
-        entry_rule: skeleton.entry_rule || '组合评分排序后下一交易日开盘执行',
-        exit_rule: skeleton.exit_rule || '调仓时退出未入选持仓；交易限制时保留并复核',
-        risk: skeleton.risk || skeleton.risk_constraints || '按研究资料定义；待回测确认',
-        implementation: { language: 'python', function_name: 'build_strategy_signals', code },
-        assembly: { status: 'completed', skeleton: { id: skeleton.id, version }, combination_method: valid.length >= 2 ? 'model_weighted_combination' : 'equal_weight_baseline', factor_bindings: bindings },
-        factors: factors.map(factor => ({ ...factor, weight: bindings.find(binding => binding.factor_id === factor.id)?.weight })).filter(factor => bindings.some(binding => binding.factor_id === factor.id)),
-        assembly_mode: valid.length >= 2 ? 'server_repaired_model_combination' : 'server_equal_weight_baseline',
-      },
-    };
-  }).filter(Boolean);
 }
