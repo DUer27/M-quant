@@ -62,7 +62,7 @@ export async function buildPaperInput({projectRoot,storageRoot=join(projectRoot,
   execFileSync(python,[helper,'--input',input,'--source-script',original,'--output',factorsFile,'--evidence-dir',join(working,'formula')],{windowsHide:true,timeout:240000,maxBuffer:2*1024*1024,encoding:'utf8',env:{...process.env,PYTHONIOENCODING:'utf-8',PYTHONDONTWRITEBYTECODE:'1'}});
   const rebuilt=read(factorsFile);if(rebuilt.formula.formulaSha256!==binding.factorRebuild.formulaSha256||rebuilt.formula.sourceScriptSha256!==binding.factorRebuild.scriptSha256)fail('原公式离线重算身份不一致');
   snapshot.factors=rebuilt.factors;snapshot.formula=rebuilt.formula;binding.factorRebuild.recomputed=true;
-  binding.factorRebuild.helperSha256=sha(readFileSync(helper));
+  binding.factorRebuild.helperSha256=sha(readFileSync(helper,'utf8').replace(/\r\n/g,'\n'));
   validatePaperInputContract(snapshot);onProgress({phase:'validating',processed:20,total:20});
   const audit=validateCoreData(snapshot,prepareCoreConfig().config).audit;
   if(sha(readFileSync(publicationFile))!==binding.publicationSha256||readCoreSnapshot(projectRoot).manifest.snapshotId!==metadata.snapshotId)fail('准备期间模拟盘或审计版本已改变，保留此前快照，请重新准备');
