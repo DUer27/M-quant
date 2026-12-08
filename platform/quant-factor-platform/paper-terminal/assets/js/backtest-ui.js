@@ -1,3 +1,4 @@
+import {mountBacktestStocks} from './backtest-stocks.js?v=20261208';
 const $=id=>document.getElementById(id);
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=value=>Number.isFinite(value)?value.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
@@ -10,6 +11,7 @@ async function api(path,body){
   const data=await response.json();if(!response.ok||data.error)throw Error(data.error||'读取失败（'+response.status+'）');return data;
 }
 function notice(message,error=false){$('notice').textContent=message;$('notice').className=error?'bad':'';}
+const stockCard=mountBacktestStocks({node:$,request:api});
 function locks(){
   const ref=catalog?.references.find(row=>row.runId===$('reference').value);
   $('create').disabled=busy||!ref?.available||(ref.dataSource==='paper-daily'?!ref.snapshotAvailable:!catalog?.core.available||ref.snapshotId!==catalog.core.snapshotId)||!!catalog.activeAccountId;
@@ -20,7 +22,7 @@ function locks(){
 const table=(headers,rows)=>rows.length?`<table><thead><tr>${headers.map(value=>`<th>${esc(value)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(value=>`<td>${esc(value)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'<p class="empty">截至当前模拟日暂无记录。</p>';
 function records(){
   const frame=current?.frame;if(!frame){$('records').innerHTML='<p class="empty">记录随交易日推进显示。</p>';return;}
-  if(tab==='fills')$('records').innerHTML=table(['成交日 / 股票','方向','股数','成交价','费用 / 元'],[...frame.fills].reverse().map(row=>[row.date+' / '+row.code+' '+row.name,row.side==='buy'?'买入':'卖出',row.quantity,num(row.price),num(row.accountingFees)]));
+  if(tab==='fills')$('records').innerHTML=frame.fills.length?'<table><thead><tr>'+['成交日 / 股票','方向','股数','成交价','费用 / 元'].map(text=>'<th>'+text+'</th>').join('')+'</tr></thead><tbody>'+[...frame.fills].reverse().map(row=>`<tr><td><button type="button" class="tp-link" data-backtest-fill="${esc(row.id)}">${esc(row.date+' / '+row.code+' '+row.name)}</button></td><td>${row.side==='buy'?'买入':'卖出'}</td><td>${row.quantity}</td><td>${num(row.price)}</td><td>${num(row.accountingFees)}</td></tr>`).join('')+'</tbody></table>':'<p class="empty">截至当前模拟日暂无成交。</p>';
   else if(tab==='orders')$('records').innerHTML=table(['信号日 / 股票','方向','委托 / 已成','状态','说明'],[...frame.orders].reverse().map(row=>[row.signalDate+' / '+row.code,row.side==='buy'?'买入':'卖出',row.quantity+' / '+row.filledQuantity,({submitted:'已提交',partial:'部分成交',filled:'已成交',cancelled:'已撤销',expired:'已到期'})[row.status]||row.status,row.reason||'等待下一交易日']));
   else $('records').innerHTML=[...frame.events].reverse().map(row=>`<div class="log"><span class="muted">${esc(row.date)}</span> ${esc(row.message)}</div>`).join('');
 }
@@ -55,7 +57,7 @@ function render(value){
     $('fee-summary').textContent=`累计佣金 ¥${num(cmp.fees.commission)} · 印花税 ¥${num(cmp.fees.stampDuty)} · 过户费 ¥${num(cmp.fees.transferFee)}。滑点影响 ¥${num(cmp.fees.slippageImpact)}，已计入成交价。`;
     $('binding').textContent+='\n配置 '+value.configHash+'\n规则 '+value.binding.rulesHash+'\n引擎 '+value.binding.engineVersion;
   }
-  records();curve(value.daily);locks();
+  records();curve(value.daily);stockCard.update(value);locks();
   if(value.error)notice(value.error,true);
   schedule();
 }
@@ -91,5 +93,6 @@ $('advance').addEventListener('click',()=>action(async()=>{
 $('refresh').addEventListener('click',()=>action(async()=>{const data=await loadCatalog();if(current)render(await api('state?id='+current.id));else if(data.accounts.length){const id=query.get('account')||data.accounts[0].id;$('accounts').value=id;render(await api('state?id='+id));}notice(current?.error||'数据与账户状态已刷新。',!!current?.error);}));
 $('export').addEventListener('click',()=>action(async()=>{const data=await api('export?id='+current.id),url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='paper-daily-'+data.id+'-'+data.currentDate+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notice('已导出截至 '+data.currentDate+' 的记录。');}));
 document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener('click',()=>{tab=button.dataset.tab;document.querySelectorAll('[data-tab]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));records();}));
+$('records').addEventListener('click',event=>{const button=event.target.closest('[data-backtest-fill]');if(button)stockCard.focusFill(button.dataset.backtestFill);});
 window.addEventListener('resize',()=>curve(current?.daily));
 await action(async()=>{const data=await loadCatalog();const id=query.get('account')||data.accounts[0]?.id;if(id){$('accounts').value=id;render(await api('state?id='+encodeURIComponent(id)));}const selected=data.references.find(row=>row.runId===$('reference').value);notice(selected?.reason||(data.core.available?'数据检测完成。选择成功回测后，可创建独立日K模拟账户。':data.core.message),!!selected?.reason||!data.core.available);});

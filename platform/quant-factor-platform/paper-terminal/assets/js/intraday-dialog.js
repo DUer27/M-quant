@@ -139,6 +139,7 @@ function selectIntradayPoint(index) {
   const s=intradaySymbol();drawIntradayDialog(intradayDaySeries(s,intradayView.day),s);renderIntradayPoint();
 }
 function onChartIntradayClick(e) {
+  if(typeof selectTradePointAt==='function'&&selectTradePointAt(e))return;
   const d=state.data,g=state.geom,moved=state.dragMoved;state.dragMoved=false;if(!d||!g||moved||state.dragging||e.button>0)return;
   if(d.mode==='candle'&&!['日','1分'].includes(state.tf))return;
   const r=canvas.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>M-quant · 回测联动日K模拟</title><link rel="stylesheet" href="/paper/assets/css/backtest.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>M-quant · 回测联动日K模拟</title><link rel="stylesheet" href="/paper/assets/css/backtest.css"><link rel="stylesheet" href="/paper/assets/css/trade-points.css?v=20261208"></head>
 <body><main class="workspace">
   <header class="page-head"><div><p class="eyebrow">M-QUANT / PAPER</p><h1>回测联动 · 日K模拟</h1><p>固定策略与数据，逐个交易日观察信号、成交与账户变化。</p></div><nav aria-label="工作台"><a href="/#data-backtest">数据回测</a><a href="/paper/">行情与历史模拟</a><button id="refresh" type="button">刷新</button></nav></header>
   <p id="notice" role="status" aria-live="polite">正在检测数据与账户…</p>
@@ -20,6 +20,13 @@
       <p class="muted" id="receivable">应收红利 —</p><div class="scroll" id="holdings"><p class="empty">选择或创建账户后查看持仓。</p></div>
     </section>
     <section class="card" aria-labelledby="strategy-title"><div class="card-head"><h2 id="strategy-title">策略、委托与成交</h2><span class="tag" id="strategy-name">—</span></div>
+    <div class="tp-shell" id="stock-card" role="region" aria-labelledby="stock-heading" hidden>
+      <div class="card-head"><strong id="stock-heading">个股日K与买卖点</strong><button id="stock-retry" type="button">刷新个股</button></div>
+      <div class="tp-toolbar"><select id="stock-filter" aria-label="股票范围"><option value="related">持仓 / 已交易 / 信号股</option><option value="all">当前模拟日全部股票</option></select><select id="stock-code" aria-label="查看股票"></select></div>
+      <p id="stock-title"></p><div id="stock-summary" class="tp-stats"></div><p id="stock-action" class="tp-empty"></p>
+      <div class="tp-toolbar"><label class="tp-check"><input id="stock-points" type="checkbox" checked>买卖点</label><select id="stock-range" aria-label="日K根数"><option value="90">90根日K</option><option value="40">40根日K</option><option value="160">160根日K</option></select><div class="tp-nav"><button id="stock-prev" type="button">上一笔</button><button id="stock-next" type="button">下一笔</button></div></div>
+      <p id="stock-status" class="tp-empty" role="status"></p><svg id="stock-chart" class="tp-svg" role="img" aria-label="当前股票日K与实际买卖点"></svg><p id="stock-source" class="tp-empty"></p><div id="stock-detail" class="tp-detail"></div>
+    </div>
       <p id="signal" class="muted">当前没有已揭示的信号。</p>
       <div class="tabs" role="group" aria-label="策略记录"><button type="button" data-tab="fills" aria-pressed="true">成交</button><button type="button" data-tab="orders" aria-pressed="false">委托</button><button type="button" data-tab="events" aria-pressed="false">日志</button></div>
       <div class="scroll records" id="records"><p class="empty">记录随交易日推进显示。</p></div>
@@ -29,4 +36,4 @@
       <p id="fee-summary" class="muted"></p><details><summary>配置详情</summary><pre id="config">尚未选择账户</pre></details>
     </section>
   </div><footer>历史策略回放仅覆盖已验收的固定区间；不接入实时自动交易。旧模拟账户继续通过原入口使用。</footer>
-</main><script type="module" src="/paper/assets/js/backtest-ui.js"></script></body></html>
+</main><script type="module" src="/paper/assets/js/backtest-ui.js?v=20261208"></script></body></html>

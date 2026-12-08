@@ -39,7 +39,7 @@ export function comparePaperDay(frame,reference){
 // A separate historical strategy replay namespace; legacy paper accounts are never opened for writing.
 export function createPaperBacktest({projectRoot,storageRoot=join(projectRoot,'outputs/live-market-data/paper-backtest'),now=()=>new Date(),workerFactory}={}){
   let active=null;
-  const traceCache=new Map();
+  const traceCache=new Map(),chartCache=new Map();
   const folder=id=>{if(!UUID.test(id||''))fail('模拟账户ID无效',400);return join(storageRoot,id);};
   function meta(id){
     const path=join(folder(id),'account.json');if(!existsSync(path))fail('未找到回测联动账户',404);const data=read(path);
@@ -162,5 +162,21 @@ export function createPaperBacktest({projectRoot,storageRoot=join(projectRoot,'o
     atomic(join(folder(account.id),'account.json'),{...account,cursor,currentDate:saved.frames[cursor].date,revision:account.revision+1,status:cursor===saved.frames.length-1?'completed':'ready'});
     return view(account.id);
   }
-  return {readiness,list,begin,view,advance,exportAccount:view};
+  function chart(id,code){
+    if(code&&!/^\d{6}$/.test(code))fail('股票代码须为6位数字',400);
+    const account=meta(id),visible=view(id);if(!visible.frame)fail('账户尚未准备完成，不能读取个股行情');
+    const refFile=join(folder(id),'reference-private.json'),refBytes=readFileSync(refFile);if(sha(refBytes)!==account.referenceSha256)fail('原回测绑定归档SHA-256不符');
+    const ref=JSON.parse(refBytes);if(ref.provenance?.snapshotId!==account.snapshotId||ref.configHash!==account.configHash)fail('个股行情与账户来源绑定不一致');
+    const paper=ref.provenance.inputDataSource==='paper-daily',file=join(projectRoot,'outputs',paper?'paper-backtest-inputs':'core-backtest','snapshots',account.snapshotId,'data.json');
+    if(!existsSync(file))fail('此账户绑定的日K快照缺失，不能改用最新行情',404);
+    const stat=statSync(file),manifest=paper?join(file,'../manifest.json'):null,mstat=manifest&&existsSync(manifest)?statSync(manifest):null,key=account.snapshotId+':'+stat.size+':'+stat.mtimeMs+':'+(mstat?.size||0)+':'+(mstat?.mtimeMs||0);
+    if(chartCache.get(account.snapshotId)?.key!==key){let snapshot;if(paper)snapshot=loadPaperInput(projectRoot,account.snapshotId).snapshot;else{const bytes=readFileSync(file);if(sha(bytes)!==account.snapshotId)fail('个股日K快照SHA-256不符');snapshot=JSON.parse(bytes);}chartCache.set(account.snapshotId,{key,snapshot});if(chartCache.size>2)chartCache.delete(chartCache.keys().next().value);}
+    const snapshot=chartCache.get(account.snapshotId).snapshot,frame=visible.frame;
+    const codes=new Set([...(snapshot.memberships[account.currentDate]?.members||[]).map(m=>m.code.split('.').at(-1)),...frame.account.holdings.map(p=>p.code),...frame.fills.map(f=>f.code),...frame.orders.map(o=>o.code)]);
+    code=code||frame.fills.at(-1)?.code||frame.account.holdings[0]?.code||frame.orders[0]?.code||[...codes].sort()[0];
+    if(!codes.has(code)||!snapshot.stocks[code])fail('该股不在当前模拟日的股票范围内',404);
+    const stock=snapshot.stocks[code],bars=stock.bars.filter(b=>b.date<=account.currentDate).slice(-240).map(b=>({date:b.date,open:+b.open,high:+b.high,low:+b.low,close:+b.close,volume:+b.volume,tradestatus:b.tradestatus}));
+    return {accountId:id,revision:account.revision,currentDate:account.currentDate,snapshotId:account.snapshotId,adjust:'none',source:paper?'模拟盘冻结日K + 固定审计状态':'账户绑定审计日K',code,name:stock.name,bars,symbols:[...codes].sort().filter(c=>snapshot.stocks[c]).map(c=>({code:c,name:snapshot.stocks[c].name}))};
+  }
+  return {readiness,list,begin,view,advance,chart,exportAccount:view};
 }

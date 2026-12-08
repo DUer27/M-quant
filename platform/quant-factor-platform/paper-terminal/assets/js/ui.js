@@ -376,9 +376,9 @@ function renderRecords() {
     acc.trades.forEach(t => {
       const s = market.get(t.code);
       const dp = s ? s.dp : 2;
-      html += '<tr>' +
+      html += '<tr data-trade-id="'+esc(t.id)+'">' +
         '<td class="num">' + esc(t.time) + '</td>' +
-        '<td><div class="t-name">' + esc(t.name) + '</div><div class="t-code">' + esc(t.code) + '</div></td>' +
+        '<td><button class="tp-link" data-act="locate-trade" data-id="'+esc(t.id)+'" title="定位日K成交点">' + esc(t.name) + '</button><div class="t-code">' + esc(t.code) + '</div></td>' +
         '<td class="' + (t.side === 'buy' ? 'up' : 'down') + '">' + (t.side === 'buy' ? '买入' : '卖出') + '</td>' +
         '<td class="num">' + fmt(t.price, dp) + '</td>' +
         '<td class="num">' + fmt(t.qty, 0) + '</td>' +

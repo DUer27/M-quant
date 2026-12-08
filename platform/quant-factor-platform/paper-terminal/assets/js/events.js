@@ -130,6 +130,7 @@ function bindEvents() {
     const b = e.target.closest('[data-act]');
     if (!b) return;
     if (b.dataset.act === 'cancel') cancelOrder(b.dataset.id);
+    if (b.dataset.act === 'locate-trade') locateNativeTradeById(b.dataset.id);
     if (b.dataset.act === 'sell') quickSell(b.dataset.id);
     if (b.dataset.act === 'amend-order') editReplayOrder(b.dataset.id);
     if (b.dataset.act === 'copy-order') newReplayOrderDraft(b.dataset.id);

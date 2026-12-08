@@ -45,6 +45,7 @@ function scheduleDraw() {
 }
 
 function draw() {
+  if(typeof renderNativeTradeCard==='function')renderNativeTradeCard();
   const d = state.data;
   if (!CW || !CH) return;
   if (!d || (d.mode === "line" ? !d.points.length : !d.bars.length)) {
@@ -119,6 +120,7 @@ function drawCandleChart(d, g) {
       if (l != null) min = Math.min(min, l);
     }
   }
+  if(typeof nativeTradePrices==='function')for(const price of nativeTradePrices(bars,start,end)){min=Math.min(min,price);max=Math.max(max,price);}
   const span = max - min || max * 0.02;
   min -= span * 0.07;
   max += span * 0.07;
@@ -239,6 +241,7 @@ function drawCandleChart(d, g) {
   }
   drawAxisLabels(labels, CH - 9, g);
 
+  if(typeof drawNativeTradePoints==='function')drawNativeTradePoints(d,state.geom);
   /* 十字光标 */
   drawCrosshairCandle(d, { start, end, step, xOf, yOf, g });
 }

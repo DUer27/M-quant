@@ -89,3 +89,10 @@ test('对照能发现费用和持仓差异，不因同策略同快照直接显�
   const changed=structuredClone(frames[1]);changed.account.holdings[0].quantity+=100;changed.fills[0].commission+=1;
   const result=comparePaperDay(changed,reference);assert.equal(result.matched,false);assert.equal(result.checks.holdings,false);assert.equal(result.checks.fees,false);assert.equal(result.checks.fills,false);
 });
+test('个股图只读账户冻结输入和当前日期，预热保留但未来行情不进入响应',async()=>{
+  const {service,storageRoot}=make(),account=service.begin({referenceRunId:referenceId,requestId:randomUUID()});let view=await complete(service,account.id);
+  const file=join(storageRoot,account.id,'account.json'),before=readFileSync(file),chart=service.chart(account.id);
+  assert.equal(chart.accountId,account.id);assert.equal(chart.snapshotId,actual.manifest.snapshotId);assert.equal(chart.revision,view.revision);assert.equal(chart.symbols.length,300);assert.ok(chart.bars.length<=240);assert.ok(chart.bars.every(b=>b.date<=view.currentDate));assert.equal(chart.bars.at(-1).date,view.currentDate);assert.ok(!JSON.stringify(chart).includes('2026-11-27'));assert.equal(chart.adjust,'none');assert.deepEqual(readFileSync(file),before);
+  assert.throws(()=>service.chart(account.id,'../x'),/代码/);assert.throws(()=>service.chart(account.id,'999999'),/范围/);
+  view=service.advance({id:account.id,expectedRevision:view.revision});const fill=view.frame.fills[0],later=service.chart(account.id,fill.code);assert.equal(later.currentDate,view.currentDate);assert.equal(later.revision,view.revision);assert.ok(later.bars.every(b=>b.date<=view.currentDate));assert.equal(later.bars.at(-1).open,Number(actual.snapshot.stocks[fill.code].bars.find(b=>b.date===view.currentDate).open));
+});

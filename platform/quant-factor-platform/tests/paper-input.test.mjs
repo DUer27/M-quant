@@ -109,6 +109,7 @@ test('两条策略以冻结模拟盘输入实际回测、保存数据库/摘要/
     const repeat=await runCoreBacktest(frozen.snapshot,config,{runId:job.runId,snapshotId:frozen.manifest.snapshotId});assert.deepEqual(repeat.fills,report.fills);assert.deepEqual(repeat.metrics,report.metrics);
     const paper=createPaperBacktest({projectRoot:root,storageRoot:join(root,'qa-accounts',strategyId)}),entry=paper.readiness().references.find(row=>row.runId===job.runId);assert.equal(entry.available,true);assert.equal(entry.dataSource,'paper-daily');
     const account=paper.begin({referenceRunId:job.runId,requestId:randomUUID()});let view=await until(()=>paper.view(account.id),v=>v.status!=='preparing');assert.equal(view.status,'ready',view.error);assert.equal(view.daily.length,1);assert.equal(paper.exportAccount(account.id).daily.length,1);
+    const chart=paper.chart(account.id);assert.equal(chart.snapshotId,frozen.manifest.snapshotId);assert.match(chart.source,/模拟盘冻结日K/);assert.ok(chart.bars.every(b=>b.date<=view.currentDate));assert.equal(chart.bars.at(-1).close,Number(frozen.snapshot.stocks[chart.code].bars.find(b=>b.date===view.currentDate).close));
     for(let day=1;day<20;day++){view=paper.advance({id:account.id,expectedRevision:view.revision});assert.equal(view.comparison.mismatchedDays,0);}
     assert.equal(view.status,'completed');assert.equal(view.comparison.checkedDays,20);assert.equal(view.frame.account.equity,report.finalAccount.equity);
   }

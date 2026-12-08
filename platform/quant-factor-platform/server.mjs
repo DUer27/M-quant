@@ -9918,6 +9918,7 @@ function handlePaperRequest(req, res, pathname) {
     '/paper/api/backtest/readiness':()=>paperBacktest.readiness(),
     '/paper/api/backtest/accounts':()=>({accounts:paperBacktest.list()}),
     '/paper/api/backtest/state':()=>paperBacktest.view(new URL(req.url,'http://localhost').searchParams.get('id')),
+    '/paper/api/backtest/chart':()=>{const params=new URL(req.url,'http://localhost').searchParams;return paperBacktest.chart(params.get('id'),params.get('code'));},
     '/paper/api/backtest/export':()=>paperBacktest.exportAccount(new URL(req.url,'http://localhost').searchParams.get('id')),
   };
   if(Object.hasOwn(paperReads,pathname)) {
