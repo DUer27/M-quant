@@ -20,7 +20,7 @@ export function mountBacktestStocks({node,request}){
   }
   async function load(){
     if(!view?.frame)return;const token=++epoch,id=view.id,revision=view.revision,key=id+'|'+revision+'|'+code;
-    if(key===lastKey&&data){options();draw();return;}data=null;node('stock-chart').replaceChildren();node('stock-detail').textContent='';node('stock-summary').replaceChildren();node('stock-code').disabled=true;node('stock-status').textContent='读取本账户冻结日K…';
+    if(key===lastKey&&data){options();draw();return;}data=null;node('stock-chart').replaceChildren();node('stock-detail').textContent='';node('stock-summary').replaceChildren();node('stock-title').textContent='';node('stock-source').textContent='';node('stock-action').textContent='';node('stock-code').disabled=true;node('stock-status').textContent='读取本账户冻结日K…';
     try{const value=await request('chart?id='+encodeURIComponent(id)+(code?'&code='+encodeURIComponent(code):''));if(token!==epoch)return;
       if(value.accountId!==id||value.revision!==revision||value.currentDate!==view.currentDate||value.snapshotId!==view.snapshotId)throw Error('账户日期或版本已变化，请刷新账户后重试');
       data=value;code=value.code;lastKey=id+'|'+revision+'|'+code;const list=points();if(!list.some(p=>p.key===selected))selected=list.at(-1)?.key||'';options();draw();node('stock-status').textContent=list.length?'▲买 / ▼卖：实际模拟成交；点击标记查看逐笔明细。':'本股截至当前模拟日尚无成交，已显示冻结日K。';
