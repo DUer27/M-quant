@@ -1,6 +1,6 @@
 import {mountShortBacktest} from './short-backtest.js?v=20261207-replace-running';
-import {mountCoreBacktest} from './core-backtest.js?v=20261207-paper-input';
-import {mountPaperInputs} from './paper-inputs-ui.js';
+import {mountCoreBacktest} from './core-backtest.js?v=20261208-archive';
+import {mountPaperInputs} from './paper-inputs-ui.js?v=20261208-archive';
 import {strategySelectionName} from './strategy-labels.js';
 import {STRATEGY_POOL_UPDATED} from './strategy-pool-events.js';
 const root = document.querySelector('#data-backtest-view');
@@ -53,10 +53,12 @@ function updateStrategyState(){
   field('config-help').textContent=strategy?.canRunBacktest?`已接通${strategy.name}。可运行${strategy.availableRange.start}至${strategy.availableRange.end}。${strategy.lockedStrategyRules?'选股、调仓、股票池及仓位采用已确认成品配置；修改策略规则请保存并确认新成品版本。':'可单独运行或批量运行全部已接通策略。'}`:strategy?.canConfigure?'已连接项目策略定义，可先检查所选历史范围和配置。':'该策略的执行接口和专属参数尚未适配；可先检查数据。';
   if(state.paperInput?.isPaper()){
     const supported=['core_volume_price_trend_v1','kline_assisted_confirmation'].includes(strategy?.id);
-    field('config-help').textContent=supported?'模拟盘日K输入：沪深300，2026-11-02至2026-11-27。可单独运行，或批量运行两条已接通策略。':'当前策略尚未接通模拟盘冻结输入，请选择核心量价或K线辅助确认。';
+    const range=state.paperInput.range();
+    field('config-help').textContent=supported?`模拟盘日K输入：沪深300，所选冻结版本${range.start}至${range.end}。可单独运行，或批量运行两条已接通策略。`:'当前策略尚未接通模拟盘冻结输入，请选择核心量价或K线辅助确认。';
     field('strategy-adaptation').textContent=supported?'行情：模拟盘已发布不复权日K；历史交易/ST状态、成分、公司行动及基准：固定审计快照。保留本策略原规则，按当日及以前数据重算因子，收盘后生成信号，下一交易日开盘代理成交。':'当前策略缺少本来源的执行适配与审计，不运行其他来源代替。';
   }
   coreExecution?.updateAvailability(strategy);
+  state.paperInput?.render();
   field('preflight').hidden=true;state.preflightRevision++;
 }
 
@@ -193,7 +195,7 @@ field('strategy').addEventListener('change',()=>{
   const chosen=state.catalog.find(strategy=>strategy.id===field('strategy').value);
   if(chosen?.defaultConfig){const current=readForm(),config=clone(chosen.defaultConfig);config.account=current.account;config.costs=current.costs;config.statistics=current.statistics;
     if(current.period.endPolicy==='explicit'&&current.period.start>=chosen.availableRange.start&&current.period.end<=chosen.availableRange.end&&current.universe.id===config.universe.id)config.period=current.period;
-    if(state.paperInput?.isPaper()&&['core_volume_price_trend_v1','kline_assisted_confirmation'].includes(chosen.id)){config.period={start:'2026-11-02',end:'2026-11-27',endPolicy:'explicit'};config.universe.id='csi300';config.universe.minListedTradingDays=60;}
+    if(state.paperInput?.isPaper()&&['core_volume_price_trend_v1','kline_assisted_confirmation'].includes(chosen.id)){const {start,end}=state.paperInput.range();config.period={start,end,endPolicy:'explicit'};config.universe.id='csi300';config.universe.minListedTradingDays=60;}
     setForm(config);message('已载入该策略的股票池和可用区间，资金与费用设置保留。');}
   updateStrategyState();invalidate();
 });
@@ -276,8 +278,8 @@ root.querySelectorAll('[data-db-detail]').forEach((button) => button.addEventLis
 field('open-log').addEventListener('click', () => field('log-dialog').showModal());
 field('close-log').addEventListener('click', () => field('log-dialog').close());
 
-state.paperInput=mountPaperInputs({field,request,getStrategyId:()=>field('strategy').value,onChange:({sourceChanged=false,reportObserved=false}={})=>{
-  if(sourceChanged){invalidate();if(state.spec&&state.paperInput.isPaper()&&['core_volume_price_trend_v1','kline_assisted_confirmation'].includes(field('strategy').value)){const config=readForm();config.period={start:'2026-11-02',end:'2026-11-27',endPolicy:'explicit'};config.universe.id='csi300';config.universe.minListedTradingDays=60;setForm(config);}}
+state.paperInput=mountPaperInputs({field,request,getStrategyId:()=>field('strategy').value,onOpenRun:async id=>{await coreExecution.openRun(id);field('chart-title').scrollIntoView({block:'start',behavior:'smooth'});},onChange:({sourceChanged=false,reportObserved=false}={})=>{
+  if(sourceChanged){invalidate();if(state.spec&&state.paperInput.isPaper()&&['core_volume_price_trend_v1','kline_assisted_confirmation'].includes(field('strategy').value)){const config=readForm(),{start,end}=state.paperInput.range();config.period={start,end,endPolicy:'explicit'};config.universe.id='csi300';config.universe.minListedTradingDays=60;setForm(config);}}
   if(state.spec&&(sourceChanged||reportObserved))updateStrategyState();
   coreExecution?.updateAvailability(state.catalog.find(row=>row.id===field('strategy').value));
 }});

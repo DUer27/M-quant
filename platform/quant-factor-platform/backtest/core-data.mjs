@@ -28,7 +28,7 @@ export function snapshotUniverse(snapshot){
 }
 export function readCoreManifest(root){const m=JSON.parse(readFileSync(join(root,'outputs/core-backtest/latest-snapshot.json'),'utf8'));if(!/^[a-f0-9]{64}$/.test(m.snapshotId)||m.sha256!==m.snapshotId)fail('核心策略快照清单无效');return m;}
 export function readCoreSnapshot(root){const manifest=readCoreManifest(root),payload=readFileSync(join(root,'outputs/core-backtest/snapshots',manifest.snapshotId,'data.json'));if(createHash('sha256').update(payload).digest('hex')!==manifest.sha256)fail('核心策略快照SHA-256不符');return {manifest,snapshot:JSON.parse(payload)};}
-export function validateCoreData(snapshot,config,{strategySpec:trustedStrategy}={}){
+export function validateCoreData(snapshot,config,{strategySpec:trustedStrategy,computeStrategyFactors=true}={}){
   if(snapshot.schema!=='core-backtest-snapshot.v1'||snapshot.strategyId!==FIRST_STRATEGY_SPEC.id||snapshot.variant!==FIRST_STRATEGY_SPEC.variant||!['baostock',PAPER_INPUT_SOURCE].includes(snapshot.source))fail('数据来源或核心策略重建口径不匹配');
   const paperInput=snapshot.source===PAPER_INPUT_SOURCE?validatePaperInputContract(snapshot):null;
   const strategySpec=dailyStrategySpec(config.strategy.id)||(trustedStrategy?.id===config.strategy.id?trustedStrategy:null);if(!strategySpec)fail('本策略尚未接通短期执行器');
@@ -77,12 +77,12 @@ export function validateCoreData(snapshot,config,{strategySpec:trustedStrategy}=
   if(!Array.isArray(snapshot.benchmark)||new Set(snapshot.benchmark.map(r=>r.date)).size!==snapshot.benchmark.length||snapshot.benchmark.some(r=>r.code!=='sh.000300'))fail('基准证券身份或日期重复校验失败');
   const benchmark=Object.fromEntries(snapshot.benchmark.map(r=>[r.date,Number(r.close)]));
   for(const day of [baseDate,...sessions])if(!(benchmark[day]>0))fail(day+'沪深300基准缺失');
-  const strategyFactors=strategySpec.id===KLINE_STRATEGY_SPEC.id?Object.fromEntries(sessions.map(day=>[day,computeKlineFactors(snapshot,day,byDay[day].codes)])):null;
+  const strategyFactors=strategySpec.id===KLINE_STRATEGY_SPEC.id&&computeStrategyFactors?Object.fromEntries(sessions.map(day=>[day,computeKlineFactors(snapshot,day,byDay[day].codes)])):null;
   return {dates:sessions,historyDates:dates,baseDate,bars,benchmark,corporateSchedule:corporate.schedule,universes:byDay,strategyFactors,
     audit:{status:paperInput?'passed_for_paper_daily_snapshot':'passed_for_core_snapshot',strategyId:strategySpec.id,variant:strategySpec.variant,source:paperInput?'mquant.unified.daily.raw + baostock.audited_metadata':'baostock',
       ...(paperInput?{inputDataSource:'paper-daily',metadataSnapshotId:paperInput.metadataSnapshotId,paperRows:paperInput.counts.paperRows,suspensionRows:paperInput.counts.suspensionRows}:{}),
       universe:universe.id,membershipEvidence:universe.membershipEvidence||'供应商逐日历史成分查询，成员唯一且版本日不晚于决策日；按当日ST和上市天数过滤',
-      tradingDays:sessions.length,symbols:symbols.length,factorNames:Object.keys(strategySpec.factorWeights),formula:strategyFactors?{formulaSha256:KLINE_FORMULA_SHA256,sourceScriptSha256:strategySpec.sourceScriptSha256,source:strategySpec.source,window:240,minPeriods:120}:snapshot.formula,
+      tradingDays:sessions.length,symbols:symbols.length,factorNames:Object.keys(strategySpec.factorWeights),formula:strategySpec.id===KLINE_STRATEGY_SPEC.id?{formulaSha256:KLINE_FORMULA_SHA256,sourceScriptSha256:strategySpec.sourceScriptSha256,source:strategySpec.source,window:240,minPeriods:120}:snapshot.formula,
       corporateActions:corporate.audit,
       limitations:[snapshot.availabilityModel,paperInput?'交易日日K取模拟盘固定发布版本；停牌估值、ST、历史成分、公司行动及基准取明确固定的审计快照；非全A任意区间准入':'历史OHLCV重建版；数据供应商替换为BaoStock，不冒充聚宽或Yiwan原始数据结果','日线开盘成交为显式模拟，不能复现真实队列']}};
 }

@@ -129,3 +129,89 @@ test('已缓存输入的清单被修改后仍重新验证来源绑定',()=>{
   const file=join(dirname(frozen.file),'manifest.json'),bytes=readFileSync(file);try{const changed=JSON.parse(bytes);changed.inputBinding.counts.paperRows--;write(file,changed);assert.throws(()=>service.resolve(frozen.manifest.snapshotId),/身份/);}finally{writeFileSync(file,bytes);}
   assert.equal(existsSync(join(runtime,'paper-desk')),false);
 });
+
+test('共享准入逐股核验SHA和预热行，检查不写发布、冻结或账户',async()=>{
+  const publication=readFileSync(publicationFile),latest=readFileSync(join(root,'outputs/paper-backtest-inputs/latest-snapshot.json'));
+  const result=await service.readiness();
+  assert.equal(result.canFreeze,true);assert.equal(result.blockerCount,0);
+  assert.deepEqual(result.availableRange,{start:'2026-11-02',end:'2026-11-27'});
+  assert.deepEqual(result.coverage,{stocks:300,checkedStocks:300,failedStocks:0,paperRows:89832,suspensionRows:107,sessions:20});
+  assert.ok(result.checks.some(row=>row.id==='rebuild'&&row.state==='pending'));
+  assert.deepEqual(readFileSync(publicationFile),publication);assert.deepEqual(readFileSync(join(root,'outputs/paper-backtest-inputs/latest-snapshot.json')),latest);
+  assert.equal(existsSync(join(runtime,'paper-desk')),false);
+});
+
+test('缺行按股票和日期列出，准入与实际冻结共同阻断，已有版本保留',async()=>{
+  const code='600000',file=join(runtime,'unified-history',code+'.json'),saved=readFileSync(file),publication=readFileSync(publicationFile);
+  try{
+    const changed=JSON.parse(saved);changed.rows=changed.rows.filter(row=>!['2026-11-03','2026-11-04'].includes(row.d));changed.count=changed.rows.length;write(file,changed);
+    const p=JSON.parse(publication);p.codes[code].rows=changed.rows.length;p.codes[code].fingerprint.base=sha(readFileSync(file));write(publicationFile,p);
+    const result=await service.readiness();assert.equal(result.canFreeze,false);assert.equal(result.coverage.failedStocks,1);
+    for(const date of ['2026-11-03','2026-11-04'])assert.ok(result.blockers.some(row=>row.stock===code&&row.date===date),JSON.stringify(result.blockers));
+    await assert.rejects(buildPaperInput({projectRoot:root}),/交易日缺少模拟盘日K/);
+    assert.equal(service.resolve(frozen.manifest.snapshotId).manifest.snapshotId,frozen.manifest.snapshotId);
+  }finally{writeFileSync(file,saved);writeFileSync(publicationFile,publication);}
+});
+
+test('越界、非交易日、非法日期及其他股票池不能冻结；只读API拒绝路径和重复参数',async()=>{
+  for(const input of [{start:'2026-11-02',end:'2026-11-30'},{start:'2026-11-07',end:'2026-11-13'},{start:'2026-11-31',end:'2026-11-31'},{start:'2026-11-13',end:'2026-11-09'}]){
+    assert.equal((await service.readiness(input)).canFreeze,false);assert.throws(()=>service.prepare(input));
+  }
+  for(const input of [{start:'2026-11-09'},{start:null,end:null},{path:'elsewhere'},{stocks:[]},[]])assert.throws(()=>service.prepare(input));
+  assert.equal((await service.readiness({universeId:'all_a'})).canFreeze,false);
+  assert.equal((await service.readiness({strategyId:'unconnected'})).canFreeze,false);
+  assert.equal((await api('paper-inputs/readiness?path=elsewhere')).status,400);
+  assert.equal((await api('paper-inputs/readiness?start=2026-11-09&start=2026-11-10')).status,400);
+  const result=await api('paper-inputs/readiness?start=2026-11-09&end=2026-11-13');assert.equal(result.status,200);assert.equal(result.data.canFreeze,true);assert.equal(result.data.coverage.sessions,5);
+});
+
+test('同区间准备幂等，其他区间不会替换正在准备的任务',()=>{
+  const worker=new EventEmitter(),controller=createPaperInputService({projectRoot:root,storageRoot:join(root,'range-concurrency'),workerFactory:()=>worker});
+  const job=controller.prepare({start:'2026-11-09',end:'2026-11-13'});
+  assert.equal(controller.prepare({start:'2026-11-09',end:'2026-11-13'}).jobId,job.jobId);
+  assert.throws(()=>controller.prepare({start:'2026-11-02',end:'2026-11-27'}),/另一区间/);
+  assert.equal(controller.status().preparation.jobId,job.jobId);worker.emit('message',{type:'failure',message:'test cleanup'});
+});
+
+test('五日独立冻结保留预热，两个策略实际回测及逐日回放一致，旧二十日版本可继续读取',async()=>{
+  assert.equal(service.prepare({start:'2026-11-09',end:'2026-11-13'}).state,'running');
+  const status=await until(()=>service.status(),value=>value.preparation.state!=='running');assert.equal(status.preparation.state,'ready',status.preparation.error);
+  const selected=service.resolve(status.latest.snapshotId);assert.notEqual(selected.manifest.snapshotId,frozen.manifest.snapshotId);
+  assert.equal(selected.manifest.sessions,5);assert.equal(selected.snapshot.period.warmupStart,'2025-09-01');
+  assert.ok(Object.values(selected.snapshot.stocks).every(stock=>stock.bars.every(row=>row.date<='2026-11-13')));
+  assert.equal(Object.keys(selected.snapshot.factors).length,5);assert.equal(Object.keys(selected.snapshot.memberships).length,5);
+  assert.equal(service.resolve(frozen.manifest.snapshotId).manifest.sessions,20);
+  const selectedHeaders={'X-Backtest-Data-Source':'paper-daily','X-Backtest-Paper-Snapshot':selected.manifest.snapshotId};
+  assert.equal(service.preflight({strategyId:'core_volume_price_trend_v1',universeId:'csi300',start:'2026-11-09',end:'2026-11-16'},selected.manifest.snapshotId).canRunBacktest,false);
+  for(const strategyId of ['core_volume_price_trend_v1','kline_assisted_confirmation']){
+    const config=prepareCoreConfig({strategy:{id:strategyId},period:{start:'2026-11-09',end:'2026-11-13',endPolicy:'explicit'}}).config;
+    const started=await api('runs',config,selectedHeaders);assert.equal(started.status,202,JSON.stringify(started));
+    let completed;const deadline=Date.now()+60000;do{await new Promise(r=>setTimeout(r,50));completed=(await api('runs/'+started.data.runId)).data;}while(['queued','running'].includes(completed.status)&&Date.now()<deadline);
+    assert.equal(completed.status,'succeeded',completed.error);
+    const report=(await api('runs/'+started.data.runId+'/result')).data;
+    const expected=await runCoreBacktest(frozen.snapshot,config,{runId:report.runId,snapshotId:frozen.manifest.snapshotId});
+    assert.deepEqual(report.fills,expected.fills);assert.deepEqual(report.metrics,expected.metrics);
+    const paper=createPaperBacktest({projectRoot:root,storageRoot:join(root,'qa-five-day',strategyId)});
+    const account=paper.begin({referenceRunId:report.runId,requestId:randomUUID()});let view=await until(()=>paper.view(account.id),value=>value.status!=='preparing');
+    assert.equal(view.status,'ready',view.error);
+    for(let day=1;day<5;day++)view=paper.advance({id:account.id,expectedRevision:view.revision});
+    assert.equal(view.comparison.mismatchedDays,0);assert.equal(view.comparison.checkedDays,5);assert.equal(view.status,'completed');
+  }
+  const manifestFile=join(dirname(selected.file),'manifest.json'),bytes=readFileSync(manifestFile);
+  try{const changed=JSON.parse(bytes);changed.period.end='2026-11-27';write(manifestFile,changed);assert.throws(()=>service.resolve(selected.manifest.snapshotId),/区间/);}finally{writeFileSync(manifestFile,bytes);}
+});
+
+test('数据档案只读接口列出真实版本并关联相同来源和SHA的成功回测',async()=>{
+  const list=await api('paper-inputs/archives');assert.equal(list.status,200);assert.equal(list.data.total,2);
+  const id=service.status().latest.snapshotId,detail=await api('paper-inputs/archives/'+id);assert.equal(detail.status,200);assert.equal(detail.data.verification,'sha256_verified');assert.equal(detail.data.sessions,5);assert.equal(detail.data.runs.length,2);
+  assert.ok(detail.data.runs.every(run=>run.snapshotId===id&&run.dataSource==='paper-daily'&&run.period.start==='2026-11-09'));
+  assert.equal((await api('paper-inputs/archives?path=elsewhere')).status,400);assert.equal((await api('paper-inputs/archives?offset=0&offset=1')).status,400);
+  assert.equal((await api('paper-inputs/archives/'+id+'?path=elsewhere')).status,400);assert.equal((await api('paper-inputs/archives/'+'0'.repeat(64))).status,404);
+  const originalId=frozen.manifest.snapshotId;assert.equal((await api('paper-inputs/archives/'+originalId)).data.sessions,20);
+});
+
+test('重复保存相同数据复用原档案，原创建时间、清单与行情字节不被覆盖',async()=>{
+  const id=service.status().latest.snapshotId,folder=join(root,'outputs/paper-backtest-inputs/snapshots',id),manifestBefore=readFileSync(join(folder,'manifest.json')),dataBefore=readFileSync(join(folder,'data.json'));
+  const rebuilt=await buildPaperInput({projectRoot:root,python:process.env.PYTHON||'python',period:{start:'2026-11-09',end:'2026-11-13'}});
+  assert.equal(rebuilt.snapshotId,id);assert.deepEqual(readFileSync(join(folder,'manifest.json')),manifestBefore);assert.deepEqual(readFileSync(join(folder,'data.json')),dataBefore);
+});

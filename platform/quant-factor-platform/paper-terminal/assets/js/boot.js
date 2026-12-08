@@ -65,6 +65,8 @@ function importFile(file) {
  */
 function start(raw, label) {
   const previousMode = CFG?.meta?.mode;
+  const priorCandles=state.data?.mode==='candle'?state.data.bars.length:0;
+  const followedLast=priorCandles>0&&(state.view.end==null||state.view.end>=priorCandles-1);
   const res = applyFeed(raw);
   if (!res.ok) {
     if (!bootState.started) showLoader();
@@ -91,7 +93,7 @@ function start(raw, label) {
       buildChartData();
       if (!state.data) state.tf = CFG.meta?.defaultTimeframe || (CFG.meta?.mode === 'network' ? '1分' : '日');
       setTimeframe(state.tf);
-    } else buildChartData();
+    } else {buildChartData();if(String(CFG.meta?.mode).startsWith('replay-')&&followedLast&&state.data?.mode==='candle'&&state.data.bars.length>priorCandles)state.view.end=null;}
   }
   renderAll(); renderRecords(); refreshIntradayDialog(); return true;
 }

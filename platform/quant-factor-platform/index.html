@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="/assets/research-market-data.css?v=20261202" />
     <link rel="stylesheet" href="/assets/investor-research.css?v=20261207" />
     <link rel="stylesheet" href="/assets/data-backtest.css?v=20261207-paper-input" />
+    <link rel="stylesheet" href="/assets/paper-input-readiness.css?v=20261208-archive" />
     <link rel="stylesheet" href="/assets/backtest-database.css?v=20261207-runtime-exceptions" />
     <link rel="stylesheet" href="/assets/comparison-charts.css?v=20261201" />
     <link rel="stylesheet" href="/assets/history-data.css?v=20261128" />
@@ -854,6 +855,29 @@
             <span class="db-status"><span></span>项目策略回测 · 按区间准入</span>
           </section>
 
+          <section id="db-input-archive-panel" class="panel db-archive-panel" aria-labelledby="db-input-archive-title">
+            <div class="panel-head"><div><h3 id="db-input-archive-title">回测数据档案</h3><p class="db-help">保存每次回测使用的数据版本与来源，并查看关联的回测记录。策略配置、收益和成交结果仍保存在原运行记录中。</p></div><span id="db-archive-count" class="tag neutral">读取档案中</span></div>
+            <div class="db-archive-actions"><button id="db-archive-refresh" class="db-button" type="button">刷新档案</button><button id="db-archive-new" class="db-button" type="button">新建数据档案</button></div>
+            <details id="db-archive-body"><summary>查看已保存的数据版本</summary>
+              <p id="db-archive-message" class="db-help" role="status" aria-live="polite">档案按数据版本独立保存；打开时复核完整SHA。</p>
+              <div id="db-archive-list" class="db-archive-list" aria-label="回测输入数据版本"></div>
+              <div class="db-archive-actions db-archive-pagination"><button id="db-archive-previous" class="db-button" type="button" disabled>上一页</button><span id="db-archive-page" class="db-help"></span><button id="db-archive-next" class="db-button" type="button" disabled>下一页</button></div>
+              <div id="db-archive-detail" class="db-archive-detail" role="region" aria-label="数据档案详情"><p class="db-help">选择版本后查看来源和关联回测。</p></div>
+            </details>
+            <details id="db-archive-prepare"><summary>新建档案与数据检查</summary>
+              <p class="db-help" id="db-paper-coverage"></p>
+              <label>核验策略<select id="db-paper-audit-strategy"><option value="core_volume_price_trend_v1">核心量价趋势策略</option><option value="kline_assisted_confirmation">K线辅助确认</option></select></label>
+              <details class="paper-input-readiness" id="db-paper-readiness-panel" open><summary>数据准入与区间冻结</summary>
+                <p>选择区间生成独立数据档案。保存完成后，点击档案中的“用于回测”才会切换当前回测输入。</p>
+                <div class="pir-controls"><label>冻结开始日期<input id="db-paper-start" type="date" aria-label="冻结开始日期"></label><label>冻结结束日期<input id="db-paper-end" type="date" aria-label="冻结结束日期"></label></div>
+                <button id="db-paper-check" class="db-button" type="button">检查所选区间</button><div id="db-paper-readiness" role="status" aria-live="polite"></div>
+              </details>
+              <div class="db-archive-actions"><button id="db-paper-prepare" class="db-button" type="button" disabled>校验并保存数据档案</button><button id="db-paper-refresh" class="db-button" type="button">刷新准备状态</button></div>
+              <p class="db-help" id="db-paper-status" role="status"></p><details><summary>全A与其他区间的准入条件</summary><p class="db-help" id="db-paper-blockers"></p></details>
+            </details>
+            <p class="db-help db-archive-isolation">数据隔离：行情源只读 · 数据档案按版本保存 · 回测结果独立归档 · 模拟账户独立记账。新建或切换档案不改写旧记录。</p>
+          </section>
+
           <section id="backtest-database-panel" class="panel br-panel" aria-labelledby="br-title">
             <div class="panel-head"><div><p class="eyebrow">Strategy Comparison</p><h3 id="br-title">策略实时回测对比</h3></div><span class="tag neutral">本次重新计算 · 对比不保存</span></div>
             <p class="db-help">从项目策略池选择数据齐备的策略，使用共同区间重新回测后对比收益、风险与21项指标。下方历史记录单独查询，不参与本次计算。</p>
@@ -935,7 +959,10 @@
               <p class="db-help" id="db-config-help">正在读取项目真实策略池。</p>
               <section class="db-input-panel" aria-label="回测行情输入">
                 <label>行情输入来源<select id="db-data-source"><option value="audited">原策略审计快照</option><option value="paper-daily">模拟盘已发布日K · 冻结输入</option></select></label>
-                <div id="db-paper-input-box" hidden><p class="db-help" id="db-paper-coverage"></p><label>固定输入版本<select id="db-paper-snapshot"><option value="">尚未准备冻结输入</option></select></label><div class="db-config-actions"><button id="db-paper-prepare" class="db-button" type="button" disabled>校验并冻结模拟盘日K</button><button id="db-paper-refresh" class="db-button" type="button">刷新输入状态</button></div><p class="db-help" id="db-paper-status" role="status"></p><details><summary>全A与其他区间的准入条件</summary><p class="db-help" id="db-paper-blockers"></p></details></div>
+                <div id="db-paper-input-box" hidden>
+                  <label>固定输入版本<select id="db-paper-snapshot"><option value="">尚未准备冻结输入</option></select></label>
+                  <button id="db-paper-open-archive" class="db-button" type="button">管理回测数据档案</button>
+                </div>
                 <p class="db-help" id="db-input-notice" role="status">当前使用原策略审计快照。</p>
               </section>
               <form id="db-form">
@@ -1591,7 +1618,7 @@
         console.error('Return mapping interface failed to load', error);
       });
     </script>
-    <script type="module" src="/assets/data-backtest.js?v=20261207-paper-input"></script>
+    <script type="module" src="/assets/data-backtest.js?v=20261208-input-archive"></script>
     <script type="module" src="/assets/live-comparison.js?v=20261207-replace-running"></script>
     <script type="module" src="/assets/quant-engineer.js?v=20261204-incomplete-records"></script>
     <script>

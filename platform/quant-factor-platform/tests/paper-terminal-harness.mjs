@@ -4,7 +4,7 @@ import vm from 'node:vm';
 
 const root = new URL('../paper-terminal/',import.meta.url);
 const scripts=['utils','feed','indicators','series','chart','account','order-reports','ui','intraday-dialog','events','boot','replay-ui'];
-export function terminal() {
+export function terminal({tradePoints=false}={}) {
   const html=readFileSync(new URL('index.html',root),'utf8'), nodes=new Map();
   const calls=[],stored=new Map(),intervals=[];
   let frames=[], levels=0;
@@ -23,7 +23,8 @@ export function terminal() {
   const document={getElementById:id=>nodes.get(id)||null,querySelector:s=>s.startsWith('#')?nodes.get(s.slice(1))||null:null,querySelectorAll:()=>[],addEventListener(){},activeElement:null,hidden:false};
   const context=vm.createContext({document,window:{addEventListener(){},devicePixelRatio:1},localStorage:{getItem:k=>stored.get(k)||null,setItem:(k,v)=>stored.set(k,v)},Intl,Date,URLSearchParams,AbortController,
     setTimeout:()=>1,clearTimeout(){},setInterval:fn=>{intervals.push(fn);return 1;},requestAnimationFrame:fn=>{frames.push(fn);return 1;},fetch:async()=>{throw Error('unexpected network');}});
-  for(const name of scripts)vm.runInContext(readFileSync(new URL(`assets/js/${name}.js`,root),'utf8'),context,{filename:name+'.js'});
+  const selected=tradePoints?[...scripts.slice(0,4),'trade-points',...scripts.slice(4),'trade-points-native']:scripts;
+  for(const name of selected)vm.runInContext(readFileSync(new URL(`assets/js/${name}.js`,root),'utf8'),context,{filename:name+'.js'});
   vm.runInContext('cacheEls();',context);
   const run=s=>vm.runInContext(s,context), load=data=>{context.data=data;return run('start(data)');};
   const flush=()=>{const pending=frames;frames=[];pending.forEach(fn=>fn());};

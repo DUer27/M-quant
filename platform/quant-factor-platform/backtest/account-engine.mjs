@@ -28,13 +28,17 @@ export function feeFor(side,priceCents,quantity,rules=FEE_RULES){
   const transferFee=Math.round(gross*rules.transferRate);
   return {gross,commission,stampDuty,transferFee,total:commission+stampDuty+transferFee};
 }
-export function* accountSteps({snapshot,data,config,strategy:STRATEGY,portfolio,rules=FEE_RULES,executionRule,identity={},signalMode='first_close',onProgress=()=>{},onDay=null}){
+export function* accountSteps({snapshot,data,config,strategy:STRATEGY,portfolio,rules=FEE_RULES,executionRule,identity={},signalMode='first_close',onProgress=()=>{},onDay=null,resumeState=null,stopAfterDate=null}){
   const runId=identity.runId||'standalone',symbols=STRATEGY.symbols;
-  const initialCash=fen(config.initialCash);let cash=initialCash,orderSeq=0,eventSeq=0,fillSeq=0,cycleSeq=0,realizedTotal=0;
-  const positions=Object.fromEntries(symbols.map(code=>[code,{code,lots:[],cycle:null}]));
-  const orders=[],fills=[],events=[],signals=[],daily=[],closedPositions=[];
-  const priceDates=Object.fromEntries(symbols.map(code=>[code,data.bars[code][data.baseDate]?.tradestatus==='1'?data.baseDate:null]));
-  const fees={commission:0,stampDuty:0,transferFee:0,slippageImpact:0};
+  const state=resumeState?structuredClone(resumeState):null;
+  const identityHash=createHash('sha256').update(JSON.stringify({runId,snapshotId:identity.snapshotId,strategyId:STRATEGY.id,config,portfolio,signalMode,dates:data.dates,symbols,rules:typeof rules==='function'?'effective_date':rules})).digest('hex');
+  if(state)invariant(state.schema==='account-checkpoint.v1'&&state.engineVersion===ACCOUNT_ENGINE_VERSION&&state.identityHash===identityHash&&Number.isSafeInteger(state.nextIndex)&&state.nextIndex>0&&state.nextIndex<data.dates.length&&state.daily?.length===state.nextIndex&&state.daily.at(-1)?.date===data.dates[state.nextIndex-1],'续跑状态身份或交易日位置不一致');
+  if(stopAfterDate!==null)invariant(data.dates[state?.nextIndex||0]===stopAfterDate,'逐日执行只允许处理紧接当前检查点的一个交易日');
+  const initialCash=fen(config.initialCash);let cash=state?.cash??initialCash,orderSeq=state?.orderSeq??0,eventSeq=state?.eventSeq??0,fillSeq=state?.fillSeq??0,cycleSeq=state?.cycleSeq??0,realizedTotal=state?.realizedTotal??0;
+  const positions=state?.positions||Object.fromEntries(symbols.map(code=>[code,{code,lots:[],cycle:null}]));
+  const orders=state?.orders||[],fills=state?.fills||[],events=state?.events||[],signals=state?.signals||[],daily=state?.daily||[],closedPositions=state?.closedPositions||[];
+  const priceDates=state?.priceDates||Object.fromEntries(symbols.map(code=>[code,data.bars[code][data.baseDate]?.tradestatus==='1'?data.baseDate:null]));
+  const fees=state?.fees||{commission:0,stampDuty:0,transferFee:0,slippageImpact:0};
   const log=(date,type,message,extra={})=>events.push({...extra,id:++eventSeq,date,type,message});
   const quantity=code=>positions[code].lots.reduce((n,l)=>n+l.quantity,0);
   const available=(lot,day)=>lot.date<day&&(!lot.availableDate||lot.availableDate<=day);
@@ -42,6 +46,9 @@ export function* accountSteps({snapshot,data,config,strategy:STRATEGY,portfolio,
   const corporate=new CorporateActionLedger({schedule:data.corporateSchedule||legacySchedule,positions,settings:config.corporateActions,log,
     valuationPrice:(code,day)=>data.bars[code][day]?.close,
     cancelOrders:(code,day)=>{for(const order of orders.filter(o=>o.code===code&&['submitted','partial'].includes(o.status))){order.status='cancelled';order.cancelledAt=day;order.reason='送转除权，取消按原股数生成的剩余委托，等待新信号';log(day,'cancel',order.reason,{orderId:order.id,code});}}});
+  if(state)corporate.restore(state.corporate);
+  const checkpoint=nextIndex=>({schema:'account-checkpoint.v1',engineVersion:ACCOUNT_ENGINE_VERSION,identityHash,nextIndex,cash,orderSeq,eventSeq,fillSeq,cycleSeq,realizedTotal,positions,orders,fills,events,signals,daily,closedPositions,priceDates,fees,corporate:corporate.checkpoint()});
+  const frame=()=>structuredClone({date:daily.at(-1).date,account:daily.at(-1),orders,fills,signals,events,corporateActionLedger:corporate.entries});
   const valueAt=day=>symbols.reduce((n,c)=>{const held=quantity(c);if(!held)return n;invariant(data.bars[c][day],`${c} ${day}持仓缺少估值行情，退市或数据缺口须单独处理`);return n+held*fen(data.bars[c][day].close);},0);
   const pending=()=>orders.filter(o=>['submitted','partial'].includes(o.status));
   function decisionContext(day,index,next){
@@ -74,8 +81,8 @@ export function* accountSteps({snapshot,data,config,strategy:STRATEGY,portfolio,
       }
     }
   }
-  if(signalMode==='previous_close')applySignal(data.baseDate,yield decisionContext(data.baseDate,-1,data.dates[0]));
-  for(let i=0;i<data.dates.length;i++){
+  if(!state&&signalMode==='previous_close')applySignal(data.baseDate,yield decisionContext(data.baseDate,-1,data.dates[0]));
+  for(let i=state?.nextIndex||0;i<data.dates.length;i++){
     const day=data.dates[i],used=new Map();
     const dayRules=typeof rules==='function'?rules(day):rules;
     const paidBefore=corporate.paid;corporate.process(day);cash+=corporate.paid-paidBefore;
@@ -140,6 +147,7 @@ export function* accountSteps({snapshot,data,config,strategy:STRATEGY,portfolio,
     if(i<data.dates.length-1&&(signalMode==='first_close'||(i+1)%portfolio.rebalanceEveryTradingDays===0))applySignal(day,yield decisionContext(day,i,data.dates[i+1]));
     // Capture state now: final report orders may be changed by later fills or cancellations.
     onDay?.(structuredClone({date:day,account:daily.at(-1),orders,fills,signals,events,corporateActionLedger:corporate.entries}));
+    if(stopAfterDate===day&&i<data.dates.length-1)return {kind:'account-checkpoint',checkpoint:checkpoint(i+1),frame:frame(),completed:false};
   }
   for(const order of pending()){order.status='expired';log(config.end,'expired','区间结束，剩余委托到期；持仓按市值保留',{orderId:order.id,remaining:order.remaining});}
   for(const cycle of closedPositions)cycle.netPnl=yuan(cycle.sellNet+(cycle.income||0)-cycle.buyCost);
@@ -154,7 +162,7 @@ export function* accountSteps({snapshot,data,config,strategy:STRATEGY,portfolio,
   invariant(initialCash+realized+openPnl===fen(last.equity),'已实现/未实现盈亏与账户资产不平');
   invariant(initialCash+realizedTotal+corporate.income+unrealized===fen(last.equity),'部分平仓损益与剩余持仓成本不平');
   const configHash=createHash('sha256').update(JSON.stringify(config)).digest('hex');
-  return {...metrics,status:'succeeded',runId,config,configHash,strategy:STRATEGY,actualRange:{...metrics.actualRange,requestedStart:config.start,requestedEnd:config.end},
+  const report={...metrics,status:'succeeded',runId,config,configHash,strategy:STRATEGY,actualRange:{...metrics.actualRange,requestedStart:config.start,requestedEnd:config.end},
     orders,fills,events,signals,daily,initial,closedPositions,openPositions,corporateActionLedger:corporate.entries,corporateActions:corporate.summary(),
     finalAccount:{cash:last.cash,marketValue:last.marketValue,dividendsReceivable:last.dividendsReceivable,equity:last.equity,realizedPnl:yuan(realizedTotal+corporate.income),tradingRealizedPnl:yuan(realizedTotal),dividendIncome:yuan(corporate.income),unrealizedPnl:yuan(unrealized),closedCyclePnl:yuan(realized),openCyclePnl:yuan(openPnl)},
     dataAudit:data.audit,feeRules:typeof rules==='function'?{mode:'effective_date',versions:[...new Set(data.dates.map(d=>rules(d).id))]}:rules,engineVersion:ACCOUNT_ENGINE_VERSION,
@@ -162,4 +170,5 @@ export function* accountSteps({snapshot,data,config,strategy:STRATEGY,portfolio,
     provenance:{...metrics.provenance,source:'strategy_execution',snapshotId:identity.snapshotId||null,strategyId:STRATEGY.id,engineVersion:ACCOUNT_ENGINE_VERSION,
       feeStatus:'recorded',corporateActionVersion:CORPORATE_ACTION_VERSION,corporateActionTaxNotice:corporate.summary().taxNotice,feeTreatment:'逐笔扣除交易费用；红利税按显式模拟税率处理；滑点只进入成交价；指标层不重复扣费',
       boundary:STRATEGY.boundary,executionModel:'原价、收盘信号、次交易日开盘代理撮合、T+1；主板/创业板/科创板各自交易单位和价格限制；信号日已知成交量1%日限额；期末持仓按市值保留'}};
+  return stopAfterDate?{kind:'account-checkpoint',checkpoint:checkpoint(data.dates.length),frame:frame(),completed:true,report}:report;
 }

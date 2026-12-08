@@ -102,7 +102,15 @@ export function mountCoreBacktest({root,field,request,message,readForm,setForm,g
     finally{if(batchToken===batchRevision){batchActive=false;busy(!!activeId);}document.dispatchEvent(new Event('backtest-results-updated'));}
   });
   field('cancel').addEventListener('click',async()=>{if(batchActive)batchCancelled=true;const id=activeId;if(!id)return;try{await request('runs/'+id+'/cancel',{method:'POST',body:'{}'});if(activeId===id){activeId=null;busy(false);message('本次回测已中断，计算资源已释放。');}}catch(e){message(e.message,'error');}});
-  field('history').addEventListener('change',async()=>{const id=field('history').value;if(!id)return;invalidate();const token=revision;try{const job=await request('runs/'+id);if(token!==revision)return;setForm(job.config);updateAvailability(getState().catalog.find(s=>s.id===job.strategyId));if(job.status!=='succeeded'){message(job.error||states[job.status],'error');return;}await loadResult(id,token);}catch(e){message(e.message,'error');}});
+  async function openRun(id){
+    if(!/^[a-f0-9-]{36}$/.test(id||''))throw Error('回测记录ID无效');
+    if(submitting||loadingResult||activeId||batchActive)throw Error('当前回测正在运行或读取结果，请完成后再打开其他记录');
+    invalidate();const token=revision;const job=await request('runs/'+id);if(token!==revision)return;
+    setForm(job.config);updateAvailability(getState().catalog.find(s=>s.id===job.strategyId));
+    if(job.status!=='succeeded'){message(job.error||states[job.status],'error');return;}
+    await loadResult(id,token);
+  }
+  field('history').addEventListener('change',async()=>{const id=field('history').value;if(!id)return;try{await openRun(id);}catch(e){message(e.message,'error');}});
   root.querySelectorAll('[data-db-chart]').forEach(button=>button.addEventListener('click',()=>{chartMode=button.dataset.dbChart;draw();}));
   root.querySelectorAll('[data-db-detail]').forEach(button=>button.addEventListener('click',()=>{detailMode=button.dataset.dbDetail;details();}));
   function download(content,type,extension){if(!report)return;const url=URL.createObjectURL(content instanceof Blob?content:new Blob([content],{type})),a=document.createElement('a');a.href=url;a.download=`m-quant-core-${report.runId}.${extension}`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
@@ -111,5 +119,5 @@ export function mountCoreBacktest({root,field,request,message,readForm,setForm,g
   field('export-trades').addEventListener('click',async()=>{if(!report)return;const id=report.runId;field('export-trades').disabled=true;try{const complete=await request('runs/'+id+'/result',{timeoutMs:120000});if(report?.runId!==id)return;download(csvText([['运行ID','信号日','成交日','证券','方向','数量','成交价','佣金','印花税','过户费'],...complete.fills.map(f=>[id,f.signalDate,f.date,f.code,f.side,f.quantity,f.price,f.commission,f.stampDuty,f.transferFee])]),'text/csv;charset=utf-8','trades.csv');}catch(error){message('完整成交导出失败：'+error.message,'error');}finally{if(report?.runId===id)field('export-trades').disabled=false;}});
   field('export-svg').addEventListener('click',()=>report&&download(createChartSvg(report,chartMode),'image/svg+xml','svg'));
   field('export-png').addEventListener('click',async()=>{if(!report)return;try{const image=new Image(),url=URL.createObjectURL(new Blob([createChartSvg(report,chartMode)],{type:'image/svg+xml'}));image.src=url;await image.decode();const canvas=document.createElement('canvas');canvas.width=1100;canvas.height=440;canvas.getContext('2d').drawImage(image,0,0);const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));URL.revokeObjectURL(url);if(blob)download(blob,'image/png','png');}catch(e){message('PNG导出失败：'+e.message,'error');}});
-  return {updateAvailability,refresh,invalidate};
+  return {updateAvailability,refresh,invalidate,openRun};
 }

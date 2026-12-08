@@ -198,6 +198,14 @@ export class CorporateActionLedger {
     }
   }
   get receivable() { return this.income - this.paid; }
+  checkpoint() {
+    return {entitlements:this.entitlements,processed:this.processed,entries:this.entries,gross:this.gross,tax:this.tax,income:this.income,paid:this.paid,fractionalAllocations:this.fractionalAllocations};
+  }
+  restore(state) {
+    if(!(state?.entitlements instanceof Map)||!(state.processed instanceof Set)||!Array.isArray(state.entries)||!Array.isArray(state.fractionalAllocations)||!['gross','tax','income','paid'].every(key=>Number.isSafeInteger(state[key])&&state[key]>=0)||state.paid>state.income)fail('公司行动续跑状态无效');
+    // Restore as one object graph: entitlements still refer to the original lots and cycles.
+    Object.assign(this,state);
+  }
   summary() {
     return {grossDividends: yuan(this.gross), dividendTax: yuan(this.tax), netDividendIncome: yuan(this.income),
       dividendsPaid: yuan(this.paid), dividendsReceivable: yuan(this.receivable),

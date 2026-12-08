@@ -36,6 +36,7 @@ import { createTdxHistory } from './tdx-history.mjs';
 import { createSourceRefresh } from './source-refresh.mjs';
 import { createPaperReplay } from './paper-replay.mjs';
 import {createPaperBacktest} from './paper-backtest.mjs';
+import {createPaperStep} from './paper-step.mjs';
 import {initializeDailyDataBundle} from './daily-data-bundle.mjs';
 import {createDailyBundleManager} from './daily-data-bundle-manager.mjs';
 import {createIndependentDaily} from './independent-daily.mjs';
@@ -123,6 +124,7 @@ const sourceRefresh = createSourceRefresh({library:()=>JSON.parse(readFileSync(j
   sourceCatalog,tdx:tdxCollection,tdxHistory,intraday:intradayTrial,daily:marketData,independentDaily,market:paperMarket,allMarketData,bundledHistory,bundledAshare2026});
 const paperReplay = createPaperReplay({projectRoot,market:paperMarket});
 const paperBacktest = createPaperBacktest({projectRoot});
+const paperStep = createPaperStep({projectRoot,referenceCatalog:()=>paperBacktest.readiness()});
 const paperDesk = createPaperDesk({projectRoot});
 const marketCenter = (()=>{try{return createMarketCenter({projectRoot,library:()=>JSON.parse(readFileSync(join(root,'config/stock-library.json'),'utf8').replace(/^\uFEFF/,'')),fetchQuotes:codes=>quoteWorker({projectRoot,python:pythonExecutable,codes})});}catch(error){console.error('Market center unavailable:',error.message);const fail=()=>{throw Error('统一行情中心不可用，原账户与文件保留：'+error.message);};return Object.fromEntries(['status','master','security','upsertMaster','syncLibrary','latest','history','ingest','cachedBatch','start','pause','once','cycle','subscribe'].map(k=>[k,fail]));}})();
 const marketRegistry = createMarketRegistry({projectRoot,python:pythonExecutable,marketCenter});
@@ -9920,6 +9922,11 @@ function handlePaperRequest(req, res, pathname) {
     '/paper/api/backtest/state':()=>paperBacktest.view(new URL(req.url,'http://localhost').searchParams.get('id')),
     '/paper/api/backtest/chart':()=>{const params=new URL(req.url,'http://localhost').searchParams;return paperBacktest.chart(params.get('id'),params.get('code'));},
     '/paper/api/backtest/export':()=>paperBacktest.exportAccount(new URL(req.url,'http://localhost').searchParams.get('id')),
+    '/paper/api/backtest-step/readiness':()=>paperStep.readiness(),
+    '/paper/api/backtest-step/accounts':()=>({accounts:paperStep.list()}),
+    '/paper/api/backtest-step/state':()=>paperStep.view(new URL(req.url,'http://localhost').searchParams.get('id')),
+    '/paper/api/backtest-step/chart':()=>{const params=new URL(req.url,'http://localhost').searchParams;return paperStep.chart(params.get('id'),params.get('code'));},
+    '/paper/api/backtest-step/export':()=>paperStep.exportAccount(new URL(req.url,'http://localhost').searchParams.get('id')),
   };
   if(Object.hasOwn(paperReads,pathname)) {
     if(req.method!=='GET'){sendError(res,'仅支持读取',405);return true;}
@@ -9955,6 +9962,8 @@ function handlePaperRequest(req, res, pathname) {
     '/paper/api/replay/restore':body=>paperReplay.restore(body),
     '/paper/api/backtest/begin':body=>paperBacktest.begin(body),
     '/paper/api/backtest/advance':body=>paperBacktest.advance(body),
+    '/paper/api/backtest-step/begin':body=>paperStep.begin(body),
+    '/paper/api/backtest-step/advance':body=>paperStep.advance(body),
   };
   if(Object.hasOwn(paperWrites,pathname)) {
     if(req.method!=='POST'){sendError(res,'仅支持POST',405);return true;}

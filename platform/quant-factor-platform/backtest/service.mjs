@@ -43,6 +43,18 @@ export function createStrategyBacktestService({ sendJson, readJsonBody, projectR
       if(pathname.startsWith('/strategy-backtest-api/paper-inputs/')){
         if(req.method==='POST'&&req.headers.origin&&new URL(req.headers.origin).host!==req.headers.host){sendJson(res,{error:'只允许从本平台准备模拟盘回测输入'},403);return true;}
         if(req.method==='GET'&&pathname==='/strategy-backtest-api/paper-inputs/status'){sendJson(res,paperInputs.status());return true;}
+        if(req.method==='GET'&&pathname==='/strategy-backtest-api/paper-inputs/archives'){
+          const params=new URL(req.url,'http://localhost').searchParams;
+          if(new Set(params.keys()).size!==[...params.keys()].length)throw Object.assign(Error('数据档案参数不能重复'),{status:400});
+          sendJson(res,paperInputs.archives(Object.fromEntries(params)));return true;
+        }
+        const inputArchive=pathname.match(/^\/strategy-backtest-api\/paper-inputs\/archives\/([^/]+)$/);
+        if(req.method==='GET'&&inputArchive){if(new URL(req.url,'http://localhost').search)throw Object.assign(Error('档案详情不接受路径或其他参数'),{status:400});sendJson(res,paperInputs.archive(inputArchive[1]));return true;}
+        if(req.method==='GET'&&pathname==='/strategy-backtest-api/paper-inputs/readiness'){
+          const params=new URL(req.url,'http://localhost').searchParams;
+          if(new Set(params.keys()).size!==[...params.keys()].length)throw Object.assign(Error('数据检查参数不能重复'),{status:400});
+          sendJson(res,await paperInputs.readiness(Object.fromEntries(params)));return true;
+        }
         if(req.method==='POST'&&pathname==='/strategy-backtest-api/paper-inputs/prepare'){sendJson(res,paperInputs.prepare(await readJsonBody(req)),202);return true;}
         sendJson(res,{error:'模拟盘回测输入接口不存在'},404);return true;
       }

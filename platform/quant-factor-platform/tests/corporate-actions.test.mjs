@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {serialize,deserialize} from 'node:v8';
 import {prepareCorporateActions,CorporateActionLedger} from '../backtest/corporate-actions.mjs';
 import {accountSteps,tradeQuantity} from '../backtest/account-engine.mjs';
 
@@ -9,15 +10,17 @@ const baseRow={code:'sh.600000',dividRegistDate:'2026-11-04',dividOperateDate:'2
   dividPayDate:'2026-11-09',dividStockMarketDate:'',dividCashPsBeforeTax:'0.2',dividStocksPs:'0',dividReserveToStockPs:'',dividCashPsAfterTax:'0.18或0.2'};
 function source(rows=[{...baseRow}]){return {'600000':{name:'合成测试证券',security:'sh.600000',dividends:rows,
   adjustments:[{code:'sh.600000',dividOperateDate:'2026-11-05',backAdjustFactor:'1.02'}]}};}
-function run({rows=[{...baseRow}],end='2026-11-10',postPrice=9.8,taxRate=0,select=()=>['600000'],initialCash=10000,fractionalSharePolicy='block'}={}){
+function run({rows=[{...baseRow}],end='2026-11-10',postPrice=9.8,taxRate=0,select=()=>['600000'],initialCash=10000,fractionalSharePolicy='block',resumable=false}={}){
   const stocks=source(rows),prepared=prepareCorporateActions(stocks,calendar,'2026-11-03',end);
   const bars=Object.fromEntries(calendar.map(date=>[date,{date,open:date<'2026-11-05'?10:postPrice,high:10,low:postPrice,
     close:date<'2026-11-05'?10:postPrice,preclose:date<'2026-11-05'?10:postPrice,volume:1e9,amount:1e10,tradestatus:'1',isST:'0'}]));
   const data={dates:calendar.filter(d=>d>='2026-11-03'&&d<=end),baseDate:calendar[0],historyDates:calendar,
     bars:{'600000':bars},benchmark:Object.fromEntries(calendar.map(d=>[d,100])),corporateSchedule:prepared.schedule,audit:prepared.audit};
-  const iterator=accountSteps({snapshot:{stocks},data,config:{start:'2026-11-03',end,initialCash,corporateActions:{cashTaxRate:taxRate,fractionalSharePolicy}},
+  const options={snapshot:{stocks},data,config:{start:'2026-11-03',end,initialCash,corporateActions:{cashTaxRate:taxRate,fractionalSharePolicy}},
     strategy:{id:'synthetic_test',name:'合成测试',symbols:['600000']},portfolio:{targetExposure:1,maxSingleWeight:1,rebalanceEveryTradingDays:1},
-    rules:{minimumCommission:0,commissionRate:0,stampDutySellRate:0,transferRate:0,slippageBps:0},signalMode:'previous_close'});
+    rules:{minimumCommission:0,commissionRate:0,stampDutySellRate:0,transferRate:0,slippageBps:0},signalMode:'previous_close'};
+  if(resumable){let checkpoint=null,result;for(const date of data.dates){const iterator=accountSteps({...options,resumeState:checkpoint,stopAfterDate:date});let step=iterator.next();while(!step.done)step=iterator.next({status:'signals_ready',selectedCodes:select(step.value.date)});result=step.value;checkpoint=deserialize(serialize(result.checkpoint));}return result.report;}
+  const iterator=accountSteps(options);
   let step=iterator.next();while(!step.done)step=iterator.next({status:'signals_ready',selectedCodes:select(step.value.date)});
   return step.value;
 }
@@ -25,6 +28,11 @@ function run({rows=[{...baseRow}],end='2026-11-10',postPrice=9.8,taxRate=0,selec
 test('规范化同一分红七次重复只保留一次，保留去重计数',()=>{
   const data=prepareCorporateActions(source(Array.from({length:7},()=>({...baseRow}))),calendar,'2026-11-03','2026-11-10');
   assert.equal(data.actions.length,1);assert.equal(data.audit.duplicatesRemoved,6);assert.equal(data.audit.unsupported.length,0);
+});
+
+test('逐日恢复保留登记日、已平仓周期和送转批次引用，不重复发红利或释放锁定',()=>{
+  const cases=[{}, {select:day=>day<'2026-11-04'?['600000']:[]}, {rows:[{...baseRow,dividCashPsBeforeTax:'',dividStocksPs:'.25',dividStockMarketDate:'2026-11-09'}],postPrice:8,select:day=>day<'2026-11-05'?['600000']:[]}, {rows:[{...baseRow,dividStocksPs:'.0003',dividStockMarketDate:'2026-11-09'}],fractionalSharePolicy:'floor_with_audit'}];
+  for(const options of cases){const batch=run(options),stepped=run({...options,resumable:true});for(const key of ['daily','fills','orders','events','closedPositions','corporateActions','finalAccount'])assert.deepEqual(stepped[key],batch[key],key);}
 });
 test('同一证券同一除权日的金额或日期冲突必须阻断',()=>{
   for(const patch of [{dividCashPsBeforeTax:'0.3'},{dividPayDate:'2026-11-10'},{dividRegistDate:'2026-11-03'}])

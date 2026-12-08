@@ -144,8 +144,8 @@
         <div class="tip" id="tip"></div>
       </div>
       <section id="tradePointPanel" class="tp-native" aria-label="本股交易卡" hidden>
-        <div class="tp-toolbar"><strong id="tradePointStock">本股成交</strong><label class="tp-check"><input id="tradePointShow" type="checkbox" checked>买卖点</label><button id="tradePointPrev" type="button">上一笔</button><button id="tradePointNext" type="button">下一笔</button><label class="tp-check"><input id="tradePointExpand" type="checkbox">明细</label></div>
-        <div id="tradePointSummary" class="tp-stats"></div><p id="tradePointHint" class="tp-empty"></p>
+        <div class="tp-toolbar"><strong id="tradePointStock">本股成交</strong><label class="tp-check"><input id="tradePointShow" type="checkbox" checked>实际成交点</label><button id="tradePointPrev" type="button">上一点</button><button id="tradePointNext" type="button">下一点</button><button id="tradePointLocate" type="button">最近成交</button><button id="tradePointLatest" type="button" hidden>回到回放日</button><button id="tradePointOrders" type="button" hidden>查看委托</button><label class="tp-check" id="tradePointExpandLabel"><input id="tradePointExpand" type="checkbox">明细</label></div>
+        <div id="tradePointSummary" class="tp-stats"></div><p id="tradePointRange" class="tp-empty"></p><p id="tradePointHint" class="tp-empty" role="status"></p>
       </section>
       <div class="chart-foot">
         <span class="ind-tab on" data-ind="MACD">MACD</span>
@@ -345,16 +345,16 @@
 <script src="assets/js/feed.js"></script>
 <script src="assets/js/indicators.js"></script>
 <script src="assets/js/series.js"></script>
-<link rel="stylesheet" href="assets/css/trade-points.css?v=20261208" />
-<script src="assets/js/trade-points.js?v=20261208"></script>
-<script src="assets/js/chart.js?v=20261208"></script>
+<link rel="stylesheet" href="assets/css/trade-points.css?v=20261208-local-fix" />
+<script src="assets/js/trade-points.js?v=20261208-local-fix"></script>
+<script src="assets/js/chart.js?v=20261208-local-fix"></script>
 <script src="assets/js/account.js"></script>
 <script src="assets/js/order-reports.js"></script>
 <script src="assets/js/ui.js?v=20261208"></script>
 <script src="assets/js/intraday-dialog.js?v=20261208"></script>
 <script src="assets/js/events.js?v=20261208"></script>
-<script src="assets/js/boot.js"></script>
+<script src="assets/js/boot.js?v=20261208-local-fix"></script>
 <script src="assets/js/replay-ui.js"></script>
-<script src="assets/js/trade-points-native.js?v=20261208"></script>
+<script src="assets/js/trade-points-native.js?v=20261208-local-fix"></script>
 </body>
 </html>

@@ -129,6 +129,7 @@ function drawCandleChart(d, g) {
   const xOf = i => dataL + (i - start + 0.5) * step;
 
   state.geom = { mode: 'candle', plotL: g.plotL, plotR: g.plotR, dataL,plotW: g.innerW, step, start, end, count, priceTop: g.priceTop, priceBot: g.priceBot, volTop: g.volTop, volBot: g.volBot, yMin: min, yMax: max, yOf, xOf };
+  if(typeof updateNativeTradeRange==='function')updateNativeTradeRange(d,state.geom);
 
   const dp = (market.get(state.code) || { dp: 2 }).dp;
   ctx.font = fontOf(10);
