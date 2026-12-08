@@ -1,9 +1,9 @@
 {
   "schema": "stock-library.v1",
   "id": "9d7340ac-3fc8-4123-b1c4-00bb14c69fe5",
-  "version": 7,
-  "updated_at": "2026-12-07T11:32:18.367Z",
-  "reason": "用户修改采集股票池",
+  "version": 8,
+  "updated_at": "2026-12-08T10:30:13.737Z",
+  "reason": "收盘后日更核验交易所名单，新增备用证券，保留原采集名单与历史名称",
   "stocks": [
     {
       "code": "000001",
@@ -50246,6 +50246,16 @@
     {
       "code": "920319",
       "name": "天广实",
+      "daily": false,
+      "quote": false,
+      "minute": false,
+      "audit": false,
+      "priority": 1
+    },
+    {
+      "code": "301661",
+      "name": "N猎奇智能",
+      "listed_date": "2026-12-08",
       "daily": false,
       "quote": false,
       "minute": false,
