@@ -1,6 +1,6 @@
 import { renderModelExplanation } from './return-mapping-explanation.js';
 import { renderEstimationModel, replaceMathContent } from './return-mapping-math.js';
-import { createResearchMarketDataController, mountResearchMarketDataPanel, researchDataFacts, researchReportData } from './research-market-data.js?v=20261202-report-provenance';
+import { createResearchMarketDataController, mountResearchMarketDataPanel, researchDataFacts, researchReportData } from './research-market-data.js?v=20261207-published-data';
 
 const API = '/return-mapping-api';
 const roots = {

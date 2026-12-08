@@ -1,10 +1,12 @@
 import copy
 import hashlib
 import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import Mock
+from types import ModuleType, SimpleNamespace
+from unittest.mock import Mock, patch
 
 from history_backfill import Downloader, Paused, atomic, normalize_rows, in_target_lifecycle, nontrading_evidence
 
@@ -77,6 +79,50 @@ class NormalizeTests(unittest.TestCase):
         other = bar(); other['close'] = 10
         with self.assertRaisesRegex(ValueError, '冲突'):
             normalize_rows([bar(), other], STOCK, '2009-01-01', '2026-11-27', 'sina.history.raw', 'shares', [])
+
+
+class SinaDecoderCompatibilityTests(unittest.TestCase):
+    def download_with_installed_module(self, module_name):
+        # AKShare's public function advertises its installed decoder module; the
+        # module moved under stock.quote in 1.20.39 without changing this API.
+        def stock_zh_a_daily(**kwargs):
+            raise AssertionError('The public DataFrame adapter must not replace raw decoding')
+        stock_zh_a_daily.__module__ = module_name
+        akshare = ModuleType('akshare')
+        akshare.__path__ = []
+        akshare.stock_zh_a_daily = stock_zh_a_daily
+        stock_package = ModuleType('akshare.stock')
+        stock_package.__path__ = []
+        decoder = SimpleNamespace(eval=lambda source: None,
+                                  call=lambda name, encoded: [bar('2009-01-05'), bar('2009-01-09')])
+        module = ModuleType(module_name)
+        module.py_mini_racer = SimpleNamespace(MiniRacer=lambda: decoder)
+        module.hk_js_decode = 'fixture decoder'
+        module.zh_sina_a_stock_hist_url = 'https://fixture.invalid/{}/history.js'
+        raw = b'var KLC_KL_sz000001="fixture";'
+        with tempfile.TemporaryDirectory() as folder:
+            downloader = Downloader(folder)
+            downloader.end = '2009-01-09'
+            downloader.dates = ['2009-01-05', '2009-01-06', '2009-01-09']
+            downloader.get = Mock(return_value=SimpleNamespace(text=raw.decode(), content=raw))
+            downloader.tencent = Mock(side_effect=ValueError('备用来源未调用'))
+            downloader.tencent.__name__ = 'tencent'
+            with patch.dict(sys.modules, {'akshare': akshare, 'akshare.stock': stock_package, module_name: module}):
+                result = downloader.one(copy.deepcopy(STOCK))
+            self.assertEqual(result['state'], 'downloaded', result.get('errors'))
+            with (downloader.archive / result['relative_file']).open(encoding='utf-8') as stream:
+                import csv
+                rows = list(csv.DictReader(stream))
+            self.assertEqual([row['date'] for row in rows], ['2009-01-05', '2009-01-09'])
+            self.assertEqual([(row['source'], row['adjust'], row['volume_unit']) for row in rows],
+                             [('sina.history.raw', 'none', 'shares')] * 2)
+            self.assertEqual((downloader.archive / 'raw/sina/000001.txt').read_bytes(), raw)
+
+    def test_sina_download_uses_akshare_12039_relocated_raw_decoder(self):
+        self.download_with_installed_module('akshare.stock.quote.stock_zh_a_sina')
+
+    def test_sina_download_still_uses_legacy_installed_raw_decoder(self):
+        self.download_with_installed_module('akshare.stock.stock_zh_a_sina')
 
 
 class ReceiptTests(unittest.TestCase):

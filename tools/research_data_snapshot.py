@@ -19,6 +19,55 @@ CALENDAR_SOURCE = 'akshare.tool_trade_date_hist_sina'
 SNAPSHOT_ID = re.compile(r'md_[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}')
 COLUMNS = {'date', 'code', 'name', 'open', 'close', 'high', 'low', 'volume', 'amount',
            'source', 'adjust', 'volume_unit'}
+PUBLISHED_SOURCES = {'sina.daily.qfq', 'eastmoney.daily.qfq', 'tencent.daily.qfq'}
+ORIGIN_KEYS = {'schema', 'publicationPath', 'publicationHash', 'sourcePath', 'sourceHash',
+               'calendarHash', 'sourceCounts'}
+
+
+def canonical_json(value):
+    """Cross-runtime evidence format: recursively sorted JSON, UTF-8, no whitespace."""
+    return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(',', ':'), allow_nan=False).encode('utf-8')
+
+
+def validate_published_origin(manifest, publication_raw):
+    """Validate archived publication evidence without consulting mutable live files."""
+    origin = manifest.get('origin')
+    if (not isinstance(origin, dict) or set(origin) != ORIGIN_KEYS
+            or origin.get('schema') != 'published-market-data-origin.v1'
+            or origin.get('publicationPath') != 'source-publication.json'
+            or any(not isinstance(origin.get(k), str) or not re.fullmatch(r'[a-f0-9]{64}', origin[k])
+                   for k in ('publicationHash', 'sourceHash', 'calendarHash'))):
+        raise ValueError('已发布日线缺少有效的原始输入证据。')
+    if hashlib.sha256(publication_raw).hexdigest() != origin['publicationHash']:
+        raise ValueError('原发布事实证据指纹不匹配。')
+    publication = json.loads(publication_raw)
+    if not isinstance(publication, dict) or publication_raw != canonical_json(publication):
+        raise ValueError('原发布事实证据格式无效。')
+    run = publication.get('run_id')
+    path = origin.get('sourcePath')
+    if (not isinstance(run, str) or not re.fullmatch(r'[A-Za-z0-9_-]+', run)
+            or path != f'outputs/live-market-data/snapshots/{run}/daily-qfq.csv'
+            or not isinstance(publication.get('snapshot'), str)
+            or not (publication['snapshot'].replace('\\', '/') == path
+                    or publication['snapshot'].replace('\\', '/').endswith('/' + path))):
+        raise ValueError('原发布快照路径或批次无效。')
+    counts = publication.get('source_counts')
+    if (not isinstance(counts, dict) or not counts or not set(counts).issubset(PUBLISHED_SOURCES)
+            or any(type(n) is not int or n < 1 for n in counts.values())
+            or not isinstance(origin.get('sourceCounts'), dict)
+            or any(type(n) is not int or n < 1 for n in origin['sourceCounts'].values())
+            or counts != origin.get('sourceCounts')
+            or publication.get('adjust') != 'qfq' or publication.get('volume_unit') != 'hands'
+            or type(publication.get('stocks')) is not int or publication['stocks'] != manifest['assets']
+            or sum(counts.values()) != publication['stocks']
+            or type(publication.get('rows')) is not int or publication['rows'] < manifest['rows']
+            or publication.get('pool_hash') != manifest['poolHash']
+            or type(publication.get('pool_version')) is not int or publication['pool_version'] < 1
+            or not isinstance(publication.get('pool_id'), str) or not publication['pool_id']):
+        raise ValueError('原发布股票池、来源数量、复权或成交量单位不匹配。')
+    if _iso_date(publication.get('data_date')) < manifest['targetDate']:
+        raise ValueError('研究日期超过原发布截止日。')
+    return publication
 
 
 def _iso_date(value):
@@ -47,7 +96,7 @@ def _verified_file(folder, manifest, stem):
 
 def _check_manifest(m, scope):
     if (m.get('schemaVersion') != 'research-market-data.v1' or scope not in ('factor-activity','return-mapping')
-            or m.get('scope') != scope or m.get('source') not in ('sina','eastmoney','tencent')):
+            or m.get('scope') != scope or m.get('source') not in ('sina','eastmoney','tencent','published')):
         raise ValueError('研究快照版本、来源或研究范围不匹配。')
     if m.get('adjustment') != 'qfq' or m.get('volumeUnit') != 'hands':
         raise ValueError('研究快照必须为前复权行情，成交量单位须为手。')
@@ -111,15 +160,24 @@ def _read_bars(raw, m, dates, names, require_amount):
     frame = pd.read_csv(io.BytesIO(raw), encoding='utf-8-sig', dtype=str, keep_default_na=False)
     if len(frame) != m['rows'] or not isinstance(frame.index, pd.RangeIndex):
         raise ValueError('研究快照字段或行情行数不符。')
-    if (not frame['source'].eq(m['source'] + '.daily.qfq').all() or not frame['adjust'].eq('qfq').all()
+    published = m['source'] == 'published'
+    sources_valid = (frame['source'].isin(PUBLISHED_SOURCES).all() if published
+                     else frame['source'].eq(m['source'] + '.daily.qfq').all())
+    if (not sources_valid or not frame['adjust'].eq('qfq').all()
             or not frame['volume_unit'].eq('hands').all()):
         raise ValueError('研究快照行情来源、前复权或成交量单位不匹配。')
+    if published:
+        per_stock = frame.groupby('code')['source']
+        if (per_stock.nunique().gt(1).any()
+                or per_stock.first().value_counts().to_dict() != m['origin']['sourceCounts']):
+            raise ValueError('已发布日线同一证券混接来源，或来源数量不符。')
     if not frame['code'].map(names).eq(frame['name']).all():
         raise ValueError('研究快照股票代码或名称不匹配。')
     if frame.duplicated(['date','code']).any() or not frame['date'].isin(dates).all():
         raise ValueError('研究快照包含重复股票日或交易日历外行情。')
     last_codes = set(frame.loc[frame['date'] == m['targetDate'], 'code'])
-    if last_codes != set(names) or frame['date'].min() != m['firstDate']:
+    if (last_codes != set(names) or frame['date'].min() != m['firstDate']
+            or frame['date'].max() != m['targetDate']):
         raise ValueError('研究快照首日或目标交易日个股覆盖不匹配。')
     for field in ('open','high','low','close','volume','amount'):
         values = frame[field]
@@ -137,7 +195,7 @@ def _read_bars(raw, m, dates, names, require_amount):
             or (frame['high'] + 1e-8 < prices.max(axis=1)).any()
             or (frame['low'] - 1e-8 > prices.min(axis=1)).any()):
         raise ValueError('研究快照价格或成交量无效。')
-    if m['source'] == 'tencent' and frame['amount'].notna().any():
+    if frame.loc[frame.source.eq('tencent.daily.qfq'), 'amount'].notna().any():
         raise ValueError('腾讯前复权日线没有真实成交额，快照字段不符。')
     if require_amount and frame['amount'].isna().any():
         raise ValueError('启用流动性因子需要真实成交额，所选行情存在缺失。')
@@ -163,6 +221,8 @@ def load_research_snapshot(project_root, market_data, scope, require_amount=Fals
         if json.dumps(manifest, sort_keys=True) != json.dumps(market_data, sort_keys=True):
             raise ValueError('研究快照清单与已解析输入不匹配。')
         names = _check_manifest(manifest, scope)
+        if manifest['source'] == 'published':
+            validate_published_origin(manifest, _read_file(folder, 'source-publication.json'))
         dates = _calendar(_verified_file(folder, manifest, 'calendar'), manifest['targetDate'])
         frame = _read_bars(_verified_file(folder, manifest, 'data'), manifest, dates, names, require_amount)
         return frame, pd.DatetimeIndex(dates), manifest

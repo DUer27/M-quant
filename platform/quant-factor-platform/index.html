@@ -1574,7 +1574,7 @@
         });
     </script>
     <script type="module">
-      import('/assets/factor-activity-lab.js?v=20261202-report-provenance')
+      import('/assets/factor-activity-lab.js?v=20261207-published-data')
         .then(({ mountFactorActivityLab }) => mountFactorActivityLab({
           isVisible: () => document.getElementById('factor-activity-view')?.classList.contains('active'),
         }))
@@ -1584,7 +1584,7 @@
         });
     </script>
     <script type="module">
-      import('/assets/return-mapping.js?v=20261203-remove-result-panels').catch((error) => {
+      import('/assets/return-mapping.js?v=20261207-published-data').catch((error) => {
         document.querySelectorAll('[data-rm-explanation-content], [data-rm-config-content]').forEach((element) => {
           element.textContent = `模型界面未能载入，请刷新页面重试。原因：${error.message}`;
         });

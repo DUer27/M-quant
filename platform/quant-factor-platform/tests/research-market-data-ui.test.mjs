@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createFactorActivityController, renderFactorActivityReport } from '../assets/factor-activity-lab.js';
-import { createResearchMarketDataController, researchDataFacts, researchReportData } from '../assets/research-market-data.js';
+import { createResearchMarketDataController, mountResearchMarketDataPanel, researchDataFacts, researchReportData } from '../assets/research-market-data.js';
 
 const scope = 'factor-activity';
 const fresh = { scope, source: 'sina', sourceLabel: '新浪', snapshotId: 'md_fresh', lastDate: '2026-12-01', coverage: { completed: 50, requested: 50, failed: 0 } };
@@ -171,4 +171,65 @@ test('mapping provenance displays the model rawEnd and only uses snapshot metada
   assert.deepEqual(Object.fromEntries(researchDataFacts(researchReportData(report))), {
     来源: '新浪', 行情截止: '2026-10-30', 股票覆盖: '96 / 100 只', 存档快照末日: '2026-12-01',
   });
+});
+
+test('factor research can choose a local publication and run only its exact immutable snapshot', async () => {
+  const calls = [];
+  const snapshot = { scope, source: 'published', sourceLabel: '采集中心已发布日线',
+    snapshotId: 'md_local', lastDate: '2026-12-04', coverage: { completed: 50, requested: 50, failed: 0 } };
+  const controller = createResearchMarketDataController({ scope, storage: { getItem: () => 'legacy' },
+    save: async () => ({ revision: 4, configHash: 'current-config' }),
+    run: async input => { calls.push(['run', input]); return { report: { data: { lastDate: '2026-12-04' } } }; },
+    fetchImpl: async (path, options = {}) => {
+      calls.push([options.method || 'GET', path]);
+      return response({ scope, source: 'published', providers: [{ id: 'published', available: true }],
+        ready: options.method ? snapshot : null,
+        job: options.method ? { scope, source: 'published', jobId: 'local-job', state: 'succeeded', snapshotId: 'md_local' } : null });
+    },
+  });
+  await controller.select('published');
+  assert.equal(controller.getState().source, 'published');
+  await controller.calculate();
+  assert.deepEqual(calls.at(-1), ['run', { revision: 4, marketData: { snapshotId: 'md_local', source: 'published' } }]);
+  assert.equal(calls.filter(([method]) => method === 'POST').length, 1);
+  assert.equal(researchDataFacts(snapshot)[0][1], '采集中心已发布日线');
+});
+
+test('an incompatible local publication cannot start a calculation and keeps the reason visible', async () => {
+  let saved = 0, ran = 0;
+  const controller = createResearchMarketDataController({ scope: 'return-mapping', storage: { getItem: () => 'sina' },
+    save: async () => { saved++; return { revision: 1, configHash: 'config' }; }, run: async () => ran++,
+    fetchImpl: async () => response({ scope: 'return-mapping', source: 'published', ready: null, job: null,
+      providers: [{ id: 'published', available: false, reason: '已发布50只，请求60只，缺59只' }] }),
+  });
+  await controller.select('published');
+  await assert.rejects(controller.calculate(), /发布50只.*请求60只.*缺59只/);
+  assert.equal(saved, 0); assert.equal(ran, 0);
+});
+
+test('new factor research prefers the existing local publication without changing other model preferences', () => {
+  const storage = { getItem: () => null };
+  assert.equal(createResearchMarketDataController({ scope: 'factor-activity', storage }).getState().source, 'published');
+  assert.equal(createResearchMarketDataController({ scope: 'return-mapping', storage }).getState().source, 'sina');
+});
+
+test('the published data panel describes local verification and disables an incompatible input', () => {
+  const node = () => ({ textContent: '', hidden: false, disabled: false, dataset: {},
+    addEventListener() {}, setAttribute() {}, replaceChildren() {} });
+  const controls = new Map(['[data-research-source]', '.research-market-data-controls', '[data-research-fetch]',
+    '[data-research-reuse]', '[data-research-cutoff-label]', '.research-market-data-report',
+    '.research-market-data-status', '.research-market-data-failures'].map(selector => [selector, node()]));
+  controls.get('.research-market-data-failures').querySelector = () => node();
+  const panel = { querySelector: selector => controls.get(selector), querySelectorAll: () => [node(), node(), node()] };
+  const root = { firstElementChild: panel, ownerDocument: { createElement: node } };
+  const state = { source: 'published', phase: 'fetching', busy: true, providers: [], job: null, ready: null };
+  const render = mountResearchMarketDataPanel(root, { controller: { getState: () => state }, isModelBusy: () => false,
+    canCalculate: () => true, prepare: () => true, getLegacyData: () => null, getReportData: () => null });
+  assert.equal(controls.get('[data-research-fetch]').textContent, '使用已发布日线计算');
+  assert.match(controls.get('.research-market-data-status').textContent, /本地核验/);
+  assert.doesNotMatch(controls.get('.research-market-data-status').textContent, /拉取/);
+  Object.assign(state, { phase: 'idle', busy: false, providers: [{ id: 'published', available: false, reason: '缺少59只股票' }] });
+  render();
+  assert.equal(controls.get('[data-research-fetch]').disabled, true);
+  assert.equal(controls.get('.research-market-data-status').textContent, '缺少59只股票');
 });
