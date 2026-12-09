@@ -22,9 +22,14 @@ export function createQuantEngineerPoolApi({ database, sendJson, readJsonBody })
       return true;
     }
     const match = pathname.match(/^\/quant-engineer-api\/strategy-products\/([^/]+)(\/(?:publish|execution))?$/);
-    if (!match || !['GET', 'POST'].includes(req.method)) return false;
+    if (!match || !['GET', 'POST', 'DELETE'].includes(req.method)) return false;
     try {
       const productId = decodeURIComponent(match[1]);
+      if (req.method === 'DELETE' && !match[2]) {
+        if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) { sendJson(res, { error: '只允许从本平台删除完整策略' }, 403); return true; }
+        sendJson(res, database.deleteStrategyProduct(productId));
+        return true;
+      }
       if (req.method === 'GET' && match[2] === '/execution') {
         const product = database.getStrategyProduct(productId);
         sendJson(res, product ? { productId, ...assessAssembledExecution(product.definition), scope: ASSEMBLED_EXECUTION_CONTRACT.scope } : { error: '组合成品不存在' }, product ? 200 : 404);

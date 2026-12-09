@@ -58,7 +58,7 @@ function renderDatabasePool() {
   target.innerHTML = complete.length ? complete.map(product => {
     const definition = product.definition || {}, assembly = definition.assembly || {};
     const bindings = Array.isArray(assembly.factor_bindings) ? assembly.factor_bindings : [];
-    return `<article class="quant-engineer-strategy-card" data-product-card="${esc(product.id)}"><div class="quant-engineer-card-head"><span class="tag good">完整策略</span><span class="quant-engineer-draft-state">${esc(product.status || 'completed')}</span></div><h3>${esc(product.name)}</h3><p><strong>组合方法：</strong>${esc(assembly.combination_method || '未定义')}</p><p><strong>因子组合：</strong>${esc(bindings.map(binding => `${binding.factor_id} × ${binding.weight}`).join(' ＋ ') || '未定义')}</p><p><strong>策略状态：</strong>已自动完成因子组合、骨架装配和代码校验；尚未代表回测通过。</p><div class="quant-engineer-strategy-actions"><button type="button" data-product-detail="${esc(product.id)}">查看完整策略</button><button type="button" data-product-code="${esc(product.id)}">查看代码</button><button type="button" data-product-download-code="${esc(product.id)}">下载策略代码</button>${actions(product)}</div></article>`;
+    return `<article class="quant-engineer-strategy-card" data-product-card="${esc(product.id)}"><div class="quant-engineer-card-head"><span class="tag good">完整策略</span><span class="quant-engineer-draft-state">${esc(product.status || 'completed')}</span></div><h3>${esc(product.name)}</h3><p><strong>组合方法：</strong>${esc(assembly.combination_method || '未定义')}</p><p><strong>因子组合：</strong>${esc(bindings.map(binding => `${binding.factor_id} × ${binding.weight}`).join(' ＋ ') || '未定义')}</p><p><strong>策略状态：</strong>已自动完成因子组合、骨架装配和代码校验；尚未代表回测通过。</p><div class="quant-engineer-strategy-actions"><button type="button" data-product-detail="${esc(product.id)}">查看完整策略</button><button type="button" data-product-code="${esc(product.id)}">查看代码</button><button type="button" data-product-download-code="${esc(product.id)}">下载策略代码</button><button type="button" class="quant-engineer-product-delete" data-product-delete="${esc(product.id)}" aria-label="删除完整策略" title="删除完整策略">×</button>${actions(product)}</div></article>`;
   }).join('') : '<div class="agent-empty-state">暂无完整策略，等待模型自动组合。</div>';
 }
 
@@ -100,7 +100,8 @@ function renderProductComposition(product) {
     const factor = byId.get(binding.factor_id) || {};
     return `<tr><td>${esc(binding.factor_id)}</td><td>${esc(factor.name || '未找到因子')}</td><td>${esc(binding.weight)}</td><td>${esc(binding.role || '组合输入')}</td><td>${esc(factor.formula || factor.expression || '未提供公式')}</td></tr>`;
   }).join('');
-  return `<div class="quant-engineer-composition-detail"><div class="quant-engineer-detail-row"><span>组合方法</span><strong>${esc(assembly.combination_method || '未定义')}</strong></div><div class="quant-engineer-detail-row"><span>策略骨架</span><strong>${esc(assembly.skeleton?.id || '未定义')} · ${esc(assembly.skeleton?.version || '')}</strong></div><h3>策略使用的因子</h3><div class="quant-engineer-composition-table-wrap"><table class="quant-engineer-composition-table"><thead><tr><th>因子ID</th><th>因子名称</th><th>权重</th><th>角色</th><th>计算公式</th></tr></thead><tbody>${rows || '<tr><td colspan="5">没有保存因子组合，不能视为完整策略。</td></tr>'}</tbody></table></div><div class="quant-engineer-detail-row"><span>排序逻辑</span><strong>${esc(definition.ranking || '未定义')}</strong></div><div class="quant-engineer-detail-row"><span>入场规则</span><strong>${esc(definition.entry_rule || '未定义')}</strong></div><div class="quant-engineer-detail-row"><span>退出规则</span><strong>${esc(definition.exit_rule || '未定义')}</strong></div></div>`;
+  const documents = Array.isArray(product.sourceDocuments) ? product.sourceDocuments : [];
+  return `<div class="quant-engineer-composition-detail"><div class="quant-engineer-detail-row"><span>组合方法</span><strong>${esc(assembly.combination_method || '未定义')}</strong></div><div class="quant-engineer-detail-row"><span>策略骨架</span><strong>${esc(assembly.skeleton?.id || '未定义')} · ${esc(assembly.skeleton?.version || '')}</strong></div><h3>策略使用的因子</h3><div class="quant-engineer-composition-table-wrap"><table class="quant-engineer-composition-table"><thead><tr><th>因子ID</th><th>因子名称</th><th>权重</th><th>角色</th><th>计算公式</th></tr></thead><tbody>${rows || '<tr><td colspan="5">没有保存因子组合，不能视为完整策略。</td></tr>'}</tbody></table></div><div class="quant-engineer-detail-row"><span>排序逻辑</span><strong>${esc(definition.ranking || '未定义')}</strong></div><div class="quant-engineer-detail-row"><span>入场规则</span><strong>${esc(definition.entry_rule || '未定义')}</strong></div><div class="quant-engineer-detail-row"><span>退出规则</span><strong>${esc(definition.exit_rule || '未定义')}</strong></div><h3>产生该策略的源文件</h3><div class="quant-engineer-source-document-list">${documents.length ? documents.map(document => `<div class="quant-engineer-source-document"><strong>${esc(document.name)}</strong><small>${esc(document.mimeType || '')} · ${esc(document.sizeBytes || 0)} bytes</small><a href="/quant-engineer-api/documents/${encodeURIComponent(document.id)}/download" target="_blank" rel="noreferrer">下载/打开</a></div>`).join('') : '<span class="agent-empty-state">没有关联源文件</span>'}</div></div>`;
 }
 
 async function openProduct(productId, showCode = false) {
@@ -148,6 +149,20 @@ async function inspectExecution(productId) {
   } catch (error) { document.querySelector('#quant-engineer-input-status').textContent = `执行配置检查失败：${error.message}`; }
 }
 
+async function deleteProduct(productId) {
+  const product = products.find(item => item?.id === productId);
+  if (!product) return;
+  if (!window.confirm(`确认删除完整策略“${product.name}”？不会删除源文件和因子记录。`)) return;
+  try {
+    await request(`/strategy-products/${encodeURIComponent(productId)}`, { method: 'DELETE' });
+    products = products.filter(item => item.id !== productId);
+    currentProductIds = currentProductIds.filter(id => id !== productId);
+    if (activeProductId === productId) document.querySelector('#quant-engineer-detail-modal').hidden = true;
+    render();
+    document.querySelector('#quant-engineer-input-status').textContent = '完整策略已删除，源文件和因子记录保留。';
+  } catch (error) { document.querySelector('#quant-engineer-input-status').textContent = `删除完整策略失败：${error.message}`; }
+}
+
 async function publish(productId) {
   if (publishing.has(productId)) return;
   if (!isCompleteProduct(products.find(product => product?.id === productId))) {
@@ -182,6 +197,8 @@ if (document.querySelector('#quant-engineer-view')) {
       return;
     }
     if (event.target.closest('[data-product-refresh]')) { refresh(); return; }
+    const deleteButton = event.target.closest('[data-product-delete]');
+    if (deleteButton) { deleteProduct(deleteButton.dataset.productDelete); return; }
     const publishButton = event.target.closest('[data-product-publish]');
     if (publishButton) { publish(publishButton.dataset.productPublish); return; }
     const code = event.target.closest('[data-product-code]');
