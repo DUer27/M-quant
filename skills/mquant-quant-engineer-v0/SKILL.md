@@ -1,9 +1,9 @@
 ---
 name: mquant-quant-engineer-v0
-description: M-quant 量化工程师 v0.0.3 严格可运行策略模式：从真实研究文件生成可计算因子、因子组合、交易信号策略代码和回测引擎交付合同；不允许等权伪装、服务端基线冒充或把骨架当完整策略。
+description: M-quant 量化工程师 v0.0.4 严格可运行策略模式：从真实研究文件生成可计算因子、因子组合、交易信号策略代码和回测引擎交付合同；不允许等权伪装、服务端基线冒充或把骨架当完整策略。
 ---
 
-# M-quant 量化工程师 Skill v0.0.3
+# M-quant 量化工程师 Skill v0.0.4
 
 ## 总目标
 
@@ -183,18 +183,10 @@ paper_ready                  已由模拟盘门禁确认
 
 如果模型遗漏规则字段，服务端可以从同一策略骨架或本次分析 `meta` 继承明确的 `universe`、排序、调仓、入场、退出和风险字段；不能继承或编造因子、权重、组合公式、代码、绩效或交易结论。
 
-如果必须生成等权组合基线，必须标记：
-
-```text
-assembly_mode = server_equal_weight_baseline
-execution_status = awaiting_backtest_adapter
-backtest_status = not_run
-```
-
-这类结果是可审计的研究基线，不得标记为已验证策略。
+正式完整策略禁止等权兜底。模型没有真实权重、组合公式或交易信号合同时，必须阻断完整策略；不得生成 `server_equal_weight_baseline` 进入完整策略池。只有用户明确要求诊断基线时，才可单独生成 `diagnostic_equal_weight_baseline`，并且不得进入正式策略池。
 
 
-## v0.0.3 严格可运行策略模式
+## v0.0.4 严格可运行策略模式
 
 完整策略池只接受能产生交易信号的策略，不接受只有研究分数、目标名单或策略骨架的产物。
 
@@ -275,3 +267,24 @@ paper_ready
 - `backtest_status=not_run`，不得伪造回测结果。
 
 任一条件不满足，只能进入策略骨架池并显示阻断原因。
+
+
+## v0.0.4 硬门禁
+
+完整策略必须同时通过以下检查：
+
+- 每个绑定因子有 `compute_factor(data, as_of)` 实际函数代码；
+- 策略有 `build_strategy_signals(context)` 实际函数代码；
+- `signal_contract.outputs` 包含 `signal_date`、`execution_not_before`、`selected_codes`、`target_weights`、`orders_or_intents`、`risk_flags`；
+- 至少两个因子有明确非零权重；
+- `factor_combination.formula` 存在并引用绑定因子；
+- 入场、退出、调仓、仓位和风险规则不是“待补充/待定义”；
+- 代码使用的因子与 `factor_bindings` 一致；
+- 通过后设置 `code_status=generated`、`execution_status=awaiting_backtest_adapter`、`backtest_status=not_run`。
+
+任何一项失败只进入策略骨架池并显示阻断原因，不进入完整策略池。
+
+
+## 策略唯一性
+
+同一分析内的多个策略必须有不同的因子、权重、组合公式或交易规则。完全重复的组合只能保留一个，其余必须标记为 `duplicate_combination` 并阻断。
