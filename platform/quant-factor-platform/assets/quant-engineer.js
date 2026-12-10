@@ -295,6 +295,24 @@ async function loadDatabaseOverview() {
   }
 }
 
+function strategyBlockers(item) {
+  const blockers = [];
+  if (item.factor_link_status !== 'linked') blockers.push('因子未完成有效绑定或权重组合');
+  if (!item.factor_combination || /^待/.test(String(item.factor_combination))) blockers.push('缺少因子组合公式');
+  if (!item.entry_rule || /^待/.test(String(item.entry_rule))) blockers.push('缺少入场规则');
+  if (!item.exit_rule || /^待/.test(String(item.exit_rule))) blockers.push('缺少退出规则');
+  if (!item.implementation?.code) blockers.push('缺少策略代码');
+  if (!item.signal_contract) blockers.push('缺少交易信号合同');
+  if (item.strategy_uniqueness_status === 'duplicate_combination') blockers.push('与其他策略使用相同因子、权重和交易规则');
+  return blockers.length ? blockers : ['等待伙伴接入回测引擎'];
+}
+
+function renderStrategyExecutionDetails(item) {
+  const bindings = Array.isArray(item.factor_bindings) ? item.factor_bindings : [];
+  const blockers = strategyBlockers(item);
+  return `<details class="quant-engineer-strategy-execution-details"><summary>${escapeHtml(item.executable_status === 'ready' ? '查看交易策略定义' : '查看缺失执行定义')}</summary><div class="quant-engineer-strategy-execution-body"><p><strong>策略状态：</strong>${escapeHtml(item.executable_status === 'ready' ? '完整策略候选，等待回测引擎接入' : '策略骨架，尚未形成可执行交易策略')}</p><p><strong>因子组合：</strong>${escapeHtml(bindings.map(binding => `${binding.factor_id} × ${binding.weight ?? '未定'}（${binding.role || '未定角色'}）`).join(' ＋ ') || '未完成')}</p><p><strong>组合公式：</strong>${escapeHtml(typeof item.factor_combination === 'object' ? JSON.stringify(item.factor_combination) : item.factor_combination || '未定义')}</p><p><strong>交易信号：</strong>${item.signal_contract ? '已定义 signal_date、execution_not_before、target_weights 等输出' : '未定义交易信号合同'}</p><p><strong>代码：</strong>${item.implementation?.code ? '已生成策略实现代码' : '未生成策略实现代码'}</p><ul>${blockers.map(blocker => `<li>${escapeHtml(blocker)}</li>`).join('')}</ul></div></details>`;
+}
+
 function renderResult(result) {
   state.result = result;
   const { factors, strategy, validation, insights, meta } = result;
@@ -304,7 +322,8 @@ function renderResult(result) {
   setText('#quant-engineer-factor-count', String(factors.length));
   setText('#quant-engineer-strategy-count', String(strategies.length));
   setText('#quant-engineer-factor-badge', String(factors.length));
-  setText('#quant-engineer-result-summary', `已从 ${meta.chars} 个字符中提炼 ${insights.length} 条研究要点，生成 ${factors.length} 个候选因子和 ${strategies.length} 个策略草案；执行状态：${result.execution_readiness?.strategy_status === 'ready' ? '可进入回测预检' : '待补齐执行字段'}。`);
+  const productCount = Array.isArray(result.strategy_products) ? result.strategy_products.length : 0;
+  setText('#quant-engineer-result-summary', `已从 ${meta.chars} 个字符中提炼 ${insights.length} 条研究要点，生成 ${factors.length} 个候选因子、${strategies.length} 个策略骨架和 ${productCount} 个完整策略成品；${productCount ? '完整策略已保存到完整策略池。' : '当前尚未形成完整交易策略，请查看策略草案下方的阻断原因。'}`);
   setText('#quant-engineer-run-status', '分析完成');
   $('#quant-engineer-run-status')?.classList.remove('neutral', 'pending');
   $('#quant-engineer-run-status')?.classList.add('good');
@@ -312,7 +331,7 @@ function renderResult(result) {
   $('#quant-engineer-export').disabled = false;
 
   $('#quant-engineer-result-factors').innerHTML = `<div class="quant-engineer-insight-strip"><strong>识别要点</strong>${insights.map((item) => `<span>${escapeHtml(item)}</span>`).join('')}</div><div class="quant-engineer-factor-grid">${factors.map((factor) => `<article class="quant-engineer-factor-card ${factor.duplicate ? 'is-duplicate' : ''}"><div class="quant-engineer-card-head"><span class="quant-engineer-factor-id">${escapeHtml(factor.id)}</span><span class="tag ${factor.duplicate ? 'duplicate' : factor.executable_status === 'ready' ? 'good' : 'pending'}">${escapeHtml(factor.duplicate ? '重复因子' : factor.executable_status === 'ready' ? '可执行' : '待补齐')}</span></div><h3>${escapeHtml(factor.name)}</h3><p><strong>计算表达：</strong>${escapeHtml(factor.formula)}</p><p><strong>方向：</strong>${escapeHtml(factor.direction)}　<strong>来源：</strong>${escapeHtml(factor.source)}</p><div class="quant-engineer-card-footer"><span>${escapeHtml(factor.executable_status === 'ready' ? '已具备执行定义，仍需回测验证' : '缺少执行字段')}</span><button type="button" data-quant-copy-factor="${escapeHtml(factor.id)}">复制因子定义</button></div></article>`).join('')}</div>`;
-  $('#quant-engineer-result-strategy').innerHTML = `<div class="quant-engineer-strategy-library-grid quant-engineer-result-strategy-grid">${strategies.map((item) => `<article class="quant-engineer-strategy-card"><div class="quant-engineer-card-head"><span class="tag ${item.executable_status === 'ready' ? 'good' : 'neutral'}">${escapeHtml(item.executable_status === 'ready' ? '可执行草案' : '待补齐执行定义')}</span><span class="quant-engineer-draft-state">${escapeHtml(item.id || 'strategy')}</span></div><h3>${escapeHtml(item.name)}</h3><dl><div><dt>股票范围</dt><dd>${escapeHtml(item.universe || '')}</dd></div><div><dt>排序逻辑</dt><dd><code>${escapeHtml(item.ranking || '')}</code></dd></div><div><dt>调仓规则</dt><dd>${escapeHtml(item.rebalance || '')}</dd></div><div><dt>风险约束</dt><dd>${escapeHtml(item.risk || '')}</dd></div></dl><div class="quant-engineer-strategy-actions"><span>策略骨架用于装配；组合后的新策略请在“完整策略”中查看，或通过生成结果旁的入口加入回测池。</span><span>${escapeHtml(item.executable_status === 'ready' ? '可进入回测预检' : '需补齐执行字段')}</span></div></article>`).join('')}</div>`;
+  $('#quant-engineer-result-strategy').innerHTML = `<div class="quant-engineer-strategy-library-grid quant-engineer-result-strategy-grid">${strategies.map((item) => `<article class="quant-engineer-strategy-card"><div class="quant-engineer-card-head"><span class="tag ${item.executable_status === 'ready' ? 'good' : 'neutral'}">${escapeHtml(item.executable_status === 'ready' ? '可执行草案' : '待补齐执行定义')}</span><span class="quant-engineer-draft-state">${escapeHtml(item.id || 'strategy')}</span></div><h3>${escapeHtml(item.name)}</h3><dl><div><dt>股票范围</dt><dd>${escapeHtml(item.universe || '')}</dd></div><div><dt>排序逻辑</dt><dd><code>${escapeHtml(item.ranking || '')}</code></dd></div><div><dt>调仓规则</dt><dd>${escapeHtml(item.rebalance || '')}</dd></div><div><dt>风险约束</dt><dd>${escapeHtml(item.risk || '')}</dd></div></dl><div class="quant-engineer-strategy-actions"><span>${escapeHtml(item.executable_status === 'ready' ? '完整策略候选：等待伙伴回测引擎接入' : '策略骨架：尚未形成完整交易策略')}</span><span>${escapeHtml(item.executable_status === 'ready' ? '可进入回测交接' : '待补齐执行字段')}</span></div>${renderStrategyExecutionDetails(item)}</article>`).join('')}</div>`;
   $('#quant-engineer-result-validation').innerHTML = `<div class="quant-engineer-validation-list">${validation.map((item, index) => `<article><span>${index + 1}</span><div><strong>${index < 2 ? '数据与口径' : '验证路径'}</strong><p>${escapeHtml(item)}</p></div></article>`).join('')}</div>`;
   setStepState('parse', 'done'); setStepState('factor', 'done'); setStepState('strategy', 'done'); setStepState('validate', 'done');
 }

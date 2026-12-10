@@ -161,7 +161,7 @@ const authSessions = new Map();
 const authCookieName = 'mquant_session';
 const quantEngineerMarket = '中国 A 股';
 const quantEngineerUniverse = '全部 A 股（沪市、深市、北交所）；排除 ST、退市风险股、上市不足一年';
-const quantEngineerContractVersion = 'quant-engineer.blueprint.v2';
+const quantEngineerContractVersion = 'quant-engineer.blueprint.v3';
 const quantEngineerConstraints = [
   '只研究中国 A 股；默认覆盖沪市、深市、北交所，排除 ST、退市风险股、上市不足一年。',
   '不编造收益、回测、实盘或未提供的数据。',
@@ -8323,6 +8323,19 @@ function quantEngineerArray(value) {
   return value ? [quantEngineerValueText(value)] : [];
 }
 
+function validPythonFunction(code, functionName) {
+  const source = String(code || '');
+  if (!source.trim() || /\.\.\.|待实现|TODO/i.test(source)) return false;
+  if (!new RegExp(`def\\s+${String(functionName || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*\\(`).test(source)) return false;
+  const result = spawnSync(pythonExecutable, ['-c', 'import ast,sys; ast.parse(sys.stdin.read())'], { input: source, encoding: 'utf8', maxBuffer: 1024 * 1024 });
+  return result.status === 0;
+}
+
+function validSignalContract(contract) {
+  const outputs = Array.isArray(contract?.outputs) ? new Set(contract.outputs.map(String)) : new Set();
+  return ['signal_date', 'execution_not_before', 'selected_codes', 'target_weights', 'orders_or_intents', 'risk_flags'].every(key => outputs.has(key));
+}
+
 function normalizeQuantEngineerResult(raw, payload) {
   const result = raw && typeof raw === 'object' ? raw : {};
   const options = payload.options || {};
@@ -8336,7 +8349,8 @@ function normalizeQuantEngineerResult(raw, payload) {
     const dataRequirements = factor.data_requirements || factor.input_fields || factor.required_fields || [];
     const code = quantEngineerValueText(implementation.code || factor.code, '');
     const formula = quantEngineerValueText(factor.formula || factor.expression || factor.definition, '');
-    const executableStatus = code && formula && dataRequirements.length ? 'ready' : 'blocked';
+    const functionName = implementation.function_name || `compute_${String(factor.id || factor.key || `factor_${index + 1}`).toLowerCase()}`;
+    const executableStatus = code && formula && dataRequirements.length && validPythonFunction(code, functionName) ? 'ready' : 'blocked';
     return {
       contract_version: quantEngineerContractVersion,
       ...factor,
@@ -8352,7 +8366,7 @@ function normalizeQuantEngineerResult(raw, payload) {
       availability_lag: quantEngineerValueText(factor.availability_lag || factor.point_in_time_rule, '必须使用公告/披露可得时间'),
       preprocessing: factor.preprocessing || factor.preprocess || { winsorize: '待定义', standardize: '待定义', neutralization: '待定义' },
       missing_data_policy: quantEngineerValueText(factor.missing_data_policy || factor.missing, '缺失则剔除该样本，不插值'),
-      implementation: { language: implementation.language || 'python', function_name: implementation.function_name || `compute_${String(factor.id || factor.key || `factor_${index + 1}`).toLowerCase()}`, code },
+      implementation: { language: implementation.language || 'python', function_name: functionName, code },
       executable_status: executableStatus,
       validation_requirements: quantEngineerArray(factor.validation_requirements || factor.validation),
     };
@@ -8399,7 +8413,7 @@ function normalizeQuantEngineerResult(raw, payload) {
       implementation: { language: strategyImplementation.language || 'python', function_name: strategyImplementation.function_name || 'build_strategy_signals', code: strategyCode },
       signal_contract: strategyInput.signal_contract || strategyInput.execution_signal_contract || null,
       execution_status: strategyInput.execution_status || 'awaiting_backtest_adapter',
-      executable_status: strategyCode && (strategyInput.entry_rule || strategyInput.entry) && (strategyInput.exit_rule || strategyInput.exit) && factorLinkStatus === 'linked' && strategyInput.signal_contract ? 'ready' : 'blocked',
+      executable_status: strategyCode && validPythonFunction(strategyCode, strategyImplementation.function_name || 'build_strategy_signals') && (strategyInput.entry_rule || strategyInput.entry) && (strategyInput.exit_rule || strategyInput.exit) && factorLinkStatus === 'linked' && validSignalContract(strategyInput.signal_contract) ? 'ready' : 'blocked',
       validation_requirements: [...factorLinkValidation, ...quantEngineerArray(strategyInput.validation_requirements || strategyInput.validation)],
     };
   });
@@ -8453,13 +8467,16 @@ function normalizeQuantEngineerResult(raw, payload) {
       chars: Number(result.meta?.chars || material.length),
       words: Number(result.meta?.words || material.trim().split(/\s+/).filter(Boolean).length),
       sourceCount: Number(result.meta?.sourceCount || payload.files?.length || 1),
-      skill_version: 'mquant-quant-engineer-v0.0.4',
+      skill_version: 'mquant-quant-engineer-v0.0.5',
       market: result.meta?.market || options.market || '中国 A 股',
       universe: result.meta?.universe || options.universe || quantEngineerUniverse,
       goal: result.meta?.goal || options.goal || 'factor_then_strategy',
       horizon: result.meta?.horizon || options.horizon || '日频',
     },
-    insights: quantEngineerArray(rawInsights).slice(0, 12),
+    coverage: result.coverage || { topics: [], mechanisms: [], evidence: [], unresolved: [] },
+    source_map: Array.isArray(result.source_map) ? result.source_map : [],
+    handoff: { target: 'mquant-backtest-engine', status: 'awaiting_backtest_adapter', required_methods: ['initialize', 'build_strategy_signals', 'buildTargetWeights'] },
+    insights: quantEngineerArray(rawInsights),
     factors,
     strategy,
     strategies,

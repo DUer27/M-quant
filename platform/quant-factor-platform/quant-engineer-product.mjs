@@ -1,5 +1,6 @@
 const text = value => typeof value === 'string' && value.trim() && !/^(待补充|待确定|待定义|TODO\b)/i.test(value.trim());
 const fail = message => { throw Error(message); };
+const runnableStrategyCode = code => typeof code === 'string' && code.trim() && !/\.\.\.|待实现|TODO/i.test(code) && /def\s+build_strategy_signals\s*\(/.test(code);
 const runnableFactorCode = factor => {
   const code = factor?.implementation?.code || factor?.code || '';
   const fn = factor?.implementation?.function_name || '';
@@ -50,7 +51,7 @@ export function buildCompletedStrategyProducts(result = {}, history = {}) {
       };
       for (const key of ['name', 'version', 'universe', 'ranking', 'rebalance', 'entry_rule', 'exit_rule']) if (!text(completed[key])) fail(`组合成品缺少 ${key}，且来源骨架也未提供`);
       if (!text(completed.implementation?.code)) fail('组合成品缺少组合后的策略实现代码');
-      if (!/def\s+build_strategy_signals\s*\(/.test(completed.implementation.code)) fail('组合成品代码缺少 build_strategy_signals 交易信号入口');
+      if (!runnableStrategyCode(completed.implementation.code)) fail('组合成品代码缺少可运行的 build_strategy_signals 交易信号入口');
       if (!validCombination(completed, assembly)) fail('组合成品缺少因子组合公式');
       if (!runnableSignalContract(completed.signal_contract)) fail('组合成品交易信号合同缺少完整输出字段');
       if (!completed.signal_contract || typeof completed.signal_contract !== 'object') fail('组合成品缺少交易信号合同，不能证明可产生交易信号');
