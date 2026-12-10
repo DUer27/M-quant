@@ -8325,9 +8325,11 @@ function quantEngineerArray(value) {
 
 function validPythonFunction(code, functionName) {
   const source = String(code || '');
-  if (!source.trim() || /\.\.\.|待实现|TODO/i.test(source)) return false;
-  if (!new RegExp(`def\\s+${String(functionName || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*\\(`).test(source)) return false;
-  const result = spawnSync(pythonExecutable, ['-c', 'import ast,sys; ast.parse(sys.stdin.read())'], { input: source, encoding: 'utf8', maxBuffer: 1024 * 1024 });
+  if (!source.trim() || /\.\.\.|待实现|TODO|pass\s*(#.*)?$/im.test(source)) return false;
+  const safeName = String(functionName || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  if (!new RegExp(`def\\s+${safeName}\\s*\\(`).test(source)) return false;
+  const checker = `import ast,sys\nsource=sys.stdin.read()\nast.parse(source)\ncompile(source, '<generated>', 'exec')`;
+  const result = spawnSync(pythonExecutable, ['-c', checker], { input: source, encoding: 'utf8', maxBuffer: 1024 * 1024 });
   return result.status === 0;
 }
 
@@ -8368,6 +8370,7 @@ function normalizeQuantEngineerResult(raw, payload) {
       missing_data_policy: quantEngineerValueText(factor.missing_data_policy || factor.missing, '缺失则剔除该样本，不插值'),
       implementation: { language: implementation.language || 'python', function_name: functionName, code },
       executable_status: executableStatus,
+      factor_status: executableStatus === 'ready' ? 'factor_runnable' : 'factor_definition_only',
       validation_requirements: quantEngineerArray(factor.validation_requirements || factor.validation),
     };
   });
@@ -8580,10 +8583,17 @@ function quantEngineerResultHash(result) {
 function enrichQuantEngineerPayload(payload = {}) {
   const sections = [String(payload.material || '').trim()].filter(Boolean);
   const documentIds = Array.isArray(payload.documentIds) ? payload.documentIds.filter(Boolean) : [];
+  const missing = [];
   for (const documentId of documentIds) {
     const document = quantEngineerDb.getDocument(documentId);
-    if (!document?.contentText) continue;
+    if (!document?.contentText || !String(document.contentText).trim()) { missing.push(document?.name || documentId); continue; }
     sections.push(`\n【文件：${document.name || documentId}】\n${document.contentText}`);
+  }
+  if (!sections.length || missing.length) {
+    const error = new Error(`文件正文没有成功提取，不能生成因子和交易策略${missing.length ? `：${missing.join('、')}` : ''}`);
+    error.status = 422;
+    error.code = 'document_text_unavailable';
+    throw error;
   }
   return { ...payload, material: sections.join('\n\n') };
 }

@@ -1,10 +1,10 @@
 const text = value => typeof value === 'string' && value.trim() && !/^(待补充|待确定|待定义|TODO\b)/i.test(value.trim());
 const fail = message => { throw Error(message); };
-const runnableStrategyCode = code => typeof code === 'string' && code.trim() && !/\.\.\.|待实现|TODO/i.test(code) && /def\s+build_strategy_signals\s*\(/.test(code);
+const runnableStrategyCode = code => typeof code === 'string' && code.trim() && !/\.\.\.|待实现|TODO/i.test(code) && /def\s+build_strategy_signals\s*\(\s*context/.test(code);
 const runnableFactorCode = factor => {
   const code = factor?.implementation?.code || factor?.code || '';
   const fn = factor?.implementation?.function_name || '';
-  return typeof code === 'string' && code.trim() && /def\s+[A-Za-z_]\w*\s*\(/.test(code) && (String(fn).startsWith('compute_') || /def\s+compute_[A-Za-z_]\w*\s*\(/.test(code));
+  return typeof code === 'string' && code.trim() && /def\s+compute_[A-Za-z_]\w*\s*\(\s*data\s*,\s*as_of\s*[,)]/.test(code) && (String(fn).startsWith('compute_') || /def\s+compute_[A-Za-z_]\w*\s*\(/.test(code));
 };
 const runnableSignalContract = contract => {
   const outputs = Array.isArray(contract?.outputs) ? contract.outputs : [];
@@ -75,7 +75,7 @@ export function buildCompletedStrategyProducts(result = {}, history = {}) {
       combinationSeen.add(combinationKey);
       const contractInputs = Array.isArray(completed.signal_contract.inputs) ? completed.signal_contract.inputs.map(String) : [];
       if (bindings.some(binding => !contractInputs.includes(String(binding.factor_id)))) fail('交易信号合同未声明全部已绑定因子');
-      accepted.push({ productKey: completed.id, name: completed.name, version: completed.version, definition: { ...completed, skeletonDefinition: skeleton, factors: boundFactors, execution_status: 'awaiting_backtest_adapter', backtest_status: 'not_run', paper_status: 'blocked', code_status: 'generated', strategy_contract_version: 'mquant-engineer-strategy-v0.0.4' } });
+      accepted.push({ productKey: completed.id, name: completed.name, version: completed.version, definition: { ...completed, skeletonDefinition: skeleton, factors: boundFactors, execution_status: 'awaiting_backtest_adapter', backtest_status: 'not_run', paper_status: 'blocked', code_status: 'generated', strategy_contract_version: 'mquant-engineer-strategy-v0.0.5' } });
     } catch (error) { issues.push({ productKey: product?.id || null, message: error.message }); }
   }
   if (!accepted.length && Array.isArray(rawProducts) && rawProducts.length) issues.push({ productKey: null, message: '严格策略模式：组合候选缺少交易信号合同、真实权重或完整策略代码，未生成等权兜底策略。' });
