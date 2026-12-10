@@ -500,6 +500,22 @@ export function createQuantEngineerDb({ platformRoot }) {
     if (extracted) db.prepare('UPDATE documents SET content_text = ?, updated_at = ? WHERE id = ?').run(extracted, now(), row.id);
   }
 
+  // Repair older records created before code artifacts were persisted.
+  for (const table of ['factors', 'strategies']) {
+    const rows = db.prepare(`SELECT id, definition_json, implementation_code, implementation_path FROM ${table} WHERE implementation_code IS NULL OR TRIM(implementation_code) = '' OR implementation_path IS NULL OR TRIM(implementation_path) = ''`).all();
+    const update = db.prepare(`UPDATE ${table} SET implementation_code = ?, implementation_path = ?, updated_at = ? WHERE id = ?`);
+    for (const row of rows) {
+      try {
+        const definition = JSON.parse(row.definition_json || '{}');
+        const implementation = definition.implementation || definition.execution || {};
+        const code = implementation.code || definition.code || '';
+        const key = definition.id || definition.key || definition.name || row.id;
+        const artifact = writeCodeArtifact(table === 'factors' ? 'factor' : 'strategy', definition.analysis_id || 'legacy', key, code);
+        if (code && artifact) update.run(code, artifact, now(), row.id);
+      } catch { /* legacy record remains explicitly unavailable */ }
+    }
+  }
+
   // Reconcile historical analyses after validator improvements. This repairs
   // saved product candidates without rerunning the external model.
   for (const row of db.prepare('SELECT id, result_json FROM analyses WHERE result_json LIKE ?').all('%strategy_products%')) {
