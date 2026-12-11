@@ -479,7 +479,7 @@ export function createQuantEngineerDb({ platformRoot }) {
     const factors = db.prepare('SELECT id, factor_key, name, formula, direction, source, confidence, status, factor_status, executable_status, contract_version, implementation_path, analysis_id, created_at FROM factors ORDER BY created_at DESC').all();
     const strategies = db.prepare('SELECT id, strategy_key, name, universe, ranking, rebalance, risk_constraints, status, executable_status, contract_version, implementation_path, analysis_id, created_at FROM strategies ORDER BY created_at DESC').all();
     return {
-      database: { engine: 'SQLite', path: databasePath, documentsPath: documentsRoot, schemaVersion: 2 },
+      database: { engine: 'SQLite', path: databasePath, documentsPath: documentsRoot, schemaVersion: 3 },
       counts: { documents: count('documents'), analyses: count('analyses'), factors: count('factors'), strategies: count('strategies'), validations: count('validations') },
       documents,
       analyses,

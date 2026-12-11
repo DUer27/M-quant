@@ -8323,12 +8323,16 @@ function quantEngineerArray(value) {
   return value ? [quantEngineerValueText(value)] : [];
 }
 
-function validPythonFunction(code, functionName) {
+function validPythonFunction(code, functionName, requiredParameters = []) {
   const source = String(code || '');
   if (!source.trim() || /\.\.\.|待实现|TODO|pass\s*(#.*)?$/im.test(source)) return false;
   const safeName = String(functionName || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  if (!new RegExp(`def\\s+${safeName}\\s*\\(`).test(source)) return false;
-  const checker = `import ast,sys\nsource=sys.stdin.read()\nast.parse(source)\ncompile(source, '<generated>', 'exec')`;
+  const signature = new RegExp(`def\\s+${safeName}\\s*\\(([^)]*)\\)`);
+  const match = source.match(signature);
+  if (!match) return false;
+  const params = match[1].split(',').map(item => item.trim().split('=')[0].trim()).filter(Boolean);
+  if (requiredParameters.some(parameter => !params.includes(parameter))) return false;
+  const checker = `import ast,sys\nsource=sys.stdin.read()\ntree=ast.parse(source)\ncompile(source, '<generated>', 'exec')\n`;
   const result = spawnSync(pythonExecutable, ['-c', checker], { input: source, encoding: 'utf8', maxBuffer: 1024 * 1024 });
   return result.status === 0;
 }
@@ -8361,7 +8365,7 @@ function normalizeQuantEngineerResult(raw, payload) {
     const code = quantEngineerValueText(implementation.code || factor.code, '');
     const formula = quantEngineerValueText(factor.formula || factor.expression || factor.definition, '');
     const functionName = implementation.function_name || `compute_${String(factor.id || factor.key || `factor_${index + 1}`).toLowerCase()}`;
-    const executableStatus = code && formula && dataRequirements.length && validPythonFunction(code, functionName) ? 'ready' : 'blocked';
+    const executableStatus = code && formula && dataRequirements.length && validPythonFunction(code, functionName, ['data', 'as_of']) ? 'ready' : 'blocked';
     return {
       contract_version: quantEngineerContractVersion,
       ...factor,
@@ -8425,7 +8429,7 @@ function normalizeQuantEngineerResult(raw, payload) {
       implementation: { language: strategyImplementation.language || 'python', function_name: strategyImplementation.function_name || 'build_strategy_signals', code: strategyCode },
       signal_contract: strategyInput.signal_contract || strategyInput.execution_signal_contract || null,
       execution_status: strategyInput.execution_status || 'awaiting_backtest_adapter',
-      executable_status: strategyCode && validPythonFunction(strategyCode, strategyImplementation.function_name || 'build_strategy_signals') && (strategyInput.entry_rule || strategyInput.entry) && (strategyInput.exit_rule || strategyInput.exit) && factorLinkStatus === 'linked' && validSignalContract(strategyInput.signal_contract) ? 'ready' : 'blocked',
+      executable_status: strategyCode && validPythonFunction(strategyCode, strategyImplementation.function_name || 'build_strategy_signals', ['context']) && (strategyInput.entry_rule || strategyInput.entry) && (strategyInput.exit_rule || strategyInput.exit) && factorLinkStatus === 'linked' && validSignalContract(strategyInput.signal_contract) ? 'ready' : 'blocked',
       validation_requirements: [...factorLinkValidation, ...quantEngineerArray(strategyInput.validation_requirements || strategyInput.validation)],
     };
   });
@@ -8704,7 +8708,8 @@ async function analyzeWithQuantEngineerApi(payload) {
     options: { ...(enrichedPayload.options || {}), market: quantEngineerMarket, universe: quantEngineerUniverse },
     constraints: quantEngineerConstraints,
   };
-  const systemPrompt = `你是量化工程开发师。请把用户提供的策略资料、财报或研报转换成可验证的量化研究蓝图。只输出严格 JSON，不要 Markdown，不要额外解释。JSON 必须符合 quant-engineer.blueprint.v2：包含 contract_version、meta、insights、factors、strategy、strategies、validation、execution_readiness。每个 factor 必须包含 id、name、formula、expression、direction、data_requirements、frequency、availability_lag、preprocessing、missing_data_policy、implementation（language、function_name、code）、validation_requirements、executable_status；每个 strategy 必须包含 id、name、universe、frequency、factor_inputs、filters、ranking、rebalance、entry_rule、exit_rule、position_sizing、execution、cost_model、risk、implementation（language、function_name、code）、validation_requirements、executable_status）。必须先逐段扫描全部材料，建立完整主题和机制覆盖清单：材料中的每一个独立可计算变量、经济机制、技术条件、资金关系、估值关系、风险关系或情绪关系，都应分别形成因子；不要只输出最重要的三个因子，不要把多个独立机制合并成一个因子。材料中存在多个独立选股、择时、调仓或风险控制逻辑时，必须分别输出多个 strategies，不要压缩成一个总策略。数量由材料内容决定，不设固定上限，也不要为了凑数量编造材料没有依据的内容。必须严格遵守以下系统约束：${quantEngineerConstraints.join('；')} 严禁编造历史收益、回测结果或实盘结论；无法确认的数据请明确写入 validation。`;
+  const systemPrompt = `你是 M-quant 量化工程开发师 v0.1.0。只输出严格 JSON，不要 Markdown，不要额外解释。输出必须符合 quant-engineer.blueprint.v3：包含 contract_version、meta、coverage、source_map、insights、factors、strategies、strategy_products、validation、execution_readiness、handoff。必须先扫描全部正文、章节、表格、脚注、图表说明、结论和附录；每个独立且有原文证据的研究机制都要分别形成因子，不设数量上限，不为凑数量编造。每个 factor 必须包含 id、meaning、formula、direction、data_requirements、frequency、availability_lag、preprocessing、missing_data_policy、source_evidence、implementation（language、function_name=compute_<id>、完整 Python code，函数签名必须是 compute_<id>(data, as_of)）、factor_status。每个 strategy 必须包含 strategy_id、name、universe、factor_inputs、factor_bindings（真实非零权重和角色）、factor_combination（method 和 formula）、ranking、filters、rebalance、entry_rule、exit_rule、position_sizing、risk、cost_model、signal_contract、implementation（完整 build_strategy_signals(context) Python code）、execution_status、backtest_status、paper_status。没有真实权重、因子绑定、组合公式、代码或信号合同必须阻断；禁止等权正式策略。不要声称回测通过、模拟盘可用或实盘交易；无法确认的字段写入 validation。`;
+
   const productCompositionPrompt = ` 项目级量化工程师 Skill v0：\n${quantEngineerSkillText}\n\n模型必须遵守 Skill 中的全文覆盖、因子组合、策略因子引用、代码和验证规则。\n工程流程必须区分素材与成品：factors 是因子，strategies 是可复用策略骨架，每个骨架须带 id 和 version；strategy 仅兼容首个骨架。完成不同因子的组合并装入骨架后，另行输出 strategy_products 数组。未完成装配时返回空数组，禁止把骨架直接当成新策略。每个组合成品必须包含 id、kind="assembled_strategy"、name、version、universe、ranking、rebalance、entry_rule、exit_rule、risk、implementation（组合完成后的实际代码），以及 assembly={status:"completed",skeleton:{id,version},combination_method:"weighted_sum",factor_bindings:[{factor_id,weight}]}。至少绑定两个不同的已定义因子，所有权重为明确非零数值；骨架引用和版本须能对应 strategies，factor_id 须能对应 factors。不要凭空填补缺失定义，不满足条件就写入 validation 并保持 strategy_products 为空。implementation.code 必须是完整、可保存为 .py 文件的实际代码，包含必要的数据接口、函数入口和返回值，禁止使用省略号、伪代码或“待实现”；只有组合成品经过用户确认后才能送入回测策略池。`;
   const userPrompt = JSON.stringify({ material: String(constrainedPayload.material || ''), files: constrainedPayload.files || [], options: constrainedPayload.options || {}, constraints: constrainedPayload.constraints });
   const endpoints = quantEngineerApiProtocol === 'responses'
