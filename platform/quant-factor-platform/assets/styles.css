@@ -3010,3 +3010,9 @@ meter {
 .quant-engineer-progress-bar { background: linear-gradient(90deg,#146eb4,#0f8b6f); border-radius: 99px; height: 100%; transition: width .35s ease; }
 .quant-engineer-progress-bar.is-error { background: #c24141; }
 .quant-engineer-progress-meta span:nth-child(2) { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.quant-engineer-page-tabs { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; display: flex; gap: 4px; padding: 4px; }
+.quant-engineer-page-tabs button { background: transparent; border: 0; border-radius: 6px; color: var(--muted); cursor: pointer; font-size: 13px; font-weight: 600; min-height: 36px; padding: 7px 16px; }
+.quant-engineer-page-tabs button:hover, .quant-engineer-page-tabs button.active { background: var(--primary-soft); color: var(--primary); }
+.quant-engineer-page-tabs button.active { font-weight: 700; }
+.quant-engineer-page[data-quant-mode="development"] .quant-engineer-library-pane, .quant-engineer-page[data-quant-mode="library"] .quant-engineer-development-pane { display: none; }

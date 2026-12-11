@@ -57,6 +57,19 @@ function updateCharCount() {
   setText('#quant-engineer-char-count', `${input?.value.length || 0} 字符`);
 }
 
+function setQuantEngineerPageMode(mode) {
+  const page = $('#quant-engineer-view');
+  if (!page) return;
+  const resolved = mode === 'library' ? 'library' : 'development';
+  page.dataset.quantMode = resolved;
+  $$('[data-quant-page-tab]').forEach((button) => {
+    const active = button.dataset.quantPageTab === resolved;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-selected', String(active));
+  });
+  if (resolved === 'library') loadDatabaseOverview();
+}
+
 function setInputTab(tab) {
   state.activeInput = tab;
   $$('[data-quant-input-tab]').forEach((button) => {
@@ -580,6 +593,8 @@ async function deleteDocument(documentId) {
 function mount() {
   if (!$('#quant-engineer-view')) return;
   $('#quant-engineer-material')?.addEventListener('input', () => { updateCharCount(); scheduleMaterialAutosave(); });
+  $$('[data-quant-page-tab]').forEach((button) => button.addEventListener('click', () => setQuantEngineerPageMode(button.dataset.quantPageTab)));
+  setQuantEngineerPageMode('development');
   $$('[data-quant-input-tab]').forEach((button) => button.addEventListener('click', () => setInputTab(button.dataset.quantInputTab)));
   $('#quant-engineer-history-search')?.addEventListener('input', renderHistoryDocuments);
   $('#quant-engineer-history-refresh')?.addEventListener('click', loadHistoryDocuments);
