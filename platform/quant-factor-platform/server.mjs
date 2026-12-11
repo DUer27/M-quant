@@ -8726,6 +8726,7 @@ function quantEngineerJobView(job) {
   return {
     id: job.id,
     status: job.status,
+    progress: job.progress || { value: 0, label: '等待开始' },
     createdAt: job.createdAt,
     startedAt: job.startedAt || null,
     completedAt: job.completedAt || null,
@@ -8737,9 +8738,12 @@ function quantEngineerJobView(job) {
 
 async function runQuantEngineerJob(job, payload) {
   job.status = 'running';
+  job.progress = { value: 12, label: '正在读取文件正文' };
   job.startedAt = new Date().toISOString();
   try {
+    job.progress = { value: 28, label: '全文解析完成，正在识别研究机制' };
     const result = await analyzeWithQuantEngineerApi(payload);
+    job.progress = { value: 68, label: '因子与策略结构已生成，正在校验代码和组合' };
     let saved = null;
     if (!result.duplicate) {
       saved = quantEngineerDb.saveAnalysis({
@@ -8750,12 +8754,15 @@ async function runQuantEngineerJob(job, payload) {
         title: result.strategy?.name || '量化工程分析',
       });
     }
+    job.progress = { value: 92, label: saved ? '正在写入数据库和完整策略池' : '结果已生成，检查重复分析状态' };
     job.status = 'completed';
     job.completedAt = new Date().toISOString();
     job.analysisId = saved?.id || null;
     job.result = result;
+    job.progress = { value: 100, label: result.duplicate ? '完成：重复结果未重复写入' : '完成：结果已保存' };
   } catch (error) {
     job.status = 'failed';
+    job.progress = { value: 100, label: '失败：请查看错误信息' };
     job.completedAt = new Date().toISOString();
     job.error = error?.message || String(error);
     console.error(`[quant-engineer-job ${job.id}]`, error);

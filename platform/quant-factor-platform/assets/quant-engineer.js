@@ -84,6 +84,14 @@ function setStepState(step, status) {
   if (status) element.classList.add(`is-${status}`);
 }
 
+function setAnalysisProgress(value, label, error = false) {
+  const progress = Math.max(0, Math.min(100, Number(value) || 0));
+  setText('#quant-engineer-progress-label', label || '分析中');
+  setText('#quant-engineer-progress-value', `${progress}%`);
+  const bar = $('#quant-engineer-progress-bar');
+  if (bar) { bar.style.width = `${progress}%`; bar.classList.toggle('is-error', error); }
+}
+
 function setRunning(running) {
   state.analyzing = running;
   const button = $('#quant-engineer-analyze');
@@ -348,11 +356,13 @@ async function runServerAnalysisJob(payload) {
   const started = await requestDatabase('/analyze/start', { method: 'POST', body: JSON.stringify(payload) });
   const jobId = started.jobId;
   if (!jobId) throw new Error('后台分析任务未创建');
+  setAnalysisProgress(8, '后台分析已启动');
   setText('#quant-engineer-run-status', '后台分析已启动');
   setText('#quant-engineer-input-status', '服务器后台正在持续分析；页面可以保持打开，也可以稍后回来查看结果。');
   while (true) {
     await new Promise((resolve) => setTimeout(resolve, 2000));
     const job = await requestDatabase(`/analyze/jobs/${encodeURIComponent(jobId)}`);
+    setAnalysisProgress(job.progress?.value ?? (job.status === 'queued' ? 8 : 35), job.progress?.label || (job.status === 'queued' ? '后台任务排队中' : '后台模型分析中'), job.status === 'failed');
     if (job.status === 'queued' || job.status === 'running') {
       setText('#quant-engineer-run-status', job.status === 'queued' ? '后台任务排队中' : '后台模型分析中');
       continue;
@@ -384,6 +394,7 @@ async function analyze() {
   };
   if (state.analyzing) return;
   setRunning(true);
+  setAnalysisProgress(4, '正在准备分析资料');
   let finalStatus = '生成失败', finalTone = 'watch';
   ['parse', 'factor', 'strategy', 'validate'].forEach((step) => setStepState(step, 'ready'));
   try {
@@ -401,6 +412,7 @@ async function analyze() {
       savedAnalysisId = completedJob.analysisId;
     }
     renderResult(result);
+    setAnalysisProgress(76, '模型返回完成，正在检查因子和策略');
     setSignal('engine', 'good', '生成接口已返回');
     try {
       if (result.duplicate) {
@@ -421,6 +433,7 @@ async function analyze() {
         const completed = analysis.strategyProducts?.length || 0;
         finalStatus = completed ? `已保存 ${completed} 个组合成品` : '研究结果已保存，代码成品未完成';
         finalTone = completed ? 'good' : 'pending';
+        setAnalysisProgress(96, completed ? `已保存 ${completed} 个完整策略` : '正在保存研究蓝图');
         setSignal('storage', 'good', `已保存 ${documentIds.length} 份资料`);
         setText('#quant-engineer-input-status', completed ? `已保存 ${completed} 个含代码的组合成品，可在“生成结果”旁加入回测池，或在“完整策略”中检查代码；尚未执行交易回测。` : `已保存研究蓝图，尚未产出可入池的组合代码成品。${analysis.productIssues?.[0]?.message || '需要生成器补齐 strategy_products、因子权重、骨架版本和实现代码。'}`);
       }
@@ -435,6 +448,7 @@ async function analyze() {
       setSignal('engine', 'error', '重复结果未保存');
       setText('#quant-engineer-input-status', '本次结果与历史分析完全相同，未重复写入数据库。请调整分析目标或重新选择资料范围。');
     } else {
+      setAnalysisProgress(100, '失败：请查看错误信息', true);
       setSignal('engine', 'error', '策略生成失败');
       setText('#quant-engineer-input-status', `本次未生成或保存策略：${error.message}`);
     }
@@ -443,6 +457,7 @@ async function analyze() {
     setText('#quant-engineer-run-status', finalStatus);
     $('#quant-engineer-run-status')?.classList.remove('neutral', 'pending', 'good', 'watch');
     $('#quant-engineer-run-status')?.classList.add(finalTone);
+    if (finalTone !== 'watch') setAnalysisProgress(100, finalStatus);
   }
 }
 
@@ -470,6 +485,7 @@ function clearAll() {
   updateCharCount();
   setText('#quant-engineer-source-count', '0'); setText('#quant-engineer-insight-count', '0'); setText('#quant-engineer-factor-count', '0'); setText('#quant-engineer-strategy-count', '0'); setText('#quant-engineer-factor-badge', '0');
   setText('#quant-engineer-run-status', '等待输入');
+  setAnalysisProgress(0, '等待开始');
   $('#quant-engineer-run-status')?.classList.remove('good', 'pending'); $('#quant-engineer-run-status')?.classList.add('neutral');
   $('#quant-engineer-save').disabled = true; $('#quant-engineer-export').disabled = true;
   $('#quant-engineer-file-list').innerHTML = '<span class="agent-empty-state">尚未选择文件</span>'; $('#quant-engineer-history-selected').hidden = true;
