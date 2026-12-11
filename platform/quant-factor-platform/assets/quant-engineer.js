@@ -84,6 +84,15 @@ function setStepState(step, status) {
   if (status) element.classList.add(`is-${status}`);
 }
 
+function setTokenUsage(usage) {
+  const label = $('#quant-engineer-token-usage');
+  if (!label) return;
+  if (!usage || !Number(usage.total_tokens)) { label.textContent = 'Token 用量：服务未返回'; return; }
+  const prompt = usage.prompt_tokens ? `输入 ${usage.prompt_tokens.toLocaleString()}` : '输入—';
+  const completion = usage.completion_tokens ? `输出 ${usage.completion_tokens.toLocaleString()}` : '输出—';
+  label.textContent = `Token 用量：${prompt} · ${completion} · 合计 ${Number(usage.total_tokens).toLocaleString()}`;
+}
+
 function setAnalysisProgress(value, label, error = false) {
   const progress = Math.max(0, Math.min(100, Number(value) || 0));
   setText('#quant-engineer-progress-label', label || '分析中');
@@ -325,6 +334,7 @@ function renderResult(result) {
   state.result = result;
   const { factors, strategy, validation, insights, meta } = result;
   const strategies = Array.isArray(result.strategies) && result.strategies.length ? result.strategies : [strategy];
+  setTokenUsage(result.usage);
   setText('#quant-engineer-source-count', String(meta.sourceCount));
   setText('#quant-engineer-insight-count', String(insights.length));
   setText('#quant-engineer-factor-count', String(factors.length));
@@ -486,6 +496,7 @@ function clearAll() {
   setText('#quant-engineer-source-count', '0'); setText('#quant-engineer-insight-count', '0'); setText('#quant-engineer-factor-count', '0'); setText('#quant-engineer-strategy-count', '0'); setText('#quant-engineer-factor-badge', '0');
   setText('#quant-engineer-run-status', '等待输入');
   setAnalysisProgress(0, '等待开始');
+  setTokenUsage(null);
   $('#quant-engineer-run-status')?.classList.remove('good', 'pending'); $('#quant-engineer-run-status')?.classList.add('neutral');
   $('#quant-engineer-save').disabled = true; $('#quant-engineer-export').disabled = true;
   $('#quant-engineer-file-list').innerHTML = '<span class="agent-empty-state">尚未选择文件</span>'; $('#quant-engineer-history-selected').hidden = true;

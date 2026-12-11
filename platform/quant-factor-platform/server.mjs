@@ -8338,6 +8338,15 @@ function validSignalContract(contract) {
   return ['signal_date', 'execution_not_before', 'selected_codes', 'target_weights', 'orders_or_intents', 'risk_flags'].every(key => outputs.has(key));
 }
 
+function normalizeQuantEngineerUsage(usage) {
+  if (!usage || typeof usage !== 'object') return null;
+  const prompt = Number(usage.prompt_tokens ?? usage.input_tokens ?? usage.inputTokens ?? usage.promptTokens ?? 0);
+  const completion = Number(usage.completion_tokens ?? usage.output_tokens ?? usage.outputTokens ?? usage.completionTokens ?? 0);
+  const total = Number(usage.total_tokens ?? usage.totalTokens ?? (prompt + completion));
+  if (![prompt, completion, total].some(value => Number.isFinite(value) && value > 0)) return null;
+  return { prompt_tokens: prompt || null, completion_tokens: completion || null, total_tokens: total || (prompt + completion), raw: usage };
+}
+
 function normalizeQuantEngineerResult(raw, payload) {
   const result = raw && typeof raw === 'object' ? raw : {};
   const options = payload.options || {};
@@ -8486,6 +8495,7 @@ function normalizeQuantEngineerResult(raw, payload) {
     strategy_products: result.strategy_products ?? [],
     validation: quantEngineerArray(rawValidation).slice(0, 12),
     execution_readiness: { factor_ready_count: factors.filter((factor) => factor.executable_status === 'ready').length, factor_blocked_count: factors.filter((factor) => factor.executable_status !== 'ready').length, strategy_status: strategy.executable_status, strategy_count: strategies.length, next_step: strategy.executable_status === 'ready' ? '可进入适配器和回测预检' : '补齐执行代码、入口/退出规则和数据字段后再进入回测' },
+    usage: normalizeQuantEngineerUsage(result._usage),
   };
 }
 
@@ -8573,7 +8583,9 @@ async function callQuantEngineerEndpoint(endpoint, payload, systemPrompt, userPr
     error.status = 502;
     throw error;
   }
-  return parseQuantEngineerJson(text);
+  const parsed = parseQuantEngineerJson(text);
+  if (body.usage) parsed._usage = body.usage;
+  return parsed;
 }
 
 function quantEngineerResultHash(result) {
@@ -8727,6 +8739,7 @@ function quantEngineerJobView(job) {
     id: job.id,
     status: job.status,
     progress: job.progress || { value: 0, label: '等待开始' },
+    usage: job.usage || job.result?.usage || null,
     createdAt: job.createdAt,
     startedAt: job.startedAt || null,
     completedAt: job.completedAt || null,
@@ -8759,6 +8772,7 @@ async function runQuantEngineerJob(job, payload) {
     job.completedAt = new Date().toISOString();
     job.analysisId = saved?.id || null;
     job.result = result;
+    job.usage = result.usage || null;
     job.progress = { value: 100, label: result.duplicate ? '完成：重复结果未重复写入' : '完成：结果已保存' };
   } catch (error) {
     job.status = 'failed';
