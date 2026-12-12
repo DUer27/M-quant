@@ -135,6 +135,10 @@ const elements = {
   operationsStrategyCount: document.querySelector('#operations-strategy-count'),
   operationsStrategyList: document.querySelector('#operations-strategy-list'),
   operationsStrategySearch: document.querySelector('#operations-strategy-search'),
+  operationsStrategyDetailDialog: document.querySelector('#operations-strategy-detail-dialog'),
+  operationsStrategyDetailClose: document.querySelector('#operations-strategy-detail-close'),
+  operationsStrategyDetailTitle: document.querySelector('#operations-strategy-detail-title'),
+  operationsStrategyDetailBody: document.querySelector('#operations-strategy-detail-body'),
   operationsPaperSyncStatus: document.querySelector('#operations-paper-sync-status'),
   operationsPaperSyncRetry: document.querySelector('#operations-paper-sync-retry'),
   operationsPaperSyncState: 'loading',
@@ -211,6 +215,8 @@ let currentPositionStressImportedIds = new Set();
 let currentStrategyDefinitions = [];
 let currentPositionStressRuns = [];
 let currentOperationsStrategies = [];
+let currentOperationsStrategyDetail = null;
+let currentOperationsStrategyCodeId = '';
 let currentPositionStressExplicitStrategyId = '';
 let positionStressKlinePeriod = 'daily';
 let positionStressKlineSearchTimer = 0;
@@ -2629,6 +2635,80 @@ async function changeOperationsPaperStrategy(strategyId, selected) {
   return response;
 }
 
+function operationsStrategyWeightText(weight) {
+  if (typeof weight !== 'number' || !Number.isFinite(weight)) return '未配置';
+  const sign = weight > 0 ? '+' : '';
+  return `${sign}${weight.toFixed(4)}（${(weight * 100).toFixed(2)}%）`;
+}
+
+function operationsStrategyListText(value, empty = '暂无') {
+  if (Array.isArray(value)) return value.length ? value.map((item) => `<li>${escapeHtml(item)}</li>`).join('') : `<li>${escapeHtml(empty)}</li>`;
+  return value ? `<li>${escapeHtml(value)}</li>` : `<li>${escapeHtml(empty)}</li>`;
+}
+
+function renderOperationsStrategyDetail(detail, codeId = '') {
+  const body = elements.operationsStrategyDetailBody;
+  if (!body || !detail) return;
+  const strategy = detail.strategy || {};
+  const factors = Array.isArray(detail.factors) ? detail.factors : [];
+  const artifacts = Array.isArray(detail.codeArtifacts) ? detail.codeArtifacts : [];
+  const activeArtifact = artifacts.find((item) => item.id === codeId) || artifacts[0] || null;
+  currentOperationsStrategyCodeId = activeArtifact?.id || '';
+  if (elements.operationsStrategyDetailTitle) elements.operationsStrategyDetailTitle.textContent = strategy.name || strategy.id || '策略详情';
+  body.innerHTML = `
+    <section class="operations-strategy-detail-summary">
+      <div class="operations-strategy-detail-kicker"><strong>${escapeHtml(strategy.id || '-')}</strong><span class="tag neutral">${escapeHtml(strategy.status || '未标注状态')}</span></div>
+      <p>${escapeHtml(strategy.objective || '暂无策略目标说明')}</p>
+      ${strategy.dataBasis ? `<small><strong>数据口径：</strong>${escapeHtml(strategy.dataBasis)}</small>` : ''}
+      ${strategy.validationState ? `<small><strong>验证状态：</strong>${escapeHtml(strategy.validationState)}</small>` : ''}
+    </section>
+    <section class="operations-strategy-detail-section">
+      <div class="operations-strategy-detail-section-head"><h3>因子权重</h3><span>${factors.length} 个因子</span></div>
+      ${factors.length ? `<div class="operations-strategy-factor-table-wrap"><table class="operations-strategy-factor-table"><thead><tr><th>因子</th><th>角色</th><th>权重</th><th>最佳周期</th><th>状态</th></tr></thead><tbody>${factors.map((factor) => `<tr><td><strong>${escapeHtml(factor.name || factor.factorId)}</strong><small>${escapeHtml(factor.factorId)}</small></td><td>${escapeHtml(factor.role || '-')}</td><td class="operations-strategy-weight">${escapeHtml(operationsStrategyWeightText(factor.weight))}</td><td>${escapeHtml(factor.bestHorizon || '-')}</td><td>${escapeHtml(factor.status || '-')}</td></tr>`).join('')}</tbody></table></div>` : '<p class="operations-strategy-detail-empty">当前策略没有登记因子权重。</p>'}
+    </section>
+    <section class="operations-strategy-detail-section operations-strategy-rules-grid">
+      <div><h3>排序公式</h3><p>${escapeHtml(strategy.rankingFormula || '暂无')}</p></div>
+      <div><h3>组合规则</h3><ul>${operationsStrategyListText(strategy.portfolioRules)}</ul></div>
+      <div><h3>入场规则</h3><ul>${operationsStrategyListText(strategy.entryRules)}</ul></div>
+      <div><h3>风险与过滤</h3><ul>${operationsStrategyListText(strategy.riskFilters)}</ul></div>
+    </section>
+    ${strategy.nextAction ? `<section class="operations-strategy-detail-section"><h3>下一步</h3><p>${escapeHtml(strategy.nextAction)}</p></section>` : ''}
+    <section class="operations-strategy-detail-section operations-strategy-code-section">
+      <div class="operations-strategy-detail-section-head"><div><h3>完整代码</h3><span>${escapeHtml(detail.note || '')}</span></div>${activeArtifact ? '<button type="button" class="button-lite" data-operations-copy-code>复制当前代码</button>' : ''}</div>
+      ${artifacts.length ? `<div class="operations-strategy-code-tabs" role="tablist" aria-label="策略代码版本">${artifacts.map((artifact) => `<button type="button" role="tab" aria-selected="${artifact.id === currentOperationsStrategyCodeId ? 'true' : 'false'}" class="${artifact.id === currentOperationsStrategyCodeId ? 'active' : ''}" data-operations-code-tab="${escapeHtml(artifact.id)}">${escapeHtml(artifact.label)}</button>`).join('')}</div><pre class="operations-strategy-code"><code>${escapeHtml(activeArtifact.code)}</code></pre><small class="operations-strategy-code-file">文件：${escapeHtml(activeArtifact.filename || '-')}</small>` : '<p class="operations-strategy-detail-empty">当前策略暂未登记可查看的完整 Python 代码。</p>'}
+    </section>
+  `;
+}
+
+async function openOperationsStrategyDetail(strategyId) {
+  const dialog = elements.operationsStrategyDetailDialog;
+  const body = elements.operationsStrategyDetailBody;
+  if (!dialog || !body) return;
+  const summary = currentOperationsStrategies.find((strategy) => strategy.id === strategyId);
+  currentOperationsStrategyDetail = null;
+  currentOperationsStrategyCodeId = '';
+  if (elements.operationsStrategyDetailTitle) elements.operationsStrategyDetailTitle.textContent = summary?.name || strategyId || '策略详情';
+  body.innerHTML = '<p class="operations-strategy-detail-loading">正在读取因子权重和完整代码…</p>';
+  if (typeof dialog.showModal === 'function' && !dialog.open) dialog.showModal();
+  else dialog.setAttribute('open', '');
+  try {
+    const detail = await request(`/strategy-api/strategy-detail?strategy=${encodeURIComponent(strategyId)}`);
+    currentOperationsStrategyDetail = detail;
+    renderOperationsStrategyDetail(detail);
+  } catch (error) {
+    body.innerHTML = `<p class="operations-strategy-detail-error">策略详情读取失败：${escapeHtml(error.message)}</p>`;
+  }
+}
+
+function closeOperationsStrategyDetail() {
+  const dialog = elements.operationsStrategyDetailDialog;
+  if (!dialog) return;
+  if (typeof dialog.close === 'function' && dialog.open) dialog.close();
+  else dialog.removeAttribute('open');
+  currentOperationsStrategyDetail = null;
+  currentOperationsStrategyCodeId = '';
+}
+
 function renderOperationsStrategies(signalPack) {
   const strategies = buildUnifiedStrategies(signalPack || {});
   currentOperationsStrategies = strategies;
@@ -2641,7 +2721,7 @@ function renderOperationsStrategies(signalPack) {
     const [statusLabel, statusTone] = labelForStatus(strategy.status);
     const selected = syncReady && elements.operationsPaperSelectedIds.has(strategy.id);
     const summary = strategy.objective || strategy.dataBasis || strategy.role || '暂无策略目标说明';
-    return `<article class="operations-strategy-item ${selected ? 'is-paper-selected' : ''}" role="listitem"><div class="operations-strategy-item-main"><strong>${escapeHtml(strategy.name || strategy.id || '未命名策略')}</strong><small>${escapeHtml(strategy.id || '-')}</small></div><span class="tag ${selected ? 'good' : statusTone}">${selected ? '已同步到模拟盘' : escapeHtml(statusLabel)}</span><p>${escapeHtml(summary)}</p><div class="operations-strategy-action"><button type="button" data-paper-select="${escapeHtml(strategy.id)}"${syncReady ? '' : ' disabled'}>${syncReady ? (selected ? '移除模拟盘' : '同步到模拟盘') : (elements.operationsPaperSyncState === 'loading' ? '正在确认同步状态' : '外部同步未连接')}</button></div></article>`;
+    return `<article class="operations-strategy-item ${selected ? 'is-paper-selected' : ''}" role="listitem"><div class="operations-strategy-item-main"><strong>${escapeHtml(strategy.name || strategy.id || '未命名策略')}</strong><small>${escapeHtml(strategy.id || '-')}</small></div><span class="tag ${selected ? 'good' : statusTone}">${selected ? '已同步到模拟盘' : escapeHtml(statusLabel)}</span><p>${escapeHtml(summary)}</p><div class="operations-strategy-action"><button type="button" class="button-lite" data-strategy-detail="${escapeHtml(strategy.id)}">查看详情</button><button type="button" data-paper-select="${escapeHtml(strategy.id)}"${syncReady ? '' : ' disabled'}>${syncReady ? (selected ? '移除模拟盘' : '同步到模拟盘') : (elements.operationsPaperSyncState === 'loading' ? '正在确认同步状态' : '外部同步未连接')}</button></div></article>`;
   }).join('') : '<div class="operations-strategy-empty">没有匹配的策略</div>';
 }
 
@@ -4563,6 +4643,11 @@ elements.operationsStrategySearch?.addEventListener('input', () => {
   renderOperationsStrategies({ strategies: currentOperationsStrategies });
 });
 elements.operationsStrategyList?.addEventListener('click', async (event) => {
+  const detailButton = event.target.closest('[data-strategy-detail]');
+  if (detailButton) {
+    await openOperationsStrategyDetail(detailButton.dataset.strategyDetail);
+    return;
+  }
   const button = event.target.closest('[data-paper-select]');
   if (!button) return;
   const strategyId = button.dataset.paperSelect;
@@ -4570,6 +4655,24 @@ elements.operationsStrategyList?.addEventListener('click', async (event) => {
   button.disabled = true;
   try { await changeOperationsPaperStrategy(strategyId, !selected); }
   catch (error) { button.disabled = false; window.alert(`策略${selected ? '移除' : '同步'}失败：${error.message}`); }
+});
+
+elements.operationsStrategyDetailClose?.addEventListener('click', closeOperationsStrategyDetail);
+elements.operationsStrategyDetailDialog?.addEventListener('click', (event) => {
+  if (event.target === elements.operationsStrategyDetailDialog) { closeOperationsStrategyDetail(); return; }
+  const tab = event.target.closest('[data-operations-code-tab]');
+  if (tab && currentOperationsStrategyDetail) {
+    renderOperationsStrategyDetail(currentOperationsStrategyDetail, tab.dataset.operationsCodeTab);
+    return;
+  }
+  const copyButton = event.target.closest('[data-operations-copy-code]');
+  if (copyButton && currentOperationsStrategyDetail) {
+    const artifact = currentOperationsStrategyDetail.codeArtifacts?.find((item) => item.id === currentOperationsStrategyCodeId);
+    if (!artifact) return;
+    const copyPromise = navigator.clipboard?.writeText(artifact.code);
+    if (copyPromise) copyPromise.then(() => { copyButton.textContent = '已复制'; setTimeout(() => { copyButton.textContent = '复制当前代码'; }, 1400); }).catch(() => { copyButton.textContent = '复制失败'; });
+    else copyButton.textContent = '当前浏览器不支持复制';
+  }
 });
 
 

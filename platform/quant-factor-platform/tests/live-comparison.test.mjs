@@ -27,7 +27,8 @@ function fixture(t){
   t.after(async()=>{await service.close();rmSync(root,{recursive:true,force:true,maxRetries:3});});
   return {root,service,status};
 }
-const files=root=>readdirSync(root,{recursive:true}).map(String).sort();
+// 允许新增共用数据的成功核验凭证；任务、结果和错误仍不得落盘。
+const files=root=>readdirSync(root,{recursive:true}).map(String).filter(file=>!/^outputs[\\/]long-backtest[\\/]validation-cache(?:[\\/]|$)/.test(file)).sort();
 async function finish(service,id){const until=Date.now()+30000;let job;do{await new Promise(resolve=>setTimeout(resolve,20));job=service.get(id);}while(job.status==='running'&&Date.now()<until);assert.equal(job.status,'succeeded',job.error);return service.takeResult(id);}
 
 test('池内策略不因未预验收、缺数据或日期越界而禁选，范围信息仅作提示',()=>{
@@ -77,6 +78,8 @@ test('缺数据或规则的策略可提交，运行后逐条返回错误，未�
   const {root,service}=fixture(t),before=files(root),spec=service.spec();
   assert.ok(spec.strategies.length>=13);assert.equal(Object.hasOwn(spec.strategies.find(row=>row.id==='capital_follow_v0'),'canRunBacktest'),false);assert.equal(Object.hasOwn(spec.strategies.find(row=>row.id==='capital_follow_v0'),'reason'),false);assert.equal(spec.strategies.find(row=>row.id==='capital_follow_v0').canSelect,true);
   const missing=await finish(service,service.create({...input,strategyIds:['capital_follow_v0']}).id);assert.equal(missing.rows.length,0);assert.equal(missing.unavailable[0].status,'STRATEGY_ADAPTER_REQUIRED');assert.match(missing.unavailable[0].exception.stack,/executeLiveComparisonStrategy/);
+  assert.match(missing.unavailable[0].reason,/capital_follow_v0.*可执行规则/);assert.doesNotMatch(missing.unavailable[0].reason,/缺少历史资金流/);
+  assert.equal(missing.unavailable[0].error.code,'STRATEGY_ADAPTER_REQUIRED');assert.match(missing.unavailable[0].error.traceback,/live-comparison-execution\.mjs:\d+/);
   const outside=await finish(service,service.create({...input,end:'2026-11-30'}).id);assert.equal(outside.rows.length,0);assert.equal(outside.unavailable[0].status,'DATA_RANGE_MISSING');
   assert.throws(()=>service.create({...input,strategyIds:['unknown']}),/没有策略/);
   assert.deepEqual(files(root),before);
@@ -101,6 +104,13 @@ test('上市已有三年数据的年度核心入口在工作进程执行，无�
   const result=await finish(service,service.create({...input,start:'2023-01-02',end:'2023-01-13'}).id);
   assert.equal(result.unavailable.length,0);assert.equal(result.rows.length,1);assert.equal(result.rows[0].universeId,'all_a');assert.equal(result.rows[0].requestedStart,'2023-01-02');
   assert.ok(result.rows[0].evidence.fills>0);assert.deepEqual(files(root),before);
+  assert.equal(result.rows[0].provenance.dataValidation.market,'full');
+  const repeated=await finish(service,service.create({...input,start:'2023-01-02',end:'2023-01-13'}).id);
+  assert.equal(repeated.rows[0].provenance.dataValidation.integrity,'cached');assert.equal(repeated.rows[0].provenance.dataValidation.market,'cached');assert.equal(repeated.rows[0].provenance.dataValidation.factors,'cached');
+  assert.notEqual(repeated.rows[0].runId,result.rows[0].runId);assert.deepEqual(repeated.rows[0].metrics,result.rows[0].metrics);
+  const receipts=readdirSync(join(root,'outputs/long-backtest/validation-cache'),{recursive:true}).map(String).filter(name=>name.endsWith('.gz'));
+  assert.equal(receipts.length,3);assert.ok(receipts.every(name=>/(?:^|[\\/])(integrity|market-[a-f0-9]+|factors-[a-f0-9]+)\.json\.gz$/.test(name)));
+  assert.deepEqual(files(root),before);
 });
 
 test('实际重新执行多策略，无归档、无报告文件，读完立即释放，重复计算使用新运行ID',async t=>{
@@ -123,9 +133,30 @@ test('输入篡改会使本次执行失败，不读取旧收益，仍不写文�
   assert.equal(result.rows.length,0);assert.match(result.unavailable[0].reason,/SHA-256/);assert.deepEqual(files(root),before);
 });
 
+test('上次异常不写回策略或缓存成禁用原因，修复当前输入后同一策略直接重跑成功',async t=>{
+  const {root,service}=fixture(t),source=readCoreSnapshot(root),file=join(root,'outputs/core-backtest/snapshots',source.manifest.snapshotId,'data.json');
+  const original=readFileSync(file),before=files(root);writeFileSync(file,'{}');
+  const failed=await finish(service,service.create(input).id);assert.equal(failed.rows.length,0);assert.ok(failed.unavailable[0].error.traceback);
+  writeFileSync(file,original);
+  assert.ok(service.spec().strategies.every(row=>row.canSelect&&!Object.hasOwn(row,'reason')));
+  const retry=await finish(service,service.create(input).id);assert.equal(retry.rows.length,1);assert.equal(retry.unavailable.length,0);assert.deepEqual(files(root),before);
+});
+
+test('三年混合请求保留能运行的年度结果，另一策略缺历史股票池只返回当次异常',async t=>{
+  const root=mkdtempSync(join(tmpdir(),'mquant-live-long-errors-'));writeLongSnapshotFixture(root);const before=files(root);
+  const service=createLiveComparisonService({projectRoot:root,getStrategies:()=>[{id:'capital_follow_v0',name:'资金策略',reason:'旧的固定失败原因不应读取'}]});
+  t.after(async()=>{await service.close();rmSync(root,{recursive:true,force:true,maxRetries:3});});
+  const result=await finish(service,service.create({...input,start:'2023-01-02',end:'2023-01-13',strategyIds:[input.strategyIds[0],'kline_assisted_confirmation','capital_follow_v0']}).id);
+  assert.deepEqual(result.executionSummary,{requested:3,succeeded:1,failed:2});assert.equal(result.rows[0].strategyId,input.strategyIds[0]);
+  const kline=result.unavailable.find(row=>row.strategyId==='kline_assisted_confirmation');assert.equal(kline.status,'HISTORICAL_UNIVERSE_REQUIRED');assert.match(kline.error.traceback,/auditLongData/);
+  assert.match(kline.reason,/csi300.*all_a/);assert.ok(result.unavailable.every(row=>!row.reason.includes('旧的固定失败原因')));assert.deepEqual(files(root),before);
+});
+
 test('新确认入池的工程师成品自动加入目录并能实时重算，无需手工添加策略ID',async t=>{
   const {root}=fixture(t),engineerRoot=mkdtempSync(join(tmpdir(),'mquant-live-engineer-')),database=createQuantEngineerDb({platformRoot:engineerRoot});t.after(()=>{database.close();rmSync(engineerRoot,{recursive:true,force:true,maxRetries:3});});
-  const product=database.saveAnalysis({result:makeAssembledResult()}).strategyProducts[0],definition=database.publishStrategyProduct(product.id).strategy;
+  const candidate=makeAssembledResult();candidate.strategy_products[0].signal_contract={inputs:candidate.factors.map(factor=>factor.id),outputs:['signal_date','execution_not_before','selected_codes','target_weights','orders_or_intents','risk_flags'],timing:{signalTime:'after_close',fillTime:'next_open'}};
+  const analysis=database.saveAnalysis({result:candidate});assert.deepEqual(analysis.productIssues,[]);
+  const product=analysis.strategyProducts[0],definition=database.publishStrategyProduct(product.id).strategy;
   const getDefinitions=()=>[definition],core=createCoreBacktestService({projectRoot:root,getDefinitions});
   const service=createLiveComparisonService({projectRoot:root,getDefinitions,getExecutionStatus:()=>core.spec()});t.after(()=>service.close());
   assert.equal(service.spec().strategies.find(row=>row.id===definition.id).canSelect,true);
@@ -138,7 +169,8 @@ test('取消和超时均终止工作进程并释放，不能读取过期结果',
   const service=createLiveComparisonService({projectRoot:root,getExecutionStatus:()=>status,now:()=>time,workerFactory:()=>{const worker=new EventEmitter();worker.terminate=async()=>{terminated++;};return worker;}});t.after(()=>service.close());
   const job=service.create(input);assert.throws(()=>service.create(input),/正在计算/);
   await service.cancel(job.id);assert.equal(terminated,1);assert.throws(()=>service.get(job.id),/已释放/);
-  const next=service.create(input);time=61*60*1000;assert.equal(service.get(next.id).status,'failed');assert.equal(terminated,2);
+  const next=service.create(input);time=61*60*1000;assert.equal(service.get(next.id).status,'cancelling');
+  await new Promise(resolve=>setImmediate(resolve));assert.equal(service.get(next.id).status,'failed');assert.equal(terminated,2);
   time+=11*60*1000;assert.throws(()=>service.get(next.id),/已释放/);
 });
 

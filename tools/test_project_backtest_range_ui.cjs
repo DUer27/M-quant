@@ -10,7 +10,7 @@ const {chromium}=require(path.join(os.homedir(),'.cache/codex-runtimes/codex-pri
   const {writeLongSnapshotFixture}=await import(pathToFileURL(path.join(platform,'tests/fixtures/long-snapshot-fixture.mjs')));
   const {createStrategyBacktestService}=await import(pathToFileURL(path.join(platform,'backtest/service.mjs')));
   const fixture=writeLongSnapshotFixture(temporary),requests=[],errors=[],checks=[],controls={failSummary:true};
-  const handler=createStrategyBacktestService({projectRoot:temporary,getLiveStrategies:()=>[],getDefinitions:()=>[],
+  const handler=createStrategyBacktestService({projectRoot:temporary,getLiveStrategies:()=>[{id:'capital_follow_v0',name:'运行时异常验收策略'}],getDefinitions:()=>[],
     sendJson:(res,value,status=200)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8'});res.end(JSON.stringify(value));},
     readJsonBody:async req=>{let body='';for await(const part of req)body+=part;return JSON.parse(body||'{}');}});
   async function invoke(method,url,body){
@@ -26,7 +26,7 @@ const {chromium}=require(path.join(os.homedir(),'.cache/codex-runtimes/codex-pri
   assert.ok(!markup.includes('id="db-annual-backtest"'));assert.ok(!markup.includes('annual-backtest-loader.js'));
   const fragment=markup.slice(markup.indexOf('          <h3>项目原策略回测</h3>'),markup.indexOf('        <div id="position-stress-view"'));
   const html=`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/assets/styles.css"><link rel="stylesheet" href="/assets/data-backtest.css"></head><body><main><div id="data-backtest-view" class="view db-page active">${fragment}</main><script type="module" src="/assets/data-backtest.js"></script></body></html>`;
-  const output=path.join(project,'outputs/audits/project-backtest-range-20261205');fs.mkdirSync(output,{recursive:true});
+  const output=process.env.MQUANT_UI_OUTPUT||path.join(project,'outputs/audits/project-backtest-range-20261205');fs.mkdirSync(output,{recursive:true});
   let browser;
   try{
     browser=await chromium.launch({headless:true,channel:'msedge'});
@@ -51,6 +51,15 @@ const {chromium}=require(path.join(os.homedir(),'.cache/codex-runtimes/codex-pri
     assert.equal(await f('start').inputValue(),'2023-01-01');assert.equal(await f('end').inputValue(),'2025-12-31');assert.equal(await f('universe').inputValue(),'all_a');
     assert.equal(await page.locator('#db-form').count(),1);assert.equal(await page.locator('[data-annual]').count(),0);
     checks.push('只有原项目回测表单，原开始/结束日期直接可选2023—2025，无年度折叠区或独立按钮');
+    const beforeUnsupported=fs.readdirSync(temporary,{recursive:true}).map(String).sort();
+    await f('strategy').selectOption('capital_follow_v0');assert.equal(await f('run').isDisabled(),false);
+    assert.equal(await f('start').inputValue(),'2023-01-01');assert.equal(await f('end').inputValue(),'2025-12-31');
+    assert.doesNotMatch(await f('strategy-adaptation').innerText(),/暂缓|缺少历史|尚未适配/);
+    await f('run').click();await f('message').filter({hasText:'STRATEGY_ADAPTER_REQUIRED'}).waitFor();
+    assert.match(await f('message').innerText(),/core-service\.mjs:\d+/);
+    assert.deepEqual(fs.readdirSync(temporary,{recursive:true}).map(String).sort(),beforeUnsupported);
+    await f('strategy').selectOption('core_volume_price_trend_v1');
+    checks.push('未预验收策略可直接运行，真实接口当场返回错误码与代码行号，不创建失败档案；切换策略保留三年日期');
     async function run(start,end){
       await f('start').fill(start);await f('end').fill(end);await f('run').click();
       if(controls.failSummary){
@@ -77,14 +86,21 @@ const {chromium}=require(path.join(os.homedir(),'.cache/codex-runtimes/codex-pri
     checks.push('同一入口可运行完整三年，727日卡顿修复和完整曲线展示机制保留（此处日历为合成样例）');
     await f('save-result').click();await f('save-status').filter({hasText:'已保存'}).waitFor();
     assert.equal(requests.findLast(row=>row.path.endsWith('/database/save')).body.engine,'annual');
-    assert.equal(requests.filter(row=>row.method==='POST'&&row.path==='/strategy-backtest-api/runs').length,3);
+    assert.equal(requests.filter(row=>row.method==='POST'&&row.path==='/strategy-backtest-api/runs').length,4);
     assert.ok(!requests.some(row=>row.path.startsWith('/strategy-backtest-api/annual/')));
     checks.push('任务记录、保存归档沿用原区域，归档类别正确；前端不再请求独立年度接口');
     await page.screenshot({path:path.join(output,'original-form-desktop.png'),fullPage:true});
     await page.setViewportSize({width:390,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     await page.screenshot({path:path.join(output,'original-form-mobile.png'),fullPage:true});
+    await page.setViewportSize({width:1440,height:1000});const beforeBatch=requests.length;
+    await f('run-all').click();await f('batch-status').filter({hasText:'批量回测结束。'}).waitFor({timeout:60000});
+    const batchPosts=requests.slice(beforeBatch).filter(row=>row.method==='POST'&&row.path==='/strategy-backtest-api/runs');
+    assert.equal(batchPosts.length,await f('strategy').locator('option').count());assert.equal(batchPosts[0].body.strategy.id,'capital_follow_v0');
+    assert.ok(batchPosts.every(row=>row.body.period.start==='2023-01-01'&&row.body.period.end==='2025-12-31'));
+    assert.match(await f('batch-status').innerText(),/运行时异常验收策略.*STRATEGY_ADAPTER_REQUIRED/);assert.match(await f('batch-status').innerText(),/核心量价.*已完成并归档/);
+    checks.push('原批量按钮提交全部策略；首条抛错后核心策略仍成功，所有请求保留三年区间，不偷换为短期窗口');
     assert.deepEqual(errors,[]);
-    const result={scope:'offline_intercepted_ui_actual_api_worker_synthetic_data_only',checks,errors,posts:3,externalNetwork:false};
+    const result={scope:'offline_intercepted_ui_actual_api_worker_synthetic_data_only',checks,errors,posts:requests.filter(row=>row.method==='POST'&&row.path==='/strategy-backtest-api/runs').length,externalNetwork:false};
     fs.writeFileSync(path.join(output,'validation.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));
   }finally{if(browser)await browser.close();fs.rmSync(temporary,{recursive:true,force:true});}
 })().catch(error=>{console.error(error);process.exitCode=1;});

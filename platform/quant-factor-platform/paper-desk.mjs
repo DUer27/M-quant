@@ -3,8 +3,8 @@ import {join} from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {newPaperExecution,executePaperAction,paperExecutionView,auditPaperExecution,paperHash} from './paper-execution.mjs';
 const uuid=id=>typeof id==='string'&&/^[0-9a-f-]{36}$/.test(id);
-export function createPaperDesk({projectRoot,now=()=>new Date(),timers=true}={}) {
-  const dir=join(projectRoot,'outputs/live-market-data/paper-desk'),index=join(dir,'active.json');
+export function createPaperDesk({projectRoot,now=()=>new Date(),timers=true,storageDirectory}={}) {
+  const dir=storageDirectory||join(projectRoot,'outputs/live-market-data/paper-desk'),index=join(dir,'active.json');
   const read=file=>existsSync(file)?JSON.parse(readFileSync(file,'utf8')):null;
   const atomic=(file,data)=>{mkdirSync(dir,{recursive:true});const tmp=file+'.'+randomUUID()+'.tmp';writeFileSync(tmp,JSON.stringify(data,null,2));renameSync(tmp,file);};
   const path=id=>{if(!uuid(id))throw Error('账户编号无效');return join(dir,id+'.json');};

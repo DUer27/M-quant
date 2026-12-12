@@ -328,6 +328,16 @@
               <div id="operations-strategy-list" class="operations-strategy-list" role="list" aria-live="polite"></div>
             </div>
           </section>
+          <dialog id="operations-strategy-detail-dialog" class="operations-strategy-detail-dialog" aria-labelledby="operations-strategy-detail-title">
+            <div class="operations-strategy-detail-head">
+              <div>
+                <p class="eyebrow">Strategy Detail</p>
+                <h2 id="operations-strategy-detail-title">策略详情</h2>
+              </div>
+              <button id="operations-strategy-detail-close" type="button" class="button-lite">关闭</button>
+            </div>
+            <div id="operations-strategy-detail-body" class="operations-strategy-detail-body">正在读取策略详情…</div>
+          </dialog>
           <div hidden aria-hidden="true">
             <select id="universe"><option>沪深300</option></select>
             <select id="benchmark"><option value="000300.SH">沪深300</option></select>
@@ -887,7 +897,7 @@
 
           <section id="backtest-database-panel" class="panel br-panel" aria-labelledby="br-title">
             <div class="panel-head"><div><p class="eyebrow">Strategy Comparison</p><h3 id="br-title">策略实时回测对比</h3></div><span class="tag neutral">本次重新计算 · 对比不保存</span></div>
-            <p class="db-help">从项目策略池选择数据齐备的策略，使用共同区间重新回测后对比收益、风险与21项指标。下方历史记录单独查询，不参与本次计算。</p>
+            <p class="db-help">池内策略均可直接选择并运行，使用共同区间重新计算。每条策略在本次执行时读取数据和规则，异常显示错误码与调用堆栈，其他策略继续；本次结果和异常不保存。</p>
             <div class="br-stats" aria-label="数据库概况"><div><span>已归档回测</span><strong data-br="count">--</strong></div><div><span>项目策略回测</span><strong data-br="project-count">--</strong></div><div><span>独立验证回测</span><strong data-br="validation-count">--</strong></div><div><span>实际覆盖年份</span><strong data-br="years">--</strong></div></div>
             <form data-br="filters" class="br-filters">
               <label>回测类别<select data-br="engine"><option value="project">项目策略</option><option value="core">项目策略 · 区间</option><option value="annual">项目策略 · 连续年度</option><option value="short">独立验证策略</option><option value="all">全部类别</option></select></label>
@@ -1018,8 +1028,9 @@
               <button id="db-retry" type="button" class="db-button" hidden>重新加载</button>
               <button id="db-retry-result" type="button" class="db-button" hidden>重新读取结果</button>
               <button id="db-retry-status" type="button" class="db-button" hidden>重新读取任务状态</button>
-              <div class="db-footer-actions"><button id="db-export" type="button" class="db-button" disabled>导出参数</button><button id="db-run" type="button" class="db-button db-button-primary" disabled>运行所选策略</button><button id="db-run-all" type="button" class="db-button" disabled>批量回测已接通策略</button><button id="db-cancel" type="button" class="db-button" disabled>取消任务</button></div>
+              <div class="db-footer-actions"><button id="db-export" type="button" class="db-button" disabled>导出参数</button><button id="db-run" type="button" class="db-button db-button-primary" disabled>运行所选策略</button><button id="db-run-all" type="button" class="db-button" disabled>逐条回测全部策略</button><button id="db-cancel" type="button" class="db-button" disabled>取消任务</button></div>
               <p id="db-batch-status" class="db-help" role="status" aria-live="polite" hidden></p>
+              <p class="db-help"><a href="/paper/strategies/">进入实时策略模拟</a>：盘中持续接收行情并由盘中版本生成模拟信号，使用独立账户。</p>
               <label class="db-help">原策略运行记录<select id="db-history"><option value="">尚无记录</option></select></label>
             </section>
 
@@ -1625,8 +1636,8 @@
         console.error('Return mapping interface failed to load', error);
       });
     </script>
-    <script type="module" src="/assets/data-backtest.js?v=20261212-daily-state"></script>
-    <script type="module" src="/assets/live-comparison.js?v=20261207-replace-running"></script>
+    <script type="module" src="/assets/data-backtest.js?v=20261212-daily-state-validation"></script>
+    <script type="module" src="/assets/live-comparison.js?v=20261212-shared-validation"></script>
     <script type="module" src="/assets/quant-engineer.js?v=20261204-incomplete-records"></script>
     <script>
       document.querySelector('#mquant-logout')?.addEventListener('click', async () => {

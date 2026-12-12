@@ -1,4 +1,5 @@
 import { ASSEMBLED_EXECUTION_CONTRACT, assessAssembledExecution } from './backtest/assembled-contract.mjs';
+import {isPythonStrategy,describePythonStrategy} from './backtest/python-contract.mjs';
 
 export function createQuantEngineerPoolApi({ database, sendJson, readJsonBody }) {
   return async function handleQuantEngineerPoolApi(req, res, pathname) {
@@ -11,6 +12,7 @@ export function createQuantEngineerPoolApi({ database, sendJson, readJsonBody })
         version: 'quant-engineer-product-pool.v1',
         publish: { method: 'POST', path: '/quant-engineer-api/strategy-products/{productId}/publish', body: { confirmed: true } },
         inputKind: 'assembled_strategy',
+        inputKinds: ['assembled_strategy','python_strategy'],
         lists: ['/strategy-api/definitions', '/strategy-backtest-api/strategies', '/strategy-backtest-api/database'],
         idempotent: true,
         note: '工程师先组合因子与骨架，生成并保存策略成品；确认后才发布成品。骨架与单独因子没有入池接口。',
@@ -32,7 +34,7 @@ export function createQuantEngineerPoolApi({ database, sendJson, readJsonBody })
       }
       if (req.method === 'GET' && match[2] === '/execution') {
         const product = database.getStrategyProduct(productId);
-        sendJson(res, product ? { productId, ...assessAssembledExecution(product.definition), scope: ASSEMBLED_EXECUTION_CONTRACT.scope } : { error: '组合成品不存在' }, product ? 200 : 404);
+        sendJson(res, product ? { productId, ...(isPythonStrategy(product.definition)?describePythonStrategy(product.definition):assessAssembledExecution(product.definition)), scope: isPythonStrategy(product.definition)?'python_daily_source_execution':ASSEMBLED_EXECUTION_CONTRACT.scope } : { error: '组合成品不存在' }, product ? 200 : 404);
         return true;
       }
       if (req.method === 'GET' && !match[2]) {
