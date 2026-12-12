@@ -1,3 +1,4 @@
+import {createRunPreview} from './run-preview.mjs';
 import {existsSync,readFileSync,writeFileSync,mkdirSync,renameSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -57,16 +58,16 @@ export function createLongBacktestService({projectRoot,python=process.env.PYTHON
     if(active||preparing)throw blocked('已有年度任务运行中');const prepared=prepareLongConfig(input),availability=inspectLongSnapshot(projectRoot);
     if(!availability.available)throw blocked('全A年度数据未就绪：'+availability.message,availability.code);
     const manifest=availability.manifest;
-    const files=['long-data.mjs','long-validation-cache.mjs','long-engine.mjs','long-worker.mjs','account-engine.mjs','corporate-actions.mjs','market-rules.mjs','metrics.mjs','contracts.mjs','spec.mjs','adapters/core-volume-price.mjs','adapters/kline-confirmation.mjs','kline-factors.mjs','factor-availability.mjs'];
+    const files=['run-preview.mjs','long-data.mjs','long-validation-cache.mjs','long-engine.mjs','long-worker.mjs','account-engine.mjs','corporate-actions.mjs','market-rules.mjs','metrics.mjs','contracts.mjs','spec.mjs','adapters/core-volume-price.mjs','adapters/kline-confirmation.mjs','kline-factors.mjs','factor-availability.mjs'];
     const codeHashes=Object.fromEntries(files.map(name=>[name,createHash('sha256').update(readFileSync(fileURLToPath(new URL(name,import.meta.url)))).digest('hex')]));
     const id=randomUUID(),directory=join(runs,id),jobPath=join(directory,'job.json'),job={runId:id,status:'running',createdAt:new Date().toISOString(),config:prepared.config,configHash:prepared.configHash,snapshotId:manifest.snapshotId,codeHashes,progress:{phase:'auditing',processed:0,total:0}};
     atomic(jobPath,job);let worker;
     try{worker=workerFactory?workerFactory(job):new Worker(new URL('./long-worker.mjs',import.meta.url),{execArgv:[],workerData:{projectRoot,runId:id,config:prepared.config,snapshotId:manifest.snapshotId,codeHashes}});}
     catch(e){atomic(jobPath,{...job,status:'failed',error:e.message});throw e;}
-    active={id,worker};
+    active={id,worker,preview:createRunPreview({runId:id})};
     function finish(status,extra={}){if(active?.id!==id)return;atomic(jobPath,{...get(id),...extra,status,finishedAt:new Date().toISOString()});active=null;}
     worker.on('message',event=>{if(active?.id!==id||active.stopping)return;try{
-      if(event.type==='progress')atomic(jobPath,{...get(id),progress:event.progress});
+      if(event.type==='progress')atomic(jobPath,{...get(id),progress:active.preview.receive(event.progress)});
       else if(event.type==='failure')finish('failed',{error:event.message,errorCode:event.code});
       else if(event.type==='result'){
         const report={...event.report,createdAt:job.createdAt,finishedAt:new Date().toISOString()};
@@ -92,5 +93,5 @@ export function createLongBacktestService({projectRoot,python=process.env.PYTHON
   function result(id){if(get(id).status!=='succeeded')throw blocked('年度任务尚未成功，不展示收益');return read(join(runs,id,'result.json'));}
   function resultFile(id){if(get(id).status!=='succeeded')throw blocked('年度任务尚未成功，不展示收益');const file=join(runs,id,'result.json');if(!existsSync(file))throw Object.assign(Error('年度完整报告文件缺失，请检查服务器归档'),{status:404});return file;}
   function summary(id){resultFile(id);return readReportView(join(runs,id));}
-  return {spec,prepare,create,list,get,cancel,result,summary,resultFile,availability:()=>({...inspectLongSnapshot(projectRoot),activeRunId:active?.id||null})};
+  return {spec,prepare,create,list,get:id=>{const job=get(id);return active?.id===id?active.preview.attach(job):job;},cancel,result,summary,resultFile,availability:()=>({...inspectLongSnapshot(projectRoot),activeRunId:active?.id||null})};
 }

@@ -1,5 +1,5 @@
-import {mountShortBacktest} from './short-backtest.js?v=20261207-replace-running';
-import {mountCoreBacktest} from './core-backtest.js?v=20261208-archive';
+import {mountShortBacktest} from './short-backtest.js?v=20261212-daily-state';
+import {mountCoreBacktest} from './core-backtest.js?v=20261212-daily-state';
 import {mountPaperInputs} from './paper-inputs-ui.js?v=20261208-archive';
 import {strategySelectionName} from './strategy-labels.js';
 import {STRATEGY_POOL_UPDATED} from './strategy-pool-events.js';

@@ -14,12 +14,16 @@ import {readPoolSnapshot,preparePoolConfig} from './pool-data.mjs';
 import {createLiveComparisonService,createLiveComparisonApi} from './live-comparison-service.mjs';
 import {createBacktestRunCoordinator} from './run-coordinator.mjs';
 import {createPaperInputService} from './paper-input-service.mjs';
+import {createGapAuditService} from './gap-audit-service.mjs';
 
-export function createStrategyBacktestService({ sendJson, readJsonBody, projectRoot, getLiveStrategies, getDefinitions, workerFactories={},python=process.env.PYTHON||'python' }) {
+export function createStrategyBacktestService({ sendJson, readJsonBody, projectRoot, getLiveStrategies, getDefinitions, workerFactories={},python=process.env.PYTHON||'python',paperAutoSync=null }) {
   const database=projectRoot?createResultsDatabase({projectRoot}):null;
   const completed=engine=>(job,report)=>{
-    try{return {status:'saved',...database.archive(engine,job,report)};}
-    catch(error){console.error('回测结果待同步：',error.message);return {status:'pending',error:error.message};}
+    let archived;
+    try{archived={status:'saved',...database.archive(engine,job,report)};}
+    catch(error){console.error('回测结果待同步：',error.message);archived={status:'pending',error:error.message};}
+    if(paperAutoSync)try{archived.paperSync=paperAutoSync.enqueue(engine,job);}catch(error){archived.paperSync={state:'failed',error:error.message};}
+    return archived;
   };
   const catalog=projectRoot?createProjectStrategyCatalog({projectRoot,getLiveStrategies,getDefinitions}):null;
   const handleDatabase=createResultsApi({database,sendJson,readJsonBody,getStrategies:()=>catalog?.list().strategies||[]});
@@ -28,6 +32,7 @@ export function createStrategyBacktestService({ sendJson, readJsonBody, projectR
   const annual=projectRoot?createLongBacktestService({projectRoot,onCompleted:completed('annual'),workerFactory:workerFactories.annual}):null;
   const execution=core&&annual?createProjectExecution({core,annual}):null;
   const paperInputs=projectRoot?createPaperInputService({projectRoot,python,workerFactory:workerFactories.paperInput}):null;
+  const gapAudit=projectRoot?createGapAuditService({projectRoot,workerFactory:workerFactories.gapAudit}):null;
   const liveComparison=projectRoot?createLiveComparisonService({projectRoot,getStrategies:()=>catalog?.list().strategies||[],getDefinitions,getExecutionStatus:()=>core.spec(),workerFactory:workerFactories.comparison}):null;
   const coordinator=createBacktestRunCoordinator();
   const start=(service,input,afterRunId,options)=>coordinator.start({create:()=>service.create(input,options),get:id=>service.get(id),cancel:(id,options)=>service.cancel(id,options),afterRunId});
@@ -40,6 +45,28 @@ export function createStrategyBacktestService({ sendJson, readJsonBody, projectR
     if (!pathname.startsWith('/strategy-backtest-api/')) return false;
     try {
       if(req.method==='POST'&&(req.headers['x-backtest-data-source']||req.headers['x-backtest-paper-snapshot'])&&!['/strategy-backtest-api/runs','/strategy-backtest-api/preflight'].includes(pathname))throw Object.assign(Error('此入口不支持模拟盘冻结输入，请使用项目策略回测入口'),{status:400});
+      if(pathname==='/strategy-backtest-api/paper-sync'||pathname.startsWith('/strategy-backtest-api/paper-sync/')){
+        if(!paperAutoSync){sendJson(res,{enabled:false,records:[],counts:{}});return true;}
+        if(req.method==='GET'&&pathname==='/strategy-backtest-api/paper-sync'){sendJson(res,paperAutoSync.status());return true;}
+        if(req.method==='POST'&&['/strategy-backtest-api/paper-sync/retry','/strategy-backtest-api/paper-sync/settings'].includes(pathname)){
+          if(req.headers['sec-fetch-site']==='cross-site'||req.headers.origin&&new URL(req.headers.origin).host!==req.headers.host){sendJson(res,{error:'只允许从本平台修改自动同步'},403);return true;}
+          const input=await readJsonBody(req);sendJson(res,pathname.endsWith('/retry')?paperAutoSync.retry(input):paperAutoSync.setEnabled(input));return true;
+        }
+        sendJson(res,{error:'自动同步接口不存在'},404);return true;
+      }
+      if(pathname==='/strategy-backtest-api/gap-audit'||pathname.startsWith('/strategy-backtest-api/gap-audit/')){
+        if(!gapAudit){sendJson(res,{error:'缺口审计尚未连接项目目录'},503);return true;}
+        const params=new URL(req.url,'http://localhost').searchParams;
+        if(new Set(params.keys()).size!==[...params.keys()].length)throw Object.assign(Error('审计参数不能重复'),{status:400});
+        if(req.method==='GET'&&pathname==='/strategy-backtest-api/gap-audit'){if(params.size)throw Object.assign(Error('状态接口不接受参数'),{status:400});sendJson(res,gapAudit.summary());return true;}
+        if(req.method==='GET'&&pathname==='/strategy-backtest-api/gap-audit/stocks'){sendJson(res,gapAudit.detail(Object.fromEntries(params)));return true;}
+        if(req.method==='POST'&&pathname==='/strategy-backtest-api/gap-audit/run'){
+          if(req.headers['sec-fetch-site']==='cross-site'||req.headers.origin&&new URL(req.headers.origin).host!==req.headers.host){sendJson(res,{error:'只允许从本平台运行缺口审计'},403);return true;}
+          if(params.size)throw Object.assign(Error('运行接口不接受查询参数'),{status:400});
+          sendJson(res,gapAudit.start(await readJsonBody(req)),202);return true;
+        }
+        sendJson(res,{error:'缺口审计接口不存在'},404);return true;
+      }
       if(pathname.startsWith('/strategy-backtest-api/paper-inputs/')){
         if(req.method==='POST'&&req.headers.origin&&new URL(req.headers.origin).host!==req.headers.host){sendJson(res,{error:'只允许从本平台准备模拟盘回测输入'},403);return true;}
         if(req.method==='GET'&&pathname==='/strategy-backtest-api/paper-inputs/status'){sendJson(res,paperInputs.status());return true;}

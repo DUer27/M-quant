@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>M-quant · 回测联动日K模拟</title><link rel="stylesheet" href="/paper/assets/css/backtest.css"><link rel="stylesheet" href="/paper/assets/css/trade-points.css?v=20261208"><link rel="stylesheet" href="/assets/paper-input-readiness.css?v=20261208-range"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>M-quant · 回测联动日K模拟</title><link rel="stylesheet" href="/paper/assets/css/backtest.css"><link rel="stylesheet" href="/paper/assets/css/trade-points.css?v=20261208"></head>
 <body><main class="workspace">
-  <header class="page-head"><div><p class="eyebrow">M-QUANT / PAPER</p><h1>回测联动 · 日K模拟</h1><p>固定策略与数据，逐个交易日观察信号、成交与账户变化。</p></div><nav aria-label="工作台"><a href="/#data-backtest">数据回测</a><a href="/paper/">行情与历史模拟</a><button id="refresh" type="button">刷新</button></nav></header>
+  <header class="page-head"><div><p class="eyebrow">M-QUANT / PAPER</p><h1>回测联动 · 日K模拟</h1><p>固定策略与数据，逐个交易日观察信号、成交与账户变化。</p></div><nav aria-label="工作台"><a href="/paper/backtest-data/">回测同步数据</a><a href="/#data-backtest">数据回测</a><a href="/paper/">行情与历史模拟</a><button id="refresh" type="button">刷新</button></nav></header>
   <p id="notice" role="status" aria-live="polite">正在检测数据与账户…</p>
   <div class="grid">
     <section class="card" aria-labelledby="data-title"><div class="card-head"><h2 id="data-title">数据与模拟进度</h2><span class="tag" id="execution-badge">历史策略回放</span></div>
-      <label for="execution-mode">执行方式</label><select id="execution-mode"><option value="history">历史回放 · 逐日查看已重算结果</option><option value="step">逐日执行与恢复 · 每次实际执行一日</option></select><p class="muted" id="execution-help">历史回放与逐日执行使用独立账户，切换方式不会迁移或改写旧账户。</p>
+      <label for="execution-mode">执行方式</label><select id="execution-mode"><option value="auto">自动同步回放 · 独立数据副本</option><option value="history">历史回放 · 逐日查看已重算结果</option><option value="step">逐日执行与恢复 · 每次实际执行一日</option></select><p class="muted" id="execution-help">历史回放与逐日执行使用独立账户，切换方式不会迁移或改写旧账户。</p>
       <p id="source-state">核验快照中…</p><p class="muted" id="annual-state"></p>
-      <details class="paper-input-readiness" id="input-readiness-panel"><summary>同源数据准入检查</summary><p>检查所选回测区间能否重新冻结模拟盘日K；已有账户继续使用原绑定版本。</p><button id="input-readiness-check" type="button">检查数据依赖</button><div id="input-readiness" role="status" aria-live="polite">选择成功回测后，可检查对应区间；也可检查当前默认范围。</div><a href="/#data-backtest">前往数据回测选择区间并冻结</a></details>
+      <p class="muted">行情覆盖和数据缺口请前往 <a href="/#data-backtest">数据回测 → 缺口审计</a> 查看；冻结前准入核验保留在数据档案中。</p>
       <label for="reference">从成功回测导入配置</label><select id="reference"><option value="">读取归档…</option></select>
       <div class="actions"><button id="create" class="primary" type="button" disabled>创建独立日K模拟账户</button></div>
       <label for="accounts">已保存的联动账户</label><select id="accounts"><option value="">尚未选择账户</option></select>
@@ -39,4 +39,4 @@
       <p id="fee-summary" class="muted"></p><details><summary>配置详情</summary><pre id="config">尚未选择账户</pre></details>
     </section>
   </div><footer>历史策略回放仅覆盖已验收的固定区间；不接入实时自动交易。旧模拟账户继续通过原入口使用。</footer>
-</main><script type="module" src="/paper/assets/js/backtest-ui.js?v=20261208-step"></script></body></html>
+</main><script type="module" src="/paper/assets/js/backtest-ui.js?v=20261211-auto-sync"></script><script src="/assets/paper-auto-sync.js?v=20261211" defer></script></body></html>
