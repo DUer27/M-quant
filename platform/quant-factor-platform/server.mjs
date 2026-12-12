@@ -2275,7 +2275,11 @@ function buildJoinQuantCsv(options = {}) {
 
 function findLiveStrategy(strategyId) {
   const signalPack = buildLiveStrategySignals();
-  const strategy = signalPack.strategies.find((item) => item.id === strategyId);
+  const candidates = [
+    ...(Array.isArray(signalPack.strategies) ? signalPack.strategies : []),
+    ...(Array.isArray(signalPack.formalStrategies) ? signalPack.formalStrategies : []),
+  ];
+  const strategy = candidates.find((item) => item.id === strategyId);
   return { signalPack, strategy };
 }
 
