@@ -60,3 +60,8 @@ outputs/long-backtest/manifest-history/
 outputs/long-backtest/validation-cache/
 outputs/long-backtest/.annual-data-install.lock
 outputs/long-backtest/snapshots/*/*.installing
+
+# Local gap audit results are independent of portable code and input archives.
+outputs/backtest-gap-audit/
+outputs/backtest-paper-sync/
+outputs/live-market-data/backtest-auto-sync/

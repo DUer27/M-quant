@@ -37,6 +37,7 @@ import { createSourceRefresh } from './source-refresh.mjs';
 import { createPaperReplay } from './paper-replay.mjs';
 import {createPaperBacktest} from './paper-backtest.mjs';
 import {createPaperStep} from './paper-step.mjs';
+import {createPaperAutoSync} from './paper-auto-sync.mjs';
 import {initializeDailyDataBundle} from './daily-data-bundle.mjs';
 import {createDailyBundleManager} from './daily-data-bundle-manager.mjs';
 import {createIndependentDaily} from './independent-daily.mjs';
@@ -89,7 +90,8 @@ const quantEngineerSkillText = existsSync(quantEngineerSkillPath) ? readFileSync
 const outputPath = (...parts) => join(projectRoot, 'outputs', ...parts);
 const bundledPythonPath = '/Users/Admin/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3';
 const pythonExecutable = existsSync(bundledPythonPath) ? bundledPythonPath : (process.env.PYTHON || 'python3');
-const handleStrategyBacktestApi = createStrategyBacktestService({ sendJson, readJsonBody,projectRoot,python:pythonExecutable,
+const paperAutoSync=createPaperAutoSync({projectRoot});
+const handleStrategyBacktestApi = createStrategyBacktestService({ sendJson, readJsonBody,projectRoot,python:pythonExecutable,paperAutoSync,
   getLiveStrategies:()=>{const pack=buildLiveStrategySignals();return [...(pack.formalStrategies||[]),...(pack.strategies||[])];},
   getDefinitions:()=>getStrategyDefinitions() });
 const researchData = createResearchMarketData({ projectRoot, platformRoot: root, pythonExecutable, sendJson });
@@ -9900,7 +9902,12 @@ async function readPaperBody(req) {
   return JSON.parse(Buffer.concat(chunks).toString('utf8'));
 }
 function handlePaperRequest(req, res, pathname) {
+  const receivedDataQuery=()=>{const params=new URL(req.url,'http://localhost').searchParams;if(new Set(params.keys()).size!==[...params.keys()].length)throw Object.assign(Error('查看参数不能重复'),{status:400});return Object.fromEntries(params);};
   const paperReads={
+    '/paper/api/backtest-data':()=>paperAutoSync.dataBrowser.catalog(receivedDataQuery()),
+    '/paper/api/backtest-data/detail':()=>paperAutoSync.dataBrowser.detail(receivedDataQuery()),
+    '/paper/api/backtest-data/stocks':()=>paperAutoSync.dataBrowser.stocks(receivedDataQuery()),
+    '/paper/api/backtest-data/bars':()=>paperAutoSync.dataBrowser.bars(receivedDataQuery()),
     '/market-center/api/status':()=>marketCenter.status(),
     '/market-center/api/registry':()=>marketRegistry.status(),
     '/market-center/api/master':()=>marketCenter.master(Object.fromEntries(new URL(req.url,'http://localhost').searchParams)),
@@ -9917,6 +9924,11 @@ function handlePaperRequest(req, res, pathname) {
     '/paper/api/replay/instruction-contract':()=>paperReplay.instructionContract(),
     '/paper/api/replay/accounts':()=>paperReplay.accounts(),
     '/paper/api/replay/export':()=>paperReplay.exportAccount(),
+    '/paper/api/backtest-auto/readiness':()=>paperAutoSync.readiness(),
+    '/paper/api/backtest-auto/accounts':()=>({accounts:paperAutoSync.list()}),
+    '/paper/api/backtest-auto/state':()=>paperAutoSync.view(new URL(req.url,'http://localhost').searchParams.get('id')),
+    '/paper/api/backtest-auto/chart':()=>{const params=new URL(req.url,'http://localhost').searchParams;return paperAutoSync.chart(params.get('id'),params.get('code'));},
+    '/paper/api/backtest-auto/export':()=>paperAutoSync.exportAccount(new URL(req.url,'http://localhost').searchParams.get('id')),
     '/paper/api/backtest/readiness':()=>paperBacktest.readiness(),
     '/paper/api/backtest/accounts':()=>({accounts:paperBacktest.list()}),
     '/paper/api/backtest/state':()=>paperBacktest.view(new URL(req.url,'http://localhost').searchParams.get('id')),
@@ -9960,6 +9972,7 @@ function handlePaperRequest(req, res, pathname) {
     '/paper/api/replay/instruction-preview':body=>paperReplay.previewInstruction(body),
     '/paper/api/replay/instruction-submit':body=>paperReplay.submitInstruction(body),
     '/paper/api/replay/restore':body=>paperReplay.restore(body),
+    '/paper/api/backtest-auto/advance':body=>paperAutoSync.advance(body),
     '/paper/api/backtest/begin':body=>paperBacktest.begin(body),
     '/paper/api/backtest/advance':body=>paperBacktest.advance(body),
     '/paper/api/backtest-step/begin':body=>paperStep.begin(body),
@@ -9998,6 +10011,10 @@ function handlePaperRequest(req, res, pathname) {
     if (!existsSync(path) || !statSync(path).isFile()) { sendError(res, '资源不存在', 404); return true; }
     res.writeHead(200, {'Cache-Control':'no-store', 'Content-Type':contentTypes[extname(path)] || 'application/json; charset=utf-8'});
     createReadStream(path).pipe(res); return true;
+  }
+  if(pathname==='/paper/backtest-data/'||pathname==='/paper/backtest-data'){
+    if(req.method!=='GET'){sendError(res,'同步数据模块只支持读取',405);return true;}
+    res.writeHead(200,{'Cache-Control':'no-store','Content-Type':'text/html; charset=utf-8'});createReadStream(join(paperTerminalRoot,'backtest-data.html')).pipe(res);return true;
   }
   if(pathname==='/paper/backtest/'||pathname==='/paper/backtest'){
     res.writeHead(200,{'Cache-Control':'no-store','Content-Type':'text/html; charset=utf-8'});

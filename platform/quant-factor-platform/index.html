@@ -22,7 +22,8 @@
     <link rel="stylesheet" href="/assets/comparison-charts.css?v=20261201" />
     <link rel="stylesheet" href="/assets/history-data.css?v=20261128" />
     <link rel="stylesheet" href="/assets/collection-workspace.css?v=20261207-workspace" />
-  </head>
+  <link rel="stylesheet" href="/assets/gap-audit.css?v=20261211">
+</head>
   <body>
     <div class="app-shell">
       <aside class="sidebar">
@@ -867,10 +868,10 @@
             <details id="db-archive-prepare"><summary>新建档案与数据检查</summary>
               <p class="db-help" id="db-paper-coverage"></p>
               <label>核验策略<select id="db-paper-audit-strategy"><option value="core_volume_price_trend_v1">核心量价趋势策略</option><option value="kline_assisted_confirmation">K线辅助确认</option></select></label>
-              <details class="paper-input-readiness" id="db-paper-readiness-panel" open><summary>数据准入与区间冻结</summary>
+              <details class="paper-input-readiness" id="db-paper-readiness-panel" open><summary>冻结前准入核验</summary>
                 <p>选择区间生成独立数据档案。保存完成后，点击档案中的“用于回测”才会切换当前回测输入。</p>
                 <div class="pir-controls"><label>冻结开始日期<input id="db-paper-start" type="date" aria-label="冻结开始日期"></label><label>冻结结束日期<input id="db-paper-end" type="date" aria-label="冻结结束日期"></label></div>
-                <button id="db-paper-check" class="db-button" type="button">检查所选区间</button><div id="db-paper-readiness" role="status" aria-live="polite"></div>
+                <button id="db-paper-check" class="db-button" type="button">核验冻结条件</button><div id="db-paper-readiness" role="status" aria-live="polite"></div>
               </details>
               <div class="db-archive-actions"><button id="db-paper-prepare" class="db-button" type="button" disabled>校验并保存数据档案</button><button id="db-paper-refresh" class="db-button" type="button">刷新准备状态</button></div>
               <p class="db-help" id="db-paper-status" role="status"></p><details><summary>全A与其他区间的准入条件</summary><p class="db-help" id="db-paper-blockers"></p></details>
@@ -1627,5 +1628,7 @@
         location.href = '/login';
       });
     </script>
-  </body>
+  <script src="/assets/gap-audit.js?v=20261211" defer></script>
+<script src="/assets/paper-auto-sync.js?v=20261211" defer></script>
+</body>
 </html>

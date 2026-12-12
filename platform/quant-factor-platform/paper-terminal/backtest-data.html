@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>M-quant · 回测同步数据</title><link rel="stylesheet" href="/paper/assets/css/backtest.css"><link rel="stylesheet" href="/paper/assets/css/backtest-data.css"></head>
+<body><main class="workspace received-workspace">
+  <header class="page-head"><div><p class="eyebrow">M-QUANT / PAPER DATA</p><h1>回测同步数据</h1><p class="muted">专门查看模拟盘已接收的独立副本、数据范围和关联账户。</p></div><nav aria-label="模拟盘模块"><a href="/paper/">模拟盘工作台</a><a href="/paper/backtest/">回测联动</a><button id="received-refresh" type="button">刷新列表</button></nav></header>
+  <p class="received-notice">只读模拟盘接收目录，不读取回测源或发送队列。行情仅显示至关联账户当前模拟日；完整参考报告与未来记录不在此导出。</p>
+  <p id="received-message" role="status" aria-live="polite">正在读取接收目录…</p>
+  <div id="received-counts" class="metrics received-counts" aria-label="已接收数据概况"></div>
+  <div class="received-grid">
+    <section class="card" aria-labelledby="received-list-title"><div class="card-head"><h2 id="received-list-title">已接收数据包</h2><span class="tag">模拟侧独立目录</span></div>
+      <form id="received-filter" class="received-controls"><label>搜索<input id="received-search" type="search" placeholder="策略、回测ID或输入SHA" maxlength="100"></label><label>类型<select id="received-state"><option value="all">全部</option><option value="account">有关联模拟账户</option><option value="reference_only">仅报告与配置</option><option value="damaged">接收记录异常</option></select></label><button type="submit">筛选</button></form>
+      <div class="received-scroll"><table><thead><tr><th>策略 / 来源回测</th><th>区间</th><th>接收类型</th><th>查看</th></tr></thead><tbody id="received-rows"></tbody></table></div>
+      <div class="received-pagination"><button id="received-prev" type="button">上一页</button><span id="received-page" class="muted"></span><button id="received-next" type="button">下一页</button></div>
+      <p class="muted">列表核对接收记录和配置副本；打开详情后复核完整数据包SHA。</p>
+    </section>
+    <section class="card" aria-labelledby="received-detail-title"><div class="card-head"><h2 id="received-detail-title">数据包详情</h2><span id="received-verified" class="tag">未选择</span></div><div id="received-detail"><p class="empty">从左侧选择一个数据包。</p></div></section>
+  </div>
+  <section id="received-market" class="card received-market" hidden aria-labelledby="received-market-title"><div class="card-head"><h2 id="received-market-title">当前模拟日可见行情</h2><span id="received-visible" class="tag"></span></div>
+    <form id="received-stock-filter" class="received-controls"><label>股票代码或名称<input id="received-stock-search" type="search" maxlength="100"></label><button type="submit">筛选股票</button></form>
+    <div class="received-grid"><div><div class="received-scroll"><table><thead><tr><th>股票代码</th><th>名称</th><th>行情</th></tr></thead><tbody id="received-stocks"></tbody></table></div><div class="received-pagination"><button id="received-stock-prev" type="button">上一页</button><span id="received-stock-page" class="muted"></span><button id="received-stock-next" type="button">下一页</button></div></div>
+    <div><h3 id="received-bars-title">选择股票查看最近30条可见日K</h3><p id="received-bars-message" role="status"></p><div class="received-scroll"><table><thead><tr><th>日期</th><th>开盘</th><th>最高</th><th>最低</th><th>收盘</th><th>成交量 / 股</th></tr></thead><tbody id="received-bars"></tbody></table></div></div></div>
+  </section>
+  <footer>本模块不修改数据、不推进账户、不采集行情。进入关联账户后才能执行模拟操作。</footer>
+</main><script type="module" src="/paper/assets/js/backtest-data.js"></script></body></html>
