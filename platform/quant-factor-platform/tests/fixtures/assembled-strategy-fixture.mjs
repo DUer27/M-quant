@@ -6,6 +6,7 @@ export function makeAssembledResult() {
   const skeleton = { ...ASSEMBLED_SKELETON, universe: '沪深300逐日历史成分', ranking: '候选内截面平均百分位秩加权', rebalance: '每5交易日', risk: '等权、单股上限与剩余现金' };
   const product = {
     id: 'assembled_audit_v1', kind: 'assembled_strategy', name: '首版组合信号验收样例（非模型生成）', version: '1',
+    signal_contract: { inputs: factors.map(factor=>factor.id), outputs: ['signal_date','execution_not_before','selected_codes','target_weights','orders_or_intents','risk_flags'], timing: { signalTime:'after_close',fillTime:'next_open' } },
     universe: '沪深300逐日历史成分；排除ST；上市满60交易日', ranking: '0.7*rank(trend_alignment)+0.2*rank(volume_price_confirmation)+0.1*(1-rank(crowding_risk))',
     rebalance: '每5交易日收盘后生成信号，之后交易日开盘执行', entry_rule: '拥挤风险不高于0.8的候选按组合分数取前2只，同分按代码升序', exit_rule: '调仓时退出未入选标的', risk: '最多2只、总仓位0.8、单股上限0.4，余下现金',
     assembly: { status: 'completed', skeleton: { id: skeleton.id, version: skeleton.version }, combination_method: 'weighted_sum', factor_bindings: [{ factor_id: 'trend_alignment', weight: 0.7 }, { factor_id: 'volume_price_confirmation', weight: 0.2 }, { factor_id: 'crowding_risk', weight: 0.1 }] },

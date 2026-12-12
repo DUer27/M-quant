@@ -11,6 +11,7 @@ import {historicalExecutionRule,feesOnDate} from './market-rules.mjs';
 import {FEE_RULES} from './short-data.mjs';
 
 export const poolHash=value=>createHash('sha256').update(typeof value==='string'||Buffer.isBuffer(value)?value:canonicalJson(value)).digest('hex');
+export const usesShortPoolRules=(config,spec=poolStrategy(config.strategy.id))=>spec.feeModel==='short_202611'&&config.period.start>=FEE_RULES.validFrom&&config.period.end<=FEE_RULES.validThrough;
 const validDay=day=>typeof day==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(day)&&new Date(day+'T00:00:00Z').toISOString().slice(0,10)===day;
 export function poolDefaultConfig(spec,period){
   const config=structuredClone(DEFAULT_BACKTEST_CONFIG);
@@ -30,7 +31,6 @@ export function preparePoolConfig(input,snapshot){
   if(patch.strategy.variant!==defaults.strategy.variant||patch.strategy.version!=='v1')throw poolBlocked('策略执行口径或版本不符');
   if(patch.universe.id!==spec.universe||patch.universe.membership!==defaults.universe.membership||patch.universe.includeDelisted!==defaults.universe.includeDelisted||patch.benchmark.id!==defaults.benchmark.id||patch.universe.minListedTradingDays!==60)throw poolBlocked('策略股票池、基准或上市过滤与原始输入不一致');
   if(patch.period.endPolicy!=='explicit'||patch.period.start<snapshot.period.start||patch.period.end>snapshot.period.end)throw poolBlocked(`本策略输入仅覆盖 ${snapshot.period.start} 至 ${snapshot.period.end}，请明确选择其中区间`);
-  if(spec.feeModel==='short_202611'&&(patch.period.start<FEE_RULES.validFrom||patch.period.end>FEE_RULES.validThrough))throw poolBlocked('所选区间超出已核验短期交易规则范围');
   // 复用公共参数、交易时序、费用和风险边界校验，再恢复已登记的策略身份。
   const validated=prepareBacktestConfig({...patch,strategy:DEFAULT_BACKTEST_CONFIG.strategy,universe:{...patch.universe,id:'csi500',membership:'point_in_time',includeDelisted:true}}).config;
   const config={...validated,strategy:patch.strategy,universe:patch.universe};
@@ -53,6 +53,7 @@ export function readPoolSnapshot(projectRoot,strategyId){
 }
 export function validatePoolData(snapshot,config){
   const spec=poolStrategy(config.strategy.id);
+  const shortRules=usesShortPoolRules(config,spec);
   if(snapshot.schema!=='pool-backtest-snapshot.v1'||snapshot.strategyId!==spec.id||snapshot.variant!==(spec.variant||POOL_VARIANT)||snapshot.universe.id!==spec.universe)throw poolBlocked('输入快照策略、口径或股票池不匹配');
   if(spec.universe!=='fixed_research'&&snapshot.universe.membership!==config.universe.membership)throw poolBlocked('输入历史成分口径不匹配');
   if(!Array.isArray(snapshot.sourceFiles)||!snapshot.sourceFiles.length||snapshot.sourceFiles.some(row=>!row.file||!/^[a-f0-9]{64}$/.test(row.sha256)))throw poolBlocked('输入缺少来源文件指纹');
@@ -72,7 +73,7 @@ export function validatePoolData(snapshot,config){
       const row=byDay.get(date);if(!row||row.code!==code||row.adjustflag!=='3'||!['0','1'].includes(row.tradestatus)||!['0','1'].includes(row.isST))throw poolBlocked(`${code} ${date} 缺少明确原价或历史交易状态`);
       for(const key of ['open','high','low','close','preclose','volume','amount'])if(typeof row[key]!=='number'||!Number.isFinite(row[key]))throw poolBlocked(`${code} ${date} 缺少 ${key}`);
       if(Math.min(row.open,row.high,row.low,row.close,row.preclose)<=0||row.volume<0||row.amount<0||row.high<Math.max(row.open,row.low,row.close)||row.low>Math.min(row.open,row.high,row.close)||row.tradestatus==='1'&&!row.volume)throw poolBlocked('行情或成交状态冲突');
-      if(date!==baseDate&&row.tradestatus==='1'&&spec.feeModel!=='short_202611')historicalExecutionRule(code,date,row,stock);
+      if(date!==baseDate&&row.tradestatus==='1'&&!shortRules)historicalExecutionRule(code,date,row,stock);
       bars[code][date]=row;
     }
   }
@@ -102,7 +103,7 @@ export function validatePoolData(snapshot,config){
   }
   const benchmark=Object.fromEntries(snapshot.benchmark.rows.map(row=>[row.date,row.close]));
   if(new Set(snapshot.benchmark.rows.map(row=>row.date)).size!==snapshot.benchmark.rows.length)throw poolBlocked('基准日期重复');
-  for(const date of [baseDate,...dates]){if(!(benchmark[date]>0))throw poolBlocked(date+'基准行情缺失');if(spec.feeModel!=='short_202611')feesOnDate(date);}
+  for(const date of [baseDate,...dates]){if(!(benchmark[date]>0))throw poolBlocked(date+'基准行情缺失');if(!shortRules&&date!==baseDate)feesOnDate(date);}
   const corporate=prepareCorporateActions(stocks,calendar,config.period.start,config.period.end);
   return {dates,baseDate,bars,benchmark,corporateSchedule:corporate.schedule,requiredDates,
     audit:{status:'passed_for_pool_snapshot',strategyId:spec.id,tradingDays:dates.length,symbols:Object.keys(stocks).length,universe:spec.universe,membershipPolicy:config.universe.membership,hindsightSelected:spec.universe==='fixed_research',excludedRows,factorNames:Object.keys(spec.factors),sourcePolicy:snapshot.sourcePolicy,sourceFiles:snapshot.sourceFiles,sourceScriptSha256:snapshot.sourceScriptSha256,corporateActions:corporate.audit,limitations:[spec.boundary,snapshot.sourcePolicy]}};

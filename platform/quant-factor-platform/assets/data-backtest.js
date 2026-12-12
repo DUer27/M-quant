@@ -1,5 +1,5 @@
 import {mountShortBacktest} from './short-backtest.js?v=20261212-daily-state';
-import {mountCoreBacktest} from './core-backtest.js?v=20261212-daily-state';
+import {mountCoreBacktest} from './core-backtest.js?v=20261212-daily-state-validation';
 import {mountPaperInputs} from './paper-inputs-ui.js?v=20261208-archive';
 import {strategySelectionName} from './strategy-labels.js';
 import {STRATEGY_POOL_UPDATED} from './strategy-pool-events.js';
@@ -20,7 +20,7 @@ async function request(path, options = {}) {
   try{
     const response=await fetch(`/strategy-backtest-api/${path}`,{...fetchOptions,cache:'no-store',signal:controller.signal,headers:{'Content-Type':'application/json',...fetchOptions.headers,...inputHeaders}});
     const data=await response.json();
-    if(!response.ok)throw Object.assign(new Error(data.error||`请求失败（${response.status}）`),{status:response.status,code:data.code});
+    if(!response.ok){const details=data.exception;throw Object.assign(new Error(details?`${details.name} [${details.code}]: ${details.message}\n${details.traceback}`:data.error||`请求失败（${response.status}）`),{status:response.status,code:details?.code||data.code,errorDetails:details});}
     return data;
   }catch(error){if(controller.signal.aborted)throw Error('请求超时；服务器任务状态需重新查询，不会自动重新提交回测。');throw error;}
   finally{clearTimeout(timer);}
@@ -28,6 +28,7 @@ async function request(path, options = {}) {
 
 function message(text, tone = '') {
   field('message').textContent = text;
+  field('message').style.whiteSpace = 'pre-wrap';
   field('message').dataset.tone = tone;
 }
 
@@ -47,10 +48,9 @@ function updateStrategyState(){
   const strategy=state.catalog.find(row=>row.id===field('strategy').value);
   for(const id of ['universe','benchmark','rebalance','selection','holdings','max-weight','end-policy'])field(id).disabled=!!strategy?.lockedStrategyRules;
   field('strategy-source').textContent=strategy?`策略ID：${strategy.id}；来源：${strategy.sources.join('；')}；${strategy.implementation}`:'项目策略池未找到所选策略';
-  const adaptation=strategy?.adaptation;
-  field('strategy-adaptation').textContent=adaptation?`类型：${adaptation.familyLabel}；${adaptation.statusLabel}。${strategy.canRunBacktest?(strategy.executionBoundary?.length?strategy.executionBoundary.join('；'):'按所选日期核验历史输入并执行策略。'):strategy.executionReason||'请按本路线的规则和数据缺口处理。'}`:'正在读取策略适配状态';
-  field('validate').disabled=!strategy?.canConfigure;
-  field('config-help').textContent=strategy?.canRunBacktest?`已接通${strategy.name}。可运行${strategy.availableRange.start}至${strategy.availableRange.end}。${strategy.lockedStrategyRules?'选股、调仓、股票池及仓位采用已确认成品配置；修改策略规则请保存并确认新成品版本。':'可单独运行或批量运行全部已接通策略。'}`:strategy?.canConfigure?'已连接项目策略定义，可先检查所选历史范围和配置。':'该策略的执行接口和专属参数尚未适配；可先检查数据。';
+  field('strategy-adaptation').textContent=strategy?'直接提交本策略；本次执行时读取数据、解析规则并返回具体异常。':'正在读取所选策略';
+  field('validate').disabled=!strategy?.id;
+  field('config-help').textContent=strategy?.lockedStrategyRules?'使用已确认成品的股票池和规则；可直接运行，修改规则请确认新成品版本。':'池内策略均可直接提交；无需预先通过数据检查。单条异常不影响其他策略。';
   if(state.paperInput?.isPaper()){
     const supported=['core_volume_price_trend_v1','kline_assisted_confirmation'].includes(strategy?.id);
     const range=state.paperInput.range();
@@ -125,7 +125,7 @@ function invalidate() {
 }
 
 function renderStrategyOptions(selectedId) {
-  field('strategy').replaceChildren(...state.catalog.map(row=>{const option=document.createElement('option');option.value=row.id;option.textContent=`${strategySelectionName(row.name)}${row.adaptation?.requiresFinancials?'（财报型，后续接入）':''}`;return option;}));
+  field('strategy').replaceChildren(...state.catalog.map(row=>{const option=document.createElement('option');option.value=row.id;option.textContent=strategySelectionName(row.name);return option;}));
   if (state.catalog.some(row => row.id === selectedId)) field('strategy').value = selectedId;
 }
 
@@ -143,7 +143,7 @@ async function refreshStrategyCatalog(strategyId = null) {
     state.pendingStrategyId = null;
     if (field('strategy').value !== previous) {
       const chosen=state.catalog.find(row=>row.id===field('strategy').value);
-      if(chosen?.defaultConfig){const current=readForm(),config=clone(chosen.defaultConfig);config.account=current.account;config.costs=current.costs;config.statistics=current.statistics;if(current.period.endPolicy==='explicit'&&current.period.start>=chosen.availableRange.start&&current.period.end<=chosen.availableRange.end)config.period=current.period;setForm(config);}
+      if(chosen?.defaultConfig){const current=readForm(),config=clone(chosen.defaultConfig);config.account=current.account;config.costs=current.costs;config.statistics=current.statistics;if(current.period.endPolicy==='explicit')config.period=current.period;setForm(config);}
       invalidate();
       updateStrategyState();
       message('已选中入池策略，请查看执行适配状态及数据检查结果。');
@@ -170,7 +170,7 @@ async function load() {
     field('secondary-metrics').innerHTML = spec.metrics.filter((m) => !primaryIds.includes(m.id)).map((m) => `<article class="db-secondary-metric" data-db-metric="${esc(m.id)}" title="${esc(m.formula)}"><span>${esc(m.label)}</span><strong>--</strong></article>`).join('');
     field('formulas').innerHTML = spec.metrics.map((m) => `<div><dt>${esc(m.label)}</dt><dd>${esc(m.formula)}</dd></div>`).join('');
     field('fields').disabled = false;
-    message(`已读取项目内 ${state.catalog.length} 条策略/模块路线。${spec.canRunBacktest?`已有${state.catalog.filter(strategy=>strategy.canRunBacktest).length}条策略接通历史回测，可批量运行并按相同区间对比。`:'可先检查策略数据和配置。'}`);
+    message(`已读取项目内 ${state.catalog.length} 条策略，均可直接提交；本次执行异常会直接显示，不提前禁用策略。`);
     coreExecution?.refresh();
   } catch (error) {
     state.pendingStrategyId = null;
@@ -194,9 +194,9 @@ field('form').addEventListener('change', () => { updateEndDate(); updateBenchmar
 field('strategy').addEventListener('change',()=>{
   const chosen=state.catalog.find(strategy=>strategy.id===field('strategy').value);
   if(chosen?.defaultConfig){const current=readForm(),config=clone(chosen.defaultConfig);config.account=current.account;config.costs=current.costs;config.statistics=current.statistics;
-    if(current.period.endPolicy==='explicit'&&current.period.start>=chosen.availableRange.start&&current.period.end<=chosen.availableRange.end&&current.universe.id===config.universe.id)config.period=current.period;
+    if(current.period.endPolicy==='explicit')config.period=current.period;
     if(state.paperInput?.isPaper()&&['core_volume_price_trend_v1','kline_assisted_confirmation'].includes(chosen.id)){const {start,end}=state.paperInput.range();config.period={start,end,endPolicy:'explicit'};config.universe.id='csi300';config.universe.minListedTradingDays=60;}
-    setForm(config);message('已载入该策略的股票池和可用区间，资金与费用设置保留。');}
+    setForm(config);message('已载入该策略的股票池和规则，请求日期、资金与费用设置保留。');}
   updateStrategyState();invalidate();
 });
 field('open-pool').addEventListener('click',()=>{document.querySelector('[data-view-target="research-strategy"]')?.click();document.querySelector('[data-subview-target="strategy-library"]')?.click();});

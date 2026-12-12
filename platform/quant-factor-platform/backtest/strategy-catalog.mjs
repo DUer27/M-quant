@@ -3,6 +3,7 @@ import {join} from 'node:path';
 import {DEFAULT_BACKTEST_CONFIG,dailyStrategySpec,DAILY_STRATEGY_SPECS} from './spec.mjs';
 import {describeProjectAdapter} from './adapters/index.mjs';
 import {poolStrategy,POOL_DEFERRED,POOL_STRATEGIES} from './pool-strategies.mjs';
+import {isStrategyPoolEntry} from '../strategy-pool-policy.mjs';
 
 const read=(path,fallback)=>{try{return JSON.parse(readFileSync(path,'utf8').replace(/^\uFEFF/,''));}catch{return fallback;}};
 const fail=(message,status=400)=>Object.assign(Error(message),{status});
@@ -38,16 +39,16 @@ export function createProjectStrategyCatalog({projectRoot,getLiveStrategies=()=>
   function list(){
     const byId=new Map();
     const add=(row,origin)=>{
-      if(!row?.id||typeof row.name!=='string')return;
+      if(!isStrategyPoolEntry(row)||typeof row.name!=='string')return;
       const previous=byId.get(row.id),sources=[...(previous?.sources||[]),origin];
       const generated=row.source?.module==='quant-engineer',adaptation=describeProjectAdapter(row.id,generated?{strategyDefinition:row}:{});
       byId.set(row.id,{id:row.id,name:row.name,status:row.status||previous?.status||'unknown',sources,
-        implementation:generated?(adaptation.localAdapterReady?'backtest/adapters/assembled-rank.mjs:createAssembledRankAdapter；待历史数据准入与账户接入':'量化工程开发师已确认策略快照；执行配置待补齐'):poolStrategy(row.id)?'backtest/pool-engine.mjs；原始规则：'+poolStrategy(row.id).source:row.id==='core_volume_price_trend_v1'?'backtest/adapters/core-volume-price.mjs:createCorePriceAdapter':row.id==='kline_assisted_confirmation'?'backtest/adapters/kline-confirmation.mjs:createKlineConfirmationAdapter':'项目内定义/信号路线，执行入口待逐项适配',
+        implementation:row.kind==='python_strategy'?'backtest/python-engine.mjs：执行冻结Python源码':generated?(adaptation.localAdapterReady?'backtest/adapters/assembled-rank.mjs:createAssembledRankAdapter；待历史数据准入与账户接入':'量化工程开发师已确认策略快照；执行配置待补齐'):poolStrategy(row.id)?'backtest/pool-engine.mjs；原始规则：'+poolStrategy(row.id).source:row.id==='core_volume_price_trend_v1'?'backtest/adapters/core-volume-price.mjs:createCorePriceAdapter':row.id==='kline_assisted_confirmation'?'backtest/adapters/kline-confirmation.mjs:createKlineConfirmationAdapter':'项目内定义/信号路线，执行入口待逐项适配',
         adaptation,
         ...(row.poolEntry?{poolEntry:row.poolEntry,source:row.source}:{}),
-        canConfigure:!!dailyStrategySpec(row.id)||!!poolStrategy(row.id),canRunBacktest:false,
+        canConfigure:row.kind==='python_strategy'||!!dailyStrategySpec(row.id)||!!poolStrategy(row.id),canRunBacktest:false,
         ...(POOL_DEFERRED[row.id]?{executionReason:POOL_DEFERRED[row.id].reason}:{}),
-        requirements:needs[row.id]||(generated&&adaptation.localAdapterReady?['adjustment_factors','historical_universe','assembled_history_snapshot','assembled_account_connection',...defaultNeeds.filter(key=>key!=='execution_engine')]:['strategy_adapter','historical_universe',...defaultNeeds])});
+        requirements:row.kind==='python_strategy'?['python_runtime','historical_universe','corporate_actions']:needs[row.id]||(generated&&adaptation.localAdapterReady?['adjustment_factors','historical_universe','assembled_history_snapshot','assembled_account_connection',...defaultNeeds.filter(key=>key!=='execution_engine')]:['strategy_adapter','historical_universe',...defaultNeeds])});
     };
     for(const row of getLiveStrategies()||[])add(row,'platform/quant-factor-platform/server.mjs:buildLiveStrategySignals');
     for(const row of definitions()||[])add(row,row.source?.module==='quant-engineer'?'platform/quant-factor-platform/data/quant-engineer/quant-engineer.sqlite:strategy_pool_entries':'platform/quant-factor-platform/data/strategy-definitions.json');

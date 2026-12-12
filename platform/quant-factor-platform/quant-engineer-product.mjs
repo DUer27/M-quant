@@ -1,3 +1,4 @@
+import {pythonBundle} from './backtest/python-contract.mjs';
 import { spawnSync } from 'node:child_process';
 const text = value => typeof value === 'string' && value.trim() && !/^(待补充|待确定|待定义|TODO\b)/i.test(value.trim());
 const fail = message => { throw Error(message); };
@@ -41,6 +42,11 @@ export function buildCompletedStrategyProducts(result = {}, history = {}) {
       if (!product || typeof product !== 'object' || Array.isArray(product)) fail('组合成品必须是对象');
       if (!text(product.id) || seen.has(product.id)) fail('组合成品编号缺失或重复');
       seen.add(product.id);
+      if(product.kind==='python_strategy'){
+        const definition=pythonBundle(product);
+        accepted.push({productKey:definition.id,name:definition.name,version:definition.version,definition});
+        continue;
+      }
       if (product.kind !== 'assembled_strategy' || product.assembly?.status !== 'completed') fail('仅接收已完成组合的策略成品，因子和策略骨架不能直接入池');
       const assembly = product.assembly;
       if (!text(assembly.skeleton?.id) || !text(assembly.skeleton?.version)) fail('组合成品必须记录来源骨架及版本');

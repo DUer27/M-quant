@@ -1,5 +1,5 @@
 import {accountSteps} from './account-engine.mjs';
-import {prepareLongConfig,auditLongData,blocked} from './long-data.mjs';
+import {prepareLongConfig,auditLongDataAsync,blocked} from './long-data.mjs';
 import {feesOnDate,historicalExecutionRule,HISTORICAL_RULE_VERSION} from './market-rules.mjs';
 import {createCorePriceAdapter} from './adapters/core-volume-price.mjs';
 import {createKlineConfirmationAdapter} from './adapters/kline-confirmation.mjs';
@@ -11,7 +11,7 @@ export async function runLongBacktest(store,input={},identity={},onProgress=()=>
   if(!identity.snapshotId)throw blocked('年度任务必须固定快照ID');
   const strategySpec=dailyStrategySpec(config.strategy.id),sourceFactors=strategySpec.id===FIRST_STRATEGY_SPEC.id;
   if(!sourceFactors&&strategySpec.id!==KLINE_STRATEGY_SPEC.id)throw blocked(`年度执行器缺少策略 ${strategySpec.id} 的因子计算入口`,'STRATEGY_ADAPTER_REQUIRED');
-  const data=auditLongData(store,config,{onProgress,factorMode:sourceFactors?'snapshot':'computed'});
+  const data=await auditLongDataAsync(store,config,{onProgress,factorMode:sourceFactors?'snapshot':'computed'});
   const formulaSha256=sourceFactors?store.meta.formula.formulaSha256:KLINE_FORMULA_SHA256;
   if(!sourceFactors)data.audit={...data.audit,factorMode:'computed',formula:{formulaSha256,source:strategySpec.source,sourceScriptSha256:strategySpec.sourceScriptSha256,window:240,minPeriods:120}};
   const access={async getFactorsAsOf(q){

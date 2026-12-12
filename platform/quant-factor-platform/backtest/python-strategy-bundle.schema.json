@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:mquant:python-strategy-bundle:1",
-  "title": "M-quant Python 策略包 v1（内部设计，运行层尚未实现）",
-  "description": "仅约定策略身份、完整源码和依赖。该文件未接入生产发布或执行入口；格式通过不代表代码可运行或回测成功。",
+  "title": "M-quant Python 策略包 v1",
+  "description": "描述身份、完整Python源码及依赖；后端日线执行层已接入。结构有效不代表环境、数据齐备或回测成功。",
   "type": "object",
   "additionalProperties": false,
   "required": ["contractVersion", "kind", "id", "name", "version", "implementation"],
