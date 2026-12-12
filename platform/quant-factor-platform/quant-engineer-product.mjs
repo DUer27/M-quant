@@ -1,10 +1,16 @@
+import { spawnSync } from 'node:child_process';
 const text = value => typeof value === 'string' && value.trim() && !/^(待补充|待确定|待定义|TODO\b)/i.test(value.trim());
 const fail = message => { throw Error(message); };
-const runnableStrategyCode = code => typeof code === 'string' && code.trim() && !/\.\.\.|待实现|TODO/i.test(code) && /def\s+build_strategy_signals\s*\(\s*context/.test(code);
+const compilePython = code => {
+  if (typeof code !== 'string' || !code.trim() || /\.\.\.|待实现|TODO|pass\s*(#.*)?$/im.test(code)) return false;
+  const result = spawnSync(process.env.PYTHON || 'python3', ['-c', 'import ast,sys; src=sys.stdin.read(); ast.parse(src); compile(src, "<generated>", "exec")'], { input: code, encoding: 'utf8', maxBuffer: 2 * 1024 * 1024 });
+  return result.status === 0;
+};
+const runnableStrategyCode = code => typeof code === 'string' && compilePython(code) && /def\s+build_strategy_signals\s*\(\s*context/.test(code);
 const runnableFactorCode = factor => {
   const code = factor?.implementation?.code || factor?.code || '';
   const fn = factor?.implementation?.function_name || '';
-  return typeof code === 'string' && code.trim() && /def\s+compute_[A-Za-z_]\w*\s*\(\s*data\s*,\s*as_of\s*[,)]/.test(code) && (String(fn).startsWith('compute_') || /def\s+compute_[A-Za-z_]\w*\s*\(/.test(code));
+  return typeof code === 'string' && compilePython(code) && /def\s+compute_[A-Za-z_]\w*\s*\(\s*data\s*,\s*as_of\s*[,)]/.test(code) && (String(fn).startsWith('compute_') || /def\s+compute_[A-Za-z_]\w*\s*\(/.test(code));
 };
 const runnableSignalContract = contract => {
   const outputs = Array.isArray(contract?.outputs) ? contract.outputs : [];
