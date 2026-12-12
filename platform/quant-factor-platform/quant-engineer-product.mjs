@@ -81,7 +81,7 @@ export function buildCompletedStrategyProducts(result = {}, history = {}) {
       combinationSeen.add(combinationKey);
       const contractInputs = Array.isArray(completed.signal_contract.inputs) ? completed.signal_contract.inputs.map(String) : [];
       if (bindings.some(binding => !contractInputs.includes(String(binding.factor_id)))) fail('交易信号合同未声明全部已绑定因子');
-      accepted.push({ productKey: completed.id, name: completed.name, version: completed.version, definition: { ...completed, skeletonDefinition: skeleton, factors: boundFactors, execution_status: 'awaiting_backtest_adapter', backtest_status: 'not_run', paper_status: 'blocked', code_status: 'generated', strategy_contract_version: 'mquant-engineer-strategy-v0.1.1' } });
+      accepted.push({ productKey: completed.id, name: completed.name, version: completed.version, definition: { ...completed, skeletonDefinition: skeleton, factors: boundFactors, execution_status: 'awaiting_backtest_adapter', backtest_status: 'not_run', paper_status: 'blocked', code_status: 'generated', strategy_contract_version: 'mquant-engineer-strategy-v0.2.0' } });
     } catch (error) { issues.push({ productKey: product?.id || null, message: error.message }); }
   }
   if (!accepted.length && Array.isArray(rawProducts) && rawProducts.length) issues.push({ productKey: null, message: '严格策略模式：组合候选缺少交易信号合同、真实权重或完整策略代码，未生成等权兜底策略。' });
