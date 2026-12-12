@@ -19,9 +19,10 @@ export function createStrategyProductStore({ db, getAnalysis, getStrategy }) {
   `);
   if (!db.prepare('PRAGMA table_info(analyses)').all().some(column => column.name === 'product_validation_json')) db.exec("ALTER TABLE analyses ADD COLUMN product_validation_json TEXT NOT NULL DEFAULT '[]'");
   const poolEntry = row => row ? { id: row.pool_id, sourceProductId: row.source_product_id, analysisId: row.analysis_id, definitionSha256: row.definition_sha256, publishedAt: row.published_at, status: 'pending_backtest' } : null;
+  const sourceDocuments = analysisId => db.prepare('SELECT d.id, d.original_name AS name, d.mime_type AS mimeType, d.size_bytes AS sizeBytes, d.created_at AS createdAt FROM documents d JOIN analysis_documents ad ON ad.document_id = d.id WHERE ad.analysis_id = ? ORDER BY d.created_at, d.id').all(analysisId);
   const rowToProduct = row => {
     const definition = JSON.parse(row.definition_json);
-    return { id: row.id, analysisId: row.analysis_id, productKey: row.product_key, name: row.name, version: row.version, status: row.status, definition, executionReadiness: assessAssembledExecution(definition), poolEntry: poolEntry(db.prepare('SELECT * FROM strategy_pool_entries WHERE source_product_id = ?').get(row.id)), createdAt: row.created_at };
+    return { id: row.id, analysisId: row.analysis_id, productKey: row.product_key, name: row.name, version: row.version, status: row.status, definition, sourceDocuments: sourceDocuments(row.analysis_id), executionReadiness: assessAssembledExecution(definition), poolEntry: poolEntry(db.prepare('SELECT * FROM strategy_pool_entries WHERE source_product_id = ?').get(row.id)), createdAt: row.created_at };
   };
   const getStrategyProduct = productId => { const row = db.prepare('SELECT * FROM strategy_products WHERE id = ?').get(productId); return row ? rowToProduct(row) : null; };
   const listStrategyProducts = () => db.prepare('SELECT * FROM strategy_products ORDER BY created_at DESC, id').all().map(rowToProduct).filter(product => product.definition?.kind === 'assembled_strategy' && product.definition?.assembly?.status === 'completed');
@@ -45,6 +46,18 @@ export function createStrategyProductStore({ db, getAnalysis, getStrategy }) {
       strategyProducts: db.prepare('SELECT * FROM strategy_products WHERE analysis_id = ? ORDER BY created_at, id').all(analysisId).map(rowToProduct),
       productIssues: JSON.parse(db.prepare('SELECT product_validation_json FROM analyses WHERE id = ?').get(analysisId)?.product_validation_json || '[]'),
     };
+  }
+
+  function deleteStrategyProduct(productId) {
+    const row = db.prepare('SELECT * FROM strategy_products WHERE id = ?').get(productId);
+    if (!row) throw Object.assign(Error('完整策略不存在'), { status: 404 });
+    db.exec('BEGIN IMMEDIATE');
+    try {
+      db.prepare('DELETE FROM strategy_pool_entries WHERE source_product_id = ?').run(productId);
+      db.prepare('DELETE FROM strategy_products WHERE id = ?').run(productId);
+      db.exec('COMMIT');
+      return { deleted: true, id: productId, name: row.name, sourceDocuments: sourceDocuments(row.analysis_id) };
+    } catch (error) { db.exec('ROLLBACK'); throw error; }
   }
 
   function publishStrategyProduct(productId) {
@@ -83,5 +96,5 @@ export function createStrategyProductStore({ db, getAnalysis, getStrategy }) {
       return { created: true, strategy: { ...definition, poolEntry: poolEntry(published) }, poolEntry: poolEntry(published) };
     } catch (error) { db.exec('ROLLBACK'); throw error; }
   }
-  return { prepare, saveAnalysisProducts, forAnalysis, api: { getStrategyProduct, listStrategyProducts, publishStrategyProduct, listPoolStrategies } };
+  return { prepare, saveAnalysisProducts, forAnalysis, api: { getStrategyProduct, listStrategyProducts, publishStrategyProduct, deleteStrategyProduct, listPoolStrategies } };
 }

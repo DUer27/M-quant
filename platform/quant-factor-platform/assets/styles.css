@@ -2970,11 +2970,11 @@ meter {
 .quant-engineer-library-heading > div { display: grid; gap: 3px; }
 .quant-engineer-library-search { background: #fbfdff; border: 1px solid var(--border); border-radius: 7px; color: var(--text); min-width: min(320px, 42vw); padding: 8px 10px; }
 .quant-engineer-library-search:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); outline: 0; }
-.quant-engineer-library-scroll { max-height: 660px; overflow-y: auto; padding: 2px 3px 8px 0; }
+.quant-engineer-library-scroll { align-content: start; height: 700px; overflow-y: auto; padding: 2px 3px 8px 0; grid-auto-rows: 220px; }
 .quant-engineer-library-panel .quant-engineer-factor-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .quant-engineer-strategy-library-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (max-width: 980px) { .quant-engineer-library-panel .quant-engineer-factor-grid, .quant-engineer-strategy-library-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .quant-engineer-library-heading { align-items: stretch; flex-direction: column; gap: 8px; } .quant-engineer-library-search { min-width: 0; width: 100%; } .quant-engineer-library-panel .quant-engineer-factor-grid, .quant-engineer-strategy-library-grid { grid-template-columns: 1fr; } }
+@media (max-width: 980px) { .quant-engineer-library-scroll { height: 660px; grid-auto-rows: 210px; } .quant-engineer-library-panel .quant-engineer-factor-grid, .quant-engineer-strategy-library-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .quant-engineer-library-scroll { height: 560px; grid-auto-rows: auto; } .quant-engineer-library-heading { align-items: stretch; flex-direction: column; gap: 8px; } .quant-engineer-library-search { min-width: 0; width: 100%; } .quant-engineer-library-panel .quant-engineer-factor-grid, .quant-engineer-strategy-library-grid { grid-template-columns: 1fr; } }
 
 .mquant-logout { background: #f7fafc; border: 1px solid var(--border); border-radius: 6px; color: var(--muted); cursor: pointer; font-size: 12px; padding: 8px 10px; white-space: nowrap; }
 .mquant-logout:hover { border-color: var(--primary); color: var(--primary); }
@@ -2999,3 +2999,20 @@ meter {
 .quant-engineer-factor-card.is-duplicate { border-color: #d64545 !important; box-shadow: 0 0 0 2px rgba(214,69,69,.14); }
 .quant-engineer-factor-card.is-duplicate::before { background: #d64545; border-radius: 0 0 5px 0; color: #fff; content: '重复'; font-size: 10px; left: 0; padding: 3px 6px; position: absolute; top: 0; }
 .tag.duplicate { background: #ffe2e2; border-color: #d64545; color: #b4232f; }
+
+.quant-engineer-product-delete { align-items: center; background: transparent; border: 0; border-radius: 5px; color: #a16b70; cursor: pointer; display: inline-grid; font-size: 18px; height: 26px; line-height: 1; margin-left: 2px; padding: 0; place-items: center; width: 26px; }
+.quant-engineer-product-delete:hover { background: #fff0f1; color: #b4232f; }
+
+.quant-engineer-progress-wrap { background: #f7fafc; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 14px; padding: 10px 12px; }
+.quant-engineer-progress-meta { align-items: center; color: var(--muted); display: flex; font-size: 11px; justify-content: space-between; margin-bottom: 7px; }
+.quant-engineer-progress-meta strong { color: var(--primary); font-size: 12px; }
+.quant-engineer-progress-track { background: #e5edf5; border-radius: 99px; height: 7px; overflow: hidden; }
+.quant-engineer-progress-bar { background: linear-gradient(90deg,#146eb4,#0f8b6f); border-radius: 99px; height: 100%; transition: width .35s ease; }
+.quant-engineer-progress-bar.is-error { background: #c24141; }
+.quant-engineer-progress-meta span:nth-child(2) { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.quant-engineer-page-tabs { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; display: flex; gap: 4px; padding: 4px; }
+.quant-engineer-page-tabs button { background: transparent; border: 0; border-radius: 6px; color: var(--muted); cursor: pointer; font-size: 13px; font-weight: 600; min-height: 36px; padding: 7px 16px; }
+.quant-engineer-page-tabs button:hover, .quant-engineer-page-tabs button.active { background: var(--primary-soft); color: var(--primary); }
+.quant-engineer-page-tabs button.active { font-weight: 700; }
+.quant-engineer-page[data-quant-mode="development"] .quant-engineer-library-pane, .quant-engineer-page[data-quant-mode="library"] .quant-engineer-development-pane { display: none; }

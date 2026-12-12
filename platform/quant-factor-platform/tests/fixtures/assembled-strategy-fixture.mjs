@@ -17,7 +17,17 @@ export function makeAssembledResult() {
       portfolio: { selectionCount: 2, maxHoldings: 2, targetExposure: 0.8, maxSingleWeight: 0.4, rebalanceEveryTradingDays: 5, allocation: 'equal_weight_with_cap_and_cash_remainder' },
       entry: { type: 'top_n' }, exit: { type: 'not_selected_on_rebalance' }, timing: { signalTime: 'after_close', fillTime: 'next_open', settlement: 'T+1' }, missingDataPolicy: 'block_run', tieBreak: 'security_ascending',
     },
-    implementation: { language: 'python', function_name: 'build_strategy_signals', code: 'def build_strategy_signals(frame):\n    """仅演算已登记日线因子；调用方负责时点和历史快照检查。"""\n    fields = ["trend_alignment", "volume_price_confirmation", "crowding_risk"]\n    if frame[fields].isna().any().any():\n        raise ValueError("missing factor")\n    candidates = frame.loc[frame["crowding_risk"] <= 0.8].copy()\n    ranks = candidates[fields].rank(method="average", pct=True)\n    candidates["score"] = 0.7*ranks[fields[0]] + 0.2*ranks[fields[1]] + 0.1*(1-ranks[fields[2]])\n    return candidates.sort_values(["score", "code"], ascending=[False, True]).head(2)[["code", "score"]]\n' },
+    implementation: { language: 'python', function_name: 'build_strategy_signals', code: `def build_strategy_signals(context):
+    frame = context["factor_frame"]
+    """仅演算已登记日线因子；调用方负责时点和历史快照检查。"""
+    fields = ["trend_alignment", "volume_price_confirmation", "crowding_risk"]
+    if frame[fields].isna().any().any():
+        raise ValueError("missing factor")
+    candidates = frame.loc[frame["crowding_risk"] <= 0.8].copy()
+    ranks = candidates[fields].rank(method="average", pct=True)
+    candidates["score"] = 0.7*ranks[fields[0]] + 0.2*ranks[fields[1]] + 0.1*(1-ranks[fields[2]])
+    return candidates.sort_values(["score", "code"], ascending=[False, True]).head(2)[["code", "score"]]
+` },
   };
   return { meta: { mode: 'isolated_signal_audit', chars: 1, sourceCount: 1 }, factors, strategy: skeleton, strategies: [skeleton], strategy_products: [product], validation: ['仅验证第1—3步，不含真实模型调用、账户撮合和绩效'] };
 }

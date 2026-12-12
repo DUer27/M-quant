@@ -54,6 +54,9 @@ export function createQuantEngineerDb({ platformRoot }) {
       status TEXT NOT NULL DEFAULT 'completed',
       result_json TEXT NOT NULL,
       result_hash TEXT,
+      coverage_json TEXT,
+      source_map_json TEXT,
+      unresolved_json TEXT,
       created_at TEXT NOT NULL,
       updated_at TEXT NOT NULL
     );
@@ -75,10 +78,12 @@ export function createQuantEngineerDb({ platformRoot }) {
       source TEXT,
       confidence REAL,
       status TEXT NOT NULL DEFAULT 'candidate',
+      factor_status TEXT NOT NULL DEFAULT 'factor_definition_only',
       executable_status TEXT NOT NULL DEFAULT 'blocked',
-      contract_version TEXT NOT NULL DEFAULT 'quant-engineer.blueprint.v2',
+      contract_version TEXT NOT NULL DEFAULT 'quant-engineer.blueprint.v3',
       implementation_code TEXT,
       implementation_path TEXT,
+      code_sha256 TEXT,
       definition_json TEXT NOT NULL,
       created_at TEXT NOT NULL,
       updated_at TEXT NOT NULL
@@ -97,9 +102,10 @@ export function createQuantEngineerDb({ platformRoot }) {
       risk_constraints TEXT,
       status TEXT NOT NULL DEFAULT 'draft',
       executable_status TEXT NOT NULL DEFAULT 'blocked',
-      contract_version TEXT NOT NULL DEFAULT 'quant-engineer.blueprint.v2',
+      contract_version TEXT NOT NULL DEFAULT 'quant-engineer.blueprint.v3',
       implementation_code TEXT,
       implementation_path TEXT,
+      code_sha256 TEXT,
       definition_json TEXT NOT NULL,
       created_at TEXT NOT NULL,
       updated_at TEXT NOT NULL
@@ -130,17 +136,23 @@ export function createQuantEngineerDb({ platformRoot }) {
     if (!columns.includes(column)) db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${definition}`);
   }
   ensureColumn('analyses', 'result_hash', 'TEXT');
+  ensureColumn('analyses', 'coverage_json', 'TEXT');
+  ensureColumn('analyses', 'source_map_json', 'TEXT');
+  ensureColumn('analyses', 'unresolved_json', 'TEXT');
   for (const row of db.prepare('SELECT id, result_json FROM analyses WHERE result_hash IS NULL').all()) {
     try { db.prepare('UPDATE analyses SET result_hash = ? WHERE id = ?').run(resultHash(JSON.parse(row.result_json)), row.id); } catch { /* retain legacy analysis */ }
   }
+  ensureColumn('factors', 'factor_status', "TEXT NOT NULL DEFAULT 'factor_definition_only'");
   ensureColumn('factors', 'executable_status', "TEXT NOT NULL DEFAULT 'blocked'");
-  ensureColumn('factors', 'contract_version', "TEXT NOT NULL DEFAULT 'quant-engineer.blueprint.v2'");
+  ensureColumn('factors', 'contract_version', "TEXT NOT NULL DEFAULT 'quant-engineer.blueprint.v3'");
   ensureColumn('factors', 'implementation_code', 'TEXT');
   ensureColumn('factors', 'implementation_path', 'TEXT');
+  ensureColumn('factors', 'code_sha256', 'TEXT');
   ensureColumn('strategies', 'executable_status', "TEXT NOT NULL DEFAULT 'blocked'");
-  ensureColumn('strategies', 'contract_version', "TEXT NOT NULL DEFAULT 'quant-engineer.blueprint.v2'");
+  ensureColumn('strategies', 'contract_version', "TEXT NOT NULL DEFAULT 'quant-engineer.blueprint.v3'");
   ensureColumn('strategies', 'implementation_code', 'TEXT');
   ensureColumn('strategies', 'implementation_path', 'TEXT');
+  ensureColumn('strategies', 'code_sha256', 'TEXT');
 
   function decodePdfLiteral(value) {
     return value.replace(/\(\\([\\\\()])/g, '$1').replace(/\\n/g, '\n').replace(/\\r/g, '\r').replace(/\\t/g, '\t').replace(/\\([0-7]{1,3})/g, (_, octal) => String.fromCharCode(parseInt(octal, 8)));
@@ -343,13 +355,13 @@ export function createQuantEngineerDb({ platformRoot }) {
 
     db.exec('BEGIN');
     try {
-      db.prepare(`INSERT INTO analyses (id, title, goal, market, horizon, risk, input_chars, status, result_json, result_hash, created_at, updated_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, 'completed', ?, ?, ?, ?)`)
-        .run(analysisId, title, options.goal || null, options.market || null, options.horizon || null, options.risk || null, Number(result.meta?.chars || input.material?.length || 0), JSON.stringify(result), analysisHash, timestamp, timestamp);
+      db.prepare(`INSERT INTO analyses (id, title, goal, market, horizon, risk, input_chars, status, result_json, result_hash, coverage_json, source_map_json, unresolved_json, created_at, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, 'completed', ?, ?, ?, ?, ?, ?, ?)`)
+        .run(analysisId, title, options.goal || null, options.market || null, options.horizon || null, options.risk || null, Number(result.meta?.chars || input.material?.length || 0), JSON.stringify(result), analysisHash, JSON.stringify(result.coverage || {}), JSON.stringify(result.source_map || []), JSON.stringify(result.coverage?.unresolved || []), timestamp, timestamp);
       const link = db.prepare('INSERT OR IGNORE INTO analysis_documents (analysis_id, document_id) VALUES (?, ?)');
       for (const documentId of documentIds) link.run(analysisId, documentId);
-      const factorInsert = db.prepare(`INSERT INTO factors (id, analysis_id, factor_key, name, formula, direction, source, confidence, status, executable_status, contract_version, implementation_code, implementation_path, definition_json, created_at, updated_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'candidate', ?, ?, ?, ?, ?, ?, ?)`);
+      const factorInsert = db.prepare(`INSERT INTO factors (id, analysis_id, factor_key, name, formula, direction, source, confidence, status, factor_status, executable_status, contract_version, implementation_code, implementation_path, code_sha256, definition_json, created_at, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'candidate', ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
       const seenFactorSignatures = new Set();
       for (const factor of factorRows) {
         const signature = factorSignature(factor);
@@ -360,8 +372,9 @@ export function createQuantEngineerDb({ platformRoot }) {
         const code = implementation.code || factor.code || null;
         const implementationPath = writeCodeArtifact('factor', analysisId, factor.id || factor.key || factor.name || factorId, code);
         const executableStatus = code && factor.executable_status === 'ready' ? 'ready' : 'blocked';
-        const definition = { ...factor, implementation_path: implementationPath, executable_status: executableStatus };
-        factorInsert.run(factorId, analysisId, String(factor.id || factor.key || factor.name || factorId), String(factor.name || '未命名因子'), factor.formula || factor.expression || null, factor.direction || null, factor.source || null, factor.confidence == null ? null : Number(factor.confidence), executableStatus, String(factor.contract_version || 'quant-engineer.blueprint.v2'), code, implementationPath, JSON.stringify(definition), timestamp, timestamp);
+        const factorStatus = executableStatus === 'ready' ? 'factor_runnable' : 'factor_definition_only';
+        const definition = { ...factor, implementation_path: implementationPath, factor_status: factorStatus, executable_status: executableStatus };
+        factorInsert.run(factorId, analysisId, String(factor.id || factor.key || factor.name || factorId), String(factor.name || '未命名因子'), factor.formula || factor.expression || null, factor.direction || null, factor.source || null, factor.confidence == null ? null : Number(factor.confidence), factorStatus, executableStatus, String(factor.contract_version || 'quant-engineer.blueprint.v3'), code, implementationPath, code ? createHash('sha256').update(code).digest('hex') : null, JSON.stringify(definition), timestamp, timestamp);
       }
       const seenStrategySignatures = new Set();
       for (const strategy of strategyRows) {
@@ -374,9 +387,9 @@ export function createQuantEngineerDb({ platformRoot }) {
         const implementationPath = writeCodeArtifact('strategy', analysisId, strategy.id || strategy.key || strategy.name || strategyId, code);
         const executableStatus = code && strategy.executable_status === 'ready' ? 'ready' : 'blocked';
         const definition = { ...strategy, implementation_path: implementationPath, executable_status: executableStatus };
-        db.prepare(`INSERT INTO strategies (id, analysis_id, strategy_key, name, universe, ranking, rebalance, risk_constraints, status, executable_status, contract_version, implementation_code, implementation_path, definition_json, created_at, updated_at)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'draft', ?, ?, ?, ?, ?, ?, ?)`)
-          .run(strategyId, analysisId, String(strategy.id || strategy.key || strategy.name || strategyId), String(strategy.name || title), strategy.universe || null, strategy.ranking || null, strategy.rebalance || null, strategy.risk || null, executableStatus, String(strategy.contract_version || 'quant-engineer.blueprint.v2'), code, implementationPath, JSON.stringify(definition), timestamp, timestamp);
+        db.prepare(`INSERT INTO strategies (id, analysis_id, strategy_key, name, universe, ranking, rebalance, risk_constraints, status, executable_status, contract_version, implementation_code, implementation_path, code_sha256, definition_json, created_at, updated_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'draft', ?, ?, ?, ?, ?, ?, ?, ?)`)
+          .run(strategyId, analysisId, String(strategy.id || strategy.key || strategy.name || strategyId), String(strategy.name || title), strategy.universe || null, strategy.ranking || null, strategy.rebalance || null, strategy.risk || null, executableStatus, String(strategy.contract_version || 'quant-engineer.blueprint.v3'), code, implementationPath, code ? createHash('sha256').update(code).digest('hex') : null, JSON.stringify(definition), timestamp, timestamp);
       }
       productStore.saveAnalysisProducts(analysisId, completedProducts, timestamp);
       const validationInsert = db.prepare(`INSERT INTO validations (id, analysis_id, category, content, priority, status, created_at) VALUES (?, ?, ?, ?, ?, 'pending', ?)`);
@@ -463,10 +476,10 @@ export function createQuantEngineerDb({ platformRoot }) {
     const count = (table) => Number(db.prepare(`SELECT COUNT(*) AS count FROM ${table}`).get().count);
     const documents = db.prepare('SELECT * FROM documents ORDER BY created_at DESC LIMIT 8').all().map(documentRow);
     const analyses = db.prepare('SELECT id, title, input_chars, status, created_at, updated_at FROM analyses ORDER BY created_at DESC LIMIT 8').all().map((item) => ({ id: item.id, title: item.title, inputChars: item.input_chars, status: item.status, createdAt: item.created_at, updatedAt: item.updated_at }));
-    const factors = db.prepare('SELECT id, factor_key, name, formula, direction, source, confidence, status, executable_status, contract_version, implementation_path, analysis_id, created_at FROM factors ORDER BY created_at DESC').all();
+    const factors = db.prepare('SELECT id, factor_key, name, formula, direction, source, confidence, status, factor_status, executable_status, contract_version, implementation_path, analysis_id, created_at FROM factors ORDER BY created_at DESC').all();
     const strategies = db.prepare('SELECT id, strategy_key, name, universe, ranking, rebalance, risk_constraints, status, executable_status, contract_version, implementation_path, analysis_id, created_at FROM strategies ORDER BY created_at DESC').all();
     return {
-      database: { engine: 'SQLite', path: databasePath, documentsPath: documentsRoot, schemaVersion: 2 },
+      database: { engine: 'SQLite', path: databasePath, documentsPath: documentsRoot, schemaVersion: 3 },
       counts: { documents: count('documents'), analyses: count('analyses'), factors: count('factors'), strategies: count('strategies'), validations: count('validations') },
       documents,
       analyses,
@@ -481,7 +494,7 @@ export function createQuantEngineerDb({ platformRoot }) {
     const suffix = hasLimit ? ' LIMIT ?' : '';
     const args = hasLimit ? [safeLimit] : [];
     if (kind === 'documents') return db.prepare(`SELECT * FROM documents ORDER BY created_at DESC${suffix}`).all(...args).map(documentRow);
-    if (kind === 'factors') return db.prepare(`SELECT id, factor_key, name, formula, direction, source, confidence, status, executable_status, contract_version, implementation_path, analysis_id, created_at, updated_at FROM factors ORDER BY created_at DESC${suffix}`).all(...args);
+    if (kind === 'factors') return db.prepare(`SELECT id, factor_key, name, formula, direction, source, confidence, status, factor_status, executable_status, contract_version, implementation_path, analysis_id, created_at, updated_at FROM factors ORDER BY created_at DESC${suffix}`).all(...args);
     if (kind === 'strategies') return db.prepare(`SELECT id, strategy_key, name, universe, ranking, rebalance, risk_constraints, status, executable_status, contract_version, implementation_path, analysis_id, created_at, updated_at FROM strategies ORDER BY created_at DESC${suffix}`).all(...args);
     if (kind === 'analyses') return db.prepare(`SELECT id, title, goal, market, horizon, risk, input_chars, status, created_at, updated_at FROM analyses ORDER BY created_at DESC${suffix}`).all(...args);
     return [];
@@ -498,6 +511,22 @@ export function createQuantEngineerDb({ platformRoot }) {
     if (!row.storage_path || !existsSync(row.storage_path)) continue;
     const extracted = extractDocumentText(row.storage_path, row.extension);
     if (extracted) db.prepare('UPDATE documents SET content_text = ?, updated_at = ? WHERE id = ?').run(extracted, now(), row.id);
+  }
+
+  // Repair older records created before code artifacts were persisted.
+  for (const table of ['factors', 'strategies']) {
+    const rows = db.prepare(`SELECT id, definition_json, implementation_code, implementation_path FROM ${table} WHERE implementation_code IS NULL OR TRIM(implementation_code) = '' OR implementation_path IS NULL OR TRIM(implementation_path) = ''`).all();
+    const update = db.prepare(`UPDATE ${table} SET implementation_code = ?, implementation_path = ?, updated_at = ? WHERE id = ?`);
+    for (const row of rows) {
+      try {
+        const definition = JSON.parse(row.definition_json || '{}');
+        const implementation = definition.implementation || definition.execution || {};
+        const code = implementation.code || definition.code || '';
+        const key = definition.id || definition.key || definition.name || row.id;
+        const artifact = writeCodeArtifact(table === 'factors' ? 'factor' : 'strategy', definition.analysis_id || 'legacy', key, code);
+        if (code && artifact) update.run(code, artifact, now(), row.id);
+      } catch { /* legacy record remains explicitly unavailable */ }
+    }
   }
 
   // Reconcile historical analyses after validator improvements. This repairs

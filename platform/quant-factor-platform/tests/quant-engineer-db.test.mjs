@@ -54,3 +54,22 @@ test('quant engineering database stores documents and analysis assets separately
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+test('strict runnable artifacts write factor and strategy Python files', () => {
+  const root = mkdtempSync(join(tmpdir(), 'mquant-runnable-artifacts-'));
+  const database = createQuantEngineerDb({ platformRoot: root });
+  try {
+    const analysis = database.saveAnalysis({ result: {
+      meta: { chars: 10 },
+      factors: [{ id: 'factor_a', name: '测试因子', formula: 'x', data_requirements: ['x'], executable_status: 'ready', implementation: { function_name: 'compute_factor_a', code: 'def compute_factor_a(data, as_of):\n    return data["x"]' } }],
+      strategies: [{ id: 'strategy_a', name: '测试策略', universe: '中国 A 股', ranking: 'factor_a', rebalance: '日频', risk: '暂不约束', executable_status: 'ready', implementation: { function_name: 'build_strategy_signals', code: 'def build_strategy_signals(context):\n    return {"signal_date": context["signal_date"], "execution_not_before": context["execution_not_before"], "selected_codes": [], "target_weights": {}, "factor_scores": {}, "orders_or_intents": [], "risk_flags": []}' } }],
+      validation: []
+    }});
+    const factor = database.list('factors')[0];
+    const strategy = database.list('strategies')[0];
+    assert.equal(factor.executable_status, 'ready');
+    assert.equal(strategy.executable_status, 'ready');
+    assert.ok(factor.implementation_path);
+    assert.ok(strategy.implementation_path);
+  } finally { database.close(); rmSync(root, { recursive: true, force: true }); }
+});

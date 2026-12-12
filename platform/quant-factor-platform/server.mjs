@@ -156,13 +156,14 @@ const quantEngineerApiProtocol = (process.env.QUANT_ENGINEER_API_PROTOCOL || 'au
 const quantEngineerApiTimeoutMs = Number(process.env.QUANT_ENGINEER_API_TIMEOUT_MS || 180000);
 const quantEngineerJobs = new Map();
 const accessKey = process.env.MQUANT_ACCESS_KEY || 'MQ2727';
+const authDisabled = ['1', 'true', 'yes', 'on'].includes(String(process.env.MQUANT_AUTH_DISABLED || '').toLowerCase());
 const maxSessions = null;
 const sessionIdleMs = 30 * 60 * 1000;
 const authSessions = new Map();
 const authCookieName = 'mquant_session';
 const quantEngineerMarket = '中国 A 股';
 const quantEngineerUniverse = '全部 A 股（沪市、深市、北交所）；排除 ST、退市风险股、上市不足一年';
-const quantEngineerContractVersion = 'quant-engineer.blueprint.v2';
+const quantEngineerContractVersion = 'quant-engineer.blueprint.v3';
 const quantEngineerConstraints = [
   '只研究中国 A 股；默认覆盖沪市、深市、北交所，排除 ST、退市风险股、上市不足一年。',
   '不编造收益、回测、实盘或未提供的数据。',
@@ -8324,6 +8325,34 @@ function quantEngineerArray(value) {
   return value ? [quantEngineerValueText(value)] : [];
 }
 
+function validPythonFunction(code, functionName, requiredParameters = []) {
+  const source = String(code || '');
+  if (!source.trim() || /\.\.\.|待实现|TODO|pass\s*(#.*)?$/im.test(source)) return false;
+  const safeName = String(functionName || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const signature = new RegExp(`def\\s+${safeName}\\s*\\(([^)]*)\\)`);
+  const match = source.match(signature);
+  if (!match) return false;
+  const params = match[1].split(',').map(item => item.trim().split('=')[0].trim()).filter(Boolean);
+  if (requiredParameters.some(parameter => !params.includes(parameter))) return false;
+  const checker = `import ast,sys\nsource=sys.stdin.read()\ntree=ast.parse(source)\ncompile(source, '<generated>', 'exec')\n`;
+  const result = spawnSync(pythonExecutable, ['-c', checker], { input: source, encoding: 'utf8', maxBuffer: 1024 * 1024 });
+  return result.status === 0;
+}
+
+function validSignalContract(contract) {
+  const outputs = Array.isArray(contract?.outputs) ? new Set(contract.outputs.map(String)) : new Set();
+  return ['signal_date', 'execution_not_before', 'selected_codes', 'target_weights', 'orders_or_intents', 'risk_flags'].every(key => outputs.has(key));
+}
+
+function normalizeQuantEngineerUsage(usage) {
+  if (!usage || typeof usage !== 'object') return null;
+  const prompt = Number(usage.prompt_tokens ?? usage.input_tokens ?? usage.inputTokens ?? usage.promptTokens ?? 0);
+  const completion = Number(usage.completion_tokens ?? usage.output_tokens ?? usage.outputTokens ?? usage.completionTokens ?? 0);
+  const total = Number(usage.total_tokens ?? usage.totalTokens ?? (prompt + completion));
+  if (![prompt, completion, total].some(value => Number.isFinite(value) && value > 0)) return null;
+  return { prompt_tokens: prompt || null, completion_tokens: completion || null, total_tokens: total || (prompt + completion), raw: usage };
+}
+
 function normalizeQuantEngineerResult(raw, payload) {
   const result = raw && typeof raw === 'object' ? raw : {};
   const options = payload.options || {};
@@ -8337,7 +8366,8 @@ function normalizeQuantEngineerResult(raw, payload) {
     const dataRequirements = factor.data_requirements || factor.input_fields || factor.required_fields || [];
     const code = quantEngineerValueText(implementation.code || factor.code, '');
     const formula = quantEngineerValueText(factor.formula || factor.expression || factor.definition, '');
-    const executableStatus = code && formula && dataRequirements.length ? 'ready' : 'blocked';
+    const functionName = implementation.function_name || `compute_${String(factor.id || factor.key || `factor_${index + 1}`).toLowerCase()}`;
+    const executableStatus = code && formula && dataRequirements.length && validPythonFunction(code, functionName, ['data', 'as_of']) ? 'ready' : 'blocked';
     return {
       contract_version: quantEngineerContractVersion,
       ...factor,
@@ -8353,25 +8383,28 @@ function normalizeQuantEngineerResult(raw, payload) {
       availability_lag: quantEngineerValueText(factor.availability_lag || factor.point_in_time_rule, '必须使用公告/披露可得时间'),
       preprocessing: factor.preprocessing || factor.preprocess || { winsorize: '待定义', standardize: '待定义', neutralization: '待定义' },
       missing_data_policy: quantEngineerValueText(factor.missing_data_policy || factor.missing, '缺失则剔除该样本，不插值'),
-      implementation: { language: implementation.language || 'python', function_name: implementation.function_name || `compute_${String(factor.id || factor.key || `factor_${index + 1}`).toLowerCase()}`, code },
+      implementation: { language: implementation.language || 'python', function_name: functionName, code },
       executable_status: executableStatus,
+      factor_status: executableStatus === 'ready' ? 'factor_runnable' : 'factor_definition_only',
       validation_requirements: quantEngineerArray(factor.validation_requirements || factor.validation),
     };
   });
   const rawStrategies = Array.isArray(result.strategies)
     ? result.strategies
     : (Object.keys(rawStrategy).length ? [rawStrategy] : []);
-  const strategies = rawStrategies.map((strategyInput, strategyIndex) => {
+  let strategies = rawStrategies.map((strategyInput, strategyIndex) => {
     const strategyImplementation = strategyInput.implementation || strategyInput.execution || {};
     const strategyCode = quantEngineerValueText(strategyImplementation.code || strategyInput.code, '');
     const strategyUniverse = `${quantEngineerUniverse}${strategyInput.universe || strategyInput.stock_scope ? `；API补充：${quantEngineerValueText(strategyInput.universe || strategyInput.stock_scope)}` : ''}`;
-    const factorInputs = Array.isArray(strategyInput.factor_inputs || strategyInput.factors) ? [...new Set(strategyInput.factor_inputs || strategyInput.factors)].map(String) : factors.map((factor) => factor.id);
-    const rawBindings = Array.isArray(strategyInput.factor_bindings) ? strategyInput.factor_bindings : [];
-    const factorBindings = rawBindings.length ? rawBindings : factorInputs.map((factorId) => ({ factor_id: factorId, weight: null, role: 'unassigned' }));
     const factorIds = new Set(factors.map((factor) => factor.id));
+    const requestedInputs = Array.isArray(strategyInput.factor_inputs || strategyInput.factors) ? [...new Set(strategyInput.factor_inputs || strategyInput.factors)].map(String) : [];
+    const rawBindings = Array.isArray(strategyInput.factor_bindings) ? strategyInput.factor_bindings : [];
+    const factorBindings = rawBindings.length ? rawBindings : requestedInputs.map((factorId) => ({ factor_id: factorId, weight: null, role: 'unassigned' }));
+    const validBindings = factorBindings.filter((binding) => factorIds.has(String(binding?.factor_id || '')) && typeof binding?.weight === 'number' && Number.isFinite(binding.weight) && binding.weight !== 0);
+    const factorInputs = validBindings.length >= 2 ? [...new Set(validBindings.map(binding => String(binding.factor_id)))] : (requestedInputs.length ? requestedInputs : factors.map((factor) => factor.id));
     const missingFactorInputs = factorInputs.filter((factorId) => !factorIds.has(factorId));
-    const linkedFactorCount = factorBindings.filter((binding) => factorIds.has(String(binding?.factor_id || '')) && typeof binding?.weight === 'number' && Number.isFinite(binding.weight) && binding.weight !== 0).length;
-    const factorLinkStatus = factorInputs.length && !missingFactorInputs.length && linkedFactorCount >= Math.min(2, factorInputs.length) ? 'linked' : 'unlinked';
+    const linkedFactorCount = validBindings.length;
+    const factorLinkStatus = factorInputs.length >= 2 && !missingFactorInputs.length && linkedFactorCount >= 2 ? 'linked' : 'unlinked';
     const factorLinkValidation = factorLinkStatus === 'linked' ? [] : [`策略未完成因子组合：需要引用本次生成的 factor_inputs，并为因子提供非零权重；缺失引用：${missingFactorInputs.join(',') || '无'}`];
     return {
       contract_version: quantEngineerContractVersion,
@@ -8398,10 +8431,29 @@ function normalizeQuantEngineerResult(raw, payload) {
       implementation: { language: strategyImplementation.language || 'python', function_name: strategyImplementation.function_name || 'build_strategy_signals', code: strategyCode },
       signal_contract: strategyInput.signal_contract || strategyInput.execution_signal_contract || null,
       execution_status: strategyInput.execution_status || 'awaiting_backtest_adapter',
-      executable_status: strategyCode && (strategyInput.entry_rule || strategyInput.entry) && (strategyInput.exit_rule || strategyInput.exit) && factorLinkStatus === 'linked' && strategyInput.signal_contract ? 'ready' : 'blocked',
+      executable_status: strategyCode && validPythonFunction(strategyCode, strategyImplementation.function_name || 'build_strategy_signals', ['context']) && (strategyInput.entry_rule || strategyInput.entry) && (strategyInput.exit_rule || strategyInput.exit) && factorLinkStatus === 'linked' && validSignalContract(strategyInput.signal_contract) ? 'ready' : 'blocked',
       validation_requirements: [...factorLinkValidation, ...quantEngineerArray(strategyInput.validation_requirements || strategyInput.validation)],
     };
   });
+  const strategyCombinationKeys = new Map();
+  const strategiesWithUniqueness = strategies.map((strategy) => {
+    const key = JSON.stringify({
+      factor_bindings: (strategy.factor_bindings || []).map(binding => ({ factor_id: binding.factor_id, weight: binding.weight, role: binding.role })).sort((a, b) => String(a.factor_id).localeCompare(String(b.factor_id))),
+      factor_combination: strategy.factor_combination,
+      ranking: strategy.ranking,
+      entry_rule: strategy.entry_rule,
+      exit_rule: strategy.exit_rule,
+      rebalance: strategy.rebalance,
+      risk: strategy.risk,
+    });
+    const prior = strategyCombinationKeys.get(key);
+    if (prior) {
+      return { ...strategy, strategy_uniqueness_status: 'duplicate_combination', executable_status: 'blocked', validation_requirements: [...(strategy.validation_requirements || []), `与策略 ${prior} 使用完全相同的因子、权重和交易规则，不能作为独立策略。`] };
+    }
+    strategyCombinationKeys.set(key, strategy.id);
+    return { ...strategy, strategy_uniqueness_status: 'unique_combination' };
+  });
+  strategies = strategiesWithUniqueness;
   const strategy = strategies[0] || {
     contract_version: quantEngineerContractVersion,
     id: 'strategy_draft',
@@ -8433,19 +8485,23 @@ function normalizeQuantEngineerResult(raw, payload) {
       chars: Number(result.meta?.chars || material.length),
       words: Number(result.meta?.words || material.trim().split(/\s+/).filter(Boolean).length),
       sourceCount: Number(result.meta?.sourceCount || payload.files?.length || 1),
-      skill_version: 'mquant-quant-engineer-v0.0.2',
+      skill_version: 'mquant-quant-engineer-v0.2.0',
       market: result.meta?.market || options.market || '中国 A 股',
       universe: result.meta?.universe || options.universe || quantEngineerUniverse,
       goal: result.meta?.goal || options.goal || 'factor_then_strategy',
       horizon: result.meta?.horizon || options.horizon || '日频',
     },
-    insights: quantEngineerArray(rawInsights).slice(0, 12),
+    coverage: result.coverage || { topics: [], mechanisms: [], evidence: [], unresolved: [] },
+    source_map: Array.isArray(result.source_map) ? result.source_map : [],
+    handoff: { target: 'mquant-backtest-engine', status: 'awaiting_backtest_adapter', required_methods: ['initialize', 'build_strategy_signals', 'buildTargetWeights'] },
+    insights: quantEngineerArray(rawInsights),
     factors,
     strategy,
     strategies,
     strategy_products: result.strategy_products ?? [],
     validation: quantEngineerArray(rawValidation).slice(0, 12),
     execution_readiness: { factor_ready_count: factors.filter((factor) => factor.executable_status === 'ready').length, factor_blocked_count: factors.filter((factor) => factor.executable_status !== 'ready').length, strategy_status: strategy.executable_status, strategy_count: strategies.length, next_step: strategy.executable_status === 'ready' ? '可进入适配器和回测预检' : '补齐执行代码、入口/退出规则和数据字段后再进入回测' },
+    usage: normalizeQuantEngineerUsage(result._usage),
   };
 }
 
@@ -8495,7 +8551,7 @@ function requestJsonWithoutTimeout(endpoint, body) {
         const text = Buffer.concat(chunks).toString('utf8');
         let parsed = {};
         try { parsed = text ? JSON.parse(text) : {}; } catch { parsed = {}; }
-        resolve({ status: response.statusCode || 0, body: parsed });
+        resolve({ status: response.statusCode || 0, body: parsed, raw: text });
       });
       response.on('error', reject);
     });
@@ -8520,9 +8576,10 @@ async function callQuantEngineerEndpoint(endpoint, payload, systemPrompt, userPr
     ],
     text: { format: { type: 'json_object' } },
   };
-  const { status, body } = await requestJsonWithoutTimeout(endpoint, requestBody);
+  const { status, body, raw } = await requestJsonWithoutTimeout(endpoint, requestBody);
   if (status < 200 || status >= 300) {
-    const error = new Error(body.error?.message || `量化工程 API 请求失败（${status}）`);
+    const detail = body.error?.message || body.message || body.detail || String(raw || '').slice(0, 800);
+    const error = new Error(detail || `量化工程 API 请求失败（${status}）`);
     error.status = status >= 500 ? 502 : status;
     throw error;
   }
@@ -8532,7 +8589,9 @@ async function callQuantEngineerEndpoint(endpoint, payload, systemPrompt, userPr
     error.status = 502;
     throw error;
   }
-  return parseQuantEngineerJson(text);
+  const parsed = parseQuantEngineerJson(text);
+  if (body.usage) parsed._usage = body.usage;
+  return parsed;
 }
 
 function quantEngineerResultHash(result) {
@@ -8542,10 +8601,17 @@ function quantEngineerResultHash(result) {
 function enrichQuantEngineerPayload(payload = {}) {
   const sections = [String(payload.material || '').trim()].filter(Boolean);
   const documentIds = Array.isArray(payload.documentIds) ? payload.documentIds.filter(Boolean) : [];
+  const missing = [];
   for (const documentId of documentIds) {
     const document = quantEngineerDb.getDocument(documentId);
-    if (!document?.contentText) continue;
+    if (!document?.contentText || !String(document.contentText).trim()) { missing.push(document?.name || documentId); continue; }
     sections.push(`\n【文件：${document.name || documentId}】\n${document.contentText}`);
+  }
+  if (!sections.length || missing.length) {
+    const error = new Error(`文件正文没有成功提取，不能生成因子和交易策略${missing.length ? `：${missing.join('、')}` : ''}`);
+    error.status = 422;
+    error.code = 'document_text_unavailable';
+    throw error;
   }
   return { ...payload, material: sections.join('\n\n') };
 }
@@ -8644,7 +8710,8 @@ async function analyzeWithQuantEngineerApi(payload) {
     options: { ...(enrichedPayload.options || {}), market: quantEngineerMarket, universe: quantEngineerUniverse },
     constraints: quantEngineerConstraints,
   };
-  const systemPrompt = `你是量化工程开发师。请把用户提供的策略资料、财报或研报转换成可验证的量化研究蓝图。只输出严格 JSON，不要 Markdown，不要额外解释。JSON 必须符合 quant-engineer.blueprint.v2：包含 contract_version、meta、insights、factors、strategy、strategies、validation、execution_readiness。每个 factor 必须包含 id、name、formula、expression、direction、data_requirements、frequency、availability_lag、preprocessing、missing_data_policy、implementation（language、function_name、code）、validation_requirements、executable_status；每个 strategy 必须包含 id、name、universe、frequency、factor_inputs、filters、ranking、rebalance、entry_rule、exit_rule、position_sizing、execution、cost_model、risk、implementation（language、function_name、code）、validation_requirements、executable_status）。必须先逐段扫描全部材料，建立完整主题和机制覆盖清单：材料中的每一个独立可计算变量、经济机制、技术条件、资金关系、估值关系、风险关系或情绪关系，都应分别形成因子；不要只输出最重要的三个因子，不要把多个独立机制合并成一个因子。材料中存在多个独立选股、择时、调仓或风险控制逻辑时，必须分别输出多个 strategies，不要压缩成一个总策略。数量由材料内容决定，不设固定上限，也不要为了凑数量编造材料没有依据的内容。必须严格遵守以下系统约束：${quantEngineerConstraints.join('；')} 严禁编造历史收益、回测结果或实盘结论；无法确认的数据请明确写入 validation。`;
+  const systemPrompt = `你是 M-quant 量化工程开发师 v0.2.0。只输出严格 JSON，不要 Markdown，不要额外解释。输出必须符合 quant-engineer.blueprint.v3：包含 contract_version、meta、coverage、source_map、insights、factors、strategies、strategy_products、validation、execution_readiness、handoff。必须先扫描全部正文、章节、表格、脚注、图表说明、结论和附录；每个独立且有原文证据的研究机制都要分别形成因子，不设数量上限，不为凑数量编造。每个 factor 必须包含 id、meaning、formula、direction、data_requirements、frequency、availability_lag、preprocessing、missing_data_policy、source_evidence、implementation（language、function_name=compute_<id>、完整 Python code，函数签名必须是 compute_<id>(data, as_of)）、factor_status。每个 strategy 必须包含 strategy_id、name、universe、factor_inputs、factor_bindings（真实非零权重和角色）、factor_combination（method 和 formula）、ranking、filters、rebalance、entry_rule、exit_rule、position_sizing、risk、cost_model、signal_contract、implementation（完整 build_strategy_signals(context) Python code）、execution_status、backtest_status、paper_status。没有真实权重、因子绑定、组合公式、代码或信号合同必须阻断；禁止等权正式策略。不要声称回测通过、模拟盘可用或实盘交易；无法确认的字段写入 validation。`;
+
   const productCompositionPrompt = ` 项目级量化工程师 Skill v0：\n${quantEngineerSkillText}\n\n模型必须遵守 Skill 中的全文覆盖、因子组合、策略因子引用、代码和验证规则。\n工程流程必须区分素材与成品：factors 是因子，strategies 是可复用策略骨架，每个骨架须带 id 和 version；strategy 仅兼容首个骨架。完成不同因子的组合并装入骨架后，另行输出 strategy_products 数组。未完成装配时返回空数组，禁止把骨架直接当成新策略。每个组合成品必须包含 id、kind="assembled_strategy"、name、version、universe、ranking、rebalance、entry_rule、exit_rule、risk、implementation（组合完成后的实际代码），以及 assembly={status:"completed",skeleton:{id,version},combination_method:"weighted_sum",factor_bindings:[{factor_id,weight}]}。至少绑定两个不同的已定义因子，所有权重为明确非零数值；骨架引用和版本须能对应 strategies，factor_id 须能对应 factors。不要凭空填补缺失定义，不满足条件就写入 validation 并保持 strategy_products 为空。implementation.code 必须是完整、可保存为 .py 文件的实际代码，包含必要的数据接口、函数入口和返回值，禁止使用省略号、伪代码或“待实现”；只有组合成品经过用户确认后才能送入回测策略池。`;
   const userPrompt = JSON.stringify({ material: String(constrainedPayload.material || ''), files: constrainedPayload.files || [], options: constrainedPayload.options || {}, constraints: constrainedPayload.constraints });
   const endpoints = quantEngineerApiProtocol === 'responses'
@@ -8678,6 +8745,8 @@ function quantEngineerJobView(job) {
   return {
     id: job.id,
     status: job.status,
+    progress: job.progress || { value: 0, label: '等待开始' },
+    usage: job.usage || job.result?.usage || null,
     createdAt: job.createdAt,
     startedAt: job.startedAt || null,
     completedAt: job.completedAt || null,
@@ -8689,9 +8758,12 @@ function quantEngineerJobView(job) {
 
 async function runQuantEngineerJob(job, payload) {
   job.status = 'running';
+  job.progress = { value: 12, label: '正在读取文件正文' };
   job.startedAt = new Date().toISOString();
   try {
+    job.progress = { value: 28, label: '全文解析完成，正在识别研究机制' };
     const result = await analyzeWithQuantEngineerApi(payload);
+    job.progress = { value: 68, label: '因子与策略结构已生成，正在校验代码和组合' };
     let saved = null;
     if (!result.duplicate) {
       saved = quantEngineerDb.saveAnalysis({
@@ -8702,12 +8774,16 @@ async function runQuantEngineerJob(job, payload) {
         title: result.strategy?.name || '量化工程分析',
       });
     }
+    job.progress = { value: 92, label: saved ? '正在写入数据库和完整策略池' : '结果已生成，检查重复分析状态' };
     job.status = 'completed';
     job.completedAt = new Date().toISOString();
     job.analysisId = saved?.id || null;
     job.result = result;
+    job.usage = result.usage || null;
+    job.progress = { value: 100, label: result.duplicate ? '完成：重复结果未重复写入' : '完成：结果已保存' };
   } catch (error) {
     job.status = 'failed';
+    job.progress = { value: 100, label: '失败：请查看错误信息' };
     job.completedAt = new Date().toISOString();
     job.error = error?.message || String(error);
     console.error(`[quant-engineer-job ${job.id}]`, error);
@@ -10045,7 +10121,7 @@ createServer(async (req, res) => {
   }
   if (req.method === 'GET' && pathname === '/auth/status') {
     pruneAuthSessions();
-    sendJson(res, { authenticated: Boolean(currentAuthSession(req)), activeCount: authSessions.size, maxSessions });
+    sendJson(res, { authenticated: authDisabled || Boolean(currentAuthSession(req)), authDisabled, activeCount: authSessions.size, maxSessions });
     return;
   }
   if (req.method === 'POST' && pathname === '/auth/login') {
@@ -10086,7 +10162,7 @@ createServer(async (req, res) => {
     sendJson(res,serviceHealth.probe());
     return;
   }
-  if (!currentAuthSession(req)) {
+  if (!authDisabled && !currentAuthSession(req)) {
     if (req.method === 'GET' && (pathname === '/' || pathname === '/index.html')) { sendLoginPage(res); return; }
     if (pathname.startsWith('/auth/')) { sendError(res, '未登录', 401); return; }
     if (req.method === 'GET' && !pathname.startsWith('/api/') && !pathname.includes('-api/') && !pathname.startsWith('/paper/api/') && !pathname.startsWith('/market-center/api/')) { sendLoginPage(res); return; }
