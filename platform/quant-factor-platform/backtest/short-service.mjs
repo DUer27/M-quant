@@ -1,3 +1,4 @@
+import {createRunPreview} from './run-preview.mjs';
 import {existsSync,mkdirSync,readFileSync,writeFileSync,renameSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {createHash,randomUUID} from 'node:crypto';
@@ -29,18 +30,18 @@ export function createShortBacktestService({projectRoot,now=()=>new Date(),worke
     if(active)throw fail('已有短区间任务正在运行，请等待或取消当前任务',409);
     const config=validateShortConfig(input),{snapshot,manifest}=readShortSnapshot(projectRoot),audit=validateShortData(snapshot,config).audit;
     const id=randomUUID(),directory=join(runs,id),jobPath=join(directory,'job.json');
-    const codeHashes=Object.fromEntries(['short-data.mjs','short-engine.mjs','account-engine.mjs','corporate-actions.mjs','short-worker.mjs','short-service.mjs','metrics.mjs','../assets/data-backtest-io.js'].map(name=>[name,createHash('sha256').update(readFileSync(fileURLToPath(new URL(name,import.meta.url)))).digest('hex')]));
+    const codeHashes=Object.fromEntries(['run-preview.mjs','short-data.mjs','short-engine.mjs','account-engine.mjs','corporate-actions.mjs','short-worker.mjs','short-service.mjs','metrics.mjs','../assets/data-backtest-io.js'].map(name=>[name,createHash('sha256').update(readFileSync(fileURLToPath(new URL(name,import.meta.url)))).digest('hex')]));
     const job={runId:id,status:'queued',createdAt:now().toISOString(),config,snapshotId:manifest.snapshotId,progress:{processed:0,total:audit.tradingDays},codeHashes};atomic(jobPath,job);
     let worker;
     try{worker=workerFactory?workerFactory({id,config}):new Worker(new URL('./short-worker.mjs',import.meta.url),{execArgv:[],workerData:{projectRoot,runId:id,config,snapshotId:manifest.snapshotId,
       snapshotFile:join(root,'snapshots',manifest.snapshotId,'data.json'),codeHashes}});}
     catch(error){atomic(jobPath,{...job,status:'failed',finishedAt:now().toISOString(),error:'工作进程启动失败：'+error.message});throw fail('工作进程启动失败：'+error.message,500);}
-    active={id,worker};atomic(jobPath,{...job,status:'running',startedAt:now().toISOString()});
+    active={id,worker,preview:createRunPreview({runId:id})};atomic(jobPath,{...job,status:'running',startedAt:now().toISOString()});
     const finish=(status,extra={})=>{const saved=get(id);if(['cancelled','interrupted','succeeded','failed'].includes(saved.status))return;atomic(jobPath,{...saved,...extra,status,finishedAt:now().toISOString()});if(active?.id===id)active=null;};
     worker.on('message',event=>{
       if(active?.id!==id||active.stopping)return;
       try{
-        if(event.type==='progress')atomic(jobPath,{...get(id),progress:event.progress});
+        if(event.type==='progress')atomic(jobPath,{...get(id),progress:active.preview.receive(event.progress)});
         else if(event.type==='result'){
           const report={...event.report,createdAt:job.createdAt,finishedAt:now().toISOString(),artifacts:['result.json','fills.csv','orders.csv','daily.csv','events.json','return.svg','drawdown.svg','REPORT.md']};
           writeFileSync(join(directory,'fills.csv'),csvText([['runId','signalDate','date','code','side','quantity','open','price','commission','stampDuty','transferFee','cashDelta'],...report.fills.map(f=>[id,f.signalDate,f.date,f.code,f.side,f.quantity,f.open,f.price,f.commission,f.stampDuty,f.transferFee,f.cashDelta])]));
@@ -68,5 +69,5 @@ export function createShortBacktestService({projectRoot,now=()=>new Date(),worke
     }).catch(error=>{current.stopping=null;throw error;});
     return current.stopping;
   }
-  return {spec,create,get,result,cancel,list};
+  return {spec,create,get:id=>{const job=get(id);return active?.id===id?active.preview.attach(job):job;},result,cancel,list};
 }

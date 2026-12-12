@@ -1,3 +1,4 @@
+import {createRunPreview} from './run-preview.mjs';
 import {existsSync,mkdirSync,readFileSync,writeFileSync,renameSync,readdirSync,statSync} from 'node:fs';
 import {join} from 'node:path';
 import {createHash,randomUUID} from 'node:crypto';
@@ -113,7 +114,7 @@ export function createCoreBacktestService({projectRoot,now=()=>new Date(),worker
     const current=options.inputSnapshot||(isPool?readPoolSnapshot(projectRoot,input.strategy.id):load(!!definition)),{snapshot,manifest}=current;
     if(options.inputSnapshot&&(manifest.dataSource!=='paper-daily'||!current.file||!snapshot.paperInput))throw error('模拟盘冻结输入身份无效',409);
     const prepared=definition?prepareAssembledConfig(input,definition):isPool?preparePoolConfig(input,snapshot):prepareCoreConfig({...input,universe:{id:snapshotUniverse(snapshot).id,...input.universe}}),audit=(definition?validateAssembledData(snapshot,prepared.config,definition):isPool?validatePoolData(snapshot,prepared.config):validateCoreData(snapshot,prepared.config)).audit,id=randomUUID(),directory=join(runs,id),jobPath=join(directory,'job.json');
-    const files=['core-data.mjs','core-engine.mjs','core-worker.mjs','core-service.mjs','account-engine.mjs','corporate-actions.mjs','metrics.mjs','contracts.mjs','short-data.mjs','adapters/core-volume-price.mjs','adapters/kline-confirmation.mjs','adapters/index.mjs','kline-factors.mjs','adapters/data-access.mjs','spec.mjs','paper-input-contract.mjs',...(definition?['assembled-contract.mjs','assembled-data.mjs','assembled-engine.mjs','adapters/assembled-rank.mjs']:[]),...(isPool?['pool-strategies.mjs','ohlcv-strategies.mjs','ohlcv-strategies.json','pool-adapter.mjs','pool-data.mjs','pool-engine.mjs','pool-worker.mjs','market-rules.mjs']:[])];
+    const files=['run-preview.mjs','core-data.mjs','core-engine.mjs','core-worker.mjs','core-service.mjs','account-engine.mjs','corporate-actions.mjs','metrics.mjs','contracts.mjs','short-data.mjs','adapters/core-volume-price.mjs','adapters/kline-confirmation.mjs','adapters/index.mjs','kline-factors.mjs','adapters/data-access.mjs','spec.mjs','paper-input-contract.mjs',...(definition?['assembled-contract.mjs','assembled-data.mjs','assembled-engine.mjs','adapters/assembled-rank.mjs']:[]),...(isPool?['pool-strategies.mjs','ohlcv-strategies.mjs','ohlcv-strategies.json','pool-adapter.mjs','pool-data.mjs','pool-engine.mjs','pool-worker.mjs','market-rules.mjs']:[])];
     const codeHashes=Object.fromEntries(files.map(name=>[name,createHash('sha256').update(readFileSync(fileURLToPath(new URL(name,import.meta.url)))).digest('hex')]));
     let strategyFile=null,strategySnapshotSha256=null;
     if(definition){strategyFile=join(directory,'strategy-snapshot.json');atomic(strategyFile,definition);strategySnapshotSha256=createHash('sha256').update(readFileSync(strategyFile)).digest('hex');}
@@ -121,10 +122,10 @@ export function createCoreBacktestService({projectRoot,now=()=>new Date(),worker
     let worker;
     try{worker=workerFactory?workerFactory({id,config:prepared.config}):new Worker(new URL(isPool?'./pool-worker.mjs':'./core-worker.mjs',import.meta.url),{execArgv:[],workerData:{runId:id,config:prepared.config,snapshotId:manifest.snapshotId,snapshotFile:options.inputSnapshot?current.file:isPool?current.file:join(root,'snapshots',manifest.snapshotId,'data.json'),codeHashes,strategyFile,strategySnapshotSha256}});}
     catch(e){atomic(jobPath,{...job,status:'failed',error:e.message,finishedAt:now().toISOString()});throw error('原策略工作进程启动失败：'+e.message,500);}
-    active={id,worker};atomic(jobPath,{...job,status:'running',startedAt:now().toISOString()});
+    active={id,worker,preview:createRunPreview({runId:id})};atomic(jobPath,{...job,status:'running',startedAt:now().toISOString()});
     const finish=(status,extra={})=>{const saved=get(id);if(['succeeded','failed','cancelled','interrupted'].includes(saved.status))return;atomic(jobPath,{...saved,...extra,status,finishedAt:now().toISOString()});if(active?.id===id)active=null;};
     worker.on('message',event=>{if(active?.id!==id||active.stopping)return;try{
-      if(event.type==='progress')atomic(jobPath,{...get(id),progress:event.progress});
+      if(event.type==='progress')atomic(jobPath,{...get(id),progress:active.preview.receive(event.progress)});
       else if(event.type==='result'){
         const report={...event.report,createdAt:job.createdAt,finishedAt:now().toISOString(),artifacts:['result.json','REPORT.md','fills.csv','orders.csv','daily.csv','corporate-actions.csv','corporate-actions.json','events.json','signals.json','data-audit.json','return.svg','drawdown.svg',...(definition?['strategy-snapshot.json']:[])]};
         atomic(jobPath,{...get(id),progress:{...get(id).progress,phase:'saving'}});
@@ -144,5 +145,5 @@ export function createCoreBacktestService({projectRoot,now=()=>new Date(),worker
     }).catch(error=>{current.stopping=null;throw error;});
     return current.stopping;
   }
-  return {spec,preflight,create,list,get,result,summary,resultFile,cancel,prepareConfig,activeRunId:()=>active?.id||null,isAssembled:id=>!!assembled(id)};
+  return {spec,preflight,create,list,get:id=>{const job=get(id);return active?.id===id?active.preview.attach(job):job;},result,summary,resultFile,cancel,prepareConfig,activeRunId:()=>active?.id||null,isAssembled:id=>!!assembled(id)};
 }
