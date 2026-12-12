@@ -1,5 +1,5 @@
 import {createChartSvg,csvText} from './data-backtest-io.js';
-import {mountShortChartPlayback} from './short-chart-playback.js?v=20261201-all';
+import {mountShortChartPlayback} from './short-chart-playback.js?v=20261212-daily-state';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=value=>Number(value).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
 const percent=value=>Number.isFinite(value)?(value*100).toFixed(2)+'%':'--';
@@ -13,7 +13,13 @@ export function mountShortBacktest(){
   async function api(path,options={}){const response=await fetch('/strategy-backtest-api/short/'+path,{...options,headers:{'Content-Type':'application/json',...options.headers}});const data=await response.json();if(!response.ok)throw Error(data.error||'请求失败');return data;}
   const message=text=>{field('message').textContent=text;};
   const saving=mountBacktestResultSave({button:field('save-result'),compareButton:field('compare-result'),status:field('save-status'),engine:'short'});
-  function clear(){report=null;saving.reset();playback.clear();field('results').hidden=true;for(const id of ['json','csv','svg'])field(id).disabled=true;}
+  function clear(){report=null;saving.reset();playback.clear();field('results').hidden=true;for(const id of ['json','csv','svg'])field(id).disabled=true;for(const id of ['strategy_return','benchmark_return','excess_return','max_drawdown'])field(id).textContent='--';for(const id of ['meta','account','checks','evidence','trades','orders','daily','positions','metrics','logs'])field(id).replaceChildren();}
+  function preview(job){
+    if(job.runId!==activeId||!['queued','running','cancelling'].includes(job.status)||!job.preview)return;
+    if(!playback.setPreview(job.preview,mode))return;
+    field('results').hidden=false;field('meta').textContent=`运行中 · 已生成${job.preview.observations}/${job.preview.total}个交易日 · 计算至${job.preview.asOf}`;
+    field('checks').textContent='当前为逐日阶段状态，正式指标、完整账户核验和导出将在成功完成后开放。';
+  }
   function inputs(){return {start:field('start').value,end:field('end').value,initialCash:field('capital').valueAsNumber};}
   function setInputs(c){field('start').value=c.start;field('end').value=c.end;field('capital').value=c.initialCash;}
 
@@ -38,6 +44,7 @@ export function mountShortBacktest(){
   async function poll(id,token){
     try{
       const job=await api('runs/'+id);if(token!==revision)return;
+      preview(job);
       message(`${labels[job.status]||job.status} · ${job.progress?.processed||0}/${job.progress?.total||0}个交易日${job.progress?.date?' · '+job.progress.date:''}${job.error?' · '+job.error:''}`);
       if(['queued','running','cancelling'].includes(job.status)){timer=setTimeout(()=>poll(id,token),500);return;}
       activeId=null;busy(false);await refreshHistory();
@@ -61,7 +68,7 @@ export function mountShortBacktest(){
     try{const job=await api('runs',{method:'POST',body:JSON.stringify(config)});if(token!==revision)return;activeId=job.runId;poll(job.runId,token);}catch(error){if(token===revision)message('运行未开始：'+error.message);}
     finally{if(token===revision){submitting=false;busy(!!activeId);}}
   });
-  field('cancel').addEventListener('click',async()=>{const id=activeId;if(!id)return;try{await api('runs/'+id+'/cancel',{method:'POST',body:'{}'});if(activeId===id){activeId=null;clearTimeout(timer);busy(false);message('本次回测已中断，计算资源已释放。');}}catch(error){message(error.message);}});
+  field('cancel').addEventListener('click',async()=>{const id=activeId;if(!id)return;try{await api('runs/'+id+'/cancel',{method:'POST',body:'{}'});if(activeId===id){activeId=null;clearTimeout(timer);clear();busy(false);message('本次回测已中断，计算资源已释放。');}}catch(error){message(error.message);}});
   for(const id of ['start','end','capital'])field(id).addEventListener('input',()=>{revision++;clear();message('参数已变更，请重新运行；旧结果未当作新结果展示。');});
   field('history').addEventListener('change',async()=>{const id=field('history').value;if(!id)return;const token=++revision;clear();try{const job=await api('runs/'+id);if(token!==revision)return;setInputs(job.config);if(job.status!=='succeeded'){message((labels[job.status]||job.status)+'：'+(job.error||'该任务没有成功结果'));return;}const result=await api('runs/'+id+'/result');if(token!==revision)return;render(result);message('正在查看已归档运行 '+id);}catch(error){if(token===revision)message(error.message);}});
   for(const type of ['return','drawdown'])field(type).addEventListener('click',()=>{mode=type;playback.setMode(mode);});
