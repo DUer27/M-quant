@@ -15,6 +15,7 @@ import { request as httpsRequest } from 'node:https';
 import { basename, extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createStrategyBacktestService } from "./backtest/service.mjs";
+import {isStrategyPoolEntry} from './strategy-pool-policy.mjs';
 import { createReturnMappingService } from './return-mapping-service.mjs';
 import { createFactorActivityService } from './factor-activity-service.mjs';
 import { createResearchMarketData } from './research-market-data.mjs';
@@ -55,6 +56,7 @@ import { createHistoryBackfill } from './history-backfill.mjs';
 import { createQuantEngineerDb } from './quant-engineer-db.mjs';
 import { createQuantEngineerPoolApi } from './quant-engineer-pool-api.mjs';
 import { ASSEMBLED_EXECUTION_PROMPT } from './backtest/assembled-contract.mjs';
+import { createLiveStrategyService, createLiveStrategyApi } from './live-strategy-service.mjs';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 
@@ -131,6 +133,8 @@ const paperDesk = createPaperDesk({projectRoot});
 const marketCenter = (()=>{try{return createMarketCenter({projectRoot,library:()=>JSON.parse(readFileSync(join(root,'config/stock-library.json'),'utf8').replace(/^\uFEFF/,'')),fetchQuotes:codes=>quoteWorker({projectRoot,python:pythonExecutable,codes})});}catch(error){console.error('Market center unavailable:',error.message);const fail=()=>{throw Error('统一行情中心不可用，原账户与文件保留：'+error.message);};return Object.fromEntries(['status','master','security','upsertMaster','syncLibrary','latest','history','ingest','cachedBatch','start','pause','once','cycle','subscribe'].map(k=>[k,fail]));}})();
 const marketRegistry = createMarketRegistry({projectRoot,python:pythonExecutable,marketCenter});
 const paperLiveFeed = createPaperLiveFeed({projectRoot,python:pythonExecutable,desk:paperDesk,marketCenter});
+const liveStrategyService = createLiveStrategyService({projectRoot,marketCenter,parseCsv:parseDelimitedCsv});
+const handleLiveStrategyApi = createLiveStrategyApi({service:liveStrategyService,sendJson,readJsonBody});
 const historyCatalog=createHistoryCatalog({projectRoot,platformRoot:root});
 const historyBackfill=createHistoryBackfill({projectRoot});
 if (process.env.MQUANT_RESEARCH_PREVIEW !== '1') {
@@ -175,7 +179,7 @@ const capitalFactorResultsPath = outputPath('capital-flow-factors', 'yiwan-capit
 const capitalFactorSummaryPath = outputPath('capital-flow-factors', 'yiwan-capital-factor-summary.json');
 const strategyDefinitionsPath = join(dataDir, 'strategy-definitions.json');
 function getStrategyDefinitions() {
-  return [...readJsonFile(strategyDefinitionsPath, []), ...quantEngineerDb.listPoolStrategies()];
+  return [...readJsonFile(strategyDefinitionsPath, []), ...quantEngineerDb.listPoolStrategies()].filter(isStrategyPoolEntry);
 }
 const positionStressSelectionConfigPath = join(dataDir, 'position-stress-selection-config.json');
 const importedBacktestResultsPath = join(dataDir, 'imported-backtest-results.json');
@@ -7688,7 +7692,7 @@ function buildLiveStrategySignals() {
     capital_follow_v0: 7,
     akshare_regime_switch_contraction_mean_reversion_v1: 8,
   };
-  const formalStrategies = [...formalStrategiesUnsorted].sort((left, right) => (
+  const formalStrategies = [...formalStrategiesUnsorted].filter(isStrategyPoolEntry).sort((left, right) => (
     (formalStrategyPriority[left.id] ?? 99) - (formalStrategyPriority[right.id] ?? 99)
   ));
 
@@ -7706,7 +7710,7 @@ function buildLiveStrategySignals() {
       rows: coreRows.length + capitalSignalRows.length,
     },
     metrics: {
-      draftStrategies: 8,
+      draftStrategies: 6,
       executableStrategies: [
         csi500LcrV1Ready,
         csi500LcrPaperWatchCandidate,
@@ -7714,10 +7718,9 @@ function buildLiveStrategySignals() {
         capitalStrategyValidated,
         jqQualityStrategyValidated,
         klineStrategyValidated,
-        marketRegimeTested,
       ].filter(Boolean).length,
       formalStrategies: formalStrategies.length,
-      partialStrategies: [!capitalStrategyValidated, !klineStrategyValidated, !marketRegimeTested].filter(Boolean).length,
+      partialStrategies: [!capitalStrategyValidated, !klineStrategyValidated].filter(Boolean).length,
       blockedStrategies: coreStrategyValidated ? 0 : 1,
       entryCandidates: entryCandidates.length,
       observationCandidates: observationCandidates.length,
@@ -8084,7 +8087,7 @@ function buildLiveStrategySignals() {
         computedSignalCount: marketRegimeValidation.bestResult?.packetSample?.market_rows || capitalRegimes.length,
         exportStatus: marketRegimeTested ? '已有真实指数仓位模块结果；等待叠加个股策略净值' : '市场状态已计算；仓位效果待验证',
       },
-    ],
+    ].filter(isStrategyPoolEntry),
     formalPolicy: {
       status: formalStrategies.length ? 'has_formal_candidates' : 'empty',
       title: '正式策略池只接收已完成策略级回测的组合',
@@ -8878,6 +8881,7 @@ function startQuantEngineerJob(payload) {
 }
 
 async function handleApi(req, res, pathname) {
+  if (await handleLiveStrategyApi(req,res,pathname)) return true;
   if (await handleInvestorResearchApi(req, res, pathname)) return true;
   if (await handleQuantEngineerPoolApi(req, res, pathname)) return true;
   if (await researchData.handle(req, res, pathname)) return true;
@@ -10178,6 +10182,10 @@ function handlePaperRequest(req, res, pathname) {
     res.writeHead(200, {'Cache-Control':'no-store', 'Content-Type':contentTypes[extname(path)] || 'application/json; charset=utf-8'});
     createReadStream(path).pipe(res); return true;
   }
+  if (pathname === '/paper/strategies/' || pathname === '/paper/strategies') {
+    res.writeHead(200, {'Cache-Control':'no-store', 'Content-Type':'text/html; charset=utf-8'});
+    createReadStream(join(paperTerminalRoot,'live-strategies.html')).pipe(res);return true;
+  }
   if(pathname==='/paper/backtest-data/'||pathname==='/paper/backtest-data'){
     if(req.method!=='GET'){sendError(res,'同步数据模块只支持读取',405);return true;}
     res.writeHead(200,{'Cache-Control':'no-store','Content-Type':'text/html; charset=utf-8'});createReadStream(join(paperTerminalRoot,'backtest-data.html')).pipe(res);return true;
@@ -10266,6 +10274,7 @@ createServer(async (req, res) => {
     || pathname.startsWith('/research-data-api/')
     || pathname.startsWith('/investor-research-api/')
     || pathname.startsWith('/strategy-backtest-api/')
+    || pathname.startsWith('/live-strategy-api/')
     || pathname.startsWith('/return-mapping-api/')
     || pathname.startsWith('/factor-api/')
     || pathname.startsWith('/backtest-api/')

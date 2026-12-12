@@ -36,12 +36,21 @@ test('原短区间策略仍走原执行器，不强行转为年度或改写股�
   assert.equal(execution.create(config).engine,'core');assert.deepEqual(calls[0].config,config);
 });
 
-test('统一入口不替换其他策略、股票池、不越界、不把结束日期自动延至今天',()=>{
+test('年度入口不按策略名称或股票池预禁，日期与配置错误仍立即抛出',()=>{
   const {execution,calls}=fixture();
-  for(const change of [c=>c.strategy.id='kline_assisted_confirmation',c=>c.universe.id='csi300',c=>c.period.start='2022-12-31',c=>c.period.end='2026-01-01',c=>{c.period.endPolicy='previous_trading_day';c.period.end=null;}]){
+  for(const change of [c=>c.period.start='2022-12-31',c=>c.period.end='2026-01-01',c=>{c.period.endPolicy='previous_trading_day';c.period.end=null;}]){
     const config=structuredClone(LONG_DEFAULT_CONFIG);change(config);assert.throws(()=>execution.create(config));
   }
   assert.equal(calls.length,0);
+});
+
+test('K线请求传给年度执行器核对本次输入，其他策略保留自己的执行入口',()=>{
+  const {execution,calls}=fixture(),config=structuredClone(LONG_DEFAULT_CONFIG);
+  config.strategy={id:'kline_assisted_confirmation',version:'v1',variant:'historical_ohlcv_kline_240_v1'};config.universe={...config.universe,id:'csi300',minListedTradingDays:60};
+  assert.equal(execution.create(config).engine,'annual');assert.deepEqual(calls[0].config,config);
+  const pool={strategy:{id:'csi500_low_crowding_reversal_index_enhancement_v0'},period:{start:'2025-10-09',end:'2025-12-31'},universe:{id:'csi500'}};
+  assert.equal(execution.create(pool).engine,'core');assert.deepEqual(calls[1].config,pool);
+  assert.equal(execution.preflight({strategyId:pool.strategy.id,start:pool.period.start,end:pool.period.end}).engine,'core');
 });
 
 test('同一表单统一历史记录、取消、摘要与导出，保留年度归档身份',async()=>{

@@ -1,7 +1,7 @@
 import {createChartSvg,metricsCsv,csvText} from './data-backtest-io.js';
 import {mountChartPlayback} from './chart-playback.js?v=20261212-daily-state';
 import {mountBacktestResultSave} from './backtest-result-save.js?v=20261205-project-range';
-import {waitForBacktest,backtestProgressText} from './backtest-task-client.js?v=20261205-results';
+import {waitForBacktest,backtestProgressText} from './backtest-task-client.js?v=20261212-shared-validation';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct=value=>Number.isFinite(value)?(value*100).toFixed(2)+'%':'--';
 const num=value=>Number.isFinite(value)?value.toLocaleString('zh-CN',{maximumFractionDigits:2}):'--';
@@ -16,7 +16,7 @@ export function mountCoreBacktest({root,field,request,message,readForm,setForm,g
   const exports=['export-svg','export-png','export-metrics','export-report','export-trades'];
   const paperLink=document.createElement('a');paperLink.className='db-button';paperLink.textContent='用此配置创建日K模拟';paperLink.hidden=true;field('save-result').after(paperLink);
   function updatePaperLink(){const supported=report&&['core_volume_price_trend_v1','kline_assisted_confirmation'].includes(report.strategy.id);paperLink.hidden=!supported;paperLink.href=supported?'/paper/backtest/?reference='+encodeURIComponent(report.runId):'/paper/backtest/';}
-  function busy(){const locked=submitting||loadingResult;getState().paperInput?.setLocked(locked||!!activeId||batchActive);field('run').disabled=locked||!selected?.canRunBacktest||getState().paperInput?.canRun(selected?.id)===false;field('run').textContent=activeId||batchActive?'运行新回测（中断旧任务）':'运行所选策略';const batch=field('run-all');if(batch)batch.disabled=locked||batchActive||!!activeId||!getState().catalog.some(strategy=>strategy.canRunBacktest&&getState().paperInput?.canRun(strategy.id)!==false);field('cancel').disabled=locked||!activeId&&!batchActive;field('fields').disabled=locked||batchActive;field('history').disabled=locked||!!activeId||batchActive;}
+  function busy(){const locked=submitting||loadingResult;getState().paperInput?.setLocked(locked||!!activeId||batchActive);field('run').disabled=locked||!selected?.id||getState().paperInput?.canRun(selected?.id)===false;field('run').textContent=activeId||batchActive?'运行新回测（中断旧任务）':'运行所选策略';const batch=field('run-all');if(batch)batch.disabled=locked||batchActive||!!activeId||!getState().catalog.some(strategy=>strategy.id&&getState().paperInput?.canRun(strategy.id)!==false);field('cancel').disabled=locked||!activeId&&!batchActive;field('fields').disabled=locked||batchActive;field('history').disabled=locked||!!activeId||batchActive;}
   function invalidate(){revision++;report=null;updatePaperLink();lastResultId=null;if(retryResult)retryResult.hidden=true;if(retryStatus)retryStatus.hidden=true;saving.reset();playback.clear();field('execution-summary').hidden=true;exports.forEach(id=>{field(id).disabled=true;});root.querySelectorAll('#db-primary-metrics article>strong,#db-secondary-metrics article>strong').forEach(e=>e.textContent='--');field('chart').hidden=true;root.querySelector('.db-chart-empty').hidden=false;field('detail-table').hidden=true;field('detail-empty').hidden=false;field('actual-range').textContent='待运行';field('run-status').textContent='参数已变更';logBody.replaceChildren();root.querySelector('.db-log-empty').hidden=false;}
   function table(headers,rows){return `<table><thead><tr>${headers.map(v=>`<th>${esc(v)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;}
   function draw({restart=false}={}){if(!report){playback.setMode(chartMode);return;}field('chart').hidden=false;root.querySelector('.db-chart-empty').hidden=true;if(restart)playback.setReport(report,chartMode);else playback.setMode(chartMode);}
@@ -85,18 +85,17 @@ export function mountCoreBacktest({root,field,request,message,readForm,setForm,g
     }catch(e){message('原策略任务读取失败：'+e.message,'error');}finally{loading=false;}
   }
   field('run').addEventListener('click',async()=>{
-    if(submitting||loadingResult||!selected?.canRunBacktest||getState().paperInput?.canRun(selected?.id)===false||!field('form').reportValidity())return;
+    if(submitting||loadingResult||!selected?.id||getState().paperInput?.canRun(selected?.id)===false||!field('form').reportValidity())return;
     const config=readForm();batchCancelled=true;batchRevision++;batchActive=false;invalidate();const token=revision;submitting=true;busy(true);field('execution-summary').hidden=true;message('正在中断旧回测，等待计算资源释放后启动本次任务…');
     try{const job=await request('runs',{method:'POST',body:JSON.stringify(config)});if(token!==revision)return;activeId=job.runId;poll(job.runId,token).catch(()=>{});}catch(e){if(token===revision)message('运行未开始：'+e.message,'error');}
     finally{if(token===revision){submitting=false;busy(!!activeId);}}
   });
   field('run-all')?.addEventListener('click',async()=>{
     if(batchActive||activeId||!field('form').reportValidity())return;
-    const strategies=getState().catalog.filter(strategy=>strategy.canRunBacktest&&getState().paperInput?.canRun(strategy.id)!==false),base=readForm(),completed=[];let previousBatchRunId=null;if(!strategies.length)return;
-    batchActive=true;batchCancelled=false;const batchToken=++batchRevision;busy(true);const output=field('batch-status');output.hidden=false;output.textContent='正在逐个运行，共'+strategies.length+'条策略；各策略使用自己的股票池与可用区间，保留共同资金和费用设置。';
+    const strategies=getState().catalog.filter(strategy=>strategy.id&&getState().paperInput?.canRun(strategy.id)!==false),base=readForm(),completed=[];let previousBatchRunId=null;if(!strategies.length)return;
+    batchActive=true;batchCancelled=false;const batchToken=++batchRevision;busy(true);const output=field('batch-status');output.hidden=false;output.textContent='正在逐个运行，共'+strategies.length+'条策略；使用共同请求区间、资金和费用，各策略保留自己的规则与股票池，异常逐条返回。';
     try{for(const strategy of strategies){
-      if(batchCancelled||batchToken!==batchRevision)break;const config=structuredClone(strategy.defaultConfig);config.account=structuredClone(base.account);config.costs=structuredClone(base.costs);config.statistics=structuredClone(base.statistics);
-      if(base.period.start>=strategy.availableRange.start&&base.period.end<=strategy.availableRange.end&&base.universe.id===config.universe.id)config.period=structuredClone(base.period);
+      if(batchCancelled||batchToken!==batchRevision)break;const config=structuredClone(strategy.defaultConfig||base);config.strategy={...(strategy.defaultConfig?.strategy||{}),id:strategy.id};config.account=structuredClone(base.account);config.costs=structuredClone(base.costs);config.statistics=structuredClone(base.statistics);config.corporateActions=structuredClone(base.corporateActions);config.period=structuredClone(base.period);
       if(getState().paperInput?.isPaper()){config.universe.id='csi300';config.universe.minListedTradingDays=60;config.period=structuredClone(base.period);}
       setForm(config);updateAvailability(strategy);invalidate();const token=revision;busy(true);
       output.textContent='正在运行 '+(completed.length+1)+'/'+strategies.length+'：'+strategy.name+'。';
@@ -104,9 +103,9 @@ export function mountCoreBacktest({root,field,request,message,readForm,setForm,g
         const job=await request('runs',{method:'POST',headers:previousBatchRunId?{'X-Backtest-Previous-Run':previousBatchRunId}:{},body:JSON.stringify(config)});if(batchToken!==batchRevision)break;previousBatchRunId=job.runId;activeId=job.runId;if(batchCancelled)await request('runs/'+job.runId+'/cancel',{method:'POST',body:'{}'});const terminal=await poll(job.runId,token);if(batchToken!==batchRevision)break;
         completed.push({name:strategy.name,status:terminal?.status||'interrupted',error:terminal?.error});
         if(terminal?.status==='cancelled')break;
-      }catch(error){if(error.code==='BACKTEST_REQUEST_SUPERSEDED'){batchCancelled=true;break;}throw error;}
+      }catch(error){if(error.code==='BACKTEST_REQUEST_SUPERSEDED'){batchCancelled=true;break;}completed.push({name:strategy.name,status:'failed',error:error.message});if(activeId)throw error;}
     }
-    output.textContent=(batchCancelled||batchToken!==batchRevision?'批量任务已停止。':'批量回测结束。')+completed.map(item=>item.name+'：'+(item.status==='succeeded'?'已完成并归档':item.error||item.status)).join('；')+'。可在结果数据库查看；不同区间和股票池的结果请分别比较。';
+    output.textContent=(batchCancelled||batchToken!==batchRevision?'批量任务已停止。':'批量回测结束。')+completed.map(item=>item.name+'：'+(item.status==='succeeded'?'已完成并归档':item.error||item.status)).join('；')+'。成功记录可在结果数据库查看；每条策略均保留本次请求区间。';
     }catch(error){output.textContent='批量回测停止：'+error.message+'。已完成的任务保留在数据库中。';}
     finally{if(batchToken===batchRevision){batchActive=false;busy(!!activeId);}document.dispatchEvent(new Event('backtest-results-updated'));}
   });

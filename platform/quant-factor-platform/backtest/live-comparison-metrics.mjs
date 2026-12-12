@@ -27,7 +27,7 @@ export function buildLiveComparison(reports,{start,end,groupBy='full',unavailabl
         requestedStart:start,requestedEnd:end,initialCash:config.account.initialCash,currency:config.account.currency,universeId:config.universe.id,benchmarkId:config.benchmark.id,benchmarkType:config.benchmark.returnType,
         snapshotId:report.provenance.snapshotId,configHash:report.configHash,reportHash,metrics:measured.metrics,metricAvailability:measured.metricAvailability,
         evidence:{signals:report.signals.length,fills:report.fills.length,firstSignal:report.signals[0]?.date??null,firstFill:report.fills[0]?.date??null,checks:report.checks,createdAt:report.createdAt,finishedAt:report.finishedAt},
-        provenance:{boundary:report.provenance.boundary,executionModel:report.provenance.executionModel,availabilityModel:report.provenance.availabilityModel},config});
+        provenance:{boundary:report.provenance.boundary,executionModel:report.provenance.executionModel,availabilityModel:report.provenance.availabilityModel,...(report.provenance.dataValidation?{dataValidation:report.provenance.dataValidation}:{})},config});
       first=i;
     }
     signature??=reportSignature;accepted.push(report);rows.push(...reportRows);
