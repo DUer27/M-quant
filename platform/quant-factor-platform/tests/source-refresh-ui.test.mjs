@@ -6,9 +6,9 @@ async function fixture(run,overrides={}) {
   const node=()=>({value:'',textContent:'',children:[],handlers:{},disabled:false,append(...v){this.children.push(...v);},replaceChildren(...v){this.children=[...v];},addEventListener(k,fn){this.handlers[k]=fn;}});
   const root={querySelector:s=>{const key=s.match(/"([^"]+)"/)[1];if(!fields.has(key))fields.set(key,node());return fields.get(key);}};
   globalThis.document={createElement:node};let active=false,runId='old',fail=false;
-  const config={pool_version:3,source_revision:2,sources:[{id:'tdx-history',name:'tdx',count:50,note:'fixture'},{id:'network',name:'sina',count:50,note:'same pipeline'}]};
-  const data={meta:{available:1,requested:1,unavailable:[]},symbols:[{code:'000001',name:'test',quote:{last:10},provenance:{sourceDate:'2026-12-01'},day:[{}],min:[]}]};
-  const fetcher=async(url,options)=>{calls.push({url,options});if(fail)throw Error('offline');return{ok:true,json:async()=>url.endsWith('source-options')?config:url.includes('source-data')?data:options?.method==='POST'?(active=true,{accepted:true,reason:'started'}):{active,run:runId,state:active?'running':'synced'}};};
+  const config=overrides.config||{pool_version:3,source_revision:2,sources:[{id:'tdx-history',name:'tdx',count:50,note:'fixture'},{id:'network',name:'sina',count:50,note:'same pipeline'}]};
+  const data=overrides.data||{meta:{available:1,requested:1,unavailable:[]},symbols:[{code:'000001',name:'test',quote:{last:10},provenance:{sourceDate:'2026-12-01'},day:[{}],min:[]}]};
+  const fetcher=async(url,options)=>{calls.push({url,options});if(fail)throw Error('offline');return{ok:true,json:async()=>url.endsWith('source-options')?config:url.includes('source-data')?data:options?.method==='POST'?(active=true,{accepted:true,reason:'started'}):{active,run:runId,state:active?'running':'synced',...(!active&&config.sources.some(s=>s.id==='a-share-unified')?{paper_publication:{state:'published',run_id:runId,stocks:overrides.publicationStocks||100,target:'2026-12-04'}}:{})}};};
   try{const ui=mountSourceRefresh({root,fetcher,setTimer:fn=>timers.push(fn),...overrides});await new Promise(r=>setImmediate(r));await run({ui,fields,calls,timers,finish:()=>{active=false;runId='new';},fail:()=>fail=true});}finally{globalThis.document=old;}
 }
 test('collection source selection reads cache without downloading and shows actual coverage',()=>fixture(async({fields,calls})=>{
@@ -40,3 +40,18 @@ test('source acquisition lock is released after a confirmed completion',async()=
     await ui.acquire();assert.deepEqual(events,[true]);finish();await timers.shift()();assert.deepEqual(events,[true,false]);
   },{onBusy:value=>events.push(value)});
 });
+
+
+test('unified simulation acquisition is enabled and reloads the published records on completion',()=>fixture(async({ui,fields,calls,timers,finish})=>{
+  assert.equal(fields.get('select').value,'a-share-unified');assert.equal(fields.get('fetch').disabled,false);
+  await ui.acquire();assert.equal(JSON.parse(calls.find(c=>c.options?.method==='POST').options.body).source,'a-share-unified');
+  finish();await timers.shift()();assert.match(fields.get('status').textContent,/已合并到模拟盘 100 只/);assert.equal(fields.get('fetch').disabled,false);
+},{config:{pool_version:3,source_revision:2,sources:[{id:'a-share-unified',name:'unified',count:100,note:'published records'}]}}));
+
+
+test('a 500-stock publication is reported separately from the 100-stock display window',()=>fixture(async({ui,fields,timers,finish})=>{
+  assert.equal(fields.get('overview').children[1].children[0].textContent,'模拟盘已同步');
+  assert.equal(fields.get('overview').children[1].children[1].textContent,'500只');
+  assert.match(fields.get('status').textContent,/已同步500只.*当前载入100只/);
+  await ui.acquire();finish();await timers.shift()();assert.match(fields.get('status').textContent,/已合并到模拟盘 500 只.*当前载入 100 只/);
+},{publicationStocks:500,config:{pool_version:3,source_revision:2,sources:[{id:'a-share-unified',name:'unified',count:500,note:'records'}]},data:{meta:{available:100,requested:5583,acquisitionRequested:500,publication:{stocks:500},unavailable:[]},symbols:[{code:'000001',name:'test',quote:{last:10},day:[{}],min:[],provenance:{sourceDate:'2026-12-04'}}]}}));

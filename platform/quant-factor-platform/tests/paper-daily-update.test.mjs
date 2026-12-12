@@ -71,3 +71,39 @@ test('published fingerprints pin the approved immutable version while a newer in
     writeFileSync(join(root,'unified-history/000001.json'),original+' ');assert.throws(()=>readDailyUpdate(root,'000001',base(),{fingerprint:{base:baseHash,overlay:null}}),/指纹不一致/);
   }finally{rmSync(root,{recursive:true,force:true});}
 });
+
+
+test('published acquisition records join the simulation feed even outside the old quote pool',()=>{
+  const root=mkdtempSync(join(tmpdir(),'paper-published-')),runtime=join(root,'outputs/live-market-data');
+  const save=(relative,value)=>{const path=join(root,relative);mkdirSync(join(path,'..'),{recursive:true});writeFileSync(path,JSON.stringify(value));};
+  try{
+    save('platform/quant-factor-platform/config/stock-library.json',{version:1,stocks:[{code:'000001',name:'old pool',daily:true},{code:'000002',name:'new collection',daily:false,quote:false}]});
+    save('outputs/live-market-data/calendar.json',{dates:['2026-12-03','2026-12-04','2026-12-07']});
+    const receipts={};for(const code of ['000001','000002']){const value={...base(),code,name:code},bytes=JSON.stringify(value);save('outputs/live-market-data/unified-history/'+code+'.json',value);receipts[code]={run_id:'published-run',checked_through:'2026-12-04',checked_at:'2026-12-05T18:00:00+08:00',fingerprint:{base:sha(bytes),overlay:null},reused:true};}
+    save('outputs/live-market-data/daily-updates/index.json',{schema:'mquant.daily-update-index.v1',codes:{}});
+    const publication={schema:'mquant.paper-daily-records.v1',last_run:'published-run',updated_at:'2026-12-05T18:00:00+08:00',target:'2026-12-04',last_codes:['000001','000002'],codes:receipts};
+    save('outputs/live-market-data/paper-market/daily-records.json',publication);
+    const reader=createUnifiedHistory({projectRoot:root,runtimeRoot:runtime,now:()=>new Date('2026-12-05T18:01:00+08:00')}),feed=reader.get();
+    assert.deepEqual(feed.symbols.map(s=>s.code),['000001','000002']);assert.equal(feed.meta.publication.stocks,2);
+    assert.equal(feed.symbols[1].provenance.dailyCollection.runId,'published-run');assert.equal(feed.symbols[1].provenance.sourceTime,null);
+    receipts['000002'].fingerprint.base='0'.repeat(64);save('outputs/live-market-data/paper-market/daily-records.json',publication);
+    assert.throws(()=>reader.get('000002'),/指纹/);
+  }finally{rmSync(root,{recursive:true,force:true});}
+});
+
+
+test('a published 500-stock pool keeps bounded batch loading and permits every stock beyond the first 100',()=>{
+  const root=mkdtempSync(join(tmpdir(),'paper-pool500-')),runtime=join(root,'outputs/live-market-data');
+  const save=(relative,value)=>{const path=join(root,relative);mkdirSync(join(path,'..'),{recursive:true});writeFileSync(path,JSON.stringify(value));};
+  try{
+    const stocks=Array.from({length:500},(_,i)=>({code:String(i+1).padStart(6,'0'),name:'pool-'+i,daily:false,quote:false})),codes={};
+    for(const stock of stocks){const value={...base(),code:stock.code,name:stock.name};save('outputs/live-market-data/unified-history/'+stock.code+'.json',value);codes[stock.code]={run_id:'run500',checked_through:'2026-12-04',checked_at:'2026-12-06T20:00:00+08:00',rows:1,fingerprint:{base:sha(JSON.stringify(value)),overlay:null}};}
+    save('platform/quant-factor-platform/config/stock-library.json',{version:1,stocks});
+    save('outputs/live-market-data/calendar.json',{dates:['2026-12-03','2026-12-04','2026-12-07']});
+    save('outputs/live-market-data/daily-updates/index.json',{schema:'mquant.daily-update-index.v1',codes:{}});
+    save('outputs/live-market-data/paper-market/daily-records.json',{schema:'mquant.paper-daily-records.v1',last_run:'run500',updated_at:'2026-12-06T20:00:00+08:00',target:'2026-12-04',last_codes:stocks.map(s=>s.code),codes});
+    const reader=createUnifiedHistory({projectRoot:root,runtimeRoot:runtime,now:()=>new Date('2026-12-06T21:00:00+08:00')});
+    const batch=reader.get();assert.equal(batch.meta.publication.stocks,500);assert.equal(batch.meta.available,100);assert.equal(batch.symbols.length,100);
+    for(const code of ['000101','000250','000500']){const feed=reader.get(code);assert.equal(feed.symbols[0].code,code);assert.equal(feed.symbols[0].provenance.dailyCollection.runId,'run500');assert.equal(feed.meta.unavailable.length,0);}
+  }finally{rmSync(root,{recursive:true,force:true});}
+});

@@ -23,11 +23,14 @@ test('historical source offers daily periods and stock filter is local, no new r
   assert.equal(t.run("JSON.stringify(availableTimeframes(market.get('000001')))"),'["日","周","月","季","年"]');
   t.nodes.get('watchFilter').value='600519';t.run('buildWatchlist()');assert.equal(t.nodes.get('wlCount').textContent,'1/2 只');assert.match(t.nodes.get('watchlist').innerHTML,/贵州茅台/);assert.doesNotMatch(t.nodes.get('watchlist').innerHTML,/平安银行/);
 });
-test('collection page has one primary acquisition action and history evidence only under source details',()=>{
+test('collection keeps acquisition and history evidence in manual tasks, separate from source configuration',()=>{
   const html=readFileSync(new URL('../index.html',import.meta.url),'utf8'),paper=readFileSync(new URL('../paper-terminal/index.html',import.meta.url),'utf8');
   assert.doesNotMatch(html,/data-tdx-history="sync"|data-tdx-history="reload"/);
-  const sources=html.slice(html.indexOf('id="source-catalog-panel"'),html.indexOf('id="intraday-trial-panel"'));assert.match(sources,/id="tdx-history-panel"/);
-  assert.match(html,/<details class="source-detail"><summary>查看逐股数据与来源说明/);
+  const sources=html.slice(html.indexOf('id="collection-leaf-config-sources"'),html.indexOf('id="collection-leaf-config-plans"'));
+  assert.match(sources,/id="source-catalog-panel"/);assert.doesNotMatch(sources,/id="tdx-history-panel"/);
+  const manual=html.slice(html.indexOf('id="collection-leaf-tasks-manual"'),html.indexOf('id="collection-leaf-tasks-records"'));
+  assert.match(manual,/id="tdx-history-panel"/);assert.equal((manual.match(/data-source-control="fetch"/g)||[]).length,1);
+  assert.match(manual,/<details class="source-detail"><summary>查看逐股数据与来源说明/);
   assert.equal((paper.match(/data-source-control="cache"/g)||[]).length,1);assert.match(paper,/value="replay" hidden disabled/);assert.match(paper,/id="modeObserve"/);assert.match(paper,/id="modeReplay"/);
 });
 

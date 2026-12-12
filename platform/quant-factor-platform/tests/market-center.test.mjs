@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {mkdtempSync,mkdirSync,writeFileSync,rmSync} from 'node:fs';import {tmpdir} from 'node:os';import {join} from 'node:path';
 import {createMarketCenter} from '../market-center.mjs';import {centerBatch} from './paper-quote-fixtures.mjs';
-async function fixture(fn){const root=mkdtempSync(join(tmpdir(),'mquant-hub-'));mkdirSync(join(root,'outputs/live-market-data'),{recursive:true});writeFileSync(join(root,'outputs/live-market-data/calendar.json'),JSON.stringify({dates:['2026-12-02']}));let time=Date.parse('2026-12-02T05:40:02Z'),requests=0;const now=()=>new Date(time),library=()=>({stocks:[{code:'000001',name:'原库样本'}]}),hub=createMarketCenter({projectRoot:root,library,now,timers:false,fetchQuotes:async()=>{requests++;return centerBatch(new Date(time-2000).toISOString(),100000+requests*20000);}});try{return await fn({root,hub,now,library,requests:()=>requests,advance:()=>time+=3000});}finally{hub.dispose();rmSync(root,{recursive:true,force:true});}}
+async function fixture(fn){const root=mkdtempSync(join(tmpdir(),'mquant-hub-'));mkdirSync(join(root,'outputs/live-market-data'),{recursive:true});writeFileSync(join(root,'outputs/live-market-data/calendar.json'),JSON.stringify({dates:['2026-12-02']}));let time=Date.parse('2026-12-02T05:40:02Z'),requests=0;const now=()=>new Date(time),library=()=>({stocks:[{code:'000001',name:'原库样本'}]}),hub=createMarketCenter({projectRoot:root,library,now,timers:false,fetchQuotes:async()=>{requests++;return centerBatch(new Date(time-2000).toISOString(),100000+requests*20000);}});try{return await fn({root,hub,now,library,requests:()=>requests,advance:()=>time+=3000,setTime:value=>time=Date.parse(value),setCalendar:dates=>writeFileSync(join(root,'outputs/live-market-data/calendar.json'),JSON.stringify({dates}))});}finally{hub.dispose();rmSync(root,{recursive:true,force:true});}}
 test('master seed is independent of collection targets and repeated initialization is a no-op',()=>fixture(({hub})=>{assert.equal(hub.status().masterCount,1);const revision=hub.status().revision;assert.equal(hub.syncLibrary().inserted,0);assert.equal(hub.status().revision,revision);assert.equal(hub.status().capabilities.perProviderOutcomes,true);assert.equal(hub.status().capabilities.wholeMarketFeedConnected,false);assert.equal(hub.status().collection.running,false);}));
 test('master supports unsupported quote boards while network target limit remains explicit',()=>fixture(({hub})=>{hub.upsertMaster([{code:'688001',name:'科创离线样本'},{code:'920001',name:'北交离线样本'}]);assert.equal(hub.master({exchange:'BJ'}).total,1);assert.equal(hub.master({board:'star'}).records[0].quoteAdapterSupported,false);assert.throws(()=>hub.start({codes:['688001']}));assert.equal(hub.status().masterCount,3);}));
 test('partial registry imports do not delete absent securities or erase known dates',()=>fixture(({hub})=>{hub.upsertMaster([{code:'600036',name:'上市离线股',listingDate:'2000-01-01',listingStatus:'listed'}]);hub.upsertMaster([{code:'000001',name:'新名称'}]);hub.upsertMaster([{code:'600036',name:'修订名称'}]);assert.equal(hub.security('600036').listingStatus,'listed');assert.equal(hub.security('600036').listingDate,'2000-01-01');assert.equal(hub.status().masterCount,2);}));
@@ -15,3 +15,42 @@ test('slow consumers coalesce snapshots without blocking the shared producer',()
 test('a consumer rejection receipt is visible even when its callback resolves normally',()=>fixture(async({hub})=>{hub.subscribe('quality-blocked',()=>({feed:{lastError:'交叉核对来源未到齐'}}));hub.start({codes:['000001']});await hub.cycle();await new Promise(r=>setImmediate(r));assert.equal(hub.status().collection.running,true);assert.match(hub.status().consumers[0].lastError,/未到齐/);}));
 test('a metadata-only edit never re-enables support for a known delisted security',()=>fixture(({hub})=>{hub.upsertMaster([{code:'600036',name:'离线退市样本',listingStatus:'delisted',delistingDate:'2020-01-01'}]);hub.upsertMaster([{code:'600036',name:'离线名称修订'}]);assert.equal(hub.security('600036').listingStatus,'delisted');assert.equal(hub.security('600036').simulationSupport,'adapter-or-rule-pending');}));
 test('active quote target accepts 500 supported A shares in 50-code adapter chunks and blocks 501',()=>fixture(({hub})=>{const codes=Array.from({length:500},(_,i)=>i<250?'0'+String(i+1).padStart(5,'0'):'30'+String(i-249).padStart(4,'0'));assert.equal(new Set(codes).size,500);assert.equal(hub.start({codes}).collection.targetCount,500);assert.equal(hub.status().capabilities.httpBatchSize,50);assert.throws(()=>hub.start({codes:[...codes,'000501']}),/500只/);assert.throws(()=>hub.start({codes:[...codes.slice(0,499),'688001']}),/500只/);}));
+
+function receivedBatch(source,received){const batch=centerBatch(source);batch.receivedAt=received;return batch;}
+
+
+test('weekend reads accept the previous trading close including provider after-hours timestamps as observations',()=>fixture(({hub,setTime,setCalendar,now})=>{
+  setCalendar(['2026-12-02','2026-12-03','2026-12-04','2026-12-07']);setTime('2026-12-05T17:44:40+08:00');
+  const batch=receivedBatch('2026-12-04T15:36:00+08:00',now().toISOString());batch.providers[1].data[0].source_time='2026-12-04T16:15:00+08:00';
+  assert.equal(hub.ingest(batch).accepted,2);assert.equal(hub.ingest(batch).duplicates,2);
+  const quote=hub.latest().records[0];assert.equal(quote.snapshotKind,'close');assert.equal(quote.fresh,false);assert.equal(quote.executionEligible,false);assert.equal(quote.source_time,'2026-12-04T15:36:00+08:00');
+  const status=hub.status();assert.equal(status.session.tradeDate,'2026-12-04');assert.equal(status.providers[0].targetFresh,0);assert.equal(status.providers[0].targetSnapshots,1);assert.equal(status.providers[0].stale,0);assert.throws(()=>hub.start({codes:['000001']}),/交易时段/);
+}));
+test('lunch, after-close, pre-open and calendar holidays use the most recent completed session',()=>fixture(({hub,setTime,setCalendar,now})=>{
+  setCalendar(['2026-12-02','2026-12-04','2026-12-07']);
+  for(const [time,source,kind]of [
+    ['2026-12-02T12:00:00+08:00','2026-12-02T11:29:59+08:00','break'],
+    ['2026-12-02T17:00:00+08:00','2026-12-02T16:15:00+08:00','close'],
+    ['2026-12-03T10:00:00+08:00','2026-12-02T16:15:00+08:00','close'],
+    ['2026-12-04T09:00:00+08:00','2026-12-02T16:15:00+08:00','close']
+  ]){setTime(time);const result=hub.ingest(receivedBatch(source,now().toISOString()));assert.equal(result.rejected.length,0,time);assert.equal(hub.latest().records[0].snapshotKind,kind);assert.equal(hub.latest().records[0].fresh,false);}
+  setTime('2026-12-04T09:30:20+08:00');assert.equal(hub.ingest(receivedBatch('2026-12-02T16:15:00+08:00',now().toISOString())).accepted,0);assert.equal(hub.latest().records[0].snapshotKind,null);
+}));
+test('off-session relaxation never accepts an older session, midday stale quote, bad receipt, or future source',()=>fixture(({hub,setTime,setCalendar,now})=>{
+  setCalendar(['2026-12-02','2026-12-03','2026-12-04','2026-12-07']);setTime('2026-12-05T17:44:40+08:00');
+  for(const [source,received]of [
+    ['2026-12-03T16:15:00+08:00',now().toISOString()],['2026-12-04T10:00:00+08:00',now().toISOString()],
+    ['2026-12-04T16:15:00+08:00','2026-12-05T17:44:00+08:00'],['2026-12-04T16:15:00+08:00','2026-12-05T17:45:00+08:00'],
+    ['2026-12-06T16:15:00+08:00',now().toISOString()],['bad',now().toISOString()]
+  ])assert.equal(hub.ingest(receivedBatch(source,received)).accepted,0,source+' / '+received);
+  const batch=receivedBatch('2026-12-04T16:15:00+08:00',now().toISOString());batch.providers[1].receivedAt='2026-12-05T17:44:00+08:00';assert.equal(hub.ingest(batch).accepted,1);
+}));
+test('missing or expired calendars cannot authorize old snapshots and intraday stale data stays rejected',()=>fixture(({hub,setTime,setCalendar,now})=>{
+  setTime('2026-12-05T17:44:40+08:00');for(const dates of [[],['2026-12-04']]){setCalendar(dates);assert.equal(hub.ingest(receivedBatch('2026-12-04T16:15:00+08:00',now().toISOString())).accepted,0);}
+  setCalendar(['2026-12-02']);setTime('2026-12-02T13:40:02+08:00');assert.equal(hub.ingest(receivedBatch('2026-12-02T13:39:00+08:00',now().toISOString())).accepted,0);
+}));
+test('off-session manual acquisition saves snapshots without forwarding them to paper consumers',()=>fixture(async({root,setTime,setCalendar,now})=>{
+  setCalendar(['2026-12-04','2026-12-07']);setTime('2026-12-05T17:44:40+08:00');let delivered=0;
+  const hub=createMarketCenter({projectRoot:root,now,timers:false,fetchQuotes:async()=>receivedBatch('2026-12-04T16:15:00+08:00',now().toISOString())});
+  try{hub.subscribe('paper',()=>delivered++);const result=await hub.once({codes:['000001']});assert.equal(result.summary.accepted,2);assert.equal(result.center.collection.lastError,null);assert.match(result.center.collection.notice,/休市.*收盘快照/);assert.ok(result.batch.providers.every(p=>p.data.length===0));assert.equal(delivered,0);}finally{hub.dispose();}
+}));

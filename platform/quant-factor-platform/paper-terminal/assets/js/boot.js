@@ -142,15 +142,16 @@ function renderDataStatus() {
     m.mode==='a-share-2026'?' · 2026月K'+(p.monthlyBars||0)+'根 · 完整月'+(p.completedMonthlyBars||0)+'根 · '+(p.historyStart||'未知')+'—'+(p.dailyAsOf||p.sourceDate||'未知')+(p.partialCurrentMonth?' · 当月未收盘':''):'';
   const coverageText=m.mode==='a-share-2026'?' · 股票库'+m.coverage.total+'只 · 已载入'+m.available+'只 · 月K'+(p.monthlyBars||0)+'根':m.coverage&&m.coverage.quotes!=null?' · 可看报价'+m.coverage.quotes+'只 / 分时'+m.coverage.minutes+'只 / 日线'+m.coverage.daily+'只':'';
   const loadedText=m.mode==='a-share-unified'?' · '+(m.publication?'已同步模拟盘'+m.publication.stocks+'只 · ':'')+'股票库'+m.requested+'只 · 本页已载入'+m.available+'只':' · '+(m.available||market.size)+'/'+(m.requested||market.size)+'只';
+  const collectionText=m.publication?' · 已合并采集记录 '+m.publication.stocks+'只 · 截至 '+m.publication.target:'';
   const afterHoursText=p.afterHoursCoverage?' · 2026盘后 '+afterHoursCoverageText(p.afterHoursCoverage):'';
-  el.textContent = (m.source || '导入观察数据') + loadedText + coverageText + historyText + afterHoursText + ' · ' + ageText + ' · ' + (p.adjust === 'qfq' ? '前复权' : p.adjust === 'none' ? '不复权' : p.adjust === 'by_series' ? '分时不复权 / 长周期前复权' : '口径待核实');
+  el.textContent = (m.source || '导入观察数据') + loadedText + collectionText + coverageText + historyText + afterHoursText + ' · ' + ageText + ' · ' + (p.adjust === 'qfq' ? '前复权' : p.adjust === 'none' ? '不复权' : p.adjust === 'by_series' ? '分时不复权 / 长周期前复权' : '口径待核实');
   const summary = document.getElementById('feedDetails');
   const rows = [...market.values()].map(v => {
     const p = v.provenance;
-    return '<tr><td>' + esc(v.name + ' ' + v.code) + '</td><td>' + esc(p.sourceTime || p.sourceDate || '未知') + '</td><td>' + esc(p.receivedAt || '无接收时刻') + '</td><td>' + v.bars.length + '</td><td>' + v.mins.length + '</td><td>' + esc(p.adjust === 'by_series' ? '分钟不复权 / 日线前复权' : p.adjust || '未知') + '</td></tr>';
+    return '<tr><td>' + esc(v.name + ' ' + v.code) + '</td><td>' + esc(p.sourceTime || p.sourceDate || '未知') + '</td><td>' + esc(p.dailyCollection?'日K核验 '+p.dailyCollection.checkedAt:p.receivedAt || '无接收时刻') + '</td><td>' + v.bars.length + '</td><td>' + v.mins.length + '</td><td>' + esc(p.adjust === 'by_series' ? '分钟不复权 / 日线前复权' : p.adjust || '未知') + '</td></tr>';
   }).join('');
   summary.innerHTML = '<p>页面每30秒读取已保存结果；采集开关由数据采集页控制。当前行情仅观察；历史模拟需单独启用。盘口量未知时显示 --，未提供资金流和逐笔数据。日线可能尚未收盘；分钟闭合均未验证。样本均价仅按已提供分钟的成交额/股数累计，缺口不计入，不代表官方全天均价。</p>' +
-    '<table><thead><tr><th>股票</th><th>源时间/日期</th><th>报价接收时刻</th><th>日线</th><th>分钟</th><th>复权</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+    '<table><thead><tr><th>股票</th><th>源时间/日期</th><th>接收 / 日K核验时刻</th><th>日线</th><th>分钟</th><th>复权</th></tr></thead><tbody>' + rows + '</tbody></table>' +
     '<p>' + esc((s.provenance.componentErrors || []).join('；')) + '</p><p>日线数据截至：' + esc(p.dailyAsOf || (s.bars.length ? dayKey(s.bars.at(-1).date) : '无日线')) + '</p><p>' + esc((m.warnings || []).join(' ')) + '</p>' +
     (m.unavailable?.length ? '<p>未接入：' + esc(m.unavailable.map(v => v.code + ' ' + v.reason).join('；')) + '</p>' : '') +
     (p.historyAfterHoursCoverage?'<p>全区间盘后固定价格交易：'+esc(afterHoursCoverageText(p.historyAfterHoursCoverage))+'。'+esc(afterHoursCoverageDetails(p.historyAfterHoursCoverage))+'</p>':'')+
@@ -210,6 +211,7 @@ async function loadDailyUniversePage(){
       const state=document.createElement('span'),annual=stock.year2026;
       state.textContent=bridge.source==='a-share-2026'?(annual?.months?'2026 '+annual.months+'月K'+(annual.paperReplaySupported?' · 可模拟':' · 仅展示'):'2026暂无缓存'):stock.hasLocalHistory?'读取本地历史':'暂无本地缓存';
       button.title=bridge.source==='a-share-2026'?(annual?.months?'读取'+annual.months+'个有数据月份；'+(annual.paperReplaySupported?'支持单股历史模拟':'当前交易规则暂不支持账户模拟'):'当前本机没有该股2026年日线'):stock.hasLocalHistory?'读取该股全部已缓存日线':'当前本机没有该股日线文件';
+      if(bridge.source==='a-share-unified'&&stock.dailyCollection){state.textContent='已同步日K · '+stock.dailyCollection.checkedThrough;button.title='读取已同步模拟盘的 '+stock.dailyCollection.rows+' 根日K；核验截至 '+stock.dailyCollection.checkedThrough;}
       if(annual?.availabilityNote){state.textContent+=' · 末日已核对';button.title+='；'+annual.availabilityNote;}
       button.append(identity,state);results.append(button);}
     const page=Math.floor(fullDailyOffset/fullDailyLimit)+1,pages=Math.max(1,Math.ceil(fullDailyTotal/fullDailyLimit));
@@ -289,7 +291,7 @@ function boot() {
   cacheEls(); loadUI(); bindShellEvents(); updateClock(); setInterval(updateClock, 1000);
   bindFullDailyPicker();
   if(typeof bindReplayUI === 'function')bindReplayUI();
-  import('/assets/source-refresh.js').then(({mountSourceRefresh})=>mountSourceRefresh({root:document.getElementById('paperSourceControls'),select:document.getElementById('marketSource'),onAuthRequired:()=>{try{paperAuthResponse({status:401});}finally{renderReplayControls();}},onCache:()=>refreshSaved(),onBusy:busy=>{paperUX.acquiring=busy;renderReplayControls();},onData:data=>{if(bridge.source!=='replay'&&bridge.source!=='import'){const ok=start(data,data.meta.source);if(ok)document.getElementById('paperDataGuide').hidden=true;return ok;}return false;}})).catch(e=>{document.querySelector('[data-source-control="status"]').textContent='取数控件载入失败：'+e.message;});
+  import('/assets/source-refresh.js').then(({mountSourceRefresh})=>mountSourceRefresh({root:document.getElementById('paperSourceControls'),select:document.getElementById('marketSource'),onAuthRequired:()=>{try{paperAuthResponse({status:401});}finally{renderReplayControls();}},onCache:()=>refreshSaved(),onBusy:busy=>{paperUX.acquiring=busy;renderReplayControls();},onData:data=>{if(bridge.source!=='replay'&&bridge.source!=='import'){const ok=start(retainUnifiedSymbols(data),data.meta.source);if(ok)document.getElementById('paperDataGuide').hidden=true;return ok;}return false;}})).catch(e=>{document.querySelector('[data-source-control="status"]').textContent='取数控件载入失败：'+e.message;});
   document.getElementById('paperPrepareHistory').addEventListener('click',()=>selectPaperSource('a-share-unified'));
   document.getElementById('ldClose').addEventListener('click', hideLoader);
   document.getElementById('marketSource').addEventListener('change', e => {

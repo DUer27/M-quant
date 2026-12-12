@@ -71,3 +71,30 @@ test('hidden workspace suspends visible-only refreshes and shared-frame activity
     f.hide();const before={...f.counts};f.control.refresh();assert.deepEqual(f.counts,before);assert.equal(f.messages.at(-1).visible,false);assert.equal(f.intradayOptions.isVisible(),false);
   }finally{f.restore();}
 });
+
+
+test('sources and stock library have separate sections with intraday polling suspended',()=>{
+  const f=fixture();try{
+    const initial=f.counts.intraday;
+    f.control.select('sources');assert.deepEqual(f.control.getRoute(),{view:'config',section:'sources'});
+    assert.equal(f.leaves.find(p=>p.dataset.collectionLeaf==='config/sources').hidden,false);
+    assert.equal(f.intradayOptions.isVisible(),false);assert.equal(f.counts.intraday,initial);
+    f.control.select('stocks');assert.deepEqual(f.control.getRoute(),{view:'config',section:'stocks'});
+    assert.equal(f.leaves.find(p=>p.dataset.collectionLeaf==='config/sources').hidden,true);
+    assert.equal(f.leaves.find(p=>p.dataset.collectionLeaf==='config/stocks').hidden,false);assert.equal(f.intradayOptions.isVisible(),false);
+    f.control.select('charts');assert.equal(f.intradayOptions.isChartVisible(),true);
+    assert.equal(f.panes.find(p=>p.dataset.collectionPane==='charts').hidden,false);
+  }finally{f.restore();}
+});
+
+test('shared market center honors legacy deep links, origin checks and hidden polling',()=>{
+  const f=fixture('#data-collection/market-center');try{
+    assert.equal(f.frame.attrs.src,'/market-center/?embedded=1&section=registry');assert.equal(f.intradayOptions.isVisible(),false);assert.equal(f.counts.intraday,0);
+    assert.equal(f.panes.find(p=>p.dataset.collectionPane==='config').hidden,false);assert.equal(f.messages.at(-1).visible,true);
+    const receive=f.events.get('message');receive({origin:'https://other.example',source:f.frame.contentWindow,data:{type:'market-center:height',height:1234}});assert.equal(f.frame.style.height,undefined);
+    receive({origin:'http://localhost',source:f.frame.contentWindow,data:{type:'market-center:height',height:1234}});assert.equal(f.frame.style.height,'1234px');
+    f.control.select('daily');assert.equal(f.messages.at(-1).visible,false);assert.equal(window.location.hash,'#data-collection/tasks/daily');
+    assert.equal(f.leaves.find(p=>p.dataset.collectionLeaf==='config/sources').hidden,true);
+    window.location.hash='#data-collection/market-center';f.events.get('hashchange')();assert.equal(f.messages.at(-1).visible,true);assert.equal(f.intradayOptions.isVisible(),false);
+  }finally{f.restore();}
+});

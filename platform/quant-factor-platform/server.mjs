@@ -10064,7 +10064,7 @@ function handlePaperRequest(req, res, pathname) {
   if (pathname === '/paper') {
     res.writeHead(302, {Location:'/paper/'}); res.end(); return true;
   }
-  if(pathname==='/market-center'||pathname==='/market-center/'){res.writeHead(200,{'Cache-Control':'no-store','Content-Type':'text/html; charset=utf-8'});createReadStream(join(root,'market-center/index.html')).pipe(res);return true;}
+  if(pathname==='/market-center'||pathname==='/market-center/'){if(new URL(req.url,'http://localhost').searchParams.get('embedded')!=='1'){res.writeHead(302,{'Cache-Control':'no-store','Location':'/#data-collection/market-center'});res.end();return true;}res.writeHead(200,{'Cache-Control':'no-store','Content-Type':'text/html; charset=utf-8'});createReadStream(join(root,'market-center/index.html')).pipe(res);return true;}
   if (pathname === '/paper/api/market') {
     if (req.method !== 'GET') { sendError(res, '行情接口只支持读取', 405); return true; }
     const params=new URL(req.url, 'http://localhost').searchParams,mode = params.get('source') || 'tdx';

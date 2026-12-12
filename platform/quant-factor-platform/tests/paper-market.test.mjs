@@ -303,3 +303,14 @@ test('failed history results cannot silently reuse previous successful history',
 test('TDX history rejects invalid OHLC and nonmatching declared row counts',()=>fixture(f=>historyFixture(f,({adapter,saved,persist})=>{
   saved.rows[0].high=1;persist();assert.throws(()=>adapter.get('tdx-history'),/尚无可用/);saved.rows[0].high=11;saved.count=99;persist();assert.throws(()=>adapter.get('tdx-history'),/尚无可用/);
 })));
+
+
+test('full-market picker exposes publication coverage and per-stock synchronization outside the working list',()=>fixture(({adapter,write,out,cfg})=>{
+  const stocks=Array.from({length:500},(_,i)=>({code:String(i+1).padStart(6,'0'),name:'published-'+i,daily:false,quote:false}));
+  write(cfg+'stock-library.json',{version:4,stocks});
+  const codes=Object.fromEntries(stocks.map(s=>[s.code,{run_id:'run500',checked_through:'2026-12-04',rows:1212}]));
+  write(out+'paper-market/daily-records.json',{schema:'mquant.paper-daily-records.v1',last_run:'run500',target:'2026-12-04',last_codes:stocks.map(s=>s.code),codes});
+  const page=adapter.dailyUniverse({query:'000500',limit:24});assert.equal(page.publication.stocks,500);assert.equal(page.total,1);
+  assert.equal(page.records[0].code,'000500');assert.equal(page.records[0].dailyCollection.runId,'run500');assert.equal(page.records[0].hasLocalHistory,true);
+  assert.equal(page.records[0].dailyCollection.rows,1212);
+}));

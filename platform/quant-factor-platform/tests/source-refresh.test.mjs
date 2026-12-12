@@ -8,11 +8,11 @@ test('unified daily refresh retains the publication contract without starting a 
   assert.equal(api.options().sources[0].count,5582);assert.equal(api.status('a-share-unified').paper_publication.stocks,5569);assert.equal(starts,0);
   assert.equal(api.start({source:'a-share-unified',expected_pool_version:3}).accepted,true);assert.equal(starts,1);
 });
-function fixture() {
+function fixture(extra={}) {
   const calls=[],lib={version:3,stocks:[{code:'000001',daily:true,quote:true}]},cat={revision:2,tdx_codes:['000001']};
   const controller=name=>({status:()=>({active:false,can_start:true,state:'synced',run_id:name,report:{run_id:name,coverage:{ready:1,total:1}},lanes:{quote:{run_id:'q'},minute:{run_id:'m'}}}),start:(...args)=>{calls.push([name,...args]);return{accepted:true};},isBusy:()=>false,isRunning:()=>false});
   const tdx=controller('tdx'),tdxHistory=controller('tdx-history'),intraday=controller('network'),daily=controller('history');
-  const api=createSourceRefresh({library:()=>lib,sourceCatalog:{status:()=>cat},tdx,tdxHistory,intraday,daily,market:{get:source=>{calls.push(['data',source]);return{source};}}});
+  const api=createSourceRefresh({library:()=>lib,sourceCatalog:{status:()=>cat},tdx,tdxHistory,intraday,daily,market:{get:source=>{calls.push(['data',source]);return{source};}},...extra});
   return{api,calls,lib,cat,tdxHistory};
 }
 test('shared source options preserve TDX and specify exact providers and pool counts',()=>{
@@ -38,4 +38,14 @@ test('Sina combined action dispatches both existing jobs and exposes their separ
   const {api,calls}=fixture();const result=api.start({source:'sina',expected_pool_version:3,expected_source_revision:2});
   assert.equal(result.accepted,true);assert.deepEqual(calls,[['network','manual','both'],['history']]);assert.ok(result.components.network.accepted);assert.ok(result.components.history.accepted);
   const state=api.status('sina');assert.equal(state.active,false);assert.ok(state.components.network);assert.ok(state.components.history);assert.equal(state.run,'["q|m","history"]');
+});
+
+
+test('unified simulation source fetches the current daily scope and exposes the publication receipt',()=>{
+  let starts=0;const publication={state:'published',run_id:'daily-run',stocks:100,target:'2026-12-04'};
+  const allMarketData={start:()=>{starts++;return{accepted:true,message:'daily started'};},status:()=>({stage_size:100,running:false,state:'ready',run_id:'daily-run',coverage:{fresh:100,total:100},paper_publication:publication})};
+  const {api}=fixture({allMarketData});assert.equal(api.options().sources[0].id,'a-share-unified');assert.equal(api.options().sources[0].count,100);
+  assert.equal(api.start({source:'a-share-unified',expected_pool_version:3}).accepted,true);assert.equal(starts,1);
+  assert.deepEqual(api.status('a-share-unified').paper_publication,publication);assert.equal(api.status('a-share-unified').run,'daily-run');
+  assert.deepEqual(api.data('a-share-unified'),{source:'a-share-unified'});assert.equal(starts,1);
 });

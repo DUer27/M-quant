@@ -4595,15 +4595,7 @@ import { mountDataCollectionCenter } from './data-collection.js';
 mountDataCollectionCenter();
 import { bindInvestorResearchNavigation } from './investor-research-navigation.js';
 bindInvestorResearchNavigation({ showView, syncCollapsibleData });
-function parseDeepLinkHash(hash) {
-  if (typeof hash !== 'string' || !hash.startsWith('#')) return null;
-  let value;
-  try { value = decodeURIComponent(hash.slice(1)).replace(/[\s`。.]+$/gu, ''); } catch { return null; }
-  if (value === 'investor-research') return 'backtest-center';
-  if (['data-collection', 'factor-activity', 'backtest-center'].includes(value)) return value;
-  if (value.startsWith('data-collection/')) return 'data-collection';
-  return null;
-}
+import { parseDeepLinkHash } from './view-route.js';
 const openDeepLinkView = () => {
   const view = parseDeepLinkHash(window.location.hash);
   if (view) showView(view);

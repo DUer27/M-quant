@@ -75,4 +75,13 @@ test('startup and hash changes use the same parsed route without navigating unkn
   window.location.hash = '#unknown';
   events.get('hashchange')();
   assert.equal(calls.length, 2);
+  for (const hash of ['#data-collection/unknown','#data-collection/daily?run=1']) { window.location.hash=hash; events.get('hashchange')(); assert.equal(calls.length,2); }
+});
+
+
+test('data collection subpages have stable allowlisted deep links',()=>{
+  for(const pane of ['market-center','daily','sources','stocks','history','monitor','charts','quality']){
+    assert.equal(parse('#data-collection/'+pane),'data-collection');assert.equal(routeModule.parseCollectionHash('#data-collection/'+pane),pane);
+  }
+  for(const hash of ['#data-collection/unknown','#data-collection/market-center/extra','#factor-activity/daily','#data-collection/daily?run=1'])assert.equal(parse(hash),null);
 });
