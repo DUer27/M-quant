@@ -2346,6 +2346,81 @@ function buildJoinQuantStrategyCsv(strategyId) {
   ].join('\n');
 }
 
+function buildOperationsStrategyDetail(strategyId) {
+  const { signalPack, strategy } = findLiveStrategy(strategyId);
+  if (!strategy) return null;
+  const packageInfo = buildJoinQuantStrategyPackage(strategyId);
+  const factorState = Array.isArray(strategy.factorState)
+    ? strategy.factorState
+    : (packageInfo?.route?.factors || []);
+  const factors = factorState.map((factor) => {
+    if (typeof factor === 'string') {
+      return { factorId: factor, name: researchFactorDisplayName(factor), role: '', weight: null, bestHorizon: null, status: '', evidence: '', detail: [] };
+    }
+    return {
+      factorId: factor.factorId || factor.id || '',
+      name: factor.name || factor.label || researchFactorDisplayName(factor.factorId || factor.id || ''),
+      role: factor.role || '',
+      weight: typeof factor.weight === 'number' && Number.isFinite(factor.weight) ? factor.weight : null,
+      bestHorizon: factor.bestHorizon || '',
+      status: factor.status || '',
+      evidence: factor.evidence || '',
+      detail: Array.isArray(factor.detail) ? factor.detail : [],
+    };
+  }).filter((factor) => factor.factorId);
+  const artifactBuilders = [
+    ['route', 'JoinQuant 策略路线脚本', buildJoinQuantStrategyScript],
+    ['historical', 'JoinQuant 历史重建脚本', buildJoinQuantStrategyHistoricalScript],
+    ['volatility-regime', '波动率分层脚本', buildJoinQuantStrategyVolatilityRegimeScript],
+    ['market-cap', '市值分层脚本', buildJoinQuantStrategyMarketCapScript],
+    ['volatility-size', '波动率 × 市值九宫格脚本', buildJoinQuantStrategyVolatilitySizeScript],
+    ['trading-backtest', '策略交易回测脚本', buildJoinQuantTradingBacktestScript],
+  ];
+  const codeArtifacts = [];
+  const directCode = strategy.implementation?.code || strategy.code || strategy.strategyCode || '';
+  if (directCode) codeArtifacts.push({ id: 'implementation', label: '当前策略实现代码', filename: `${safeFilename(strategyId)}.py`, code: String(directCode) });
+  for (const [id, label, builder] of artifactBuilders) {
+    try {
+      const code = builder(strategyId);
+      if (typeof code === 'string' && code.trim()) codeArtifacts.push({ id, label, filename: `m-quant-strategy-${safeFilename(strategyId)}-${id}.py`, code });
+    } catch (error) {
+      console.warn(`[strategy-detail] ${id} code unavailable for ${strategyId}`, error);
+    }
+  }
+  const specialScriptMap = {
+    '/strategy-api/joinquant-akshare-candidate-review-script.py': ['akshare-candidate-review', 'AkShare 候选复核脚本', akshareCandidateReviewScriptPath, 'm-quant-akshare-ohlcv-candidate-review.py'],
+    '/strategy-api/joinquant-csi500-low-crowding-reversal-index-enhancement.py': ['csi500-low-crowding', '中证500低拥挤反转脚本', existsSync(csi500LowCrowdingReversalEnhancementNotebookScriptPath) ? csi500LowCrowdingReversalEnhancementNotebookScriptPath : csi500LowCrowdingReversalEnhancementScriptPath, 'm-quant-csi500-low-crowding-reversal-index-enhancement.py'],
+    '/strategy-api/joinquant-akshare-latest-signal-tradeability-review.py': ['akshare-tradeability-review', 'AkShare 最新信号可交易性复核脚本', akshareLatestSignalTradeabilityReviewScriptPath, 'm-quant-akshare-latest-signal-tradeability-review-20260709.py'],
+    '/strategy-api/joinquant-jq-quality-profit-liquidity-backtest-script.py': ['jq-quality-profit-liquidity', 'JoinQuant 质量利润流动性回测脚本', jqQualityProfitLiquidityBacktestScriptPath, 'm-quant-jq-quality-profit-liquidity-strategy-backtest.py'],
+  };
+  const specialEndpoint = strategy.specialBacktestScriptEndpoint;
+  const special = specialEndpoint ? specialScriptMap[specialEndpoint] : null;
+  if (special && existsSync(special[2]) && !codeArtifacts.some((artifact) => artifact.id === special[0])) {
+    codeArtifacts.push({ id: special[0], label: special[1], filename: special[3], code: readFileSync(special[2], 'utf8') });
+  }
+  return {
+    generatedAt: new Date().toISOString(),
+    strategy: {
+      id: strategy.id,
+      name: strategy.name,
+      status: strategy.status,
+      role: strategy.role,
+      objective: strategy.objective,
+      dataBasis: strategy.dataBasis,
+      validationState: strategy.validationState,
+      rankingFormula: strategy.rankingFormula,
+      entryRules: Array.isArray(strategy.entryRules) ? strategy.entryRules : [],
+      riskFilters: Array.isArray(strategy.riskFilters) ? strategy.riskFilters : [],
+      portfolioRules: Array.isArray(strategy.portfolioRules) ? strategy.portfolioRules : [],
+      nextAction: strategy.nextAction,
+    },
+    factors,
+    codeArtifacts,
+    source: signalPack?.source || packageInfo?.source || '',
+    note: codeArtifacts.length ? '代码来自当前策略路线的可下载脚本；每个标签对应一份完整 Python 文件。' : '当前策略暂未登记可查看的完整 Python 代码。',
+  };
+}
+
 function buildJoinQuantStrategyPackage(strategyId) {
   const { signalPack, strategy } = findLiveStrategy(strategyId);
   if (!strategy) return null;
@@ -9635,6 +9710,17 @@ async function handleApi(req, res, pathname) {
       return true;
     }
     sendCsv(res, `m-quant-strategy-${safeFilename(strategyId)}-joinquant.csv`, csv);
+    return true;
+  }
+
+  if (req.method === 'GET' && pathname === '/strategy-api/strategy-detail') {
+    const strategyId = url.searchParams.get('strategy') || '';
+    const detail = buildOperationsStrategyDetail(strategyId);
+    if (!detail) {
+      sendError(res, `未知策略：${strategyId || '(empty)'}`, 404);
+      return true;
+    }
+    sendJson(res, detail);
     return true;
   }
 
