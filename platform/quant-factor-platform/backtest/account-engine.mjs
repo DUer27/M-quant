@@ -76,7 +76,7 @@ export function* accountSteps({snapshot,data,config,strategy:STRATEGY,portfolio,
   }
   if(signalMode==='previous_close')applySignal(data.baseDate,yield decisionContext(data.baseDate,-1,data.dates[0]));
   for(let i=0;i<data.dates.length;i++){
-    const day=data.dates[i],used=new Map();
+    const day=data.dates[i],used=new Map(),fillsBefore=fills.length;
     const dayRules=typeof rules==='function'?rules(day):rules;
     const paidBefore=corporate.paid;corporate.process(day);cash+=corporate.paid-paidBefore;
     // Sells are processed before buys. Only historical volume, known at signal
@@ -136,7 +136,11 @@ export function* accountSteps({snapshot,data,config,strategy:STRATEGY,portfolio,
     invariant(initialCash+realizedTotal+corporate.income+market-bookCost===equity,'逐日损益与资产不平');
     daily.push({date:day,nav:equity/initialCash,benchmarkNav:data.benchmark[day]/data.benchmark[data.baseDate],cash:yuan(cash),marketValue:yuan(market),dividendsReceivable:yuan(corporate.receivable),equity:yuan(equity),holdings,balanceVariance:0});
     log(day,'valuation',`日终资产${yuan(equity)}，现金${yuan(cash)}，持仓市值${yuan(market)}，应收红利${yuan(corporate.receivable)}`,{equity:yuan(equity),cash:yuan(cash),dividendsReceivable:yuan(corporate.receivable),holdings});
-    onProgress({processed:i+1,total:data.dates.length,date:day});
+    onProgress({processed:i+1,total:data.dates.length,date:day,strategy:{id:STRATEGY.id,name:STRATEGY.name},
+      initial:{date:data.baseDate,nav:1,benchmarkNav:1,cash:yuan(initialCash),marketValue:0,dividendsReceivable:0,equity:yuan(initialCash),holdingsCount:0,fillCount:0,fillsToday:0},
+      day:{date:day,nav:equity/initialCash,benchmarkNav:data.benchmark[day]/data.benchmark[data.baseDate],
+        cash:yuan(cash),marketValue:yuan(market),dividendsReceivable:yuan(corporate.receivable),equity:yuan(equity),
+        holdingsCount:holdings.length,fillCount:fills.length,fillsToday:fills.length-fillsBefore}});
     if(i<data.dates.length-1&&(signalMode==='first_close'||(i+1)%portfolio.rebalanceEveryTradingDays===0))applySignal(day,yield decisionContext(day,i,data.dates[i+1]));
   }
   for(const order of pending()){order.status='expired';log(config.end,'expired','区间结束，剩余委托到期；持仓按市值保留',{orderId:order.id,remaining:order.remaining});}

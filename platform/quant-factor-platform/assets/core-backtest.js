@@ -1,5 +1,5 @@
 import {createChartSvg,metricsCsv,csvText} from './data-backtest-io.js';
-import {mountChartPlayback} from './chart-playback.js?v=20261205-results';
+import {mountChartPlayback} from './chart-playback.js?v=20261212-daily-state';
 import {mountBacktestResultSave} from './backtest-result-save.js?v=20261205-project-range';
 import {waitForBacktest,backtestProgressText} from './backtest-task-client.js?v=20261205-results';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -17,7 +17,16 @@ export function mountCoreBacktest({root,field,request,message,readForm,setForm,g
   function busy(){const locked=submitting||loadingResult;field('run').disabled=locked||!selected?.canRunBacktest;field('run').textContent=activeId||batchActive?'运行新回测（中断旧任务）':'运行所选策略';const batch=field('run-all');if(batch)batch.disabled=locked||batchActive||!!activeId||!getState().catalog.some(strategy=>strategy.canRunBacktest);field('cancel').disabled=locked||!activeId&&!batchActive;field('fields').disabled=locked||batchActive;field('history').disabled=locked||!!activeId||batchActive;}
   function invalidate(){revision++;report=null;lastResultId=null;if(retryResult)retryResult.hidden=true;if(retryStatus)retryStatus.hidden=true;saving.reset();playback.clear();field('execution-summary').hidden=true;exports.forEach(id=>{field(id).disabled=true;});root.querySelectorAll('#db-primary-metrics article>strong,#db-secondary-metrics article>strong').forEach(e=>e.textContent='--');field('chart').hidden=true;root.querySelector('.db-chart-empty').hidden=false;field('detail-table').hidden=true;field('detail-empty').hidden=false;field('actual-range').textContent='待运行';field('run-status').textContent='参数已变更';logBody.replaceChildren();root.querySelector('.db-log-empty').hidden=false;}
   function table(headers,rows){return `<table><thead><tr>${headers.map(v=>`<th>${esc(v)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;}
-  function draw({restart=false}={}){if(!report)return;field('chart').hidden=false;root.querySelector('.db-chart-empty').hidden=true;if(restart)playback.setReport(report,chartMode);else playback.setMode(chartMode);}
+  function draw({restart=false}={}){if(!report){playback.setMode(chartMode);return;}field('chart').hidden=false;root.querySelector('.db-chart-empty').hidden=true;if(restart)playback.setReport(report,chartMode);else playback.setMode(chartMode);}
+  function clearPreview(){playback.clear();field('chart').hidden=true;root.querySelector('.db-chart-empty').hidden=false;field('execution-summary').hidden=true;}
+  function preview(job){
+    if(job.runId!==activeId||!['queued','running','cancelling'].includes(job.status)||!job.preview)return;
+    if(!playback.setPreview(job.preview,chartMode))return;
+    field('chart').hidden=false;root.querySelector('.db-chart-empty').hidden=true;
+    field('actual-range').textContent=`${job.preview.series[1].date}—${job.preview.asOf}（已生成${job.preview.observations}/${job.preview.total}交易日）`;
+    field('execution-summary').textContent='运行中逐日状态：每完成一个交易日追加当天的收益、回撤及账户状态；正式指标和导出将在成功完成后开放。';
+    field('execution-summary').hidden=false;
+  }
   function details(){
     if(!report)return;field('detail-empty').hidden=true;field('detail-table').hidden=false;
     field('detail-table').innerHTML=detailMode==='trades'?`<p class="db-help">成交共${report.counts?.fills??report.fills.length}笔，显示最近${report.fills.length}笔；导出成交CSV包含全部记录。</p>`+table(['成交日','证券','方向','数量','成交价','佣金','印花税','过户费','成交后现金'],report.fills.map(f=>[f.date,f.code+' '+f.name,f.side==='buy'?'买入':'卖出',f.quantity,num(f.price),num(f.commission),num(f.stampDuty),num(f.transferFee),num(f.cashAfter)])):
@@ -52,12 +61,12 @@ export function mountCoreBacktest({root,field,request,message,readForm,setForm,g
     if(pollingRevision===token)return;pollingRevision=token;if(retryStatus)retryStatus.hidden=true;
     try{
       const job=await waitForBacktest({readJob:()=>request('runs/'+id),isCurrent:()=>token===revision,interval:1000,
-        onProgress:job=>{field('run-status').textContent=states[job.status]||job.status;message(backtestProgressText(job));},
+        onProgress:job=>{field('run-status').textContent=states[job.status]||job.status;preview(job);message(backtestProgressText(job));},
         onReadError:(error,count)=>message(`任务状态读取失败（${count}/3）：${error.message}`,'error')});
       if(!job||token!==revision)return;
       activeId=null;
       if(job.status==='succeeded')await loadResult(id,token);
-      else{busy(false);report=null;field('execution-summary').hidden=true;message(job.status==='cancelled'?job.error||'本次回测已中断':job.errorCode?`Error [${job.errorCode}]: ${job.error}`:job.error||'本次任务没有成功结果',job.status==='cancelled'?'':'error');}
+      else{busy(false);report=null;clearPreview();field('actual-range').textContent='本次未完成';message(job.status==='cancelled'?job.error||'本次回测已中断':job.errorCode?`Error [${job.errorCode}]: ${job.error}`:job.error||'本次任务没有成功结果',job.status==='cancelled'?'':'error');}
       history().then(()=>{if(token===revision)field('history').value=id;}).catch(()=>{});
       return job;
     }catch(error){if(token===revision){if(retryStatus)retryStatus.hidden=false;message(error.message,'error');}throw error;}
@@ -98,7 +107,7 @@ export function mountCoreBacktest({root,field,request,message,readForm,setForm,g
     }catch(error){output.textContent='批量回测停止：'+error.message+'。已完成的任务保留在数据库中。';}
     finally{if(batchToken===batchRevision){batchActive=false;busy(!!activeId);}document.dispatchEvent(new Event('backtest-results-updated'));}
   });
-  field('cancel').addEventListener('click',async()=>{if(batchActive)batchCancelled=true;const id=activeId;if(!id)return;try{await request('runs/'+id+'/cancel',{method:'POST',body:'{}'});if(activeId===id){activeId=null;busy(false);message('本次回测已中断，计算资源已释放。');}}catch(e){message(e.message,'error');}});
+  field('cancel').addEventListener('click',async()=>{if(batchActive)batchCancelled=true;const id=activeId;if(!id)return;try{await request('runs/'+id+'/cancel',{method:'POST',body:'{}'});if(activeId===id){activeId=null;clearPreview();busy(false);message('本次回测已中断，计算资源已释放。');}}catch(e){message(e.message,'error');}});
   field('history').addEventListener('change',async()=>{const id=field('history').value;if(!id)return;invalidate();const token=revision;try{const job=await request('runs/'+id);if(token!==revision)return;setForm(job.config);updateAvailability(getState().catalog.find(s=>s.id===job.strategyId));if(job.status!=='succeeded'){message(job.error||states[job.status],'error');return;}await loadResult(id,token);}catch(e){message(e.message,'error');}});
   root.querySelectorAll('[data-db-chart]').forEach(button=>button.addEventListener('click',()=>{chartMode=button.dataset.dbChart;draw();}));
   root.querySelectorAll('[data-db-detail]').forEach(button=>button.addEventListener('click',()=>{detailMode=button.dataset.dbDetail;details();}));

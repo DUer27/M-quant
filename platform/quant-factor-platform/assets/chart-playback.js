@@ -11,7 +11,9 @@ function svgElement(name,attributes={}){
   return element;
 }
 function compactChart(svg,report,mode,compactTitle){
-  const x=value=>50+(Number(value)-76)*(460-50-18)/(1100-76-30);
+  const tickWidth=Math.max(0,...[...svg.querySelectorAll('text')].filter(label=>/%$/.test(label.textContent)).map(label=>label.textContent.length));
+  const margin=Math.max(50,Math.min(88,tickWidth*7+10));
+  const x=value=>margin+(Number(value)-76)*(460-margin-18)/(1100-76-30);
   const y=value=>72+(Number(value)-82)*(330-72-58)/(440-82-68);
   svg.setAttribute('viewBox','0 0 460 330');svg.setAttribute('width','460');svg.setAttribute('height','330');
   for(const line of svg.querySelectorAll('line')){
@@ -24,7 +26,7 @@ function compactChart(svg,report,mode,compactTitle){
     const originalY=Number(label.getAttribute('y'));
     if(originalY===29){const full=compactTitle||report.strategy?.name||report.name||'策略回测',name=[...full].slice(0,14).join('')+([...full].length>14?'…':'');label.setAttribute('x','50');label.textContent=`${name} · ${mode==='drawdown'?'回撤':'累计收益'}`;}
     else if(originalY===57){label.setAttribute('x',String(75+130*legend++));label.setAttribute('font-size','14');}
-    else if(originalY===428){label.setAttribute('x','50');label.setAttribute('y','318');label.setAttribute('font-size','11');label.textContent=`历史结果回放 · ${report.observations}个交易日`;}
+    else if(originalY===428){label.setAttribute('x','50');label.setAttribute('y','318');label.setAttribute('font-size','11');label.textContent=`${report.provisional?'运行中逐日状态，非最终结果':'历史结果回放'} · ${report.observations}个交易日`;}
     else if(originalY===398){label.setAttribute('x',String(x(label.getAttribute('x'))));label.setAttribute('y','293');label.setAttribute('font-size','12');}
     else{label.setAttribute('x',String(x(label.getAttribute('x'))));label.setAttribute('y',String(y(originalY)));label.setAttribute('font-size','12');}
   }
@@ -39,7 +41,7 @@ export function createChartPlaybackControls(){
   return controls;
 }
 
-/** 所有策略共用的已完成结果回放；不执行策略，不修改原始曲线或导出。 */
+/** 展示运行中已生成的交易日状态，以及已完成结果的逐日回放。 */
 export function mountChartPlayback({container,controls,fieldAttribute='data-playback',fieldPrefix='',compactTitle,autoPlay=true}={}){
   if(!container)throw Error('日期回放缺少图表容器');
   if(!controls){controls=createChartPlaybackControls();container.before(controls);}
@@ -58,12 +60,21 @@ export function mountChartPlayback({container,controls,fieldAttribute='data-play
     return bounds.width>0&&bounds.height>0&&bounds.bottom>0&&bounds.top<innerHeight&&bounds.right>0&&bounds.left<innerWidth;
   }
   function syncControls(){
-    const state=!report?'empty':progress>=lastIndex()?'complete':!intent?'paused':visible?'playing':'waiting';
+    const live=report?.provisional===true;
+    const state=!report?'empty':live?'live':progress>=lastIndex()?'complete':!intent?'paused':visible?'playing':'waiting';
     controls.dataset.playbackState=state;
-    toggle.disabled=replay.disabled=seek.disabled=speedInput.disabled=!report||lastIndex()===0;
-    text(toggle,state==='complete'?'重播':intent?'暂停':'播放');
+    controls.setAttribute('aria-label',live?'回测逐日状态':'历史曲线日期回放');
+    toggle.disabled=replay.disabled=seek.disabled=speedInput.disabled=live||!report||lastIndex()===0;
+    seek.setAttribute('aria-readonly',String(live));
+    text(toggle,live?'生成中':state==='complete'?'重播':intent?'暂停':'播放');
     toggle.setAttribute('aria-pressed',String(intent));
-    text(status,({empty:'等待回测结果',complete:autoPlay?'回放完成':'已展示完整曲线',paused:'已暂停',playing:'正在按日期回放',waiting:'图表显示后继续回放'})[state]);
+    text(status,live?`逐日生成中 · ${report.observations}/${report.total}个交易日 · 非最终结果`:({empty:'等待回测结果',complete:autoPlay?'回放完成':'已展示完整曲线',paused:'已暂停',playing:'正在按日期回放',waiting:'图表显示后继续回放'})[state]);
+    const label=controls.querySelector('.sb-playback-date')?.firstChild;
+    if(label?.nodeType===3)label.textContent=live?'计算至 ':'回放至 ';
+    const timelineLabel=controls.querySelector('.sb-playback-timeline')?.firstChild;
+    if(timelineLabel?.nodeType===3)timelineLabel.textContent=live?'计算进度':'交易日期';
+    const help=controls.querySelector('p.db-help:last-child');
+    if(help)text(help,live?'每完成一个交易日生成对应曲线与账户状态。当前为运行中预览，完整指标、保存及导出在成功完成后开放。':'按交易日查看对应日期的状态；暂停、重播或拖动日期不会重跑策略。导出始终保留完整结果。');
   }
   function pointAtX(points,x){
     if(!points.length||x<points[0].x)return null;
@@ -75,26 +86,33 @@ export function mountChartPlayback({container,controls,fieldAttribute='data-play
   }
   function paint(){
     if(!report||!chart)return;
-    const x=chart.left+(chart.right-chart.left)*progress/Math.max(1,lastIndex());
+    const index=Math.min(lastIndex(),Math.floor(progress+1e-8));
+    if(chart.index!==index){buildChart();return;}
+    const x=chart.right;
     chart.clip.setAttribute('width',String(x-chart.left+(progress>=lastIndex()?4:2)));
     chart.cursor.setAttribute('x1',String(x));chart.cursor.setAttribute('x2',String(x));
     for(const {points,marker} of chart.lines){
       const point=pointAtX(points,x);marker.style.display=point?'':'none';
       if(point){marker.setAttribute('cx',String(point.x));marker.setAttribute('cy',String(point.y));}
     }
-    const index=Math.min(lastIndex(),Math.floor(progress+1e-8)),point=report.series[index];
+    const point=report.series[index];
     seek.value=String(index);date.dateTime=point.date;text(date,point.date);
-    seek.setAttribute('aria-valuetext',`${point.date}，第${index+1}个净值点，共${report.series.length}个`);
-    text(values,mode==='drawdown'?`策略回撤 ${percent(-point.drawdown)} · 超额回撤 ${percent(point.excessDrawdown===null?null:-point.excessDrawdown)}`:`策略 ${percent(point.nav-1)} · 基准 ${percent(point.benchmarkNav===null?null:point.benchmarkNav-1)} · 超额 ${percent(point.excessNav===null?null:point.excessNav-1)}`);
+    seek.setAttribute('aria-valuetext',report.provisional?`已完成${report.observations}/${report.total}个交易日，计算至${point.date}`:`${point.date}，第${index+1}个净值点，共${report.series.length}个`);
+    const performance=mode==='drawdown'?`策略回撤 ${percent(-point.drawdown)} · 超额回撤 ${percent(point.excessDrawdown===null?null:-point.excessDrawdown)}`:`策略 ${percent(point.nav-1)} · 基准 ${percent(point.benchmarkNav===null?null:point.benchmarkNav-1)} · 超额 ${percent(point.excessNav===null?null:point.excessNav-1)}`;
+    const money=value=>Number.isFinite(value)?value.toLocaleString('zh-CN',{maximumFractionDigits:2}):'--';
+    text(values,performance+(report.provisional&&Number.isFinite(point.equity)?` · 总资产 ¥${money(point.equity)} · 现金 ¥${money(point.cash)} · 持仓 ${point.holdingsCount}只 · 当日成交 ${point.fillsToday}笔`:''));
     container.dataset.playbackIndex=String(index);container.dataset.playbackProgress=progress.toFixed(3);
-    chart.svg.setAttribute('aria-label',`${mode==='drawdown'?'回撤':'累计收益'}历史曲线，回放至${point.date}`);
+    container.dataset.chartPhase=report.provisional?'live':'complete';
+    chart.svg.setAttribute('aria-label',`${mode==='drawdown'?'回撤':'累计收益'}曲线，${report.provisional?'运行中，计算至':'回放至'}${point.date}`);
     syncControls();
   }
   function buildChart(){
-    // 先在离线DOM内裁切，再挂载，避免完整折线先闪现一帧。
-    const template=document.createElement('template');template.innerHTML=createChartSvg(report,mode);
+    // 每个日期只生成截至当天的曲线、坐标和日期标签，不预画未来结果。
+    const index=Math.min(lastIndex(),Math.floor(progress+1e-8));
+    const shown={...report,series:report.series.slice(0,index+1),observations:Math.min(index,report.observations)};
+    const template=document.createElement('template');template.innerHTML=createChartSvg(shown,mode);
     const svg=template.content.querySelector('svg'),compact=innerWidth<=600;
-    if(compact)compactChart(svg,report,mode,compactTitle);
+    if(compact)compactChart(svg,shown,mode,compactTitle);
     const paths=[...svg.querySelectorAll('polyline')];
     const firstPoints=paths[0]?.getAttribute('points').trim().split(/\s+/).filter(Boolean).map(p=>p.split(',').map(Number))||[];
     const left=firstPoints[0]?.[0]??76,right=firstPoints.at(-1)?.[0]??left;
@@ -114,7 +132,7 @@ export function mountChartPlayback({container,controls,fieldAttribute='data-play
       const marker=svgElement('circle',{r:4,fill:path.getAttribute('stroke'),stroke:'#fff','stroke-width':2});
       playhead.append(marker);return {points,marker};
     });
-    svg.append(playhead);chart={svg,clip,cursor,lines,left,right,compact};container.replaceChildren(svg);paint();
+    svg.append(playhead);chart={svg,clip,cursor,lines,left,right,compact,index};container.replaceChildren(svg);paint();
   }
   function tick(time){
     animationFrame=null;
@@ -131,13 +149,13 @@ export function mountChartPlayback({container,controls,fieldAttribute='data-play
     else if(animationFrame===null){lastTime=null;animationFrame=requestAnimationFrame(tick);}
     syncControls();
   }
-  function restart(){if(!report)return;stopFrame();progress=0;intent=lastIndex()>0;paint();updateVisibility();}
+  function restart(){if(!report||report.provisional)return;stopFrame();progress=0;intent=lastIndex()>0;paint();updateVisibility();}
   function togglePlayback(){
-    if(!report)return;
+    if(!report||report.provisional)return;
     if(progress>=lastIndex()){restart();return;}
     intent=!intent;stopFrame();paint();updateVisibility();
   }
-  function seekDate(){if(!report)return;stopFrame();intent=false;progress=Math.max(0,Math.min(lastIndex(),Number(seek.value)));paint();}
+  function seekDate(){if(!report)return;if(report.provisional){paint();return;}stopFrame();intent=false;progress=Math.max(0,Math.min(lastIndex(),Number(seek.value)));paint();}
   function changeSpeed(){const allowed=[...speedInput.options].map(option=>Number(option.value)).filter(value=>value>0&&Number.isFinite(value));speed=allowed.includes(Number(speedInput.value))?Number(speedInput.value):1;lastTime=null;}
   function motionChanged(){if(reducedMotion.matches){intent=false;stopFrame();syncControls();}}
   toggle.addEventListener('click',togglePlayback);replay.addEventListener('click',restart);
@@ -155,8 +173,19 @@ export function mountChartPlayback({container,controls,fieldAttribute='data-play
       intent=autoPlay&&!reducedMotion.matches&&lastIndex()>0;seek.min='0';seek.max=String(lastIndex());
       seek.step='1';controls.hidden=false;buildChart();updateVisibility();
     },
+    setPreview(preview,nextMode='return'){
+      if(preview?.provisional!==true||!Array.isArray(preview.series)||preview.series.length<2)return false;
+      if(!Number.isInteger(preview.observations)||preview.observations!==preview.series.length-1
+        ||!Number.isInteger(preview.total)||preview.total<preview.observations)return false;
+      if(report?.provisional&&report.runId===preview.runId&&preview.observations<report.observations)return false;
+      if(preview.series.some((row,index)=>!Number.isFinite(row.nav)||index&&row.date<=preview.series[index-1].date)
+        ||preview.series.at(-1).date!==preview.asOf)return false;
+      if(report?.provisional&&report.runId===preview.runId&&report.observations===preview.observations&&mode===nextMode)return true;
+      stopFrame();report=preview;mode=nextMode;progress=lastIndex();intent=false;
+      seek.min='0';seek.max=String(Math.max(preview.total,lastIndex()));seek.step='1';controls.hidden=false;buildChart();updateVisibility();return true;
+    },
     setMode(nextMode){if(!report||nextMode===mode)return;stopFrame();mode=nextMode;buildChart();updateVisibility();},
-    clear(){stopFrame();report=null;chart=null;progress=0;intent=false;container.replaceChildren();delete container.dataset.playbackIndex;delete container.dataset.playbackProgress;controls.hidden=true;syncControls();},
+    clear(){stopFrame();report=null;chart=null;progress=0;intent=false;container.replaceChildren();delete container.dataset.playbackIndex;delete container.dataset.playbackProgress;delete container.dataset.chartPhase;controls.hidden=true;syncControls();},
     destroy(){
       disposed=true;stopFrame();observer.disconnect();toggle.removeEventListener('click',togglePlayback);
       replay.removeEventListener('click',restart);seek.removeEventListener('input',seekDate);speedInput.removeEventListener('change',changeSpeed);
