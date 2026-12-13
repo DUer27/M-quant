@@ -1,6 +1,8 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { buildCompletedStrategyProducts } from './quant-engineer-product.mjs';
 import { assessAssembledExecution } from './backtest/assembled-contract.mjs';
+import {isPythonStrategy,describePythonStrategy} from './backtest/python-contract.mjs';
+const readiness=definition=>isPythonStrategy(definition)?describePythonStrategy(definition):assessAssembledExecution(definition);
 
 export function createStrategyProductStore({ db, getAnalysis, getStrategy }) {
   db.exec(`
@@ -22,11 +24,11 @@ export function createStrategyProductStore({ db, getAnalysis, getStrategy }) {
   const sourceDocuments = analysisId => db.prepare('SELECT d.id, d.original_name AS name, d.mime_type AS mimeType, d.size_bytes AS sizeBytes, d.created_at AS createdAt FROM documents d JOIN analysis_documents ad ON ad.document_id = d.id WHERE ad.analysis_id = ? ORDER BY d.created_at, d.id').all(analysisId);
   const rowToProduct = row => {
     const definition = JSON.parse(row.definition_json);
-    return { id: row.id, analysisId: row.analysis_id, productKey: row.product_key, name: row.name, version: row.version, status: row.status, definition, sourceDocuments: sourceDocuments(row.analysis_id), executionReadiness: assessAssembledExecution(definition), poolEntry: poolEntry(db.prepare('SELECT * FROM strategy_pool_entries WHERE source_product_id = ?').get(row.id)), createdAt: row.created_at };
+    return { id: row.id, analysisId: row.analysis_id, productKey: row.product_key, name: row.name, version: row.version, status: row.status, definition, sourceDocuments: sourceDocuments(row.analysis_id), executionReadiness: readiness(definition), poolEntry: poolEntry(db.prepare('SELECT * FROM strategy_pool_entries WHERE source_product_id = ?').get(row.id)), createdAt: row.created_at };
   };
   const getStrategyProduct = productId => { const row = db.prepare('SELECT * FROM strategy_products WHERE id = ?').get(productId); return row ? rowToProduct(row) : null; };
-  const listStrategyProducts = () => db.prepare('SELECT * FROM strategy_products ORDER BY created_at DESC, id').all().map(rowToProduct).filter(product => product.definition?.kind === 'assembled_strategy' && product.definition?.assembly?.status === 'completed');
-  const listPoolStrategies = () => db.prepare('SELECT * FROM strategy_pool_entries ORDER BY published_at, pool_id').all().map(row => ({ ...JSON.parse(row.definition_json), poolEntry: poolEntry(row) })).filter(strategy => strategy.kind === 'assembled_strategy' && strategy.strategyDefinition?.assembly?.status === 'completed');
+  const listStrategyProducts = () => db.prepare('SELECT * FROM strategy_products ORDER BY created_at DESC, id').all().map(rowToProduct).filter(product => isPythonStrategy(product.definition)||product.definition?.kind === 'assembled_strategy' && product.definition?.assembly?.status === 'completed');
+  const listPoolStrategies = () => db.prepare('SELECT * FROM strategy_pool_entries ORDER BY published_at, pool_id').all().map(row => ({ ...JSON.parse(row.definition_json), poolEntry: poolEntry(row) })).filter(strategy => isPythonStrategy(strategy)||strategy.kind === 'assembled_strategy' && strategy.strategyDefinition?.assembly?.status === 'completed');
 
   function prepare(result) {
     return buildCompletedStrategyProducts(result, result.strategy_products?.length ? {
@@ -71,7 +73,14 @@ export function createStrategyProductStore({ db, getAnalysis, getStrategy }) {
       const product = getStrategyProduct(productId);
       if (!product) throw Object.assign(Error('组合成品不存在；因子和策略骨架不能直接入池'), { status: 404 });
       const analysis = getAnalysis(product.analysisId), timestamp = new Date().toISOString();
-      const definition = {
+      const python=isPythonStrategy(product.definition);
+      const definition = python?{
+        id:`qe_${product.id}`,kind:'python_strategy',name:product.name,version:product.version,status:'engineer_pending_backtest',
+        source:{module:'quant-engineer',productId:product.id,analysisId:product.analysisId,publishedAt:timestamp},
+        strategyDefinition:product.definition,executionReadiness:product.executionReadiness,canRunBacktest:false,
+        dataPolicy:'完整Python源码已冻结；实际运行时检查环境、依赖、数据及交易接口。',
+        generationMeta:analysis.result.meta||{},documentIds:analysis.documents.map(document=>document.id),
+      }:{
         id: `qe_${product.id}`, kind: 'assembled_strategy', name: product.name, version: product.version,
         status: 'engineer_pending_backtest',
         dataPolicy: '工程师完成因子与骨架装配后的新策略成品；确认入池不代表完成交易回测。',

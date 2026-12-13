@@ -17,8 +17,8 @@ const error=(message,status=400)=>Object.assign(Error(message),{status});
 export function createCoreBacktestService({projectRoot,now=()=>new Date(),workerFactory,onCompleted,getDefinitions=()=>[]}={}){
   const root=join(projectRoot,'outputs/core-backtest'),runs=join(root,'runs');mkdirSync(runs,{recursive:true});let active=null,cache=null;
   const poolAudits=new WeakMap();
-  for(const id of readdirSync(runs))if(/^[a-f0-9-]{36}$/.test(id)&&existsSync(join(runs,id,'job.json'))){const job=read(join(runs,id,'job.json'));if(['queued','running','cancelling'].includes(job.status))atomic(join(runs,id,'job.json'),{...job,status:'interrupted',finishedAt:now().toISOString(),error:'平台重启，任务中断；未发布部分结果'});}
-  const assembled=id=>(getDefinitions()||[]).find(row=>row?.id===id&&row.source?.module==='quant-engineer');
+  for(const id of readdirSync(runs))if(/^[a-f0-9-]{36}$/.test(id)&&existsSync(join(runs,id,'job.json'))){const job=read(join(runs,id,'job.json'));if(job.runtime!=='mquant.python-strategy.v1'&&['queued','running','cancelling'].includes(job.status))atomic(join(runs,id,'job.json'),{...job,status:'interrupted',finishedAt:now().toISOString(),error:'平台重启，任务中断；未发布部分结果'});}
+  const assembled=id=>(getDefinitions()||[]).find(row=>row?.id===id&&row.kind!=='python_strategy'&&row.source?.module==='quant-engineer');
   function load(verify=false){const manifest=readCoreManifest(projectRoot),path=join(root,'snapshots',manifest.snapshotId,'data.json'),stat=statSync(path),key=manifest.snapshotId+':'+stat.size+':'+stat.mtimeMs;if(verify||cache?.key!==key)cache={key,...readCoreSnapshot(projectRoot)};return cache;}
   function prepareConfig(input={}){
     const definition=assembled(input.strategy?.id);
@@ -50,7 +50,7 @@ export function createCoreBacktestService({projectRoot,now=()=>new Date(),worker
         if(!audits.has(prepared.configHash))audits.set(prepared.configHash,validatePoolData(current.snapshot,prepared.config).audit);checked=audits.get(prepared.configHash);available=true;}catch(e){error=e.message;}
       strategies.push({id:strategy.id,name:strategy.name,variant:config.strategy.variant,canRunBacktest:available,availableRange:config.period,defaultConfig:config,audit:checked,reason:error});
     }
-    for(const definition of (getDefinitions()||[]).filter(row=>row?.source?.module==='quant-engineer')){
+    for(const definition of (getDefinitions()||[]).filter(row=>row?.source?.module==='quant-engineer'&&row.kind!=='python_strategy')){
       let config=null,available=false,checked=null,error=null,configurable=false;
       try{
         const published=publishedAssembledStrategy(definition);config=assembledDefaultConfig(definition);configurable=true;
@@ -109,6 +109,8 @@ export function createCoreBacktestService({projectRoot,now=()=>new Date(),worker
   }
   function create(input={},options={}){
     if(active)throw error('已有原策略任务正在运行',409);
+    const requestedStrategyId=input.strategy?.id??FIRST_STRATEGY_SPEC.id;
+    if(!dailyStrategySpec(requestedStrategyId)&&!poolStrategy(requestedStrategyId)&&!assembled(requestedStrategyId))throw Object.assign(error(`策略 ${requestedStrategyId} 尚未提供当前引擎支持的可执行规则`,409),{code:'STRATEGY_ADAPTER_REQUIRED'});
     const definition=assembled(input.strategy?.id),isPool=!!poolStrategy(input.strategy?.id);
     if(options.inputSnapshot&&(definition||isPool||!dailyStrategySpec(input.strategy?.id)))throw error('所选策略尚未接通模拟盘冻结日K输入',409);
     const current=options.inputSnapshot||(isPool?readPoolSnapshot(projectRoot,input.strategy.id):load(!!definition)),{snapshot,manifest}=current;

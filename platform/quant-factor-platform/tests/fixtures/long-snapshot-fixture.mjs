@@ -6,7 +6,7 @@ import {LONG_SCHEMA} from '../../backtest/long-data.mjs';
 import {FIRST_STRATEGY_SPEC} from '../../backtest/spec.mjs';
 
 // 仅用于临时目录中的接口与UI验收：工作日历和恒定价格均为合成数据，不是策略业绩。
-export function writeLongSnapshotFixture(root){
+export function writeLongSnapshotFixture(root,{listedSessions=1000}={}){
   const directory=join(root,'outputs/long-backtest');mkdirSync(directory,{recursive:true});
   const file=join(directory,'fixture.sqlite'),db=new DatabaseSync(file);db.exec(LONG_SCHEMA);
   const calendar=[];for(let time=Date.parse('2022-06-01');time<=Date.parse('2025-12-31');time+=86400000){const day=new Date(time);if(![0,6].includes(day.getUTCDay()))calendar.push(day.toISOString().slice(0,10));}
@@ -20,9 +20,9 @@ export function writeLongSnapshotFixture(root){
   const values={volume_price_confirmation:.8,trend_alignment:.8,technical_composite:.8,kline_event_score:1,crowding_risk:.1,volume_price_divergence_risk:.1,trend_extension_risk:.1};
   db.exec('BEGIN');for(const date of calendar){
     addCalendar.run(date);addBenchmark.run(date,100);
-    addBar.run(date,'600000',JSON.stringify({code:'600000',date,open:10,high:10,low:10,close:10,preclose:10,volume:1e9,amount:1e10,adjustflag:'3',tradestatus:'1',isST:'0',listedSessions:1000,limitUp:11,limitDown:9,ruleEvidence:'synthetic-test-only',ruleAvailableAt:date+'T09:00:00+08:00'}));
+    addBar.run(date,'600000',JSON.stringify({code:'600000',date,open:10,high:10,low:10,close:10,preclose:10,volume:1e9,amount:1e10,adjustflag:'3',tradestatus:'1',isST:'0',listedSessions,limitUp:11,limitDown:9,ruleEvidence:'synthetic-test-only',ruleAvailableAt:date+'T09:00:00+08:00'}));
     addMember.run(date,'600000',date+'T15:00:00+08:00','synthetic-test-only');
-    addFactor.run(date,'600000',JSON.stringify(values),date+'T18:30:00+08:00');
+    if(listedSessions>=126)addFactor.run(date,'600000',JSON.stringify(values),date+'T18:30:00+08:00');
   }db.exec('COMMIT');db.close();
   const hash=createHash('sha256').update(readFileSync(file)).digest('hex'),snapshot=join(directory,'snapshots',hash);mkdirSync(snapshot,{recursive:true});renameSync(file,join(snapshot,'data.sqlite'));
   writeFileSync(join(directory,'latest-snapshot.json'),JSON.stringify({snapshotId:hash,sha256:hash,file:'data.sqlite'}));

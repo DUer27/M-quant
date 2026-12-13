@@ -1,0 +1,31 @@
+{
+  "scope": "execution_connectivity_only_not_strategy_performance",
+  "dataset": "existing_verified_core_snapshot",
+  "snapshotId": "5ab3461985269e02f914cd33bb4abd113d5468214a168cc880ad8467563db813",
+  "sourceSha256": "7e0b428930b409d0998f89ed1998d34dcdbcc58d22ee1a2b23b5aa78055afd6b",
+  "python": {
+    "pythonVersion": "3.13.14",
+    "packages": {},
+    "sourceSha256": "7e0b428930b409d0998f89ed1998d34dcdbcc58d22ee1a2b23b5aa78055afd6b"
+  },
+  "isolationMode": "trusted-process",
+  "range": {
+    "start": "2026-11-02",
+    "end": "2026-11-27",
+    "baseDate": "2026-10-30",
+    "requestedStart": "2026-11-02",
+    "requestedEnd": "2026-11-27"
+  },
+  "callbacks": 20,
+  "fills": 1,
+  "checks": {
+    "cashLedger": true,
+    "portfolioValuation": true,
+    "realizedAndOpenPnl": true,
+    "corporateActionLedger": true,
+    "dailyPnlBalance": true,
+    "nonnegativeCash": true,
+    "quantitySettlement": "T+1",
+    "allSignalsBeforeFills": true
+  }
+}

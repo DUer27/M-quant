@@ -2,6 +2,7 @@ import {STRATEGY_POOL_UPDATED} from './strategy-pool-events.js';
 import {strategySelectionName,benchmarkLabel,universeLabel} from './strategy-labels.js';
 import {mountComparisonCharts} from './comparison-charts.js?v=20261201-bars';
 import {comparisonEligibility} from './live-comparison-selection.js?v=20261207-runtime-exceptions';
+import {backtestProgressText} from './backtest-task-client.js?v=20261212-shared-validation';
 
 const root=document.querySelector('#backtest-database-panel');
 const f=id=>root?.querySelector(`[data-br="${id}"]`);
@@ -105,7 +106,7 @@ async function runComparison(){
     if(token!==comparisonRevision){await live('/'+ownId+'/cancel',{});return;}activeId=ownId;submitting=false;renderPool();
     for(;;){
       const job=await live('/'+ownId);if(token!==comparisonRevision)return;
-      const running=job.progress.strategies.filter(row=>row.status==='running').map(row=>row.name+(row.progress?.phase==='loading_inputs'?' 正在读取本次输入':row.progress?.total?` ${row.progress.processed}/${row.progress.total}日`:''));
+      const running=job.progress.strategies.filter(row=>row.status==='running').map(row=>row.name+(['verifying_snapshot','waiting_for_validation','loading_verified_data','auditing'].includes(row.progress?.phase)?' '+backtestProgressText({progress:row.progress}):row.progress?.phase==='loading_inputs'?' 正在读取本次输入':row.progress?.total?` ${row.progress.processed}/${row.progress.total}日`:''));
       const failed=job.progress.strategies.filter(row=>row.status==='failed');
       if(failed.length){f('comparison').hidden=false;renderRuntimeErrors(failed);f('comparison-note').textContent='本次计算中：错误来自当前实际执行，其余策略继续运行。';}
       message(`本次计算 ${job.progress.processed}/${job.progress.total}条完成${running.length?'；'+running.join('；'):''}${failed.length?'；'+failed.length+'条报错，见下方错误代码':''}。结果仅在当前页面展示。`);

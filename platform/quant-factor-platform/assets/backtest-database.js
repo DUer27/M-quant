@@ -1,1 +1,1 @@
-import "./live-comparison.js?v=20261207-replace-running";
+import "./live-comparison.js?v=20261212-shared-validation";

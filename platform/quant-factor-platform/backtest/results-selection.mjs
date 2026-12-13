@@ -1,14 +1,16 @@
 import {strategySelectionName} from '../assets/strategy-labels.js';
+import {isStrategyPoolEntry} from '../strategy-pool-policy.mjs';
 
 const fail=(message,status=400)=>Object.assign(Error(message),{status});
 
 export function buildResultsStrategyPool(projectStrategies=[],archivedStrategies=[]){
   const pool=new Map();
   for(const strategy of projectStrategies){
-    if(!strategy?.id||typeof strategy.name!=='string')continue;
+    if(!isStrategyPoolEntry(strategy)||typeof strategy.name!=='string')continue;
     pool.set(strategy.id,{id:strategy.id,name:strategy.name,displayName:strategySelectionName(strategy.name),category:'project',runs:0,runsByEngine:{},registered:true});
   }
   for(const strategy of archivedStrategies){
+    if(!isStrategyPoolEntry(strategy))continue;
     const current=pool.get(strategy.id)||{id:strategy.id,name:strategy.name,displayName:strategySelectionName(strategy.name),category:strategy.engine==='short'?'validation':'project',runs:0,runsByEngine:{},registered:false};
     current.runs+=strategy.runs;current.runsByEngine[strategy.engine]=(current.runsByEngine[strategy.engine]||0)+strategy.runs;pool.set(strategy.id,current);
   }

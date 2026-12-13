@@ -14,7 +14,7 @@ import {setImmediate} from 'node:timers/promises';
 async function fixture(t){
   const root=mkdtempSync(join(tmpdir(),'mquant-replace-api-'));writeLongSnapshotFixture(root);
   // 短区间仅复制既有冻结输入至临时目录；年度输入为明确的合成测试样例。
-  const project=resolve(process.env.MQUANT_TEST_DATA_ROOT||resolve(import.meta.dirname,'../../..'));
+  const project=resolve(import.meta.dirname,'../../..');
   const shortManifest=JSON.parse(readFileSync(join(project,'outputs/short-backtest/latest-snapshot.json'),'utf8'));
   const destination=join(root,'outputs/short-backtest/snapshots',shortManifest.snapshotId);mkdirSync(destination,{recursive:true});
   writeFileSync(join(destination,'data.json'),readFileSync(join(project,'outputs/short-backtest/snapshots',shortManifest.snapshotId,'data.json')));
@@ -41,7 +41,7 @@ test('真实HTTP：普通、年度、对比和短区间入口统一替换旧任�
   const stoppedComparison=await request('live-comparisons/'+comparison.data.id);assert.equal(stoppedComparison.data.status,'cancelled');assert.equal(stoppedComparison.data.errorCode,'BACKTEST_REPLACED');assert.equal(stoppedComparison.data.persisted,false);assert.equal((await request('live-comparisons/'+comparison.data.id+'/result')).status,409);
   const latest=await request('runs',config);assert.equal(latest.status,202);assert.equal(latest.data.replacedRunId,short.data.runId);
   assert.equal((await request('short/runs/'+short.data.runId)).data.status,'cancelled');
-  const staleBatch=await request('runs',config,{'X-Backtest-Previous-Run':first.data.runId});assert.equal(staleBatch.status,409);assert.equal(staleBatch.data.code,'BACKTEST_REQUEST_SUPERSEDED');assert.notEqual((await request('runs/'+latest.data.runId)).data.status,'cancelled');
+  const staleBatch=await request('runs',config,{'X-Backtest-Previous-Run':first.data.runId});assert.equal(staleBatch.status,409);assert.equal(staleBatch.data.exception.code,'BACKTEST_REQUEST_SUPERSEDED');assert.notEqual((await request('runs/'+latest.data.runId)).data.status,'cancelled');
   await request('runs/'+latest.data.runId+'/cancel',{});
   for(const id of [first.data.runId,second.data.runId,latest.data.runId])assert.equal(existsSync(join(root,'outputs/long-backtest/runs',id,'result.json')),false);
   assert.equal(existsSync(join(root,'outputs/short-backtest/runs',short.data.runId,'result.json')),false);

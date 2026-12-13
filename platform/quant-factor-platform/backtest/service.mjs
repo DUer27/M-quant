@@ -1,5 +1,5 @@
 import { CONTRACT_VERSION, DEFAULT_BACKTEST_CONFIG, FIRST_STRATEGY_SPEC, METRIC_DEFINITIONS, MODULE_INTERFACES, IMPLEMENTATION_PHASES, FRAMEWORK_PLAN, dailyStrategySpec } from './spec.mjs';
-import { prepareBacktestConfig, createResultContract } from './contracts.mjs';
+import { prepareBacktestConfig, createResultContract, canonicalJson } from './contracts.mjs';
 import { createProjectStrategyCatalog } from './strategy-catalog.mjs';
 import { describeStrategyAdapterContract } from './adapters/index.mjs';
 import { createShortBacktestService } from './short-service.mjs';
@@ -12,11 +12,13 @@ import { createResultsApi } from './results-api.mjs';
 import {poolStrategy} from './pool-strategies.mjs';
 import {readPoolSnapshot,preparePoolConfig} from './pool-data.mjs';
 import {createLiveComparisonService,createLiveComparisonApi} from './live-comparison-service.mjs';
+import {runtimeError} from './runtime-error.mjs';
 import {createBacktestRunCoordinator} from './run-coordinator.mjs';
+import {createPythonBacktestService} from './python-service.mjs';
 import {createPaperInputService} from './paper-input-service.mjs';
 import {createGapAuditService} from './gap-audit-service.mjs';
 
-export function createStrategyBacktestService({ sendJson, readJsonBody, projectRoot, getLiveStrategies, getDefinitions, workerFactories={},python=process.env.PYTHON||'python',paperAutoSync=null }) {
+export function createStrategyBacktestService({ sendJson, readJsonBody, projectRoot, getLiveStrategies, getDefinitions, workerFactories={},pythonSessionFactory,python:pythonExecutable=process.env.PYTHON||'python',paperAutoSync=null }) {
   const database=projectRoot?createResultsDatabase({projectRoot}):null;
   const completed=engine=>(job,report)=>{
     let archived;
@@ -30,12 +32,23 @@ export function createStrategyBacktestService({ sendJson, readJsonBody, projectR
   const short=projectRoot?createShortBacktestService({projectRoot,onCompleted:completed('short'),workerFactory:workerFactories.short}):null;
   const core=projectRoot?createCoreBacktestService({projectRoot,onCompleted:completed('core'),getDefinitions,workerFactory:workerFactories.core}):null;
   const annual=projectRoot?createLongBacktestService({projectRoot,onCompleted:completed('annual'),workerFactory:workerFactories.annual}):null;
-  const execution=core&&annual?createProjectExecution({core,annual}):null;
-  const paperInputs=projectRoot?createPaperInputService({projectRoot,python,workerFactory:workerFactories.paperInput}):null;
+  const python=projectRoot?createPythonBacktestService({projectRoot,getDefinitions,onCompleted:completed('core'),workerFactory:workerFactories.python,sessionFactory:pythonSessionFactory}):null;
+  const execution=core&&annual?createProjectExecution({core,annual,python}):null;
+  const liveComparison=projectRoot?createLiveComparisonService({projectRoot,getStrategies:()=>catalog?.list().strategies||[],getDefinitions,workerFactory:workerFactories.comparison,pythonSessionFactory}):null;
+  const paperInputs=projectRoot?createPaperInputService({projectRoot,python:pythonExecutable,workerFactory:workerFactories.paperInput}):null;
   const gapAudit=projectRoot?createGapAuditService({projectRoot,workerFactory:workerFactories.gapAudit}):null;
-  const liveComparison=projectRoot?createLiveComparisonService({projectRoot,getStrategies:()=>catalog?.list().strategies||[],getDefinitions,getExecutionStatus:()=>core.spec(),workerFactory:workerFactories.comparison}):null;
   const coordinator=createBacktestRunCoordinator();
-  const start=(service,input,afterRunId,options)=>coordinator.start({create:()=>service.create(input,options),get:id=>service.get(id),cancel:(id,options)=>service.cancel(id,options),afterRunId});
+  const requests=new Map();
+  const start=(service,input,afterRunId,requestId,options={})=>{
+    const launch=()=>coordinator.start({create:()=>service.create(input,options),get:id=>service.get(id),cancel:(id,options)=>service.cancel(id,options),afterRunId});
+    if(requestId===undefined)return launch();
+    if(typeof requestId!=='string'||!/^[A-Za-z0-9_.:-]{1,128}$/.test(requestId))throw Object.assign(Error('回测请求幂等键无效'),{status:400,code:'REQUEST_ID_INVALID'});
+    const signature=canonicalJson({input,paperSnapshotId:options.inputSnapshot?.manifest?.snapshotId??null}),old=requests.get(requestId);
+    if(old){if(old.service!==service||old.signature!==signature)throw Object.assign(Error('相同幂等键不能提交不同回测参数'),{status:409,code:'REQUEST_ID_CONFLICT'});return old.promise.then(job=>service.get(job.runId||job.id));}
+    for(const [key,row]of requests)if(Date.now()-row.createdAt>3600000)requests.delete(key);
+    if(requests.size>=256)requests.delete(requests.keys().next().value);
+    const promise=launch();requests.set(requestId,{service,signature,promise,createdAt:Date.now()});promise.catch(()=>requests.delete(requestId));return promise;
+  };
   function inputOptions(req){const source=req.headers['x-backtest-data-source'],snapshotId=req.headers['x-backtest-paper-snapshot'];if(!source&&!snapshotId)return {};if(source!=='paper-daily'||!snapshotId)throw Object.assign(Error('模拟盘回测必须同时指定来源和冻结快照ID'),{status:400});return {inputSnapshot:paperInputs.resolve(snapshotId)};}
   const cancel=(service,id)=>coordinator.cancel(id,id=>service.cancel(id));
   const handleLiveComparison=createLiveComparisonApi({service:liveComparison,sendJson,readJsonBody,
@@ -108,7 +121,7 @@ export function createStrategyBacktestService({ sendJson, readJsonBody, projectR
         if(!core){sendJson(res,{error:'尚未连接原策略执行器'},503);return true;}
         if(req.method==='POST'&&req.headers.origin&&new URL(req.headers.origin).host!==req.headers.host){sendJson(res,{error:'只允许从本平台运行或取消策略'},403);return true;}
         if(req.method==='GET'&&pathname==='/strategy-backtest-api/runs'){sendJson(res,{runs:execution.list()});return true;}
-        if(req.method==='POST'&&pathname==='/strategy-backtest-api/runs'){const config=await readJsonBody(req),options=inputOptions(req);if(options.inputSnapshot)paperInputs.validateConfig(config,req.headers['x-backtest-paper-snapshot']);sendJson(res,await start(execution,config,req.headers['x-backtest-previous-run'],options),202);return true;}
+        if(req.method==='POST'&&pathname==='/strategy-backtest-api/runs'){const config=await readJsonBody(req),options=inputOptions(req);if(options.inputSnapshot)paperInputs.validateConfig(config,req.headers['x-backtest-paper-snapshot']);sendJson(res,await start(execution,config,req.headers['x-backtest-previous-run'],req.headers['x-backtest-request-id'],options),202);return true;}
         const match=pathname.match(/^\/strategy-backtest-api\/runs\/([a-f0-9-]{36})(?:\/(result|summary|export|cancel))?$/);
         if(match&&req.method==='GET'&&!match[2]){sendJson(res,execution.get(match[1]));return true;}
         if(match&&req.method==='GET'&&match[2]==='result'){sendJson(res,execution.result(match[1]));return true;}
@@ -136,13 +149,13 @@ export function createStrategyBacktestService({ sendJson, readJsonBody, projectR
       if(req.method==='GET'&&pathname==='/strategy-backtest-api/strategies'){
         const list=catalog?catalog.list():{strategies:[],canRunBacktest:false};const status=execution?.spec();
         list.canRunBacktest=!!status?.strategies?.some(strategy=>strategy.canRunBacktest);
-        list.strategies=list.strategies.map(row=>{const execution=status?.strategies?.find(strategy=>strategy.id===row.id);return execution?{...row,canConfigure:execution.canConfigure??true,canRunBacktest:execution.canRunBacktest,availableRange:execution.availableRange,availableRanges:execution.availableRanges||[],defaultConfig:execution.defaultConfig,lockedStrategyRules:!!execution.lockedStrategyRules,executionReason:execution.reason,executionBoundary:execution.audit?.limitations||[],adaptation:{...row.adaptation,canRunBacktest:execution.canRunBacktest,stage:execution.canRunBacktest?'execution_connected':'awaiting_data',statusLabel:execution.canRunBacktest?'本策略规则与共用账户引擎已接通，已核验当前输入区间':execution.reason}}:row;});
+        list.strategies=list.strategies.map(row=>{const execution=status?.strategies?.find(strategy=>strategy.id===row.id);return execution?{...row,canConfigure:execution.canConfigure??true,canRunBacktest:execution.canRunBacktest,availableRange:execution.availableRange,availableRanges:execution.availableRanges||[],defaultConfig:execution.defaultConfig,lockedStrategyRules:!!execution.lockedStrategyRules,executionReason:execution.reason,executionBoundary:execution.audit?.limitations||[],adaptation:{...row.adaptation,canRunBacktest:execution.canRunBacktest,stage:execution.requiresRuntimeAudit?'runtime_audit_required':execution.canRunBacktest?'execution_connected':'awaiting_data',statusLabel:execution.requiresRuntimeAudit?'运行时核对隔离环境、依赖和实际输入；不提前生成结果':execution.canRunBacktest?'本策略规则与共用账户引擎已接通，已核验当前输入区间':execution.reason}}:row;});
         sendJson(res,list);return true;
       }
       if(req.method==='POST'&&pathname==='/strategy-backtest-api/preflight'){
         if(req.headers.origin&&new URL(req.headers.origin).host!==req.headers.host){sendJson(res,{error:'只允许从本平台检查策略数据'},403);return true;}
         if(!catalog){sendJson(res,{error:'项目策略池尚未连接'},503);return true;}
-        const body=await readJsonBody(req);if(req.headers['x-backtest-data-source']||req.headers['x-backtest-paper-snapshot']){inputOptions(req);sendJson(res,paperInputs.preflight(body,req.headers['x-backtest-paper-snapshot']));return true;}sendJson(res,execution?.usesLongData({period:{start:body.start}})?execution.preflight(body):core&&(dailyStrategySpec(body.strategyId)||poolStrategy(body.strategyId)||core.isAssembled(body.strategyId))?core.preflight(body):catalog.preflight(Object.fromEntries(Object.entries(body).filter(([key])=>key!=='universeId'))));return true;
+        const body=await readJsonBody(req);if(req.headers['x-backtest-data-source']||req.headers['x-backtest-paper-snapshot']){inputOptions(req);sendJson(res,paperInputs.preflight(body,req.headers['x-backtest-paper-snapshot']));return true;}sendJson(res,python?.has(body.strategyId)?python.preflight(body):execution?.usesLongData({period:{start:body.start}})?execution.preflight(body):core&&(dailyStrategySpec(body.strategyId)||poolStrategy(body.strategyId)||core.isAssembled(body.strategyId))?core.preflight(body):catalog.preflight(Object.fromEntries(Object.entries(body).filter(([key])=>key!=='universeId'))));return true;
       }
       if (req.method === 'GET' && pathname === '/strategy-backtest-api/spec') {
         const executionState=execution?.spec();
@@ -160,7 +173,7 @@ export function createStrategyBacktestService({ sendJson, readJsonBody, projectR
       }
       if (req.method === 'POST' && pathname === '/strategy-backtest-api/validate-config') {
         const config = await readJsonBody(req);
-        const prepared=execution?.usesLongData(config)?execution.prepare(config):core?.isAssembled(config.strategy?.id)?core.prepareConfig(config):poolStrategy(config.strategy?.id)?preparePoolConfig(config,readPoolSnapshot(projectRoot,config.strategy.id).snapshot):prepareBacktestConfig(config);
+        const prepared=((python?.has(config.strategy?.id)||execution?.usesLongData(config))?execution.prepare(config):null)??(core?.isAssembled(config.strategy?.id)?core.prepareConfig(config):poolStrategy(config.strategy?.id)?preparePoolConfig(config,readPoolSnapshot(projectRoot,config.strategy.id).snapshot):prepareBacktestConfig(config));
         sendJson(res, { valid: true, ...prepared, canRunBacktest: false });
         return true;
       }
@@ -171,7 +184,8 @@ export function createStrategyBacktestService({ sendJson, readJsonBody, projectR
       sendJson(res, { error: '当前仅提供回测规范与参数校验。策略选择、区间执行和结果展示将与回测程序一起接通。' }, 404);
     } catch (error) {
       if(res.headersSent){res.destroy(error);return true;}
-      sendJson(res, { valid: false, error: error.message || '回测配置校验失败。', ...(typeof error.code==='string'?{code:error.code}:{}) }, error.status || (error instanceof SyntaxError ? 400 : 500));
+      const exception=runtimeError(error,{projectRoot,code:'BACKTEST_EXECUTION_FAILED'});
+      sendJson(res, { valid: false, error: exception.message, exception, ...(typeof error.code==='string'?{code:error.code}:{}) }, error.status || (error instanceof SyntaxError ? 400 : 500));
     }
     return true;
   };

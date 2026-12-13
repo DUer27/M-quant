@@ -2,6 +2,7 @@
 import argparse
 import concurrent.futures
 import json
+import math
 import re
 import sys
 import time
@@ -9,6 +10,14 @@ from datetime import datetime
 
 import requests
 from intraday_probe import CHINA, parse_quote_batch, parse_sina, parse_tencent, symbol
+
+
+def optional_turnover(fields):
+    try:
+        value = float(fields[38])
+        return value if math.isfinite(value) and value >= 0 else None
+    except (IndexError, TypeError, ValueError):
+        return None
 
 
 def fetch_provider(source, codes):
@@ -24,6 +33,7 @@ def fetch_provider(source, codes):
                     records=dict(re.findall(r'v_((?:sh|sz)\d{6})="([^"\r\n]*)";',response.text))
                     for row in parsed['data']:
                         fields=records[symbol(row['code'])].split('~');row['reported_limit_candidates']={'upper':fields[47] if len(fields)>48 else None,'lower':fields[48] if len(fields)>48 else None}
+                        row['turnover_pct']=optional_turnover(fields)
             except Exception as error:
                 failures.extend({'code':code,'reason':'chunk '+type(error).__name__+': '+str(error)[:150]} for code in part);attempts.append({'count':len(part),'error':type(error).__name__+': '+str(error)[:180],'requestMs':round((time.monotonic()-sent)*1000,2)})
                 if isinstance(error,(requests.RequestException,TimeoutError,ConnectionError)) or '429' in str(error) or '403' in str(error):break

@@ -5,6 +5,7 @@ import {poolStrategy,POOL_DEFERRED} from '../pool-strategies.mjs';
 import {createPoolStrategyAdapter} from '../pool-adapter.mjs';
 import {assessAssembledExecution} from '../assembled-contract.mjs';
 import {createAssembledRankAdapter} from './assembled-rank.mjs';
+import {describePythonStrategy} from '../python-contract.mjs';
 const families={
   core_volume_price_trend_v1:['market_daily','日线量价'],
   kline_assisted_confirmation:['market_daily','日线量价'],
@@ -21,6 +22,7 @@ const families={
   akshare_index_enhancement_volume_confirmation_v0:['factor_research','日线因子研究'],
 };
 export function describeProjectAdapter(id,{strategyDefinition}={}){
+  if(strategyDefinition?.kind==='python_strategy')return describePythonStrategy(strategyDefinition);
   if(strategyDefinition?.kind==='assembled_strategy'||strategyDefinition?.source?.module==='quant-engineer'){
     const readiness=assessAssembledExecution(strategyDefinition);
     return {...readiness,family:'generated_strategy',familyLabel:'工程师生成策略',requiresFinancials:readiness.configReady?false:null,statusLabel:readiness.label,outputs:readiness.localAdapterReady?['rankedCandidates','rebalanceSignals']:[]};
@@ -37,6 +39,7 @@ export function describeProjectAdapter(id,{strategyDefinition}={}){
     outputs:ready?adapter.outputs:[],canRunBacktest:false};
 }
 export function createProjectStrategyAdapter(id,options={}){
+  if(options.strategyDefinition?.kind==='python_strategy')throw Object.assign(Error('Python源码策略请经共用Python任务执行层运行'),{code:'PYTHON_TASK_REQUIRED',status:409});
   if(options.strategyDefinition?.kind==='assembled_strategy'||options.strategyDefinition?.source?.module==='quant-engineer')return createAssembledRankAdapter({...options,strategyId:id});
   if(poolStrategy(id))return createPoolStrategyAdapter({strategyId:id,...options});
   if(id===CORE_PRICE_ADAPTER.id)return createCorePriceAdapter(options);

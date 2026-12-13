@@ -51,12 +51,57 @@ export function* accountSteps({snapshot,data,config,strategy:STRATEGY,portfolio,
   const frame=()=>structuredClone({date:daily.at(-1).date,account:daily.at(-1),orders,fills,signals,events,corporateActionLedger:corporate.entries});
   const valueAt=day=>symbols.reduce((n,c)=>{const held=quantity(c);if(!held)return n;invariant(data.bars[c][day],`${c} ${day}持仓缺少估值行情，退市或数据缺口须单独处理`);return n+held*fen(data.bars[c][day].close);},0);
   const pending=()=>orders.filter(o=>['submitted','partial'].includes(o.status));
+  function orderGateway(day){
+    const reject=(code,message,security)=>{log(day,'order_rejected',message,{code,security});return {order_id:null,status:'rejected',code,message};};
+    const receipt=rows=>({order_id:rows[0]?.id||null,order_ids:rows.map(row=>row.id),status:rows[0]?.status||'no_order'});
+    const cancel=id=>{const order=orders.find(row=>row.id===id);if(!order)return reject('ORDER_NOT_FOUND','未找到本次运行的委托');if(!['submitted','partial'].includes(order.status))return {order_id:id,status:order.status,cancelled:false};order.status='cancelled';order.cancelledAt=day;order.reason='策略请求撤单';log(day,'cancel',order.reason,{orderId:id,code:order.code});return {order_id:id,status:'cancelled',cancelled:true};};
+    return {
+      portfolio(){return {cash:yuan(cash),available_cash:yuan(cash),total_value:yuan(cash+valueAt(day)+corporate.receivable),dividends_receivable:yuan(corporate.receivable),positions:Object.fromEntries(symbols.filter(code=>quantity(code)).map(code=>[code,{quantity:quantity(code),total_amount:quantity(code),sellable:positions[code].lots.filter(lot=>available(lot,day)).reduce((n,lot)=>n+lot.quantity,0),price:data.bars[code][day].close,market_value:yuan(quantity(code)*fen(data.bars[code][day].close))}]))};},
+      orders:()=>structuredClone(orders),trades:()=>structuredClone(fills),cancel,
+      log:(level,message,fields={})=>log(day,'strategy_log',message,{runId,strategyId:STRATEGY.id,receivedAt:new Date().toISOString(),level,fields,simulatedAt:day+'T18:30:00+08:00'}),
+      submit({code,type,value}){
+        if(!symbols.includes(code))return reject('SECURITY_UNAVAILABLE','证券不在本次数据主表中',code);
+        if(typeof value!=='number'||!Number.isFinite(value))return reject('ORDER_VALUE_INVALID','委托参数必须为有限数值',code);
+        const price=data.bars[code][day]?.close;if(!(price>0))return reject('FIELD_UNAVAILABLE','当前决策时点缺少可用估价',code);
+        const isTarget=['target_amount','target_value'].includes(type),isValue=['value','target_value'].includes(type);
+        if(!['amount','target_amount','value','target_value'].includes(type))return reject('ORDER_TYPE_UNSUPPORTED','未知委托类型',code);
+        if(isTarget&&value<0)return reject('SHORT_SELLING_UNSUPPORTED','当前账户不支持负目标持仓',code);
+        const queued=pending().filter(row=>row.code===code),projected=quantity(code)+queued.reduce((n,row)=>n+(row.side==='buy'?1:-1)*row.remaining,0);
+        let desired=isValue?(Math.sign(value)*Math.floor(Math.abs(value)/price)):value;
+        if(!isValue&&!Number.isInteger(desired))return reject('ORDER_QUANTITY_INVALID','委托股数必须为整数',code);
+        if(isTarget&&desired>0){const rounded=tradeQuantity(code,desired,'buy');if(!rounded)return reject('ORDER_QUANTITY_INVALID','非零目标不足本板块最小交易单位，请显式用0请求清仓',code);desired=rounded;}
+        if(!isTarget){
+          if(desired<0&&-desired>projected)return reject('SHORT_SELLING_UNSUPPORTED','卖出请求超过持仓及有效委托数量',code);
+          const amount=tradeQuantity(code,Math.abs(desired),desired<0?'sell':'buy',Math.max(0,projected));
+          if(desired&&!amount)return reject('ORDER_QUANTITY_INVALID','委托数量不满足本板块交易单位',code);
+          desired=projected+Math.sign(desired)*amount;
+        }
+        if(desired<0)return reject('SHORT_SELLING_UNSUPPORTED','卖出请求超过持仓及有效委托数量',code);
+        if(isTarget&&desired===projected)return receipt(queued);
+        const delta=isTarget?desired-quantity(code):desired-projected;
+        if(delta>0){
+          const equity=yuan(cash+valueAt(day)+corporate.receivable);
+          if(desired*price>equity*portfolio.maxSingleWeight+0.01)return reject('ORDER_RISK_LIMIT','目标持仓超过本次显式单股仓位上限',code);
+        }
+        if(isTarget)for(const row of queued)cancel(row.id);
+        if(!delta)return receipt([]);
+        const side=delta>0?'buy':'sell';let remaining=tradeQuantity(code,Math.abs(delta),side,quantity(code));
+        if(!remaining)return reject('ORDER_QUANTITY_INVALID','委托差额不满足本板块交易单位',code);
+        const signalId=`signal-${signals.length+1}`,created=[];
+        signals.push({id:signalId,date:day,availableAt:day+'T18:30:00+08:00',selectedCodes:[code],scores:[],targetWeight:null,source:'python_order',intent:{type,value}});
+        log(day,'signal','Python 策略提交交易意图',{signalId,code,intent:{type,value}});
+        while(remaining){const qty=Math.min(remaining,boardRule(code).maxOrder),order={id:`${runId}-order-${++orderSeq}`,signalId,code,side,quantity:qty,remaining:qty,filledQuantity:0,submittedAt:day+'T18:30:00+08:00',signalDate:day,status:'submitted',liquidityReferenceDate:day,dailyQuantityCap:tradeQuantity(code,data.bars[code][day].volume*.01,side,quantity(code)),reason:null};orders.push(order);created.push(order);log(day,'order','Python 策略委托已接收，等待后续交易日撮合',{orderId:order.id,code,side,quantity:qty});remaining-=qty;}
+        return receipt(created);
+      },
+    };
+  }
   function decisionContext(day,index,next){
     const context={date:day,tradingDayIndex:index,nextSessionDate:next,heldCodes:symbols.filter(code=>quantity(code)),cash:yuan(cash),equity:yuan(cash+valueAt(day)+corporate.receivable)};
     if(config.signalPositionContext)context.positionDetails=context.heldCodes.map(code=>{
       const cycle=positions[code].cycle,price=data.bars[code][day].close;cycle.peakPrice=Math.max(cycle.peakPrice||cycle.entryPrice,price);
       return {code,quantity:quantity(code),entryDate:cycle.entryDate,entryPrice:cycle.entryPrice,entryScore:cycle.entryScore,peakPrice:cycle.peakPrice,holdingDays:data.dates.indexOf(day)-data.dates.indexOf(cycle.entryDate)};
     });
+    if(config.directOrders)context.orderGateway=orderGateway(day);
     return context;
   }
   function applySignal(day,plan){
@@ -96,7 +141,7 @@ export function* accountSteps({snapshot,data,config,strategy:STRATEGY,portfolio,
       const defer=reason=>{order.reason=reason;log(day,'unfilled',reason,{orderId:order.id,code:order.code,remaining:order.remaining});};
       if(bar.tradestatus!=='1'){defer('来源明确标记停牌，保留委托');continue;}
       const rule=executionRule?executionRule(order.code,day,bar,snapshot.stocks[order.code]):boardRule(order.code);
-      if(config.signalPositionContext&&order.side==='buy'&&!quantity(order.code)&&symbols.filter(code=>quantity(code)>0).length>=portfolio.maxHoldings){defer('原持仓尚未卖出，新增证券会超过最大持仓数量，保留买单等待');continue;}
+      if((config.signalPositionContext||config.directOrders)&&order.side==='buy'&&!quantity(order.code)&&symbols.filter(code=>quantity(code)>0).length>=portfolio.maxHoldings){defer('原持仓尚未卖出，新增证券会超过最大持仓数量，保留买单等待');continue;}
       if(bar.isST==='1'&&!executionRule)throw Error(`${day} ${order.code}委托涉及ST专门规则，尚未验收`);
       const open=fen(bar.open),up=rule.unlimited?Infinity:rule.limitUp?fen(rule.limitUp):Math.round(fen(bar.preclose)*(1+rule.limit)),down=rule.unlimited?0:rule.limitDown?fen(rule.limitDown):Math.round(fen(bar.preclose)*(1-rule.limit));
       const price=Math.round(open*(1+(order.side==='buy'?1:-1)*dayRules.slippageBps/10000));
@@ -148,7 +193,8 @@ export function* accountSteps({snapshot,data,config,strategy:STRATEGY,portfolio,
       day:{date:day,nav:equity/initialCash,benchmarkNav:data.benchmark[day]/data.benchmark[data.baseDate],
         cash:yuan(cash),marketValue:yuan(market),dividendsReceivable:yuan(corporate.receivable),equity:yuan(equity),
         holdingsCount:holdings.length,fillCount:fills.length,fillsToday:fills.length-fillsBefore}});
-    if(i<data.dates.length-1&&(signalMode==='first_close'||(i+1)%portfolio.rebalanceEveryTradingDays===0))applySignal(day,yield decisionContext(day,i,data.dates[i+1]));
+    if(config.directOrders)yield decisionContext(day,i,data.dates[i+1]||null);
+    else if(i<data.dates.length-1&&(signalMode==='first_close'||(i+1)%portfolio.rebalanceEveryTradingDays===0))applySignal(day,yield decisionContext(day,i,data.dates[i+1]));
     // Capture state now: final report orders may be changed by later fills or cancellations.
     onDay?.(structuredClone({date:day,account:daily.at(-1),orders,fills,signals,events,corporateActionLedger:corporate.entries}));
     if(stopAfterDate===day&&i<data.dates.length-1)return {kind:'account-checkpoint',checkpoint:checkpoint(i+1),frame:frame(),completed:false};
@@ -170,7 +216,7 @@ export function* accountSteps({snapshot,data,config,strategy:STRATEGY,portfolio,
     orders,fills,events,signals,daily,initial,closedPositions,openPositions,corporateActionLedger:corporate.entries,corporateActions:corporate.summary(),
     finalAccount:{cash:last.cash,marketValue:last.marketValue,dividendsReceivable:last.dividendsReceivable,equity:last.equity,realizedPnl:yuan(realizedTotal+corporate.income),tradingRealizedPnl:yuan(realizedTotal),dividendIncome:yuan(corporate.income),unrealizedPnl:yuan(unrealized),closedCyclePnl:yuan(realized),openCyclePnl:yuan(openPnl)},
     dataAudit:data.audit,feeRules:typeof rules==='function'?{mode:'effective_date',versions:[...new Set(data.dates.map(d=>rules(d).id))]}:rules,engineVersion:ACCOUNT_ENGINE_VERSION,
-    checks:{cashLedger:true,portfolioValuation:true,realizedAndOpenPnl:true,corporateActionLedger:true,dailyPnlBalance:true,nonnegativeCash:true,quantitySettlement:'T+1',allSignalsBeforeFills:fills.every(f=>f.signalDate<f.date),...(config.signalPositionContext?{maxHoldings:daily.every(day=>day.holdings.length<=portfolio.maxHoldings)}:{})},
+    checks:{cashLedger:true,portfolioValuation:true,realizedAndOpenPnl:true,corporateActionLedger:true,dailyPnlBalance:true,nonnegativeCash:true,quantitySettlement:'T+1',allSignalsBeforeFills:fills.every(f=>f.signalDate<f.date),...((config.signalPositionContext||config.directOrders)?{maxHoldings:daily.every(day=>day.holdings.length<=portfolio.maxHoldings)}:{})},
     provenance:{...metrics.provenance,source:'strategy_execution',snapshotId:identity.snapshotId||null,strategyId:STRATEGY.id,engineVersion:ACCOUNT_ENGINE_VERSION,
       feeStatus:'recorded',corporateActionVersion:CORPORATE_ACTION_VERSION,corporateActionTaxNotice:corporate.summary().taxNotice,feeTreatment:'逐笔扣除交易费用；红利税按显式模拟税率处理；滑点只进入成交价；指标层不重复扣费',
       boundary:STRATEGY.boundary,executionModel:'原价、收盘信号、次交易日开盘代理撮合、T+1；主板/创业板/科创板各自交易单位和价格限制；信号日已知成交量1%日限额；期末持仓按市值保留'}};

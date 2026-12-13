@@ -1,4 +1,4 @@
-import {readCoreSnapshot,CORE_DEFAULT_CONFIG} from './core-data.mjs';
+import {readCoreSnapshot,CORE_DEFAULT_CONFIG,snapshotUniverse} from './core-data.mjs';
 import {dailyStrategySpec,FIRST_STRATEGY_SPEC} from './spec.mjs';
 import {poolStrategy} from './pool-strategies.mjs';
 import {readPoolSnapshot,poolDefaultConfig} from './pool-data.mjs';
@@ -6,8 +6,10 @@ import {assembledDefaultConfig} from './assembled-data.mjs';
 import {runCoreBacktest} from './core-engine.mjs';
 import {runPoolBacktest} from './pool-engine.mjs';
 import {runAssembledBacktest} from './assembled-engine.mjs';
-import {LONG_DEFAULT_CONFIG,openLongDataset} from './long-data.mjs';
+import {LONG_DEFAULT_CONFIG,openLongDatasetAsync} from './long-data.mjs';
 import {runLongBacktest} from './long-engine.mjs';
+import {runPythonBacktest} from './python-engine.mjs';
+import {pythonDefaultConfig,publishedPythonStrategy} from './python-contract.mjs';
 
 const fail=(message,code)=>Object.assign(Error(message),{code});
 const periodFor=(snapshot,requested)=>{
@@ -22,13 +24,23 @@ const periodFor=(snapshot,requested)=>{
 export async function executeLiveComparisonStrategy(plan,runId,onProgress=()=>{}){
   const {projectRoot,strategyId,input,definition}=plan;
   onProgress({phase:'loading_inputs',processed:0,total:0});
+  if(definition?.kind==='python_strategy'){
+    publishedPythonStrategy(definition);
+    if(!plan.pythonRuntimeFactory)throw fail('Python对比必须由主服务持有隔离运行进程','PYTHON_TASK_REQUIRED');
+    const config=pythonDefaultConfig(definition);config.period={start:input.start,end:input.end,endPolicy:'explicit'};config.account.initialCash=input.initialCash;
+    if(input.start>='2023-01-01'&&input.end<='2025-12-31')config.universe.id='all_a';
+    else{const {snapshot}=readCoreSnapshot(projectRoot),universe=snapshotUniverse(snapshot);config.universe.id=universe.id;config.universe.minListedTradingDays=universe.minListedTradingDays??60;}
+    if(input.fractionalSharePolicy)config.corporateActions.fractionalSharePolicy=input.fractionalSharePolicy;
+    return runPythonBacktest({projectRoot,definition,input:config,identity:{runId},onProgress,runtimeFactory:plan.pythonRuntimeFactory});
+  }
   let report;
-  // 复用项目已接通的年度核心量价入口；不将其他策略改用核心策略代跑。
-  if(strategyId===FIRST_STRATEGY_SPEC.id&&input.start>='2023-01-01'&&input.end<='2025-12-31'){
+  // 日线策略按请求日期选择年度执行器，保留各自规则和股票池；缺实际输入时在本次调用抛错。
+  const daily=dailyStrategySpec(strategyId);
+  if(daily&&input.start>='2023-01-01'&&input.end<='2025-12-31'){
     let dataset;
     try{
-      dataset=openLongDataset(projectRoot,{validationCache:false});
-      const config=structuredClone(LONG_DEFAULT_CONFIG);config.period={start:input.start,end:input.end,endPolicy:'explicit'};config.account.initialCash=input.initialCash;
+      dataset=await openLongDatasetAsync(projectRoot,{includeFactors:strategyId===FIRST_STRATEGY_SPEC.id,validationCoordinator:plan.validationCoordinator,onProgress});
+      const config=structuredClone(strategyId===FIRST_STRATEGY_SPEC.id?LONG_DEFAULT_CONFIG:CORE_DEFAULT_CONFIG);config.strategy={id:daily.id,version:'v1',variant:daily.variant};config.period={start:input.start,end:input.end,endPolicy:'explicit'};config.account.initialCash=input.initialCash;
       if(input.fractionalSharePolicy)config.corporateActions.fractionalSharePolicy=input.fractionalSharePolicy;
       report=await runLongBacktest(dataset.store,config,{runId,snapshotId:dataset.manifest.snapshotId},onProgress);
     }finally{dataset?.close();}
@@ -43,7 +55,7 @@ export async function executeLiveComparisonStrategy(plan,runId,onProgress=()=>{}
     }else if(daily){
       ({snapshot,manifest}=readCoreSnapshot(projectRoot));config=structuredClone(CORE_DEFAULT_CONFIG);config.strategy={id:daily.id,version:'v1',variant:daily.variant};config.universe.id=snapshot.universe?.id||'csi300';kind='core';
     }else{
-      throw fail('未实现策略执行协议：'+strategyId,'STRATEGY_ADAPTER_REQUIRED');
+      throw fail(`策略 ${strategyId} 尚未提供当前引擎支持的可执行规则`,'STRATEGY_ADAPTER_REQUIRED');
     }
     config.period=periodFor(snapshot,input);config.account.initialCash=input.initialCash;
     if(input.fractionalSharePolicy)config.corporateActions.fractionalSharePolicy=input.fractionalSharePolicy;

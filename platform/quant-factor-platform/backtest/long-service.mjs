@@ -58,7 +58,7 @@ export function createLongBacktestService({projectRoot,python=process.env.PYTHON
     if(active||preparing)throw blocked('已有年度任务运行中');const prepared=prepareLongConfig(input),availability=inspectLongSnapshot(projectRoot);
     if(!availability.available)throw blocked('全A年度数据未就绪：'+availability.message,availability.code);
     const manifest=availability.manifest;
-    const files=['run-preview.mjs','long-data.mjs','long-validation-cache.mjs','long-engine.mjs','long-worker.mjs','account-engine.mjs','corporate-actions.mjs','market-rules.mjs','metrics.mjs','contracts.mjs','spec.mjs','adapters/core-volume-price.mjs','adapters/kline-confirmation.mjs','kline-factors.mjs','factor-availability.mjs'];
+    const files=['run-preview.mjs','long-data.mjs','long-data-validation.mjs','long-validation-cache.mjs','long-engine.mjs','long-worker.mjs','account-engine.mjs','corporate-actions.mjs','market-rules.mjs','metrics.mjs','contracts.mjs','spec.mjs','adapters/core-volume-price.mjs','adapters/kline-confirmation.mjs','kline-factors.mjs','factor-availability.mjs'];
     const codeHashes=Object.fromEntries(files.map(name=>[name,createHash('sha256').update(readFileSync(fileURLToPath(new URL(name,import.meta.url)))).digest('hex')]));
     const id=randomUUID(),directory=join(runs,id),jobPath=join(directory,'job.json'),job={runId:id,status:'running',createdAt:new Date().toISOString(),config:prepared.config,configHash:prepared.configHash,snapshotId:manifest.snapshotId,codeHashes,progress:{phase:'auditing',processed:0,total:0}};
     atomic(jobPath,job);let worker;

@@ -4,16 +4,16 @@
 
 协议标识：`mquant.python-strategy.v1`
 
-状态：**内部接口设计，Python 通用执行层尚未实现，不对平台页面或现有运行入口自动生效。**
+状态：**后端日线源码执行层已实现并接入项目任务与实时对比接口；生产运行需要 Docker 隔离环境。本轮不改平台页面和生成提示词，未部署服务器。**
 
 本文的“协议”是策略代码与平台之间的调用约定，不是因子、权重、选股公式或买卖规则的白名单。策略逻辑保留在 Python 源码中。附属 JSON 只描述策略身份、源码和依赖，不重复编写交易逻辑。
 
 ## 1. 范围与现有实现
 
 - 目标：不同策略使用同一个 Python 运行层和数据、委托、账户接口；新增策略 ID 不要求修改引擎或注册专用适配器。
-- 本次交付：本协议和 `platform/quant-factor-platform/backtest/python-strategy-bundle.schema.json` 策略包格式。两者均未接入页面、生成提示词、策略发布或任务执行路由。
+- 本次实现：Python 策略包保存、确认发布、冻结身份、SDK、JSONL IPC、共用账户委托、项目任务路由及不落盘实时对比。实现与验收说明见 [Python 执行层说明](python-execution-layer-20261212.md)。页面与生产生成提示词保持原样。
 - 现有 `assembled-daily-rank.v1` 及其结构化组合执行器继续保留；本协议不表示已经移除其骨架和登记因子限制。
-- 新包使用 `kind: python_strategy`，不能伪装成现有 `assembled_strategy` 绕过检查。当前发布存储和执行路由尚不接收这种新类型。
+- 新包使用 `kind: python_strategy`，不能伪装成现有 `assembled_strategy` 绕过检查。后端发布存储和任务路由已接收该新类型，不要求组合骨架或固定因子绑定。
 - 不宣称聚宽 API 兼容。只有经过实现和验收的接口才可以登记为可用；`jqdata`、财务查询、分钟行情等不能靠名称相同视为已支持。
 
 ## 2. 策略包与不可变身份
@@ -61,7 +61,7 @@
 
 ## 4. 数据接口
 
-Python SDK 的导入名约定为 `mquant_api`。这是待实现的 SDK 名称，当前仓库尚未提供可运行的同名包。
+Python SDK 的导入名约定为 `mquant_api`。SDK 位于 `backtest/python-runtime/mquant_api.py`，由隔离运行层加载，不需要策略自行复制 SDK。
 
 | 接口 | 约定 |
 | --- | --- |
@@ -161,7 +161,7 @@ Python SDK 的导入名约定为 `mquant_api`。这是待实现的 SDK 名称，
 
 ## 9. 最小连通性示例与验收
 
-以下仅示意 SDK 和生命周期的关系，不产生委托，不代表完整交易策略或投资业绩；`mquant_api` 仍待实现：
+以下仅示意 SDK 和生命周期的关系，不产生委托，不代表完整交易策略或投资业绩；`mquant_api` 已实现以下日线入口：
 
 ```python
 from mquant_api import log

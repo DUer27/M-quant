@@ -6,8 +6,8 @@ import {poolDefaultConfig,preparePoolConfig,validatePoolData} from '../backtest/
 import {runPoolBacktest} from '../backtest/pool-engine.mjs';
 
 // 仅合成单元测试；不写入平台数据库，不作为实际行情或策略业绩。
-function fixture(spec){
-  const calendar=['2026-10-30','2026-11-02','2026-11-03','2026-11-04'],codes=Array.from({length:300},(_,i)=>String(600000+i));
+function fixture(spec,calendar=['2026-10-30','2026-11-02','2026-11-03','2026-11-04']){
+  const codes=Array.from({length:300},(_,i)=>String(600000+i));
   const stocks=Object.fromEntries(codes.map(code=>[code,{name:'合成单测',security:'sh.'+code,ipoDate:'2000-01-01',adjustments:[],dividends:[],bars:calendar.map(date=>({date,code,open:10,high:10.1,low:9.9,close:10,preclose:10,volume:1000000,amount:10000000,adjustflag:'3',tradestatus:'1',isST:'0'}))}]));
   const snapshot={schema:'pool-backtest-snapshot.v1',strategyId:spec.id,variant:spec.variant,universe:{id:'csi300',membership:'point_in_time'},period:{start:calendar[1],end:calendar.at(-1)},calendar,stocks,
     sourceFiles:[{file:'synthetic-unit-input',sha256:'a'.repeat(64)}],sourceScriptSha256:'b'.repeat(64),sourcePolicy:'仅合成测试',benchmark:{id:'000300.XSHG',rows:calendar.map(date=>({date,close:4000}))},
@@ -74,4 +74,17 @@ test('修改资金和费用会重新影响执行；未来截面不影响先前�
   const higherFees=await runPoolBacktest(snapshot,{...config,costs:{...config.costs,commissionRate:.001}},identity);assert.ok(higherFees.fees.accountingFees>a.fees.accountingFees);
   const changed=structuredClone(snapshot);changed.factorSnapshots['2026-11-03'].rows.forEach(row=>{for(const key of Object.keys(spec.factors))row.values[key]=1-row.values[key];});
   const c=await runPoolBacktest(changed,config,identity);assert.deepEqual(a.fills,c.fills);
+});
+
+test('组合已有年度输入时按真实日期费用执行，不因原先短期登记被拒绝；缺当日限价仍报错',async()=>{
+  for(const calendar of [['2023-08-24','2023-08-25','2023-08-28','2023-08-29'],['2022-12-30','2023-01-03','2023-01-04','2023-01-05']]){
+    const spec=OHLCV_STRATEGIES[0],{snapshot,config}=fixture(spec,calendar);
+    for(const stock of Object.values(snapshot.stocks))for(const bar of stock.bars)Object.assign(bar,{limitUp:11,limitDown:9,ruleEvidence:'synthetic-test-only',ruleAvailableAt:bar.date+'T09:00:00+08:00'});
+    assert.equal(preparePoolConfig(config,snapshot).config.strategy.id,spec.id);
+    const report=await runPoolBacktest(snapshot,config,{runId:'synthetic-historical-ohlcv',snapshotId:'synthetic-only'});
+    assert.ok(report.fills.length>0);assert.deepEqual(report.feeRules,{mode:'effective_date',versions:['cn-a-2023-2025.v1']});
+    assert.equal(report.checks.cashLedger,true);assert.equal(report.config.universe.id,'csi300');
+    delete snapshot.stocks['600000'].bars[1].limitUp;
+    assert.throws(()=>validatePoolData(snapshot,config),/当日涨跌停/);
+  }
 });

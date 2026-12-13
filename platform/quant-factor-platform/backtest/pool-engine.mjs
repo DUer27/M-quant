@@ -2,7 +2,7 @@ import {accountSteps} from './account-engine.mjs';
 import {feesOnDate,historicalExecutionRule} from './market-rules.mjs';
 import {poolStrategy} from './pool-strategies.mjs';
 import {createPoolStrategyAdapter} from './pool-adapter.mjs';
-import {preparePoolConfig,validatePoolData} from './pool-data.mjs';
+import {preparePoolConfig,validatePoolData,usesShortPoolRules} from './pool-data.mjs';
 import {coreFeeRules} from './core-data.mjs';
 
 export async function runPoolBacktest(snapshot,input,identity,onProgress=()=>{}){
@@ -10,7 +10,7 @@ export async function runPoolBacktest(snapshot,input,identity,onProgress=()=>{})
   const dataAccess={async getFactorsAsOf(context){return snapshot.factorSnapshots[context.sessionDate];}};
   const adapter=createPoolStrategyAdapter({strategyId:spec.id,config,dataAccess});adapter.initialize({dataSnapshotId:identity.snapshotId});
   const strategy={id:spec.id,name:spec.name,version:'v1',variant:config.strategy.variant,symbols:Object.keys(snapshot.stocks).sort(),boundary:spec.boundary+'；'+snapshot.sourcePolicy};
-  const shortRules=spec.feeModel==='short_202611';
+  const shortRules=usesShortPoolRules(config,spec);
   const runner=accountSteps({snapshot,data,strategy,portfolio:config.portfolio,rules:shortRules?coreFeeRules(config):day=>feesOnDate(day,{commissionRate:config.costs.commissionRate,minimumCommission:config.costs.minimumCommission,slippageBps:config.costs.slippageBps}),executionRule:shortRules?undefined:historicalExecutionRule,
     config:{start:config.period.start,end:config.period.end,initialCash:config.account.initialCash,statistics:config.statistics,corporateActions:config.corporateActions,signalPositionContext:spec.mode.includes('dynamic')||spec.mode==='ohlcv_rank'},identity,onProgress,signalMode:'first_close'});
   let step=runner.next();const decisionAudit=[];

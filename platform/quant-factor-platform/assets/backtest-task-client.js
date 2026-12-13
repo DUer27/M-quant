@@ -28,6 +28,9 @@ export function backtestProgressText(job){
   const phase=job.progress?.phase;
   if(phase==='verifying_snapshot')return '正在校验数据库完整性，完成后自动缓存…';
   if(phase==='loading_verified_data')return '正在复用已核验数据，跳过重复全量扫描…';
+  if(phase==='waiting_for_validation')return '正在等待共用数据核验完成，随后复用检查结果…';
+  if(phase==='auditing'&&job.progress.stage==='market')return `共用行情核验 · ${job.progress.processed||0}/${job.progress.total||0}个交易日`;
+  if(phase==='auditing'&&job.progress.stage==='factors')return `策略因子核验 · ${job.progress.processed||0}/${job.progress.total||0}个交易日`;
   const title=phase==='auditing'?'数据核验':phase==='saving'?'正在保存报告':phase==='reporting'?'正在汇总统计':'正在计算';
   return `${title} · ${job.progress?.processed||0}/${job.progress?.total||0}个交易日${job.progress?.date?' · '+job.progress.date:''}${job.error?' · '+job.error:''}`;
 }
