@@ -51,7 +51,7 @@
     "300015",
     "300033"
   ],
-  "automatic_enabled": false,
+  "automatic_enabled": true,
   "split_collection": {
     "enabled": true,
     "quote_interval_seconds": 15,
@@ -66,7 +66,7 @@
     "000002",
     "000063"
   ],
-  "label": "日更模式 · 分钟采集仅手动",
+  "label": "分钟自动采集 · 既有股票池",
   "targeted_recovery": {
     "enabled": false,
     "max_symbols": 3,
@@ -79,6 +79,6 @@
     "enabled": false,
     "max_requests_per_day": 20
   },
-  "automation_sealed": true,
-  "sealed_reason": "当前优先发展日K；分时自动采集暂时封存，历史缓存和手动读取保留。"
+  "automation_sealed": false,
+  "sealed_reason": ""
 }

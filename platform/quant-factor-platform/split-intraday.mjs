@@ -3,6 +3,7 @@ import {join} from 'node:path';
 import {spawn} from 'node:child_process';
 import {randomUUID} from 'node:crypto';
 import {readLibrary,effectiveConfig,snapshotConfig} from './stock-library.mjs';
+import {applyStrategyCollectionPool} from './strategy-collection.mjs';
 
 const read=(path,fallback={})=>{try{return JSON.parse(readFileSync(path,'utf8').replace(/^\uFEFF/,''));}catch{return fallback;}};
 const alive=pid=>{if(!pid)return false;try{process.kill(pid,0);return true;}catch{return false;}};
@@ -22,14 +23,14 @@ export function laneQuality(report,kind,codes,now){
   return {eligible:true,times};
 }
 
-export function createSplitIntraday({projectRoot,platformRoot,python,legacy,currentContext,nextTradingStart,spawnProcess=spawn,now=()=>new Date()}){
+export function createSplitIntraday({projectRoot,platformRoot,python,legacy,currentContext,nextTradingStart,spawnProcess=spawn,now=()=>new Date(),strategyDemand=()=>null}){
   const runtime=join(projectRoot,'outputs/live-market-data/intraday-trial'),configPath=join(platformRoot,'config/intraday-trial.json');
   const statePath=join(runtime,'split-schedule.json'),saved=read(statePath);
   const definitions={quote:{runtime:join(runtime,'quote-lane'),hard:45,max:120},minute:{runtime,hard:180,max:300}};
   const lanes=Object.fromEntries(Object.entries(definitions).map(([kind,def])=>[kind,{...def,...saved[kind],child:null,pending:saved[kind]?.pending||null}]));
   for(const lane of Object.values(lanes))mkdirSync(lane.runtime,{recursive:true});
   let timer=null,lastTickAt=null;
-  const config=()=>effectiveConfig(read(configPath),readLibrary(projectRoot),'intraday');
+  const config=()=>applyStrategyCollectionPool(effectiveConfig(read(configPath),readLibrary(projectRoot),'intraday'),strategyDemand());
   const dates=()=>read(join(projectRoot,'outputs/live-market-data/calendar.json')).dates||[];
   const context=()=>currentContext(now(),dates());
   const day=()=>now().toLocaleDateString('en-CA',{timeZone:'Asia/Shanghai'});
@@ -152,7 +153,7 @@ export function createSplitIntraday({projectRoot,platformRoot,python,legacy,curr
     const running=Object.values(lanes).some(owned),allFresh=laneStatus.quote.fresh===codes.length&&laneStatus.minute.fresh===minuteCodes.length;
     const next=Object.values(laneStatus).map(l=>l.next_start_at).filter(Boolean).sort()[0]||null;
     const diagnosticReports=[quoteReport.symbol_diagnostics,minuteReport.symbol_diagnostics].filter(Boolean);
-    return {...original,split_collection:true,collection_profile:'split-collection.v1',codes,minute_codes:minuteCodes,quotes,minutes,lanes:laneStatus,
+    return {...original,split_collection:true,collection_profile:'split-collection.v1',strategy_collection:cfg.strategy_collection||null,codes,minute_codes:minuteCodes,quotes,minutes,lanes:laneStatus,
       state:running?'running':Object.values(laneStatus).some(l=>l.error)?'failed':quoteReport.lane==='quote'||minuteReport.lane==='minute'?'sample_available':'not_started',
       fresh:allFresh&&market==='trading',fresh_stocks:laneStatus.quote.fresh,current_quote_stocks:laneStatus.quote.coverage,
       error:Object.values(laneStatus).map(l=>l.error).filter(Boolean).join('；'),elapsed_seconds:Math.max(0,...Object.values(laneStatus).map(l=>l.elapsed_seconds||0)),

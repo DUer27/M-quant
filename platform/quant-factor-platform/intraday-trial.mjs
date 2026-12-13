@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { newPolicy, notify, beginCycle, watchCycle, finishCycle } from './intraday-policy.mjs';
 import { beijingDay, validationRecord, summarizeValidation } from './intraday-validation.mjs';
 import { readLibrary, effectiveConfig, snapshotConfig } from './stock-library.mjs';
+import {applyStrategyCollectionPool} from './strategy-collection.mjs';
 import { createSplitIntraday } from './split-intraday.mjs';
 
 export function currentContext(now, dates) {
@@ -63,7 +64,7 @@ export function createIntradayTrial(options) {
   const cfg=read(join(options.platformRoot,'config/intraday-trial.json'),{});
   return cfg.split_collection?.enabled?createSplitIntraday({...options,legacy,currentContext,nextTradingStart}):legacy;
 }
-function createLegacyIntradayTrial({ projectRoot, platformRoot, python, spawnProcess = spawn, now = () => new Date() }) {
+function createLegacyIntradayTrial({ projectRoot, platformRoot, python, spawnProcess = spawn, now = () => new Date(),strategyDemand=()=>null }) {
   const runtime = join(projectRoot, 'outputs', 'live-market-data', 'intraday-trial');
   const configPath = join(platformRoot, 'config', 'intraday-trial.json');
   const policyPath = join(runtime, 'schedule-state.json');
@@ -78,7 +79,7 @@ function createLegacyIntradayTrial({ projectRoot, platformRoot, python, spawnPro
   const backfillSaved = read(backfillProcessPath, {});
   let backfillChild = null, backfillProcess = backfillSaved.active || null;
   let lastBackfillAt = backfillSaved.last_started_at || 0, backfillError = '', pendingLatest = null;
-  function config() { return effectiveConfig(read(configPath, { automatic_enabled: false }), readLibrary(projectRoot), 'intraday'); }
+  function config() { return applyStrategyCollectionPool(effectiveConfig(read(configPath, { automatic_enabled: false }), readLibrary(projectRoot), 'intraday'),strategyDemand()); }
   function context() { return currentContext(now(), read(join(projectRoot, 'outputs', 'live-market-data', 'calendar.json'), {}).dates || []); }
   function persist() { write(policyPath, { ...policy, active: policy.active || external || null }); }
   function persistBackfill() { write(backfillProcessPath, { active: backfillProcess, last_started_at: lastBackfillAt }); }
@@ -222,7 +223,7 @@ function createLegacyIntradayTrial({ projectRoot, platformRoot, python, spawnPro
       return { ...audit, current_run: !awaitingNewReport && saved.run_id === report.run_id && saved.day === beijingDay(now()),
         matches_displayed_series: !!displayed?.data?.version && saved.version === displayed.data.version && saved.source === displayed.data.source };
     }) };
-    return { ...report, codes, minute_codes:minuteCodes, configured_pool_version:cfg.pool_version, running_pool_version:activePool?.pool_version || report.pool_version,
+    return { ...report, codes, minute_codes:minuteCodes,strategy_collection:cfg.strategy_collection||null, configured_pool_version:cfg.pool_version, running_pool_version:activePool?.pool_version || report.pool_version,
       pool_pending:!!cfg.pool_version && (activePool?.pool_version || report.pool_version)!==cfg.pool_version,
       state: running ? 'running' : error ? 'failed' : report.state === 'running' ? 'interrupted' : report.state,
       error, current_context: market, fresh: !!codes.length && readyCodes.size === codes.length, fresh_stocks: readyCodes.size,

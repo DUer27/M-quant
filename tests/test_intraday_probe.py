@@ -192,6 +192,8 @@ class ParserTests(unittest.TestCase):
             self.assertEqual(report['coverage'], {'quotes': 50, 'minutes': 50, 'total': 50})
             self.assertEqual(report['metrics']['request_count'], 52)
             self.assertEqual(report['metrics']['quote_batch_seconds'], 0)
+            self.assertLessEqual(report['metrics']['status_writes'], 30)
+            self.assertGreater(report['metrics']['status_coalesced'], 20)
             self.assertTrue(all(b-a >= .6 - 1e-8 for a,b in zip(Session.minute_times, Session.minute_times[1:])))
             self.assertAlmostEqual(clock.tick, 29.4)
 

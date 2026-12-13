@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {mountStockLibrary} from '../assets/stock-library.js';
 
-async function fixture(run,{dailyFocus=false}={}){
+async function fixture(run,{dailyFocus=false,intradaySealed}={}){
   const fields=new Map(),calls=[],old={document:globalThis.document,fetch:globalThis.fetch,setInterval:globalThis.setInterval};
   const element=()=>({textContent:'',value:'',children:[],attrs:{},handlers:{},append(...nodes){this.children.push(...nodes);},replaceChildren(){this.children=[];},setAttribute(k,v){this.attrs[k]=v;},addEventListener(k,f){this.handlers[k]=f;}});
   const panel={classList:{contains:()=>dailyFocus},querySelector(selector){const name=selector.match(/"([^"]+)"/)[1];if(!fields.has(name))fields.set(name,element());return fields.get(name);}};
@@ -16,6 +16,7 @@ async function fixture(run,{dailyFocus=false}={}){
   globalThis.fetch=async(url,options)=>{
     const body=options?JSON.parse(options.body):null;calls.push({url,body});
     let result={version,stocks,versions:[version],note:'fixture',history_preparation:preparation};
+    if(typeof intradaySealed==='boolean')result.focus={intraday_sealed:intradaySealed};
     if(body?.action==='prepare-history')result={accepted:true};
     if(body?.action==='review-daily-gaps')result={accepted:true};
     if(body?.action==='history-automatic'){preparation={...preparation,enabled:body.enabled};result=preparation;}
@@ -37,6 +38,17 @@ test('daily focus edits priority only and leaves sealed quote/minute/audit and l
   fields.get('rows').children[1].children[8].children[1].handlers.click();
   assert.equal(fields.get('rows').children[1].children[2].children[0].checked,false);
 },{dailyFocus:true}));
+
+test('reopened minute controls preserve the independent daily priority and legacy history flags',async()=>fixture(async({fields,calls})=>{
+  let row=fields.get('rows').children[1];
+  for(const i of [3,4,5])assert.equal(row.children[i].children[0].disabled,false);
+  const minute=row.children[4].children[0];minute.checked=true;minute.handlers.change();
+  row=fields.get('rows').children[1];assert.equal(row.children[3].children[0].checked,true);
+  const priority=row.children[2].children[0];priority.checked=true;priority.handlers.change();
+  fields.get('preview').handlers.click();await new Promise(resolve=>setImmediate(resolve));
+  const stock=calls.filter(call=>call.body?.action==='preview').at(-1).body.stocks[1];
+  assert.equal(stock.priority,0);assert.equal(stock.daily,false);assert.equal(stock.quote,true);assert.equal(stock.minute,true);assert.equal(stock.audit,false);
+},{dailyFocus:true,intradaySealed:false}));
 
 for(const force of [false,true])test(`edits made during an in-flight ${force?'explicit':'background'} reload are retained`,async()=>fixture(async({fields,controller,pauseNextResponse})=>{
   const release=pauseNextResponse(),refresh=controller.refresh(force);

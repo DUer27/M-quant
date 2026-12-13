@@ -1,4 +1,5 @@
 import {collectionCount as count,collectionDailyView,collectionIssueKind} from './collection-model.js';
+import {renderCollectionIntraday} from './collection-intraday.js';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function mountCollectionWorkspace({root,isVisible=()=>true,readDaily=()=>true,readOverview=()=>false,fetcher=fetch,setPoll=setInterval}={}){
   if(!root?.querySelector('[data-workspace="connection"]'))return;
@@ -13,7 +14,7 @@ export function mountCollectionWorkspace({root,isVisible=()=>true,readDaily=()=>
     const backup=status.daily_bundle;
     set('daily-backup',backup?.state==='saved'?`自动数据包：${backup.target} · ${count(backup.stocks)}只 · ${(backup.bytes/1048576).toFixed(2)} MiB；随仓库推送分发。`:backup?.state==='building'?'自动数据包：正在归档已完成核验的数据。':backup?.state==='failed'?'自动数据包：'+backup.message:'自动数据包：等待首次归档，已有行情文件保留。');
     set('publication-state',count(v.published)+' 只已发布');set('publication-summary',`发布数据日 ${publishedDate} · 首屏最多100只，其余可搜索载入`);
-    set('stock-scope',`全市场日K范围：${count(v.pool)}只；已发布 ${count(v.published)}只（${publishedDate}）。日K自选影响下轮核验顺序；分时配置暂存。`);
+    set('stock-scope',`全市场日K范围：${count(v.pool)}只；已发布 ${count(v.published)}只（${publishedDate}）。日K自选影响下轮核验顺序；分钟池独立配置。`);
     set('focus-pool',count(v.pool)+' 只');
     const policy=status.fetch_policy,next=status.next_fetch_policy;
     set('focus-policy',policy?.applied?`${policy.effective_workers} 并发${policy.state==='canary'?' · 小批验证':policy.state==='fallback'?' · 已回退':''}`:next?'下轮 2 → '+next.requested_workers+' 并发':'当前任务保持原设置');
@@ -39,7 +40,7 @@ export function mountCollectionWorkspace({root,isVisible=()=>true,readDaily=()=>
       results.forEach((result,index)=>{
         const name=jobs[index][0];if(result.status!=='fulfilled'){if(name==='health')set('connection',result.reason.message);if(name==='intraday')set('intraday-state','分路状态暂不可读');if(name==='center')set('center-state','共享报价状态暂不可读');if(name==='daily')set('quality-note',result.reason.message+'；保留此前显示，请核对最近读取时间。');return;}
         const data=result.value;if(name==='daily')acceptDaily(data);if(name==='health')set('connection',data.ok?'后台连接正常':'后台状态需检查');
-        if(name==='intraday'){const context=({non_trading_day:'休市日',after_hours:'收盘后',pre_market:'盘前',trading:'交易时段',morning:'上午交易时段',afternoon:'下午交易时段',lunch_break:'午间休市'})[data.current_context]||'以后台时段判定为准';set('intraday-state',data.automatic_enabled?'分路自动采集已开启':'分路自动采集已暂停');set('intraday-summary',`当前时段：${context}；报价与分钟的覆盖和源时刻请在对应任务中分别查看。`);}
+        if(name==='intraday')renderCollectionIntraday(root,data);
         if(name==='center'){set('center-state',data.collection?.running?'共享自动采集中':data.collection?.active?'共享单轮执行中':'共享自动任务未运行');set('center-summary',`共享目标 ${count(data.collection?.targetCount)}只；接收方 ${Array.isArray(data.consumers)?count(data.consumers.length):'—'}个。缓存覆盖不等于当前新鲜报价。`);}
       });
       set('read-time','状态读取 '+new Date().toLocaleTimeString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false}));

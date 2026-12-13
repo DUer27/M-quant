@@ -33,6 +33,16 @@ test('status carries lane run identity and does not promise completed requests a
   const {api}=fixture();assert.equal(api.status('network').run,'q|m');assert.match(api.status('network').note,/不等于源时间推进/);assert.equal(api.status('tdx').run,'tdx');assert.throws(()=>api.status('other'));
 });
 
+test('strategy source reads remain passive and refresh validates the saved account binding before collecting',()=>{
+  const binding={ready:true,enabled:true,accountId:'one',targetCount:2,poolRevision:'pool-v1',note:'linked'};
+  const strategyCollection={status:()=>binding,check:body=>{if(body.expected_account_id!==binding.accountId||body.expected_strategy_pool!==binding.poolRevision)throw Error('账户已变化');return binding;}};
+  const {api,calls}=fixture({strategyCollection:()=>strategyCollection});
+  assert.equal(api.options().sources[0].id,'strategy-collection');assert.equal(api.status('strategy-collection').strategy_collection.targetCount,2);assert.equal(calls.length,0);
+  assert.throws(()=>api.start({source:'strategy-collection',expected_pool_version:3}),/已变化/);assert.equal(calls.length,0);
+  binding.enabled=false;assert.throws(()=>api.start({source:'strategy-collection',expected_pool_version:3,expected_account_id:'one',expected_strategy_pool:'pool-v1'}),/先开启/);
+  binding.enabled=true;api.start({source:'strategy-collection',expected_pool_version:3,expected_account_id:'one',expected_strategy_pool:'pool-v1'});assert.deepEqual(calls,[['network','manual','both']]);
+});
+
 
 test('Sina combined action dispatches both existing jobs and exposes their separate states',()=>{
   const {api,calls}=fixture();const result=api.start({source:'sina',expected_pool_version:3,expected_source_revision:2});

@@ -14,7 +14,8 @@ export function renderIntradayLanes(panel,status,now=new Date(),connected=true){
     line(`来源时间：${chinaTime(lane.oldest_source_time)}—${chinaTime(lane.latest_source_time)}`);
     const age=lane.oldest_source_time?Math.max(0,(now-Date.parse(lane.oldest_source_time))/1000):null;
     line(`最旧来源时间距今${duration(age)} · 最近接收${chinaTime(lane.last_received_at)} · 页面同步${chinaTime(status.displayed_at)}`);
-    line(`本池本日自动完成${lane.automatic_runs||0}轮 · 管理库配置v${lane.configured_pool_version||'—'} / 采集v${lane.running_pool_version||'—'}${lane.pool_pending?'，等待新名单采集':''}`);
+    const pool=status.strategy_collection?.enabled?`策略股票池${lane.pool_pending?'已更新，等待新名单采集':'已生效'}`:`管理库配置v${lane.configured_pool_version||'—'} / 采集v${lane.running_pool_version||'—'}${lane.pool_pending?'，等待新名单采集':''}`;
+    line(`本池本日自动完成${lane.automatic_runs||0}轮 · ${pool}`);
     if(!connected)line('连接恢复后确认后台状态。');
     else if(!status.automatic_enabled)line('自动更新已暂停，当前任务可完成。');
     else if(status.current_context!=='trading')line('当前为休市样本，等待交易时段；不将盘后响应速度作为实时达标证据。');

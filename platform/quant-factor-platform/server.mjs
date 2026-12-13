@@ -49,6 +49,8 @@ import {initializeUnifiedHistoryBundle} from './paper-unified-bootstrap.mjs';
 import {createPaperIntraday} from './paper-intraday.mjs';
 import {createPaperIntradayTrader} from './paper-intraday-trader.mjs';
 import {createPaperCollectionLink} from './paper-collection-link.mjs';
+import {createStrategyCollection} from './strategy-collection.mjs';
+import {createPaperStrategyMarket} from './paper-strategy-market.mjs';
 import {createPaperAccountSetup} from './paper-account-setup.mjs';
 import {createPaperMarketScreen} from './paper-market-screen.mjs';
 import { createPaperDesk } from './paper-desk.mjs';
@@ -120,7 +122,8 @@ const tdxCollection = createTdxCollection({projectRoot,platformRoot:root,python:
 const tdxHistory = createTdxHistory({projectRoot,python:pythonExecutable,busy:()=>tdxCollection.status().active});
 const marketData = createMarketDataController({ projectRoot, platformRoot: root, python: pythonExecutable });
 const allMarketData = createAllMarketData({ projectRoot, platformRoot: root, python: pythonExecutable,onCompleted:()=>dailyBundleManager.sync() });
-const intradayTrial = createIntradayTrial({ projectRoot, platformRoot: root, python: pythonExecutable });
+let strategyCollection;
+const intradayTrial = createIntradayTrial({ projectRoot, platformRoot: root, python: pythonExecutable,strategyDemand:()=>strategyCollection?.status() });
 const minuteReadiness = createMinuteReadiness({projectRoot});
 const minuteSourceVerification=createMinuteSourceVerification({projectRoot});
 const serviceHealth=createServiceHealth({projectRoot,collector:()=>intradayTrial.health()});
@@ -129,11 +132,13 @@ const paperMarket = createPaperMarket({projectRoot, parseCsv:parseDelimitedCsv})
 const independentDaily=createIndependentDaily({projectRoot,python:pythonExecutable});
 const paperIntraday=createPaperIntraday({projectRoot,python:pythonExecutable});
 const sourceRefresh = createSourceRefresh({library:()=>JSON.parse(readFileSync(join(root,'config/stock-library.json'),'utf8').replace(/^\uFEFF/,'')),
-  sourceCatalog,tdx:tdxCollection,tdxHistory,intraday:intradayTrial,daily:marketData,independentDaily,market:paperMarket,allMarketData,bundledHistory,bundledAshare2026});
+  sourceCatalog,tdx:tdxCollection,tdxHistory,intraday:intradayTrial,daily:marketData,independentDaily,market:{get:(source,options)=>source==='strategy-collection'?paperStrategyMarket.get():paperMarket.get(source,options)},allMarketData,bundledHistory,bundledAshare2026,strategyCollection:()=>strategyCollection});
 const paperReplay = createPaperReplay({projectRoot,market:paperMarket});
 const paperBacktest = createPaperBacktest({projectRoot});
 const paperStep = createPaperStep({projectRoot,referenceCatalog:()=>paperBacktest.readiness()});
 const paperDesk = createPaperDesk({projectRoot});
+strategyCollection=createStrategyCollection({projectRoot,desk:paperDesk});
+const paperStrategyMarket=createPaperStrategyMarket({projectRoot,market:paperMarket,demand:strategyCollection});
 const marketCenter = (()=>{try{return createMarketCenter({projectRoot,library:()=>JSON.parse(readFileSync(join(root,'config/stock-library.json'),'utf8').replace(/^\uFEFF/,'')),fetchQuotes:codes=>quoteWorker({projectRoot,python:pythonExecutable,codes})});}catch(error){console.error('Market center unavailable:',error.message);const fail=()=>{throw Error('统一行情中心不可用，原账户与文件保留：'+error.message);};return Object.fromEntries(['status','master','security','upsertMaster','syncLibrary','latest','history','ingest','cachedBatch','start','pause','once','cycle','subscribe'].map(k=>[k,fail]));}})();
 const marketRegistry = createMarketRegistry({projectRoot,python:pythonExecutable,marketCenter});
 const paperMarketScreen=createPaperMarketScreen({projectRoot,admissionProvider:()=>buildPaperSignal('kline_assisted_confirmation')?.action==='TARGET_PORTFOLIO'});
@@ -10101,6 +10106,7 @@ function handlePaperRequest(req, res, pathname) {
     '/paper/api/desk/live-report':()=>paperLiveFeed.report(),
     '/paper/api/desk/intraday-state':()=>paperIntradayTrader.status(),
     '/paper/api/desk/collection-state':()=>paperCollectionLink.status(),
+    '/paper/api/strategy-collection/status':()=>{const value=intradayTrial.status({light:true});return {...strategyCollection.status(),collector:{automaticEnabled:value.automatic_enabled,currentContext:value.current_context,nextSessionAt:value.scheduler?.next_session_at||null}};},
     '/paper/api/desk/collection-minute':()=>paperCollectionLink.minute(new URL(req.url,'http://localhost').searchParams.get('code')),
     '/paper/api/desk/setup-catalog':()=>buildExecutionCatalog(),
     '/paper/api/desk/screen-state':()=>paperMarketScreen.status(),
@@ -10158,6 +10164,7 @@ function handlePaperRequest(req, res, pathname) {
     '/paper/api/desk/intraday-start':body=>paperIntradayTrader.startWithFeed({...body,paper_collection:false},paperLiveFeed),
     '/paper/api/desk/intraday-pause':()=>{if(paperCollectionLink.status().enabled)paperCollectionLink.pause();return paperIntradayTrader.pause();},
     '/paper/api/desk/collection-start':body=>paperCollectionLink.start(body),
+    '/paper/api/strategy-collection/settings':body=>strategyCollection.settings(body),
     '/paper/api/desk/collection-pause':()=>paperCollectionLink.pause(),
     '/paper/api/replay/begin':body=>paperReplay.begin(body),
     '/paper/api/replay/action':body=>paperReplay.action(body),
@@ -10184,7 +10191,7 @@ function handlePaperRequest(req, res, pathname) {
   if (pathname === '/paper/api/market') {
     if (req.method !== 'GET') { sendError(res, '行情接口只支持读取', 405); return true; }
     const params=new URL(req.url, 'http://localhost').searchParams,mode = params.get('source') || 'tdx';
-    try { sendJson(res, paperMarket.get(mode,{code:params.get('code')})); }
+    try { sendJson(res, mode==='strategy-collection'?paperStrategyMarket.get():paperMarket.get(mode,{code:params.get('code')})); }
     catch (e) { sendJson(res,{error:e.message,code:e.code==='SOURCE_NOT_READY'?e.code:undefined,source:e.source},e.status||(['tdx','network','history','tdx-history','sina','sina-daily','a-share-daily','a-share-2026','a-share-unified'].includes(mode)?503:400)); }
     return true;
   }

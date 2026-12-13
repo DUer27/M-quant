@@ -343,7 +343,7 @@ export function createPaperMarket({ projectRoot, parseCsv, now = () => new Date(
       warnings:['独立通达信日线：目标最近250根，每次同步实际条数及日期以报告为准，不代表上市以来完整历史。','最新价为历史收盘；不含实时盘口或分钟，不与前复权行情拼接。'+(report.state==='running'?'当前仍在同步，完成后刷新可继续增加覆盖。':'')]},defaultSymbol:symbols[0].code,watchlist:symbols.map(s=>s.code),ticker:[],symbols};
   }
   function getBase(mode = 'tdx',options={}) {
-    if(mode==='a-share-unified')return unifiedHistory.get(options.code);
+    if(mode==='a-share-unified')return unifiedHistory.get(options.code,{codes:options.codes});
     if(mode==='a-share-daily')return getAllMarketDaily(options.code);
     if(mode==='a-share-2026')return getAshare2026(options.code);
     if(mode==='sina-daily')return getIndependentDaily();

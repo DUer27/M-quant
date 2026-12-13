@@ -9,6 +9,11 @@ export function mountSourceRefresh({root,select:externalSelect,onData,onCache,on
   };
   const describe=()=>{
     const item=config?.sources.find(s=>s.id===select.value);
+    if(select.value==='strategy-collection'){
+      field('description').textContent=item?`${item.name} · ${item.count}只。${item.note}`:'策略采集尚未配置。';
+      fetchButton.disabled=busy||!item?.enabled||!item?.ready;
+      const link=field('paper');if(link)link.href='/paper/?source=strategy-collection';return;
+    }
     if(select.value==='a-share-unified'){
       field('description').textContent='点击获取当前阶段日K，核验通过后自动合并到模拟盘；日、周、月、季、年K从同一记录生成。重复日期复用，新增日期追加，缺失字段保留缺失。';
       fetchButton.disabled=busy||!item;
@@ -79,7 +84,8 @@ export function mountSourceRefresh({root,select:externalSelect,onData,onCache,on
     onBusy(true);
     try {
       const before=await request('/market-data-api/source-refresh?source='+encodeURIComponent(source),{cache:'no-store'});
-      const result=await request('/market-data-api/source-refresh',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source,expected_pool_version:config.pool_version,expected_source_revision:config.source_revision})});
+      const strategy=config.sources.find(s=>s.id===source);
+      const result=await request('/market-data-api/source-refresh',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source,expected_pool_version:config.pool_version,expected_source_revision:config.source_revision,...(source==='strategy-collection'?{expected_account_id:strategy.accountId,expected_strategy_pool:strategy.poolRevision}:{})})});
       if(!result.accepted)throw Error(result.reason||'未接受任务');
       status.textContent=result.reason;setTimer(()=>poll(source,before.run,now()+1900000),2000);
     }catch(e){status.textContent='未开始新取数：'+e.message;release();}

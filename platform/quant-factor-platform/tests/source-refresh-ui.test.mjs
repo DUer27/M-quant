@@ -40,6 +40,10 @@ test('source acquisition lock is released after a confirmed completion',async()=
     await ui.acquire();assert.deepEqual(events,[true]);finish();await timers.shift()();assert.deepEqual(events,[true,false]);
   },{onBusy:value=>events.push(value)});
 });
+test('strategy source refresh carries the exact account binding and remains disabled until following is enabled',()=>fixture(async({ui,fields,calls})=>{
+  assert.equal(fields.get('fetch').disabled,false);await ui.acquire();
+  assert.deepEqual(JSON.parse(calls.find(c=>c.options?.method==='POST').options.body),{source:'strategy-collection',expected_pool_version:3,expected_source_revision:2,expected_account_id:'one',expected_strategy_pool:'v1'});
+},{config:{pool_version:3,source_revision:2,sources:[{id:'strategy-collection',name:'策略采集',count:2,note:'follow',enabled:true,ready:true,accountId:'one',poolRevision:'v1'}]}}));
 
 
 test('unified simulation acquisition is enabled and reloads the published records on completion',()=>fixture(async({ui,fields,calls,timers,finish})=>{

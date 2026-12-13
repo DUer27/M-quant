@@ -35,6 +35,30 @@ test('frame sizing is bounded and does not reload forms or mutate account state'
   assert.equal(f.sources.length,1);assert.ok(f.messages.every(m=>m.value.type==='paper-workspace:navigate'));
 });
 
+test('a platform page loaded inside a feature exits to the parent and restores the reusable frame',()=>{
+  const f=fixture();f.navigate('#paper/setup');f.frameEvents.get('load')();
+  f.frame.contentWindow.location={href:'http://localhost/#paper'};
+  f.frameEvents.get('load')();
+  assert.equal(f.host.location.hash,'#paper');
+  assert.deepEqual(f.sources,['/paper/continuous/?embedded=1#setup','/paper/continuous/?embedded=1#setup']);
+  // The replacement page must not be treated as an initialized paper desk.
+  f.message({type:'paper-workspace:route',page:'monitor'});assert.equal(f.host.location.hash,'#paper');
+  f.frame.contentWindow.location.href='http://localhost/paper/continuous/?embedded=1#setup';
+  f.frameEvents.get('load')();f.navigate('#paper/monitor');
+  assert.equal(f.messages.at(-1).value.page,'monitor');assert.equal(f.sources.length,2);
+});
+
+test('hidden-frame redirects cannot navigate the parent, while platform exits retain the destination',()=>{
+  const f=fixture();f.navigate('#paper/monitor');f.frameEvents.get('load')();
+  f.frame.contentWindow.location={href:'http://localhost/index.html#data-collection'};
+  f.navigate('#paper');f.frameEvents.get('load')();assert.equal(f.host.location.href,undefined);
+  f.navigate('#paper/monitor');f.frameEvents.get('load')();
+  assert.equal(f.host.location.href,'http://localhost/index.html#data-collection');
+  const g=fixture();g.navigate('#paper/setup');g.deactivate();
+  g.frame.contentWindow.location={href:'http://localhost/#paper'};g.frameEvents.get('load')();
+  assert.equal(g.host.location.hash,'#paper/setup');assert.equal(g.sources.length,2);
+});
+
 test('feature nodes use the existing execution modes and manual controls without introducing new accounts',()=>{
   assert.equal(paperFrameRoute('step').url,'/paper/backtest/?embedded=1&mode=step');
   assert.equal(paperFrameRoute('backtest').url,'/paper/backtest/?embedded=1&mode=history');

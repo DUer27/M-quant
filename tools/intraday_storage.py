@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import sqlite3
+import time
 from pathlib import Path
 
 
@@ -23,6 +24,33 @@ def light_report(report):
     return {**report, "rounds": [{**r, "checks": [{**c, "data": minute_metadata(c["data"])}
              if c.get("kind") == "minute" and c.get("data") else c for c in r.get("checks", [])]}
              for r in report.get("rounds", [])]}
+
+
+class ReportPublisher:
+    """Bound whole-pool progress writes, keeping quotes and terminal states immediate."""
+    def __init__(self, runtime, write, interval=1.0, clock=None):
+        self.runtime = Path(runtime)
+        self.write = write
+        self.interval = interval
+        self.clock = clock or time.monotonic
+        self.last = None
+        self.writes = 0
+        self.coalesced = 0
+
+    def publish(self, report, force=False):
+        current = self.clock()
+        metrics = report.setdefault("metrics", {})
+        if not force and report.get("state") == "running" and self.last is not None and current - self.last < self.interval:
+            self.coalesced += 1
+            metrics["status_coalesced"] = self.coalesced
+            return False
+        self.writes += 1
+        metrics.update(status_writes=self.writes, status_coalesced=self.coalesced,
+                       status_publish_interval_seconds=self.interval)
+        self.write(self.runtime / "status.json", report)
+        self.write(self.runtime / "status-light.json", light_report(report))
+        self.last = self.clock()
+        return True
 
 
 class IntradayStore:

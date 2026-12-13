@@ -100,6 +100,7 @@ function start(raw, label) {
 
 // Poll saved results only: does not enable collection, request vendor data or change a ledger.
 const bridge = { source: 'sina', busy: false, generation: 0 };
+let sourceRefreshControl=null;
 const isFullMarketSource = source => ['a-share-daily','a-share-2026','a-share-unified'].includes(source);
 function retainUnifiedSymbols(feed){
   if(feed.meta?.mode!=='a-share-unified'||CFG?.meta?.mode!=='a-share-unified'||feed.meta.poolVersion!==CFG.meta.poolVersion||feed.meta.publication?.runId!==CFG.meta.publication?.runId)return feed;
@@ -128,6 +129,7 @@ function afterHoursCoverageDetails(coverage){
   return coverage.notApplicable==null?'': '其中非零已取得 '+coverage.reported+' 日，真实0 '+coverage.zero+' 日，不适用 '+coverage.notApplicable+' 日，待补采 '+(coverage.pending-(coverage.unverified||0))+' 日'+(coverage.unverified?'，适用性待核实 '+coverage.unverified+' 日':'')+'。不适用及适用性待核实日期不计入已确认适用日分母；待补采和真实0分别保留。';
 }
 function renderDataStatus() {
+  if(typeof renderStrategyCollectionSource==='function')renderStrategyCollectionSource();
   const el = document.getElementById('feedStatus');
   if (bootState.error) { reportFeedError(bootState.error); return; }
   const s = market.get(state.code); if (!s) return;
@@ -291,7 +293,7 @@ function boot() {
   cacheEls(); loadUI(); bindShellEvents(); updateClock(); setInterval(updateClock, 1000);
   bindFullDailyPicker();
   if(typeof bindReplayUI === 'function')bindReplayUI();
-  import('/assets/source-refresh.js').then(({mountSourceRefresh})=>mountSourceRefresh({root:document.getElementById('paperSourceControls'),select:document.getElementById('marketSource'),onAuthRequired:()=>{try{paperAuthResponse({status:401});}finally{renderReplayControls();}},onCache:()=>refreshSaved(),onBusy:busy=>{paperUX.acquiring=busy;renderReplayControls();},onData:data=>{if(bridge.source!=='replay'&&bridge.source!=='import'){const ok=start(retainUnifiedSymbols(data),data.meta.source);if(ok)document.getElementById('paperDataGuide').hidden=true;return ok;}return false;}})).catch(e=>{document.querySelector('[data-source-control="status"]').textContent='取数控件载入失败：'+e.message;});
+  import('/assets/source-refresh.js').then(({mountSourceRefresh})=>{sourceRefreshControl=mountSourceRefresh({root:document.getElementById('paperSourceControls'),select:document.getElementById('marketSource'),onAuthRequired:()=>{try{paperAuthResponse({status:401});}finally{renderReplayControls();}},onCache:()=>refreshSaved(),onBusy:busy=>{paperUX.acquiring=busy;renderReplayControls();},onData:data=>{if(bridge.source!=='replay'&&bridge.source!=='import'){const ok=start(retainUnifiedSymbols(data),data.meta.source);if(ok)document.getElementById('paperDataGuide').hidden=true;return ok;}return false;}});}).catch(e=>{document.querySelector('[data-source-control="status"]').textContent='取数控件载入失败：'+e.message;});
   document.getElementById('paperPrepareHistory').addEventListener('click',()=>selectPaperSource('a-share-unified'));
   document.getElementById('ldClose').addEventListener('click', hideLoader);
   document.getElementById('marketSource').addEventListener('change', e => {
@@ -305,12 +307,13 @@ function boot() {
     const rawSource = new URLSearchParams(location.search).get('source');
     const requested = ['network','history'].includes(rawSource) ? 'sina' : ['sina-daily','a-share-daily','a-share-2026'].includes(rawSource)?'a-share-unified':rawSource;
     const defaultSource='a-share-unified';
-    bridge.source = ['tdx-history','tdx','sina','sina-daily','a-share-daily','a-share-2026','a-share-unified'].includes(requested) ? requested : defaultSource;
+    bridge.source = ['strategy-collection','tdx-history','tdx','sina','sina-daily','a-share-daily','a-share-2026','a-share-unified'].includes(requested) ? requested : defaultSource;
     document.getElementById('marketSource').value = bridge.source;
     document.getElementById('fullDailyPicker').hidden=!isFullMarketSource(bridge.source);
     if(isFullMarketSource(bridge.source))loadDailyUniversePage();
     hideLoader();document.getElementById('feedStatus').textContent='正在核对所选来源的已保存行情…';refreshSaved();
   }
   setInterval(() => { if (!document.hidden) refreshSaved(); }, 30000);
+  if(typeof bindStrategyCollection==='function')bindStrategyCollection();
 }
 document.addEventListener('DOMContentLoaded', boot);

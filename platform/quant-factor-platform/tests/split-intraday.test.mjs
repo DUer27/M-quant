@@ -7,7 +7,7 @@ import {EventEmitter} from 'node:events';
 import {createIntradayTrial} from '../intraday-trial.mjs';
 import {laneQuality} from '../split-intraday.mjs';
 
-function fixture(automatic=true){
+function fixture(automatic=true,strategyDemand=()=>null){
   const root=mkdtempSync(join(tmpdir(),'split-intraday-')),platform=join(root,'platform/quant-factor-platform'),runtime=join(root,'outputs/live-market-data/intraday-trial');
   mkdirSync(join(platform,'config'),{recursive:true});mkdirSync(runtime,{recursive:true});
   const config={automatic_enabled:automatic,codes:['000001'],minute_codes:['000001'],minute_audit_codes:[],pool_version:2,
@@ -15,7 +15,7 @@ function fixture(automatic=true){
   writeFileSync(join(platform,'config/intraday-trial.json'),JSON.stringify(config));
   writeFileSync(join(root,'outputs/live-market-data/calendar.json'),JSON.stringify({dates:['2026-11-25','2026-11-26']}));
   let clock=new Date('2026-11-25T02:00:00Z');const calls=[];
-  const options={projectRoot:root,platformRoot:platform,python:'fixture',now:()=>clock,spawnProcess:(...args)=>{
+  const options={projectRoot:root,platformRoot:platform,python:'fixture',now:()=>clock,strategyDemand,spawnProcess:(...args)=>{
     const child=new EventEmitter();child.kill=()=>{child.killed=true;};calls.push({args,child,kind:args[1]?.[args[1].indexOf('--lane')+1]});return child;}};
   const controller=createIntradayTrial(options);
   function publish(kind,run='new-'+kind,sourceTime=clock.toISOString(),pool_version=2){
@@ -101,6 +101,19 @@ test('pool edits keep active worker snapshots fixed and require new version data
   const s=f.controller.status();assert.deepEqual(s.codes,['600519']);assert.equal(s.pool_pending,true);assert.equal(s.lanes.quote.coverage,0);assert.equal(s.fresh,false);
   f.calls[0].child.emit('close',0);f.setClock('2026-11-25T02:00:16Z');f.controller.tick();
   const next=JSON.parse(readFileSync(f.calls.at(-1).args[1][2],'utf8'));assert.equal(next.pool_version,3);assert.deepEqual(next.codes,['600519']);
+});
+test('strategy demand replaces the next worker pool without changing in-flight snapshots or the manual configuration',()=>{
+  let demand={enabled:true,ready:true,codes:['000001'],accountId:'one',poolRevision:'first'};
+  const f=fixture(true,()=>demand),configPath=join(f.platform,'config/intraday-trial.json'),before=readFileSync(configPath,'utf8');
+  f.controller.tick();const frozen=readFileSync(f.calls[0].args[1][2],'utf8');assert.deepEqual(JSON.parse(frozen).codes,['000001']);
+  demand={...demand,codes:['600519'],accountId:'two',poolRevision:'second'};
+  const status=f.controller.status({light:true});assert.deepEqual(status.codes,['600519']);assert.equal(status.pool_pending,true);assert.equal(status.lanes.minute.coverage,0);
+  assert.equal(readFileSync(f.calls[0].args[1][2],'utf8'),frozen);
+  for(const call of [...f.calls])call.child.emit('close',1);
+  f.setClock('2026-11-25T02:01:01Z');f.controller.tick();
+  assert.deepEqual(JSON.parse(readFileSync(f.calls.at(-1).args[1][2],'utf8')).minute_codes,['600519']);
+  assert.equal(readFileSync(configPath,'utf8'),before);
+  demand={...demand,ready:false,codes:[]};assert.equal(f.controller.status().automatic_enabled,false);assert.deepEqual(f.controller.status().codes,[]);
 });
 test('independent lanes recover their target only after two fast advancing complete runs',()=>{
   const f=fixture();f.controller.tick();f.calls[0].child.emit('close',1);

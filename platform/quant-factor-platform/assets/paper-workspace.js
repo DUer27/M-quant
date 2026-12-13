@@ -16,13 +16,16 @@ export function mountPaperWorkspace({root=document.querySelector('#paper-view'),
   const flow=root.querySelector('#paper-flow'),panel=root.querySelector('#paper-function');
   const frames=new Map(Object.entries({desk:'#paper-function-frame',terminal:'#paper-terminal-frame',autosync:'#paper-autosync-frame',backtest:'#paper-backtest-frame',step:'#paper-step-frame',data:'#paper-data-frame'}).map(([kind,selector])=>[kind,{element:root.querySelector(selector),loaded:false,lastHeight:0}]).filter(([,entry])=>entry.element));
   let activeKind=null;
+  function loadFrame(entry,url){
+    entry.loaded=false;entry.url=url;entry.element.setAttribute('src',url);
+  }
   function sync(){
     const page=parsePaperHash(host.location.hash);if(!page||!root.classList.contains('active'))return;
     flow.hidden=page!=='flow';panel.hidden=page==='flow';root.dataset.page=page;
     if(page==='flow')return;
     const route=paperFrameRoute(page),entry=frames.get(route.kind);if(!entry)return;activeKind=route.kind;
     for(const [kind,item] of frames)item.element.hidden=kind!==activeKind;
-    if(!entry.element.getAttribute('src'))entry.element.setAttribute('src',route.url);
+    if(!entry.element.getAttribute('src'))loadFrame(entry,route.url);
     else if(entry.loaded)entry.element.contentWindow?.postMessage({type:'paper-workspace:navigate',page:route.page,target:route.target},host.location.origin);
   }
   function message(event){
@@ -37,12 +40,29 @@ export function mountPaperWorkspace({root=document.querySelector('#paper-view'),
     if(data?.type!=='paper-workspace:route'||!entry.loaded||kind!==activeKind||!root.classList.contains('active')||parsePaperHash(host.location.hash)==='flow'||!['flow',...paperPages].includes(data.page))return;
     if(data.accountId!==undefined){
       if(data.page!=='autosync'||typeof data.accountId!=='string'||!/^[a-f0-9-]{36}$/.test(data.accountId))return;
-      const target=frames.get('autosync');if(!target)return;target.loaded=false;target.element.setAttribute('src',paperFrameRoute('autosync').url+'&autoAccount='+encodeURIComponent(data.accountId));
+      const target=frames.get('autosync');if(!target)return;loadFrame(target,paperFrameRoute('autosync').url+'&autoAccount='+encodeURIComponent(data.accountId));
     }
     const hash=data.page==='flow'?'#paper':'#paper/'+data.page;
     if(host.location.hash!==hash){host.location.hash=hash;host.scrollTo?.({top:0,behavior:'instant'});}
   }
-  for(const entry of frames.values()){entry.onLoad=()=>{entry.loaded=true;sync();};entry.element.addEventListener('load',entry.onLoad);}
+  for(const [kind,entry] of frames){
+    entry.onLoad=()=>{
+      // A legacy link or redirect can replace the child with the whole platform.
+      // Restore the feature before it can be reused, and let the active route exit.
+      let url;
+      try{url=new URL(entry.element.contentWindow.location.href);}catch{}
+      if(url?.origin===host.location.origin&&['/','/index.html'].includes(url.pathname)){
+        if(entry.url)loadFrame(entry,entry.url);
+        if(kind===activeKind&&root.classList.contains('active')&&parsePaperHash(host.location.hash)!=='flow'){
+          if(parsePaperHash(url.hash))host.location.hash=url.hash;
+          else host.location.href=url.href;
+        }
+        return;
+      }
+      entry.loaded=true;sync();
+    };
+    entry.element.addEventListener('load',entry.onLoad);
+  }
   const tip=root.querySelector('#paper-flow-tooltip'),tipListeners=[];
   const hideTip=()=>{if(tip)tip.hidden=true;};
   const escapeTip=event=>{if(event.key==='Escape')hideTip();};

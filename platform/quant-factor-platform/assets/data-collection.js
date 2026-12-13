@@ -13,6 +13,7 @@ export function mountDataCollectionCenter({mountDaily=mountMarketDataPanel,mount
   const buttons=[...root.querySelectorAll('[data-collection-target]')],panes=[...root.querySelectorAll('[data-collection-pane]')];
   const subButtons=[...root.querySelectorAll('[data-collection-section]')],leaves=[...root.querySelectorAll('[data-collection-leaf]')];
   const frame=root.querySelector('#collection-market-center-frame');
+  const flowSteps=[...root.querySelectorAll('[data-collection-step]')];
   let route=parseCollectionRoute(window.location?.hash)||{view:'overview',section:'overview'};
   const visible=()=>!document.hidden&&root.classList.contains('active');
   const at=(view,...sections)=>visible()&&route.view===view&&(!sections.length||sections.includes(route.section));
@@ -48,6 +49,7 @@ export function mountDataCollectionCenter({mountDaily=mountMarketDataPanel,mount
     if(legacyCollectionRoutes[view])({view,section}=legacyCollectionRoutes[view]);
     if(!collectionSections[view])return false;section=section||collectionSections[view][0];if(!collectionSections[view].includes(section))return false;
     route={view,section};
+    for(const step of flowSteps)step.setAttribute('aria-current',step.dataset.collectionStep===view+'/'+section?'step':'false');
     for(const button of buttons){const active=button.dataset.collectionTarget===view;button.classList.toggle('active',active);button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1;}
     for(const pane of panes)pane.hidden=pane.dataset.collectionPane!==view;
     for(const leaf of leaves)leaf.hidden=leaf.dataset.collectionLeaf!==view+'/'+section;

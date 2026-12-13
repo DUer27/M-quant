@@ -10,6 +10,7 @@ import { mountMinuteReadiness } from './intraday-readiness.js';
 import { renderServiceHealth } from './service-health.js';
 import {createCandleLoader} from './candle-loader.js';
 import {changeCandleViewport} from './candle-viewport.js';
+import {applyCollectionFocus} from './collection-intraday.js';
 
 export function mountIntradayTrial({ isVisible = () => true, isChartVisible = () => true, isQualityVisible=()=>true } = {}) {
   const origin = document.querySelector('#intraday-trial-panel');
@@ -107,8 +108,9 @@ export function mountIntradayTrial({ isVisible = () => true, isChartVisible = ()
       if (!response.ok) throw new Error('暂时无法读取接入试验');
       const status = await response.json();
       currentStatus = status;
+      applyCollectionFocus(panel,status.automation_sealed);
       field('pool-label').textContent=`自动采集监控 · 报价${status.codes?.length||0}只 / 分钟${status.minute_codes?.length??status.codes?.length??0}只`;
-      field('pool-version').textContent=`管理库配置v${status.configured_pool_version||'未启用'} · 最近/当前轮v${status.running_pool_version||'旧配置'}${status.pool_pending?'；名单已更新，当前轮保留原配置，新配置下一轮使用。':''}`;
+      field('pool-version').textContent=status.strategy_collection?.enabled?`当前采集跟随 ${status.strategy_collection.accountName||'策略账户'} · ${status.codes?.length||0}只${status.pool_pending?'；当前轮保留原名单，新名单下一轮使用。':' · 策略名单已生效'}`:`管理库配置v${status.configured_pool_version||'未启用'} · 最近/当前轮v${status.running_pool_version||'旧配置'}${status.pool_pending?'；名单已更新，当前轮保留原配置，新配置下一轮使用。':''}`;
       connected = true;
       renderServiceHealth(panel,status.service_health,true);
       field('monitor-connection').textContent = '';
@@ -180,7 +182,7 @@ export function mountIntradayTrial({ isVisible = () => true, isChartVisible = ()
       automatic.disabled = !!sealed;
       if(sealed)field('notice').textContent=status.sealed_reason||'当前优先发展日K；分时自动采集已封存，历史和手动读取保留。';
       field('schedule').textContent = `当前${status.automatic_enabled ? '已启用' : '已暂停'} · ${status.scheduler?.waiting_for_session ? '等待交易时段（午休及非交易日暂停）' : status.state === 'running' ? '本轮执行中' : `下一轮 ${chinaTime(status.scheduler?.next_start_at)}`} · 恢复要求：连续两轮完整新数据在60秒内完成。`;
-      if(status.split_collection)field('schedule').textContent='报价与分钟分别调度；各类型连续两轮完整、来源时间推进且在自身目标内完成，才恢复该类型的目标间隔。平台服务需保持运行，网页可关闭。';
+      if(status.split_collection)field('schedule').textContent=`${status.automatic_enabled?'自动采集已启用':'自动采集已暂停'} · 报价${status.lanes.quote.target_seconds}秒 / 分钟${status.lanes.minute.target_seconds}秒目标。${status.automatic_enabled&&status.scheduler?.waiting_for_session?'下次交易时段：'+chinaTime(status.scheduler.next_session_at)+'。':''}平台服务需保持运行，网页可关闭。`;
       const notice = status.scheduler?.notices?.at(-1);
       if (notice && notice.id !== lastNotice) {
         if (seenNotices) {

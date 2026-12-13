@@ -48,7 +48,7 @@ export function aggregateUnifiedMonths(rows) {
 }
 
 export function createUnifiedHistory({projectRoot,runtimeRoot,now=()=>new Date()}) {
-  function get(code) {
+  function get(code,{codes}={}) {
     const library=JSON.parse(readFileSync(join(projectRoot,'platform/quant-factor-platform/config/stock-library.json'),'utf8').replace(/^\uFEFF/,''));
     if(code!=null&&(typeof code!=='string'||!/^\d{6}$/.test(code)))throw Error('股票代码须为6位数字');
     let publication=null;
@@ -57,7 +57,8 @@ export function createUnifiedHistory({projectRoot,runtimeRoot,now=()=>new Date()
       if(publication.schema!=='mquant.paper-daily-records.v1'||!publication.codes||typeof publication.codes!=='object'||Array.isArray(publication.codes)||!Array.isArray(publication.last_codes)||publication.last_codes.length>8000)throw Error('模拟盘日K记录索引无效');
     }
     const publishedCodes=new Set((publication?.last_codes||[]).filter(c=>/^\d{6}$/.test(c)&&publication.codes[c])),ordered=publication?[...library.stocks.filter(s=>publishedCodes.has(s.code)),...library.stocks.filter(s=>!publishedCodes.has(s.code)&&(s.daily||s.quote))]:library.stocks.filter(s=>s.daily||s.quote);
-    const stocks=code==null?ordered.slice(0,100):library.stocks.filter(s=>s.code===code);
+    if(codes!==undefined&&(!Array.isArray(codes)||!codes.length||codes.length>50||new Set(codes).size!==codes.length||codes.some(c=>typeof c!=='string'||!/^\d{6}$/.test(c))))throw Error('策略历史股票池须为1—50只股票');
+    const stocks=codes?library.stocks.filter(s=>codes.includes(s.code)):code==null?ordered.slice(0,100):library.stocks.filter(s=>s.code===code);
     if(!stocks.length)throw Error('该股票不在当前A股主表中');
     const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(now()),symbols=[],unavailable=[],warnings=[];
     let closedThrough=null;try{const calendar=JSON.parse(readFileSync(join(runtimeRoot,'calendar.json'),'utf8'));closedThrough=expectedDailyDate(calendar.dates||[],now(),'16:30');}catch{}

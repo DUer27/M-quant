@@ -1,9 +1,11 @@
 import { STOCK_LIBRARY_LIMIT, collectionCodeSupported, stockMarket, stockLibraryPage } from './stock-library-rules.js';
+import {applyCollectionFocus} from './collection-intraday.js';
 
 export function mountStockLibrary({isVisible=()=>true}={}) {
   const root=document.querySelector('#stock-library-panel');if(!root)return;
   const scope=document.querySelector('#data-collection-view')||root;
   const dailyFocus=!!scope.classList?.contains('daily-first');
+  let intradaySealed=dailyFocus;
   const field=name=>scope.querySelector(`[data-stock-library="${name}"]`);
   let library=null,draft=[],preview=null,dirty=false,loading=false,page=0,editRevision=0;
   let detailCode=null,detailRequest=0;
@@ -38,6 +40,11 @@ export function mountStockLibrary({isVisible=()=>true}={}) {
   function render(){
     const count=key=>draft.filter(stock=>dailyFocus&&key==='daily'?stock.priority===0:stock[key]).length;
     field('summary').textContent=`版本 v${library.version} · 管理库${draft.length}只 · ${dirty?'草稿未保存':'配置已保存，后续轮次使用'}${library.source_catalog_error?' · 来源分类暂不可用':''}`;
+    const binding=library.strategy_collection;
+    if(binding?.enabled){
+      field('summary').textContent+=' · 当前报价/分钟跟随策略'+binding.targetCount+'只；下表为保留的手选配置';
+      const note=scope.querySelector('[data-collection-copy="stock-note"]');if(note)note.textContent='当前采集跟随 '+(binding.accountName||binding.strategyId||'策略账户')+'（'+binding.targetCount+'只）。下表手选名单继续保存，停止策略跟随后恢复；日K优先顺序继续生效。';
+    }
     for(const key of ['daily','quote','minute','audit']){const node=field('count-'+key);if(node)node.textContent=count(key)+' 只';}
     if(dailyFocus&&field('count-legacy-daily'))field('count-legacy-daily').textContent=draft.filter(stock=>stock.daily).length+' 只';
     renderPreparation();
@@ -57,10 +64,10 @@ export function mountStockLibrary({isVisible=()=>true}={}) {
       nameInput.setAttribute('aria-label',stock.code+'股票名称');nameInput.addEventListener('change',()=>{stock.name=nameInput.value.trim();changed();});nameCell.append(nameInput);tr.append(nameCell);
       for(const key of ['daily','quote','minute','audit']){
         const td=document.createElement('td'),input=document.createElement('input');input.type='checkbox';input.checked=dailyFocus&&key==='daily'?stock.priority===0:stock[key];
-        input.disabled=dailyFocus?key!=='daily':!collectionCodeSupported(stock.code);
-        if(input.disabled)input.title=dailyFocus?'分时配置已封存，只读保留':'本表旧通道未适配该板块；不影响独立全市场日K的获取与发布';
+        input.disabled=dailyFocus&&key==='daily'?false:intradaySealed||!collectionCodeSupported(stock.code);
+        if(input.disabled)input.title=intradaySealed?'分钟配置已封存，只读保留':'本表旧通道未适配该板块；不影响独立全市场日K的获取与发布';
         input.setAttribute('aria-label',`${stock.name}${dailyFocus&&key==='daily'?'日K优先自选':{daily:'观察日线',quote:'报价',minute:'分钟',audit:'核查'}[key]}`);
-        input.addEventListener('change',()=>{if(dailyFocus){if(key==='daily'){stock.priority=input.checked?0:1;changed();render();}return;}stock[key]=input.checked;if(key==='quote'&&!stock.quote){stock.minute=false;stock.audit=false;}
+        input.addEventListener('change',()=>{if(dailyFocus&&key==='daily'){stock.priority=input.checked?0:1;changed();render();return;}if(intradaySealed||!collectionCodeSupported(stock.code))return;stock[key]=input.checked;if(key==='quote'&&!stock.quote){stock.minute=false;stock.audit=false;}
           if(key==='minute'){if(stock.minute)stock.quote=true;else stock.audit=false;}if(key==='audit'&&stock.audit){stock.minute=true;stock.quote=true;}
           changed();render();});td.append(input);tr.append(td);
       }
@@ -72,9 +79,9 @@ export function mountStockLibrary({isVisible=()=>true}={}) {
       const dailyText=history?.current?`历史校验${history.rows}条 · 截至${history.as_of}${history.fresh?' · 日线日期已达标':' · 日线待更新'}${history.missing_sessions?' · '+history.missing_sessions+'个交易日待核查':''}`:history?.state==='failed'?`历史准备失败：${(history.reason||'需检查来源').slice(0,80)}`:info.daily_cache?'日线有历史缓存，待校验':'日线待准备';
       availability.textContent=[stock.daily?dailyText:'',stock.quote?(info.quote_time?'报价有缓存':'报价待首次采集'):'',stock.minute?(info.minute_time?'分钟有缓存':'分钟待首次采集'):''].filter(Boolean).join(' · ')||'本表计划未选';
       if(!collectionCodeSupported(stock.code))availability.textContent='本表旧通道未适配';
-      if(dailyFocus)availability.textContent=info.daily_collection?`已发布日K · 截至${info.daily_collection.checked_through}`:'日K发布状态请查看明细';
+      if(dailyFocus)availability.textContent=(info.daily_collection?`已发布日K · 截至${info.daily_collection.checked_through}`:'日K发布状态请查看明细')+(!intradaySealed&&stock.minute?' · '+(info.minute_time?'分钟截至 '+info.minute_time.replace('T',' ').slice(0,16):'分钟待首次采集'):'');
       availability.title=`仅本表计划：${availability.textContent}；历史准备：${history?.reason||history?.source||'未检查'}；报价源时间：${info.quote_time||'无'}；分钟源时间：${info.minute_time||'无'}；名单分类：${(stock.source_categories||[]).join('、')||'备用'}。全市场日K另行核验，请点明细查看发布回执。`;tr.append(availability);
-      if(dailyFocus)availability.title=availability.textContent+'；当前目标日是否已通过，以日K任务和发布回执为准。分时旧配置封存保留。';
+      if(dailyFocus)availability.title=availability.textContent+'；日K以发布回执为准；分钟以来源时间和采集任务为准。';
       const action=document.createElement('td'),detail=document.createElement('button'),stop=document.createElement('button');detail.type='button';detail.textContent='详情';detail.setAttribute('aria-label','查看'+stock.code+' '+stock.name+'的数据明细');detail.addEventListener('click',()=>showDetail(stock));
       const selected=dailyFocus?stock.priority===0:stock.daily||stock.quote||stock.minute||stock.audit;
       stop.type='button';stop.textContent=dailyFocus?(selected?'取消优先':'普通'):(selected?'停选':'未选');stop.disabled=!selected;stop.title=dailyFocus?'仅取消日K优先顺序，保留历史与封存配置':'清空本表四项勾选，不影响全市场日K';stop.addEventListener('click',()=>{if(dailyFocus)stock.priority=1;else for(const key of ['daily','quote','minute','audit'])stock[key]=false;changed();render();});action.append(detail,stop);tr.append(action);body.append(tr);
@@ -86,12 +93,12 @@ export function mountStockLibrary({isVisible=()=>true}={}) {
     const dialog=field('detail');if(!dialog)return;detailCode=stock.code;const token=++detailRequest;
     field('detail-title').textContent=stock.code+' '+stock.name;
     field('detail-plan').textContent='本表计划：'+['daily','quote','minute','audit'].map(key=>({daily:'观察日线',quote:'报价',minute:'分钟',audit:'核查'})[key]+' '+(stock[key]?'已选':'未选')).join(' · ')+(dirty?'（含未保存草稿）':'');
-    if(dailyFocus)field('detail-plan').textContent='日K优先自选：'+(stock.priority===0?'已选':'未选')+'；旧观察及分时配置已封存。'+(dirty?'（含未保存草稿）':'');
+    if(dailyFocus)field('detail-plan').textContent='日K优先自选：'+(stock.priority===0?'已选':'未选')+'；报价 '+(stock.quote?'已选':'未选')+' · 分钟 '+(stock.minute?'已选':'未选')+' · 核查 '+(stock.audit?'已选':'未选')+(intradaySealed?'（分钟配置封存）':'')+(dirty?'（含未保存草稿）':'');
     field('detail-daily').textContent='读取全市场日K发布回执…';
     const history=stock.availability?.daily_history;
     field('detail-history').textContent=history?.current?`本表旧历史准备：${history.rows}条，截至${history.as_of}；${history.fresh?'日期已达标':'日期待更新'}。`:'本表历史准备尚无已校验结果；这不代表全市场日K没有数据。';
     field('detail-channel').textContent=collectionCodeSupported(stock.code)?'本表开关只影响观察及分时计划；报价、分钟与全市场日K的范围分别管理。':'本表旧观察/分时通道未适配该板块；全市场日K是独立通道，以发布回执和数据目录为准。';
-    if(dailyFocus)field('detail-channel').textContent='日K优先自选只影响后续核验顺序；范围仍以全市场名单为准。封存的分时配置与历史保留。';
+    if(dailyFocus)field('detail-channel').textContent='日K优先自选影响核验顺序；报价、分钟和核查开关控制各自采集范围。分钟需要报价，核查需要分钟。';
     if(!dialog.open)dialog.showModal?.();
     try{
       const response=await fetch('/paper/api/daily-universe?'+new URLSearchParams({q:stock.code,limit:'30'}));const result=await response.json();if(!response.ok)throw Error(result.error||'发布状态暂不可读');if(token!==detailRequest)return;
@@ -104,7 +111,9 @@ export function mountStockLibrary({isVisible=()=>true}={}) {
   async function refresh(force=false){
     if(loading||dirty&&!force)return;loading=true;const revision=editRevision;
     try{
-      const result=await request();
+      const [result,binding]=await Promise.all([request(),fetch('/paper/api/strategy-collection/status',{cache:'no-store'}).then(async r=>r.ok?await r.json():null).catch(()=>null)]);
+      result.strategy_collection=binding;
+      if(typeof result.focus?.intraday_sealed==='boolean'){intradaySealed=result.focus.intraday_sealed;applyCollectionFocus(scope,intradaySealed);}
       // An in-flight background read must not replace edits made after it started.
       if(revision!==editRevision){if(library){library.history_preparation=result.history_preparation;renderPreparation();}return;}
       library=result;draft=library.stocks.map(stock=>({...stock}));dirty=false;preview=null;field('changes').replaceChildren();field('apply').disabled=true;field('preview').textContent='预览变更';render();message(force?'已重新读取配置；后续修改需预览后保存。':'');

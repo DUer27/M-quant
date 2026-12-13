@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 import requests
 
 from market_data_refresh import ROOT, atomic_json, read_json, refresh_lock
-from intraday_storage import IntradayStore, light_report, minute_metadata
+from intraday_storage import IntradayStore, ReportPublisher, minute_metadata
 from intraday_minute_audit import observe_minute, audit_summary
 from intraday_diagnostics import SymbolDiagnostics, RecoveryBudget
 
@@ -284,15 +284,15 @@ def collect(config, runtime, rounds=1, session_factory=requests.Session, automat
             except Exception as error:
                 check.update(ok=False, selected=False, failure_kind="local", error=type(error).__name__)
                 return False
-        def save_report():
+        publisher = ReportPublisher(runtime, atomic_json)
+        def save_report(force=False):
             report["storage"] = dict(storage)
             report['symbol_diagnostics']['extra_requests'] = budget.requests
-            atomic_json(runtime / "status.json", report)
-            atomic_json(runtime / "status-light.json", light_report(report))
+            return publisher.publish(report, force=force)
         save_report()
         started = time.monotonic()
         last_request = {}
-        report["metrics"] = {"request_count": 0, "cooldown_skips": 0, "wait_seconds": 0.0}
+        report["metrics"] = {**report.get("metrics", {}), "request_count": 0, "cooldown_skips": 0, "wait_seconds": 0.0}
         with session_factory() as session:
             def request(source, kind, url, params=None, headers=None, parser=None, code=None, stage="initial", payload_tag=""):
                 tick = time.monotonic()
@@ -431,11 +431,11 @@ def collect(config, runtime, rounds=1, session_factory=requests.Session, automat
                 if lane != 'minute':
                     checks.append(quote_request('sina'))
                     report['elapsed_seconds'] = round(time.monotonic()-started,3)
-                    save_report()
+                    save_report(force=True)
                     checks.append(quote_request('tencent'))
                 report["metrics"]["quote_batch_seconds"] = round(time.monotonic() - started, 3)
                 # Publish quotes immediately, independently of the slower per-symbol minute backfill.
-                save_report()
+                save_report(force=lane != 'minute')
                 transport_failures = {source: 0 for source in source_order}
                 for code in minute_codes:
                     for source in source_order:
@@ -537,7 +537,7 @@ def collect(config, runtime, rounds=1, session_factory=requests.Session, automat
                         if spent: budget.attempted('quote:' + entry['code'], time.time(), event['outcome'])
                 report["rounds"][-1]["finished_at"] = datetime.now(CHINA).isoformat()
                 report["elapsed_seconds"] = round(time.monotonic() - started, 3)
-                save_report()
+                save_report(force=True)
         report["finished_at"] = datetime.now(CHINA).isoformat()
         for round_entry in report['rounds']:
             for check in round_entry['checks']:
@@ -598,7 +598,7 @@ def collect(config, runtime, rounds=1, session_factory=requests.Session, automat
             except Exception as error:
                 report['boundary_observations']={'state':'degraded','error':type(error).__name__}
         report['elapsed_seconds'] = round(time.monotonic() - started, 3)
-        save_report()
+        save_report(force=True)
         if automatic:
             # Keep full series only in current status/cache; bounded summaries avoid repeated raw payloads every minute.
             summary = {**report, "rounds": [{**r, "checks": [{k: v for k, v in check.items() if k != "data"} for check in r["checks"]]} for r in report["rounds"]]}
