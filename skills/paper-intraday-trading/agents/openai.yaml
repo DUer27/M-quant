@@ -1,0 +1,6 @@
+interface:
+  display_name: "Paper Intraday Trading"
+  short_description: "构建可回放的盘中多次模拟交易流程"
+  default_prompt: "使用 $paper-intraday-trading 设计或实现 M-quant 的盘中多次模拟交易，并保持与历史回测和真实交易隔离。"
+policy:
+  allow_implicit_invocation: true

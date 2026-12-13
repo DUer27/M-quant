@@ -45,6 +45,8 @@ test('page navigation preserves collection subroutes while switching mathematica
   });
   navigate('data-collection');
   assert.deepEqual(updates, []);
+  window.location.hash='#paper/monitor';navigate('paper');assert.deepEqual(updates,[]);
+  window.location.hash='#data-collection/config/stocks';
   navigate('backtest-center');
   assert.deepEqual(updates, ['#investor-research']);
   window.location.hash = '#investor-research';
@@ -84,4 +86,10 @@ test('data collection subpages have stable allowlisted deep links',()=>{
     assert.equal(parse('#data-collection/'+pane),'data-collection');assert.equal(routeModule.parseCollectionHash('#data-collection/'+pane),pane);
   }
   for(const hash of ['#data-collection/unknown','#data-collection/market-center/extra','#factor-activity/daily','#data-collection/daily?run=1'])assert.equal(parse(hash),null);
+});
+
+test('paper modules stay inside the platform using allowlisted routes',()=>{
+  assert.equal(parse('#paper'),'paper');assert.equal(routeModule.parsePaperHash('#paper'),'flow');
+  for(const page of ['screen','setup','execution','plan','monitor','review','accounts','tools','manual','orders','virtual','observe','replay','data','autosync','backtest','step']){assert.equal(parse('#paper/'+page),'paper');assert.equal(routeModule.parsePaperHash('#paper/'+page),page);}
+  for(const hash of ['#paper/unknown','#paper/constructor','#paper/monitor/extra','#paper/monitor?run=1','#paper/%zz','#paper-other']){assert.equal(parse(hash),null);assert.equal(routeModule.parsePaperHash(hash),null);}
 });

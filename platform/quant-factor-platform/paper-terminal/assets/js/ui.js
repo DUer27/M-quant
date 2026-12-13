@@ -503,8 +503,8 @@ function updateLegend() {
     const s = market.get(state.code);
     const pct = (pts[i].p / d.prevClose - 1) * 100;
     els.legend.innerHTML =
-      '<span style="color:#e6eefb">最新 ' + fmt(pts[i].p, s.dp) + '</span>' +
-      '<span style="color:#e3b25c">样本均价 ' + fmt(pts[i].avg, s.dp) + '</span>' +
+      '<span style="color:#244b6b">最新 ' + fmt(pts[i].p, s.dp) + '</span>' +
+      '<span style="color:#99711d">样本均价 ' + fmt(pts[i].avg, s.dp) + '</span>' +
       '<span class="' + cls(pct) + '">' + fmtSigned(pct, 2) + '%</span>' +
       '<span style="color:#4b5768">' + (state.tf === '5日' ? '5日分时' : '分时') + '</span>';
     return;

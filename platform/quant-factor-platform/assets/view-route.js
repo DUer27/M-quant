@@ -1,4 +1,10 @@
 const deepLinkViews = new Set(['data-collection', 'factor-activity', 'backtest-center']);
+export const paperPages=Object.freeze(['screen','setup','execution','plan','monitor','review','accounts','tools','manual','orders','virtual','observe','replay','data','autosync','backtest','step']);
+export function parsePaperHash(hash){
+  if(hash==='#paper'||hash==='#paper/flow')return 'flow';
+  const match=typeof hash==='string'&&/^#paper\/([a-z]+)$/.exec(hash);
+  return match&&paperPages.includes(match[1])?match[1]:null;
+}
 import {collectionSections,legacyCollectionRoutes} from './collection-model.js';
 const collectionPanes = new Set([...Object.keys(collectionSections),...Object.keys(legacyCollectionRoutes)]);
 
@@ -26,5 +32,5 @@ export function parseDeepLinkHash(hash) {
   } catch {
     return null;
   }
-  return view === 'investor-research' ? 'backtest-center' : deepLinkViews.has(view) ? view : parseCollectionHash(hash) ? 'data-collection' : null;
+  return view === 'investor-research' ? 'backtest-center' : deepLinkViews.has(view) ? view : parsePaperHash(hash)?'paper':parseCollectionHash(hash) ? 'data-collection' : null;
 }

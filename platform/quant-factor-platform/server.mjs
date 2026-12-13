@@ -46,6 +46,10 @@ import {initializePaperHistoryBundle} from './paper-history-bootstrap.mjs';
 import {initializePaperAshare2026Bundle} from './paper-a-share-bootstrap.mjs';
 import {initializeUnifiedHistoryBundle} from './paper-unified-bootstrap.mjs';
 import {createPaperIntraday} from './paper-intraday.mjs';
+import {createPaperIntradayTrader} from './paper-intraday-trader.mjs';
+import {createPaperCollectionLink} from './paper-collection-link.mjs';
+import {createPaperAccountSetup} from './paper-account-setup.mjs';
+import {createPaperMarketScreen} from './paper-market-screen.mjs';
 import { createPaperDesk } from './paper-desk.mjs';
 import { createPaperLiveFeed,quoteWorker } from './paper-live-feed.mjs';
 import { createMarketCenter } from './market-center.mjs';
@@ -130,7 +134,11 @@ const paperStep = createPaperStep({projectRoot,referenceCatalog:()=>paperBacktes
 const paperDesk = createPaperDesk({projectRoot});
 const marketCenter = (()=>{try{return createMarketCenter({projectRoot,library:()=>JSON.parse(readFileSync(join(root,'config/stock-library.json'),'utf8').replace(/^\uFEFF/,'')),fetchQuotes:codes=>quoteWorker({projectRoot,python:pythonExecutable,codes})});}catch(error){console.error('Market center unavailable:',error.message);const fail=()=>{throw Error('统一行情中心不可用，原账户与文件保留：'+error.message);};return Object.fromEntries(['status','master','security','upsertMaster','syncLibrary','latest','history','ingest','cachedBatch','start','pause','once','cycle','subscribe'].map(k=>[k,fail]));}})();
 const marketRegistry = createMarketRegistry({projectRoot,python:pythonExecutable,marketCenter});
+const paperMarketScreen=createPaperMarketScreen({projectRoot,admissionProvider:()=>buildPaperSignal('kline_assisted_confirmation')?.action==='TARGET_PORTFOLIO'});
+const paperIntradayTrader = createPaperIntradayTrader({projectRoot,desk:paperDesk,marketCenter,signalProvider:strategyId=>{if(strategyId!=='paper_kline_adjusted_screen_v1')return buildPaperSignal(strategyId);const profile=paperDesk.status().accountSetup;if(!profile?.screenId)throw Error('请先从市场筛选结果创建绑定账户，避免误用其他筛选快照');return paperMarketScreen.signal(strategyId,profile.screenId);}});
 const paperLiveFeed = createPaperLiveFeed({projectRoot,python:pythonExecutable,desk:paperDesk,marketCenter});
+const paperCollectionLink=createPaperCollectionLink({projectRoot,python:pythonExecutable,desk:paperDesk,marketCenter,feed:paperLiveFeed,trader:paperIntradayTrader,timers:process.env.MQUANT_RESEARCH_PREVIEW!=='1'});
+const paperAccountSetup=createPaperAccountSetup({desk:paperDesk,signalProvider:strategyId=>buildPaperSignal(strategyId),screenProvider:id=>paperMarketScreen.setupSignal(id),quoteProvider:(provider,codes)=>marketCenter.cachedBatch(codes).providers.find(row=>row.provider===provider)?.data||[]});
 const historyCatalog=createHistoryCatalog({projectRoot,platformRoot:root});
 const historyBackfill=createHistoryBackfill({projectRoot});
 if (process.env.MQUANT_RESEARCH_PREVIEW !== '1') {
@@ -9997,6 +10005,12 @@ function handlePaperRequest(req, res, pathname) {
     '/paper/api/desk/receipt':()=>paperDesk.receipt(Object.fromEntries(new URL(req.url,'http://localhost').searchParams)),
     '/paper/api/desk/live-state':()=>paperLiveFeed.status(),
     '/paper/api/desk/live-report':()=>paperLiveFeed.report(),
+    '/paper/api/desk/intraday-state':()=>paperIntradayTrader.status(),
+    '/paper/api/desk/collection-state':()=>paperCollectionLink.status(),
+    '/paper/api/desk/collection-minute':()=>paperCollectionLink.minute(new URL(req.url,'http://localhost').searchParams.get('code')),
+    '/paper/api/desk/setup-catalog':()=>buildExecutionCatalog(),
+    '/paper/api/desk/screen-state':()=>paperMarketScreen.status(),
+    '/paper/api/desk/screen-result':()=>{const params=new URL(req.url,'http://localhost').searchParams;if([...params.keys()].length!==new Set(params.keys()).size)throw Error('不接受重复筛选参数');return paperMarketScreen.details(Object.fromEntries(params));},
     '/paper/api/replay/instruction-contract':()=>paperReplay.instructionContract(),
     '/paper/api/replay/accounts':()=>paperReplay.accounts(),
     '/paper/api/replay/export':()=>paperReplay.exportAccount(),
@@ -10028,8 +10042,8 @@ function handlePaperRequest(req, res, pathname) {
     try{sendJson(res,paperReplay.status());}catch(e){sendError(res,e.message,400);}return true;
   }
   const paperWrites={
-    '/market-center/api/start':body=>{if(body.expected_revision!==marketCenter.status().revision)throw Error('中心配置已变化，请刷新');return marketCenter.start(body);},
-    '/market-center/api/pause':()=>marketCenter.pause(),
+    '/market-center/api/start':body=>{if(body.expected_revision!==marketCenter.status().revision)throw Error('中心配置已变化，请刷新');return marketCenter.start({codes:body.codes});},
+    '/market-center/api/pause':()=>{if(paperCollectionLink.status().enabled)paperCollectionLink.pause('统一行情中心已人工暂停，联动同步停止');return marketCenter.pause();},
     '/market-center/api/once':body=>{if(body.expected_revision!==marketCenter.status().revision)throw Error('中心配置已变化，请刷新');return marketCenter.once(body);},
     '/market-center/api/master-sync':()=>marketCenter.syncLibrary(),
     '/market-center/api/registry-fetch':()=>marketRegistry.fetch(),
@@ -10037,12 +10051,20 @@ function handlePaperRequest(req, res, pathname) {
     '/market-center/api/registry-rollback':body=>marketRegistry.rollback(body),
     '/market-center/api/master-upsert':body=>{if(body.expected_revision!==marketCenter.status().revision)throw Error('主表已变化，请刷新');return marketCenter.upsertMaster(body.records,{source:'manual-unverified'});},
     '/paper/api/desk/begin':body=>paperDesk.begin(body),
-    '/paper/api/desk/action':body=>paperDesk.action(body),
+    '/paper/api/desk/action':body=>{const result=paperDesk.action(body);if(['manual-takeover','pause-trading','kill'].includes(body.action)||body.action==='signals'&&body.enabled===false){if(paperCollectionLink.status().enabled)paperCollectionLink.pause('人工操作已暂停账户联动；重新开启前请核对手工委托');else if(paperIntradayTrader.status().running)paperIntradayTrader.pause('人工操作已暂停策略执行；重新开启前请核对手工委托');}return result;},
+    '/paper/api/desk/setup-preview':body=>paperAccountSetup.preview(body),
+    '/paper/api/desk/setup-create':body=>paperAccountSetup.create(body),
+    '/paper/api/desk/screen-start':body=>paperMarketScreen.start(body),
+    '/paper/api/desk/screen-cancel':()=>paperMarketScreen.cancel(),
     '/paper/api/desk/restore':body=>paperDesk.restore(body),
     '/paper/api/desk/preview':body=>paperDesk.preview(body),
-    '/paper/api/desk/live-start':body=>paperLiveFeed.start(body),
-    '/paper/api/desk/live-pause':()=>paperLiveFeed.pause(),
+    '/paper/api/desk/live-start':body=>paperLiveFeed.start({...body,paper_collection:false}),
+    '/paper/api/desk/live-pause':()=>{if(paperCollectionLink.status().enabled)paperCollectionLink.pause('账户行情接收已暂停，采集联动同步停止');paperIntradayTrader.pause('账户行情接收已暂停，策略执行同步暂停');return paperLiveFeed.pause();},
     '/paper/api/desk/live-once':body=>paperLiveFeed.once(body),
+    '/paper/api/desk/intraday-start':body=>paperIntradayTrader.startWithFeed({...body,paper_collection:false},paperLiveFeed),
+    '/paper/api/desk/intraday-pause':()=>{if(paperCollectionLink.status().enabled)paperCollectionLink.pause();return paperIntradayTrader.pause();},
+    '/paper/api/desk/collection-start':body=>paperCollectionLink.start(body),
+    '/paper/api/desk/collection-pause':()=>paperCollectionLink.pause(),
     '/paper/api/replay/begin':body=>paperReplay.begin(body),
     '/paper/api/replay/action':body=>paperReplay.action(body),
     '/paper/api/replay/instruction-preview':body=>paperReplay.previewInstruction(body),

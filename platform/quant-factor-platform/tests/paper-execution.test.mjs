@@ -7,6 +7,18 @@ const action=(s,body)=>executePaperAction(s,{account_id:s.id,expected_revision:s
 const order=(s,body={})=>action(s,{action:'order',code:'SIM001',side:'buy',type:'limit',price:10.05,qty:300,...body});
 function tick(s,body={}) {const previous=s.quotes[body.code||'SIM001'];const time=new Date(Date.parse(s.clock)+1000).toISOString();return {source:s.sourceBinding,code:body.code||'SIM001',sequence:(previous?.sequence||0)+1,sourceTime:time,last:1000,bid:999,ask:1001,bidSize:200,askSize:200,availableVolume:100,lowerLimit:900,upperLimit:1100,status:'trading',phase:'continuous',volumeUnit:'share',...body};}
 const feed=(s,body={})=>{const q=tick(s,body);return action(s,{action:'tick',tick:q,now:q.sourceTime});};
+
+test('expired strategy remainders release reservations while manual orders and earlier fills remain',()=>{
+  let s=action(create(),{action:'signals',enabled:true});const expires=new Date(Date.parse(s.clock)+2000).toISOString();
+  s=action(s,{action:'signal',source_binding:s.sourceBinding,strategy_id:'expiry',signal_id:'one',code:'SIM001',side:'buy',price:10.05,qty:300,expires_at:expires,intent_id:'expiry-one'});
+  s=order(s,{price:9.9,qty:100});s=feed(s);assert.equal(s.trades.length,1);assert.equal(s.trades[0].intentId,'expiry-one');const cash=s.cash;
+  s=feed(s);const expired=s.orders.find(o=>o.strategyId);assert.equal(expired.status,'已失效');assert.equal(expired.filled,100);assert.equal(expired.reserve,0);assert.equal(s.orders.find(o=>!o.strategyId).status,'待成交');assert.equal(s.cash,cash);assert.equal(s.positions.SIM001.qty,100);assert.equal(auditPaperExecution(s).ok,true);
+});
+
+test('an expired signal never fills even when its first later tick has liquidity',()=>{
+  let s=action(create(),{action:'signals',enabled:true});s=action(s,{action:'signal',source_binding:s.sourceBinding,strategy_id:'expiry',signal_id:'first',code:'SIM001',side:'buy',price:10.05,qty:300,expires_at:new Date(Date.parse(s.clock)+1000).toISOString()});
+  s=feed(s);assert.equal(s.orders[0].status,'已失效');assert.equal(s.trades.length,0);assert.equal(paperReservation(s).cash,0);assert.equal(auditPaperExecution(s).ok,true);
+});
 test('new account is isolated, virtual labelled, limits editable only by verified account creation',()=>{const s=create(),v=paperExecutionView(s);assert.equal(v.source,'virtual');assert.equal(v.brokerExecutionAllowed,false);assert.equal(v.total,1000000);assert.equal(v.integrity.ok,true);assert.equal(s.orders.length,0);assert.throws(()=>create({initialCash:0}));assert.throws(()=>create({codes:['000001']}));});
 test('order reserves funds without filling current quote; next event partially fills and fees are cumulative',()=>{
   let s=order(create());const id=s.orders[0].id,reserve=s.orders[0].reserve;assert.ok(reserve>300000);assert.equal(s.trades.length,0);

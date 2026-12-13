@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>M-quant · 回测同步数据</title><link rel="stylesheet" href="/paper/assets/css/backtest.css"><link rel="stylesheet" href="/paper/assets/css/backtest-data.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>M-quant · 回测同步数据</title><link rel="stylesheet" href="/paper/assets/css/backtest.css"><link rel="stylesheet" href="/paper/assets/css/backtest-data.css"><script>document.documentElement.dataset.theme='light';if(new URLSearchParams(location.search).get('embedded')==='1')document.documentElement.dataset.embedded='true';</script><link rel="stylesheet" href="/paper/assets/css/platform-light.css?v=20261213-light" /></head>
 <body><main class="workspace received-workspace">
-  <header class="page-head"><div><p class="eyebrow">M-QUANT / PAPER DATA</p><h1>回测同步数据</h1><p class="muted">专门查看模拟盘已接收的独立副本、数据范围和关联账户。</p></div><nav aria-label="模拟盘模块"><a href="/paper/">模拟盘工作台</a><a href="/paper/backtest/">回测联动</a><button id="received-refresh" type="button">刷新列表</button></nav></header>
+  <header class="page-head"><div><p class="eyebrow">M-QUANT / PAPER DATA</p><h1>回测同步数据</h1><p class="muted">专门查看模拟盘已接收的独立副本、数据范围和关联账户。</p></div><nav aria-label="模拟盘模块"><a href="/#paper">模拟盘逻辑链</a><a href="/paper/backtest/">回测联动</a><button id="received-refresh" type="button">刷新列表</button></nav></header>
   <p class="received-notice">只读模拟盘接收目录，不读取回测源或发送队列。行情仅显示至关联账户当前模拟日；完整参考报告与未来记录不在此导出。</p>
   <p id="received-message" role="status" aria-live="polite">正在读取接收目录…</p>
   <div id="received-counts" class="metrics received-counts" aria-label="已接收数据概况"></div>
@@ -21,4 +21,4 @@
     <div><h3 id="received-bars-title">选择股票查看最近30条可见日K</h3><p id="received-bars-message" role="status"></p><div class="received-scroll"><table><thead><tr><th>日期</th><th>开盘</th><th>最高</th><th>最低</th><th>收盘</th><th>成交量 / 股</th></tr></thead><tbody id="received-bars"></tbody></table></div></div></div>
   </section>
   <footer>本模块不修改数据、不推进账户、不采集行情。进入关联账户后才能执行模拟操作。</footer>
-</main><script type="module" src="/paper/assets/js/backtest-data.js"></script></body></html>
+</main><script type="module" src="/paper/assets/js/backtest-data.js"></script><script src="/paper/assets/js/platform-embed.js?v=20261213-light"></script></body></html>

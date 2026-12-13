@@ -2,7 +2,8 @@
    5. Canvas 绘制
    ========================================================= */
 /* 图表配色：涨红跌绿，均线按周期固定配色 */
-const MA_COLORS = { 5: '#eef3f9', 10: '#ffd166', 20: '#c792ea', 30: '#4dd0e1', 60: '#7aa2ff' };
+const chartInk=(dark,light)=>document.documentElement?.dataset.theme==='light'?light:dark;
+const MA_COLORS = { 5: chartInk('#eef3f9','#476883'), 10: chartInk('#ffd166','#9c7514'), 20: chartInk('#c792ea','#8050a6'), 30: chartInk('#4dd0e1','#0a8191'), 60: chartInk('#7aa2ff','#3e6cbd') };
 const UP_COLOR = '#ff4d5e';
 const DOWN_COLOR = '#12c98c';
 
@@ -62,7 +63,7 @@ function draw() {
   }
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.clearRect(0, 0, CW, CH);
-  ctx.fillStyle = '#070b11';
+  ctx.fillStyle = chartInk('#070b11','#ffffff');
   ctx.fillRect(0, 0, CW, CH);
 
   const lineMode = d.mode === 'line';
@@ -85,7 +86,7 @@ function draw() {
   const volTop = priceBot + gap, volBot = volTop + volH;
   const subTop = volBot + gap, subBot = subTop + subH;
 
-  ctx.strokeStyle = '#141c28';
+  ctx.strokeStyle = chartInk('#141c28','#dce4ed');
   ctx.lineWidth = 1;
   [priceBot, volBot].forEach(y => {
     ctx.beginPath(); ctx.moveTo(0, y + 0.5); ctx.lineTo(CW, y + 0.5); ctx.stroke();
@@ -197,7 +198,7 @@ function drawCandleChart(d, g) {
   }
 
   if (state.ind === 'BOLL' && d.boll) {
-    [['up', '#ff9f43'], ['mid', '#e3b25c'], ['low', '#4f9dff']].forEach(([key, color]) => {
+    [['up', '#ff9f43'], ['mid', chartInk('#e3b25c','#99711d')], ['low', '#4f9dff']].forEach(([key, color]) => {
       ctx.strokeStyle = color;
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -273,7 +274,7 @@ function drawSub(d, g, v) {
       ctx.fillStyle = val >= 0 ? 'rgba(255,77,94,.85)' : 'rgba(18,201,140,.85)';
       ctx.fillRect(x - bw / 2, Math.min(y, zero), bw, Math.max(1, Math.abs(zero - y)));
     }
-    [['dif', '#eef3f9'], ['dea', '#ffd166']].forEach(([k, color]) => {
+    [['dif', chartInk('#eef3f9','#476883')], ['dea', chartInk('#ffd166','#9c7514')]].forEach(([k, color]) => {
       ctx.strokeStyle = color;
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -308,7 +309,7 @@ function drawSub(d, g, v) {
       ctx.textAlign = 'right';
       ctx.fillText(String(lv), CW - 8, yOf(lv));
     });
-    [['K', '#eef3f9'], ['D', '#ffd166'], ['J', '#c792ea']].forEach(([k, color]) => {
+    [['K', chartInk('#eef3f9','#476883')], ['D', chartInk('#ffd166','#9c7514')], ['J', chartInk('#c792ea','#8050a6')]].forEach(([k, color]) => {
       ctx.strokeStyle = color;
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -333,7 +334,7 @@ function drawSub(d, g, v) {
       ctx.textAlign = 'right';
       ctx.fillText(String(lv), CW - 8, yOf(lv));
     });
-    [['6', '#eef3f9'], ['12', '#ffd166'], ['24', '#c792ea']].forEach(([k, color]) => {
+    [['6', chartInk('#eef3f9','#476883')], ['12', chartInk('#ffd166','#9c7514')], ['24', chartInk('#c792ea','#8050a6')]].forEach(([k, color]) => {
       ctx.strokeStyle = color;
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -361,7 +362,7 @@ function drawSub(d, g, v) {
       ctx.textAlign = 'right';
       ctx.fillText(String(lv), CW - 8, yOf(lv));
     });
-    ctx.strokeStyle = '#ffd166';
+    ctx.strokeStyle = chartInk('#ffd166','#9c7514');
     ctx.lineWidth = 1;
     ctx.beginPath();
     let st = false;
@@ -388,7 +389,7 @@ function drawSub(d, g, v) {
       }
     }
     const yOf = x => bot - clamp(x, 0, mx) / mx * (bot - top);
-    [['pdi', '#ff4d5e'], ['mdi', '#12c98c'], ['adx', '#ffd166'], ['adxr', '#7aa2ff']].forEach(([k, color]) => {
+    [['pdi', '#ff4d5e'], ['mdi', '#12c98c'], ['adx', chartInk('#ffd166','#9c7514')], ['adxr', chartInk('#7aa2ff','#3e6cbd')]].forEach(([k, color]) => {
       ctx.strokeStyle = color;
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -514,7 +515,7 @@ function drawLineChart(d, g) {
     const x = xOf(i), y = yOf(pts[i].p);
     if (i === 0 || (d.splits || []).includes(i)) ctx.moveTo(x, y); else ctx.lineTo(x, y);
   }
-  ctx.strokeStyle = '#e6eefb';
+  ctx.strokeStyle = chartInk('#e6eefb','#244b6b');
   ctx.lineWidth = 1.4;
   ctx.shadowColor = 'rgba(230,238,251,.35)';
   ctx.shadowBlur = 4;
@@ -528,7 +529,7 @@ function drawLineChart(d, g) {
     const x = xOf(i), y = yOf(pts[i].avg);
     if (i === 0 || pts[i-1].avg == null || (d.splits || []).includes(i)) ctx.moveTo(x, y); else ctx.lineTo(x, y);
   }
-  ctx.strokeStyle = '#e3b25c';
+  ctx.strokeStyle = chartInk('#e3b25c','#99711d');
   ctx.lineWidth = 1;
   ctx.stroke();
 
@@ -594,7 +595,7 @@ function drawAxisTag(x, y, text, color) {
   const w = ctx.measureText(text).width + 10;
   ctx.fillStyle = color;
   ctx.fillRect(x - w, y - 8, w, 16);
-  ctx.fillStyle = '#0a0f16';
+  ctx.fillStyle = chartInk('#0a0f16','#edf4fa');
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(text, x - w / 2, y);
@@ -605,9 +606,9 @@ function drawTimeTag(x, y, text, g) {
   const w = ctx.measureText(text).width + 10;
   let tx = x - w / 2;
   tx = clamp(tx, 2, CW - w - 2);
-  ctx.fillStyle = '#232e3f';
+  ctx.fillStyle = chartInk('#232e3f','#d4e1ec');
   ctx.fillRect(tx, y - 8, w, 16);
-  ctx.fillStyle = '#cfd9e6';
+  ctx.fillStyle = chartInk('#cfd9e6','#304d65');
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(text, tx + w / 2, y);

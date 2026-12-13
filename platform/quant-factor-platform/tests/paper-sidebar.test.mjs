@@ -14,7 +14,7 @@ async function fixture(run) {
 }
 test('paper lives in left navigation and collection controls no longer occupy a right rail',()=>{
   const html=readFileSync(new URL('../index.html',import.meta.url),'utf8'),css=readFileSync(new URL('../assets/styles.css',import.meta.url),'utf8');
-  const top=html.slice(html.indexOf('<header'),html.indexOf('</header>'));assert.doesNotMatch(top,/href="\/paper\//);assert.doesNotMatch(html,/<aside class="paper-side-column"/);assert.match(html,/<a class="paper-nav-link" href="\/paper\/"/);assert.match(html,/id="collection-source-controls"/);
+  const top=html.slice(html.indexOf('<header'),html.indexOf('</header>'));assert.doesNotMatch(top,/href="\/paper\//);assert.doesNotMatch(html,/<aside class="paper-side-column"/);assert.match(html,/<a class="paper-nav-link" href="#paper"/);assert.match(html,/id="collection-source-controls"/);
 });
 test('right sidebar shows actual coverage/dates and escaped per-stock results without triggering downloads',()=>fixture(async({fields,calls})=>{
   assert.equal(fields.get('ready').textContent,'1/1');assert.match(fields.get('summary').textContent,/目标每股250根/);assert.equal(calls.length,1);assert.equal(calls[0].url,'/market-data-api/tdx/history/status');assert.equal(fields.get('results').children.length,1);

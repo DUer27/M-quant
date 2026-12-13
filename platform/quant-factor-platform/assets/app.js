@@ -3749,6 +3749,7 @@ function showView(viewName) {
     const target = button.dataset.viewTarget;
     button.classList.toggle('active', target === (groupName || resolvedView));
   });
+  document.querySelector('.paper-nav-link')?.classList.toggle('active',resolvedView==='paper');
 
   elements.subnavs.forEach((subnav) => {
     const isVisible = groupName && subnav.dataset.viewSubnav === groupName;
@@ -3761,7 +3762,7 @@ function showView(viewName) {
     button.setAttribute('aria-selected', String(isActive));
   });
   const linkedHash = resolvedView === 'backtest-center' ? '#investor-research'
-    : ['data-collection', 'factor-activity'].includes(resolvedView) ? `#${resolvedView}` : null;
+    : ['data-collection', 'factor-activity','paper'].includes(resolvedView) ? `#${resolvedView}` : null;
   const currentDeepLink = typeof parseDeepLinkHash === 'function' ? parseDeepLinkHash(window.location.hash) : (window.location.hash === '#data-collection' ? 'data-collection' : window.location.hash === '#factor-activity' ? 'factor-activity' : window.location.hash === '#investor-research' ? 'backtest-center' : null);
   if (linkedHash && currentDeepLink !== resolvedView) {
     window.history.replaceState(null, '', linkedHash);
@@ -4595,6 +4596,8 @@ import { mountDataCollectionCenter } from './data-collection.js';
 mountDataCollectionCenter();
 import { bindInvestorResearchNavigation } from './investor-research-navigation.js';
 bindInvestorResearchNavigation({ showView, syncCollapsibleData });
+import {mountPaperWorkspace} from './paper-workspace.js';
+mountPaperWorkspace();
 import { parseDeepLinkHash } from './view-route.js';
 const openDeepLinkView = () => {
   const view = parseDeepLinkHash(window.location.hash);

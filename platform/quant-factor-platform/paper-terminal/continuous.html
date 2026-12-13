@@ -1,17 +1,182 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>M-quant · 连续模拟盘</title><link rel="stylesheet" href="/paper/assets/css/continuous.css"></head>
-<body><header><div><a href="/paper/">M-quant PAPER</a><h1>连续模拟盘</h1></div><nav><a href="/paper/">行情图表 / 历史回放</a><a href="/#data-collection/market-center">统一行情中心</a><a href="/#data-collection">数据采集与历史管理</a><button id="refresh">刷新状态</button></nav></header>
-<main><div id="notice" role="status" aria-live="polite">正在读取账户…</div><section id="uncertain" class="warning" hidden><b>上次操作尚未确认结果</b><p id="uncertainText"></p><button id="retry">用原请求编号重试</button><button id="resolve">读取账户核对结果</button><p>请求会保存在本机浏览器。请先核对结果，再进行其他操作。</p></section>
-<section class="panel intro"><div><span id="sourceBadge" class="badge">等待账户</span><h2>先虚拟演练，再接实际行情实测</h2><p>共享资金、多股委托、下一条新行情撮合；虚拟价格仅用于验证流程。此模块独立保存账户，历史回放账户继续保留。</p></div><div><strong id="health">尚未核对</strong><p id="clock">—</p><small id="accountId"></small></div></section>
-<section class="panel" id="livePanel"><div class="row"><h2>实际报价接入</h2><strong id="liveStatus">正在读取实际源状态</strong></div><div class="row"><label>主报价来源<select id="liveProvider"><option value="sina">新浪报价 · 腾讯交叉核对</option><option value="tencent">腾讯报价 · 新浪交叉核对</option><option value="tdx" disabled>通达信接口保留 · 时钟和单位待验证</option></select></label><label>股票代码<input id="liveCodes" value="000001,600036,600519"></label><button id="liveBegin" class="primary">新建独立实际报价账户</button><button id="liveOnce">获取一次实际报价</button><button id="liveStart">自动获取实际报价</button><button id="livePause">暂停实际报价采集</button></div><p id="liveDetails" class="hint">先接3只；采集开关与原数据采集页独立。默认每3秒一次整池批量请求，失败退让，成功恢复；关闭网页后本地服务继续，重启后暂停。</p><p class="warning" id="liveModelNote">真实数据不等于真实成交：本模式使用两来源核对后的报价、时间、量单位与来源价格边界；从同日连续样本累计成交量之差取1%作为模拟容量，并受买卖盘口量限制。首次样本、重复、量倒退或断线超过15秒均不提供新增撮合容量。停复牌状态仅由新鲜报价和时段推断，不能还原实际排队。仅产生纸面估算成交。</p><details><summary>本轮来源时间、延迟与跳过原因</summary><pre id="liveEvidence">等待实际样本</pre></details><p id="liveReport" class="hint"></p></section>
-<section class="panel"><div class="row"><h2>账户与运行</h2><span id="runState">尚无账户</span></div><div class="row"><label>样本数<input id="count" type="number" min="1" max="50" value="3"></label><label>初始资金（元）<input id="initialCash" type="number" min="1000" max="100000000" step="0.01" value="1000000"></label><button id="begin" class="primary">新建虚拟账户</button><label>已保存账户<select id="accounts"><option value="">正在读取</option></select></label><button id="restore">恢复所选账户</button></div><p class="hint">新建不会覆盖旧账户；恢复与服务重启后暂停撮合和信号接收，需核对后手动恢复。</p><div class="row controls"><button id="run">自动推进虚拟行情</button><button id="pause">暂停行情推进</button><button id="step">推进一批新行情</button><button id="nextDay">下一虚拟日</button><button id="resumeTrading">开启模拟委托与撮合</button><button id="pauseTrading">暂停委托与撮合</button><button id="kill" class="danger">紧急暂停并撤余单</button></div><p class="hint">虚拟模式：每1秒推进30秒模拟时间；每批覆盖整个样本池。关闭网页后本地服务仍会推进。下一虚拟日仅用于T+1流程演练，不代表真实交易日历。</p></section>
-<section class="metrics" aria-label="模拟账户资产"><article><label>总权益</label><strong id="total">—</strong></article><article><label>可用资金</label><strong id="availableCash">—</strong></article><article><label>挂单预留</label><strong id="reservedCash">—</strong></article><article><label>持仓市值</label><strong id="mv">—</strong></article><article><label>累计盈亏</label><strong id="pnl">—</strong></article><article><label>当日盈亏</label><strong id="dayPnl">—</strong></article></section>
-<div class="two-col"><section class="panel"><h2>股票行情与可卖持仓</h2><p class="hint">可卖数量已扣除T+1锁定和卖单预留；持仓估值来自最近已知报价，过期时会标注并禁止新增买入。</p><div class="table" id="quotes"></div></section>
-<section class="panel"><h2>新建模拟委托</h2><form id="orderForm"><div class="form-grid"><label>股票<select id="code"></select></label><label>方向<select id="side"><option value="buy">买入</option><option value="sell">卖出</option></select></label><label>类型<select id="type"><option value="limit">限价</option><option value="market">保护市价（IOC）</option></select></label><label>有效期<select id="tif"><option value="DAY">当日有效 DAY</option><option value="IOC">首次新行情后余量失效 IOC</option></select></label><label>价格（元）<input id="price" type="number" min="0.01" step="0.01" value="10.05"></label><label>数量（股）<input id="qty" type="number" min="1" step="1" value="300"></label></div><div class="row"><button id="preview" type="button">只读预检</button><button id="submit" class="primary" type="submit">提交模拟委托</button></div></form><p id="previewResult" role="status" class="hint">预检不保存委托。提交后等待下一条新行情，不按当前报价立即成交。</p><details><summary>风控与成交模型</summary><p>单笔含费预算20%、单股含挂单40%、总敞口90%、当日权益回撤5%暂停。行情最大有效延迟15秒，未来时钟容差2秒。费用采用当前项目的模型费率，最低佣金按整笔委托累计一次。</p><p>保护市价为最多0.5%保护幅度的本地IOC模型。100股整手，零股仅可全部卖出可卖余量。按新事件对手价和明确可消费股数尝试部分成交，不还原真实排队。</p></details></section></div>
-<section class="panel"><div class="row"><h2>委托管理</h2><label>筛选<select id="orderFilter"><option value="all">全部可见委托</option><option value="open">待成交 / 部分成交</option><option value="done">已结束</option><option value="archived">已删除记录</option></select></label><strong id="orderCount">—</strong></div><div id="amendPanel" class="warning" hidden><form id="amendForm"><b id="amendTitle"></b><div class="row"><label>新委托价（元）<input id="amendPrice" type="number" min="0.01" step="0.01"></label><label>剩余新委托数量（股）<input id="amendQty" type="number" min="1" step="1"></label><button type="submit">提交改单</button><button id="dismissAmend" type="button">关闭</button></div><p>改单原子撤旧建新；校验失败原挂单不变。已成交部分保留且不可修改。策略挂单仅可撤单。</p></form></div><div class="table" id="orders"></div><p class="hint">删除正在挂单会先撤销剩余部分，再隐藏记录；恢复仅恢复显示，不会再次挂单。已成交记录、资金和持仓不可通过删除撤销。界面最多显示200条，完整记录可导出。</p></section>
-<div class="two-col"><section class="panel"><div class="row"><h2>权益曲线</h2><span id="chartRange"></span></div><canvas id="equityChart" aria-label="模拟账户权益曲线" role="img"></canvas><p class="hint">横轴为已接收的行情事件时间，纵轴为总权益（元）；记录最近5000个事件。不是正式分钟K线。</p></section><section class="panel"><h2>运行与风控记录</h2><div id="events" class="event-list"></div></section></div>
-<section class="panel"><div class="row"><h2>成交与资金报表</h2><button id="exportJson">导出完整账本 JSON</button><button id="exportTrades">导出成交 CSV</button><button id="exportFlows">导出资金流水 CSV</button><span id="tradeStats"></span></div><details open><summary>成交回执 · 最近200条</summary><div class="table" id="trades"></div></details><details><summary>资金流水 · 最近200条</summary><div class="table" id="flows"></div></details></section>
-<section class="panel"><details id="strategyPanel"><summary>策略信号接口 · 接收意图与回执</summary><p>接收外部策略给出的买卖意图，不执行策略代码。所有信号仍经过相同风控，下一新行情才可成交。同一策略 / 信号 / 股票组合只消费一次。</p><div class="row"><strong id="signalState">已关闭</strong><button id="signals">开启信号接收</button></div><div class="row"><label>策略编号<input id="strategyId" value="virtual-demo"></label><label>信号编号<input id="signalId" placeholder="每条信号唯一"></label><button id="sendSignal">以上方委托参数提交信号</button></div><p class="hint">关闭接收会撤销该通道未完成委托。每次成功回执包含订单编号；成交表保留策略与信号编号。</p></details></section>
-<section class="panel"><details><summary>进阶：逐事件数据接口 · 保留严格门槛</summary><p>本入口用于具备明确证券状态及逐事件流量的数据源，与上方公开报价估算模型分开保存。严格接口账户不生成虚拟价格，需要由适配器核对源时钟、股数单位、证券状态、价格边界和逐事件流量，绑定后才能送行情。公开报价估算成交不能作为真实成交证明。</p><div class="row"><label>股票代码（逗号分隔，最多50只）<input id="externalCodes" value="000001,600036,600519"></label><button id="beginExternal">新建严格接口待接入账户</button><button id="contract">查看行情接入约定</button></div><pre id="contractText" hidden></pre><div id="bindingPanel" hidden><div class="row"><label>适配器标识<input id="binding" value="external.local.v1"></label><label class="check"><input id="verified" type="checkbox">已核对该来源的时钟、单位、证券状态及逐事件流量</label><button id="bind">记录来源核对声明</button></div><p class="hint">此声明不等同自动验证或完成实测。不能将累计成交量或重复快照盘口量反复当成新增可成交量。空账户绑定后不允许混入其他来源。</p></div></details></section>
-<section class="panel"><div class="row"><h2>本版本虚拟验收</h2><strong id="selfcheck">正在读取</strong></div><p id="selfcheckDetail"></p><p class="warning">虚拟验收与实际源实测分别记录。实际样本状态见上方实际报价接入报告；还需持续检查延迟、断线恢复、价格和量单位、停复牌与价格边界。报价模型成交不是交易所实际成交证明，短时通过也不代表长期稳定。</p></section>
-<footer>本地纸面模拟，无券商下单功能。模型尚未覆盖完整交易日历、集合竞价、企业行动、真实盘口排队和交易所全部规则。</footer></main><script src="/paper/assets/js/continuous.js"></script></body></html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>
+    (()=>{
+      if(new URLSearchParams(window.location.search).get('embedded')==='1'){document.documentElement.dataset.embedded='true';return;}
+      if(window.parent!==window)return;
+      const aliases={marketScreen:'screen',accountSetup:'setup',liveWorkspace:'execution',livePanel:'execution',intradayPanel:'plan',holdingsPanel:'monitor',ordersPanel:'monitor',manualOrder:'monitor',virtualControls:'monitor',riskPanel:'monitor',assetsPanel:'monitor',reportPanel:'review',equityPanel:'review',accountPanel:'accounts',overviewPanel:'accounts',advancedTools:'tools',strategyPanel:'tools'};
+      const hash=window.location.hash.slice(1),page=['screen','setup','execution','plan','monitor','review','accounts','tools'].includes(hash)?hash:Object.hasOwn(aliases,hash)?aliases[hash]:null;
+      window.location.replace('/#paper'+(page?'/'+page:''));
+    })();
+  </script>
+  <title>M-quant · 连续模拟盘</title>
+  <link rel="stylesheet" href="/paper/assets/css/continuous.css?v=20261213-light">
+<script>document.documentElement.dataset.theme='light';if(new URLSearchParams(location.search).get('embedded')==='1')document.documentElement.dataset.embedded='true';</script><link rel="stylesheet" href="/paper/assets/css/platform-light.css?v=20261213-light" />
+<link rel="stylesheet" href="/paper/assets/css/account-workspace.css?v=20261213-guided-accounts"></head>
+<body>
+<header class="site-header">
+  <div><a href="#flow" data-page-link="flow">M-quant PAPER</a><h1>模拟盘</h1></div>
+  <nav aria-label="页面导航"><a href="#flow" data-page-link="flow">逻辑链</a><a href="/paper/">行情与历史回放</a><a href="/#data-collection/market-center">统一行情中心</a><button id="refresh">刷新状态</button></nav>
+</header>
+<div class="paper-layout" id="paperLayout" data-page="flow">
+  <aside class="panel workflow workflow-rail" id="workflowPanel" aria-labelledby="workflowTitle">
+    <div class="row section-heading workflow-rail-heading"><h2 id="workflowTitle" tabindex="-1">模拟盘逻辑链</h2><button id="workflowToggle" type="button" aria-controls="workflowContent" aria-expanded="true">收起</button></div>
+    <div class="flow-intro"><span class="badge external">PAPER · 模拟交易</span><h2>从策略到模拟成交，一步一步完成</h2><p>先选择要做的环节，再进入对应功能。首次使用按顺序进行；已有账户可直接进入联动或盘中观察。</p><p id="flowAccount" class="flow-account">正在读取当前账户…</p></div>
+    <div id="workflowContent" class="workflow-content">
+    <p class="hint workflow-caption">点击环节进入功能 · 问号查看操作指引</p>
+    <ol class="workflow-steps"><li><div class="workflow-step-heading"><a class="workflow-link" href="#screen" data-guide-target="marketScreen"><span class="step-number">1</span><strong>选策略与股票</strong></a><details class="step-help"><summary aria-label="选策略与股票指引" title="选策略与股票指引">?</summary><div class="step-help-body"><p><b>这一步</b>选择策略、日K日期和股票数量，点击“按策略开始筛选”；也可直接在第2步读取已有平台策略。</p><p><b>接下来</b>检查结果与数据日期，点击“使用此结果配置模拟账户”。</p></div></details></div><small>筛选候选股票</small><p class="flow-result">得到策略候选股票</p><span class="flow-enter" aria-hidden="true">进入功能 →</span></li><li><div class="workflow-step-heading"><a class="workflow-link" href="#setup" data-guide-target="accountSetup"><span class="step-number">2</span><strong>配置并创建账户</strong></a><details class="step-help"><summary aria-label="配置并创建账户指引" title="配置并创建账户指引">?</summary><div class="step-help-body"><p><b>这一步</b>选择“实际报价模拟”，核对初始资金、股票目标和建议比例；编辑后重新分析，再点击“按草案创建暂停账户”。</p><p><b>接下来</b>账户总览出现正确的策略名和真实股票代码后，先到第3步核对数据，再到第4步开启联动。</p></div></details></div><small>核对资金和目标</small><p class="flow-result">得到绑定策略的独立账户</p><span class="flow-enter" aria-hidden="true">进入功能 →</span></li><li><div class="workflow-step-heading"><a class="workflow-link" href="#execution" data-guide-target="intradayPanel"><span class="step-number">3</span><strong>开启采集与联动</strong></a><details class="step-help"><summary aria-label="开启采集与联动指引" title="开启采集与联动指引">?</summary><div class="step-help-body"><p><b>这一步</b>确认当前账户、股票池、策略编号，再点击“开启采集与交易联动”；盘前可安排等待开盘。</p><p><b>接下来</b>开盘后在第4步查看行情新鲜度、策略计划与委托；信号过期或未准入时先查看阻断原因。</p></div></details></div><small>等待开盘与有效信号</small><p class="flow-result">按股票池接入分钟与报价</p><span class="flow-enter" aria-hidden="true">进入功能 →</span></li><li><div class="workflow-step-heading"><a class="workflow-link" href="#monitor" data-guide-target="holdingsPanel"><span class="step-number">4</span><strong>盘中持续观察</strong></a><details class="step-help"><summary aria-label="盘中持续观察指引" title="盘中持续观察指引">?</summary><div class="step-help-body"><p><b>这一步</b>持续查看采集源时间、持仓、委托和风控记录；系统按间隔自动采集与检查信号，无需反复点击开启。</p><p><b>接下来</b>需要改委托时先人工接管；收盘后到第5步核对成交与资金。</p></div></details></div><small>需要时人工接管</small><p class="flow-result">跟踪委托、成交与账户风控</p><span class="flow-enter" aria-hidden="true">进入功能 →</span></li><li><div class="workflow-step-heading"><a class="workflow-link" href="#review" data-guide-target="reportPanel"><span class="step-number">5</span><strong>收盘核对与复盘</strong></a><details class="step-help"><summary aria-label="收盘核对与复盘指引" title="收盘核对与复盘指引">?</summary><div class="step-help-body"><p><b>这一步</b>核对成交、费用、资金流水和权益曲线，按需导出完整账本。</p><p><b>接下来</b>下个交易日检查策略信号和数据日期；需调整股票池时重新筛选并创建对应账户，再显式开启联动。</p></div></details></div><small>下个交易日重新检查</small><p class="flow-result">核对结果，准备下次交易</p><span class="flow-enter" aria-hidden="true">进入功能 →</span></li></ol>
+    <div class="workflow-next" role="status"><span id="workflowAdvice">正在核对当前账户，稍后显示下一步建议。</span><a id="workflowNext" href="#screen" data-guide-target="marketScreen">前往对应位置 →</a></div>
+    <p class="hint workflow-routine">盘中：自动采集与检查信号 → 查看委托 / 成交 / 风控 → 必要时人工接管。收盘或服务重启后暂停，下次需重新开启；相同信号不会反复下单。</p>
+    <nav class="flow-aux" aria-label="模拟盘辅助入口"><a href="#accounts" data-page-link="accounts">账户管理 <small>恢复或核对已保存账户</small></a><a href="#tools" data-page-link="tools">进阶工具 <small>信号测试、规则与验收</small></a></nav>
+    </div>
+  </aside>
+  <div class="account-workspace-title"><div><p>模拟盘逻辑链 / 策略与账户</p><h1>策略账户工作台</h1><span>选择账户，沿流程完成准备、运行与复盘。</span></div><a href="#flow" data-page-link="flow">← 返回逻辑链</a></div>
+  <aside class="account-rail" id="workspaceAccountRail" aria-label="策略账户列表">
+    <div class="account-rail-heading"><h2>策略账户</h2><span id="workspaceAccountCount">—</span></div>
+    <div id="workspaceAccountList" class="account-rail-list">正在读取账户…</div>
+    <section id="workspaceAccountPreview" class="account-preview" hidden><h3 id="workspacePreviewName"></h3><p id="workspacePreviewMeta"></p><p class="hint">恢复后该账户自动推进、撮合与信号接收均暂停。核对后再开启。</p><button id="workspaceRestore">恢复并使用此账户</button><button id="workspacePreviewClose" class="workspace-text-button">收起详情</button></section>
+    <div class="account-rail-footer"><a href="#setup" data-page-link="setup">＋ 配置新账户</a><a href="#accounts" data-page-link="accounts">账户管理与恢复 ↗</a><a href="#tools" data-page-link="tools">工具与执行规则 ↗</a></div>
+  </aside>
+<main class="account-workspace" id="accountWorkspace" data-tab="flow">
+  <header class="workspace-account-header">
+    <div class="workspace-account-heading"><div><h2 id="workspaceAccountName">尚未选择账户</h2><p id="workspaceAccountCaption">从策略选股或配置新账户开始</p></div><span class="workspace-status" id="workspaceRunStatus">未就绪</span></div>
+    <div class="workspace-account-stats"><div><span>初始资金 / 元</span><strong id="workspaceInitialCash">—</strong></div><div><span>账户股票池</span><strong id="workspaceStockCount">—</strong></div><div><span>当前持仓 / 股</span><strong id="workspacePositionCount">—</strong></div><div><span>账户权益 / 元</span><strong id="workspaceEquity">—</strong></div></div>
+    <div class="workspace-tabs" role="tablist" aria-label="账户工作区"><button id="workspaceTabFlow" type="button" role="tab" aria-selected="true" aria-controls="workspaceContent">流程工作区</button><button id="workspaceTabStocks" type="button" role="tab" aria-selected="false" aria-controls="workspaceStocksPanel">股票池</button><button id="workspaceTabRecords" type="button" role="tab" aria-selected="false" aria-controls="workspaceRecordsPanel">会话记录</button></div>
+  </header>
+  <nav class="workspace-flow" id="workspaceFlow" aria-label="账户模拟交易流程"><a href="#screen" data-page-link="screen"><span>1</span><strong>策略与选股</strong><small>策略口径 · 筛选</small></a><a href="#setup" data-page-link="setup"><span>2</span><strong>账户与仓位</strong><small>配置 · 人工调整</small></a><a href="#execution" data-page-link="execution"><span>3</span><strong>数据与准入</strong><small>采集 · 执行检查</small></a><a href="#plan" data-page-link="plan"><span>4</span><strong>运行计划</strong><small>开盘调度 · 风控</small></a><a href="#monitor" data-page-link="monitor"><span>5</span><strong>盘中与复盘</strong><small>订单 · 观察 · 回放</small></a></nav>
+<div id="notice" role="status" aria-live="polite">正在读取账户…</div>
+<section id="uncertain" class="warning" hidden>
+    <b>上次操作尚未确认结果</b><p id="uncertainText"></p><div class="row"><button id="retry">用原请求重试</button><button id="resolve">核对账户回执</button></div><p>核对后再继续操作，避免重复提交。</p>
+  </section>
+<div class="workspace-content" id="workspaceContent" role="tabpanel" aria-labelledby="workspaceTabFlow">
+<section class="module-heading" id="moduleHeading" hidden>
+  <div class="module-breadcrumb"><a href="#flow" data-page-link="flow">← 返回逻辑链</a><span id="moduleStep"></span></div>
+  <div class="row"><h2 id="moduleTitle" tabindex="-1">选择功能</h2><details class="step-help workspace-step-help"><summary aria-label="当前步骤指引">?</summary><div class="step-help-body"><p><b>这一步</b><span id="workspaceGuideCurrent"></span></p><p><b>接下来</b><span id="workspaceGuideNext"></span></p></div></details></div>
+  <p id="moduleDescription" class="hint"></p><p id="moduleAccount" class="module-account"></p>
+</section>
+<aside class="workspace-context" id="workspaceContext" aria-label="执行检查与下一步">
+  <section><h3>执行检查</h3><dl><div><dt>账户账本</dt><dd id="workspaceCheckAccount">未核对</dd></div><div><dt>策略绑定</dt><dd id="workspaceCheckStrategy">未绑定</dd></div><div><dt>有效报价</dt><dd id="workspaceCheckQuotes">—</dd></div><div><dt>策略准入</dt><dd id="workspaceCheckSignal">待检查</dd></div></dl></section>
+  <section class="workspace-next"><h3 id="workspaceNextLabel">下一步</h3><strong id="workspaceNextTime">未安排</strong><p id="workspaceNextDescription">先选择策略并配置账户。</p><a id="workspaceNextAction" href="#screen" data-page-link="screen">选择策略 →</a></section>
+  <section class="workspace-related"><h3>关联功能</h3><a href="#monitor" data-page-link="monitor">持仓、手动与委托</a><a href="#review" data-page-link="review">权益、成交与账表</a><a href="/#paper/data">回测同步数据</a><a href="/#paper/autosync">回测回放与买卖点</a><a href="/#paper/replay">历史手工模拟</a></section>
+</aside>
+<div class="module-view" id="viewScreen" data-module-view="screen" hidden>
+<details class="panel module-primary" id="marketScreen" open><summary>第 1 步 · 按策略从市场筛选股票</summary><div class="row guide-context"><span class="hint">完成后：使用筛选结果进入第2步</span><details class="step-help"><summary aria-label="筛选股票指引" title="筛选股票指引">?</summary><div class="step-help-body"><p><b>这一步</b>选择策略、日K日期和股票数量，点击“按策略开始筛选”；也可直接在第2步读取已有平台策略。</p><p><b>接下来</b>检查结果与数据日期，点击“使用此结果配置模拟账户”。</p></div></details></div>
+      <p class="hint">按原策略当日沪深300成分、复权历史、K线门槛和排序重新计算；缺少数据的股票不入选。筛选只生成候选，不创建账户或交易。</p>
+      <p id="screenCoverage" class="hint">正在检查原策略可用日期；默认选用最新通过数据准备检查的交易日。</p>
+      <div class="form-grid setup-grid"><label>选股策略<select id="screenStrategy"><option value="kline_assisted_confirmation">K线辅助确认策略 · 原复权口径</option></select></label><label>信号日期（已完成日K）<select id="screenDate"><option value="">正在检查可用日期</option></select></label><label>选取前几只<input id="screenTopN" type="number" min="1" max="50" step="1" value="30"></label></div>
+      <p id="screenDateHint" class="hint"></p>
+      <details><summary>为什么按日筛选？</summary><p class="hint">原策略读取日线，以20、60、120、240根日K计算均线和量能；240日窗口至少需要120个观测值，方向比较还需前一根。每个日期表示该交易日收盘后的信号截面，不是只能每天交易一次。选股使用已完成日K，后续交易日可持续检查行情、委托和风控；改为分钟选股需要独立策略版本及分钟数据。</p></details>
+      <div class="row controls"><button id="screenLoad">刷新可用日期</button><button id="screenAudited">使用最新可用日</button><button id="screenStart" class="primary">按策略开始筛选</button><button id="screenCancel" disabled>取消筛选</button><button id="screenLastGood" disabled>查看最近有效结果</button></div>
+      <p id="screenStatus" class="hint" role="status">尚未筛选；原策略数据口径与准入状态保持。</p>
+      <div id="screenPreview" hidden><p id="screenSummary" class="setup-summary"></p><div id="screenRows" class="table"></div><p id="screenLimits" class="hint"></p><details><summary>未入选原因统计</summary><div id="screenRejections" class="hint"></div><button id="screenRejected">查看前50条排除明细</button><div id="screenRejectedRows" class="table"></div></details><button id="screenUse">使用此结果配置模拟账户</button></div>
+    </details>
+</div>
+<div class="module-view" id="viewSetup" data-module-view="setup" hidden>
+<details class="panel module-primary" id="accountSetup" open><summary>第 2 步 · 从策略配置并创建账户</summary><div class="row guide-context"><span class="hint">完成后：核对新账户，再开启联动</span><details class="step-help"><summary aria-label="配置账户指引" title="配置账户指引">?</summary><div class="step-help-body"><p><b>这一步</b>选择“实际报价模拟”，核对初始资金、股票目标和建议比例；编辑后重新分析，再点击“按草案创建暂停账户”。</p><p><b>接下来</b>账户总览出现正确的策略名和真实股票代码后，先到第3步核对数据，再到第4步开启联动。</p></div></details></div>
+      <p class="hint">读取平台策略或导入 signal.v1 JSON，自动提取股票数量与目标权重；修改配置后重新分析，再创建暂停账户。</p>
+      <div class="form-grid setup-grid"><label>配置来源 / 平台策略<select id="setupStrategy"><option value="">点击“读取平台策略”加载</option></select></label><label>或导入策略信号 JSON<input id="setupFile" type="file" accept=".json,application/json"></label></div>
+      <div class="row"><button id="setupLoad">读取平台策略</button><span id="setupSource" class="hint">尚未选择策略</span></div>
+      <div class="form-grid setup-grid"><label>账户名称<input id="setupName" maxlength="40" placeholder="分析后自动命名，可修改"></label><label>账户模式<select id="setupMode"><option value="virtual">虚拟演练 · 合成行情</option><option value="external">实际报价模拟 · 真实代码</option></select></label><label>新账户初始资金（元）<input id="initialCash" type="number" min="1000" max="100000000" step="0.01" value="1000000"></label><label>实际报价来源<select id="setupProvider"><option value="sina">新浪 · 腾讯交叉核对</option><option value="tencent">腾讯 · 新浪交叉核对</option></select></label></div>
+      <label>策略资金使用比例（%）<input id="setupAllocation" type="number" min="0.0001" max="100" step="0.0001" placeholder="留空自动建议，保留风控余量"></label>
+      <label>股票与目标（每行：代码 权重% 目标股数）<textarea id="setupTargets" rows="4" placeholder="首次分析自动填入；第三列 auto 表示按权重计算，可填写100股整数倍"></textarea></label>
+      <p id="setupAdvice" class="hint" role="status">选择策略后自动分析目标类型、资金比例和股票配置；两个字段留空也可直接分析。</p>
+      <details><summary>建议依据与目标计算</summary><p id="setupAdviceReason" class="hint">分析后显示策略目标和资金预留的依据。</p></details>
+      <p class="hint">权重 × 资金使用比例 = 账户实际目标权重；显式股数优先。平台策略可使用筛选、权重和预算设置；新增策略外股票或导入 JSON 仅用于手动模拟。</p>
+      <div class="row controls"><button id="setupAnalyze">分析并生成配置草案</button><button id="setupSuggest">恢复策略建议</button><button id="setupCreate" class="primary" disabled>按草案创建暂停账户</button></div>
+      <p id="setupStatus" class="hint" role="status">分析只读，不创建账户或产生交易。</p>
+      <a id="setupLogin" href="/" target="_blank" rel="noopener" hidden>会话已过期，打开平台登录后回到此页重试</a>
+      <div id="setupPreview" hidden><div id="setupSummary" class="setup-summary"></div><div id="setupRows" class="table"></div><div id="setupWarnings" class="hint"></div></div>
+      <details><summary>仅创建空白虚拟演练账户</summary><div class="row setup-controls"><label>虚拟样本数<input id="count" type="number" min="1" max="50" value="3"></label><button id="begin">新建虚拟账户</button></div></details>
+      <p class="hint">初始资金供本页所有新账户使用。目标股数是配置估算，初始持仓为零；实际持仓经委托成交产生。</p>
+    </details>
+</div>
+<div class="module-view" id="viewExecution" data-module-view="execution" hidden>
+<details class="panel workspace" id="liveWorkspace" open>
+    <summary><span>第 3 步 · 采集与交易联动</span><small id="workspaceHint">核对股票池 → 开启联动 → 等待有效信号</small></summary>
+    <div class="execution-grid">
+      <section id="livePanel" class="execution-step">
+        <div class="row section-heading"><span class="step-number">3A</span><h2>核对行情与股票池</h2><details class="step-help"><summary aria-label="行情与股票池指引" title="行情与股票池指引">?</summary><div class="step-help-body"><p><b>这一步</b>核对股票代码是否来自已创建的策略账户。草案修改后须重新分析并创建，草案本身不会改变当前账户。</p><p><b>接下来</b>在本功能中点击“开启采集与交易联动”；只想观察报价时，才使用“单独控制行情接收”。</p></div></details><strong id="liveStatus" class="status-text">正在读取</strong></div>
+        <div class="form-grid"><label>主报价来源<select id="liveProvider"><option value="sina">新浪 · 腾讯交叉核对</option><option value="tencent">腾讯 · 新浪交叉核对</option><option value="tdx" disabled>通达信 · 待适配</option></select></label><label>账户股票代码<input id="liveCodes" value="000001,600036,600519"></label></div>
+        <p id="liveConfigHint" class="hint">使用第2步策略配置后，这里自动跟随分析草案；行情接收仍绑定当前已创建账户。</p>
+        <div class="row"><button id="liveBegin">新建实际报价账户</button><button id="liveOnce">单次更新</button></div>
+        <details><summary>单独控制行情接收</summary><div class="row controls"><button id="liveStart">开始接收</button><button id="livePause">暂停接收</button></div><p class="hint">只接收行情不会生成策略委托。</p></details>
+        <p id="liveDetails" class="hint">自动执行会接收所需行情。</p>
+        <details><summary>来源证据与报价模型</summary><p id="liveModelNote" class="hint">双源核对时间、价格和量单位；成交量增量的1%作为模拟容量并受盘口量限制。停复牌状态为推断，仅产生纸面估算成交。</p><pre id="liveEvidence">等待实际样本</pre><p id="liveReport" class="hint"></p></details>
+        <div class="workspace-stage-next"><span>核对数据后，在下一步确认策略、运行间隔与风控。</span><a href="#plan" data-page-link="plan">查看运行计划 →</a></div>
+      </section>
+      <section id="intradayPanel" class="execution-step strategy-step">
+        <div class="row section-heading"><span class="step-number">3B</span><h2>开启盘中策略执行</h2><details class="step-help"><summary aria-label="开启联动指引" title="开启联动指引">?</summary><div class="step-help-body"><p><b>这一步</b>确认当前账户、股票池、策略编号，再点击“开启采集与交易联动”；盘前可安排等待开盘。</p><p><b>接下来</b>每60秒调度分钟K线，约3秒采样报价；查看联动状态和最近策略计划，再到第5步监控。等待开盘或有效信号时无需重复开启。</p></div></details><strong id="intradayStatus" class="status-text">正在读取</strong></div>
+        <div class="form-grid"><label>策略编号<input id="intradayStrategyId" placeholder="从策略工作台复制编号"></label><label>最小决策间隔（秒）<input id="intradayInterval" type="number" min="5" max="3600" step="1" value="30"></label></div>
+        <div class="row"><button id="intradayStart" class="primary">开启采集与交易联动</button><button id="intradayPause">暂停联动 / 策略</button></div>
+        <p id="collectionDetails" class="hint">跟随已创建策略账户的股票池：每60秒调度分钟K线，约3秒采样双源报价。非交易时段可开启等待下次开盘。</p>
+        <details><summary>联动采集状态 <small id="collectionStatus">未开启</small></summary><p class="hint">分钟K线仅供观察，未验证闭合；原K线策略仍使用严格复权日线生成选股信号，不从分钟K线虚构秒级报价。</p><div id="collectionRows" class="table"></div></details>
+        <p id="intradayDetails" class="hint">只处理当前有效策略信号，相同信号不重复下单。服务重启后暂停。</p>
+        <details><summary>最近策略计划</summary><pre id="intradayEvidence">等待盘中信号</pre></details>
+      </section>
+    </div>
+    <p class="model-note">PAPER · 公开报价驱动低频模拟成交，不连接券商。</p>
+  </details>
+</div>
+<div class="module-view" id="viewMonitor" data-module-view="monitor" hidden>
+<section id="assetsPanel" aria-labelledby="assetsTitle">
+    <div class="row section-heading"><h2 id="assetsTitle">资产概览</h2><details class="step-help"><summary aria-label="资产概览指引" title="资产概览指引">?</summary><div class="step-help-body"><p><b>这一步</b>查看总权益、可用资金、持仓市值、挂单预留和盈亏。挂单预留仍属账户资产，但暂不能用于新买单。</p><p><b>接下来</b>盘中结合第5步持仓和委托查看变化；收盘到第5步核对成交、费用和资金流水。</p></div></details></div>
+  <section class="metrics" aria-label="模拟账户资产（元）">
+    <article><label>总权益（元）</label><strong id="total">—</strong></article>
+    <article><label>可用资金</label><strong id="availableCash">—</strong></article>
+    <article><label>持仓市值</label><strong id="mv">—</strong></article>
+    <article><label>挂单预留</label><strong id="reservedCash">—</strong></article>
+    <article><label>累计盈亏</label><strong id="pnl">—</strong></article>
+    <article><label>当日盈亏</label><strong id="dayPnl">—</strong></article>
+  </section>
+  </section><section class="panel" id="monitorControls"><div class="row section-heading"><h2>盘中控制</h2><a href="#plan" data-page-link="plan">返回运行计划 →</a></div><div id="executionControls" class="row"><button id="takeover">人工接管</button><button id="resumeTrading">开启模拟撮合</button><button id="pauseTrading">暂停撮合</button><button id="kill" class="danger">紧急暂停并撤余单</button></div><p class="hint">自动联动期间持续观察即可。需要手动改委托时先人工接管；紧急暂停会撤销未成交余单，已成交部分保留。</p></section><details id="virtualControls" hidden><summary>虚拟行情推进</summary><details class="step-help"><summary aria-label="虚拟演练指引" title="虚拟演练指引">?</summary><div class="step-help-body"><p><b>这一步</b>仅用于合成行情演练。可逐批推进，或自动推进，观察委托和T+1规则。</p><p><b>接下来</b>要采集真实股票行情，请进入第2步创建“实际报价模拟”账户，再到第4步开启联动。</p></div></details><div class="row controls"><button id="run">自动推进虚拟行情</button><button id="pause">暂停推进</button><button id="step">推进一批</button><button id="nextDay">下一虚拟日</button></div><p class="hint">每1秒推进30秒模拟时间；下一虚拟日仅用于T+1演练，不代表真实交易日历。</p></details><section class="panel" id="holdingsPanel">
+    <div class="row section-heading"><h2>第 5 步 · 行情与持仓</h2><details class="step-help"><summary aria-label="盘中观察指引" title="盘中观察指引">?</summary><div class="step-help-body"><p><b>这一步</b>持续检查源时间、报价状态、持仓与可卖数量。持仓由模拟成交产生，可卖数量受T+1和卖单预留限制。</p><p><b>接下来</b>下方委托管理查看是否待成交、部分成交或失效；遇到过期行情或风控阻断，先查看运行记录。</p></div></details><label class="search-label"><span class="sr-only">搜索账户股票</span><input id="quoteSearch" type="search" placeholder="搜索代码或名称"></label></div>
+    <p class="hint">可卖数量已扣除T+1锁定与卖单预留。行情过期会标注；持仓估值不完整时暂停新增买入。</p>
+    <div class="table" id="quotes" tabindex="0" aria-label="股票行情与持仓"></div>
+    <div class="row pagination"><span id="quotePageInfo" class="hint">暂无股票</span><button id="quotePrev">上一页</button><button id="quoteNext">下一页</button></div>
+  </section><details class="panel manual-order" id="manualOrder">
+    <summary>手动模拟委托 <small>盘中干预时使用</small></summary><details class="step-help"><summary aria-label="手动干预指引" title="手动干预指引">?</summary><div class="step-help-body"><p><b>这一步</b>先在“盘中观察”的盘中控制点击“人工接管”，核对现有挂单和可卖数量，再填写买卖、价格和股数，点击“只读预检”。需要时手动开启模拟撮合。</p><p><b>接下来</b>预检通过再提交，在委托管理跟踪结果。完成干预后核对剩余挂单，再显式开启联动；旧信号不会因重启而重复执行。</p></div></details>
+    <form id="orderForm"><div class="form-grid order-fields"><label>股票<select id="code"></select></label><label>方向<select id="side"><option value="buy">买入</option><option value="sell">卖出</option></select></label><label>类型<select id="type"><option value="limit">限价</option><option value="market">保护市价（IOC）</option></select></label><label>有效期<select id="tif"><option value="DAY">当日有效 DAY</option><option value="IOC">首次处理后余量失效 IOC</option></select></label><label>价格（元）<input id="price" type="number" min="0.01" step="0.01" value="10.05"></label><label>数量（股）<input id="qty" type="number" min="1" step="1" value="300"></label></div><div class="row"><button id="preview" type="button">只读预检</button><button id="submit" class="primary" type="submit">提交模拟委托</button></div></form><p id="previewResult" role="status" class="hint">提交后等待下一条新行情，当前报价不会立即成交。</p>
+  </details><section class="panel" id="ordersPanel">
+    <div class="row section-heading"><h2>委托管理</h2><details class="step-help"><summary aria-label="委托管理指引" title="委托管理指引">?</summary><div class="step-help-body"><p><b>这一步</b>查看待成交、部分成交与结束状态；撤单只撤余量，已成交部分保留。提交后需等待新行情，报价不会立刻变成成交。</p><p><b>接下来</b>需要手动调整时先人工接管，再撤单或改单；结束后到第5步核对实际模拟成交与资金流水。</p></div></details><label><span class="sr-only">委托筛选</span><select id="orderFilter"><option value="all">全部可见委托</option><option value="open">待成交 / 部分成交</option><option value="done">已结束</option><option value="archived">已删除记录</option></select></label><strong id="orderCount" class="hint">—</strong></div>
+    <div id="amendPanel" class="warning" hidden><form id="amendForm"><b id="amendTitle"></b><div class="row"><label>新委托价（元）<input id="amendPrice" type="number" min="0.01" step="0.01"></label><label>剩余新委托数量（股）<input id="amendQty" type="number" min="1" step="1"></label><button type="submit">提交改单</button><button id="dismissAmend" type="button">关闭</button></div><p>改单只撤旧单余量，已成交部分保留；校验失败则原挂单不变。</p></form></div>
+    <div class="table" id="orders" tabindex="0" aria-label="委托列表"></div><details><summary>委托管理说明</summary><p class="hint">撤单、改单和删除均保留已成交部分。删除挂单会撤销余量并隐藏记录，恢复显示不会再次下单。显示最近200条，完整记录可导出。</p></details>
+  </section><section class="panel" id="riskPanel"><div class="row section-heading"><h2>运行与风控记录</h2><details class="step-help"><summary aria-label="运行与风控指引" title="运行与风控指引">?</summary><div class="step-help-body"><p><b>这一步</b>无委托、交易暂停或行情异常时，先看这里及第4步“最近策略计划”的原因。紧急情况使用“盘中观察”中的“紧急暂停并撤余单”。</p><p><b>接下来</b>修复数据、有效信号或账户问题后重新检查状态，再显式开启联动；不要反复点击开启来跳过阻断。</p></div></details></div><div id="events" class="event-list"></div></section>
+</div>
+<div class="module-view" id="viewReview" data-module-view="review" hidden>
+<section class="panel" id="equityPanel"><div class="row section-heading"><h2>权益曲线</h2><details class="step-help"><summary aria-label="权益曲线指引" title="权益曲线指引">?</summary><div class="step-help-body"><p><b>这一步</b>查看行情更新后的账户权益走势，并结合持仓和可用资金理解盈亏。</p><p><b>接下来</b>与成交费用、资金流水对照复盘；没有新行情时曲线不会持续产生新点。</p></div></details><span id="chartRange" class="hint"></span></div><canvas id="equityChart" aria-label="模拟账户权益曲线" role="img"></canvas><p class="hint">最近5000个已接收行情事件，权益单位为元。</p></section><details class="panel" id="reportPanel" open><summary>第 5 步 · 成交与资金报表 <small id="tradeStats"></small></summary><details class="step-help"><summary aria-label="收盘复盘指引" title="收盘复盘指引">?</summary><div class="step-help-body"><p><b>这一步</b>核对成交、费用、资金流水和权益曲线，按需导出完整账本。</p><p><b>接下来</b>下个交易日检查策略信号和数据日期；需调整股票池时重新筛选并创建对应账户，再显式开启联动。</p></div></details><div class="row controls"><button id="exportJson">完整账本 JSON</button><button id="exportTrades">成交 CSV</button><button id="exportFlows">资金流水 CSV</button></div><details open><summary>成交回执 · 最近200条</summary><div class="table" id="trades"></div></details><details><summary>资金流水 · 最近200条</summary><div class="table" id="flows"></div></details></details>
+</div>
+<div class="module-view" id="viewAccounts" data-module-view="accounts" hidden>
+<section class="panel intro" id="overviewPanel">
+    <div><span id="sourceBadge" class="badge">等待账户</span><div class="row overview-heading"><h2 id="accountHeading">账户总览</h2><details class="step-help"><summary aria-label="账户总览指引" title="账户总览指引">?</summary><div class="step-help-body"><p><b>这一步</b>先看账户名称、模式和账本核对结果。这里显示的是当前账户，账户下拉框只表示待恢复的选择。</p><p><b>接下来</b>已有策略账户可去第3步核对数据，再到第4步确认运行计划；要新建账户从第1步开始。实际报价账户显示“撮合已暂停”时，先看联动是否正在等待开盘。</p></div></details></div><p id="accountDescription" class="hint">先选择或新建独立模拟账户，再配置行情与策略。</p><small id="accountId"></small></div>
+    <div class="account-health"><strong id="health">尚未核对</strong><p id="clock">—</p><strong id="runState">尚无账户</strong></div>
+  </section><section class="panel" id="accountPanel">
+    <div class="row section-heading"><h2>账户管理</h2><details class="step-help"><summary aria-label="账户管理指引" title="账户管理指引">?</summary><div class="step-help-body"><p><b>这一步</b>继续旧账户时先选账户，再点击“恢复所选账户”，并核对顶部总览；新建账户从逻辑链进入第1、2步。</p><p><b>接下来</b>恢复后自动运行暂停。核对策略与股票池后开启联动；“人工接管”用于暂停自动策略并保留已有成交。</p></div></details><span class="hint">恢复账户后，请重新开启所需运行</span></div>
+    <div class="row account-controls"><label class="account-picker">已保存账户<select id="accounts"><option value="">正在读取</option></select></label><button id="restore">恢复所选账户</button></div>
+    <p id="accountModeHint" class="hint">新建独立账户不会覆盖已有模拟账本。</p>
+    <p id="accountBinding" class="hint" hidden></p>
+
+
+
+  </section>
+</div>
+<div class="module-view" id="viewTools" data-module-view="tools" hidden>
+<details class="panel advanced" id="advancedTools" open><summary>进阶工具与规则说明 <small>信号测试 / 数据适配 / 验收</small></summary><details class="step-help"><summary aria-label="进阶工具指引" title="进阶工具指引">?</summary><div class="step-help-body"><p><b>这一步</b>需要排查适配器、核对成交规则或测试单条信号时使用。正常策略联动按逻辑链1—5步操作即可。</p><p><b>接下来</b>完成排查后回到第3步确认行情，在第4步核对策略状态，再继续第5步观察。</p></div></details>
+    <details id="strategyPanel"><summary>手动测试策略信号</summary><p class="hint">按手动委托参数提交单条信号，用于接口验证。不会运行策略代码。</p><div class="row"><strong id="signalState">已关闭</strong><button id="signals">开启信号接收</button></div><div class="row controls"><label>策略编号<input id="strategyId" value="virtual-demo"></label><label>信号编号<input id="signalId" placeholder="每条信号唯一"></label><button id="sendSignal">提交测试信号</button></div><p class="hint">关闭接收撤销策略余单，已成交部分保留。</p></details>
+    <details><summary>严格行情接口</summary><p class="hint">供适配器核对源时钟、数量单位、证券状态、价格边界和逐事件流量。独立于公开报价模型。</p><div class="row"><label>股票代码（最多50只）<input id="externalCodes" value="000001,600036,600519"></label><button id="beginExternal">新建严格接口账户</button><button id="contract">查看接入约定</button></div><pre id="contractText" hidden></pre><div id="bindingPanel" hidden><div class="row controls"><label>适配器标识<input id="binding" value="external.local.v1"></label><label class="check"><input id="verified" type="checkbox">已核对时钟、单位、状态与事件流量</label><button id="bind">记录核对声明</button></div><p class="hint">声明不等于实际验证完成，不得重复消费累计成交量。</p></div></details>
+    <details><summary>风控与成交模型</summary><p class="hint">单笔含费预算20%、单股含挂单40%、总敞口90%、当日回撤5%暂停；报价有效延迟15秒，未来时钟容差2秒。保护市价最多0.5%保护幅度，100股整手，零股仅可全部卖出可卖余量。费用按项目模型费率累计。</p></details>
+    <details><summary>本版本虚拟验收 <strong id="selfcheck">正在读取</strong></summary><p id="selfcheckDetail" class="hint"></p><p class="hint">虚拟验收与实际源实测分开记录，短时通过不代表长期稳定。</p></details>
+  </details>
+</div>
+<nav class="module-pagination panel" id="modulePagination" aria-label="功能步骤切换" hidden><a id="modulePrevious" href="#flow">← 返回逻辑链</a><a href="#flow" data-page-link="flow">逻辑链</a><a id="moduleNext" href="#flow">返回逻辑链 →</a></nav>
+</div>
+<section id="workspaceStocksPanel" class="workspace-tab-panel" role="tabpanel" aria-labelledby="workspaceTabStocks" hidden><div class="row"><h2>账户股票池</h2><label><span class="sr-only">搜索账户股票池</span><input id="workspaceStockSearch" type="search" placeholder="搜索代码或名称"></label></div><p class="hint">这里读取已创建账户的股票与目标；第2步未保存的配置草案不改变当前账户。</p><div id="workspaceStockRows" class="table"></div><div class="row pagination"><span id="workspaceStockPage" class="hint"></span><button id="workspaceStockPrevious">上一页</button><button id="workspaceStockNext">下一页</button></div></section>
+<section id="workspaceRecordsPanel" class="workspace-tab-panel" role="tabpanel" aria-labelledby="workspaceTabRecords" hidden><div class="row"><h2>账户会话记录</h2><a href="#review" data-page-link="review">成交与资金报表 →</a></div><p id="workspaceRecordIdentity" class="hint"></p><div id="workspaceRecordRows" class="workspace-records"></div></section>
+<footer>本地纸面模拟 · 无券商下单功能 · 尚未覆盖完整交易日历、集合竞价、企业行动和真实盘口排队</footer>
+</main>
+</div>
+<script src="/paper/assets/js/continuous.js?v=20261213-guided-accounts"></script>
+</body>
+</html>

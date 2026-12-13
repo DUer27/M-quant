@@ -22,6 +22,7 @@
     <link rel="stylesheet" href="/assets/comparison-charts.css?v=20261201" />
     <link rel="stylesheet" href="/assets/history-data.css?v=20261128" />
     <link rel="stylesheet" href="/assets/collection-workspace.css?v=20261207-workspace" />
+    <link rel="stylesheet" href="/assets/paper-workspace.css?v=20261213-guided-accounts" />
   <link rel="stylesheet" href="/assets/gap-audit.css?v=20261211">
 </head>
   <body>
@@ -40,7 +41,7 @@
           <button data-view-target="data-collection" aria-controls="data-collection-view">数据采集中心</button>
           <button class="group-nav active" data-view-target="research-strategy" aria-controls="research-strategy-subnav">研究与策略</button>
           <button class="group-nav" data-view-target="evidence-retest" aria-controls="evidence-retest-subnav">证据与复测</button>
-          <a class="paper-nav-link" href="/paper/">模拟盘 · 行情与历史成交</a>
+          <a class="paper-nav-link" href="#paper" aria-controls="paper-view">模拟盘 · 逻辑链与交易</a>
           <button data-view-target="position-stress">建仓压力测试</button>
           <button data-view-target="data-backtest" aria-controls="data-backtest-view">数据回测</button>
           <button type="button" data-view-target="model-explanation">模型解释</button>
@@ -69,6 +70,26 @@
             <span id="data-load-text">数据加载中…</span>
           </div>
         </header>
+
+        <section class="view paper-workspace" id="paper-view" aria-label="模拟盘">
+          <section id="paper-flow" class="paper-flow" aria-labelledby="paper-flow-title">
+            <h2 id="paper-flow-title">模拟盘逻辑链</h2>
+            <section class="paper-flow-lane" aria-labelledby="paper-live-chain"><h3 id="paper-live-chain">策略盘中交易</h3><ol class="paper-flow-chain"><li><a class="paper-flow-node " href="#paper/screen" data-description="使用K线辅助确认等平台策略筛选股票，核对信号日期、复权证据和入选原因；只筛选，不创建账户。"><span class="paper-node-number">01</span><strong>策略选股</strong><small>按策略筛选股票</small></a></li><li><a class="paper-flow-node " href="#paper/setup" data-description="读取平台策略或导入signal.v1，自动建议账户名称、资金比例和目标股数；可人工修改，创建后从现金与零持仓开始。"><span class="paper-node-number">02</span><strong>自定义账户</strong><small>策略 · 资金 · 目标</small></a></li><li><a class="paper-flow-node " href="#paper/execution" data-description="按账户股票池联动分钟采集与约3秒双源报价，等待开盘并消费有效策略信号；相同信号不重复下单。"><span class="paper-node-number">03</span><strong>数据与准入</strong><small>股票池 · 双源报价</small></a></li><li><a class="paper-flow-node " href="#paper/plan" data-description="核对策略编号、最小决策间隔和执行风控，显式开启采集与交易联动；盘前可安排等待开盘，仍须当日有效策略信号。"><span class="paper-node-number">04</span><strong>运行计划</strong><small>开盘调度 · 策略执行</small></a></li><li><a class="paper-flow-node " href="#paper/monitor" data-description="持续观察持仓、委托、成交和风控，需要时人工接管；从工作台进入权益、费用、资金账表与收盘复盘。"><span class="paper-node-number">05</span><strong>盘中与复盘</strong><small>持仓 · 委托 · 账表</small></a></li></ol>
+            <nav class="paper-flow-support" aria-label="账户与盘中操作"><a class="paper-flow-node " href="#paper/accounts" data-description="查看当前账户身份并恢复已保存账户；恢复后运行暂停，确认绑定后再开启。"><strong>账户恢复</strong><small>继续已有账户</small></a><a class="paper-flow-node " href="#paper/manual" data-description="进入盘中观察的手动委托，填写买卖、价格、股数并预检；提交后等待新行情模拟成交。"><strong>手动委托</strong><small>人工接管后操作</small></a><a class="paper-flow-node " href="#paper/orders" data-description="查看待成交、部分成交和结束委托；撤单只撤余量，已成交部分保留，可导出记录。"><strong>委托管理</strong><small>撤单 · 改单 · 记录</small></a><a class="paper-flow-node " href="#paper/virtual" data-description="在虚拟账户中逐批或自动推进合成行情，演练成交、T+1和恢复；不代表真实市场行情。"><strong>虚拟演练</strong><small>合成行情与T+1</small></a></nav></section>
+            <section class="paper-flow-lane" aria-labelledby="paper-history-chain"><h3 id="paper-history-chain">回测联动模拟</h3><div class="paper-history-chain"><a class="paper-flow-node " href="#paper/data" data-description="查看已接收的成功回测包、策略配置、输入数据、来源SHA及关联模拟账户；该模块只读。"><strong>回测同步数据</strong><small>独立数据副本</small></a><span class="paper-chain-arrow" aria-hidden="true">→</span><div class="paper-mode-choices" aria-label="选择回放或执行方式"><a class="paper-flow-node " href="#paper/autosync" data-description="查看成功回测自动同步产生的独立模拟账户，按交易日揭示信号、成交、费用和对照。"><strong>自动同步回放</strong><small>成功回测后接续</small></a><a class="paper-flow-node " href="#paper/backtest" data-description="从成功回测配置创建独立日K模拟，按交易日查看固定快照重算结果，不修改原回测。"><strong>日K策略回放</strong><small>逐日查看重算结果</small></a><a class="paper-flow-node " href="#paper/step" data-description="每次实际执行下一个交易日并原子保存检查点，支持中断后手动恢复，沿用固定数据与规则。"><strong>逐日执行与恢复</strong><small>执行一天 · 保存检查点</small></a></div><span class="paper-chain-arrow" aria-hidden="true">→</span><a class="paper-flow-node " href="#paper/autosync" data-description="回测联动各模式均可查看个股日K买卖点、持仓、逐笔成交、费用与资金对照；可从各回放或执行方式进入后选择账户。"><strong>买卖点与对照</strong><small>个股K线 · 账表</small></a></div></section>
+            <section class="paper-flow-lane" aria-labelledby="paper-other-chain"><h3 id="paper-other-chain">行情观察与手工历史模拟</h3><div class="paper-observation-chain"><a class="paper-flow-node " href="#paper/observe" data-description="查看已保存的全A合并历史、日K月K和来源证据，检索载入股票；观察模式不生成成交。"><strong>行情观察</strong><small>股票检索 · K线图表</small></a><span class="paper-chain-arrow" aria-hidden="true">→</span><a class="paper-flow-node " href="#paper/replay" data-description="在固定历史数据中推进模拟日，手动管理组合、批量委托、撤改单、成交和账本；不会自动创建账户。"><strong>历史手工模拟</strong><small>固定快照 · 手动交易</small></a></div></section>
+            <nav class="paper-flow-branches" aria-label="辅助模块"><a class="paper-flow-node " href="#paper/tools" data-description="核对风控和成交模型、严格行情接入协议、单条策略信号测试及虚拟验收结果。"><strong>进阶工具与规则</strong><small>信号测试 · 接口 · 验收</small></a></nav>
+            <div id="paper-flow-tooltip" class="paper-flow-tooltip" role="tooltip" hidden></div>
+          </section>
+                    <div id="paper-function" hidden>
+            <iframe id="paper-function-frame" title="策略盘中模拟功能" class="paper-function-frame" hidden></iframe>
+            <iframe id="paper-terminal-frame" title="行情观察与手工历史模拟" class="paper-function-frame" hidden></iframe>
+            <iframe id="paper-autosync-frame" title="成功回测自动同步模拟" class="paper-function-frame" hidden></iframe>
+            <iframe id="paper-backtest-frame" title="日K策略回放" class="paper-function-frame" hidden></iframe>
+            <iframe id="paper-step-frame" title="逐日执行与恢复" class="paper-function-frame" hidden></iframe>
+            <iframe id="paper-data-frame" title="回测同步数据副本" class="paper-function-frame" hidden></iframe>
+          </div>
+        </section>
 
         <div aria-labelledby="data-collection-title" class="view daily-first" id="data-collection-view">
 <section class="panel collection-center-intro"><div><p class="eyebrow">DATA WORKSPACE</p><h2 id="data-collection-title">数据采集中心</h2><p>当前优先：日K获取与核验。分时自动采集已封存，历史仍可查看。</p></div><div class="collection-workspace-meta"><span data-workspace="connection">读取后台连接…</span><br/><span data-workspace="read-time">状态尚未读取</span></div></section>
@@ -1598,7 +1619,7 @@
       const controls=mountSourceRefresh({root:document.querySelector('#collection-source-controls'),isVisible:sourceView});
       window.addEventListener('platform:viewchange',()=>{if(sourceView())controls?.cache();});
     </script>
-    <script type="module" src="/assets/app.js?v=20261207-workspace-math"></script>
+    <script type="module" src="/assets/app.js?v=20261213-guided-accounts"></script>
     <script type="module">
       import('/assets/investor-research.js?v=20261207')
         .then(({ mountInvestorResearch }) => mountInvestorResearch(document.getElementById('investor-research-lab')))
