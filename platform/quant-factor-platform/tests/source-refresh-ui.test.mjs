@@ -65,6 +65,13 @@ test('a 500-stock publication is reported separately from the 100-stock display 
   await ui.acquire();finish();await timers.shift()();assert.match(fields.get('status').textContent,/已合并到模拟盘 500 只.*当前载入 100 只/);
 },{publicationStocks:500,config:{pool_version:3,source_revision:2,sources:[{id:'a-share-unified',name:'unified',count:500,note:'records'}]},data:{meta:{available:100,requested:5583,acquisitionRequested:500,publication:{stocks:500},unavailable:[]},symbols:[{code:'000001',name:'test',quote:{last:10},day:[{}],min:[],provenance:{sourceDate:'2026-12-04'}}]}}));
 
+test('unified preview displays summary counts and requests no candle arrays',()=>fixture(async({fields,calls})=>{
+  assert.ok(calls.some(c=>c.url.endsWith('source-data?source=a-share-unified&view=summary')));
+  const rows=fields.get('preview').children[0].children[1].children;
+  assert.equal(rows[0].children[3].textContent,'1217');
+},{config:{sources:[{id:'a-share-unified',name:'unified'}]},data:{meta:{summary:true,available:1,requested:5582},
+  symbols:[{code:'000001',name:'示例',quote:{last:10},dailyCount:1217,minuteCount:0}]}}));
+
 function terminalOptions(onCache){
   const sources=[{id:'a-share-unified',name:'unified',count:5575},{id:'sina',name:'sina',count:100}];
   return {

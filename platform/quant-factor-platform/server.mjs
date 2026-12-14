@@ -8929,7 +8929,10 @@ async function handleApi(req, res, pathname) {
       const url=new URL(req.url,'http://localhost');
       if(req.method==='GET' && pathname.endsWith('source-options')){sendJson(res,sourceRefresh.options());return true;}
       if(req.method==='GET' && pathname.endsWith('source-refresh')){sendJson(res,sourceRefresh.status(url.searchParams.get('source')));return true;}
-      if(req.method==='GET' && pathname.endsWith('source-data')){sendMarketJson(req,res,sourceRefresh.data(url.searchParams.get('source')));return true;}
+      if(req.method==='GET' && pathname.endsWith('source-data')){
+        const summary=url.searchParams.get('view')==='summary';
+        sendMarketJson(req,res,sourceRefresh.data(url.searchParams.get('source'),{summary}));return true;
+      }
       if(req.method==='POST' && pathname.endsWith('source-refresh')){
         if(req.headers.origin && new URL(req.headers.origin).host!==req.headers.host){sendError(res,'只允许本平台手动取数',403);return true;}
         const result=sourceRefresh.start(await readJsonBody(req));sendJson(res,result,result.accepted?202:409);return true;

@@ -59,3 +59,16 @@ test('unified simulation source fetches the current daily scope and exposes the 
   assert.deepEqual(api.status('a-share-unified').paper_publication,publication);assert.equal(api.status('a-share-unified').run,'daily-run');
   assert.deepEqual(api.data('a-share-unified'),{source:'a-share-unified'});assert.equal(starts,1);
 });
+
+test('optional table summary preserves publication and counts without leaking the full candle arrays',()=>{
+  const feed={meta:{publication:{stocks:5575}},symbols:[{code:'000001',name:'示例',quote:{last:10},day:[{},{}],min:[],monthly:[{}],provenance:{sourceDate:'2026-12-11'}}]};
+  const {api}=fixture({market:{get:()=>feed}});
+  const small=api.data('a-share-unified',{summary:true});
+  assert.equal(small.meta.publication.stocks,5575);
+  assert.equal(small.symbols[0].dailyCount,2);
+  assert.equal(small.symbols[0].minuteCount,0);
+  assert.equal(small.symbols[0].quote.last,10);
+  for(const field of ['day','min','monthly'])assert.equal(field in small.symbols[0],false);
+  assert.equal(api.data('a-share-unified'),feed);
+  assert.equal(api.data('sina',{summary:true}),feed);
+});

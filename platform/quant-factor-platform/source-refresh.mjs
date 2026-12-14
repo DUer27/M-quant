@@ -67,5 +67,15 @@ export function createSourceRefresh({library, sourceCatalog, tdx, tdxHistory, in
     else result=daily.start();
     return {...result,source,reason:result.reason|| (result.accepted?'已提交取数任务；请等待新轮次并核对来源时间和覆盖':'来源忙或未接受任务'),status:status(source)};
   }
-  return {options,status,start,data:source=>{if(!ids.includes(source))throw Error('不支持的数据来源');return market.get(source);}};
+  function data(source,{summary=false}={}) {
+    if(!ids.includes(source))throw Error('不支持的数据来源');
+    const feed=market.get(source);
+    if(!summary || source!=='a-share-unified')return feed;
+    // The collection table needs row counts and last prices, never chart arrays.
+    return {meta:{...feed.meta,summary:true},symbols:feed.symbols.map(s=>({
+      code:s.code,name:s.name,quote:{last:s.quote.last},dailyCount:s.day.length,minuteCount:s.min.length,
+      provenance:{sourceDate:s.provenance.sourceDate,sourceTime:s.provenance.sourceTime}
+    }))};
+  }
+  return {options,status,start,data};
 }

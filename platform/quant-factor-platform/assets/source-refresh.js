@@ -56,12 +56,13 @@ export function mountSourceRefresh({root,select:externalSelect,onData,onCache,on
     }
     const box=field('preview');if(!box)return true;
     const q=(field('filter')?.value||'').trim().toLowerCase();
-    const daily=data.symbols.some(s=>s.day.length),minute=data.symbols.some(s=>s.min.length);
+    const days=s=>s.dailyCount??s.day?.length,minutes=s=>s.minuteCount??s.min?.length;
+    const daily=data.symbols.some(days),minute=data.symbols.some(minutes);
     const table=document.createElement('table'),head=document.createElement('thead'),body=document.createElement('tbody');
     const tr=(values,heading=false)=>{const row=document.createElement('tr');for(const value of values){const c=document.createElement(heading?'th':'td');c.textContent=String(value??'—');if(heading)c.scope='col';row.append(c);}return row;};
     head.append(tr(['股票',daily?'收盘/最新价':'最新价','源时间/日期',...(daily?['日线条数']:[]),...(minute?['分钟条数']:[])],true));
     const rows=data.symbols.filter(s=>(s.code+' '+s.name).toLowerCase().includes(q));
-    for(const s of rows)body.append(tr([s.code+' '+s.name,s.quote.last,formatTime(s.provenance?.sourceTime||s.provenance?.sourceDate),...(daily?[s.day.length||'—']:[]),...(minute?[s.min.length||'—']:[])]));
+    for(const s of rows)body.append(tr([s.code+' '+s.name,s.quote.last,formatTime(s.provenance?.sourceTime||s.provenance?.sourceDate),...(daily?[days(s)||'—']:[]),...(minute?[minutes(s)||'—']:[])]));
     if(!rows.length)body.append(tr(['没有匹配的股票']));
     table.append(head,body);box.replaceChildren(table);return true;
   }
@@ -70,7 +71,8 @@ export function mountSourceRefresh({root,select:externalSelect,onData,onCache,on
     try{
       // The terminal owns its selected symbol, validation and rendering. Never load a second, full preview there.
       const terminal=externalSelect&&onCache;
-      const data=terminal?await onCache():await request('/market-data-api/source-data?source='+encodeURIComponent(source),{cache:'no-store'},dataTimeoutMs);
+      const view=source==='a-share-unified'&&!onData?'&view=summary':'';
+      const data=terminal?await onCache():await request('/market-data-api/source-data?source='+encodeURIComponent(source)+view,{cache:'no-store'},dataTimeoutMs);
       if(token!==generation||select.value!==source)return false;
       if(terminal){
         if(!Number.isFinite(data?.meta?.available))throw Error('所选行情未重新载入，请查看行情提示');
