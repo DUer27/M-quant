@@ -191,6 +191,7 @@ const quantEngineerConstraints = [
 const capitalFactorResultsPath = outputPath('capital-flow-factors', 'yiwan-capital-factor-results.json');
 const capitalFactorSummaryPath = outputPath('capital-flow-factors', 'yiwan-capital-factor-summary.json');
 const strategyDefinitionsPath = join(dataDir, 'strategy-definitions.json');
+const importedStrategyDefinitionsPath = join(dataDir, 'imported-strategies.json');
 function getStrategyDefinitions() {
   return [...readJsonFile(strategyDefinitionsPath, []), ...quantEngineerDb.listPoolStrategies()].filter(isStrategyPoolEntry);
 }
@@ -2401,7 +2402,15 @@ function buildOperationsStrategyDetail(strategyId) {
   ];
   const codeArtifacts = [];
   const directCode = strategy.implementation?.code || strategy.code || strategy.strategyCode || '';
-  if (directCode) codeArtifacts.push({ id: 'implementation', label: '当前策略实现代码', filename: `${safeFilename(strategyId)}.py`, code: String(directCode) });
+  if (directCode) {
+    const sourceTextOnly = strategy.codeStatus === 'source_text_only';
+    codeArtifacts.push({
+      id: 'implementation',
+      label: sourceTextOnly ? '策略来源文本（粘贴版）' : '当前策略实现代码',
+      filename: `${safeFilename(strategyId)}${sourceTextOnly ? '.txt' : '.py'}`,
+      code: String(directCode),
+    });
+  }
   for (const [id, label, builder] of artifactBuilders) {
     try {
       const code = builder(strategyId);
@@ -2440,7 +2449,9 @@ function buildOperationsStrategyDetail(strategyId) {
     factors,
     codeArtifacts,
     source: signalPack?.source || packageInfo?.source || '',
-    note: codeArtifacts.length ? '代码来自当前策略路线的可下载脚本；每个标签对应一份完整 Python 文件。' : '当前策略暂未登记可查看的完整 Python 代码。',
+    note: codeArtifacts.length
+      ? (strategy.codeStatus === 'source_text_only' ? '当前显示的是策略来源粘贴文本，不代表已恢复为可执行 Python 文件。' : '代码来自当前策略路线的可下载脚本；每个标签对应一份完整 Python 文件。')
+      : '当前策略暂未登记可查看的完整 Python 代码。',
   };
 }
 
@@ -7267,6 +7278,9 @@ function buildLiveStrategySignals() {
     ...entryCandidates.slice(0, 25),
     ...capitalCandidates.slice(0, 15),
   ];
+  const importedStrategies = readJsonFile(importedStrategyDefinitionsPath, [])
+    .filter((entry) => entry && typeof entry.id === 'string' && entry.id.trim())
+    .map((entry) => ({ pool: 'imported_strategy', ...entry }));
   const strategyResultStats = summarizeStrategyResultsById();
   const coreStrategyStats = strategyResultStats.core_volume_price_trend_v1;
   const coreValidation = buildStrategyValidation(coreStrategyStats, '策略');
@@ -8100,6 +8114,7 @@ function buildLiveStrategySignals() {
         computedSignalCount: marketRegimeValidation.bestResult?.packetSample?.market_rows || capitalRegimes.length,
         exportStatus: marketRegimeTested ? '已有真实指数仓位模块结果；等待叠加个股策略净值' : '市场状态已计算；仓位效果待验证',
       },
+      ...importedStrategies,
     ].filter(isStrategyPoolEntry),
     formalPolicy: {
       status: formalStrategies.length ? 'has_formal_candidates' : 'empty',
