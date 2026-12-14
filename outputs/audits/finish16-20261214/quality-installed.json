@@ -1,0 +1,29 @@
+{
+  "checkedAt": "2026-12-14T10:55:18.513Z",
+  "period": {
+    "start": "2023-01-01",
+    "end": "2025-12-31"
+  },
+  "phase": "installed",
+  "checks": [
+    {
+      "strategyId": "jq_quality_profit_liquidity_v1",
+      "snapshotId": "60ad275a5bafa5caa320959581c17c06459d9c88a62bd7e837b498cfe1df2509",
+      "status": "passed_readonly_input_audit",
+      "tradingDays": 727,
+      "signalDates": 146,
+      "fullCrossSections": 727,
+      "rows": 217848,
+      "minRows": 296,
+      "excluded": 252,
+      "selected": 21810,
+      "allMissing": 8605,
+      "allMissingSelected": 0,
+      "complete": 150250,
+      "selectedComplete": 19811,
+      "sourceFiles": 26,
+      "backtestExecuted": false
+    }
+  ],
+  "backtestExecuted": false
+}

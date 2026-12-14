@@ -1,0 +1,1198 @@
+{
+  "annual": [
+    {
+      "strategyId": "core_volume_price_trend_v1",
+      "universeId": "all_a",
+      "executor": "long-worker.mjs",
+      "status": "passed_readonly_input_audit",
+      "snapshotId": "5965519cec9743fd1c922fc96671ad830fb3f881d9b56d1e9c9b9b7823390f09",
+      "requestedRange": {
+        "start": "2023-01-01",
+        "end": "2025-12-31",
+        "endPolicy": "explicit"
+      },
+      "universeBinding": null,
+      "audit": {
+        "status": "verified_long_snapshot",
+        "universe": "all_a",
+        "requestedRange": {
+          "start": "2023-01-01",
+          "end": "2025-12-31",
+          "endPolicy": "explicit"
+        },
+        "tradingDays": 727,
+        "symbols": 5596,
+        "minMembers": 5067,
+        "maxMembers": 5470,
+        "barRows": 3880107,
+        "factorRows": 3693557,
+        "originalUndefinedRows": 335,
+        "formula": {
+          "formulaSha256": "54ca6046567a40ad03179f030fb4fcfea17c1fada565af89917eb886d473f4b4",
+          "sourceScriptSha256": "28f2d146dde4d36d45633dbb04ab0524856a6619b512b7c75e48a434497e51dc",
+          "source": "server.mjs:buildJoinQuantStrategyHistoricalScript",
+          "factorWeights": {
+            "volume_price_confirmation": 0.35,
+            "trend_alignment": 0.3,
+            "technical_composite": 0.15,
+            "kline_event_score": 0.1,
+            "crowding_risk": -0.2,
+            "volume_price_divergence_risk": -0.15,
+            "trend_extension_risk": -0.1
+          },
+          "transform": "仅抽取因子计算，删除未来收益研究列；门槛与权重由现有核心策略适配器执行",
+          "batchExecutionSha256": "394d1ec9a5e1f9fe1b49e979ca8ce86a3520e9a461580c81fe493be2cbde1414",
+          "numericBoundaryPolicy": "接近比较边界的证券逐日按原归一化顺序重算，禁止由缩放舍入改变K线和均线信号",
+          "batchMethod": "因子表达式不变；按日期索引选择截面，输入使用历史生效因子的后复权单位",
+          "streamExecutionSha256": "3753866dfb9fb7cdc869f19a0e9d4da014519cbce0685a52d2ab166538ef4c3c",
+          "componentSha256": "2b404a20706a2f48c5e2600d8e05d39e4665619a1428f135787601313286b0b4",
+          "dependenciesSha256": {
+            "annual_factor_batch.py": "1d5bbcc9db6b5dfe301263b3e71f789d8283915d6956b72f480bca8809fb4d8c",
+            "core_backtest_factors.py": "b09d3989f6e12a429794501532e465004dfe75623ee74f9055d268ca45383d3a"
+          }
+        },
+        "corporateActions": {
+          "version": "1.1.0",
+          "actions": 13467,
+          "duplicatesRemoved": 0,
+          "unsupported": [
+            {
+              "code": "300010",
+              "date": "2023-12-27",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "300093",
+              "date": "2025-11-20",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "300125",
+              "date": "2025-12-29",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "300159",
+              "date": "2025-12-24",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "300209",
+              "date": "2024-12-20",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "300475",
+              "date": "2023-02-16",
+              "reason": "存在来源除权因子事件，但缺少可核对的完整分红送转明细"
+            },
+            {
+              "code": "300506",
+              "date": "2025-12-22",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "600081",
+              "date": "2023-08-10",
+              "reason": "存在来源除权因子事件，但缺少可核对的完整分红送转明细"
+            },
+            {
+              "code": "600117",
+              "date": "2023-12-01",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "600136",
+              "date": "2023-12-21",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "600165",
+              "date": "2025-12-11",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "600306",
+              "date": "2023-12-26",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "600375",
+              "date": "2024-12-26",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "600589",
+              "date": "2023-12-29",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "600666",
+              "date": "2023-02-20",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "600715",
+              "date": "2024-12-16",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "600759",
+              "date": "2023-12-25",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "601916",
+              "date": "2023-06-27",
+              "reason": "存在来源除权因子事件，但缺少可核对的完整分红送转明细"
+            },
+            {
+              "code": "603007",
+              "date": "2024-12-26",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "603030",
+              "date": "2023-12-26",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "603363",
+              "date": "2024-12-26",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "603559",
+              "date": "2024-12-26",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "000049",
+              "date": "2023-12-08",
+              "reason": "存在来源除权因子事件，但缺少可核对的完整分红送转明细"
+            },
+            {
+              "code": "000430",
+              "date": "2025-12-29",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "000525",
+              "date": "2024-11-18",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "000615",
+              "date": "2025-12-29",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "000620",
+              "date": "2023-12-26",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "000656",
+              "date": "2025-09-12",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "000697",
+              "date": "2025-11-28",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "000711",
+              "date": "2023-12-18",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "000796",
+              "date": "2023-12-20",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002021",
+              "date": "2023-12-29",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002086",
+              "date": "2023-12-29",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002157",
+              "date": "2023-12-08",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002200",
+              "date": "2025-12-12",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002217",
+              "date": "2024-12-31",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002251",
+              "date": "2024-08-02",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002309",
+              "date": "2024-12-24",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002310",
+              "date": "2024-12-30",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002482",
+              "date": "2023-12-20",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002647",
+              "date": "2025-03-13",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002713",
+              "date": "2025-12-30",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002721",
+              "date": "2023-11-17",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002742",
+              "date": "2025-12-10",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002822",
+              "date": "2025-12-30",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            }
+          ],
+          "taxNotice": "现金红利采用显式固定税率模拟；默认0%为税前口径，不代表自然人差别化红利税已结清，未实现按持有期补税。"
+        },
+        "evidence": {
+          "historicalMembership": {
+            "verified": true,
+            "source": "pipeline/security-master.json",
+            "membership": "point_in_time"
+          },
+          "delistedCoverage": {
+            "verified": true,
+            "source": "pipeline/security-master.json",
+            "exitPolicy": "block_if_held_without_verified_exit"
+          },
+          "symbolHistory": {
+            "verified": true,
+            "source": "pipeline/security-master.json",
+            "fingerprint": "faba20fc4448a9a5f07c8c88b0719fe12f5a2584fe6f1344318173057b1732c2"
+          },
+          "corporateActions": {
+            "verified": true,
+            "source": "pipeline/completion/corporate-actions.json",
+            "unknownActionPolicy": "block_when_held"
+          },
+          "tradingStatus": {
+            "verified": true,
+            "source": "pipeline/trading-status-acceptance.json"
+          },
+          "dailyPriceLimits": {
+            "verified": true,
+            "source": "pipeline/completion/market-rule-evidence.json",
+            "ohlcViolationRows": 0
+          },
+          "benchmark": {
+            "verified": true,
+            "source": "pipeline/benchmark-verification.json",
+            "benchmarkId": "000300.XSHG",
+            "returnType": "price",
+            "sha256": "3bb958c5c6f140a2db4ad77754f6e855383dccc63d1a6be7e53936030213c44a"
+          },
+          "factorWarmup": {
+            "verified": true,
+            "source": "pipeline/factor-run.json",
+            "factorSha256": "c7129ea5ec2a8348c8b02ebf3c7ec3f8693f47d35b889b5346fc8a8caf62c87d",
+            "minHistoryRows": 126,
+            "crossSection": "daily_point_in_time_all_a"
+          }
+        },
+        "calendarYears": {
+          "2023": {
+            "verified": true,
+            "source": "outputs/live-market-data/history-backfill/calendar.json",
+            "sessions": 242
+          },
+          "2024": {
+            "verified": true,
+            "source": "outputs/live-market-data/history-backfill/calendar.json",
+            "sessions": 242
+          },
+          "2025": {
+            "verified": true,
+            "source": "outputs/live-market-data/history-backfill/calendar.json",
+            "sessions": 243
+          }
+        },
+        "validation": {
+          "mode": "cached",
+          "market": "cached",
+          "factors": "cached",
+          "integrity": "cached",
+          "cacheStored": true,
+          "verifiedAt": "2026-12-13T10:11:03.011Z"
+        }
+      },
+      "backtestExecuted": false
+    },
+    {
+      "strategyId": "kline_assisted_confirmation",
+      "universeId": "all_a",
+      "executor": "long-worker.mjs",
+      "status": "passed_readonly_input_audit",
+      "snapshotId": "5965519cec9743fd1c922fc96671ad830fb3f881d9b56d1e9c9b9b7823390f09",
+      "requestedRange": {
+        "start": "2023-01-01",
+        "end": "2025-12-31",
+        "endPolicy": "explicit"
+      },
+      "universeBinding": null,
+      "audit": {
+        "status": "verified_long_snapshot",
+        "universe": "all_a",
+        "requestedRange": {
+          "start": "2023-01-01",
+          "end": "2025-12-31",
+          "endPolicy": "explicit"
+        },
+        "tradingDays": 727,
+        "symbols": 5596,
+        "minMembers": 5067,
+        "maxMembers": 5470,
+        "barRows": 3880107,
+        "factorRows": 0,
+        "originalUndefinedRows": 0,
+        "formula": {
+          "formulaSha256": "a1d65d7f3485371733779d5ff774ed32b5e2ee80ce89cc81fc79dcca4bd6d68c",
+          "source": "outputs/sources/joinquant/scripts/m_quant_emotion_weighted_kline_strategy_backtest.py",
+          "sourceScriptSha256": "3cc0adfc81c1853239f22262750a729427b00aeeb605fc5e916fb373bee5b8b2",
+          "window": 240,
+          "minPeriods": 120
+        },
+        "corporateActions": {
+          "version": "1.1.0",
+          "actions": 13467,
+          "duplicatesRemoved": 0,
+          "unsupported": [
+            {
+              "code": "300010",
+              "date": "2023-12-27",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "300093",
+              "date": "2025-11-20",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "300125",
+              "date": "2025-12-29",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "300159",
+              "date": "2025-12-24",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "300209",
+              "date": "2024-12-20",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "300475",
+              "date": "2023-02-16",
+              "reason": "存在来源除权因子事件，但缺少可核对的完整分红送转明细"
+            },
+            {
+              "code": "300506",
+              "date": "2025-12-22",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "600081",
+              "date": "2023-08-10",
+              "reason": "存在来源除权因子事件，但缺少可核对的完整分红送转明细"
+            },
+            {
+              "code": "600117",
+              "date": "2023-12-01",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "600136",
+              "date": "2023-12-21",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "600165",
+              "date": "2025-12-11",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "600306",
+              "date": "2023-12-26",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "600375",
+              "date": "2024-12-26",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "600589",
+              "date": "2023-12-29",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "600666",
+              "date": "2023-02-20",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "600715",
+              "date": "2024-12-16",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "600759",
+              "date": "2023-12-25",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "601916",
+              "date": "2023-06-27",
+              "reason": "存在来源除权因子事件，但缺少可核对的完整分红送转明细"
+            },
+            {
+              "code": "603007",
+              "date": "2024-12-26",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "603030",
+              "date": "2023-12-26",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "603363",
+              "date": "2024-12-26",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "603559",
+              "date": "2024-12-26",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "000049",
+              "date": "2023-12-08",
+              "reason": "存在来源除权因子事件，但缺少可核对的完整分红送转明细"
+            },
+            {
+              "code": "000430",
+              "date": "2025-12-29",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "000525",
+              "date": "2024-11-18",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "000615",
+              "date": "2025-12-29",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "000620",
+              "date": "2023-12-26",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "000656",
+              "date": "2025-09-12",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "000697",
+              "date": "2025-11-28",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "000711",
+              "date": "2023-12-18",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "000796",
+              "date": "2023-12-20",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002021",
+              "date": "2023-12-29",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002086",
+              "date": "2023-12-29",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002157",
+              "date": "2023-12-08",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002200",
+              "date": "2025-12-12",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002217",
+              "date": "2024-12-31",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002251",
+              "date": "2024-08-02",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002309",
+              "date": "2024-12-24",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002310",
+              "date": "2024-12-30",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002482",
+              "date": "2023-12-20",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002647",
+              "date": "2025-03-13",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002713",
+              "date": "2025-12-30",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002721",
+              "date": "2023-11-17",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002742",
+              "date": "2025-12-10",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002822",
+              "date": "2025-12-30",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            }
+          ],
+          "taxNotice": "现金红利采用显式固定税率模拟；默认0%为税前口径，不代表自然人差别化红利税已结清，未实现按持有期补税。"
+        },
+        "evidence": {
+          "historicalMembership": {
+            "verified": true,
+            "source": "pipeline/security-master.json",
+            "membership": "point_in_time"
+          },
+          "delistedCoverage": {
+            "verified": true,
+            "source": "pipeline/security-master.json",
+            "exitPolicy": "block_if_held_without_verified_exit"
+          },
+          "symbolHistory": {
+            "verified": true,
+            "source": "pipeline/security-master.json",
+            "fingerprint": "faba20fc4448a9a5f07c8c88b0719fe12f5a2584fe6f1344318173057b1732c2"
+          },
+          "corporateActions": {
+            "verified": true,
+            "source": "pipeline/completion/corporate-actions.json",
+            "unknownActionPolicy": "block_when_held"
+          },
+          "tradingStatus": {
+            "verified": true,
+            "source": "pipeline/trading-status-acceptance.json"
+          },
+          "dailyPriceLimits": {
+            "verified": true,
+            "source": "pipeline/completion/market-rule-evidence.json",
+            "ohlcViolationRows": 0
+          },
+          "benchmark": {
+            "verified": true,
+            "source": "pipeline/benchmark-verification.json",
+            "benchmarkId": "000300.XSHG",
+            "returnType": "price",
+            "sha256": "3bb958c5c6f140a2db4ad77754f6e855383dccc63d1a6be7e53936030213c44a"
+          },
+          "factorWarmup": {
+            "verified": true,
+            "source": "pipeline/factor-run.json",
+            "factorSha256": "c7129ea5ec2a8348c8b02ebf3c7ec3f8693f47d35b889b5346fc8a8caf62c87d",
+            "minHistoryRows": 126,
+            "crossSection": "daily_point_in_time_all_a"
+          }
+        },
+        "calendarYears": {
+          "2023": {
+            "verified": true,
+            "source": "outputs/live-market-data/history-backfill/calendar.json",
+            "sessions": 242
+          },
+          "2024": {
+            "verified": true,
+            "source": "outputs/live-market-data/history-backfill/calendar.json",
+            "sessions": 242
+          },
+          "2025": {
+            "verified": true,
+            "source": "outputs/live-market-data/history-backfill/calendar.json",
+            "sessions": 243
+          }
+        },
+        "validation": {
+          "mode": "cached",
+          "market": "cached",
+          "factors": "computed",
+          "integrity": "cached",
+          "cacheStored": true,
+          "verifiedAt": "2026-12-13T10:11:03.011Z"
+        },
+        "factorMode": "runtime_computed"
+      },
+      "warmup": {
+        "symbols": 5491,
+        "minHistory": 121,
+        "formulaSha256": "a1d65d7f3485371733779d5ff774ed32b5e2ee80ce89cc81fc79dcca4bd6d68c",
+        "scope": "first_eligible_history_per_symbol_plus_complete_requested_market_dates",
+        "factorScoresComputed": false
+      },
+      "backtestExecuted": false
+    },
+    {
+      "strategyId": "kline_assisted_confirmation",
+      "universeId": "csi300",
+      "executor": "long-worker.mjs",
+      "status": "passed_readonly_input_audit",
+      "snapshotId": "5965519cec9743fd1c922fc96671ad830fb3f881d9b56d1e9c9b9b7823390f09",
+      "requestedRange": {
+        "start": "2023-01-01",
+        "end": "2025-12-31",
+        "endPolicy": "explicit"
+      },
+      "universeBinding": {
+        "universeId": "csi300",
+        "policy": "official_adjustments_reconstructed",
+        "sourceFiles": [
+          {
+            "file": "outputs/strategy-pool-data/membership-manifest.json",
+            "sha256": "e7f865075a34784dbaa35a412e07b628e83037018ddcb441b209d70429b32a04"
+          },
+          {
+            "file": "outputs/strategy-pool-data/memberships/000300.json",
+            "sha256": "ac93026bec07afc4c859de4fc6a9303ed0211c5cd415e5fa2d66b6c3c2de8716"
+          },
+          {
+            "file": "outputs/long-backtest/pipeline/verified-symbol-mappings.csv",
+            "sha256": "53debea2a81afbdc3a7da82ff936be2bd990e748fdd75b942730672e8324a600"
+          }
+        ],
+        "sha256": "7834e928694897ffca19d455b5685a437f027d6451ce9a20b711ae4af75e2495"
+      },
+      "audit": {
+        "status": "verified_long_snapshot",
+        "universe": "csi300",
+        "requestedRange": {
+          "start": "2023-01-01",
+          "end": "2025-12-31",
+          "endPolicy": "explicit"
+        },
+        "tradingDays": 727,
+        "symbols": 369,
+        "minMembers": 300,
+        "maxMembers": 300,
+        "barRows": 218400,
+        "factorRows": 0,
+        "originalUndefinedRows": 0,
+        "formula": {
+          "formulaSha256": "a1d65d7f3485371733779d5ff774ed32b5e2ee80ce89cc81fc79dcca4bd6d68c",
+          "source": "outputs/sources/joinquant/scripts/m_quant_emotion_weighted_kline_strategy_backtest.py",
+          "sourceScriptSha256": "3cc0adfc81c1853239f22262750a729427b00aeeb605fc5e916fb373bee5b8b2",
+          "window": 240,
+          "minPeriods": 120
+        },
+        "corporateActions": {
+          "version": "1.1.0",
+          "actions": 13467,
+          "duplicatesRemoved": 0,
+          "unsupported": [
+            {
+              "code": "300010",
+              "date": "2023-12-27",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "300093",
+              "date": "2025-11-20",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "300125",
+              "date": "2025-12-29",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "300159",
+              "date": "2025-12-24",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "300209",
+              "date": "2024-12-20",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "300475",
+              "date": "2023-02-16",
+              "reason": "存在来源除权因子事件，但缺少可核对的完整分红送转明细"
+            },
+            {
+              "code": "300506",
+              "date": "2025-12-22",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "600081",
+              "date": "2023-08-10",
+              "reason": "存在来源除权因子事件，但缺少可核对的完整分红送转明细"
+            },
+            {
+              "code": "600117",
+              "date": "2023-12-01",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "600136",
+              "date": "2023-12-21",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "600165",
+              "date": "2025-12-11",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "600306",
+              "date": "2023-12-26",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "600375",
+              "date": "2024-12-26",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "600589",
+              "date": "2023-12-29",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "600666",
+              "date": "2023-02-20",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "600715",
+              "date": "2024-12-16",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "600759",
+              "date": "2023-12-25",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "601916",
+              "date": "2023-06-27",
+              "reason": "存在来源除权因子事件，但缺少可核对的完整分红送转明细"
+            },
+            {
+              "code": "603007",
+              "date": "2024-12-26",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "603030",
+              "date": "2023-12-26",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "603363",
+              "date": "2024-12-26",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "603559",
+              "date": "2024-12-26",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "000049",
+              "date": "2023-12-08",
+              "reason": "存在来源除权因子事件，但缺少可核对的完整分红送转明细"
+            },
+            {
+              "code": "000430",
+              "date": "2025-12-29",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "000525",
+              "date": "2024-11-18",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "000615",
+              "date": "2025-12-29",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "000620",
+              "date": "2023-12-26",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "000656",
+              "date": "2025-09-12",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "000697",
+              "date": "2025-11-28",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "000711",
+              "date": "2023-12-18",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "000796",
+              "date": "2023-12-20",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002021",
+              "date": "2023-12-29",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002086",
+              "date": "2023-12-29",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002157",
+              "date": "2023-12-08",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002200",
+              "date": "2025-12-12",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002217",
+              "date": "2024-12-31",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002251",
+              "date": "2024-08-02",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002309",
+              "date": "2024-12-24",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002310",
+              "date": "2024-12-30",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002482",
+              "date": "2023-12-20",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002647",
+              "date": "2025-03-13",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002713",
+              "date": "2025-12-30",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002721",
+              "date": "2023-11-17",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002742",
+              "date": "2025-12-10",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            },
+            {
+              "code": "002822",
+              "date": "2025-12-30",
+              "reason": "发行人重整计划的定向转增或权益安排尚未逐户建模，不能按全体流通股东普通送转入账"
+            }
+          ],
+          "taxNotice": "现金红利采用显式固定税率模拟；默认0%为税前口径，不代表自然人差别化红利税已结清，未实现按持有期补税。"
+        },
+        "evidence": {
+          "historicalMembership": {
+            "verified": true,
+            "source": "outputs/strategy-pool-data/memberships/000300.json",
+            "sha256": "7834e928694897ffca19d455b5685a437f027d6451ce9a20b711ae4af75e2495",
+            "policy": "official_adjustments_reconstructed"
+          },
+          "delistedCoverage": {
+            "verified": true,
+            "source": "pipeline/security-master.json",
+            "exitPolicy": "block_if_held_without_verified_exit"
+          },
+          "symbolHistory": {
+            "verified": true,
+            "source": "pipeline/security-master.json",
+            "fingerprint": "faba20fc4448a9a5f07c8c88b0719fe12f5a2584fe6f1344318173057b1732c2"
+          },
+          "corporateActions": {
+            "verified": true,
+            "source": "pipeline/completion/corporate-actions.json",
+            "unknownActionPolicy": "block_when_held"
+          },
+          "tradingStatus": {
+            "verified": true,
+            "source": "pipeline/trading-status-acceptance.json"
+          },
+          "dailyPriceLimits": {
+            "verified": true,
+            "source": "pipeline/completion/market-rule-evidence.json",
+            "ohlcViolationRows": 0
+          },
+          "benchmark": {
+            "verified": true,
+            "source": "pipeline/benchmark-verification.json",
+            "benchmarkId": "000300.XSHG",
+            "returnType": "price",
+            "sha256": "3bb958c5c6f140a2db4ad77754f6e855383dccc63d1a6be7e53936030213c44a"
+          },
+          "factorWarmup": {
+            "verified": true,
+            "source": "pipeline/factor-run.json",
+            "factorSha256": "c7129ea5ec2a8348c8b02ebf3c7ec3f8693f47d35b889b5346fc8a8caf62c87d",
+            "minHistoryRows": 126,
+            "crossSection": "daily_point_in_time_all_a"
+          }
+        },
+        "calendarYears": {
+          "2023": {
+            "verified": true,
+            "source": "outputs/live-market-data/history-backfill/calendar.json",
+            "sessions": 242
+          },
+          "2024": {
+            "verified": true,
+            "source": "outputs/live-market-data/history-backfill/calendar.json",
+            "sessions": 242
+          },
+          "2025": {
+            "verified": true,
+            "source": "outputs/live-market-data/history-backfill/calendar.json",
+            "sessions": 243
+          }
+        },
+        "validation": {
+          "mode": "cached",
+          "market": "cached",
+          "factors": "computed",
+          "integrity": "cached",
+          "cacheStored": true,
+          "verifiedAt": "2026-12-13T10:14:13.112Z"
+        },
+        "factorMode": "runtime_computed"
+      },
+      "warmup": {
+        "symbols": 368,
+        "minHistory": 121,
+        "formulaSha256": "a1d65d7f3485371733779d5ff774ed32b5e2ee80ce89cc81fc79dcca4bd6d68c",
+        "scope": "first_eligible_history_per_symbol_plus_complete_requested_market_dates",
+        "factorScoresComputed": false
+      },
+      "backtestExecuted": false
+    }
+  ],
+  "pools": [
+    {
+      "strategyId": "csi500_low_crowding_reversal_index_enhancement_v0",
+      "executor": "pool-worker.mjs",
+      "status": "passed_readonly_input_audit",
+      "snapshotId": "916fe949aaf02109432823ce021b30e878fa218f5c6eaaffc5605af8f8b90150",
+      "tradingDays": 727,
+      "backtestExecuted": false
+    },
+    {
+      "strategyId": "csi500_low_crowding_reversal_index_enhancement_v1",
+      "executor": "pool-worker.mjs",
+      "status": "passed_readonly_input_audit",
+      "snapshotId": "b38e2fc3505a27a2fc38b483b3158dcca0064f36094df4e08299a7dcf1aa412e",
+      "tradingDays": 727,
+      "backtestExecuted": false
+    },
+    {
+      "strategyId": "csi500_low_crowding_reversal_index_enhancement_v2",
+      "executor": "pool-worker.mjs",
+      "status": "passed_readonly_input_audit",
+      "snapshotId": "03d39bab0ce3b7d20494555a16277a2b18b56528686c1147d9131f741eadf9c7",
+      "tradingDays": 727,
+      "backtestExecuted": false
+    },
+    {
+      "strategyId": "csi500_low_crowding_reversal_index_enhancement_v2_1",
+      "executor": "pool-worker.mjs",
+      "status": "passed_readonly_input_audit",
+      "snapshotId": "45a26415ab7784b13d3bdc63b8fef45166704044f0dfd618f4e325dc84579a68",
+      "tradingDays": 727,
+      "backtestExecuted": false
+    },
+    {
+      "strategyId": "ak_volume_trend_quality_combo",
+      "executor": "pool-worker.mjs",
+      "status": "passed_readonly_input_audit",
+      "snapshotId": "01a8f44f745d8a21009d388f21022c5cb438081d5389fb8f312abfb80fcf7c4b",
+      "tradingDays": 727,
+      "backtestExecuted": false
+    },
+    {
+      "strategyId": "ak_defensive_quality_combo",
+      "executor": "pool-worker.mjs",
+      "status": "passed_readonly_input_audit",
+      "snapshotId": "5edc8af1a9eb5ce0afbeff6ff8eaed934c4c2cbb5b99dd629d306d98be0d2b65",
+      "tradingDays": 727,
+      "backtestExecuted": false
+    },
+    {
+      "strategyId": "ak_mean_reversion_quality_combo",
+      "executor": "pool-worker.mjs",
+      "status": "passed_readonly_input_audit",
+      "snapshotId": "713775a6500a48cdc6fe2c13df426466ec675d2d09877f46be4cfdb3450773fa",
+      "tradingDays": 727,
+      "backtestExecuted": false
+    },
+    {
+      "strategyId": "ak_anti_crowding_reversal_combo",
+      "executor": "pool-worker.mjs",
+      "status": "passed_readonly_input_audit",
+      "snapshotId": "3ed337372486148fa71afe2d1032b82c209db68518e6b3fa6eb55f7d363e6e21",
+      "tradingDays": 727,
+      "backtestExecuted": false
+    },
+    {
+      "strategyId": "ak_contraction_breakout_combo",
+      "executor": "pool-worker.mjs",
+      "status": "passed_readonly_input_audit",
+      "snapshotId": "257852b026cd653aa8fbe06b9a1df4a7024c5132d8ccb7fb0926fc5242f55dbb",
+      "tradingDays": 727,
+      "backtestExecuted": false
+    },
+    {
+      "strategyId": "ak_trend_pullback_reversal_combo",
+      "executor": "pool-worker.mjs",
+      "status": "passed_readonly_input_audit",
+      "snapshotId": "2a9bb38988fb8b370899892dbcf6fa7eadd048975e0f7ca7dd734bd76d37d600",
+      "tradingDays": 727,
+      "backtestExecuted": false
+    },
+    {
+      "strategyId": "akshare_regime_switch_contraction_mean_reversion_v1",
+      "executor": "pool-worker.mjs",
+      "status": "passed_readonly_input_audit",
+      "snapshotId": "aebf02a502fdac5ce5b33b2db7aa31f036e7b287ca842fd31a6521896e68d98c",
+      "tradingDays": 727,
+      "backtestExecuted": false
+    },
+    {
+      "strategyId": "jq_quality_profit_liquidity_v1",
+      "snapshotId": "60ad275a5bafa5caa320959581c17c06459d9c88a62bd7e837b498cfe1df2509",
+      "status": "passed_readonly_input_audit",
+      "tradingDays": 727,
+      "signalDates": 146,
+      "fullCrossSections": 727,
+      "rows": 217848,
+      "minRows": 296,
+      "excluded": 252,
+      "selected": 21810,
+      "allMissing": 8605,
+      "allMissingSelected": 0,
+      "complete": 150250,
+      "selectedComplete": 19811,
+      "sourceFiles": 26,
+      "backtestExecuted": false
+    }
+  ],
+  "receipts": {
+    "three-year-executors-20261213\\validation.json": {
+      "sha256": "21f9eeaa8543869544dacc762dd0a967748ee8dc70b3ec1342b32ea2c5953a09",
+      "bytes": 53982
+    },
+    "finish16-20261214\\quality-installed.json": {
+      "sha256": "1cda039251feaf9c3af3318041f0434bf0a39c75892118ba1331258ea861cd82",
+      "bytes": 737
+    },
+    "finish16-20261214\\summary.json": {
+      "sha256": "d6b4625779ddc873d2c62d6afd7476b157c38e6bfe93e8e0f6e0b65cab5fcb1c",
+      "bytes": 6600
+    }
+  }
+}

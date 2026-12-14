@@ -1,0 +1,147 @@
+[
+  {
+    "strategyId": "csi500_low_crowding_reversal_index_enhancement_v2",
+    "name": "中证500低拥挤反转指数增强试验版 v2（固定名单版）",
+    "snapshotId": "03d39bab0ce3b7d20494555a16277a2b18b56528686c1147d9131f741eadf9c7",
+    "ready": true,
+    "validation": "passed_for_pool_snapshot",
+    "signals": 726,
+    "tradingDays": 727
+  },
+  {
+    "strategyId": "csi500_low_crowding_reversal_index_enhancement_v2_1",
+    "name": "中证500低拥挤反转指数增强试验版 v2.1（动态池修正版）",
+    "snapshotId": "45a26415ab7784b13d3bdc63b8fef45166704044f0dfd618f4e325dc84579a68",
+    "ready": true,
+    "validation": "passed_for_pool_snapshot",
+    "signals": 726,
+    "tradingDays": 727
+  },
+  {
+    "strategyId": "core_volume_price_trend_v1",
+    "name": "核心量价趋势策略 v1 · 历史OHLCV重建版",
+    "snapshotId": "5965519cec9743fd1c922fc96671ad830fb3f881d9b56d1e9c9b9b7823390f09",
+    "ready": true,
+    "validation": "unchanged_annual_sha256_and_prior_full_audit",
+    "universes": [
+      "all_a"
+    ],
+    "tradingDays": 727
+  },
+  {
+    "strategyId": "kline_assisted_confirmation",
+    "name": "K线辅助确认策略 · 历史OHLCV重建版",
+    "snapshotId": "5965519cec9743fd1c922fc96671ad830fb3f881d9b56d1e9c9b9b7823390f09",
+    "ready": true,
+    "validation": "unchanged_annual_sha256_and_prior_full_audit",
+    "universes": [
+      "all_a",
+      "csi300"
+    ],
+    "tradingDays": 727
+  },
+  {
+    "strategyId": "csi500_low_crowding_reversal_index_enhancement_v0",
+    "name": "中证500低拥挤反转指数增强候选策略 v0",
+    "snapshotId": "916fe949aaf02109432823ce021b30e878fa218f5c6eaaffc5605af8f8b90150",
+    "ready": true,
+    "validation": "passed_for_pool_snapshot",
+    "signals": 146,
+    "tradingDays": 727
+  },
+  {
+    "strategyId": "csi500_low_crowding_reversal_index_enhancement_v1",
+    "name": "中证500低拥挤反转指数增强候选策略 v1",
+    "snapshotId": "b38e2fc3505a27a2fc38b483b3158dcca0064f36094df4e08299a7dcf1aa412e",
+    "ready": true,
+    "validation": "passed_for_pool_snapshot",
+    "signals": 146,
+    "tradingDays": 727
+  },
+  {
+    "strategyId": "ak_volume_trend_quality_combo",
+    "name": "量价趋势质量策略 v0",
+    "snapshotId": "01a8f44f745d8a21009d388f21022c5cb438081d5389fb8f312abfb80fcf7c4b",
+    "ready": true,
+    "validation": "passed_for_pool_snapshot",
+    "signals": 146,
+    "tradingDays": 727
+  },
+  {
+    "strategyId": "ak_defensive_quality_combo",
+    "name": "防守质量确认策略 v0",
+    "snapshotId": "5edc8af1a9eb5ce0afbeff6ff8eaed934c4c2cbb5b99dd629d306d98be0d2b65",
+    "ready": true,
+    "validation": "passed_for_pool_snapshot",
+    "signals": 146,
+    "tradingDays": 727
+  },
+  {
+    "strategyId": "ak_mean_reversion_quality_combo",
+    "name": "均值回归质量策略 v0",
+    "snapshotId": "713775a6500a48cdc6fe2c13df426466ec675d2d09877f46be4cfdb3450773fa",
+    "ready": true,
+    "validation": "passed_for_pool_snapshot",
+    "signals": 146,
+    "tradingDays": 727
+  },
+  {
+    "strategyId": "ak_anti_crowding_reversal_combo",
+    "name": "反拥挤回归策略 v0",
+    "snapshotId": "3ed337372486148fa71afe2d1032b82c209db68518e6b3fa6eb55f7d363e6e21",
+    "ready": true,
+    "validation": "passed_for_pool_snapshot",
+    "signals": 146,
+    "tradingDays": 727
+  },
+  {
+    "strategyId": "ak_contraction_breakout_combo",
+    "name": "收缩突破策略 v0",
+    "snapshotId": "257852b026cd653aa8fbe06b9a1df4a7024c5132d8ccb7fb0926fc5242f55dbb",
+    "ready": true,
+    "validation": "passed_for_pool_snapshot",
+    "signals": 146,
+    "tradingDays": 727
+  },
+  {
+    "strategyId": "ak_trend_pullback_reversal_combo",
+    "name": "趋势回踩反转策略 v0",
+    "snapshotId": "2a9bb38988fb8b370899892dbcf6fa7eadd048975e0f7ca7dd734bd76d37d600",
+    "ready": true,
+    "validation": "passed_for_pool_snapshot",
+    "signals": 146,
+    "tradingDays": 727
+  },
+  {
+    "strategyId": "jq_quality_profit_liquidity_v1",
+    "name": "JQ质量利润流动性策略 v1",
+    "snapshotId": "60ad275a5bafa5caa320959581c17c06459d9c88a62bd7e837b498cfe1df2509",
+    "ready": true,
+    "validation": "passed_for_pool_snapshot",
+    "signals": 146,
+    "tradingDays": 727
+  },
+  {
+    "strategyId": "capital_follow_v0",
+    "name": "资金跟随策略 v0",
+    "ready": false,
+    "blocker": "HISTORICAL_CAPITAL_FLOW_REQUIRED",
+    "message": "执行规则已接入，尚缺本策略冻结输入；需准备原始因子、历史股票池、原价、交易状态及公司行动"
+  },
+  {
+    "strategyId": "money_flow_kline_confirmation_v0",
+    "name": "主力资金广度K线确认策略 v0",
+    "ready": false,
+    "blocker": "HISTORICAL_CAPITAL_FLOW_REQUIRED",
+    "message": "执行规则已接入，尚缺本策略冻结输入；需准备原始因子、历史股票池、原价、交易状态及公司行动"
+  },
+  {
+    "strategyId": "akshare_regime_switch_contraction_mean_reversion_v1",
+    "name": "AkShare本地高低波动切换策略 v1",
+    "snapshotId": "aebf02a502fdac5ce5b33b2db7aa31f036e7b287ca842fd31a6521896e68d98c",
+    "ready": true,
+    "validation": "passed_for_pool_snapshot",
+    "signals": 146,
+    "tradingDays": 727
+  }
+]

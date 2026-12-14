@@ -23,11 +23,11 @@ function accessKey(url){
 async function main(){
   const {FULL,SMALL,auditThreeYearBatch,preflightBatch}=await import('./three_year_batch_acceptance.mjs');
   const {values:args}=parseArgs({options:{full:{type:'boolean'},small:{type:'boolean'},fractional:{type:'string'},'batch-id':{type:'string'},
-    api:{type:'boolean'},submit:{type:'boolean'},'ready-13':{type:'boolean'},'small-batch-id':{type:'string'},'repeat-after':{type:'string'},'timeout-ms':{type:'string'}}});
+    api:{type:'boolean'},submit:{type:'boolean'},'ready-14':{type:'boolean'},'small-batch-id':{type:'string'},'repeat-after':{type:'string'},'timeout-ms':{type:'string'}}});
   assert.ok(!args.full||!args.small,'请指定一种区间');
-  const ready13=!!args['ready-13'],verify=Object.hasOwn(args,'batch-id'),pageMode=args.submit&&!args.api;
-  assert.ok(!ready13||!pageMode,'--ready-13 只能通过 --api 提交，页面全选会包含其他策略');
-  report.scope=ready13?'ready-13':'all';
+  const ready14=!!args['ready-14'],verify=Object.hasOwn(args,'batch-id'),pageMode=args.submit&&!args.api;
+  assert.ok(!ready14||!pageMode,'--ready-14 只能通过 --api 提交，页面全选会包含其他策略');
+  report.scope=ready14?'ready-14':'all';
   const uuid=/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/;
   for(const name of ['batch-id','small-batch-id','repeat-after'])if(Object.hasOwn(args,name))assert.match(args[name],uuid,'批次 ID 无效');
   assert.ok(!verify||(!args.submit&&!args['small-batch-id']&&!args['repeat-after']),'--batch-id 仅用于独立只读复验');
@@ -67,7 +67,7 @@ async function main(){
       }
     }
     if(!verify){
-      plan=await preflightBatch({request,expected,smallBatchId:args['small-batch-id'],repeatAfter:args['repeat-after'],submit:args.submit,ready13});
+      plan=await preflightBatch({request,expected,smallBatchId:args['small-batch-id'],repeatAfter:args['repeat-after'],submit:args.submit,ready14});
       ({catalog,inventory}=plan);report.preflight=plan.summary;save();
       if(!args.submit){report.status='preflight_passed';console.log(JSON.stringify(plan.summary));return;}
     }
@@ -107,7 +107,7 @@ async function main(){
       assert.match(receipt.batchId,uuid,'批次 ID 缺失');
       Object.assign(report,{batchId:receipt.batchId,submission,concurrency:receipt.concurrency});save();
       console.log(JSON.stringify({batchId:report.batchId,file}));
-      if(ready13)assert.equal(receipt.concurrency,1,'服务未确认单并发，请核对已受理批次，勿重复提交');
+      if(ready14)assert.equal(receipt.concurrency,1,'服务未确认单并发，请核对已受理批次，勿重复提交');
       const deadline=Date.now()+timeout;
       for(;;){
         const state=await request(api+'batches/'+report.batchId);
@@ -117,7 +117,7 @@ async function main(){
         await delay(Math.min(3000,deadline-Date.now()));
       }
     }
-    report.verified=await auditThreeYearBatch({request,batchId:report.batchId,expected,submission,catalog,inventory,rejectSynthetic:true,ready13});
+    report.verified=await auditThreeYearBatch({request,batchId:report.batchId,expected,submission,catalog,inventory,rejectSynthetic:true,ready14});
     if(page){
       await page.locator('#db-batch-status').filter({hasText:'全部完成并归档'}).waitFor();
       assert.equal(report.posts,1,'批次重复提交');assert.deepEqual(report.pageErrors,[]);

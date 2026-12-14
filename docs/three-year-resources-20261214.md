@@ -1,6 +1,6 @@
 # 三年回测容量预检
 
-仅首批 13 条时，执行 `node tools/check_three_year_resources.mjs --systemd --ready-13 --concurrency 1`。检查 2 条年度策略和 11 条独立快照。核对 `input.ready=13`、`input.total=13`、`passed=true`。全池统计见 `input.fullPool`。其他策略缺失不会挡住本批，选中策略缺失、输入文件损坏或资源不足仍会阻止通过。下文未带 `--ready-13` 的命令检查全池。
+仅首批 14 条时，执行 `node tools/check_three_year_resources.mjs --systemd --ready-14 --concurrency 1`。检查 2 条年度策略和 12 条独立快照。核对 `input.ready=14`、`input.total=14`、`passed=true`。全池统计见 `input.fullPool`。其他策略缺失不会挡住本批，选中策略缺失、输入文件损坏或资源不足仍会阻止通过。下文未带 `--ready-14` 的命令检查全池。
 
 [检查程序](../tools/check_three_year_resources.mjs)在当前机器上运行，使用 Node 的 `node:sqlite`、Python 3.10+ 标准库和本项目迁移工具。检查 16 条登记路线，不启动账户回测，不调整服务设置。只在业务目录内建立独立临时目录验证 SQLite 的 WAL 和完整性，完成后移除临时目录。新生成的 Python 策略另行检查依赖、容器与隔离执行。
 

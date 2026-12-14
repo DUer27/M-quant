@@ -12,7 +12,7 @@ import {POOL_STRATEGIES} from '../platform/quant-factor-platform/backtest/pool-s
 import {poolDefaultConfig} from '../platform/quant-factor-platform/backtest/pool-data.mjs';
 import {canonicalJson} from '../platform/quant-factor-platform/backtest/contracts.mjs';
 import {auditThreeYearBatch,preflightBatch,FULL,SMALL} from './three_year_batch_acceptance.mjs';
-import {READY_13_IDS,EXCLUDED_3_IDS} from './three_year_ready13.mjs';
+import {READY_14_IDS} from './three_year_ready14.mjs';
 
 const sha=value=>createHash('sha256').update(canonicalJson(value)).digest('hex');
 function sample(range=FULL,extra=false){
@@ -146,8 +146,8 @@ function staged(){
 }
 
 function selectFrozen(ctx){
-  ctx.ready13=true;
-  const included=id=>READY_13_IDS.includes(id);
+  ctx.ready14=true;
+  const included=id=>READY_14_IDS.includes(id);
   for(const stage of [ctx.short,ctx.long]){
     stage.batch.items=stage.batch.items.filter(item=>included(item.strategyId));
     stage.submission.strategyIds=stage.submission.strategyIds.filter(included);
@@ -155,31 +155,40 @@ function selectFrozen(ctx){
   for(const row of ctx.long.inventory.strategies)if(!included(row.strategyId)){
     row.ready=false;delete row.snapshotId;
   }
-  Object.assign(ctx.long.inventory,{allReady:false,ready:13});
+  Object.assign(ctx.long.inventory,{allReady:false,ready:14});
   ctx.routes['/spec'].execution.strategyIds=ctx.routes['/spec'].execution.strategyIds.filter(included);
   ctx.routes['/execution-status'].strategies=ctx.routes['/execution-status'].strategies.filter(row=>included(row.id));
   return ctx;
 }
-test('13 条模式精确选择离线冻结名单，允许其他策略缺输入，默认模式仍阻断',async()=>{
+test('14 条模式精确选择离线冻结名单，允许其他策略缺输入，默认模式仍阻断',async()=>{
   const ctx=selectFrozen(staged());
   const {summary,submission}=await preflightBatch(ctx);
-  assert.equal(new Set(READY_13_IDS).size,13);
-  assert.equal(summary.ready,13);assert.equal(summary.smallVerified,13);
-  assert.deepEqual(submission.strategyIds,READY_13_IDS);
+  assert.equal(new Set(READY_14_IDS).size,14);
+  assert.equal(summary.ready,14);assert.equal(summary.smallVerified,14);
+  assert.deepEqual(submission.strategyIds,READY_14_IDS);
+  assert.ok(submission.strategyIds.includes('jq_quality_profit_liquidity_v1'));
   assert.equal(submission.maxConcurrency,1);
-  assert.deepEqual(Object.keys(summary.snapshots).sort(),[...READY_13_IDS].sort());
-  assert.ok(EXCLUDED_3_IDS.every(id=>!submission.strategyIds.includes(id)));
-  await assert.rejects(preflightBatch({...ctx,ready13:false}),/三年输入不完整/);
-  const saved=await auditThreeYearBatch({...ctx.long,ready13:true});
-  assert.equal(saved.length,13);
+  assert.deepEqual(Object.keys(summary.snapshots).sort(),[...READY_14_IDS].sort());
+  assert.ok(['capital_follow_v0','money_flow_kline_confirmation_v0'].every(id=>!submission.strategyIds.includes(id)));
+  await assert.rejects(preflightBatch({...ctx,ready14:false}),/三年输入不完整/);
+  const saved=await auditThreeYearBatch({...ctx.long,ready14:true});
+  assert.equal(saved.length,14);
+  assert.equal(saved.find(row=>row.strategyId==='jq_quality_profit_liquidity_v1').engine,'core');
   await assert.rejects(auditThreeYearBatch({...ctx.long}),/批次与策略目录不一致/);
 });
-test('13 条模式不纳入后补策略，不允许其他已就绪策略顶替缺项',async()=>{
-  const ctx=staged();ctx.ready13=true;
+test('14 条模式缺少 JQ 财务快照时拒绝短测和全期',async()=>{
+  const ctx=selectFrozen(staged());
+  const jq=ctx.long.inventory.strategies.find(row=>row.strategyId==='jq_quality_profit_liquidity_v1');
+  jq.ready=false;delete jq.snapshotId;
+  await assert.rejects(preflightBatch(ctx),/jq_quality_profit_liquidity_v1/);
+  await assert.rejects(preflightBatch({...ctx,expected:ctx.short.expected,smallBatchId:undefined}),/jq_quality_profit_liquidity_v1/);
+});
+test('14 条模式不纳入后补策略，不允许其他已就绪策略顶替缺项',async()=>{
+  const ctx=staged();ctx.ready14=true;
   await assert.rejects(preflightBatch(ctx),/批次与策略目录不一致/);
-  ctx.short.batch.items=ctx.short.batch.items.filter(item=>READY_13_IDS.includes(item.strategyId));
-  assert.deepEqual((await preflightBatch(ctx)).submission.strategyIds,READY_13_IDS);
-  ctx.short.batch.items[0].strategyId=EXCLUDED_3_IDS[0];
+  ctx.short.batch.items=ctx.short.batch.items.filter(item=>READY_14_IDS.includes(item.strategyId));
+  assert.deepEqual((await preflightBatch(ctx)).submission.strategyIds,READY_14_IDS);
+  ctx.short.batch.items[0].strategyId='capital_follow_v0';
   await assert.rejects(preflightBatch(ctx),/批次与策略目录不一致/);
   ctx.long.inventory.strategies[0].ready=false;
   await assert.rejects(preflightBatch(ctx),/三年输入不完整/);
@@ -255,20 +264,20 @@ test('无浏览器 CLI 默认只读，短测后按 ID 核验才允许提交全�
   assert.equal(timeout.batchId,ctx.long.batchId);assert.match(timeout.error,/超时/);assert.equal(posts.length,3);
   ctx.long.batch.status='succeeded';
   selectFrozen(ctx);
-  assert.match((await cli(1,'--ready-13','--submit')).error,/只能通过 --api/);
-  const subset=await cli(0,'--api','--ready-13');
-  assert.equal(subset.scope,'ready-13');assert.equal(subset.preflight.ready,13);assert.equal(posts.length,3);
-  const subsetSmall=await cli(0,'--api','--ready-13','--submit','--small');
-  assert.equal(subsetSmall.verified.length,13);
-  const subsetFull=await cli(0,'--api','--ready-13','--submit','--full',proof);
-  assert.equal(subsetFull.verified.length,13);assert.equal(subsetFull.preflight.smallVerified,13);
+  assert.match((await cli(1,'--ready-14','--submit')).error,/只能通过 --api/);
+  const subset=await cli(0,'--api','--ready-14');
+  assert.equal(subset.scope,'ready-14');assert.equal(subset.preflight.ready,14);assert.equal(posts.length,3);
+  const subsetSmall=await cli(0,'--api','--ready-14','--submit','--small');
+  assert.equal(subsetSmall.verified.length,14);
+  const subsetFull=await cli(0,'--api','--ready-14','--submit','--full',proof);
+  assert.equal(subsetFull.verified.length,14);assert.equal(subsetFull.preflight.smallVerified,14);
   for(const stage of [subsetSmall,subsetFull]){
-    const verified=await cli(0,'--ready-13',stage===subsetFull?'--full':'--small','--batch-id='+stage.batchId);
-    assert.equal(verified.verified.length,13);
+    const verified=await cli(0,'--ready-14',stage===subsetFull?'--full':'--small','--batch-id='+stage.batchId);
+    assert.equal(verified.verified.length,14);
   }
   assert.equal(posts.length,5);
   for(const row of posts.slice(-2)){
-    assert.deepEqual(row.post.strategyIds,READY_13_IDS);
+    assert.deepEqual(row.post.strategyIds,READY_14_IDS);
     assert.equal(row.post.maxConcurrency,1);
   }
 });

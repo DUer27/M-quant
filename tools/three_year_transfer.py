@@ -38,6 +38,8 @@ COMMON = {MAPPING} | {DATA + f for f in (*CATALOGS, *GROUPS)} | {
     DATA + f for names in CATALOGS.values() for f in names}
 SCHEMA = "mquant-three-year-transfer.v1"
 OFFLINE = "offline_preparation_13_of_16"
+OFFLINE_14 = "offline_preparation_14_of_16"
+OFFLINE_BY_MISSING = {EXTRA: OFFLINE, EXTRA[1:]: OFFLINE_14}
 
 
 def check(condition, message):
@@ -256,25 +258,29 @@ def pack(root, target, bundle, allow_partial=False, audit_file=None):
 def offline_plan(source):
     """不虚构目标清单。仅排除已有的年度底库，两份底库清单仍随包附带。"""
     validate_source(source)
-    check(source["missing"] == list(EXTRA) and source["ready"] == 13, "离线预备仅限指定的 13/16 条")
+    mode = OFFLINE_BY_MISSING.get(tuple(source["missing"]))
+    check(mode is not None, "离线预备仅限指定的 13/16 或 14/16 条")
     send = sorted(source["files"].keys() - {source["base"]["file"]})
-    return dict(mode=OFFLINE, targetVerified=False, canTransfer=False, baseMatched=None,
+    return dict(mode=mode, targetVerified=False, canTransfer=False, baseMatched=None,
                 requiredBase=source["base"], transfer=send,
                 transferBytes=sum(source["files"][k]["bytes"] for k in send), **coverage(source["pools"]))
 
 
-def prepare_offline(root, bundle, audit_file=None):
+def prepare_offline(root, bundle, audit_file=None, *, allow_partial=True):
     root = root.resolve(strict=True)
     source = inventory(root)
-    return _write_bundle(root, source, offline_plan(source), bundle, audit_file)
+    delta = offline_plan(source)
+    # 旧 13 条命令仅使用 --assume-same-base，保留其调用方式。
+    check(delta["mode"] == OFFLINE or allow_partial, "14 条预备包需显式 --allow-partial")
+    return _write_bundle(root, source, delta, bundle, audit_file)
 
 
 def _write_bundle(root, source, delta, bundle, audit_file):
     proof_path = audit_file or file_at(root, AUDIT)
     audit = validate_audit(source, load(proof_path))
     meta = dict(source=source, audit=audit, send=delta["transfer"], auditSha256=fingerprint(proof_path)["sha256"])
-    if delta.get("mode") == OFFLINE:
-        meta.update(mode=OFFLINE, targetVerified=False, requiredBase=source["base"])
+    if "mode" in delta:
+        meta.update(mode=delta["mode"], targetVerified=False, requiredBase=source["base"])
     check(not bundle.exists(), "拒绝覆盖已有包")
     with tempfile.TemporaryDirectory(dir=bundle.parent) as tmp:
         output = Path(tmp) / "bundle.zip"
@@ -316,9 +322,11 @@ def receive(root, bundle, expected_hash, *, install=False, allow_partial=False):
         source, send = meta["source"], meta["send"]
         validate_source(source)
         validate_audit(source, meta["audit"])
-        if meta.get("mode") == OFFLINE:
-            check(send == offline_plan(source)["transfer"] and meta["requiredBase"] == source["base"]
-                  and meta["targetVerified"] is False, "离线预备包范围或底库约定不匹配")
+        if {"mode", "targetVerified", "requiredBase"}.intersection(meta):
+            expected_plan = offline_plan(source)
+            check(meta.get("mode") == expected_plan["mode"] and send == expected_plan["transfer"]
+                  and meta.get("requiredBase") == source["base"] and meta.get("targetVerified") is False,
+                  "离线预备包范围或底库约定不匹配")
         check(source["complete"] or allow_partial, "预备包需显式 --allow-partial")
         check(len(set(send)) == len(send) and set(names) == {"transfer.json", *send}
               and set(send) <= source["files"].keys() - {source["base"]["file"]}, "增量包路径不符")
@@ -356,8 +364,7 @@ def main():
             cmd.add_argument("--out", type=Path)
         else:
             cmd.add_argument("--bundle", type=Path, required=True)
-            if name != "prepare-offline":
-                cmd.add_argument("--allow-partial", action="store_true")
+            cmd.add_argument("--allow-partial", action="store_true")
         if name == "plan":
             cmd.add_argument("--source", type=Path, required=True)
             target = cmd.add_mutually_exclusive_group(required=True)
@@ -368,7 +375,7 @@ def main():
             cmd.add_argument("--audit", type=Path)
         elif name == "prepare-offline":
             cmd.add_argument("--assume-same-base", action="store_true", required=True,
-                             help="仅生成13条离线预备输入，核验和导入仍须检查目标底库")
+                             help="仅生成指定的13或14条离线预备输入，核验和导入仍须检查目标底库")
             cmd.add_argument("--audit", type=Path)
         elif name in ("verify", "import"):
             cmd.add_argument("--sha256", required=True)
@@ -380,7 +387,7 @@ def main():
     elif args.action == "pack":
         result = pack(args.root, load(args.target), args.bundle, args.allow_partial, args.audit)
     elif args.action == "prepare-offline":
-        result = prepare_offline(args.root, args.bundle, args.audit)
+        result = prepare_offline(args.root, args.bundle, args.audit, allow_partial=args.allow_partial)
     else:
         result = receive(args.root, args.bundle, args.sha256, install=args.action == "import",
                          allow_partial=args.allow_partial)

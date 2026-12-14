@@ -11,7 +11,7 @@ import {DatabaseSync} from 'node:sqlite';
 import {POOL_STRATEGIES} from '../platform/quant-factor-platform/backtest/pool-strategies.mjs';
 import {DAILY_STRATEGY_SPECS} from '../platform/quant-factor-platform/backtest/spec.mjs';
 import {inspectThreeYearInputs} from '../platform/quant-factor-platform/backtest/three-year-inputs.mjs';
-import {READY_13_IDS,EXCLUDED_3_IDS} from './three_year_ready13.mjs';
+import {READY_14_IDS,EXCLUDED_2_IDS} from './three_year_ready14.mjs';
 
 const MiB=2**20,GiB=2**30;
 const tools=dirname(fileURLToPath(import.meta.url));
@@ -115,19 +115,19 @@ function machine(output,systemd){
   return host;
 }
 
-// 名单来自固定批次，不能按当天恰好有文件的策略凑足 13 条。
-export function inspectResourceInputs(inventory,actual,ready13=false){
+// 名单来自固定批次，不能按当天恰好有文件的策略凑足 14 条。
+export function inspectResourceInputs(inventory,actual,ready14=false){
   const blockers=[];
   if(!inventory.base||inventory.errors.length||inventory.missingShared.length)blockers.push('INPUT_FILES');
-  const selected=ready13?READY_13_IDS:registered.map(s=>s.id);
+  const selected=ready14?READY_14_IDS:registered.map(s=>s.id);
   const annual=DAILY_STRATEGY_SPECS.filter(s=>selected.includes(s.id));
   const pools=POOL_STRATEGIES.filter(s=>selected.includes(s.id));
   const missing=new Set(inventory.missing);
-  if(ready13){
-    const ids=[...selected,...EXCLUDED_3_IDS];
-    if(selected.length!==13||EXCLUDED_3_IDS.length!==3||new Set(ids).size!==16||
+  if(ready14){
+    const ids=[...selected,...EXCLUDED_2_IDS];
+    if(selected.length!==14||EXCLUDED_2_IDS.length!==2||new Set(ids).size!==16||
         registered.length!==16||ids.some(id=>registered.filter(s=>s.id===id).length!==1)||
-        annual.length!==2||pools.length!==11||inventory.total!==16||actual.total!==16||
+        annual.length!==2||pools.length!==12||inventory.total!==16||actual.total!==16||
         actual.strategies.length!==16||ids.some(id=>actual.strategies.filter(s=>s.strategyId===id).length!==1)||
         inventory.missing.some(id=>!ids.includes(id)))blockers.push('STRATEGY_ROSTER');
     for(const id of selected){
@@ -143,7 +143,7 @@ export function inspectResourceInputs(inventory,actual,ready13=false){
     if(actual.strategies.find(row=>row.strategyId===id)?.snapshotId!==sid)throw Error('检查期间输入发生变化 '+id);
     return inventory.files['outputs/pool-backtest/inputs/'+id+'/'+sid+'.json'].bytes;
   });
-  const input=ready13?{mode:'ready-13',strategyIds:selected,excludedStrategyIds:EXCLUDED_3_IDS,
+  const input=ready14?{mode:'ready-14',strategyIds:selected,excludedStrategyIds:EXCLUDED_2_IDS,
     total:selected.length,ready:selected.filter(id=>!missing.has(id)).length,missing:selected.filter(id=>missing.has(id)),
     fullPool:{total:actual.total,ready:inventory.ready,missing:inventory.missing}}:
     {total:actual.total,ready:actual.ready,missing:inventory.missing};
@@ -158,7 +158,7 @@ export function checkResources(options={}){
   if(inventoryRun.status!==0)throw Error('无法执行 Python 输入核验。'+(inventoryRun.error?.message||inventoryRun.stderr?.slice(-350)));
   const inventory=JSON.parse(inventoryRun.stdout);
   const actual=inspectThreeYearInputs(root,registered);
-  const {input,blockers,annualCount,sizes}=inspectResourceInputs(inventory,actual,options['ready-13']===true);
+  const {input,blockers,annualCount,sizes}=inspectResourceInputs(inventory,actual,options['ready-14']===true);
   const wal={};
   for(const dir of ['backtest-batches','backtest-database','core-backtest','long-backtest']){
     const dest=join(output,dir);
@@ -185,7 +185,7 @@ export function checkResources(options={}){
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   try{
     const {values}=parseArgs({options:{root:{type:'string'},out:{type:'string'},plan:{type:'string'},
-      concurrency:{type:'string'},systemd:{type:'boolean'},'require-python':{type:'boolean'},'ready-13':{type:'boolean'}}});
+      concurrency:{type:'string'},systemd:{type:'boolean'},'require-python':{type:'boolean'},'ready-14':{type:'boolean'}}});
     const result=checkResources(values),text=JSON.stringify(result,null,2)+'\n';
     if(values.out)writeFileSync(values.out,text,{flag:'wx'});
     process.stdout.write(text);

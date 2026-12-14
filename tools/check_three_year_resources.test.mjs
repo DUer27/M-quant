@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {groupBudget,estimateCapacity,inspectResourceInputs} from './check_three_year_resources.mjs';
-import {READY_13_IDS,EXCLUDED_3_IDS} from './three_year_ready13.mjs';
+import {READY_14_IDS,EXCLUDED_2_IDS} from './three_year_ready14.mjs';
 import {DAILY_STRATEGY_SPECS} from '../platform/quant-factor-platform/backtest/spec.mjs';
 import {POOL_STRATEGIES} from '../platform/quant-factor-platform/backtest/pool-strategies.mjs';
 
@@ -53,7 +53,7 @@ test('尚未生成的输入按最大已知快照估算，空项目不凭空给�
   assert.ok(empty.blockers.includes('NO_INPUT_SIZE_SAMPLE'));
   assert.equal(empty.recommendedSlots,0);
 });
-function fixture(missing=[...EXCLUDED_3_IDS]){
+function fixture(missing=[...EXCLUDED_2_IDS]){
   const base={sha256:'f'.repeat(64)},ready=16-missing.length;
   const inventory={base,pools:{},files:{},missing,errors:[],missingShared:[],ready,total:16,complete:ready===16};
   const strategies=[...DAILY_STRATEGY_SPECS,...POOL_STRATEGIES].map(({id},i)=>{
@@ -61,39 +61,41 @@ function fixture(missing=[...EXCLUDED_3_IDS]){
     if(DAILY_STRATEGY_SPECS.some(s=>s.id===id))return {strategyId:id,ready:true,snapshotId:base.sha256};
     const sid=i.toString(16).repeat(64);
     inventory.pools[id]=sid;
-    inventory.files['outputs/pool-backtest/inputs/'+id+'/'+sid+'.json']={bytes:EXCLUDED_3_IDS.includes(id)?500*MiB:100*MiB};
+    inventory.files['outputs/pool-backtest/inputs/'+id+'/'+sid+'.json']={bytes:EXCLUDED_2_IDS.includes(id)?500*MiB:100*MiB};
     return {strategyId:id,ready:true,snapshotId:sid};
   });
   return [inventory,{strategies,ready,total:strategies.length,allReady:ready===16}];
 }
-test('默认检查仍要求16条，显式首批只为2条年度和11条专属策略计费',()=>{
+test('默认检查仍要求16条，首批只估算2条年度策略与含 JQ 财务质量的12条专属策略',()=>{
   const args=fixture(),full=inspectResourceInputs(...args),first=inspectResourceInputs(...args,true);
   assert.deepEqual(full.blockers,['INPUT_COVERAGE']);
   assert.equal(full.input.total,16);
   assert.equal(full.sizes.length,14);
-  assert.equal(first.input.ready,13);
-  assert.equal(first.input.total,13);
-  assert.equal(first.input.fullPool.ready,13);
-  assert.deepEqual(first.input.strategyIds,READY_13_IDS);
-  assert.deepEqual(first.input.excludedStrategyIds,EXCLUDED_3_IDS);
+  assert.equal(first.input.ready,14);
+  assert.equal(first.input.total,14);
+  assert.equal(first.input.fullPool.ready,14);
+  assert.deepEqual(first.input.strategyIds,READY_14_IDS);
+  assert.deepEqual(first.input.excludedStrategyIds,EXCLUDED_2_IDS);
+  assert.ok(first.input.strategyIds.includes('jq_quality_profit_liquidity_v1'));
+  assert.deepEqual([...first.input.excludedStrategyIds].sort(),['capital_follow_v0','money_flow_kline_confirmation_v0']);
   assert.deepEqual(first.input.missing,[]);
   assert.deepEqual(first.blockers,[]);
   assert.equal(first.annualCount,2);
-  assert.equal(first.sizes.length,11);
+  assert.equal(first.sizes.length,12);
   const capacity=estimateCapacity({...good,...first,concurrency:16});
-  assert.equal(capacity.proposed,13);
+  assert.equal(capacity.proposed,14);
   assert.equal(capacity.provisional,false);
-  assert.deepEqual(estimateCapacity({...good,...first,concurrency:13,cores:3}).blockers,['CPU_BUDGET']);
+  assert.deepEqual(estimateCapacity({...good,...first,concurrency:14,cores:3}).blockers,['CPU_BUDGET']);
   const complete=fixture([]);
   assert.deepEqual(inspectResourceInputs(...complete).blockers,[]);
   assert.deepEqual(inspectResourceInputs(...complete,true).sizes,first.sizes);
 });
-test('即使总数仍是13条，任意指定项缺失、换成其他项或输入改变均不放行',()=>{
-  for(const id of READY_13_IDS){
-    const result=inspectResourceInputs(...fixture([id,...EXCLUDED_3_IDS.slice(1)]),true);
+test('即使总数仍是14条，任意指定项缺失、换成其他项或输入改变均不放行',()=>{
+  for(const id of READY_14_IDS){
+    const result=inspectResourceInputs(...fixture([id,...EXCLUDED_2_IDS.slice(1)]),true);
     assert.ok(result.blockers.includes('INPUT_COVERAGE'),id);
     assert.deepEqual(result.input.missing,[id]);
-    assert.equal(result.input.ready,12);
+    assert.equal(result.input.ready,13);
   }
   const [inventory,actual]=fixture();
   actual.strategies[0].snapshotId='changed';
@@ -129,12 +131,12 @@ test('空项目只做资源预检，返回未通过并且不触碰已有数据�
   assert.deepEqual(JSON.parse(readFileSync(out,'utf8')),receipt);
   const plan=join(root,'plan.json');
   writeFileSync(plan,JSON.stringify({simulated:true,conflicts:['latest.json'],baseMatched:false,transferBytes:0}));
-  const partial=run(join(root,'13.json'),'--ready-13','--plan',plan);
+  const partial=run(join(root,'14.json'),'--ready-14','--plan',plan);
   assert.equal(partial.status,2,partial.stderr);
   const check=JSON.parse(partial.stdout);
-  assert.equal(check.input.total,13);
-  assert.equal(check.budget.workerBytes.length,13);
-  assert.deepEqual(check.input.missing,READY_13_IDS);
+  assert.equal(check.input.total,14);
+  assert.equal(check.budget.workerBytes.length,14);
+  assert.deepEqual(check.input.missing,READY_14_IDS);
   for(const code of ['INPUT_COVERAGE','INPUT_FILES','SIMULATED_PLAN','TRANSFER_CONFLICT'])
     assert.ok(check.blockers.includes(code));
 });

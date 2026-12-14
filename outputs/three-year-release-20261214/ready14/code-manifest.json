@@ -1,0 +1,818 @@
+{
+  "schema": "mquant-code-release.v1",
+  "baseCommit": "cf8db51f2af546aa94ed2552dcbbc97593564d26",
+  "files": {
+    "docs/batch-acceptance-20261214.md": {
+      "sha256": "5474f1b1697a91025c4a7409d7da768af321c84ce782717bea909d5f0d2246bb",
+      "from": [
+        null,
+        "b3ffa9a1e311a8c5d1df0bb71fa5f305a96b1dbc973ade30fd173c6fe73a8df9"
+      ]
+    },
+    "docs/fractional-shares-20261214.md": {
+      "sha256": "81f73656b00682fb9dd90090316879aa5c10bda120caa043b5c2b5adf93e22e4",
+      "from": [
+        null
+      ]
+    },
+    "docs/free-three-year-data-path-20261213.md": {
+      "sha256": "d2c51170d7f012eb2953febc3ea8ba24f09113899f5f8af3dadb920868f42941",
+      "from": [
+        null
+      ]
+    },
+    "docs/lcr-v2-1-three-year-20261212.md": {
+      "sha256": "4f7755f69088455e6ef344320ddf1d1b52d139d801621169a744c7b35931286a",
+      "from": [
+        null
+      ]
+    },
+    "docs/local-backtest-456-20261213.md": {
+      "sha256": "5ea9184c399402708d1a858b128b364f29bb33ba57a1db9f322220e3a347f3b1",
+      "from": [
+        null
+      ]
+    },
+    "docs/parallel-backtests-20261213.md": {
+      "sha256": "6001302f7eb3e6fd8bb57f942aed81d9d0b856481d47d264f965b8c531361460",
+      "from": [
+        null
+      ]
+    },
+    "docs/python-execution-layer-20261212.md": {
+      "sha256": "49c682a893c1745eadc1dbda42404c074209773cfedb605f808c48d19ba07685",
+      "from": [
+        "1beb8f66c7ad35178decb6a116980355ad86989b49b80a378d06ad41a0532faf"
+      ]
+    },
+    "docs/python-strategy-runtime-contract-v1.md": {
+      "sha256": "b1b5401bfd94c0899d6d5c699b58b1f547bff28d1aa7076323d7a044ee2d4c0b",
+      "from": [
+        "393977820786ba15cff28db1a23110389d4a924fa7a7a9d8e858fcc0ff50a7a2"
+      ]
+    },
+    "docs/three-year-executors-20261213.md": {
+      "sha256": "e0f982c53d938f1b59dd3f6a09bcffee0f2f1304873d503f5c1d5442328c69db",
+      "from": [
+        null,
+        "9552bb0bdead197b343fd21f73b1425b6457a9aa84d599951e327bfa75b8ef04"
+      ]
+    },
+    "docs/three-year-integration-20261212.md": {
+      "sha256": "26cff71f42409b0a911a7ea94f1cafbaab12ef21a1a45833b91a900ce42b27fe",
+      "from": [
+        null
+      ]
+    },
+    "docs/three-year-readiness-20261213.md": {
+      "sha256": "e95ac952c87e6c2208f1adc04bbc66893926fbd3255b6769520b738ac8646527",
+      "from": [
+        null
+      ]
+    },
+    "docs/three-year-resources-20261214.md": {
+      "sha256": "8761be781f6608adf37d9b8b46dcffe38ede2fccb9bc1682eee31bcc143c4671",
+      "from": [
+        null,
+        "97b9cd1063a8461be7abc847a3ce56a480f635481fb335b88d2df17d428d8bff"
+      ]
+    },
+    "docs/three-year-scope-20261214.md": {
+      "sha256": "20c148650c69f43f41babe989670720f4461377badf4e4434b7e882a7ddb1bcb",
+      "from": [
+        null
+      ]
+    },
+    "docs/three-year-transfer-20261214.md": {
+      "sha256": "cbf826836d324fed5aa9772087be2a5ce3d134cd457c5676f9db76b7b2055956",
+      "from": [
+        null
+      ]
+    },
+    "platform/quant-factor-platform/assets/backtest-task-client.js": {
+      "sha256": "c5eff91d0539ae18c25c60121c265079d7951592bbe644f08d92de470dfadd25",
+      "from": [
+        "908c5776022a07bdc657091be94db9568997caa67630c32f39d127291c546080"
+      ]
+    },
+    "platform/quant-factor-platform/assets/core-backtest.js": {
+      "sha256": "15ee857dfe4f3a8081ca5ed4b4e8d1598733d54f8859c13c466222682c8a1e80",
+      "from": [
+        "4bedff4a6258606bd73f1d63e175e640dd1915a4f782f4748c684394b76d7cd0",
+        "cef7d10f5675d656de49fa44d858c51713af2577e787b8c9b9646c993e6f09bc"
+      ]
+    },
+    "platform/quant-factor-platform/assets/data-backtest.js": {
+      "sha256": "70f0be7456800319502fa3bed4a570224a5d19a763350962c2e9e038022c0d23",
+      "from": [
+        "bc12af1c6c59153632f7ed4c40515612c90b672c3e64ec90854eb3ef38f1b59d",
+        "ed687ce797a8deb7f4a237981fea6d321a2d5e7f87c45378c7decfd041cc91f0"
+      ]
+    },
+    "platform/quant-factor-platform/assets/fractional-shares.js": {
+      "sha256": "8d5f6ec4a6859aafc96e2028d9dbb3f6d94372c6c944c70a74a128ab3c45e10c",
+      "from": [
+        null
+      ]
+    },
+    "platform/quant-factor-platform/assets/live-comparison.js": {
+      "sha256": "38d51ed80c4ec5003e9ffbf87875cd46b7c51a7d553715e4b5168445ea457ad4",
+      "from": [
+        "6ba0de96f197670d6701fc0f64a02eb408763e1fab92c9c241e6cfd979182abc"
+      ]
+    },
+    "platform/quant-factor-platform/assets/quant-engineer-product-pool.js": {
+      "sha256": "07616e82bc3f4fe6034ae0910d988e774340aabb33f37c6ff03630d61af9c112",
+      "from": [
+        "b0eb2076ba7d224c019f61c1d9be9dee10443ad9979421d9e86af82f71af02f4"
+      ]
+    },
+    "platform/quant-factor-platform/assets/quant-engineer-product-status.js": {
+      "sha256": "880a07e09b83d6d5eff6f23e25aa217d9774fe20b3543797bb372da88d66a946",
+      "from": [
+        "afba401d8480b58bd24443f6de33bf5a7aa7d10a2e5771806078332044fcdbfb"
+      ]
+    },
+    "platform/quant-factor-platform/assets/quant-engineer.js": {
+      "sha256": "d8edaf12ad5193fe2e13324e6e2964322be5c5df90bc99203ee478871d03ea8c",
+      "from": [
+        "72298c257135181529b992392b0731ad688c21e14d013a58123ca87d4e4eb3f3"
+      ]
+    },
+    "platform/quant-factor-platform/backtest/account-engine.mjs": {
+      "sha256": "5c5f2b85951d96f8c56dc8e2240503b7163941befc99fca57c5ed231d7bf07a5",
+      "from": [
+        "bca18b9806fe8b8623e4e735160873a39bbc184c4c37b442f07eb96aa81b2692",
+        "6590f0e974e78cf8bdd7f961c3a516a4f96017990cf17b23d7255ced5d90c494"
+      ]
+    },
+    "platform/quant-factor-platform/backtest/adapters/index.mjs": {
+      "sha256": "48c223300e86b7161768c59a76a7c0f1748841d6f36419bd3656610f8d2b1f3c",
+      "from": [
+        "4eba34682a21f57205939950b9771aaba4e847d8b6b79914e6f6d62fbb2f6577",
+        "471b836ec32571ba6e5eeb27bab4ca82f183a9cc20e63aa0b6601d448cfd4584"
+      ]
+    },
+    "platform/quant-factor-platform/backtest/batch-service.mjs": {
+      "sha256": "f32b5b5e518a1ece95f4d5543a5e8814e5bc92525ec73cc39ed217e3c5f69e0f",
+      "from": [
+        null,
+        "644f723c1340615981b0386cb2330ab9f216f08b625ec9fca3a79fbde3dc55d3"
+      ]
+    },
+    "platform/quant-factor-platform/backtest/contracts.mjs": {
+      "sha256": "35a757a9115d5c92b8d3158c1021772165a14946c52237ccc378a23c8a1e5ed3",
+      "from": [
+        "f42833a342e90b5d2d1a87230deabd8309d352f3c9cddff7b829e274f8d54aef"
+      ]
+    },
+    "platform/quant-factor-platform/backtest/core-service.mjs": {
+      "sha256": "d6fcc524b1e61f2b17a61ff7dc402fcb2925b33193cfcad5c759e780cff2aa04",
+      "from": [
+        "9023dffa82f7f9a32423b314dc506481306143eeb5441f08adbc99ab092743a5",
+        "7b386b71438191b1e11c01395913c355a4b3b0bf8d1ad0dbfdc032979a497736"
+      ]
+    },
+    "platform/quant-factor-platform/backtest/corporate-actions.mjs": {
+      "sha256": "250ef916c302c3d8df761200e3d8331f4a79b8182f1257381dd0d99b5a83d9e9",
+      "from": [
+        "74e0162f4d825135d23d96a1a1d450d102a05ecabe15086e3fa5dbed440cef41"
+      ]
+    },
+    "platform/quant-factor-platform/backtest/kline-factors.mjs": {
+      "sha256": "0d6b94cfff85c4a05e5b49a275afdb8a1b434f845da87fcfa34ab58a0def9583",
+      "from": [
+        "c28c8597a6d59b5b79a50bac7c8fa5b32704014e35c7f777a308b9ecbb745d0a"
+      ]
+    },
+    "platform/quant-factor-platform/backtest/live-comparison-execution.mjs": {
+      "sha256": "acf2701b738b09418dc1cb7788452948c86d5cd0994770b7aaf0676615886813",
+      "from": [
+        "aa3a2f580a76bce2a03fe3f5b6261f454a12a8194648c98d3cf32624d815cc17",
+        "4e0e633f29a17e17d4fddba0a5b50027e6dfdb5d53f9b6346eb1336589e012fb"
+      ]
+    },
+    "platform/quant-factor-platform/backtest/live-comparison-metrics.mjs": {
+      "sha256": "2123df2b57e8b96c2b972262b2b415dcf3572b2d151dd254e246a4e2acc03bfe",
+      "from": [
+        "08a499ec6f1dcfe3d8e2844ed034d9c1855add24a1d608ad0792a7ad9719d020"
+      ]
+    },
+    "platform/quant-factor-platform/backtest/long-data.mjs": {
+      "sha256": "9c23af9245eb3f237e1915037f763703aabee8604bcadc8a4d96d0a13f21aa90",
+      "from": [
+        "3ea86e3feaf3e3faa0c19d967247f526df9dce23ef3c51b5564ca79a32ff262f",
+        "fd0862e9ca1da63056e6c64ede7671df061e2f2efd175cce78ac9d479ef8b8a9"
+      ]
+    },
+    "platform/quant-factor-platform/backtest/long-engine.mjs": {
+      "sha256": "6a2e1b2c6d8ec2399a847b52bd3719a491ff84c2da9b296abde3e1e0cbc4b7ac",
+      "from": [
+        "9631fc9461268faa8660c753ad88de6ef8bd6a9ec33bb0928a6f7bc70961bcac"
+      ]
+    },
+    "platform/quant-factor-platform/backtest/long-service.mjs": {
+      "sha256": "70b5861149e0062016f3792d124d63846ff2017f187b416495992a716575cff2",
+      "from": [
+        "28f795ca4eece6b9559b6fd6b9975a6284816dafe182397ab05bdd93ccc66701",
+        "b5dc681c53970594942aa81601b28688c855a4b5f40015ad8efd8933f17c4a1c"
+      ]
+    },
+    "platform/quant-factor-platform/backtest/long-universe.mjs": {
+      "sha256": "3aa435c6b205ee243a3805e31872cbac3fae75933c3e1ea1e90fab978dbc0d2f",
+      "from": [
+        null
+      ]
+    },
+    "platform/quant-factor-platform/backtest/long-validation-cache.mjs": {
+      "sha256": "b4921ce6691616616c83244f5c1902943eb22797508a88ff69b1402e8fa7bb94",
+      "from": [
+        "c2dcc22b0cc8e7160704cfb759b8721841033b41c44e4f74fa299dbe3525ef46"
+      ]
+    },
+    "platform/quant-factor-platform/backtest/long-worker.mjs": {
+      "sha256": "f5d12b17cdd1719773aa24faaf561ad2e248c8a3a9fefc8142e16e0a2e4fdf93",
+      "from": [
+        "78764b3add0b41d807515362a5bb123c0b2ab67786d407ec975d5254e6afcc2d"
+      ]
+    },
+    "platform/quant-factor-platform/backtest/parallel-execution.mjs": {
+      "sha256": "d6b21a035379f49ec0022653ec41ed9a9f316409577bc8518767b586a7807cdd",
+      "from": [
+        null
+      ]
+    },
+    "platform/quant-factor-platform/backtest/pool-adapter.mjs": {
+      "sha256": "9cad17f91507ab47aaf40efd0d6f9768ee9b9d0b76d7510f765727851172a138",
+      "from": [
+        "82724f2834fd5900ea9012e6e69145732b28dab9502ca8af04da011d4cad6952",
+        "7dedd2c42e7ed19bc88a71dc0eafb356a53b04380dc8a11c80ebd995dde6e3ed"
+      ]
+    },
+    "platform/quant-factor-platform/backtest/pool-data.mjs": {
+      "sha256": "fb862bedfe4affd543fceed4035932ecde01af73825aa58923c0dac3ebe30975",
+      "from": [
+        "ee333a60de59f1525a7347fd66ae2f55584dd11f3ff5a205f6057b3c8573abb6",
+        "b5c6be33e2750a5ebc0ffde48515db6771d804060f51ccd52457c37690008882"
+      ]
+    },
+    "platform/quant-factor-platform/backtest/pool-strategies.mjs": {
+      "sha256": "e83bcf84a1e8e8ab2be9417a6e8ada553a7a90cef9aca1ab0647810150efcaa3",
+      "from": [
+        "b7e56838bba8fc7dd44a00455f36fc1c7dd4419af4289be1fde6abef67f7c4ee",
+        "eb95d69a4841ac685b028e35c92929c76402cfeb6db49cc46d84e03f4b775134"
+      ]
+    },
+    "platform/quant-factor-platform/backtest/project-execution.mjs": {
+      "sha256": "5c9f6ae49897fc786d29d60078b4dff065fca5ab30323a0fb7b012a134dc0cf6",
+      "from": [
+        "fed46c3e7f52ab20f5522a3eab66d4417010f6f9209de50bbca7e3bce2c0d89b",
+        "81ef674f4be7c908d3bfbd169573138a5297799637fdbbecc7180e1e4911cec0"
+      ]
+    },
+    "platform/quant-factor-platform/backtest/python-contract.mjs": {
+      "sha256": "7ef87600bc432929a99d9ada19aec5ce18c0710b8b3632b022a98c34708af611",
+      "from": [
+        "c3fb1a98e4be4a6c6c27147016a07c7a042d730b39c95e85c3bbdf4cd2cc7aea"
+      ]
+    },
+    "platform/quant-factor-platform/backtest/python-service.mjs": {
+      "sha256": "eaa0ee5ab208c9cfcf35fc164f87be580e86519ab4aa1148a11b44391d1829ae",
+      "from": [
+        "b66e9b6bd13caa70916ab21d8fc95176879a1b11fbc32260f59e12455903c58a"
+      ]
+    },
+    "platform/quant-factor-platform/backtest/results-database.mjs": {
+      "sha256": "401bb1cfd671a17a7441691b359953b462b42cea3c21427294ad9bfbe666f459",
+      "from": [
+        "d0255f0d816e5e3213bf363988cfec2a679cb941d1112514b270279fdf282f2e"
+      ]
+    },
+    "platform/quant-factor-platform/backtest/run-coordinator.mjs": {
+      "sha256": "6db7fb087dc9b5acedbc3a5810f1bc1eef148572252975949f67c59ebdec98ae",
+      "from": [
+        "4b38cda746368de20a80489beca15e524786ece4b869f546393964b015382ec8"
+      ]
+    },
+    "platform/quant-factor-platform/backtest/service.mjs": {
+      "sha256": "932361fa00468a041197f5eb8ff3bbdbfc2cb1e6c46e3d836d20aa45ee105c89",
+      "from": [
+        "7595e393fb6b3bfb4331b8e6e61daceb26b8dd16ac02cbdc20313bc93aa0d728",
+        "8fc33565865e5f2005aa755485415ad8c12493857a4b04767e3c2de36439ca13",
+        "2a4c5d215ec9f854517c71c30c029d00b1c8cf8d7293b435941fceb4bae309ba"
+      ]
+    },
+    "platform/quant-factor-platform/backtest/strategy-catalog.mjs": {
+      "sha256": "83130f9de43b7c0525880e1ed5f7ce9e1cfc6c1af53064781f3e75e188bbe5a1",
+      "from": [
+        "26dfaf35eee54d939dfc7629769dcf4997858f636ad23acdf8f1f30c79e7670a",
+        "85275a2c92f026b1ef7d3beb1e4291b8e05921fb4947e9b902d2aa753cc87609"
+      ]
+    },
+    "platform/quant-factor-platform/backtest/three-year-inputs.mjs": {
+      "sha256": "65a0ed442bb3176fbbbf06efd4906670c5af178179d1ac5fbe8b4022ca1b1505",
+      "from": [
+        null,
+        "cb1df00e3e487ef6ef53fb63165ee2d962da1ff36f9ff1bb707965df933af883"
+      ]
+    },
+    "platform/quant-factor-platform/data/position-stress-selection-config.json": {
+      "sha256": "c9ea5a416feda88b62e385144d453f83da6e51e12d7557435f3ec3edc8dedf56",
+      "from": [
+        "3354bb6ea4063478a2a5ff71862a69642d1ad3ec382f265a7b63885de63e3fe4"
+      ]
+    },
+    "platform/quant-factor-platform/data/strategy-definitions.json": {
+      "sha256": "0915d16da276e9d87c9dbf5b929b5fb26521bcec861a314b3ce1fb335cc6001f",
+      "from": [
+        "04620bc3f6a5f4cef6e19fae4286d1caf9cbf14c5e8f505ea282f854367392c3"
+      ]
+    },
+    "platform/quant-factor-platform/index.html": {
+      "sha256": "880439de5f22c75abbd11a4b038d33448f8197c4fd2eed5eb601cd54757efcd6",
+      "from": [
+        "d8959ecff0cc9d34c4b0dc0e4b4119cba6808581cc0db7b23a20e2d7aa27152f",
+        "22330e5ae94193684c52227a6221180642c36c8d5c9d665df532de4631762b6b",
+        "6dff75c7e021d0584834b609f1e2392cc9c3cf910d4edabc549473c436419f39"
+      ]
+    },
+    "platform/quant-factor-platform/quant-engineer-pool-api.mjs": {
+      "sha256": "045edb7fc54f3c44d00b1be8bdfb67920a21352d9e2d6d7dd0e62cf012e8ce79",
+      "from": [
+        "1f5832950efbdd407ac805fb221bdf3c86ef34049b3d4c88b9486227db0bb4b0"
+      ]
+    },
+    "platform/quant-factor-platform/quant-engineer-product.mjs": {
+      "sha256": "dd5a2193bd2caeb02817fe286395943837a393b1cd6a1a61b3427ed1200eeec4",
+      "from": [
+        "48c132729e30e0e7095fce6cbbaccdd1daba4aa8f735b3bf3db58ac3c2285b8b",
+        "b254f410baa22ea6a232bba66fc06fccede9c2827f5be8892e15af493b942a82"
+      ]
+    },
+    "platform/quant-factor-platform/quant-engineer-python.mjs": {
+      "sha256": "95d839a1320bfc5c714f94b62a4a7061d0173456d0c629ff164e39f33a333b6a",
+      "from": [
+        null
+      ]
+    },
+    "platform/quant-factor-platform/server.mjs": {
+      "sha256": "363e7f8a29e16e739232fabe40ee28ede2d194de1e76f8d798485b504487d356",
+      "from": [
+        "a21575cc1f041993f1a09133fae14d601004a534d48d6c987ea0e18d34205451",
+        "f3d50388d3f401896005afd5c384541faf1906834573d5c752ccaadac3fb2fbd"
+      ]
+    },
+    "platform/quant-factor-platform/strategy-pool-policy.mjs": {
+      "sha256": "ba42ba445ef62e3e99963eaa81baf2bb2b5bb612a0c529fa6f714a41f78a92c8",
+      "from": [
+        "59f5700ae95ecaada77a74583a5777803622499b088164f19d2482af8ff6f5fd"
+      ]
+    },
+    "platform/quant-factor-platform/tests/assembled-strategy.test.mjs": {
+      "sha256": "de01383bb5e889b63dc8a5b4114ffa348d14c0402e5d9d034c1d01eb960d1747",
+      "from": [
+        "1efb2dae91c73fd223f1c08c96c2d4acc530cab602819592da1f422cd4b796b8"
+      ]
+    },
+    "platform/quant-factor-platform/tests/batch-api.test.mjs": {
+      "sha256": "fee3d8db7a441a21424d0ecb1d40572b1284d9b76712aca2542cd8373539d17f",
+      "from": [
+        null,
+        "514a9de447da51b69fcb1012905fe9795cf68dada99315454428fedac8a2bfb0",
+        "ebcd11d53a4afb7a2f2d9a1a58fb55f2c97c77b69e62222fc3916c7a0c2072e0"
+      ]
+    },
+    "platform/quant-factor-platform/tests/batch-service.test.mjs": {
+      "sha256": "2313da9239b286d5aaf352ce3365be7b271190a1d6bcd731404ae7be8a383d80",
+      "from": [
+        null,
+        "beee1c8c7ce95ff37d8b30190bf9d2c8764ac51a79d6584a29d0581edcdeb5c8"
+      ]
+    },
+    "platform/quant-factor-platform/tests/fixtures/assembled-strategy-fixture.mjs": {
+      "sha256": "07ed14ba74965ffecb9d0454f05f3e20d6d81276df201c4bfc265017affd4f0c",
+      "from": [
+        "9481ccf91f1eca69719c285a71eca1df3913c2842422565ef03a48deb10bcb28",
+        "52979047ee1dd618a473f0537d3238412928a0534bd137cf55035236457163ab"
+      ]
+    },
+    "platform/quant-factor-platform/tests/fixtures/local-acceptance-fixture.mjs": {
+      "sha256": "3769efbfa7b96d6e5ce4be46c6639eca86d3f4332be12b86f1cee539d00df698",
+      "from": [
+        null,
+        "849a7805d6d1a7d5523e10dfa0531d3a96887b991f927fe14c15830d21fb4afc"
+      ]
+    },
+    "platform/quant-factor-platform/tests/fixtures/long-snapshot-fixture.mjs": {
+      "sha256": "3a9fefb025c4325c58cd04dbee5f0258a32a54422da08dc884c3cafb435f5e34",
+      "from": [
+        "7433c71d3ca7f13b1d205609514cbe4ad7621ee48c3d72a3490225a33e48a1c6"
+      ]
+    },
+    "platform/quant-factor-platform/tests/fixtures/quant-engineer-generator-fixture.mjs": {
+      "sha256": "e38bd2777cd3c72bf305532cd57cc43dba24200660b844308b8899aee1b1f8fb",
+      "from": [
+        "1ab3a5e3f24bc831350f12442b43ef27a7756dbb4ef00e73f0b830758521a1ae"
+      ]
+    },
+    "platform/quant-factor-platform/tests/fractional-shares.test.mjs": {
+      "sha256": "086743c05d87c3c304c381fdfe487e97f4ffe76295ce971e911c7f2074eda6bf",
+      "from": [
+        null
+      ]
+    },
+    "platform/quant-factor-platform/tests/kline-zero-volume.test.mjs": {
+      "sha256": "9ed09dff3e55813f31951c85a7db0803f4b477863b186374a5487df0bdfe426c",
+      "from": [
+        null
+      ]
+    },
+    "platform/quant-factor-platform/tests/live-comparison.test.mjs": {
+      "sha256": "d2d75425fa2a676f67575496e6c21770dd5c332d62beb06b57e30380cb7d0460",
+      "from": [
+        "a786e92e8709e8d978a54b39cb44390208d128b8b5496f34e1bea740affcd60a",
+        "a37e66ea3c07f766a83404ecdfb23cb0dac5dfacfcae47fd64cc6a63b3f6708b"
+      ]
+    },
+    "platform/quant-factor-platform/tests/long-backtest.test.mjs": {
+      "sha256": "8d3494feec8b4a20d5a3e65e03e203e4fe1d916de159ba63ba73de730fadf117",
+      "from": [
+        "1227ce32401dbe87557f6b646ceb5a4201a6b92d4fcbf5f1a219aaa2753b80d1"
+      ]
+    },
+    "platform/quant-factor-platform/tests/long-universe.test.mjs": {
+      "sha256": "8475c8db6605a52b5c991ae98896881e4607248d50a39f9a79ef1a0550dde306",
+      "from": [
+        null
+      ]
+    },
+    "platform/quant-factor-platform/tests/paper-input.test.mjs": {
+      "sha256": "e56441d567f1160aec7ced08ab82aa689a228baebebf3b41c80de2430d5a4f0f",
+      "from": [
+        "b414870910642d6b4d5e29e8b3d37ac95d7adc3e39324cea72b57c21ab2bdda9"
+      ]
+    },
+    "platform/quant-factor-platform/tests/pool-backtest.test.mjs": {
+      "sha256": "84566e397e3f254909743bed71bf10781102e1c1925c81f935e63ff25bd4ab90",
+      "from": [
+        "07a465ee4971913400de9c15f4fed6c7247abaf499277b829843beca3141e885"
+      ]
+    },
+    "platform/quant-factor-platform/tests/project-execution.test.mjs": {
+      "sha256": "d076ea13dc24147a932fb413607bb7e82bba42ef6889ec46143b58bbb87fd2b2",
+      "from": [
+        "623cbb4712cf2504168101cb3b88cefc84ad8ba3cb7db3adddca0bebf7c6bfa5"
+      ]
+    },
+    "platform/quant-factor-platform/tests/python-execution.test.mjs": {
+      "sha256": "403c1636f084ea939b29bf593ac36b502aff1d4a52b51e997ee0e7477ebb0e8e",
+      "from": [
+        "82f26f48af6340e61ed6d15df537c35afd97592091afc2c28667e9ef1a212254"
+      ]
+    },
+    "platform/quant-factor-platform/tests/quant-engineer-generation.test.mjs": {
+      "sha256": "085d1e893533af36b5ef893e4bbdb4285ed8ea3ef30b0f61eaf13b0398e8192e",
+      "from": [
+        "6ea2acb4008471f59d7868f3d8576df6767a7ebd06279334cf7b093c68fc074e"
+      ]
+    },
+    "platform/quant-factor-platform/tests/quant-engineer-product-status.test.mjs": {
+      "sha256": "6a6a632a5a04c528281bb9c865bc007fd4f9498ceea7de8a7b7954a1dea97372",
+      "from": [
+        "d7a6a430561954a33ce2672f95bc3a43f90f31b54f51bd43d44a5917fba65d8e"
+      ]
+    },
+    "platform/quant-factor-platform/tests/replace-backtest-api.test.mjs": {
+      "sha256": "85fcf5c9e472a980bbd00ffb0f203a6761240288a6e0500d8b510ac75eb4ab92",
+      "from": [
+        "1ed3f4711e6b635ce70a65f5946a3d5eb35db58a3ebd2af31fe29644276b04ff"
+      ]
+    },
+    "platform/quant-factor-platform/tests/results-database.test.mjs": {
+      "sha256": "686b9e6ea38e586a8bd11691e2564243d8d924ad7d5604fc1b096a01c8a26855",
+      "from": [
+        "e96eda15faf2fd43a1d1cc5735e0011c823e3af1028e0507e196505d8fe86c99",
+        "358c618bb1b59e805edd35d0556524ae5e31711a3d600483579bd9a61c716fbf"
+      ]
+    },
+    "platform/quant-factor-platform/tests/run-coordinator.test.mjs": {
+      "sha256": "d28583429d45a0d017a1ba9f0f03a21af14db7491bda5bf9775efbc523a13bad",
+      "from": [
+        "712e90a23c6c5b21571c115e1d6e45cc48600341d90e7ab250e4ec91642a53f1"
+      ]
+    },
+    "platform/quant-factor-platform/tests/specialized-pool.test.mjs": {
+      "sha256": "bff8e8f9a046dde3f217fb48f87d060c33c03a2a1703002a884270ac0412e08b",
+      "from": [
+        null,
+        "a863ab9e3b51892b8426db0dd9666d312aef0827aeb44701a2dfaa7758a32809"
+      ]
+    },
+    "platform/quant-factor-platform/tests/strategy-adapters.test.mjs": {
+      "sha256": "39811b14e9c68625a1eda08b758c39367ae23da1da2b9223cdd99163b991f465",
+      "from": [
+        "3724803bac3bd27ac240693f3d2667e6a6ba6d3b002c93ef6d0df01ad7947d09",
+        "95df6b8a077cdbdea72ed4d27c611012abfb7ceff104e20acfea84213567480e"
+      ]
+    },
+    "platform/quant-factor-platform/tests/strategy-catalog.test.mjs": {
+      "sha256": "1b4272b3cfc6049d56f927dd8c1f5c50708fb7010e9a9ed913345f8942bf9ee9",
+      "from": [
+        "1b95f9ffc975ed3c46a34833c81574ee9550bff4d9f1dd80e96824030ba2867b",
+        "fc00252746f373d4a4a3b0be3bc932681e3bc1b0fda187f9918309bef56f8b41"
+      ]
+    },
+    "platform/quant-factor-platform/tests/strategy-pool-policy.test.mjs": {
+      "sha256": "c21c8bff6672f4fd2595d7da53d4409d9eb08a279f1b7750adf0bb11cfb9d94b",
+      "from": [
+        "57b1bc523473ac87a80b76ac39deb90570a5ffff9b5a561b86ebd1e81c383d8f"
+      ]
+    },
+    "platform/quant-factor-platform/tests/three-year-inputs.test.mjs": {
+      "sha256": "993eb7a7de5f744747cf313ce33f09bc31f83c7bdee1bd9b5d028885c953ff5e",
+      "from": [
+        null,
+        "03eae6e9c88bd6d19452872b74bb1c45c275f4a4e1d99183af5d8ed97db62c26"
+      ]
+    },
+    "skills/mquant-quant-engineer-v0/SKILL.md": {
+      "sha256": "bb69737784be86b91a9eecbf7b4a38f5b6bf503fe8ee3a6c8f6139614cc851f3",
+      "from": [
+        "a12af0beed38173b624680cdc868942b0e96c408ba512e538c0fbc8f78d31eb0"
+      ]
+    },
+    "tools/audit_backtest_archives.mjs": {
+      "sha256": "6e78d1939748f16953212dc0d8735aa83513821b834633b809453d1ff5c75cb3",
+      "from": [
+        null
+      ]
+    },
+    "tools/audit_three_year_data_fill.py": {
+      "sha256": "7e283db5b58255d96a57a09bc0c829d72ad6d8683912f3e20fbd51f39259ee33",
+      "from": [
+        null,
+        "416e9f48159c9c4625dca66a88079e8245d55932719038c24a85b0af548da167"
+      ]
+    },
+    "tools/audit_three_year_executors.mjs": {
+      "sha256": "4903d0512bc5ba90fd9513d38f778c7980e90b138c18bafe196e6a720c04359f",
+      "from": [
+        null
+      ]
+    },
+    "tools/build_strategy_pool_valuations.py": {
+      "sha256": "7593c526cec26260d4ef2e9a9f0039c2414708f499fee03bd6e4c142c081f09c",
+      "from": [
+        null
+      ]
+    },
+    "tools/check_three_year_inputs.mjs": {
+      "sha256": "1782e94220211eff67d3bc5d3ca66386fdd69caa9cfebc3e5c5cf68801d46446",
+      "from": [
+        null
+      ]
+    },
+    "tools/check_three_year_resources.mjs": {
+      "sha256": "1cfc69acf2d562f1a1b8b8a6ed2f6c52ffa26f0eb236ff07531e917d6e815e96",
+      "from": [
+        null,
+        "1f6eee663ce1e88a9a77d8c8ac2962b078d5115b9e3e777a64c7864ce2ce53e5"
+      ]
+    },
+    "tools/check_three_year_resources.test.mjs": {
+      "sha256": "5e414be7a39a95f1e011ea662123211a620651e441b8f2ee3b114981d05ad79f",
+      "from": [
+        null,
+        "eb123bb1a27d0e3eaaa94e99c7b816122fb6a8e4f2acb3bce9989294b5447576"
+      ]
+    },
+    "tools/collect_cninfo_original_reports.py": {
+      "sha256": "cc0a2a1e8a8dedc2f7da97af6795fe20d10ef344bd1fdeb553c4986e63cb8291",
+      "from": [
+        null
+      ]
+    },
+    "tools/collect_csi_membership_sources.py": {
+      "sha256": "dbde9854bcd15395ab96f37be31dc2f8b63d7428e0825857a19902bf52526c26",
+      "from": [
+        null
+      ]
+    },
+    "tools/collect_public_financial_inputs.py": {
+      "sha256": "2c80f3cd0f91b0f6f508d2202b907f43bec8623de30be073c18614f499824770",
+      "from": [
+        null
+      ]
+    },
+    "tools/collect_sina_historical_fundflow.py": {
+      "sha256": "3a389f1e93f3968e8fbfa84460f81a2ea458849fc094430022406fec8291ebb4",
+      "from": [
+        null
+      ]
+    },
+    "tools/collect_tdx_financial_archives.py": {
+      "sha256": "5c169f8543ee375ae3198ccd5967dc2d081674b927f8de00aaa9801f620b7c16",
+      "from": [
+        null
+      ]
+    },
+    "tools/collect_three_year_benchmarks.py": {
+      "sha256": "44ded87677ecb127a9219652610e7d8ca93a0ebf5943d56faa5bb56581f08707",
+      "from": [
+        null
+      ]
+    },
+    "tools/extract_original_financial_tables.py": {
+      "sha256": "a1af1b21ebaefe96c19d35d921aca8f4e23af19e6fdd09928ccb2812874ec814",
+      "from": [
+        null
+      ]
+    },
+    "tools/lcr_input_contract.py": {
+      "sha256": "b06affb83a2fc9c3898e2c1b29ceb408e64c25ac64873921d3b61d613de46145",
+      "from": [
+        null
+      ]
+    },
+    "tools/local_backtest_fixture_server.mjs": {
+      "sha256": "f91ff3d8b440609e35b472c7d778775b168f2e7a7d4ba7565382477db968cf46",
+      "from": [
+        null
+      ]
+    },
+    "tools/ohlcv_strategy_factors.py": {
+      "sha256": "08b81d92a5ccb5230a710a18da027e45e5f98849637c3fa35fb3cdbef5bd8dca",
+      "from": [
+        "f42da4377237fc5630b2bb147787c0815c456979247bbf575173bd0a83dd1e90"
+      ]
+    },
+    "tools/original_pool_execution_reference.py": {
+      "sha256": "94fef5e638ebd6b926edd96abb6155851f7303ae4436c0be7a752980c8e5f681",
+      "from": [
+        null
+      ]
+    },
+    "tools/prepare_lcr_v2_1_three_year.py": {
+      "sha256": "25b9085505078e776be1566b3df8af1513c5d15bdd6102770441e2f9c48d0cf1",
+      "from": [
+        null
+      ]
+    },
+    "tools/prepare_pool_backtest.py": {
+      "sha256": "da3383e10fd6d2faef60144859a1f71b68678c2953e391958a557e3d84af62a3",
+      "from": [
+        "3514107bf843db3f158bd923fba90ed8f159487859b09e60dd311e2c116247c7"
+      ]
+    },
+    "tools/prepare_three_year_lcr_inputs.py": {
+      "sha256": "69714fb216f057b1cc64691636bab2a70c1492441b4f7621b4a05922425905e8",
+      "from": [
+        null
+      ]
+    },
+    "tools/prepare_three_year_ohlcv_inputs.py": {
+      "sha256": "ac97044e188de7411f9ec69dd932ddc09c873f5a5095311f37853c3e56291faa",
+      "from": [
+        null
+      ]
+    },
+    "tools/prepare_three_year_regime_inputs.py": {
+      "sha256": "02a34d5ecadf6746f04c3cc9ca4a02cba134bb3b78cf15a9bd822a0735a56744",
+      "from": [
+        null
+      ]
+    },
+    "tools/profile_three_year_input.mjs": {
+      "sha256": "758cb5808e9535a7cb926d4f2a5cb80822aaddd6dd115aae129b6f69e3a6a659",
+      "from": [
+        null
+      ]
+    },
+    "tools/rebuild_csi_memberships.py": {
+      "sha256": "fddab1179812dae03f76fa3967e515853a0c28173f547c876f73161329cd1a72",
+      "from": [
+        null
+      ]
+    },
+    "tools/run_annual_backtest.mjs": {
+      "sha256": "d452fb7aefb371c9e2229df8274e849b640be7bdb15bd78f53aa5f705a7bbcfd",
+      "from": [
+        "5ff39c9e998d891e0462d420197e7c6c09077e70b331f5dc1fee9df9e43d9bfd"
+      ]
+    },
+    "tools/smoke_three_year_backtests.mjs": {
+      "sha256": "1b36883e6c99f6686b833db28d29886c6876bb95ab2cb6ece6efadad7c54152b",
+      "from": [
+        null
+      ]
+    },
+    "tools/smoke_three_year_page.cjs": {
+      "sha256": "c71c1428d6e847752420ee046c1fcaed1397337a64bef85650f2bfef1c9e0f4d",
+      "from": [
+        null,
+        "17d1abb1aa5867e67778423a591cc5e18bbd49ddbbf4a05fed57bcb2f1cb4ce0"
+      ]
+    },
+    "tools/strategy_pool_history.py": {
+      "sha256": "46e9527d2b9c12340554ad5729e8f06f0cd0d28c897ce6b577bf6c3a989a5e9c",
+      "from": [
+        null
+      ]
+    },
+    "tools/test_daily_backtest_chart_ui.cjs": {
+      "sha256": "e980e7fc316241a2fcb9844d561a442eebb414f8abbc8bc463c59e7cf8045ff1",
+      "from": [
+        "b12357da652f4778e677e9025b9e536aab11e7038a8a0526fc40e559afa08e90"
+      ]
+    },
+    "tools/test_lcr_input_contract.py": {
+      "sha256": "b46d1515e6d9cf3fb7c7824950c01fb77d7d0d472348491eff52b7e864669ffc",
+      "from": [
+        null
+      ]
+    },
+    "tools/test_live_comparison_ui.cjs": {
+      "sha256": "ad31de3e871cc64aa3fdfc321a4c93fa5cd589af80b577d9811e756047244600",
+      "from": [
+        "214ee6c839a74bee848a2320641c8b2de61bbe64cd6f329bfcdd627f9a419e3a"
+      ]
+    },
+    "tools/test_local_backtest_456.cjs": {
+      "sha256": "74a074f4a361d964cd08091f094c3bc43e1fcbe205ee7ea789a609ca7e03f828",
+      "from": [
+        null,
+        "b36b4797c649219f8b0e4206183aed43a0aff673fefd661f6ec89a4c6a7ac1f8"
+      ]
+    },
+    "tools/test_original_financial_extraction.py": {
+      "sha256": "b413a83212912a18445523505a70e10d663b9410726a819df697cfafa57bb4d9",
+      "from": [
+        null
+      ]
+    },
+    "tools/test_project_backtest_range_ui.cjs": {
+      "sha256": "8ffffe170945d4c860cf8af46d56d93587eb505481026aac8d616747c525787c",
+      "from": [
+        "fc2c1c485e34defa24c4c5669e46cafb8ea6f154b269d4cdd4d419969ea7cbc9"
+      ]
+    },
+    "tools/test_regime_input_preparation.py": {
+      "sha256": "cb09a222d263c3e1edbfd76ba19616abc7bdb2b8204eecd2890c84a4a484f513",
+      "from": [
+        null
+      ]
+    },
+    "tools/test_strategy_catalog_ui.mjs": {
+      "sha256": "79d808ba3e83496262c46257c3c71031e3de640ca84db14a36a7e53ae717d268",
+      "from": [
+        "f9c62811d2813cff91f5e5894c4037c6489e929f3f606b496598e46388cb29f6"
+      ]
+    },
+    "tools/test_three_year_lcr_preparation.py": {
+      "sha256": "7f123ef0f17c6fadc747c8175d59907d3dda5250d08cd575cd4d49adc92e99b5",
+      "from": [
+        null
+      ]
+    },
+    "tools/test_three_year_transfer.py": {
+      "sha256": "afbd3fac52c1fc9117d68ba5750165e31a41ecf11c19982b1058f98d2803ce64",
+      "from": [
+        null,
+        "39b13f5a22bc0ceefb7b2b5f8985ec36f59b26d25263ab91378affeb86296a4d"
+      ]
+    },
+    "tools/three_year_batch_acceptance.mjs": {
+      "sha256": "f4ea0c12b24cdf063b234f19ba1d8c38dec18a92d0235ca61cb2f28ef4f29aea",
+      "from": [
+        null,
+        "1c4e06b691c664f85e6f34c44103744ee3d8ec2a611e280553c77803151b1362"
+      ]
+    },
+    "tools/three_year_batch_acceptance.test.mjs": {
+      "sha256": "6efd8807ecead7ee7951d8b413daeb528bedf47497806f94ccb56338efd4c45b",
+      "from": [
+        null,
+        "4137be20616d4067473f61c18d047e27c26fb4af28af0e6853baa35867d858d0"
+      ]
+    },
+    "tools/three_year_transfer.py": {
+      "sha256": "2b28c26874c400d203ab37f003a64a6f0143678900b4344016e3fe46e921a4e0",
+      "from": [
+        null,
+        "1b044fad52c0b5acd4c502881db90ba90dfbe6b39fc835acdeb59d6b59c872c3"
+      ]
+    },
+    "tools/validate_prepared_pool_inputs.mjs": {
+      "sha256": "1942ab9d26dc169a424d17084fe203798002579f5673bf633b960ba5b8b9bd79",
+      "from": [
+        null
+      ]
+    },
+    "tools/three_year_ready14.mjs": {
+      "sha256": "8eff43eecc242e8374634597b3964a78260bd299f26ff8747c962d4d7bb19cda",
+      "from": [
+        null
+      ]
+    }
+  }
+}

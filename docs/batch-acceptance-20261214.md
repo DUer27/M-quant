@@ -1,24 +1,24 @@
 # 三年并行批次验收
 
-## 首批 13 条
+## 首批 14 条
 
-在项目根目录执行下面两条命令，检查本批的资源和输入。两项通过后，再由操作人发起真实短测。仅限本批时每次都带 `--api --ready-13`，网页的全选按钮会包含其他策略。
+在项目根目录执行下面两条命令，检查本批的资源和输入。两项通过后，再由操作人发起真实短测。仅限本批时每次都带 `--api --ready-14`，网页的全选按钮会包含其他策略。
 
 ```bash
-node tools/check_three_year_resources.mjs --systemd --ready-13 --concurrency 1
-node tools/smoke_three_year_page.cjs --api --ready-13
+node tools/check_three_year_resources.mjs --systemd --ready-14 --concurrency 1
+node tools/smoke_three_year_page.cjs --api --ready-14
 ```
 
-短测与全期均按 `tools/three_year_ready13.mjs` 的固定名单执行。跳过 JQ质量利润流动性策略 v1、资金跟随策略 v0、主力资金广度K线确认策略 v0 和其他新增策略。服务端将这一批的并发上限设为 1，重启后继续时仍生效。下方两次带 `--submit` 的命令会分别执行真实短测和三年回测。
+短测与全期均按 `tools/three_year_ready14.mjs` 的固定名单执行。包含 JQ质量利润流动性策略 v1。跳过资金跟随策略 v0、主力资金广度K线确认策略 v0 和其他新增策略。服务端将这一批的并发上限设为 1，重启后继续时仍生效。下方两次带 `--submit` 的命令会分别执行真实短测和三年回测。
 
 ```bash
-node tools/smoke_three_year_page.cjs --api --ready-13 --submit --small
+node tools/smoke_three_year_page.cjs --api --ready-14 --submit --small
 SMALL_ID='替换为已通过的短测批次编号'
-node tools/smoke_three_year_page.cjs --api --ready-13 --full --small-batch-id="$SMALL_ID" &&
-node tools/smoke_three_year_page.cjs --api --ready-13 --submit --full --small-batch-id="$SMALL_ID"
+node tools/smoke_three_year_page.cjs --api --ready-14 --full --small-batch-id="$SMALL_ID" &&
+node tools/smoke_three_year_page.cjs --api --ready-14 --submit --full --small-batch-id="$SMALL_ID"
 ```
 
-按编号复验时也要带 `--ready-13`。选用全目录模式时再按下文操作。
+按编号复验时也要带 `--ready-14`。选用全目录模式时再按下文操作。
 
 ## Linux 服务器无浏览器入口
 

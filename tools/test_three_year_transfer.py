@@ -1,5 +1,6 @@
 """只用临时合成文件验证迁移，不依赖平台或现有策略数据。"""
 import hashlib
+import io
 import json
 import os
 import tempfile
@@ -91,7 +92,8 @@ class OfflineTransfer(unittest.TestCase):
         self.assertEqual(t.inventory(self.src)["files"], t.inventory(self.dst)["files"])
 
     def test_offline_is_partial_only_and_real_base_is_required(self):
-        result = t.prepare_offline(self.src, self.zip)
+        result = t.prepare_offline(self.src, self.zip, allow_partial=False)
+        self.assertEqual(result["mode"], "offline_preparation_13_of_16")
         self.assertFalse(result["targetVerified"])
         self.assertIsNone(result["baseMatched"])
         self.assertFalse(result["canTransfer"])
@@ -110,9 +112,78 @@ class OfflineTransfer(unittest.TestCase):
         put(self.dst, self.db, b"wrong annual data")
         with self.assertRaisesRegex(ValueError, "拒绝覆盖"):
             self.install(digest)
+
+    def test_offline_14_cli_and_increment_from_13(self):
+        old = self.zip.with_name("old.zip")
+        digest = t.prepare_offline(self.src, old)["sha256"]
+        t.receive(self.dst, old, digest, install=True, allow_partial=True)
+        before = t.inventory(self.dst)
+        jq = self.add_pool(t.EXTRA[0])
+        put(self.src, t.AUDIT, self.audit)
+
+        def run_cli(action, root, *args):
+            argv = ["three_year_transfer.py", action, "--root", str(root), "--bundle", str(self.zip), *args]
+            with patch.object(t.sys, "argv", argv), patch.object(t.sys, "stdout", io.StringIO()) as output:
+                t.main()
+                return json.loads(output.getvalue())
+
+        with self.assertRaisesRegex(ValueError, "allow-partial"):
+            run_cli("prepare-offline", self.src, "--assume-same-base")
+        self.assertFalse(self.zip.exists())
+        result = run_cli("prepare-offline", self.src, "--assume-same-base", "--allow-partial")
+        self.assertEqual(result["mode"], "offline_preparation_14_of_16")
+        self.assertEqual(result["ready"], 14)
+        self.assertEqual(result["missing"], list(t.EXTRA[1:]))
+        self.assertFalse(result["complete"])
+        self.assertFalse(result["targetVerified"])
+        self.assertEqual(len(result["transfer"]), 39)
+        self.assertNotIn(self.db, result["transfer"])
+        with zipfile.ZipFile(self.zip) as archive:
+            meta = json.loads(archive.read("transfer.json"))
+            self.assertEqual(meta["mode"], result["mode"])
+            self.assertEqual(meta["requiredBase"], before["base"])
+            self.assertEqual(meta["audit"]["pools"][-1]["snapshotId"], jq["snapshotId"])
+        digest = result["sha256"]
+        for action in ("verify", "import"):
+            with self.assertRaisesRegex(ValueError, "allow-partial"):
+                run_cli(action, self.dst, "--sha256", digest)
+        verified = run_cli("verify", self.dst, "--sha256", digest, "--allow-partial")
+        self.assertEqual(verified["installed"], 0)
+        self.assertCountEqual(verified["toAdd"], t.pool_paths(t.EXTRA[0], jq["snapshotId"]))
+        self.assertEqual(t.inventory(self.dst)["files"], before["files"])
+        installed = run_cli("import", self.dst, "--sha256", digest, "--allow-partial")
+        self.assertEqual(installed["installed"], 2)
+        self.assertEqual(self.install(digest)["installed"], 0)
+        self.assertEqual(t.inventory(self.src)["files"], t.inventory(self.dst)["files"])
+
+    def test_offline_rejects_wrong_14_and_larger_sets(self):
+        for strategy in (t.EXTRA[1], t.EXTRA[0], t.EXTRA[2]):
+            self.add_pool(strategy)
+            put(self.src, t.AUDIT, self.audit)
+            with self.assertRaisesRegex(ValueError, "14/16"):
+                t.prepare_offline(self.src, self.zip)
+            self.assertFalse(self.zip.exists())
+
+    def test_offline_14_requires_current_jq_audit_and_matching_mode(self):
         self.add_pool(t.EXTRA[0])
-        with self.assertRaisesRegex(ValueError, "13/16"):
-            t.prepare_offline(self.src, self.zip.with_name("wrong.zip"))
+        with self.assertRaisesRegex(ValueError, t.EXTRA[0]):
+            t.prepare_offline(self.src, self.zip)
+        put(self.src, t.AUDIT, self.audit)
+        t.prepare_offline(self.src, self.zip)
+        for mode in (t.OFFLINE, "unknown", None):
+            changed = self.zip.with_name(str(mode) + ".zip")
+            with zipfile.ZipFile(self.zip) as src, zipfile.ZipFile(changed, "x") as dst:
+                meta = json.loads(src.read("transfer.json"))
+                if mode is None:
+                    del meta["mode"]
+                else:
+                    meta["mode"] = mode
+                dst.writestr("transfer.json", json.dumps(meta))
+                for name in meta["send"]:
+                    dst.writestr(name, src.read(name))
+            with self.assertRaisesRegex(ValueError, "离线预备包范围"):
+                t.receive(self.dst, changed, t.fingerprint(changed)["sha256"], install=True, allow_partial=True)
+        self.assertEqual(t.inventory(self.dst)["files"], self.server["files"])
 
     def test_offline_reuses_orphan_database_and_rejects_stale_proof(self):
         stale = self.src / t.AUDIT

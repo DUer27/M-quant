@@ -6,7 +6,7 @@ import {CONTRACT_VERSION,DAILY_STRATEGY_SPECS,FIRST_STRATEGY_SPEC,KLINE_STRATEGY
 import {POOL_STRATEGIES} from '../platform/quant-factor-platform/backtest/pool-strategies.mjs';
 import {canonicalJson} from '../platform/quant-factor-platform/backtest/contracts.mjs';
 import {isStrategyPoolEntry} from '../platform/quant-factor-platform/strategy-pool-policy.mjs';
-import {READY_13_IDS} from './three_year_ready13.mjs';
+import {READY_14_IDS} from './three_year_ready14.mjs';
 
 const api='/strategy-backtest-api/';
 const common=['period','account','costs','statistics','corporateActions'];
@@ -17,29 +17,29 @@ const digest=config=>createHash('sha256').update(canonicalJson(config)).digest('
 export const FULL={start:'2023-01-01',end:'2025-12-31',actualStart:'2023-01-03',actualEnd:'2025-12-31',observations:727};
 export const SMALL={start:'2023-01-03',end:'2023-01-06',actualStart:'2023-01-03',actualEnd:'2023-01-06',observations:4};
 
-export function checkCatalog(catalog,ready13=false){
+export function checkCatalog(catalog,ready14=false){
   const ids=catalog.strategies.map(row=>row.id);
-  const wanted=ready13?READY_13_IDS:required;
-  assert.ok(ids.length>=(ready13?13:16)&&wanted.every(id=>ids.includes(id)),'平台目录缺少已登记策略 '+wanted.filter(id=>!ids.includes(id)).join(','));
+  const wanted=ready14?READY_14_IDS:required;
+  assert.ok(ids.length>=(ready14?14:16)&&wanted.every(id=>ids.includes(id)),'平台目录缺少已登记策略 '+wanted.filter(id=>!ids.includes(id)).join(','));
   assert.ok(catalog.strategies.every(isStrategyPoolEntry),'平台目录包含已移出的策略');
   assert.equal(new Set(ids).size,ids.length,'平台策略重复');
-  return (ready13?[...READY_13_IDS]:ids).sort();
+  return (ready14?[...READY_14_IDS]:ids).sort();
 }
 
-function selectedInputs(inventory,ids,ready13){
-  const inputs=ready13?inventory.strategies.filter(row=>ids.includes(row.strategyId)):inventory.strategies;
+function selectedInputs(inventory,ids,ready14){
+  const inputs=ready14?inventory.strategies.filter(row=>ids.includes(row.strategyId)):inventory.strategies;
   assert.deepEqual(inputs.map(row=>row.strategyId).sort(),ids,'输入清单与策略目录不一致');
   return inputs;
 }
 
 // 把服务的当前目录、可用执行器与输入清单对齐。覆盖检查不能替代运行时逐日核验。
-export async function preflightBatch({request,expected,smallBatchId,repeatAfter,submit=false,ready13=false}){
-  const catalog=await request(api+'strategies'),ids=checkCatalog(catalog,ready13);
+export async function preflightBatch({request,expected,smallBatchId,repeatAfter,submit=false,ready14=false}){
+  const catalog=await request(api+'strategies'),ids=checkCatalog(catalog,ready14);
   const inventory=await request(api+'three-year-inputs');
-  const inputs=selectedInputs(inventory,ids,ready13);
+  const inputs=selectedInputs(inventory,ids,ready14);
   const missing=inputs.filter(row=>row.ready!==true||!sha256.test(row.snapshotId||''));
   assert.ok(!missing.length,'三年输入不完整 '+missing.map(row=>row.strategyId+' '+(row.blocker?.code||'快照缺失')).join(', '));
-  if(!ready13)assert.ok(inventory.allReady&&inventory.total===ids.length&&inventory.ready===ids.length,'三年清单统计与目录不符');
+  if(!ready14)assert.ok(inventory.allReady&&inventory.total===ids.length&&inventory.ready===ids.length,'三年清单统计与目录不符');
   assert.deepEqual(inventory.requestedRange,{start:FULL.start,end:FULL.end},'服务未核对完整三年输入');
   const spec=await request(api+'spec');
   assert.ok(spec.contractVersion===CONTRACT_VERSION&&spec.canRunBacktest&&spec.resultSource==='strategy_execution_only','服务执行契约或结果来源不符');
@@ -68,7 +68,7 @@ export async function preflightBatch({request,expected,smallBatchId,repeatAfter,
   const config=structuredClone(catalog.strategies.find(row=>row.id===FIRST_STRATEGY_SPEC.id).defaultConfig);
   config.period={start:expected.start,end:expected.end,endPolicy:'explicit'};
   config.corporateActions.fractionalSharePolicy=expected.fractionalSharePolicy;
-  const submission=ready13?{strategyIds:[...READY_13_IDS],config,maxConcurrency:1}:{strategyIds:catalog.strategies.map(row=>row.id),config};
+  const submission=ready14?{strategyIds:[...READY_14_IDS],config,maxConcurrency:1}:{strategyIds:catalog.strategies.map(row=>row.id),config};
   const full=expected.start===FULL.start;
   if(full&&submit)assert.ok(smallBatchId,'全期提交前须用 --small-batch-id 指定已通过的短测批次');
   let smallRows=null;
@@ -77,7 +77,7 @@ export async function preflightBatch({request,expected,smallBatchId,repeatAfter,
     const small=await request(api+'batches/'+smallBatchId);
     const policy=small.items[0]?.config?.corporateActions?.fractionalSharePolicy;
     smallRows=await auditThreeYearBatch({request,batchId:smallBatchId,expected:{...SMALL,fractionalSharePolicy:policy},
-      inventory,catalog,rejectSynthetic:true,ready13});
+      inventory,catalog,rejectSynthetic:true,ready14});
   }
   const {batches}=await request(api+'batches');
   const unresolved=batches.find(batch=>['queued','running','cancelling','paused'].includes(batch.status)||batch.items.some(item=>item.status==='archive_pending'));
@@ -89,7 +89,7 @@ export async function preflightBatch({request,expected,smallBatchId,repeatAfter,
     }));
   if(submit&&duplicate)assert.equal(repeatAfter,duplicate.batchId,'已存在同参数成功批次，请用 --batch-id='+duplicate.batchId+' 复验');
   if(repeatAfter)assert.equal(duplicate?.batchId,repeatAfter,'指定的重测批次与最近同参数成功批次不符');
-  const summary={strategyIds:ids,ready:inputs.length,scope:ready13?'ready-13':'all',maxConcurrency:submission.maxConcurrency,contractVersion:spec.contractVersion,smallBatchId,
+  const summary={strategyIds:ids,ready:inputs.length,scope:ready14?'ready-14':'all',maxConcurrency:submission.maxConcurrency,contractVersion:spec.contractVersion,smallBatchId,
     smallVerified:smallRows?.length,duplicateBatchId:duplicate?.batchId,requiresSmallBatch:full&&!smallBatchId,
     coverageOnly:true,snapshots:Object.fromEntries(inputs.map(row=>[row.strategyId,row.snapshotId]))};
   return {catalog,inventory,submission,summary};
@@ -101,7 +101,7 @@ function checkParams(config,expected,description){
   }
 }
 
-export async function auditThreeYearBatch({request,batchId,expected,submission,catalog,inventory,rejectSynthetic=false,ready13=false}){
+export async function auditThreeYearBatch({request,batchId,expected,submission,catalog,inventory,rejectSynthetic=false,ready14=false}){
   assert.match(batchId,uuid,'批次 ID 无效');
   const batch=await request(api+'batches/'+batchId);
   assert.equal(batch.batchId,batchId,'返回了其他批次');
@@ -111,9 +111,9 @@ export async function auditThreeYearBatch({request,batchId,expected,submission,c
     [batch.status,batch.pauseCode,batch.message,...failed.map(item=>[item.strategyId,item.status,item.errorCode,item.error,item.database?.status].filter(Boolean).join(' '))].filter(Boolean).join(' / '));
   catalog??=await request(api+'strategies');
   inventory??=await request(api+'three-year-inputs');
-  const ids=checkCatalog(catalog,ready13);
+  const ids=checkCatalog(catalog,ready14);
   assert.deepEqual(batch.items.map(item=>item.strategyId).sort(),ids,'批次与策略目录不一致');
-  const inputs=selectedInputs(inventory,ids,ready13);
+  const inputs=selectedInputs(inventory,ids,ready14);
   assert.equal(new Set(batch.items.map(item=>item.runId)).size,ids.length,'runId 重复');
   const {start,end,actualStart,actualEnd,observations,fractionalSharePolicy}=expected;
   if(start===FULL.start&&end===FULL.end)assert.deepEqual({start,end,actualStart,actualEnd,observations},FULL,'全区间必须覆盖 727 个交易日');
@@ -141,7 +141,7 @@ export async function auditThreeYearBatch({request,batchId,expected,submission,c
       checkParams(item.config,config,'批次');
       const engine=DAILY_STRATEGY_SPECS.some(row=>row.id===strategyId)?'annual':'core';
       const input=inputs.find(row=>row.strategyId===strategyId);
-      if(ready13||start===FULL.start&&end===FULL.end)assert.equal(input.ready,true,'未通过三年输入覆盖检查');
+      if(ready14||start===FULL.start&&end===FULL.end)assert.equal(input.ready,true,'未通过三年输入覆盖检查');
       assert.equal(input.archiveEngine,engine,'输入归档类别错误');
       assert.equal(input.universeId,config.universe.id,'输入股票池不符');
       assert.match(input.snapshotId,sha256,'快照指纹无效');
