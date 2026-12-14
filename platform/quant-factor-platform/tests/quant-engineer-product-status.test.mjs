@@ -60,3 +60,31 @@ test('待确定的规则保留为待补齐，不根据非空文本误判为完�
   product.definition.ranking = '待补充排序逻辑';
   assert.deepEqual(assessStrategyProduct(product).issues.map(issue => issue.field), ['ranking', 'rebalance']);
 });
+
+test('新旧成品可同时展示，Python 记录不读取组合骨架，入池按钮需要用户操作', async t => {
+  const { pythonProduct, unequalCode } = await import('./fixtures/python-strategy-fixture.mjs');
+  const python = {id:'python_record', name:'Python <验证>', definition:pythonProduct(unequalCode)};
+  const products = [python, complete()];
+  const selectors = new Map(['#quant-engineer-view', '#quant-engineer-products', '#quant-engineer-complete-strategy-library',
+    '#quant-engineer-add-to-pool', '#quant-engineer-pool-status'].map(id => [id, {}]));
+  const listeners = new Map(), calls = [];
+  const originalFetch = globalThis.fetch;
+  t.after(() => { delete globalThis.window; delete globalThis.document; globalThis.fetch = originalFetch; });
+  globalThis.window = {addEventListener: (event, cb) => listeners.set(event, cb)};
+  globalThis.document = {querySelector: sel => selectors.get(sel), addEventListener() {}};
+  globalThis.fetch = async (path, options) => {
+    calls.push(options.method || 'GET');
+    return {ok:true, json: async () => path.endsWith('strategy-products') ? products : {strategyProducts:[python]}};
+  };
+  await import('../assets/quant-engineer-product-pool.js');
+  await listeners.get('quant-engineer:analysis-saved')({detail:{analysisId:'test_analysis'}});
+  for (const id of ['#quant-engineer-products', '#quant-engineer-complete-strategy-library']) {
+    const html = selectors.get(id).innerHTML;
+    assert.match(html, /handle_data/);
+    assert.match(html, /Python &lt;验证&gt;/);
+    assert.match(html, /data-product-publish="python_record"/);
+    assert.match(html, /data-product-publish="product_test"/);
+  }
+  assert.equal(selectors.get('#quant-engineer-add-to-pool').disabled, false);
+  assert.ok(calls.every(method => method === 'GET'));
+});

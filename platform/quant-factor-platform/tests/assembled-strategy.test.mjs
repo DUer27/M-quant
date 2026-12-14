@@ -180,7 +180,7 @@ test('真实HTTP只读检查暴露支持范围、具体缺项和有效配置，�
 
 test('真实生成函数携带首版契约并完整保存模型返回执行配置，模拟响应不冒称真实生成', async () => {
   const generator = createGeneratorFixture({ reply: makeAssembledResult() });
-  const result = await generator.analyze({ material: '隔离测试材料', options: { goal: 'factor_then_strategy' } });
+  const result = await generator.analyze({ material: '隔离测试材料', options: { goal: 'factor_then_strategy', productKind: 'assembled_strategy' } });
   assert.match(generator.requests[0].body.messages[0].content, /assembled-daily-rank.v1/);
   assert.deepEqual(result.strategy_products[0].execution, makeAssembledResult().strategy_products[0].execution);
   const prepared = buildCompletedStrategyProducts(result);

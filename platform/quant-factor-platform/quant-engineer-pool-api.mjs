@@ -1,5 +1,5 @@
 import { ASSEMBLED_EXECUTION_CONTRACT, assessAssembledExecution } from './backtest/assembled-contract.mjs';
-import {isPythonStrategy,describePythonStrategy} from './backtest/python-contract.mjs';
+import {isPythonStrategy,describePythonStrategy,PYTHON_CONTRACT} from './backtest/python-contract.mjs';
 
 export function createQuantEngineerPoolApi({ database, sendJson, readJsonBody }) {
   return async function handleQuantEngineerPoolApi(req, res, pathname) {
@@ -11,11 +11,12 @@ export function createQuantEngineerPoolApi({ database, sendJson, readJsonBody })
       sendJson(res, {
         version: 'quant-engineer-product-pool.v1',
         publish: { method: 'POST', path: '/quant-engineer-api/strategy-products/{productId}/publish', body: { confirmed: true } },
-        inputKind: 'assembled_strategy',
-        inputKinds: ['assembled_strategy','python_strategy'],
+        inputKind: 'python_strategy',
+        contractVersion: PYTHON_CONTRACT,
+        inputKinds: ['python_strategy', 'assembled_strategy'],
         lists: ['/strategy-api/definitions', '/strategy-backtest-api/strategies', '/strategy-backtest-api/database'],
         idempotent: true,
-        note: '工程师先组合因子与骨架，生成并保存策略成品；确认后才发布成品。骨架与单独因子没有入池接口。',
+        note: '默认生成 Python 日线策略，确认后发布。已保存的组合策略仍可入池。',
       });
       return true;
     }

@@ -458,7 +458,7 @@
               </div>
 
               <div class="quant-engineer-config-grid">
-                <label class="agent-field">分析目标<select id="quant-engineer-goal"><option value="factor_then_strategy">先生成候选因子，再组合策略</option><option value="factor_only">只生成因子候选</option><option value="financial_signal">提炼财报信号</option><option value="research_review">复核研究假设</option></select></label>
+                <label class="agent-field">分析目标<select id="quant-engineer-goal"><option value="factor_then_strategy">先生成候选因子，再生成 Python 策略</option><option value="factor_only">只生成因子候选</option><option value="financial_signal">提炼财报信号</option><option value="research_review">复核研究假设</option></select></label>
                 <div class="agent-field quant-engineer-fixed-field"><span>目标市场</span><strong>中国 A 股</strong><small>系统固定约束，不允许切换其他市场</small></div>
                 <div class="agent-field quant-engineer-fixed-field"><span>默认股票池</span><strong>全部 A 股（沪深北）</strong><small>排除 ST、退市风险股、上市不足一年</small></div>
                 <label class="agent-field">持有周期<select id="quant-engineer-horizon"><option>日频</option><option>周频</option><option>月频</option><option>事件驱动</option></select></label>
@@ -470,7 +470,7 @@
                   <li>只研究中国 A 股；默认覆盖沪市、深市、北交所，排除 ST、退市风险股、上市不足一年。</li>
                   <li>不编造收益、回测、实盘或未提供的数据。</li>
                   <li>财报和公告必须按可得时间使用，禁止未来函数。</li>
-                  <li>先生成候选因子，再组合策略；默认分析基本面、技术、资金流、估值、情绪/拥挤度，所有因子未验证前不得视为有效。</li>
+                  <li>先生成候选因子，再生成 Python 策略；默认分析基本面、技术、资金流、估值、情绪/拥挤度，所有因子未验证前不得视为有效。</li>
                   <li>默认使用日频研究，不自动下单、不自动修改正式策略。</li>
                 </ul>
               </div>
@@ -1660,7 +1660,7 @@
     </script>
     <script type="module" src="/assets/data-backtest.js?v=20261212-daily-state-validation"></script>
     <script type="module" src="/assets/live-comparison.js?v=20261212-shared-validation"></script>
-    <script type="module" src="/assets/quant-engineer.js?v=20261204-incomplete-records"></script>
+    <script type="module" src="/assets/quant-engineer.js?v=20261214-python-v1"></script>
     <script>
       document.querySelector('#mquant-logout')?.addEventListener('click', async () => {
         await fetch('/auth/logout', { method: 'POST' });

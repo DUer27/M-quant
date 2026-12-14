@@ -61,6 +61,7 @@ import { createHistoryCatalog } from './history-catalog.mjs';
 import { createHistoryBackfill } from './history-backfill.mjs';
 import { createQuantEngineerDb } from './quant-engineer-db.mjs';
 import { createQuantEngineerPoolApi } from './quant-engineer-pool-api.mjs';
+import { completePythonProducts, pythonBlueprintPrompt, pythonProductPrompt } from './quant-engineer-python.mjs';
 import { ASSEMBLED_EXECUTION_PROMPT } from './backtest/assembled-contract.mjs';
 import { createLiveStrategyService, createLiveStrategyApi } from './live-strategy-service.mjs';
 
@@ -8504,7 +8505,7 @@ function normalizeQuantEngineerResult(raw, payload) {
     return {
       contract_version: quantEngineerContractVersion,
       ...strategyInput,
-      id: quantEngineerValueText(strategyInput.id || strategyInput.key, `strategy_${String(strategyIndex + 1).padStart(2, '0')}`),
+      id: quantEngineerValueText(strategyInput.id || strategyInput.strategy_id || strategyInput.key, `strategy_${String(strategyIndex + 1).padStart(2, '0')}`),
       name: quantEngineerValueText(strategyInput.name || strategyInput.title, `API 策略草案 ${strategyIndex + 1}`),
       universe: strategyUniverse,
       frequency: quantEngineerValueText(strategyInput.frequency || strategyInput.data_frequency, options.horizon || '日频'),
@@ -8523,7 +8524,7 @@ function normalizeQuantEngineerResult(raw, payload) {
       execution: strategyInput.execution_rules || strategyInput.execution || { price: 'next_open', limit_up_down: '不得假设必然成交', suspended: '延迟或保留旧仓' },
       cost_model: strategyInput.cost_model || { commission: '待配置', stamp_duty: '待配置', slippage: '待配置' },
       risk: quantEngineerValueText(strategyInput.risk || strategyInput.risk_constraints || strategyInput.constraints, '暂不约束'),
-      implementation: { language: strategyImplementation.language || 'python', function_name: strategyImplementation.function_name || 'build_strategy_signals', code: strategyCode },
+      implementation: { language: strategyImplementation.language || 'python', function_name: strategyImplementation.function_name || (options.productKind === 'assembled_strategy' ? 'build_strategy_signals' : 'handle_data'), code: strategyCode },
       signal_contract: strategyInput.signal_contract || strategyInput.execution_signal_contract || null,
       execution_status: strategyInput.execution_status || 'awaiting_backtest_adapter',
       executable_status: strategyCode && validPythonFunction(strategyCode, strategyImplementation.function_name || 'build_strategy_signals', ['context']) && (strategyInput.entry_rule || strategyInput.entry) && (strategyInput.exit_rule || strategyInput.exit) && factorLinkStatus === 'linked' && validSignalContract(strategyInput.signal_contract) ? 'ready' : 'blocked',
@@ -8711,47 +8712,7 @@ function enrichQuantEngineerPayload(payload = {}) {
   return { ...payload, material: sections.join('\n\n') };
 }
 
-function generatedStrategyCode(strategy, factors, bindings) {
-  const factorIds = bindings.map(binding => String(binding.factor_id));
-  const weights = Object.fromEntries(bindings.map(binding => [String(binding.factor_id), Number(binding.weight)]));
-  return `"""Generated M-quant strategy. Research definition only; run through the project adapter and data gates before use."""
-from __future__ import annotations
-
-from typing import Mapping, Sequence
-
-FACTOR_IDS = ${JSON.stringify(factorIds)}
-FACTOR_WEIGHTS = ${JSON.stringify(weights, ensure_ascii=False)}
-
-
-def build_strategy_signals(factor_frame, *, top_n=30, max_single_weight=0.10):
-    """Combine validated factor columns into a ranked target portfolio.
-
-    factor_frame must be a pandas-like table indexed by symbol and contain one
-    numeric column per FACTOR_IDS. Missing columns/values are rejected rather
-    than silently filled.
-    """
-    missing = [name for name in FACTOR_IDS if name not in factor_frame.columns]
-    if missing:
-        raise ValueError(f"missing factor columns: {missing}")
-    values = factor_frame[FACTOR_IDS].copy()
-    if values.isna().any().any():
-        raise ValueError("factor inputs contain missing values")
-    ranks = values.rank(pct=True, method="average")
-    score = sum(ranks[name] * FACTOR_WEIGHTS[name] for name in FACTOR_IDS)
-    ranked = score.sort_values(ascending=False)
-    selected = ranked.head(int(top_n))
-    weight = min(float(max_single_weight), 1.0 / max(len(selected), 1))
-    return {
-        "score": score,
-        "ranked": ranked,
-        "target_weights": {str(symbol): weight for symbol in selected.index},
-        "factor_ids": list(FACTOR_IDS),
-        "factor_weights": dict(FACTOR_WEIGHTS),
-    }
-`;
-}
-
-async function completeStrategyProducts(normalized, endpoint, constrainedPayload) {
+async function completeAssembledProducts(normalized, endpoint, constrainedPayload) {
   const products = Array.isArray(normalized.strategy_products) ? normalized.strategy_products : [];
   const required = ['id', 'kind', 'name', 'version', 'universe', 'ranking', 'rebalance', 'entry_rule', 'exit_rule'];
   const productNeedsRepair = product => !product || product.kind !== 'assembled_strategy' || product.assembly?.status !== 'completed'
@@ -8793,6 +8754,13 @@ async function completeStrategyProducts(normalized, endpoint, constrainedPayload
   return normalized;
 }
 
+function assembledBlueprintPrompt(skill) {
+  const systemPrompt = `你是 M-quant 量化工程开发师 v0.2.0。只输出严格 JSON，不要 Markdown，不要额外解释。输出必须符合 quant-engineer.blueprint.v3：包含 contract_version、meta、coverage、source_map、insights、factors、strategies、strategy_products、validation、execution_readiness、handoff。必须先扫描全部正文、章节、表格、脚注、图表说明、结论和附录；每个独立且有原文证据的研究机制都要分别形成因子，不设数量上限，不为凑数量编造。每个 factor 必须包含 id、meaning、formula、direction、data_requirements、frequency、availability_lag、preprocessing、missing_data_policy、source_evidence、implementation（language、function_name=compute_<id>、完整 Python code，函数签名必须是 compute_<id>(data, as_of)）、factor_status。每个 strategy 必须包含 strategy_id、name、universe、factor_inputs、factor_bindings（真实非零权重和角色）、factor_combination（method 和 formula）、ranking、filters、rebalance、entry_rule、exit_rule、position_sizing、risk、cost_model、signal_contract、implementation（完整 build_strategy_signals(context) Python code）、execution_status、backtest_status、paper_status。没有真实权重、因子绑定、组合公式、代码或信号合同必须阻断；禁止等权正式策略。不要声称回测通过、模拟盘可用或实盘交易；无法确认的字段写入 validation。`;
+
+  const productCompositionPrompt = ` 项目级量化工程师 Skill v0：\n${skill}\n\n模型必须遵守 Skill 中的全文覆盖、因子组合、策略因子引用、代码和验证规则。\n工程流程必须区分素材与成品：factors 是因子，strategies 是可复用策略骨架，每个骨架须带 id 和 version；strategy 仅兼容首个骨架。完成不同因子的组合并装入骨架后，另行输出 strategy_products 数组。未完成装配时返回空数组，禁止把骨架直接当成新策略。每个组合成品必须包含 id、kind="assembled_strategy"、name、version、universe、ranking、rebalance、entry_rule、exit_rule、risk、implementation（组合完成后的实际代码），以及 assembly={status:"completed",skeleton:{id,version},combination_method:"weighted_sum",factor_bindings:[{factor_id,weight}]}。至少绑定两个不同的已定义因子，所有权重为明确非零数值；骨架引用和版本须能对应 strategies，factor_id 须能对应 factors。不要凭空填补缺失定义，不满足条件就写入 validation 并保持 strategy_products 为空。implementation.code 必须是完整、可保存为 .py 文件的实际代码，包含必要的数据接口、函数入口和返回值，禁止使用省略号、伪代码或“待实现”；只有组合成品经过用户确认后才能送入回测策略池。`;
+  return systemPrompt + productCompositionPrompt + ASSEMBLED_EXECUTION_PROMPT;
+}
+
 async function analyzeWithQuantEngineerApi(payload) {
   if (!quantEngineerApiConfigured) {
     const error = new Error(quantEngineerApiKey ? '已配置 API 密钥，但缺少非官方 API Base URL' : '尚未配置量化工程 API 密钥');
@@ -8805,9 +8773,13 @@ async function analyzeWithQuantEngineerApi(payload) {
     options: { ...(enrichedPayload.options || {}), market: quantEngineerMarket, universe: quantEngineerUniverse },
     constraints: quantEngineerConstraints,
   };
-  const systemPrompt = `你是 M-quant 量化工程开发师 v0.2.0。只输出严格 JSON，不要 Markdown，不要额外解释。输出必须符合 quant-engineer.blueprint.v3：包含 contract_version、meta、coverage、source_map、insights、factors、strategies、strategy_products、validation、execution_readiness、handoff。必须先扫描全部正文、章节、表格、脚注、图表说明、结论和附录；每个独立且有原文证据的研究机制都要分别形成因子，不设数量上限，不为凑数量编造。每个 factor 必须包含 id、meaning、formula、direction、data_requirements、frequency、availability_lag、preprocessing、missing_data_policy、source_evidence、implementation（language、function_name=compute_<id>、完整 Python code，函数签名必须是 compute_<id>(data, as_of)）、factor_status。每个 strategy 必须包含 strategy_id、name、universe、factor_inputs、factor_bindings（真实非零权重和角色）、factor_combination（method 和 formula）、ranking、filters、rebalance、entry_rule、exit_rule、position_sizing、risk、cost_model、signal_contract、implementation（完整 build_strategy_signals(context) Python code）、execution_status、backtest_status、paper_status。没有真实权重、因子绑定、组合公式、代码或信号合同必须阻断；禁止等权正式策略。不要声称回测通过、模拟盘可用或实盘交易；无法确认的字段写入 validation。`;
-
-  const productCompositionPrompt = ` 项目级量化工程师 Skill v0：\n${quantEngineerSkillText}\n\n模型必须遵守 Skill 中的全文覆盖、因子组合、策略因子引用、代码和验证规则。\n工程流程必须区分素材与成品：factors 是因子，strategies 是可复用策略骨架，每个骨架须带 id 和 version；strategy 仅兼容首个骨架。完成不同因子的组合并装入骨架后，另行输出 strategy_products 数组。未完成装配时返回空数组，禁止把骨架直接当成新策略。每个组合成品必须包含 id、kind="assembled_strategy"、name、version、universe、ranking、rebalance、entry_rule、exit_rule、risk、implementation（组合完成后的实际代码），以及 assembly={status:"completed",skeleton:{id,version},combination_method:"weighted_sum",factor_bindings:[{factor_id,weight}]}。至少绑定两个不同的已定义因子，所有权重为明确非零数值；骨架引用和版本须能对应 strategies，factor_id 须能对应 factors。不要凭空填补缺失定义，不满足条件就写入 validation 并保持 strategy_products 为空。implementation.code 必须是完整、可保存为 .py 文件的实际代码，包含必要的数据接口、函数入口和返回值，禁止使用省略号、伪代码或“待实现”；只有组合成品经过用户确认后才能送入回测策略池。`;
+  const assembled = constrainedPayload.options.productKind === 'assembled_strategy';
+  constrainedPayload.options.productKind = assembled ? 'assembled_strategy' : 'python_strategy';
+  const [common, contracts = ''] = quantEngineerSkillText.split('<!-- product-contract -->');
+  const [pythonRules, legacyRules = ''] = contracts.split('<!-- legacy-contract -->');
+  const prompt = constrainedPayload.options.goal === 'factor_only'
+    ? common + '\n仅生成候选因子，输出 quant-engineer.blueprint.v3 严格 JSON，strategies 和 strategy_products 均为空数组。'
+    : assembled ? assembledBlueprintPrompt(common + legacyRules) : pythonBlueprintPrompt(common + pythonRules);
   const userPrompt = JSON.stringify({ material: String(constrainedPayload.material || ''), files: constrainedPayload.files || [], options: constrainedPayload.options || {}, constraints: constrainedPayload.constraints });
   const endpoints = quantEngineerApiProtocol === 'responses'
     ? [`${quantEngineerApiBaseUrl}/responses`]
@@ -8821,8 +8793,16 @@ async function analyzeWithQuantEngineerApi(payload) {
   // successful analysis three times just because its normalized result matches.
   for (const endpoint of endpoints) {
     try {
-      const normalized = normalizeQuantEngineerResult(await callQuantEngineerEndpoint(endpoint, constrainedPayload, systemPrompt + productCompositionPrompt + ASSEMBLED_EXECUTION_PROMPT, userPrompt), constrainedPayload);
-      await completeStrategyProducts(normalized, endpoint, constrainedPayload);
+      const normalized = normalizeQuantEngineerResult(await callQuantEngineerEndpoint(endpoint, constrainedPayload, prompt, userPrompt), constrainedPayload);
+      if (constrainedPayload.options.goal === 'factor_only') {
+        normalized.strategy_products = [];
+        normalized.handoff = {target: 'research', status: 'factor_only', required_methods: []};
+      } else if (assembled) await completeAssembledProducts(normalized, endpoint, constrainedPayload);
+      else await completePythonProducts(normalized, partial => callQuantEngineerEndpoint(
+        endpoint, constrainedPayload,
+        '只修复缺失或不合规的成品，保留原规则，不要重复 acceptedIds。返回 JSON 对象，字段为 strategy_products 和 validation。\n' + pythonProductPrompt,
+        JSON.stringify({...partial, constraints: constrainedPayload.constraints})
+      ));
       lastNormalized = normalized;
       if (!quantEngineerDb.hasAnalysisHash(quantEngineerResultHash(normalized))) return normalized;
       return { ...normalized, duplicate: true, duplicateReason: '模型结果与历史分析相同；已展示本次结果，但未重复写入分析记录。' };

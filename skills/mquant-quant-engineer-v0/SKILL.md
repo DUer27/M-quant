@@ -129,6 +129,20 @@ description: M-quant 量化工程师 v0.2.0 严格可运行策略模式：从真
 `strategies[*].factor_inputs` 和 `strategies[*].factor_bindings` 必须能够对应 `factors[*].id`。如果无法对应，策略必须标记为未关联/阻断，而不是假装为完整策略。
 
 
+<!-- product-contract -->
+## 默认成品协议
+
+新成品使用 `mquant.python-strategy.v1`。保留 `quant-engineer.blueprint.v3` 研究蓝图，`strategy_products` 数组内的每个成品遵循项目的 `python-strategy-bundle.schema.json`。
+
+- 采用 `kind="python_strategy"` 和 `contractVersion="mquant.python-strategy.v1"`。与研究骨架共用 id，携带 name 和 version。
+- `implementation.language` 为 `python`，`implementation.code` 包含可独立运行的因子、仓位、买卖规则与 `handle_data(context, data)`，可选 `initialize(context)`。
+- 使用 `mquant_api`，把依赖和行情需求写入 `requirements` 与 `dataRequirements`。不支持的字段和交易能力应在 validation 说明。
+- 保留有依据的因子权重、组合公式及来源，禁止自动等权兜底和重复策略。规则或数据接口不足时只保留研究材料。
+- 确认入池后由执行层检查环境和数据。生成时不得标记已回测、已实盘或自动发布。
+
+<!-- legacy-contract -->
+## 仅在明确请求旧版组合成品时使用以下约定
+
 ## v0.0.1 装配补充
 
 组合成品可以从对应策略骨架继承明确的股票范围、排序、调仓、入场、退出和风险字段；因子、权重、组合方法和实现代码不能继承或臆造。继承后仍必须通过完整成品校验，才进入完整策略池。

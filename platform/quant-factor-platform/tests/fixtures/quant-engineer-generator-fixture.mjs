@@ -2,7 +2,9 @@ import { readFileSync } from 'node:fs';
 import { createHash, randomUUID } from 'node:crypto';
 import vm from 'node:vm';
 import { EventEmitter } from 'node:events';
+import { pythonProduct, unequalCode } from './python-strategy-fixture.mjs';
 import { makeProductResult } from './quant-engineer-product-fixture.mjs';
+import { completePythonProducts, pythonBlueprintPrompt, pythonProductPrompt } from '../../quant-engineer-python.mjs';
 import { ASSEMBLED_EXECUTION_PROMPT } from '../../backtest/assembled-contract.mjs';
 
 // 使用实际服务端生成/规范化函数，仅替换外部模型网络响应；不读取真实密钥。
@@ -13,7 +15,9 @@ export function createGeneratorFixture(options = {}) {
   const functionStart = source.indexOf('function quantEngineerValueText(');
   const functionEnd = source.indexOf('\nasync function handleApi(', functionStart);
   if ([constantStart, constantEnd, functionStart, functionEnd].some(index => index < 0)) throw Error('找不到实际生成函数边界，请检查服务端生成器位置');
-  const controls = { configured: true, reply: makeProductResult(), providerStatus: 200, transportError: null, duplicate: false, ...options };
+  const sample = makeProductResult();
+  sample.strategy_products = [pythonProduct(unequalCode, sample.strategy.id)];
+  const controls = { configured: true, reply: sample, providerStatus: 200, transportError: null, duplicate: false, ...options };
   const requests = [];
   const fixtureRequest = (target, respond) => {
     const request = new EventEmitter(); let body = '';
@@ -24,14 +28,14 @@ export function createGeneratorFixture(options = {}) {
         if (controls.transportError) { request.emit('error', controls.transportError); return; }
         const response = new EventEmitter(); response.statusCode = controls.providerStatus;
         respond(response);
-        const content = controls.providerStatus >= 400 ? { error: { message: 'fixture_provider_failure' } } : { choices: [{ message: { content: JSON.stringify(controls.reply) } }] };
+        const content = controls.providerStatus >= 400 ? { error: { message: 'fixture_provider_failure' } } : { choices: [{ message: { content: JSON.stringify(controls.replies?.[requests.length - 1] ?? controls.reply) } }] };
         response.emit('data', Buffer.from(JSON.stringify(content))); response.emit('end');
       });
     };
     return request;
   };
   const context = vm.createContext({
-    ASSEMBLED_EXECUTION_PROMPT,
+    ASSEMBLED_EXECUTION_PROMPT, completePythonProducts, pythonBlueprintPrompt, pythonProductPrompt,
     quantEngineerSkillText: readFileSync(new URL('../../../../skills/mquant-quant-engineer-v0/SKILL.md', import.meta.url), 'utf8'),
     createHash, randomUUID, AbortSignal, URL, Buffer, httpRequest: fixtureRequest, httpsRequest: fixtureRequest,
     quantEngineerJobs: new Map(),
@@ -39,7 +43,7 @@ export function createGeneratorFixture(options = {}) {
     quantEngineerApiKey: 'fixture-key-not-real',
     quantEngineerApiBaseUrl: 'https://fixture.invalid/v1',
     quantEngineerApiConfigured: controls.configured,
-    quantEngineerApiProtocol: 'chat-completions',
+    quantEngineerApiProtocol: controls.protocol || 'chat-completions',
     quantEngineerApiTimeoutMs: 1000,
     quantEngineerModel: 'fixture-model',
     quantEngineerDb: {

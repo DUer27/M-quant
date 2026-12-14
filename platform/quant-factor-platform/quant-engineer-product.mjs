@@ -4,7 +4,7 @@ const text = value => typeof value === 'string' && value.trim() && !/^(待补充
 const fail = message => { throw Error(message); };
 const compilePython = code => {
   if (typeof code !== 'string' || !code.trim() || /\.\.\.|待实现|TODO|pass\s*(#.*)?$/im.test(code)) return false;
-  const result = spawnSync(process.env.PYTHON || 'python3', ['-c', 'import ast,sys; src=sys.stdin.read(); ast.parse(src); compile(src, "<generated>", "exec")'], { input: code, encoding: 'utf8', maxBuffer: 2 * 1024 * 1024 });
+  const result = spawnSync(process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3'), ['-X', 'utf8', '-c', 'import ast,sys; src=sys.stdin.read(); ast.parse(src); compile(src, "<generated>", "exec")'], { input: code, encoding: 'utf8', maxBuffer: 2 * 1024 * 1024 });
   return result.status === 0;
 };
 const runnableStrategyCode = code => typeof code === 'string' && compilePython(code) && /def\s+build_strategy_signals\s*\(\s*context/.test(code);

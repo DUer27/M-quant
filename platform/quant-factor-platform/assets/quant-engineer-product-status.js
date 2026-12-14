@@ -10,6 +10,13 @@ export function assessStrategyProduct(product) {
     missing('definition', '缺少策略定义，需要从已保存的分析结果中补齐');
     return { complete: false, label: '记录待补齐', issues };
   }
+  if (definition.kind === 'python_strategy') {
+    if (definition.contractVersion !== 'mquant.python-strategy.v1') missing('contractVersion', 'Python 策略协议版本不支持');
+    for (const field of ['id', 'name', 'version']) if (!defined(definition[field])) missing(field, 'Python 策略缺少 ' + field);
+    if (definition.implementation?.language !== 'python' || !defined(definition.implementation?.code)) missing('implementation', '缺少完整 Python 源码');
+    if (row.executionReadiness?.stage === 'python_bundle_invalid') missing('implementation', row.executionReadiness.label);
+    return { complete: !issues.length, label: issues.length ? 'Python 策略待补齐' : 'Python 日线策略', issues };
+  }
   const assembly = object(definition.assembly);
   if (definition.kind !== 'assembled_strategy') missing('kind', '尚未声明为完整组合策略，当前保留为骨架或草案');
   if (!assembly) {

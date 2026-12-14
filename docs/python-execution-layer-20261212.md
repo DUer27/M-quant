@@ -1,6 +1,12 @@
 # Python 日线执行层交付说明
 
-日期：2026-12-12，Asia/Shanghai。
+2026-12-14 更新
+
+量化工程师页面及分析 API 默认输出 `python_strategy` 成品。外层保留 `quant-engineer.blueprint.v3` 的研究证据、因子与策略骨架，`strategy_products` 中每项使用 `mquant.python-strategy.v1`。只生成因子时不创建策略。已有组合成品继续沿用原路径，API 还可显式指定 `options.productKind="assembled_strategy"`。
+
+生成时先核对包结构、能力声明、Python 语法和回调签名，不执行生成源码。格式错误时至多再请求一次修复。通过检查的成品会保留，仍不合规的条目留在校验说明中。确认入池后才发布。语法检查依赖服务器的 Python 解释器，实际运行仍需完成 Docker、依赖、数据和账户验证。
+
+## 2026-12-12 执行层交付记录
 
 后端已实现真实 Python 源码执行，接入现有项目回测任务与实时对比接口。本次不改平台页面、生产生成提示词或生产服务器。正式 Docker 路径已实现，但开发机没有 Docker，容器实跑和服务器部署仍待在具备该环境的机器上验收。
 
