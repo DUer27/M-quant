@@ -34,6 +34,8 @@
 #strategyWorkflow .sw-status {display:inline-flex;align-items:center;vertical-align:middle;gap:7px;font-size:12px;color:#657990;font-weight:500}
 #strategyWorkflow .sw-status i {width:7px;height:7px;flex:0 0 auto;border-radius:50%;background:#9caec0}
 #strategyWorkflow .sw-status[data-tone=ok] {color:#087858}
+#strategyWorkflow .sw-status[data-tone=watch] {color:#0b63b3;margin-left:8px}
+#strategyWorkflow .sw-status[data-tone=watch] i {background:#3289da;box-shadow:0 0 0 3px #3289da1a}
 #strategyWorkflow .sw-status[data-tone=ok] i {background:#0da878;box-shadow:0 0 0 3px #0da87818}
 #strategyWorkflow .sw-status[data-tone=wait] {color:#966208}
 #strategyWorkflow .sw-status[data-tone=wait] i {background:#e5a028;box-shadow:0 0 0 3px #f1a6241a}
@@ -78,6 +80,44 @@
 #strategyWorkflow td button {font-size:12px;min-height:32px;padding:5px 11px}
 #strategyWorkflow td .sw-reason {white-space:normal;min-width:160px;max-width:420px}
 #strategyWorkflow td .sw-reason .sw-status {font-weight:600}
+#strategyWorkflow .sw-search {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 -7px}
+#strategyWorkflow .sw-search input {flex:1 1 210px;min-width:0;max-width:420px;font-size:13px;font-weight:400;min-height:36px;padding:7px 12px}
+#strategyWorkflow .sw-search span {margin-left:auto;color:var(--sw-muted);font-size:12px}
+#strategyWorkflow .sw-checks {margin:5px 0;padding-left:16px;font-size:12px;color:#344e69}
+#strategyWorkflow .sw-checks li+li {margin-top:3px}
+#strategyWorkflow .sw-search~.sw-scroll td:last-child button {min-width:80px}
+#strategyWorkflow .sw-search~.sw-scroll td small {overflow-wrap:anywhere}
+#strategyWorkflow .sw-search~.sw-scroll td .sw-factors {font-size:12px;line-height:1.8}
+#strategyWorkflow .sw-review-list {list-style:none;background:#f6f9fc;border-radius:10px;margin:0;padding:5px 16px}
+#strategyWorkflow .sw-review-list li {display:grid;grid-template-columns:132px minmax(0,1fr);align-items:center;padding:11px 0;font-size:13px;gap:8px;color:#3b546f}
+#strategyWorkflow .sw-review-list li+li {border-top:1px solid var(--sw-line)}
+#strategyWorkflow .sw-review-actions {gap:6px}
+#strategyWorkflow .sw-search~.sw-scroll td .sw-review-actions button {padding-inline:8px;min-width:0}
+#strategyWorkflow td .sw-review-actions {min-width:146px;justify-content:flex-start}
+#strategyWorkflow .sw-search~.sw-scroll td:nth-child(3) {width:22%}
+#strategyWorkflow .sw-search~.sw-scroll td:nth-child(2) {width:24%}
+#strategyWorkflow .sw-search~.sw-scroll td:last-child {width:260px}
+#strategyWorkflow .sw-search~.sw-scroll td:nth-child(3) small {max-width:270px}
+@container (max-width:1100px) {
+  #strategyWorkflow .sw-search~.sw-scroll td:last-child {width:180px}
+  #strategyWorkflow td .sw-review-actions .sw-pick {width:100%}
+}
+@container (max-width:890px) {
+  #strategyWorkflow .sw-search~.sw-scroll :is(table,tbody) {display:block}
+  #strategyWorkflow .sw-search~.sw-scroll thead {display:none}
+  #strategyWorkflow .sw-search~.sw-scroll tr {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 10px;padding:16px 2px;border-bottom:1px solid var(--sw-line)}
+  #strategyWorkflow .sw-search~.sw-scroll tr td {width:auto;max-width:none;min-width:0;padding:0;border:none;white-space:normal;grid-column:1/-1}
+  #strategyWorkflow .sw-search~.sw-scroll tr td:first-child {grid-area:1/1}
+  #strategyWorkflow .sw-search~.sw-scroll tr td:nth-child(4) {grid-area:1/2;font-size:12px}
+  #strategyWorkflow .sw-search~.sw-scroll tr td .sw-reason {max-width:none;min-width:0}
+  #strategyWorkflow td .sw-review-actions .sw-pick {width:auto}
+  #strategyWorkflow .sw-review-list li {grid-template-columns:1fr;gap:3px}
+}
+#strategyWorkflow button[data-cmd="reason"][aria-expanded="true"] {color:#075ca8;border-color:#bad7f0;background:#eff7ff}
+@container (max-width:600px){
+  #strategyWorkflow .sw-search input {flex-basis:100%;max-width:none}
+  #strategyWorkflow .sw-search span {margin-left:0}
+}
 #strategyWorkflow .sw-empty {padding:52px 16px;text-align:center;background:#f8fafd;color:#657a92;font-size:13px}
 #strategyWorkflow :is(.sw-metrics,.sw-fields) {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 #strategyWorkflow .sw-metrics {border-block:1px solid var(--sw-line);padding:17px 0;gap:0}

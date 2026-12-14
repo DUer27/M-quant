@@ -40,7 +40,7 @@ function defaults(mode) {
     logs:[], status:'未创建', detail:'创建独立模拟账户后，可先扫描再确认买入。', brokerExecutionAllowed:false};
 }
 
-export function createPaperAutomation({projectRoot, sourceDesk, marketCenter, signalProvider, historyProvider, catalogProvider, screen, fetchQuotes,
+export function createPaperAutomation({projectRoot, sourceDesk, marketCenter, signalProvider, historyProvider, catalogProvider, screen, research, fetchQuotes,
     now=()=>new Date(), timers=true}={}) {
   const dataDir = join(projectRoot,'outputs/live-market-data');
   const stamp = () => now().toISOString();
@@ -50,7 +50,7 @@ export function createPaperAutomation({projectRoot, sourceDesk, marketCenter, si
       throw Error('交易日历未覆盖当前日期');
     return dates;
   };
-  const flow=createStrategyFlow({now,catalogProvider,screen,calendar,signalProvider});
+  const flow=createStrategyFlow({now,catalogProvider,screen,calendar,signalProvider,research});
   const pump=createQuotePump({marketCenter,fetchQuotes,calendar,now});
   function binding() {
     try {
@@ -341,7 +341,11 @@ export function createPaperAutomation({projectRoot, sourceDesk, marketCenter, si
       } else if(body.source==='demo') {
         next=desk.begin({...params,source:'virtual',initialCash:body.initialCash,count:5});
       } else if(body.source==='dynamic') {
-        selected=flow.catalog().strategies.find(r=>r.id===body.strategy_id&&r.source!=='demo');
+        const catalog=flow.catalog({refresh:true});
+        if(catalog.error)throw Error(catalog.error);
+        selected=catalog.strategies.find(r=>r.id===body.strategy_id&&r.source!=='demo');
+        if(selected&&(body.strategy_version!==undefined||research?.handles(selected.id))&&selected.version!==body.strategy_version)
+          throw Error('策略版本已变化，请重新选择');
         if(!selected?.canCreate)throw Error(selected?.reason||'请选择可配置的已准入策略');
         next=desk.beginDynamic({...params,initial_cash:body.initialCash,account_name:((mode==='ai'?'AI':'策略')+' · '+selected.name).slice(0,40),
           strategy_id:selected.id,strategy_version:selected.version,provider:'sina',source_kind:selected.source});
@@ -450,6 +454,14 @@ export function createPaperAutomation({projectRoot, sourceDesk, marketCenter, si
         if(error)throw error;
         const pendingDecision=s.awaitingBatch;
         const wasWaiting=s.status==='等待行情';
+        if(research?.handles(a.accountSetup?.strategyId)&&a.orders.some(open)){
+          const current=flow.resolve(a.accountSetup);
+          if(!current.signal||current.signal.signal_id!==a.accountSetup.signalId){
+            stop(a,'信号已失效或发生变化，已撤销模拟余单。');
+            save();
+            return;
+          }
+        }
         const next=nextPrices(a,batch);
         if(!next)return;
         check(next);

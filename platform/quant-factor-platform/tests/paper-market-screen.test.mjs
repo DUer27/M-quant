@@ -34,6 +34,34 @@ function fixture(fn){
   return Promise.resolve().then(()=>fn({root,day,calendar,snapshot,saveSnapshot,query,now,run,runtime,put})).finally(()=>rmSync(root,{recursive:true,force:true}));
 }
 
+test('paper data augments archived dates, respects publication hashes and rejects damaged supplements',()=>fixture(({root,day,snapshot,put,run,runtime,now,calendar,saveSnapshot})=>{
+  const c=createScreenCoverage({projectRoot:root,now});
+  const data=structuredClone(snapshot);
+  data.schema='paper.screen-reference.v1';data.source='baostock';
+  data.universe.expectedMemberCount=300;
+  const members=data.memberships[day].members;
+  while(members.length<300)members.push({code:'sh.'+(600000+members.length),updateDate:day});
+  snapshot.memberships[calendar[128]]={versionDates:[calendar[128]],members:snapshot.memberships[day].members.map(m=>({...m,updateDate:calendar[128]}))};
+  delete snapshot.memberships[day];saveSnapshot();
+  assert.equal(c().latestAvailableDate,calendar[128]);
+  for(const s of Object.values(data.stocks))for(const bar of s.bars){delete bar.open;delete bar.volume;delete bar.amount;}
+  const dir=join(runtime,'paper-screen-sync');
+  const key=hash(JSON.stringify(data)),file=join(dir,'snapshots',key+'.json');
+  put(file,data);put(join(dir,'manifest.json'),{schema:data.schema,snapshotId:key,period:data.period});
+  assert.deepEqual(c().availableDates.map(e=>e.date),[day,calendar[128]]);
+  const r=run();
+  assert.equal(r.universe.eligible,82);
+  assert.equal(r.provenance.priceSource,'paper-daily');
+  assert.equal(r.provenance.referenceId,key);
+  const basePath=join(runtime,'unified-history/600000.json');
+  const base=JSON.parse(readFileSync(basePath));base.rows.at(-1).c-=.01;put(basePath,base);
+  assert.equal(run().universe.eligible,81);
+  put(file,{...data,source:'unverified'});
+  assert.match(c().error,/SHA/);
+  assert.equal(c().latestAvailableDate,calendar[128]);
+  assert.throws(run,/SHA/);
+}));
+
 test('strict market selection equals the original adjusted Kline formula and candidate ranking',()=>fixture(({snapshot,day,run})=>{
   const actual=run(),expected=rankKlineCandidates(computeKlineFactors(snapshot,day,Object.keys(snapshot.stocks)).rows).slice(0,30);
   assert.equal(actual.universe.eligible,82);assert.equal(actual.blocker,null);assert.deepEqual(actual.selected.map(row=>({code:row.code,score:row.score})),expected);assert.ok(actual.selected.every(row=>row.values.weighted_kline_score>=.62&&row.values.trend_context>=.45&&row.values.distribution_risk<=.62));

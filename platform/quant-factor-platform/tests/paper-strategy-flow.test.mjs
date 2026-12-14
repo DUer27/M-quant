@@ -47,6 +47,34 @@ function fixture(t) {
   return {catalog:()=>api.catalog(),lane,act,create,start,tick,boot,row,received,options,marketCenter};
 }
 
+test('catalog reports missing observation, source date, unsupported assets, review and calendar independently',()=>{
+  const row={runnable:true,signal_date:days[1],action:'RECORD_ONLY',gate_status:'candidate',portfolio_count:0};
+  let requested=false;
+  const flow=createStrategyFlow({now:()=>new Date(days[1]+'T02:00:00Z'),calendar:()=>days,
+    screen:{status:()=>({coverage:{admissionAllowed:false,latestAvailableDate:'2026-11-27'}})},
+    catalogProvider:({refresh})=>{
+      requested=refresh;
+      return {strategies:[
+        {...row,strategy_id:'kline_assisted_confirmation',observation:null,source_signal_date:null},
+        {...row,strategy_id:'limited',observation:{allowed:false,reasons:['复核未达标']},source_signal_date:'2026-07-09',
+          portfolio_count:15,unsupported_assets:true,unsupported_symbols:['688200'],factor_names:['量能稳定']},
+        {...row,strategy_id:'watch',action:'TARGET_PORTFOLIO',gate_status:'ready_for_controlled_paper_watch',portfolio_count:1},
+        {...row,strategy_id:'valid',action:'TARGET_PORTFOLIO',gate_status:'ready_controlled_paper_watch',portfolio_count:1}
+      ]};
+    }});
+  const result=flow.catalog({refresh:true});
+  assert.equal(requested,true);
+  assert.equal(result.error,null);
+  const lookup=id=>result.strategies.find(r=>r.id===id);
+  assert.equal(lookup('kline_assisted_confirmation').signalDate,null);
+  assert.match(lookup('paper_kline_adjusted_screen_v1').checks.join(''),/未配置.*2026-12-01.*2026-11-27/);
+  assert.match(lookup('limited').checks.join(''),/复核未达标.*688200.*信号日期/);
+  assert.deepEqual(lookup('limited').factors,['量能稳定']);
+  assert.equal(lookup('watch').canCreate,false);
+  assert.match(lookup('watch').reason,/不匹配/);
+  assert.equal(lookup('valid').status,'ready');
+});
+
 test('catalog never promotes record-only, account starts empty and expired choices wait without collecting',async t=>{
   const f=fixture(t);
   assert.equal(f.catalog().strategies.find(s=>s.id==='observe').canCreate,false);
@@ -119,6 +147,28 @@ test('a delayed response cannot fill after a user pause',async t=>{
   assert.equal(s.account.trades.length,0);
   assert.equal(s.account.orders.length,0);
   assert.equal(s.account.lastSnapshot,null);
+});
+
+test('a later close does not invalidate the previous session or grant trading admission',()=>{
+  const dates=days.slice(0,2).reverse().map(date=>({date,source:'paper-daily',referenceId:'a'.repeat(64)}));
+  const coverage={latestAvailableDate:days[1],publishedThrough:days[1],availableDates:dates,admissionAllowed:false};
+  let query;
+  const screen={status:()=>({coverage}),start:q=>{query=q;}};
+  const flow=createStrategyFlow({screen,calendar:()=>days,now:()=>new Date(days[1]+'T13:00:00Z')});
+  const entry=()=>flow.catalog().strategies.find(s=>s.source==='market-screen');
+  const profile={strategyId:entry().id,sourceKind:'market-screen'};
+  assert.equal(entry().synced,true);assert.equal(entry().canCreate,false);
+  assert.doesNotMatch(entry().checks.join(''),/需要/);
+  flow.resolve(profile,{launch:true});assert.equal(query,undefined);
+  coverage.admissionAllowed=true;
+  flow.resolve(profile,{launch:true});
+  assert.equal(query.as_of,days[0]);
+  const previous=query.request_id;
+  coverage.publicationHash='new';
+  flow.resolve(profile,{launch:true});assert.notEqual(query.request_id,previous);
+  dates.pop();
+  assert.equal(entry().status,'waiting');
+  assert.match(flow.resolve(profile).reason,/上一交易日/);
 });
 
 test('K line adapter starts a dedicated daily factor calculation only on complete previous-session inputs',()=>{

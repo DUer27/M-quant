@@ -43,12 +43,15 @@
   const $ = key => document.getElementById('sw'+key);
   let state, catalog=[], catalogError='', catalogAt=0, fetchedAt, failure='', mode='strategy', filter='all', draft=null;
   let busy=false, reading=false, generation=0, archive=false, tab='candidates', factorTab='pool';
+  let query='', typed='', detailId='', searching=false, pendingSearch=false;
+  let reportId='',reviewMessage='',reviewError='';
   const cache = new Map();
   function show(key,markup) {
     if(cache.get(key)===markup)return;
     const host=$(key), scroll=host.querySelector('.sw-scroll');
     const scrollLeft=scroll?.scrollLeft,scrollTop=scroll?.scrollTop;
     const el=document.activeElement, focus=host.contains(el)?el.dataset:null;
+    const caret=focus && el.id==='swQuery'?[el.selectionStart,el.selectionEnd]:null;
     host.innerHTML=markup;
     cache.set(key,markup);
     if(scroll){
@@ -56,6 +59,7 @@
       if(next){next.scrollTop=scrollTop;next.scrollLeft=scrollLeft;}
     }
     if(focus?.cmd)Array.from(host.querySelectorAll('button')).find(b=>b.dataset.cmd===focus.cmd && b.dataset.key===focus.key)?.focus({preventScroll:true});
+    if(caret&&$('Query')){$('Query').focus({preventScroll:true});$('Query').setSelectionRange(...caret);}
   }
   root.innerHTML=`
     <div class="sw-toolbar">
@@ -110,22 +114,88 @@
     show('Steps',Object.entries(pages).map(([key,title],i)=>`<button type="button" data-cmd="route" data-key="${key}"${page()===key?' aria-current="step"':''}>
       <span class="sw-index">${i+1}</span><span><b>${title}</b>${status(...(failure?['bad','状态未知']:steps[i]))}</span></button>`).join(''));
   }
+  function admission(s) {
+    if(detailId!==s.id)return small(s.reason);
+    const issues=s.checks?.length?s.checks:[s.reason];
+    const record=[s.gateStatus,s.action,Number.isInteger(s.targets)?s.targets+' 只目标':''].filter(Boolean);
+    return `<ul class="sw-checks">${issues.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>${small(record.join(' · '))}`;
+  }
+  function studyButtons(s,l,report=false) {
+    const watch=s.research.watching,disabled=busy||searching||!!failure;
+    return `<div class="sw-actions sw-review-actions">
+      ${s.canCreate?button('select','配置模拟账户','sw-pick',unavailable(s)||locked(l)||disabled,s.id):''}
+      ${button(watch?'unwatch':'watch',watch?'暂停观察':'开启观察','',disabled,s.id)}
+      ${report?button('check','准入检测','sw-primary',disabled,s.id):button('report','复核报告','sw-text',false,s.id)}
+    </div>`;
+  }
+  function reportView(s,l) {
+    const {report:r,history,local,audits,watching}=s.research;
+    const badge=status(s.status==='ready'?'ok':s.status==='waiting'?'wait':'bad',s.level);
+    const checks=r.checks.map(c=>`<li>${status(c.ok===null?'idle':c.ok?'ok':'bad',c.name)}<span>${esc(c.detail)}</span></li>`).join('');
+    const overview=panel('复核报告 · '+s.name,`
+      <div class="sw-row"><div>${badge} ${esc(s.reason)}${small(s.version+' · 检测时间 '+time(r.checkedAt,true))}</div>${studyButtons(s,l,true)}</div>
+      <ul class="sw-review-list">${checks}</ul>
+      ${local?note('本地版本按沪深300复权日线计算，次一交易日按目标组合调仓。检测通过只代表具备模拟条件，原策略业绩审计另列。'):''}
+      ${r.signalId?small('信号编号 '+r.signalId):''}
+      ${locked(l)?note('当前账户运行中或存在余单，请暂停并核对后再配置。',true):''}`,button('report','← 返回策略列表','sw-text'));
+    const picks=r.study||r;
+    const title=r.study?'研究选股 · 仅记录 · '+picks.day:local?'当期选股 · '+r.day:'来源组合 · '+r.next;
+    const selections=picks.selected.length?panel(title,table(['排名','股票','因子值','得分',r.study?'用途':'目标权重'],picks.selected.map(x=>[
+      esc(x.rank),stock(x),`<div class="sw-reason">${esc(x.values?'加权K线 '+x.values.weighted_kline_score.toFixed(3)+' · 趋势 '+x.values.trend_context.toFixed(3)+' · 派发风险 '+x.values.distribution_risk.toFixed(3):x.reason)}</div>`,
+      number(x.score),r.study?'仅记录':pct(100*x.target_weight)]))+
+      (r.excluded?.length?small('以下标的暂不支持模拟撮合，保留现金，不递补。'+r.excluded.map(x=>x.code+' '+(x.name||'')).join('、')):'')+
+      (r.study?small('研究信号编号 '+r.study.signalId):'')):'';
+    const observations=panel('独立观察记录',`<p>每分钟检查来源更新，按日保存最近 250 条，展示最近 10 条。开启或暂停观察不会改变模拟账户的运行状态。</p>`+
+      table(['数据日期','目标日期','达标数','当时结论','观察名单'],history.map(h=>[esc(h.day),esc(h.next||'—'),esc(h.matched??'—'),`<div class="sw-reason">${esc(h.reason)}</div>`,
+        h.positions?.length?`<details><summary>${h.positions.length} 只</summary><div class="sw-reason">${esc(h.positions.map(p=>p.code).join('、'))}</div></details>`:'—']),
+        watching?'等待首次观察结果。':'开启观察后会在这里记录信号或等待原因。'),status(watching?'watch':'idle',watching?'观察中':'未开启'));
+    const audit=audits.length?panel('原策略历史审计',audits.map(x=>`<div><b>${esc(x.layer)}</b>${small('审计日期 '+(x.asOf||'—')+' · 样本截至 '+(x.lastDate||'—'))}
+      <p>${esc(x.reason)}</p>${small(x.failed.join(' · '))}</div>`).join('')):'';
+    return overview+selections+observations+audit;
+  }
+  function strategyRow(s,l,labels) {
+    const tone=({ready:'ok',waiting:'wait',blocked:'bad'})[s.status]||'idle';
+    const grade=s.level||(s.source==='demo'?'演练':labels[s.status]);
+    const watch=s.research?.watching?status('watch','观察中'):'';
+    const action=s.research?studyButtons(s,l):s.canCreate?button('select','配置账户 →','sw-pick',unavailable(s)||locked(l)||!!failure||searching,s.id):
+      `<button type="button" data-cmd="reason" data-key="${esc(s.id)}" aria-expanded="${detailId===s.id}">${detailId===s.id?'收起原因':'查看原因'}</button>`;
+    return [`<b>${esc(s.name)}</b>${small(sources[s.source]+' · '+s.version)}`,
+      `<div class="sw-reason sw-factors">${esc((s.factors||[]).join(' · ')||'由策略提供目标组合')}
+        ${s.dataNote?`<small class="sw-data-note">${status(s.synced?'ok':'wait',s.dataNote)}</small>`:''}</div>`,
+      `<div class="sw-reason">${status(tone,grade)} ${watch}${admission(s)}</div>`,
+      esc(s.source==='demo'?'模拟时钟':s.signalDate||'—'),action];
+  }
   function strategies(l) {
-    const labels={all:'全部策略',ready:'可用',waiting:'等待条件',blocked:'未准入'};
-    const rows=catalog.filter(s=>filter==='all'||filter===s.status).sort((a,b)=>
-      Object.keys(labels).indexOf(a.status)-Object.keys(labels).indexOf(b.status));
-    const tabs=Object.entries(labels).map(([key,title])=>`<button type="button" data-cmd="filter" data-key="${key}" aria-pressed="${filter===key}">${title} <span>${catalog.filter(s=>key==='all'||s.status===key).length}</span></button>`).join('');
+    const report=catalog.find(s=>s.id===reportId&&s.research);
+    if(report)return reportView(report,l);
+    const enhanced=catalog.some(s=>s.research);
+    const labels=enhanced?{all:'全部策略',ready:'模拟级',research:'研究级',watching:'观察中',demo:'离线演练'}:
+      {all:'全部策略',ready:'可用',waiting:'等待条件',blocked:'未准入'};
+    const includes=(s,key)=>key==='all'||(enhanced?
+      key==='watching'?s.research?.watching:key==='demo'?s.source==='demo':s.level===labels[key]:s.status===key);
+    const terms=query.normalize('NFKC').toLowerCase().split(/\s+/).filter(Boolean);
+    const matches=catalog.filter(s=>{
+      const text=[s.name,s.id,s.version,sources[s.source],labels[s.status],s.reason,s.gateStatus,s.action,s.level,s.research?.watching?'观察中':'',
+        ...s.research?.report?.checks?.map(x=>x.detail)||[],
+        ...s.factors||[],...s.factorIds||[],...s.checks||[]].join(' ').normalize('NFKC').toLowerCase();
+      return terms.every(term=>text.includes(term));
+    });
+    const order=s=>s.source==='demo'&&enhanced?3:({ready:0,waiting:1,blocked:2})[s.status];
+    const rows=matches.filter(s=>includes(s,filter)).sort((a,b)=>
+      order(a)-order(b)||Number(!!b.research?.local)-Number(!!a.research?.local));
+    const tabs=Object.entries(labels).map(([key,title])=>`<button type="button" data-cmd="filter" data-key="${key}" aria-pressed="${filter===key}">${title} <span>${matches.filter(s=>includes(s,key)).length}</span></button>`).join('');
+    const count=searching?'正在核对策略准入…':catalogError?'目录不完整':(query?'匹配 '+matches.length+' / '+catalog.length+' 条':'共 '+catalog.length+' 条')+' · '+time(new Date(catalogAt).toISOString())+' 更新';
+    const search=`<form class="sw-search" id="swSearch" role="search">
+      <input id="swQuery" type="search" aria-label="策略关键词" placeholder="策略名称、编号、因子或未准入原因" maxlength="100" autocomplete="off" value="${esc(typed)}">
+      <button type="submit" class="sw-primary"${searching?' disabled':''}>检索策略</button>
+      ${enhanced?button('check','准入检测','sw-pick',searching||busy||!!failure):''}
+      ${button('clear-search','重置','sw-text')}<span role="status">${esc(count)}</span></form>`;
     const summary=mode==='ai'?'AI 账户在策略允许的股票中按分钟样本评分。样本不足时等待。':'策略账户按目标组合、排名和仓位限制生成模拟买卖信号。';
-    return panel('选择策略',`<p>${esc(summary)} 选择后先配置账户，扫描时再生成股票池。</p>
+    return panel('选择策略',`<p>${esc(summary)} ${enhanced?'研究级可独立观察，模拟级可配置账户。准入检测会复核全部策略。':'选择后先配置账户，扫描时再生成股票池。'}</p>
       ${catalogError?note('策略目录读取不完整。'+catalogError,true):''}${locked(l)?note('先暂停当前账户并撤销余单，再新建账户。历史账本会保留。',true):''}
-      <div class="sw-tabs">${tabs}</div>
-      ${table(['策略名称','因子与筛选条件','准入状态','信号日期','操作'],rows.map(s=>[
-        `<b>${esc(s.name)}</b>${small(sources[s.source]+' · '+s.version)}`,
-        `<div class="sw-reason">${esc((s.factors||[]).join(' · ')||'由策略提供目标组合')}</div>`,
-        `<div class="sw-reason">${status(({ready:'ok',waiting:'wait',blocked:'bad'})[s.status]||'idle',labels[s.status]||'未知')}${small(s.reason)}</div>`,
-        esc(s.source==='demo'?'模拟时钟':s.signalDate||'—'),
-        button('select',s.canCreate?'配置账户 →':'暂不可用',s.canCreate?'sw-pick':'',unavailable(s)||locked(l)||!!failure,s.id)
-      ]),catalogError?'点击顶部刷新状态重试。':catalog.length?'这个分类下暂无策略。':'当前未读取到可用策略。')}`,
+      ${search}<div class="sw-tabs">${tabs}</div>
+      ${table(['策略名称','因子与筛选条件','准入状态','信号日期','操作'],rows.map(s=>strategyRow(s,l,labels)),
+        catalogError?'请重新检索策略。':query&&!matches.length?'没有匹配的策略，请更换关键词或重置。':catalog.length?'这个分类下暂无策略。':'当前未读取到可用策略。')}`,
       l.account.available?link('setup','查看当前账户'):'');
   }
   function estimate() {
@@ -274,8 +344,8 @@
   }
   function draw() {
     root.setAttribute('aria-busy',String(busy));
-    $('Notice').textContent=failure||(busy?'正在处理，请稍候…':!state?'正在核对策略和账户…':'');
-    $('Notice').classList.toggle('sw-error',!!failure);
+    $('Notice').textContent=failure||(busy?(reviewMessage||'正在处理，请稍候…'):!state?'正在核对策略和账户…':page()==='screen'?reviewError||reviewMessage:'');
+    $('Notice').classList.toggle('sw-error',!!failure||!!reviewError&&page()==='screen');
     if(!state)return;
     const l=selected(),a=l.account,key=page(), setup=key==='setup'&&draft;
     drawTop(l);
@@ -299,16 +369,16 @@
     show('Evidence',a.available&&!setup&&['execution','plan','monitor','activity'].includes(key)?
       `<details><summary>策略与信号来源</summary>${evidence.filter(Boolean).map(s=>`<p>${esc(s)}</p>`).join('')}</details>`:'');
   }
-  async function request(path,body) {
-    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+  async function request(path,body,refreshCatalog=false) {
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),path==='research'?100000:15000);
     try{
       const opts=body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{};
-      const res=await fetch('/paper/api/desk/auto-'+path,{...opts,signal:controller.signal,cache:'no-store'});
+      const res=await fetch('/paper/api/desk/auto-'+path+(refreshCatalog?'?refresh=1':''),{...opts,signal:controller.signal,cache:'no-store'});
       if(res.status===401||res.headers?.get('content-type')?.includes('text/html'))throw Error('请重新登录平台。');
       if(res.status===404)throw Error('当前服务尚未加载新接口，请重启 M-quant 后刷新。');
       const data=await res.json();
       if(!res.ok)throw Error(data.error||data.message||'请求失败。');
-      if(path==='catalog'){
+      if(path==='catalog'||path==='research'){
         if(!Array.isArray(data.strategies))throw Error('策略目录格式异常。');
       } else if(data.brokerExecutionAllowed!==false || !data.lanes?.strategy?.account || !data.lanes?.ai?.account)throw Error('无法核对独立模拟账户。');
       return data;
@@ -317,13 +387,15 @@
   function reset() {
     draft=null;archive=false;tab='candidates';factorTab='pool';
   }
-  async function refresh(force=false) {
-    if(!visible()||busy||reading)return;
+  async function refresh(force=false,search=false) {
+    if(!visible()||busy)return;
+    if(reading){if(search)pendingSearch=true;return;}
     reading=true;
+    if(search){searching=true;draw();}
     const token=++generation;
     try{
       const [latest,items]=await Promise.all([request('state'),force||Date.now()-catalogAt>60000?
-        request('catalog').catch(error=>({error:error.message})):null]);
+        request('catalog',undefined,search).catch(error=>({error:error.message})):null]);
       if(token!==generation)return;
       if(state&&selected().account.id!==latest.lanes[mode].account.id)reset();
       state=latest;
@@ -338,8 +410,30 @@
       if(token===generation)failure=error.message+' 已暂停页面操作，请刷新核对后台状态。';
     }finally{
       reading=false;
+      searching=false;
+      if(pendingSearch){pendingSearch=false;return refresh(true,true);}
       if(token===generation)draw();
     }
+  }
+  async function study(cmd,key){
+    if(busy||failure||searching||page()!=='screen')return;
+    const s=catalog.find(x=>x.id===key&&x.research);
+    if(!s&&(key||cmd!=='check'))return;
+    const body={action:cmd==='unwatch'?'pause':cmd};
+    if(s)Object.assign(body,{strategy_id:s.id,strategy_version:s.version});
+    generation++;busy=true;reviewError='';
+    reviewMessage=cmd==='unwatch'?'正在暂停独立观察…':'正在核验日线、因子和模拟条件…';
+    draw();
+    try{
+      const items=await request('research',body);
+      catalogError=items.error||'';catalog=items.strategies;catalogAt=Date.now();
+      if(catalogError)throw Error(catalogError);
+      const n=catalog.filter(x=>x.level==='模拟级').length;
+      reviewMessage=s?s.name+(cmd==='watch'?' 已开启独立观察。':cmd==='unwatch'?' 已暂停观察，保留已有记录。':' 已完成复核。'):
+        '已复核 '+catalog.filter(x=>x.research).length+' 个策略版本，'+n+' 个达到模拟级。';
+    }catch(e){
+      reviewError=e.message+' 请刷新核对复核状态。';reviewMessage='';catalogError=e.message;catalogAt=0;
+    }finally{busy=false;draw();}
   }
   async function submit(action,params={}) {
     if(!state||busy||failure)return;
@@ -359,27 +453,51 @@
       failure=error.message+' 请刷新核对状态，本次请求不会自动重发。';
     }finally{busy=false;draw();}
   }
+  const resetList=()=>{
+    detailId='';
+    const box=$('Content').querySelector('.sw-scroll');
+    if(box)box.scrollTop=0;
+  };
+  root.addEventListener('input',event=>{
+    if(event.target.id==='swQuery')typed=event.target.value;
+  });
+  root.addEventListener('submit',event=>{
+    if(event.target.id!=='swSearch')return;
+    event.preventDefault();
+    if(busy||searching||page()!=='screen')return;
+    typed=$('Query').value;
+    query=typed.trim();
+    resetList();
+    return refresh(true,true);
+  });
   $('Form').addEventListener('input',estimate);
   $('Form').addEventListener('submit',event=>{
     event.preventDefault();
     if(!draft||!state||$('Create').disabled||!$('Form').reportValidity()||page()!=='setup')return;
     return submit('create',{source:draft.source==='demo'?'demo':'dynamic',strategy_id:draft.id,
+      ...(draft.research?{strategy_version:draft.version}:{}),
       ...Object.fromEntries(fields.map(([key])=>[key,$(key).valueAsNumber]))});
   });
   root.addEventListener('click',event=>{
     const el=event.target.closest('button[data-cmd]');
     if(!el||el.disabled||busy)return;
     const {cmd,key}=el.dataset;
+    reviewMessage=reviewError='';
     if(cmd==='refresh')return refresh(true);
     if(!state)return;
     const l=selected();
     if(cmd==='route'||cmd==='cancel'){
+      reportId='';
       draft=null;
       return route(cmd==='cancel'?'screen':key);
     }
+    if(['check','watch','unwatch'].includes(cmd))return study(cmd,key);
+    if(cmd==='report'){reportId=key||'';resetList();draw();return;}
     if(cmd==='mode' && Object.hasOwn(modes,key) && mode!==key){
       mode=key;reset();
-    }else if(cmd==='filter')filter=key;
+    }else if(cmd==='filter'){filter=key;resetList();}
+    else if(cmd==='clear-search'){typed=query='';$('Query').value='';filter='all';resetList();draw();$('Query')?.focus?.();return;}
+    else if(cmd==='reason')detailId=detailId===key?'':key;
     else if(cmd==='history')archive=!archive;
     else if(cmd==='tab'){
       if(page()==='execution')factorTab=key;else tab=key;

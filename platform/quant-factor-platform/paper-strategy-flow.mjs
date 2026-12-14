@@ -10,6 +10,31 @@ const admitted = x => ['ready_local_paper_watch','ready_controlled_paper_watch']
 const ready = reason => ({status:'ready',canCreate:true,reason});
 const blocked = reason => ({status:'blocked',canCreate:false,reason});
 const waiting = reason => ({status:'waiting',canCreate:true,reason});
+const sessionData=(coverage,day)=>coverage.availableDates?.find(entry=>entry.date===day)||
+  (!coverage.availableDates&&coverage.latestAvailableDate===day&&day?{date:day}:null);
+export function platformAdmission(row,today) {
+  const date=Object.hasOwn(row,'source_signal_date')?row.source_signal_date:row.signal_date;
+  const observation=row.observation, issues=[];
+  if(!row.runnable)issues.push('平台未能生成标准策略信号。');
+  if(observation===null)issues.push('未配置模拟观察通道。');
+  else if(observation?.allowed===false)issues.push(...(observation.reasons?.length?observation.reasons:['观察资格尚未通过复核。']));
+  if(row.action!=='TARGET_PORTFOLIO'){
+    if(observation?.allowed && observation.action==='pause_new_entry')issues.push('最新指令暂停开仓。');
+    else if(observation?.allowed && observation.action==='close_only')issues.push('最新指令仅允许平仓。');
+    else if(!issues.length)issues.push(row.action==='RECORD_ONLY'?'当前只记录信号，未获模拟交易准入。':'缺少可执行的目标组合信号。');
+  }
+  if(!admitted(row.gate_status)&&!issues.length)issues.push(row.gate_status==='ready_for_controlled_paper_watch'
+    ?'已允许受控观察，准入状态与模拟交易要求不匹配。':'尚未通过模拟交易准入。');
+  if(row.portfolio_count>50)issues.push('目标组合超过 50 只上限。');
+  if(row.unsupported_assets)issues.push('含模拟交易暂不支持的标的'+(row.unsupported_symbols?.length?'（'+row.unsupported_symbols.join('、')+'）':'')+'。');
+  const pending=[];
+  if(!date)pending.push('未收到带日期的策略信号。');
+  else if(date!==today)pending.push('信号日期与今天不符，需更新当日信号。');
+  if(!row.portfolio_count)pending.push('尚无目标组合。');
+  const gate=issues.length?blocked(issues[0]):pending.length?waiting(pending[0]):ready('按平台发布的当日组合和权重扫描。');
+  return {...gate,signalDate:date||null,checks:[...issues,...pending],gateStatus:row.gate_status,
+    action:row.action,targets:row.portfolio_count};
+}
 export function tradingReason(signal,profile,now) {
   if(!signal || signal.schema_version!=='signal.v1' || signal.strategy_id!==profile.strategyId ||
     signal.strategy_version!==profile.strategyVersion) return '策略身份或版本不匹配，等待有效信号';
@@ -21,47 +46,56 @@ export function tradingReason(signal,profile,now) {
 }
 
 // This adapter consumes only server-owned strategy definitions. A client cannot supply a portfolio.
-export function createStrategyFlow({catalogProvider,screen,now,signalProvider,calendar}) {
-  function catalog(){
+export function createStrategyFlow({catalogProvider,screen,now,signalProvider,calendar,research}) {
+  function catalog({refresh=false}={}){
     const strategies=[{...demo}];
     let error=null;
     try {
-      const today=paperDay(now()), rows=catalogProvider?.()?.strategies||[];
-      if(screen) {
+      const today=paperDay(now()), rows=catalogProvider?.({refresh})?.strategies||[];
+      if(screen&&!research) {
         const {coverage}=screen.status();
         let dates=[];
         try {dates=calendar();}catch { /* Keep the strategy list readable when the calendar is offline. */ }
         const last=coverage.latestAvailableDate,i=dates.indexOf(today);
-        const eligible=!!last && i>0 && dates[i-1]===last;
-        const status=!coverage.admissionAllowed?blocked('原策略未获模拟准入，仅记录。'):
+        const eligible=i>0&&!!sessionData(coverage,dates[i-1]);
+        const original=rows.find(r=>r.strategy_id==='kline_assisted_confirmation');
+        const source=original&&platformAdmission(original,today);
+        const status=!coverage.admissionAllowed?blocked('原 K 线策略'+(source?.status==='blocked'?source.reason:'未获模拟准入。')):
           !dates.length?blocked('交易日历不可用。'):
           !eligible?waiting('等待上一交易日完整复权数据。'):ready('启动后按已完成的日K自动筛选。');
-        strategies.push({...spec,...status,signalDate:eligible?today:null,reason:status.reason+' 最新可用截面 '+(last||'暂无')+'。'});
+        const checks=[status.reason];
+        if(!eligible&&i>0)checks.push('需要 '+dates[i-1]+' 的沪深300成分、日K和复权数据。');
+        if(!dates.length&&coverage.admissionAllowed===false)checks.push('交易日历不可用。');
+        if(eligible)checks.push('本交易日使用 '+dates[i-1]+' 的收盘数据。');
+        if(coverage.error)checks.push('同步检查异常，'+coverage.error);
+        checks.push('最新可用截面 '+(last||'暂无')+'。');
+        const synced=!!last&&coverage.publishedThrough===last&&sessionData(coverage,last)?.source==='paper-daily';
+        const dataNote=synced?'模拟盘日 K、成分与复权已同步至 '+last:
+          coverage.publishedThrough?'模拟盘日 K '+coverage.publishedThrough+' · 策略数据 '+(last||'待补齐'):'';
+        strategies.push({...spec,...status,checks,dataNote,synced,signalDate:eligible&&coverage.admissionAllowed?today:null});
       }
       for(const row of rows){
         if(!row.strategy_id||strategies.some(s=>s.id===row.strategy_id))continue;
-        const gate=!row.runnable||row.action!=='TARGET_PORTFOLIO'||!admitted(row.gate_status)
-          ?blocked(row.action==='RECORD_ONLY'?'当前只记录，未通过模拟交易准入。':'策略不可执行或未通过模拟交易准入。')
-          :row.portfolio_count>50||row.unsupported_assets?blocked('组合超出模拟容量或含暂不支持的资产。')
-          :row.signal_date!==today?waiting('等待当日策略信号。')
-          :!row.portfolio_count?waiting('当前没有目标组合。')
-          :ready('按平台发布的当日组合和权重扫描。');
         strategies.push({id:row.strategy_id,name:row.strategy_name||row.strategy_id,source:'platform',
-          version:row.strategy_version,signalDate:row.signal_date||null,factors:['平台目标组合','信号排名','目标权重'],...gate});
+          version:row.strategy_version,factorIds:row.factor_ids||[],
+          factors:row.factor_names?.length?row.factor_names:['平台目标组合','信号排名','目标权重'],...platformAdmission(row,today)});
       }
+      if(research)research.decorate(strategies,rows);
     }catch(e){error=e.message;}
     return {strategies:strategies.sort((a,b)=>Number(b.canCreate)-Number(a.canCreate)),error,brokerExecutionAllowed:false};
   }
   function resolve(profile,{launch=false}={}) {
     if(profile.sourceKind==='platform')return {signal:signalProvider(profile)};
+    if(research?.handles(profile.strategyId))return research.resolve(profile,{launch});
     if(profile.strategyId!==kline||!screen)throw Error('无对应的因子筛选器');
     const dates=calendar(), index=dates.indexOf(paperDay(now()));
     const state=screen.status(), coverage=state.coverage;
     if(!coverage.admissionAllowed)return {reason:'原策略目前仅记录，未通过模拟交易准入。'};
-    const day=dates[index-1];
-    if(!day || coverage.latestAvailableDate!==day)
+    const day=dates[index-1],entry=sessionData(coverage,day);
+    if(!day || !entry)
       return {reason:'等待上一交易日的完整成分、日K与复权数据，最新可用截面 '+(coverage.latestAvailableDate||'暂无')+'。'};
-    const query={strategy_id:'kline_assisted_confirmation',price_basis:'original_adjusted',top_n:30,as_of:day,request_id:'daily-'+day};
+    const revision=entry.referenceId?'-'+paperHash([entry.referenceId,coverage.publicationHash]).slice(0,20):'';
+    const query={strategy_id:'kline_assisted_confirmation',price_basis:'original_adjusted',top_n:30,as_of:day,request_id:'daily-'+day+revision};
     const result=state.result;
     if(state.running)return {reason:'正在计算复权K线因子，已处理 '+state.processed+' 只。'};
     if(result?.query?.request_id!==query.request_id) {
@@ -81,7 +115,7 @@ export function strategyPool(signal,selection=[],quotes=[]) {
     const details=v?['加权K线 '+v.weighted_kline_score.toFixed(3),'趋势 '+v.trend_context.toFixed(3),
       '派发风险 '+v.distribution_risk.toFixed(3)].join(' · '):null;
     return {code:p.symbol,name:row?.name||quotes.find(q=>q.code===p.symbol)?.name||p.symbol,
-      rank:p.rank??i+1,weight:Number(p.target_weight),reason:details||'策略目标排名 '+(p.rank??i+1)};
+      rank:p.rank??i+1,weight:Number(p.target_weight),reason:details||row?.reason||'策略目标排名 '+(p.rank??i+1)};
   });
 }
 

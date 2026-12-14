@@ -50,11 +50,13 @@ import {initializeUnifiedHistoryBundle} from './paper-unified-bootstrap.mjs';
 import {createPaperIntraday} from './paper-intraday.mjs';
 import {createPaperIntradayTrader} from './paper-intraday-trader.mjs';
 import {createPaperAutomation} from './paper-automation.mjs';
+import {createPaperResearch} from './paper-research.mjs';
 import {createPaperCollectionLink} from './paper-collection-link.mjs';
 import {createStrategyCollection} from './strategy-collection.mjs';
 import {createPaperStrategyMarket} from './paper-strategy-market.mjs';
 import {createPaperAccountSetup} from './paper-account-setup.mjs';
 import {createPaperMarketScreen} from './paper-market-screen.mjs';
+import {createScreenSync} from './paper-screen-sync.mjs';
 import { createPaperDesk } from './paper-desk.mjs';
 import { createPaperLiveFeed,quoteWorker } from './paper-live-feed.mjs';
 import { createMarketCenter } from './market-center.mjs';
@@ -147,8 +149,9 @@ const paperMarketScreen=createPaperMarketScreen({projectRoot,admissionProvider:(
 const paperIntradayTrader = createPaperIntradayTrader({projectRoot,desk:paperDesk,marketCenter,signalProvider:strategyId=>{if(strategyId!=='paper_kline_adjusted_screen_v1')return buildPaperSignal(strategyId);const profile=paperDesk.status().accountSetup;if(!profile?.screenId)throw Error('请先从市场筛选结果创建绑定账户，避免误用其他筛选快照');return paperMarketScreen.signal(strategyId,profile.screenId);}});
 const autoScreen=createPaperMarketScreen({projectRoot,dynamic:true,
   admissionProvider:()=>buildPaperSignal('kline_assisted_confirmation')?.action==='TARGET_PORTFOLIO'});
+const paperResearch=createPaperResearch({projectRoot,catalogProvider:buildExecutionCatalog});
 const paperAutomation=createPaperAutomation({
-  catalogProvider:buildExecutionCatalog,screen:autoScreen,
+  catalogProvider:buildExecutionCatalog,screen:autoScreen,research:paperResearch,
   fetchQuotes:codes=>quoteWorker({projectRoot,python:pythonExecutable,codes}),
   projectRoot,sourceDesk:paperDesk,marketCenter,timers:process.env.MQUANT_RESEARCH_PREVIEW!=='1',
   signalProvider:profile=>{
@@ -8217,6 +8220,12 @@ function stableJson(value) {
   return JSON.stringify(value);
 }
 
+const paperFactorLabels = new Map([
+  ['jq_lcr_volume_stability', '量能稳定'],
+  ['jq_lcr_volume_stability_cap_neutral', '市值中性量能稳定'],
+  ['jq_lcr_volume_liquidity_balance', '量能与流动性平衡'],
+  ['jq_lcr_volume_stability_residual', '量能稳定残差'],
+]);
 let executionCatalogCache = { expiresAt: 0, value: null };
 function buildPaperSignalFromContext(strategyId, context) {
   const { signalPack, strategy, operations, sleeve, rawSleeve, stressStrategy } = context;
@@ -8366,9 +8375,9 @@ function paperSignalDownload(strategyId) {
   };
 }
 
-function buildExecutionCatalog() {
+function buildExecutionCatalog({refresh=false}={}) {
   const now = Date.now();
-  if (executionCatalogCache.value && executionCatalogCache.expiresAt > now) return executionCatalogCache.value;
+  if (!refresh && executionCatalogCache.value && executionCatalogCache.expiresAt > now) return executionCatalogCache.value;
   const livePack = buildLiveStrategySignals();
   const operations = buildPaperWatchRoutes();
   const stressCatalog = buildPositionStressStrategyCatalog();
@@ -8391,10 +8400,29 @@ function buildExecutionCatalog() {
     const signal = buildPaperSignalFromContext(item.id, context);
     const portfolioCount = signal?.portfolio?.length || 0;
     const runnable = Boolean(signal);
+    const {sleeve, rawSleeve} = context;
+    // The export format can fall back to the build date. Only a dated source is evidence of a signal.
+    const sourceDate = dateOnly(rawSleeve?.latest_signal?.signal_date || sleeve?.latestSignal?.signal_date ||
+      rawSleeve?.latest_ledger?.date || sleeve?.latestLedger?.date);
+    const factors = Array.isArray(item.factorState) ? item.factorState : [];
+    const unsupported = (signal?.portfolio || []).filter(p=>p.asset_type!=='stock'||!/^(00|30|60)\d{4}$/.test(p.symbol));
     return {
       strategy_id: item.id,
       strategy_name: item.name || item.id,
       strategy_version: 'm-quant-route-v1',
+      source_signal_date: sourceDate || null,
+      source_signal_id: sourceDate ? signal?.signal_id || null : null,
+      source_targets: sourceDate ? (signal?.portfolio || []).slice(0,50).map(p=>({
+        code:p.symbol,rank:p.rank,target_weight:Number(p.target_weight)
+      })) : [],
+      observation: sleeve ? {
+        allowed: sleeve.canStartObservation, action: sleeve.latestAction,
+        reasons: sleeve.blockedReasons.filter(v=>typeof v==='string' && v.trim()).slice(0,5),
+      } : null,
+      factor_names: factors.map(f=>paperFactorLabels.get(f?.factorId) ||
+        (f?.name===f?.factorId && /[\u4e00-\u9fff]/.test(f?.role) ? f.role : f?.name||f?.factorId)
+      ).filter(v=>typeof v==='string' && v.trim()),
+      factor_ids: factors.map(f=>f?.factorId).filter(v=>typeof v==='string' && v.trim()),
       runnable,
       gate_status: signal?.gate_status || item.status || '',
       runnable_reason: !runnable
@@ -8406,7 +8434,8 @@ function buildExecutionCatalog() {
       signal_date: signal?.signal_date || '',
       action: signal?.action || 'RECORD_ONLY',
       portfolio_count: portfolioCount,
-      unsupported_assets: Boolean(signal?.portfolio?.some(p=>p.asset_type!=='stock'||!/^(00|30|60)\d{4}$/.test(p.symbol))),
+      unsupported_assets: unsupported.length>0,
+      unsupported_symbols: unsupported.map(p=>p.symbol).slice(0,5),
       data_policy: signal?.provenance?.data_policy || livePack.dataPolicy || '',
     };
   });
@@ -10133,7 +10162,7 @@ function handlePaperRequest(req, res, pathname) {
     '/market-center/api/quotes':()=>marketCenter.latest(Object.fromEntries(new URL(req.url,'http://localhost').searchParams)),
     '/market-center/api/history':()=>({batches:marketCenter.history()}),
     '/paper/api/desk/state':()=>paperDesk.status(),
-    '/paper/api/desk/auto-catalog':()=>paperAutomation.catalog(),
+    '/paper/api/desk/auto-catalog':()=>paperAutomation.catalog({refresh:new URL(req.url,'http://localhost').searchParams.get('refresh')==='1'}),
     '/paper/api/desk/auto-state':()=>paperAutomation.status(),
     '/paper/api/desk/accounts':()=>paperDesk.accounts(),
     '/paper/api/desk/export':()=>paperDesk.exportAccount(),
@@ -10190,6 +10219,7 @@ function handlePaperRequest(req, res, pathname) {
     '/market-center/api/master-upsert':body=>{if(body.expected_revision!==marketCenter.status().revision)throw Error('主表已变化，请刷新');return marketCenter.upsertMaster(body.records,{source:'manual-unverified'});},
     '/paper/api/desk/begin':body=>paperDesk.begin(body),
     '/paper/api/desk/auto-action':body=>paperAutomation.action(body),
+    '/paper/api/desk/auto-research':async body=>{await paperResearch.action(body);return paperAutomation.catalog();},
     '/paper/api/desk/action':body=>{const result=paperDesk.action(body);if(['manual-takeover','pause-trading','kill'].includes(body.action)||body.action==='signals'&&body.enabled===false){if(paperCollectionLink.status().enabled)paperCollectionLink.pause('人工操作已暂停账户联动；重新开启前请核对手工委托');else if(paperIntradayTrader.status().running)paperIntradayTrader.pause('人工操作已暂停策略执行；重新开启前请核对手工委托');}return result;},
     '/paper/api/desk/setup-preview':body=>paperAccountSetup.preview(body),
     '/paper/api/desk/setup-create':body=>paperAccountSetup.create(body),
@@ -10391,6 +10421,8 @@ createServer(async (req, res) => {
     marketData.schedule();
     allMarketData.schedule();
     dailyBundleManager.schedule();
+    createScreenSync({projectRoot,python:pythonExecutable}).schedule();
+    paperResearch.schedule();
     intradayTrial.schedule();
     historyPreparation.schedule();
   }

@@ -17,7 +17,8 @@ async function harness(visible=true,service=null) {
   const catalog={strategies:[
     {id:'demo',name:'<模拟>',version:'v1',source:'demo',factors:['演练'],canCreate:true,status:'ready'},
     {id:'adjusted',name:'调整',version:'v1',source:'market-screen',factors:['日线'],canCreate:true,status:'waiting'},
-    {id:'invalid',name:'不准入',version:'v1',source:'platform',factors:[],canCreate:false,status:'blocked',reason:'<script>'}
+    {id:'invalid',name:'不准入',version:'v1',source:'platform',factors:[],canCreate:false,status:'blocked',reason:'<script>',
+      checks:['<script>','缺少复权证据'],factorIds:['macd_signal']}
   ]};
   const nodes={},calls=[],requests=[],routes=[];
   let onMutation,poll,fail=false;
@@ -45,10 +46,11 @@ async function harness(visible=true,service=null) {
     requests.push(path);
     if(fail)return {ok:false,status:401};
     if(service){
+      if(path.endsWith('auto-research'))return {ok:true,json:async()=>structuredClone(await service.review(JSON.parse(opts.body)))};
       const result=opts.body?service.action(JSON.parse(opts.body)):path.endsWith('catalog')?service.catalog():service.status();
       return {ok:true,json:async()=>structuredClone(result)};
     }
-    if(path==='/paper/api/desk/auto-catalog')return {ok:true,json:async()=>structuredClone(catalog)};
+    if(path.split('?')[0]==='/paper/api/desk/auto-catalog')return {ok:true,json:async()=>structuredClone(catalog)};
     if(opts.method==='POST'){
       assert.equal(path,'/paper/api/desk/auto-action');
       const p=JSON.parse(opts.body),l=state.lanes[p.mode];
@@ -70,6 +72,7 @@ async function harness(visible=true,service=null) {
     setInterval(fn,interval){assert.equal(interval,5000);poll=fn;}});
   await settle();
   return {calls,requests,routes,state,nodes,poll,
+    search:async value=>{nodes.swQuery.value=value;await root.handlers.submit({target:{id:'swSearch'},preventDefault(){}});await settle();},
     get:(id='Content')=>nodes['sw'+id].markup,
     show:()=>{visible=true;onMutation();return settle();},
     click:async(cmd,key='')=>{await root.handlers.click({target:{closest:()=>({dataset:{cmd,key}})}});await settle();},
@@ -90,6 +93,33 @@ test('workflow only reads on visible pages, escapes the catalog, and never creat
   await h.poll();
   assert.equal(h.calls.length,0);
   assert.match(h.get(),/先配置/);
+});
+test('strategy search rechecks the catalog, combines filters and never sends an action',async()=>{
+  const h=await harness();
+  assert.match(h.get(),/检索策略/);
+  assert.match(h.get(),/共 3 条 · \d+:\d+:\d+ 更新/);
+  await h.search('MACD 证据');
+  assert.ok(h.requests.includes('/paper/api/desk/auto-catalog?refresh=1'));
+  assert.match(h.get(),/匹配 1 \/ 3/);
+  assert.doesNotMatch(h.get(),/调整|&lt;模拟&gt;/);
+  await h.click('reason','invalid');
+  assert.match(h.get(),/缺少复权证据/);
+  assert.doesNotMatch(h.get(),/<script>/);
+  await h.poll();
+  assert.match(h.get(),/收起原因/);
+  await h.click('filter','waiting');
+  assert.match(h.get(),/这个分类下暂无策略/);
+  await h.search('调整 日线');
+  assert.match(h.get(),/配置账户/);
+  await h.search('"><img>');
+  assert.match(h.get(),/没有匹配/);
+  assert.doesNotMatch(h.get(),/<img>/);
+  await h.click('clear-search');
+  assert.match(h.get(),/共 3 条/);
+  assert.match(h.get(),/查看原因/);
+  await h.search('');
+  assert.equal(h.requests.filter(path=>path.endsWith('?refresh=1')).length,4);
+  assert.equal(h.calls.length,0);
 });
 test('choose strategy before account, preserve draft on poll, arm both directions only on explicit action',async()=>{
   const h=await harness();
@@ -165,6 +195,32 @@ test('historical account and read failures never start automatic trading',async(
   await h.click('auto');
   await h.click('scan');
   assert.equal(h.calls.length,1);
+});
+
+test('independent reviews, observation and filters do not send trading actions, configuration pins the version',async()=>{
+  const calls=[],actions=[],state={lanes:{strategy:blank(),ai:blank()},brokerExecutionAllowed:false};
+  const row={id:'paperTest',name:'复核测试',version:'local.v2',source:'market-screen',status:'ready',canCreate:true,
+    level:'模拟级',reason:'可配置',factors:['趋势'],research:{local:true,watching:false,history:[],audits:[],
+      report:{checks:[{name:'范围',ok:true,detail:'<标签>'}],selected:[]}}};
+  const original={...structuredClone(row),id:'researchTest',name:'只读策略',level:'研究级',status:'blocked',canCreate:false};
+  const catalog=()=>({strategies:[row,original],brokerExecutionAllowed:false});
+  const h=await harness(true,{catalog,status:()=>state,action:body=>{actions.push(body);return state;},review:body=>{
+    calls.push(body);if(body.action!=='check')row.research.watching=body.action==='watch';return catalog();
+  }});
+  await h.click('filter','research');
+  assert.match(h.get(),/只读策略/);assert.doesNotMatch(h.get(),/配置模拟账户/);
+  await h.click('filter','ready');assert.match(h.get(),/配置模拟账户/);
+  await h.click('check');
+  await h.click('report',row.id);assert.match(h.get(),/&lt;标签&gt;/);
+  await h.click('watch',row.id);assert.match(h.get(),/暂停观察/);
+  await h.click('report');
+  await h.click('filter','watching');assert.match(h.get(),/复核测试/);
+  await h.click('unwatch',row.id);
+  assert.deepEqual(calls,[{action:'check'},{action:'watch',strategy_id:row.id,strategy_version:row.version},
+    {action:'pause',strategy_id:row.id,strategy_version:row.version}]);
+  assert.equal(actions.length,0);
+  await h.click('filter','ready');await h.click('select',row.id);await h.create();
+  assert.equal(actions[0].strategy_version,row.version);
 });
 
 test('real PAPER controller accepts UI workflow from selection through buy, T+1 sale and review',async t=>{
