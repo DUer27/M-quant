@@ -2,6 +2,13 @@
 
 > This file is the human-readable upgrade ledger. Every meaningful platform, data, factor, or strategy change should be recorded here with the matching local git commit.
 
+## 2026-12-14 · 模拟盘全A行情按需加载
+
+- `f74b51a3`　行情观察首屏、切换和刷新均按单股加载。股票库独立分页，页面区分加载中、旧行情、读取失败和登录过期。行情响应根据客户端支持自动压缩。
+- `f9b11c99`　数据采集中心的全A预览保留原有表格覆盖，使用轻量摘要。原有完整行情接口保持兼容。
+- `263878ec`　两个进程同时初始化时，内容相同的不可变日K文件可安全复用。文件内容冲突仍会阻止导入。
+- [部署和验收说明](docs/paper-market-loading.md)包含生效步骤、页面计数和本地限速测试范围。
+
 ## 2026-12-14 · 平台更新日志
 
 - 从主导航「模型解释」下方进入「更新日志」，或访问 `/#changelog`。按月份、关键词或提交编号查找更新，展开某天可查看提交时间、原始标题和 GitHub 链接。
