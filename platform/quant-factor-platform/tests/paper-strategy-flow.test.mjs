@@ -1,0 +1,139 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,writeFileSync,rmSync,mkdirSync} from 'node:fs';
+import {randomUUID} from 'node:crypto';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {createPaperAutomation} from '../paper-automation.mjs';
+import {createStrategyFlow} from '../paper-strategy-flow.mjs';
+import {centerBatch} from './paper-quote-fixtures.mjs';
+import {paperDay} from '../paper-execution.mjs';
+
+const days=['2026-12-01','2026-12-02','2026-12-03'];
+function fixture(t) {
+  const projectRoot=mkdtempSync(join(tmpdir(),'mquant-pool-flow-'));
+  const dir=join(projectRoot,'outputs/live-market-data');
+  mkdirSync(dir,{recursive:true});
+  writeFileSync(join(dir,'calendar.json'),JSON.stringify({dates:days}));
+  let ms=Date.parse('2026-12-02T01:30:00Z'), batch, api,vol=100000;
+  const now=()=>new Date(ms), received=[];
+  const row={strategy_id:'daily',strategy_version:'test.v1',strategy_name:'每日目标',runnable:true,
+    gate_status:'ready_local_paper_watch',signal_date:days[1],portfolio_count:1,action:'TARGET_PORTFOLIO'};
+  const catalogProvider=()=>({strategies:[row,{...row,strategy_id:'observe',action:'RECORD_ONLY'}]});
+  const getSignal=()=>({schema_version:'signal.v1',signal_id:'daily-'+paperDay(now()),strategy_id:row.strategy_id,
+    strategy_version:row.strategy_version,action:row.action,gate_status:row.gate_status,
+    generated_at:now().toISOString(),signal_date:row.signal_date,effective_at:row.signal_date+'T09:30:00+08:00',
+    expires_at:row.signal_date+'T15:00:00+08:00',portfolio:[{symbol:row.signal_date===days[1]?'000001':'600036',asset_type:'stock',target_weight:'.2'}]});
+  const fetchQuotes=async codes=>{
+    received.push(codes);
+    const next=centerBatch(now().toISOString(),vol+=100000);
+    next.codes=codes;
+    for(const p of next.providers)p.data=codes.map(code=>({...p.data[0],code}));
+    return next;
+  };
+  const marketCenter={ingest(b){batch=b;return {rejected:[]};},cachedBatch(){return batch||{providers:[]};}};
+  const options={projectRoot,marketCenter,fetchQuotes,signalProvider:getSignal,now,catalogProvider,timers:false};
+  function boot(){api?.dispose();api=createPaperAutomation(options);}
+  boot();
+  t.after(()=>{api.dispose();rmSync(projectRoot,{recursive:true,force:true});});
+  const lane=()=>api.status().lanes.strategy;
+  function act(action,extra={}){
+    const s=lane();
+    return api.action({account_id:s.account.id??null,revision:s.revision,request_id:randomUUID(),mode:'strategy',action,...extra}).lanes.strategy;
+  }
+  const create=(strategy_id='daily')=>act('create',{strategy_id,source:'dynamic',initialCash:100000,budgetPct:10,maxPositions:5,intervalSec:30});
+  const start=()=>act('start',{autoBuy:true,autoSell:true});
+  const tick=async (seconds=3)=>{ms+=seconds*1000;await api.tick();return lane();};
+  return {catalog:()=>api.catalog(),lane,act,create,start,tick,boot,row,received,options,marketCenter};
+}
+
+test('catalog never promotes record-only, account starts empty and expired choices wait without collecting',async t=>{
+  const f=fixture(t);
+  assert.equal(f.catalog().strategies.find(s=>s.id==='observe').canCreate,false);
+  assert.throws(()=>f.create('observe'),/只记录/);
+  f.row.signal_date=days[0];
+  assert.equal(f.catalog().strategies.find(s=>s.id==='daily').status,'waiting');
+  const a=f.create();
+  assert.equal(a.running,false);
+  assert.equal(a.account.quotes.length,0);
+  assert.equal(a.account.positions.length,0);
+  assert.equal(f.start().status,'等待信号');
+  assert.equal((await f.tick()).account.orders.length,0);
+  assert.equal(f.received.length,0);
+});
+
+test('independent quote cadence fills between decisions and holds old positions across a change of target',async t=>{
+  const f=fixture(t),id=f.create().account.id;
+  let s=f.start();
+  assert.equal(s.status,'等待行情',s.detail);
+  s=await f.tick();
+  assert.equal(s.account.orders.length,1,s.detail);
+  assert.equal(s.account.trades.length,0);
+  s=await f.tick();
+  assert.equal(s.account.trades.length,1,s.detail);
+  assert.equal(s.account.positions[0].sellable,0);
+  f.row.signal_date=days[2];
+  s=await f.tick(86400);
+  assert.equal(s.account.id,id);
+  assert.deepEqual(s.pool.map(q=>q.code),['600036']);
+  assert.deepEqual(f.received.at(-1),['600036','000001']);
+  assert.equal(s.account.positions.find(p=>p.code==='000001').sellable>0,true);
+  for(let i=0;i<13;i++)s=await f.tick();
+  assert.equal(s.account.trades.some(t=>t.side==='sell'&&t.code==='000001'),true,s.detail);
+  assert.equal(s.summary.closed,1);
+  assert.ok(s.account.integrity.ok);
+  assert.equal(s.account.orders.length,3);
+  s=await f.tick(34);
+  assert.deepEqual(s.sync.codes,['600036']);
+  assert.equal(s.account.integrity.ok,true);
+  f.boot();
+  assert.equal(f.lane().running,false);
+  assert.equal(f.lane().autoSell,false);
+  assert.equal(f.lane().account.id,id);
+  assert.equal(f.lane().summary.closed,1);
+});
+
+test('loss of quote service disarms both sides and cancels open reservations',async t=>{
+  const f=fixture(t);
+  f.create();f.start();
+  assert.ok((await f.tick()).account.reservedCash>0);
+  f.marketCenter.ingest=()=>{throw Error('测试行情中断');};
+  const s=await f.tick();
+  assert.equal(s.running,false);
+  assert.equal(s.autoBuy||s.autoSell,false);
+  assert.equal(s.account.reservedCash,0);
+  assert.equal(s.account.orders[0].status,'已撤单');
+});
+
+test('a delayed response cannot fill after a user pause',async t=>{
+  const f=fixture(t);
+  let resolve;
+  const fetch=f.options.fetchQuotes;
+  f.options.fetchQuotes=codes=>new Promise(r=>{resolve=()=>r(fetch(codes));});
+  f.boot();f.create();f.start();
+  const p=f.tick();
+  f.act('pause');
+  resolve();
+  const s=await p;
+  assert.equal(s.running,false);
+  assert.equal(s.account.trades.length,0);
+  assert.equal(s.account.orders.length,0);
+  assert.equal(s.account.lastSnapshot,null);
+});
+
+test('K line adapter starts a dedicated daily factor calculation only on complete previous-session inputs',()=>{
+  const params={strategyId:'paper_kline_adjusted_screen_v1',sourceKind:'market-screen'};
+  const state={coverage:{latestAvailableDate:days[0],admissionAllowed:true}};
+  let request;
+  const screen={status:()=>state,start:q=>{request=q;},signal:(strategy_id,id)=>({strategy_id,id})};
+  const flow=createStrategyFlow({screen,calendar:()=>days,now:()=>new Date(days[2]+'T02:00:00Z')});
+  assert.match(flow.resolve(params,{launch:true}).reason,/上一交易日/);
+  assert.equal(request,undefined);
+  state.coverage.latestAvailableDate=days[1];
+  flow.resolve(params,{launch:true});
+  assert.equal(request.as_of,days[1]);
+  state.result={id:'verified',query:request,nextSession:days[2],selected:[]};
+  assert.equal(flow.resolve(params).signal.id,'verified');
+  state.coverage.admissionAllowed=false;
+  assert.match(flow.resolve(params).reason,/仅记录/);
+});

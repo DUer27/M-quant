@@ -1,0 +1,143 @@
+import {paperDay, paperHash} from './paper-execution.mjs';
+import {snapshotPhase} from './paper-snapshot.mjs';
+
+const kline = 'paper_kline_adjusted_screen_v1';
+const spec = {id:kline,name:'K线辅助确认 · 动态筛选',version:'kline-market-adjusted.v1',source:'market-screen',
+  factors:['沪深300历史成分','加权K线 ≥ 0.62','趋势背景 ≥ 0.45','派发风险 ≤ 0.62']};
+const demo = {id:'offline_equal_weight',name:'离线演练 · 等权轮换',version:'demo.v1',source:'demo',
+  status:'ready',canCreate:true,signalDate:null,reason:'5 只 SIM 虚拟股票，切换演练日可观察调仓。',factors:['合成行情','等权排序','隔日轮换']};
+const admitted = x => ['ready_local_paper_watch','ready_controlled_paper_watch'].includes(x);
+const ready = reason => ({status:'ready',canCreate:true,reason});
+const blocked = reason => ({status:'blocked',canCreate:false,reason});
+const waiting = reason => ({status:'waiting',canCreate:true,reason});
+export function tradingReason(signal,profile,now) {
+  if(!signal || signal.schema_version!=='signal.v1' || signal.strategy_id!==profile.strategyId ||
+    signal.strategy_version!==profile.strategyVersion) return '策略身份或版本不匹配，等待有效信号';
+  if(signal.action!=='TARGET_PORTFOLIO'||!admitted(signal.gate_status))return '策略仅记录或未获模拟准入';
+  if(signal.signal_date!==paperDay(now)||!Number.isFinite(Date.parse(signal.effective_at))||paperDay(signal.effective_at)!==paperDay(now)||
+      !(Date.parse(signal.effective_at)<=+now && +now<Date.parse(signal.expires_at)))return '信号日期不符或不在有效期，等待当日信号';
+  if(!Array.isArray(signal.portfolio)||!signal.portfolio.length)return '没有有效目标，保留持仓并等待新信号';
+  return null;
+}
+
+// This adapter consumes only server-owned strategy definitions. A client cannot supply a portfolio.
+export function createStrategyFlow({catalogProvider,screen,now,signalProvider,calendar}) {
+  function catalog(){
+    const strategies=[{...demo}];
+    let error=null;
+    try {
+      const today=paperDay(now()), rows=catalogProvider?.()?.strategies||[];
+      if(screen) {
+        const {coverage}=screen.status();
+        let dates=[];
+        try {dates=calendar();}catch { /* Keep the strategy list readable when the calendar is offline. */ }
+        const last=coverage.latestAvailableDate,i=dates.indexOf(today);
+        const eligible=!!last && i>0 && dates[i-1]===last;
+        const status=!coverage.admissionAllowed?blocked('原策略未获模拟准入，仅记录。'):
+          !dates.length?blocked('交易日历不可用。'):
+          !eligible?waiting('等待上一交易日完整复权数据。'):ready('启动后按已完成的日K自动筛选。');
+        strategies.push({...spec,...status,signalDate:eligible?today:null,reason:status.reason+' 最新可用截面 '+(last||'暂无')+'。'});
+      }
+      for(const row of rows){
+        if(!row.strategy_id||strategies.some(s=>s.id===row.strategy_id))continue;
+        const gate=!row.runnable||row.action!=='TARGET_PORTFOLIO'||!admitted(row.gate_status)
+          ?blocked(row.action==='RECORD_ONLY'?'当前只记录，未通过模拟交易准入。':'策略不可执行或未通过模拟交易准入。')
+          :row.portfolio_count>50||row.unsupported_assets?blocked('组合超出模拟容量或含暂不支持的资产。')
+          :row.signal_date!==today?waiting('等待当日策略信号。')
+          :!row.portfolio_count?waiting('当前没有目标组合。')
+          :ready('按平台发布的当日组合和权重扫描。');
+        strategies.push({id:row.strategy_id,name:row.strategy_name||row.strategy_id,source:'platform',
+          version:row.strategy_version,signalDate:row.signal_date||null,factors:['平台目标组合','信号排名','目标权重'],...gate});
+      }
+    }catch(e){error=e.message;}
+    return {strategies:strategies.sort((a,b)=>Number(b.canCreate)-Number(a.canCreate)),error,brokerExecutionAllowed:false};
+  }
+  function resolve(profile,{launch=false}={}) {
+    if(profile.sourceKind==='platform')return {signal:signalProvider(profile)};
+    if(profile.strategyId!==kline||!screen)throw Error('无对应的因子筛选器');
+    const dates=calendar(), index=dates.indexOf(paperDay(now()));
+    const state=screen.status(), coverage=state.coverage;
+    if(!coverage.admissionAllowed)return {reason:'原策略目前仅记录，未通过模拟交易准入。'};
+    const day=dates[index-1];
+    if(!day || coverage.latestAvailableDate!==day)
+      return {reason:'等待上一交易日的完整成分、日K与复权数据，最新可用截面 '+(coverage.latestAvailableDate||'暂无')+'。'};
+    const query={strategy_id:'kline_assisted_confirmation',price_basis:'original_adjusted',top_n:30,as_of:day,request_id:'daily-'+day};
+    const result=state.result;
+    if(state.running)return {reason:'正在计算复权K线因子，已处理 '+state.processed+' 只。'};
+    if(result?.query?.request_id!==query.request_id) {
+      if(state.state==='failed'&&state.query?.request_id===query.request_id)
+        throw Error('因子筛选失败，未替换股票池。'+(state.error||'请核对数据。'));
+      if(launch)screen.start(query);
+      return {reason:'等待当日因子筛选完成。'};
+    }
+    if(result.blocker || result.nextSession!==paperDay(now())) return {reason:result.blocker||'筛选结果的目标交易日不匹配。'};
+    return {signal:screen.signal(kline,result.id),selection:result.selected};
+  }
+  return {catalog,resolve};
+}
+export function strategyPool(signal,selection=[],quotes=[]) {
+  return signal.portfolio.map((p,i)=>{
+    const row=selection.find(r=>r.code===p.symbol),v=row?.values;
+    const details=v?['加权K线 '+v.weighted_kline_score.toFixed(3),'趋势 '+v.trend_context.toFixed(3),
+      '派发风险 '+v.distribution_risk.toFixed(3)].join(' · '):null;
+    return {code:p.symbol,name:row?.name||quotes.find(q=>q.code===p.symbol)?.name||p.symbol,
+      rank:p.rank??i+1,weight:Number(p.target_weight),reason:details||'策略目标排名 '+(p.rank??i+1)};
+  });
+}
+
+export function accountSummary(a) {
+  if(!a.available)return null;
+  let peak=a.initialCash,drawdownPct=0,closed=0,wins=0;
+  const curve=[];
+  for(const point of [...a.equityHistory,{time:a.clock,total:a.total}]) {
+    peak=Math.max(peak,point.total);
+    drawdownPct=Math.max(drawdownPct,100*(peak-point.total)/peak);
+    if(curve.at(-1)?.time===point.time)curve.pop();
+    curve.push({time:point.time,total:point.total});
+  }
+  const openPositions=new Map();
+  for(const t of a.trades) {
+    const p=openPositions.get(t.code)||{qty:0,cash:0};
+    const sign=t.side==='buy'?1:-1;
+    p.qty+=t.qty*sign;
+    p.cash-=Math.round(t.amount*100)*sign+Math.round(t.fees.total*100);
+    if(!p.qty){closed++;if(p.cash>0)wins++;openPositions.delete(t.code);}
+    else openPositions.set(t.code,p);
+  }
+  return {returnPct:100*(a.total/a.initialCash-1),drawdownPct,winRate:closed?100*wins/closed:null,
+    cashPct:a.total?100*a.cash/a.total:0,closed,curve:curve.filter((p,i)=>i%Math.ceil(curve.length/360)===0||i===curve.length-1)};
+}
+
+// A separate quote cadence keeps successive volume samples within the L1 model window.
+// Existing global collection targets and other account subscriptions are never reconfigured.
+export function createQuotePump({marketCenter,fetchQuotes,calendar,now}) {
+  let pending=false,lastRequest=-Infinity,closed=false;
+  async function pulse(lanes){
+    if(!fetchQuotes||pending||closed||+now()-lastRequest<3000)return;
+    const requested=lanes.map(l=>[l,l.subscription()]).filter(([,s])=>s?.codes.length);
+    const codes=[...new Set(requested.flatMap(([,s])=>s.codes))];
+    if(!codes.length)return;
+    pending=true;
+    try {
+      if(snapshotPhase(now(),calendar())!=='continuous')return;
+      lastRequest=+now();
+      const batch=await fetchQuotes(codes);
+      if(closed||snapshotPhase(now(),calendar())!=='continuous')return;
+      const live=requested.filter(([lane,s])=>lane.subscription()?.token===s.token);
+      if(!live.length)return;
+      if(!batch?.providers?.some(p=>p.data?.length))throw Error('行情来源未返回报价，已停机并撤销余单');
+      const summary=marketCenter.ingest(batch);
+      const safe=marketCenter.cachedBatch(codes);
+      for(const provider of safe.providers) {
+        const received=batch.providers.find(p=>p.provider===provider.provider);
+        provider.data=provider.data.filter(q=>received?.data?.some(t=>t.code===q.code && t.source_time===q.source_time)
+          && !summary.rejected?.some(r=>r.provider===provider.provider && r.code===q.code));
+      }
+      for(const [lane,s] of live)lane.receive(s.token,safe);
+    }catch(e){
+      for(const [lane,s] of requested)lane.receive(s.token,null,e);
+    }finally{pending=false;}
+  }
+  return {pulse,dispose(){closed=true;}};
+}
+export const subscriptionKey=(s,codes)=>paperHash([s.accountId,s.startedAt,s.signalId,codes]);

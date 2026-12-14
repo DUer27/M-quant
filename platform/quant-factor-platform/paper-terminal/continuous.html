@@ -8,20 +8,30 @@
       if(new URLSearchParams(window.location.search).get('embedded')==='1'){document.documentElement.dataset.embedded='true';return;}
       if(window.parent!==window)return;
       const aliases={marketScreen:'screen',accountSetup:'setup',liveWorkspace:'execution',livePanel:'execution',intradayPanel:'plan',holdingsPanel:'monitor',ordersPanel:'monitor',manualOrder:'monitor',virtualControls:'monitor',riskPanel:'monitor',assetsPanel:'monitor',reportPanel:'review',equityPanel:'review',accountPanel:'accounts',overviewPanel:'accounts',advancedTools:'tools',strategyPanel:'tools'};
-      const hash=window.location.hash.slice(1),page=['screen','setup','execution','plan','monitor','review','accounts','tools'].includes(hash)?hash:Object.hasOwn(aliases,hash)?aliases[hash]:null;
+      const hash=window.location.hash.slice(1),page=['screen','setup','execution','plan','monitor','activity','review','accounts','tools'].includes(hash)?hash:Object.hasOwn(aliases,hash)?aliases[hash]:null;
       window.location.replace('/#paper'+(page?'/'+page:''));
     })();
   </script>
   <title>M-quant · 连续模拟盘</title>
   <link rel="stylesheet" href="/paper/assets/css/continuous.css?v=20261213-light">
-<script>document.documentElement.dataset.theme='light';if(new URLSearchParams(location.search).get('embedded')==='1')document.documentElement.dataset.embedded='true';</script><link rel="stylesheet" href="/paper/assets/css/platform-light.css?v=20261213-light" />
-<link rel="stylesheet" href="/paper/assets/css/account-workspace.css?v=20261213-guided-accounts"></head>
+<script>document.documentElement.dataset.theme='light';if(new URLSearchParams(location.search).get('embedded')==='1')document.documentElement.dataset.embedded='true';</script><link rel="stylesheet" href="/paper/assets/css/platform-light.css?v=20261214-workspace-flow" />
+<link rel="stylesheet" href="/paper/assets/css/account-workspace.css?v=20261213-guided-accounts">
+<link rel="stylesheet" href="/paper/assets/css/activity.css?v=20261214-plan-ready">
+<link rel="stylesheet" href="/paper/assets/css/auto-trading.css?v=20261214-auto">
+<link rel="stylesheet" href="/paper/assets/css/strategy-workflow.css?v=20261214-flow">
+<link rel="stylesheet" href="/paper/assets/css/strategy-switch.css?v=20261214-flow"></head>
 <body>
 <header class="site-header">
   <div><a href="#flow" data-page-link="flow">M-quant PAPER</a><h1>模拟盘</h1></div>
   <nav aria-label="页面导航"><a href="#flow" data-page-link="flow">逻辑链</a><a href="/paper/">行情与历史回放</a><a href="/#data-collection/market-center">统一行情中心</a><button id="refresh">刷新状态</button></nav>
 </header>
 <div class="paper-layout" id="paperLayout" data-page="flow">
+  <header id="strategyBar" hidden>
+    <a href="#flow" data-page-link="flow">← 模拟盘逻辑链</a>
+    <h1>自动模拟交易</h1>
+    <button id="strategySwitch" type="button">主账户工作台</button>
+  </header>
+  <section id="strategyWorkflow" data-page="screen" hidden aria-label="自动模拟交易"></section>
   <aside class="panel workflow workflow-rail" id="workflowPanel" aria-labelledby="workflowTitle">
     <div class="row section-heading workflow-rail-heading"><h2 id="workflowTitle" tabindex="-1">模拟盘逻辑链</h2><button id="workflowToggle" type="button" aria-controls="workflowContent" aria-expanded="true">收起</button></div>
     <div class="flow-intro"><span class="badge external">PAPER · 模拟交易</span><h2>从策略到模拟成交，一步一步完成</h2><p>先选择要做的环节，再进入对应功能。首次使用按顺序进行；已有账户可直接进入联动或盘中观察。</p><p id="flowAccount" class="flow-account">正在读取当前账户…</p></div>
@@ -34,19 +44,27 @@
     </div>
   </aside>
   <div class="account-workspace-title"><div><p>模拟盘逻辑链 / 策略与账户</p><h1>策略账户工作台</h1><span>选择账户，沿流程完成准备、运行与复盘。</span></div><a href="#flow" data-page-link="flow">← 返回逻辑链</a></div>
-  <aside class="account-rail" id="workspaceAccountRail" aria-label="策略账户列表">
-    <div class="account-rail-heading"><h2>策略账户</h2><span id="workspaceAccountCount">—</span></div>
-    <div id="workspaceAccountList" class="account-rail-list">正在读取账户…</div>
+  <aside class="account-rail" id="workspaceAccountRail" data-activity-expanded="false" aria-label="策略账户列表">
+    <div class="account-rail-heading"><h2>策略账户</h2><span id="workspaceAccountCount">—</span><strong id="workspaceAccountCompact">尚未选择账户</strong><button id="workspaceAccountToggle" type="button" aria-expanded="false" aria-controls="workspaceAccountContent">展开账户列表</button></div>
+    <div class="account-rail-content" id="workspaceAccountContent"><div id="workspaceAccountList" class="account-rail-list">正在读取账户…</div>
     <section id="workspaceAccountPreview" class="account-preview" hidden><h3 id="workspacePreviewName"></h3><p id="workspacePreviewMeta"></p><p class="hint">恢复后该账户自动推进、撮合与信号接收均暂停。核对后再开启。</p><button id="workspaceRestore">恢复并使用此账户</button><button id="workspacePreviewClose" class="workspace-text-button">收起详情</button></section>
-    <div class="account-rail-footer"><a href="#setup" data-page-link="setup">＋ 配置新账户</a><a href="#accounts" data-page-link="accounts">账户管理与恢复 ↗</a><a href="#tools" data-page-link="tools">工具与执行规则 ↗</a></div>
+    <div class="account-rail-footer"><a href="#setup" data-page-link="setup">＋ 配置新账户</a><a href="#accounts" data-page-link="accounts">账户管理与恢复 ↗</a><a href="#tools" data-page-link="tools">工具与执行规则 ↗</a></div></div>
   </aside>
+  <a id="workspaceBackTop" class="paper-return-button" href="/#paper" target="_top" data-page-link="flow" hidden>← 返回模拟盘逻辑链</a>
 <main class="account-workspace" id="accountWorkspace" data-tab="flow">
   <header class="workspace-account-header">
     <div class="workspace-account-heading"><div><h2 id="workspaceAccountName">尚未选择账户</h2><p id="workspaceAccountCaption">从策略选股或配置新账户开始</p></div><span class="workspace-status" id="workspaceRunStatus">未就绪</span></div>
     <div class="workspace-account-stats"><div><span>初始资金 / 元</span><strong id="workspaceInitialCash">—</strong></div><div><span>账户股票池</span><strong id="workspaceStockCount">—</strong></div><div><span>当前持仓 / 股</span><strong id="workspacePositionCount">—</strong></div><div><span>账户权益 / 元</span><strong id="workspaceEquity">—</strong></div></div>
     <div class="workspace-tabs" role="tablist" aria-label="账户工作区"><button id="workspaceTabFlow" type="button" role="tab" aria-selected="true" aria-controls="workspaceContent">流程工作区</button><button id="workspaceTabStocks" type="button" role="tab" aria-selected="false" aria-controls="workspaceStocksPanel">股票池</button><button id="workspaceTabRecords" type="button" role="tab" aria-selected="false" aria-controls="workspaceRecordsPanel">会话记录</button></div>
   </header>
-  <nav class="workspace-flow" id="workspaceFlow" aria-label="账户模拟交易流程"><a href="#screen" data-page-link="screen"><span>1</span><strong>策略与选股</strong><small>策略口径 · 筛选</small></a><a href="#setup" data-page-link="setup"><span>2</span><strong>账户与仓位</strong><small>配置 · 人工调整</small></a><a href="#execution" data-page-link="execution"><span>3</span><strong>数据与准入</strong><small>采集 · 执行检查</small></a><a href="#plan" data-page-link="plan"><span>4</span><strong>运行计划</strong><small>开盘调度 · 风控</small></a><a href="#monitor" data-page-link="monitor"><span>5</span><strong>盘中与复盘</strong><small>订单 · 观察 · 回放</small></a></nav>
+  <nav class="workspace-flow" id="workspaceFlow" aria-label="账户模拟交易流程">
+    <a href="#screen" data-page-link="screen"><span>1</span><strong>策略与选股</strong><small>策略口径 · 筛选</small></a>
+    <a href="#setup" data-page-link="setup"><span>2</span><strong>账户与仓位</strong><small>配置 · 人工调整</small></a>
+    <a href="#execution" data-page-link="execution"><span>3</span><strong>数据与准入</strong><small>采集 · 执行检查</small></a>
+    <a href="#plan" data-page-link="plan"><span>4</span><strong>运行计划</strong><small id="workspacePlanStatus" role="status" data-running="false" title="开盘调度 · 风控">未运行</small></a>
+    <a href="#monitor" data-page-link="monitor"><span>5</span><strong>盘中观察</strong><small>订单 · 持仓 · 风控</small></a>
+    <a href="#activity" data-page-link="activity"><span>6</span><strong>交易动态</strong><small>账户曲线 · 逐笔变化</small></a>
+  </nav>
 <div id="notice" role="status" aria-live="polite">正在读取账户…</div>
 <section id="uncertain" class="warning" hidden>
     <b>上次操作尚未确认结果</b><p id="uncertainText"></p><div class="row"><button id="retry">用原请求重试</button><button id="resolve">核对账户回执</button></div><p>核对后再继续操作，避免重复提交。</p>
@@ -77,6 +95,7 @@
 <div class="module-view" id="viewSetup" data-module-view="setup" hidden>
 <details class="panel module-primary" id="accountSetup" open><summary>第 2 步 · 从策略配置并创建账户</summary><div class="row guide-context"><span class="hint">完成后：核对新账户，再开启联动</span><details class="step-help"><summary aria-label="配置账户指引" title="配置账户指引">?</summary><div class="step-help-body"><p><b>这一步</b>选择“实际报价模拟”，核对初始资金、股票目标和建议比例；编辑后重新分析，再点击“按草案创建暂停账户”。</p><p><b>接下来</b>账户总览出现正确的策略名和真实股票代码后，先到第3步核对数据，再到第4步开启联动。</p></div></details></div>
       <p class="hint">读取平台策略或导入 signal.v1 JSON，自动提取股票数量与目标权重；修改配置后重新分析，再创建暂停账户。</p>
+      <div class="setup-current-context"><p id="setupContext" role="status">正在关联当前策略账户…</p><button id="setupUseCurrent" type="button" hidden>回填当前账户配置</button><a href="#execution" data-page-link="execution">查看当前账户数据 →</a></div>
       <div class="form-grid setup-grid"><label>配置来源 / 平台策略<select id="setupStrategy"><option value="">点击“读取平台策略”加载</option></select></label><label>或导入策略信号 JSON<input id="setupFile" type="file" accept=".json,application/json"></label></div>
       <div class="row"><button id="setupLoad">读取平台策略</button><span id="setupSource" class="hint">尚未选择策略</span></div>
       <div class="form-grid setup-grid"><label>账户名称<input id="setupName" maxlength="40" placeholder="分析后自动命名，可修改"></label><label>账户模式<select id="setupMode"><option value="virtual">虚拟演练 · 合成行情</option><option value="external">实际报价模拟 · 真实代码</option></select></label><label>新账户初始资金（元）<input id="initialCash" type="number" min="1000" max="100000000" step="0.01" value="1000000"></label><label>实际报价来源<select id="setupProvider"><option value="sina">新浪 · 腾讯交叉核对</option><option value="tencent">腾讯 · 新浪交叉核对</option></select></label></div>
@@ -94,12 +113,15 @@
     </details>
 </div>
 <div class="module-view" id="viewExecution" data-module-view="execution" hidden>
+<section id="autoTrading" class="auto-trading" aria-label="自动模拟交易"></section>
 <details class="panel workspace" id="liveWorkspace" open>
     <summary><span>第 3 步 · 采集与交易联动</span><small id="workspaceHint">核对股票池 → 开启联动 → 等待有效信号</small></summary>
     <div class="execution-grid">
       <section id="livePanel" class="execution-step">
         <div class="row section-heading"><span class="step-number">3A</span><h2>核对行情与股票池</h2><details class="step-help"><summary aria-label="行情与股票池指引" title="行情与股票池指引">?</summary><div class="step-help-body"><p><b>这一步</b>核对股票代码是否来自已创建的策略账户。草案修改后须重新分析并创建，草案本身不会改变当前账户。</p><p><b>接下来</b>在本功能中点击“开启采集与交易联动”；只想观察报价时，才使用“单独控制行情接收”。</p></div></details><strong id="liveStatus" class="status-text">正在读取</strong></div>
-        <div class="form-grid"><label>主报价来源<select id="liveProvider"><option value="sina">新浪 · 腾讯交叉核对</option><option value="tencent">腾讯 · 新浪交叉核对</option><option value="tdx" disabled>通达信 · 待适配</option></select></label><label>账户股票代码<input id="liveCodes" value="000001,600036,600519"></label></div>
+        <div class="form-grid"><label>主报价来源<select id="liveProvider"><option value="sina">新浪 · 腾讯交叉核对</option><option value="tencent">腾讯 · 新浪交叉核对</option><option value="tdx" disabled>通达信 · 待适配</option></select></label><label>当前账户股票代码<input id="liveCodes" value="000001,600036,600519"></label></div>
+        <p id="liveAccountContext" class="hint" role="status"></p><p id="liveDraftContext" class="hint" role="status" hidden></p>
+        <div class="setup-current-context"><p id="liveCollectionContext" role="status">进入本步骤后核对采集中心关联。</p><a href="/#paper/observe" data-paper-source="strategy-collection">查看本账户关联行情 →</a><a href="/#data-collection/tasks/intraday" target="_top">查看采集任务 →</a></div>
         <p id="liveConfigHint" class="hint">使用第2步策略配置后，这里自动跟随分析草案；行情接收仍绑定当前已创建账户。</p>
         <div class="row"><button id="liveBegin">新建实际报价账户</button><button id="liveOnce">单次更新</button></div>
         <details><summary>单独控制行情接收</summary><div class="row controls"><button id="liveStart">开始接收</button><button id="livePause">暂停接收</button></div><p class="hint">只接收行情不会生成策略委托。</p></details>
@@ -145,6 +167,29 @@
     <div class="table" id="orders" tabindex="0" aria-label="委托列表"></div><details><summary>委托管理说明</summary><p class="hint">撤单、改单和删除均保留已成交部分。删除挂单会撤销余量并隐藏记录，恢复显示不会再次下单。显示最近200条，完整记录可导出。</p></details>
   </section><section class="panel" id="riskPanel"><div class="row section-heading"><h2>运行与风控记录</h2><details class="step-help"><summary aria-label="运行与风控指引" title="运行与风控指引">?</summary><div class="step-help-body"><p><b>这一步</b>无委托、交易暂停或行情异常时，先看这里及第4步“最近策略计划”的原因。紧急情况使用“盘中观察”中的“紧急暂停并撤余单”。</p><p><b>接下来</b>修复数据、有效信号或账户问题后重新检查状态，再显式开启联动；不要反复点击开启来跳过阻断。</p></div></details></div><div id="events" class="event-list"></div></section>
 </div>
+<div class="module-view" id="viewActivity" data-module-view="activity" hidden>
+  <div class="activity-toolbar"><span>模拟账户数据 · 以当前选择账户为准</span><a href="#monitor" data-page-link="monitor">← 返回盘中观察</a></div>
+  <section class="metrics activity-metrics" aria-label="账户动态摘要">
+    <article><label>当前总权益</label><strong id="activityEquity">—</strong><small id="activityPnl">—</small></article>
+    <article><label>模拟成交</label><strong id="activityTradeCount">—</strong><small id="activityTradeVolume">来自当前账户成交回执</small></article>
+    <article><label>累计费用</label><strong id="activityFees">—</strong><small>佣金、过户费与印花税</small></article>
+    <article><label>持仓市值</label><strong id="activityMarketValue">—</strong><small id="activityCash">可用资金 —</small></article>
+  </section>
+  <div class="activity-main-grid">
+    <section class="panel activity-chart-panel">
+      <div class="row section-heading"><h2>账户变化走势</h2><label>显示<select id="activitySeries"><option value="total">总权益</option><option value="cash">可用资金</option><option value="mv">持仓市值</option></select></label><span id="activityChartRange" class="hint"></span></div>
+      <p class="activity-chart-summary"><strong id="activityChartValue">—</strong><span id="activityChartChange">—</span></p>
+      <canvas id="activityChart" aria-label="模拟账户变化走势，点击事件标记查看详情" role="img" tabindex="0"></canvas>
+      <div class="activity-legend"><span><i class="order"></i>委托</span><span><i class="fill"></i>成交</span><span><i class="cash"></i>资金变化</span><span><i class="run"></i>运行记录</span></div>
+      <p class="hint">曲线来自当前账户已保存的行情事件采样；没有新行情时不会生成新点。成交仅表示纸面模拟撮合结果。</p>
+    </section>
+    <aside class="panel activity-detail" id="activityDetailPanel" aria-live="polite"><h2>事件详情</h2><time id="activityDetailTime"></time><span class="activity-detail-type" id="activityDetailType">选择一条记录</span><h3 id="activityDetailTitle">账户动态</h3><dl id="activityDetailFields"></dl><p id="activityDetailNote">点击图表标记或下方记录查看详情。</p></aside>
+  </div>
+  <section class="panel activity-ledger">
+    <div class="row section-heading"><h2>账户动态</h2><label>类型<select id="activityFilter"><option value="all">全部重要动态</option><option value="signal">策略信号</option><option value="order">委托</option><option value="fill">成交</option><option value="cash">资金</option><option value="run">运行与风控</option><option value="sample">行情采样（已折叠）</option></select></label><label><span class="sr-only">搜索动态</span><input id="activitySearch" type="search" placeholder="搜索股票、委托或事件编号"></label></div>
+    <div class="table" id="activityRows"></div><p class="hint" id="activityCount">—</p>
+  </section>
+</div>
 <div class="module-view" id="viewReview" data-module-view="review" hidden>
 <section class="panel" id="equityPanel"><div class="row section-heading"><h2>权益曲线</h2><details class="step-help"><summary aria-label="权益曲线指引" title="权益曲线指引">?</summary><div class="step-help-body"><p><b>这一步</b>查看行情更新后的账户权益走势，并结合持仓和可用资金理解盈亏。</p><p><b>接下来</b>与成交费用、资金流水对照复盘；没有新行情时曲线不会持续产生新点。</p></div></details><span id="chartRange" class="hint"></span></div><canvas id="equityChart" aria-label="模拟账户权益曲线" role="img"></canvas><p class="hint">最近5000个已接收行情事件，权益单位为元。</p></section><details class="panel" id="reportPanel" open><summary>第 5 步 · 成交与资金报表 <small id="tradeStats"></small></summary><details class="step-help"><summary aria-label="收盘复盘指引" title="收盘复盘指引">?</summary><div class="step-help-body"><p><b>这一步</b>核对成交、费用、资金流水和权益曲线，按需导出完整账本。</p><p><b>接下来</b>下个交易日检查策略信号和数据日期；需调整股票池时重新筛选并创建对应账户，再显式开启联动。</p></div></details><div class="row controls"><button id="exportJson">完整账本 JSON</button><button id="exportTrades">成交 CSV</button><button id="exportFlows">资金流水 CSV</button></div><details open><summary>成交回执 · 最近200条</summary><div class="table" id="trades"></div></details><details><summary>资金流水 · 最近200条</summary><div class="table" id="flows"></div></details></details>
 </div>
@@ -170,13 +215,16 @@
     <details><summary>本版本虚拟验收 <strong id="selfcheck">正在读取</strong></summary><p id="selfcheckDetail" class="hint"></p><p class="hint">虚拟验收与实际源实测分开记录，短时通过不代表长期稳定。</p></details>
   </details>
 </div>
-<nav class="module-pagination panel" id="modulePagination" aria-label="功能步骤切换" hidden><a id="modulePrevious" href="#flow">← 返回逻辑链</a><a href="#flow" data-page-link="flow">逻辑链</a><a id="moduleNext" href="#flow">返回逻辑链 →</a></nav>
+<nav class="module-pagination panel" id="modulePagination" aria-label="功能步骤切换" hidden><a id="modulePrevious" href="#flow" aria-label="返回上一步">← 返回逻辑链</a><a href="#flow" data-page-link="flow">逻辑链</a><a id="moduleNext" href="#flow">返回逻辑链 →</a></nav>
 </div>
 <section id="workspaceStocksPanel" class="workspace-tab-panel" role="tabpanel" aria-labelledby="workspaceTabStocks" hidden><div class="row"><h2>账户股票池</h2><label><span class="sr-only">搜索账户股票池</span><input id="workspaceStockSearch" type="search" placeholder="搜索代码或名称"></label></div><p class="hint">这里读取已创建账户的股票与目标；第2步未保存的配置草案不改变当前账户。</p><div id="workspaceStockRows" class="table"></div><div class="row pagination"><span id="workspaceStockPage" class="hint"></span><button id="workspaceStockPrevious">上一页</button><button id="workspaceStockNext">下一页</button></div></section>
 <section id="workspaceRecordsPanel" class="workspace-tab-panel" role="tabpanel" aria-labelledby="workspaceTabRecords" hidden><div class="row"><h2>账户会话记录</h2><a href="#review" data-page-link="review">成交与资金报表 →</a></div><p id="workspaceRecordIdentity" class="hint"></p><div id="workspaceRecordRows" class="workspace-records"></div></section>
 <footer>本地纸面模拟 · 无券商下单功能 · 尚未覆盖完整交易日历、集合竞价、企业行动和真实盘口排队</footer>
 </main>
 </div>
-<script src="/paper/assets/js/continuous.js?v=20261213-guided-accounts"></script>
+<script src="/paper/assets/js/continuous.js?v=20261214-plan-ready"></script>
+<script src="/paper/assets/js/auto-trading.js?v=20261214-flow"></script>
+<script src="/paper/assets/js/strategy-switch.js?v=20261214-flow"></script>
+<script src="/paper/assets/js/strategy-workflow.js?v=20261214-flow"></script>
 </body>
 </html>

@@ -1,0 +1,97 @@
+/* Standalone desk panel. The same execution view is also mounted on step 3. */
+.paper-layout:not([data-page="plan"]) #autoTrading,
+#autoTrading [hidden]{display:none}
+#autoTrading{
+  --at-ink:#193854;--at-muted:#60758a;--at-line:#dce6ee;--at-blue:#146eb4;
+  container-type:inline-size;min-width:0;max-width:100%;color:var(--at-ink);
+  border-bottom:1px solid var(--at-line);padding-bottom:16px;
+  font-size:12px;line-height:1.6;font-variant-numeric:tabular-nums;overflow-wrap:anywhere
+}
+#autoTrading :is(h2,p){margin:0}
+#autoTrading :is(input,select,button){font-size:12px;min-height:33px;line-height:1.5;padding:6px 11px;min-width:0;max-width:100%}
+#autoTrading button{font-weight:500}
+#autoTrading button:focus-visible{outline-offset:1px}
+#autoTrading button.at-link{color:var(--at-blue);border:0;background:transparent;padding:3px 2px;min-height:27px}
+#autoTrading button.at-link:hover:not(:disabled){color:#094c84;text-decoration:underline}
+#autoTrading .at-primary{background:#146eb4;color:#fff;border-color:#146eb4}
+#autoTrading .at-primary:hover:not(:disabled){background:#0b5d9c}
+#autoTrading .at-stop{background:#fff2f4;border-color:#ecc4c9;color:#a13243}
+#autoTrading .at-stop:hover:not(:disabled){background:#ffe8ec}
+#autoTrading .at-head,#autoTrading .at-line{display:flex;flex-wrap:wrap;align-items:center;gap:7px 11px}
+#autoTrading .at-head{margin-bottom:10px;color:var(--at-muted);font-size:11px}
+#autoHeading{font-size:15px;line-height:1.5;color:var(--at-ink)}
+#autoRefresh{margin-left:auto}
+#autoTrading .at-notice{margin:6px 0 10px;padding:8px 10px;color:var(--at-muted);background:#f6f9fc;border-radius:5px}
+#autoTrading .at-error{color:#a93443;background:#fff1f3}
+#autoTrading .at-accounts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#autoTrading .at-account{
+  display:flex;flex-direction:column;justify-content:space-between;gap:5px;
+  white-space:normal;border:1px solid var(--at-line);border-radius:8px;
+  background:#fff;text-align:left;padding:11px 13px;color:var(--at-ink)
+}
+#autoTrading .at-account:hover:not(:disabled){background:#f8fbff;border-color:#87b6da}
+#autoTrading .at-account[aria-pressed="true"]{background:#eff7ff;border-color:#64a1d2;box-shadow:inset 0 0 0 .5px #64a1d2}
+#autoTrading .at-label,#autoTrading .at-balance{display:flex;align-items:center;justify-content:space-between;gap:2px 6px;flex-wrap:wrap;width:100%}
+#autoTrading .at-label b{font-size:13px;line-height:1.5}
+#autoTrading [aria-pressed="true"] .at-label b{color:#135e99}
+#autoTrading .at-status,#autoTrading .at-balance,#autoTrading .at-help,#autoTrading .at-summary,#autoTrading .at-schedule{color:var(--at-muted);font-size:11px}
+#autoTrading .at-status{display:inline-flex;align-items:center;gap:5px}
+#autoTrading .at-status:before{content:"";width:6px;height:6px;flex:none;border-radius:50%;background:#ce5964}
+#autoTrading .at-status[data-state="on"]{color:#087b5e}
+#autoTrading .at-status[data-state="on"]:before{background:#13a47f}
+#autoTrading .at-status[data-state="bad"]{color:#ad3447}
+#autoTrading .at-balance strong{font-size:15px;letter-spacing:-.2px;font-weight:600}
+#autoTrading .at-summary{margin:9px 0}
+#autoIdentity{margin-right:auto}
+#autoTrading .at-segment{display:inline-flex;border-radius:6px;border:1px solid var(--at-line);background:#f1f5fa;padding:2px;flex-wrap:wrap}
+#autoTrading .at-segment button{background:none;border:0;color:var(--at-muted);min-height:29px}
+#autoTrading .at-segment [aria-pressed="true"]{background:#fff;color:var(--at-blue);font-weight:600;box-shadow:0 1px 3px #29476520}
+#autoTrading .at-sub,#autoTrading .at-setup{background:#f8fafc;border-radius:7px;padding:10px 12px;gap:8px 12px}
+#autoTrading .at-sub{margin-top:9px}
+#autoTrading label{display:flex;flex-flow:row wrap;align-items:center;color:#50667c;gap:5px;font-size:11px}
+#autoTrading input{width:71px;padding:5px 6px}
+#autoTrading #autoCapital{width:124px}
+#autoTrading select{width:auto;flex:1 1 170px;text-overflow:ellipsis}
+#autoTrading .at-help{margin-top:7px;line-height:1.75}
+#autoTrading .at-actions{gap:6px}
+#autoTrading #autoBuy{display:inline-flex;align-items:center;gap:7px;color:var(--at-muted);border-color:transparent;background:none;padding-inline:6px}
+#autoBuy i{display:inline-flex;align-items:center;width:29px;height:17px;padding:2px;border-radius:16px;background:#acbccb}
+#autoBuy i:before{content:"";width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #23394d30}
+#autoTrading #autoBuy[aria-checked="true"]{color:#1266a7}
+#autoBuy[aria-checked="true"] i{background:#146eb4;justify-content:flex-end}
+#autoSettings{margin-left:auto}
+#autoTrading .at-schedule{margin-top:11px;gap:3px 14px}
+#autoTrading .at-schedule b{color:#225e8e;background:#eaf4fc;border-radius:4px;font-weight:600;padding:3px 7px}
+#autoTrading .at-tabs{display:flex;flex-wrap:wrap;gap:0 15px;margin-top:9px;border-bottom:1px solid var(--at-line)}
+#autoTrading .at-tabs button{display:inline-flex;align-items:center;gap:5px;min-height:34px;border:0;border-radius:0;padding:5px 0;color:var(--at-muted);background:none}
+#autoTrading .at-tabs button[aria-pressed="true"]{color:var(--at-blue);font-weight:650;box-shadow:inset 0 -2px var(--at-blue)}
+#autoTrading .at-tabs button span{font-size:11px;color:inherit;font-weight:400}
+#autoTable{overflow:auto;max-height:277px;scrollbar-width:thin;scrollbar-color:#bccdde transparent}
+#autoTrading .at-empty{padding:18px 8px;background:#fafcfe;color:var(--at-muted);font-size:11px;text-align:center}
+#autoTrading table{font-size:11px;color:var(--at-ink)}
+#autoTrading :is(td,th){padding:7px 8px;vertical-align:middle}
+#autoTrading th{position:sticky;top:0;z-index:1;background:#f6f9fc;font-weight:500}
+#autoTrading td small{display:block;font-size:10px;color:var(--at-muted);max-width:190px;white-space:normal}
+#autoTrading td button{min-height:26px;padding:3px 6px;margin:1px 2px;font-size:11px}
+#autoTrading td button[data-do="buy"]{background:#f0f7ff;color:#16639d;border-color:#c4def2}
+#autoTrading .at-reason{max-width:100%;min-width:110px;white-space:normal;overflow-wrap:anywhere}
+#autoTrading .at-evidence{padding-top:7px;color:var(--at-muted);font-size:11px}
+#autoTrading .at-evidence summary{color:#526e89;font-size:11px;cursor:pointer}
+#autoTrading .at-evidence p{margin-top:3px}
+@container (max-width:520px){
+  #autoTrading .at-account{padding:8px}
+  #autoTrading .at-label,#autoTrading .at-balance{align-items:flex-start;flex-direction:column}
+  #autoTrading .at-accounts{gap:6px}
+  #autoTrading .at-balance strong{font-size:13px}
+  #autoTrading .at-actions button{padding:6px 8px}
+  #autoTrading .at-tabs{gap:0 12px}
+  #autoTrading .at-summary{gap:1px 10px}
+  #autoIdentity{flex-basis:100%}
+  #autoTrading .at-sub label{flex-direction:column;align-items:flex-start}
+}
+@container (max-width:335px){
+  #autoTrading .at-head{column-gap:7px}
+  #autoTrading .at-head>span{order:3;flex-basis:100%}
+  #autoTrading .at-segment button{padding:5px 8px}
+  #autoSettings{margin-left:0}
+}

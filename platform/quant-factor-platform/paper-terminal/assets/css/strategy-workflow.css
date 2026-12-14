@@ -1,0 +1,125 @@
+/* The strategy workspace can share a document with the legacy paper desk. */
+#strategyWorkflow {
+  --sw-blue:#146cb8;--sw-ink:#142f4c;--sw-muted:#60758e;--sw-line:#dce6f0;--sw-light:#f5f9fe;
+  width:100%;min-width:0;max-width:100%;grid-column:1/-1;color:var(--sw-ink);
+  font:14px/1.6 "Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums;
+  container-type:inline-size;overflow-wrap:anywhere;
+}
+#strategyWorkflow [hidden],#strategyWorkflow[hidden],#strategyWorkflow :is(#swHistory,#swNotice):empty {display:none!important}
+#strategyWorkflow :is(p,h3){margin:0}
+#strategyWorkflow p {color:var(--sw-muted);font-size:13px}
+#strategyWorkflow h3 {font-size:18px;line-height:1.4;font-weight:650;color:var(--sw-ink)}
+#strategyWorkflow :is(small,#swFetched){display:block;color:var(--sw-muted);font-size:12px;line-height:1.65}
+#strategyWorkflow :is(button,input,select){font:inherit;font-size:13px;line-height:1.55;border:1px solid #c7d7e9;background:#fff;color:#244b70;border-radius:7px;padding:7px 14px;min-height:36px;transition:color .15s,border-color .15s, background-color .15s}
+#strategyWorkflow input {width:100%;font-size:16px;color:var(--sw-ink);font-weight:550;min-height:44px}
+#strategyWorkflow select {min-width:0;max-width:100%}
+#strategyWorkflow button:hover:not(:disabled){background:#eff7ff;border-color:#78afd9;color:#0b5796}
+#strategyWorkflow button.sw-primary {background:var(--sw-blue);border-color:var(--sw-blue);color:white;font-weight:600;box-shadow:0 2px 4px #0f529717}
+#strategyWorkflow button.sw-primary:hover:not(:disabled){background:#0d589d;border-color:#0d589d;color:white}
+#strategyWorkflow button.sw-pick {color:#075ca8;background:#eff7ff;border-color:#bad7f0;font-weight:600}
+#strategyWorkflow button.sw-text {border-color:transparent;background:transparent;color:#1166ad;padding-inline:7px;white-space:normal}
+#strategyWorkflow button.sw-stop {background:#fff5f5;border-color:#f1bec3;color:#b62c42;font-weight:600}
+#strategyWorkflow button.sw-stop:hover:not(:disabled){background:#ffebed;border-color:#d86b75;color:#a62036}
+#strategyWorkflow button:disabled {cursor:not-allowed;opacity:.55}
+#strategyWorkflow :is(button,input,summary,select):focus-visible {outline:3px solid #85baf5;outline-offset:2px}
+#strategyWorkflow[aria-busy=true] button {cursor:progress}
+#strategyWorkflow :is(.sw-toolbar,.sw-tools,.sw-switch,.sw-row,.sw-actions,.sw-tabs){display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#strategyWorkflow .sw-toolbar {gap:12px 18px;margin-bottom:12px}
+#strategyWorkflow .sw-tools {margin-left:auto;gap:4px}
+#strategyWorkflow .sw-switch {padding:4px;background:#e5edf7;border-radius:10px;gap:3px}
+#strategyWorkflow .sw-switch button {background:transparent;border-color:transparent;display:inline-flex;align-items:center;gap:12px;font-size:14px;padding:7px 13px;color:#425b76;font-weight:600}
+#strategyWorkflow .sw-switch button[aria-pressed="true"] {color:#065ba5;background:#fff;box-shadow:0 1px 5px #143d7214;border-color:#d7e5f1}
+#strategyWorkflow #swIdentity {font-size:13px;color:#556985;max-width:100%}
+#strategyWorkflow #swIdentity b {color:var(--sw-ink)}
+#strategyWorkflow .sw-status {display:inline-flex;align-items:center;vertical-align:middle;gap:7px;font-size:12px;color:#657990;font-weight:500}
+#strategyWorkflow .sw-status i {width:7px;height:7px;flex:0 0 auto;border-radius:50%;background:#9caec0}
+#strategyWorkflow .sw-status[data-tone=ok] {color:#087858}
+#strategyWorkflow .sw-status[data-tone=ok] i {background:#0da878;box-shadow:0 0 0 3px #0da87818}
+#strategyWorkflow .sw-status[data-tone=wait] {color:#966208}
+#strategyWorkflow .sw-status[data-tone=wait] i {background:#e5a028;box-shadow:0 0 0 3px #f1a6241a}
+#strategyWorkflow .sw-status[data-tone=bad] {color:#bc3143}
+#strategyWorkflow .sw-status[data-tone=bad] i {background:#de3a50;box-shadow:0 0 0 3px #e02a4318}
+#strategyWorkflow :is(.sw-card,.sw-run,.sw-history,#swSteps,#swEvidence details) {background:white;border:1px solid var(--sw-line);border-radius:12px;box-shadow:0 2px 6px rgba(23,58,98,.025);margin-bottom:14px;padding:20px 24px;min-width:0}
+#strategyWorkflow #swSteps {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:9px}
+#strategyWorkflow #swSteps button {padding:12px 7px;min-height:72px;gap:10px;min-width:0;display:flex;justify-content:center;align-items:center;white-space:normal;border-radius:8px;color:#385371;border-color:transparent;text-align:left}
+#strategyWorkflow #swSteps button:hover {background:#f1f7fe}
+#strategyWorkflow #swSteps b {display:block;font-weight:600;font-size:14px}
+#strategyWorkflow #swSteps button[aria-current] {color:#095ba1;border-color:#a4cef7;background:#eaf4ff}
+#strategyWorkflow .sw-index {display:grid;place-items:center;width:30px;height:30px;flex:0 0 auto;border-radius:50%;font-size:13px;color:#617895;background:#edf3f9;font-weight:650}
+#strategyWorkflow [aria-current] .sw-index {background:var(--sw-blue);color:white;box-shadow:0 0 0 4px #116eba12}
+#strategyWorkflow .sw-run {padding:15px 22px;background:linear-gradient(106deg,#eff7ff,#fff 75%);border-color:#c6dcef}
+#strategyWorkflow .sw-run .sw-row>div:first-child {flex:1 1 275px;font-size:13px}
+#strategyWorkflow .sw-run .sw-row b {margin-left:12px;color:#254a70;font-weight:500}
+#strategyWorkflow .sw-run>small {margin-top:6px}
+#strategyWorkflow .sw-row {justify-content:space-between}
+#strategyWorkflow .sw-card {display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+#strategyWorkflow .sw-card .sw-row+p {margin-top:-9px}
+#strategyWorkflow .sw-history {padding:12px 18px}
+#strategyWorkflow .sw-tabs {gap:7px;border-bottom:1px solid var(--sw-line);margin-bottom:-16px}
+#strategyWorkflow .sw-tabs button {display:flex;align-items:center;gap:7px;background:transparent;border:0;border-bottom:2px solid transparent;border-radius:0;padding:9px 13px;color:#526984}
+#strategyWorkflow .sw-tabs span {font-size:11px;padding:0 6px;color:#4e6988;background:#ecf2f8;border-radius:5px}
+#strategyWorkflow .sw-tabs button[aria-pressed="true"] {color:#0c63b0;border-bottom-color:var(--sw-blue);font-weight:650}
+#strategyWorkflow .sw-tabs button[aria-pressed="true"] span {background:#ddebfd;color:#115c9f}
+#strategyWorkflow :is(.sw-note,#swNotice) {margin:0;border-radius:7px;padding:11px 15px;background:#eff7ff;color:#1f5a8b;font-size:13px;line-height:1.8}
+#strategyWorkflow #swNotice {margin-bottom:12px}
+#strategyWorkflow #swNotice.sw-error {color:#a52439;background:#fff3f5}
+#strategyWorkflow .sw-note.sw-warn {background:#fff7e7;color:#90620d}
+#strategyWorkflow .sw-scroll {overflow:auto;max-height:540px;scrollbar-width:thin;scrollbar-color:#c5d5e6 #f5f8fc}
+#strategyWorkflow table {width:100%;border-collapse:separate;border-spacing:0;background:white;font-size:13px;min-width:0}
+#strategyWorkflow :is(th,td) {text-align:left;border:0;border-bottom:1px solid #e7edf4;padding:13px 15px;vertical-align:middle;white-space:nowrap;line-height:1.6}
+#strategyWorkflow th {background:#f5f8fc;position:sticky;top:0;font-size:12px;color:#526b85;font-weight:550;z-index:1;padding-block:11px}
+#strategyWorkflow td {color:#334e6a}
+#strategyWorkflow td b {color:var(--sw-ink);font-weight:600}
+#strategyWorkflow td:first-child {max-width:310px;white-space:normal;min-width:120px}
+#strategyWorkflow td:first-child small {max-width:250px}
+#strategyWorkflow td small {margin-top:2px}
+#strategyWorkflow tr:last-child td {border:0}
+#strategyWorkflow tbody tr:hover {background:#f8fbff}
+#strategyWorkflow td button {font-size:12px;min-height:32px;padding:5px 11px}
+#strategyWorkflow td .sw-reason {white-space:normal;min-width:160px;max-width:420px}
+#strategyWorkflow td .sw-reason .sw-status {font-weight:600}
+#strategyWorkflow .sw-empty {padding:52px 16px;text-align:center;background:#f8fafd;color:#657a92;font-size:13px}
+#strategyWorkflow :is(.sw-metrics,.sw-fields) {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+#strategyWorkflow .sw-metrics {border-block:1px solid var(--sw-line);padding:17px 0;gap:0}
+#strategyWorkflow .sw-metrics>div {padding:0 19px;border-left:1px solid var(--sw-line)}
+#strategyWorkflow .sw-metrics>div:first-child {border:0;padding-left:0}
+#strategyWorkflow .sw-metrics strong {display:block;color:var(--sw-ink);font-size:clamp(17px,1.6vw,22px);line-height:1.7;letter-spacing:-.3px}
+#strategyWorkflow .sw-fields label {color:#405c76;font-size:13px}
+#strategyWorkflow #swDraft p {margin-top:8px}
+#strategyWorkflow .sw-chart {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:16px;font-size:12px;text-align:right}
+#strategyWorkflow .sw-chart svg {width:100%;height:188px;grid-area:1/2/3}
+#strategyWorkflow .sw-chart>div:first-child {align-self:start}
+#strategyWorkflow .sw-chart>div:nth-child(3) {align-self:end}
+#strategyWorkflow .sw-chart span {color:var(--sw-muted)}
+#strategyWorkflow .sw-axis {grid-column:2;display:flex;justify-content:space-between}
+#strategyWorkflow #swEvidence details {padding:12px 20px}
+#strategyWorkflow #swEvidence summary {cursor:pointer;font-size:13px}
+#strategyWorkflow #swEvidence p {font-size:12px;margin:5px 0}
+#strategyWorkflow .sw-up,#strategyWorkflow td .sw-up {color:#c13446}
+#strategyWorkflow .sw-down,#strategyWorkflow td .sw-down {color:#087b5e}
+@container (max-width:970px) {
+  #strategyWorkflow #swSteps button {gap:7px;padding:9px 5px}
+  #strategyWorkflow #swSteps b {font-size:13px}
+  #strategyWorkflow .sw-index {width:24px;height:24px}
+  #strategyWorkflow .sw-metrics>div {padding:0 11px}
+}
+@container (max-width:800px) {
+  #strategyWorkflow #swSteps {grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  #strategyWorkflow #swSteps button {min-height:56px}
+  #strategyWorkflow :is(.sw-card,.sw-run){padding:16px}
+  #strategyWorkflow :is(.sw-metrics,.sw-fields){grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}
+  #strategyWorkflow .sw-metrics>div:nth-child(3) {padding-left:0;border:0}
+  #strategyWorkflow .sw-tools {margin:0}
+}
+@container (max-width:520px) {
+  #strategyWorkflow .sw-switch {width:100%}
+  #strategyWorkflow .sw-switch button {flex:1;justify-content:center;flex-wrap:wrap;gap:3px 8px;padding:6px}
+  #strategyWorkflow .sw-toolbar {gap:5px 10px}
+  #strategyWorkflow #swSteps {padding:5px}
+  #strategyWorkflow #swSteps button {flex-direction:column;text-align:center;gap:4px}
+  #strategyWorkflow .sw-index {width:20px;height:20px;font-size:11px}
+  #strategyWorkflow :is(.sw-card,.sw-run){padding:13px}
+  #strategyWorkflow :is(th,td){padding:10px}
+  #strategyWorkflow .sw-tabs button {padding:7px 5px}
+  #strategyWorkflow .sw-chart {column-gap:6px;font-size:10px}
+}

@@ -160,3 +160,44 @@ test('a delayed setup response cannot enable creation or synchronize stale codes
   let release;const t=await deskUI(desk,{accountSetup:{preview:body=>new Promise(resolve=>{release=()=>resolve(setup.preview(body));})},now});t.get('setupStrategy').value='example';t.get('setupMode').value='external';
   const work=t.get('setupAnalyze').onclick();await t.flush();assert.equal(typeof release,'function');t.get('initialCash').value='200000';t.get('initialCash').oninput();release();await work;await t.flush();assert.equal(t.get('setupCreate').disabled,true);assert.equal(t.get('liveBegin').disabled,true);assert.equal(t.get('setupPreview').hidden,true);assert.equal(t.get('liveCodes').value,'000001,600036,600519');assert.equal(desk.accounts().accounts.length,0);
 }));
+
+test('opening an existing strategy account fills configuration and connects execution without creating or restoring accounts',()=>fixture(async({desk,setup,root,now})=>{
+  const draft=setup.preview({strategy_id:'example',mode:'external',account_name:'已保存配置',initial_cash:200000,allocation_scale:.5,targets:[{symbol:'000001',target_weight:.3,target_quantity:500}]}),created=setup.create({preview_id:draft.previewId,request_id:'saved-setup',expected_id:null,expected_revision:null});
+  const file=join(root,'outputs/live-market-data/paper-desk',created.id+'.json'),before=readFileSync(file),t=await deskUI(desk,{accountSetup:setup,now});
+  assert.equal(t.get('setupName').value,'已保存配置');assert.equal(t.get('setupMode').value,'external');assert.equal(t.get('initialCash').value,'200000');assert.equal(t.get('setupAllocation').value,'50');assert.equal(t.get('setupTargets').value,'000001 30 500');
+  assert.equal(t.get('liveCodes').value,'000001');assert.equal(t.get('liveCodes').readOnly,true);assert.equal(t.get('liveBegin').hidden,true);assert.match(t.get('setupContext').textContent,/已关联当前账户/);assert.match(t.get('liveAccountContext').textContent,/已保存配置.*1只/);assert.equal(t.get('liveDraftContext').hidden,true);
+  assert.equal(t.calls.some(call=>call.options.method==='POST'),false);assert.deepEqual(readFileSync(file),before);assert.equal(t.get('setupCreate').disabled,true);
+  t.get('setupTargets').value='000001 10 auto';t.get('setupTargets').oninput();await t.ui.refresh();assert.equal(t.get('setupTargets').value,'000001 10 auto');assert.equal(t.get('liveCodes').value,'000001');assert.equal(t.get('liveDraftContext').hidden,false);
+  await t.click('setupUseCurrent');assert.equal(t.get('setupTargets').value,'000001 30 500');assert.equal(t.get('liveDraftContext').hidden,true);assert.deepEqual(readFileSync(file),before);
+}));
+
+test('empty strategy choices report local reasons without mixing a new draft into current-account data',()=>fixture(async({desk,setup,now})=>{
+  const draft=setup.preview({strategy_id:'example',mode:'external'});setup.create({preview_id:draft.previewId,request_id:'original',expected_id:null,expected_revision:null});
+  const t=await deskUI(desk,{accountSetup:setup,now,setupCatalog:{strategies:[{strategy_id:'empty',strategy_name:'空策略',selected_count:0},{strategy_id:'other',strategy_name:'新策略',selected_count:2}]}});
+  assert.match(t.get('setupStrategy').innerHTML,/value="empty" disabled/);t.get('setupStrategy').value='empty';await t.get('setupStrategy').onchange();
+  assert.match(t.get('setupStatus').textContent,/0只股票/);assert.doesNotMatch(t.get('setupSource').textContent,/正在自动分析/);assert.notEqual(t.get('notice').className,'bad');assert.equal(t.get('liveCodes').value,'000001,600036');assert.equal(t.get('setupCreate').disabled,true);
+  t.get('setupStrategy').value='other';await t.get('setupStrategy').onchange();assert.match(t.get('setupTargets').value,/000001/);assert.equal(t.get('liveCodes').value,'000001,600036');assert.match(t.get('liveDraftContext').textContent,/尚未创建/);
+  assert.equal(desk.accounts().accounts.length,1);assert.equal(desk.status().tradingEnabled,false);
+}));
+
+test('execution reads the collection association for the exact account pool and keeps cache coverage separate from admitted quotes',()=>fixture(async({desk,setup,now,advance})=>{
+  const draft=setup.preview({strategy_id:'example',mode:'external'}),account=setup.create({preview_id:draft.previewId,request_id:'collection-view',expected_id:null,expected_revision:null});
+  let value={accountId:account.id,codes:['600036','000001'],targetCount:2,enabled:true,collector:{automaticEnabled:true,nextSessionAt:'2026-12-03T09:30:00+08:00'}};
+  const t=await deskUI(desk,{accountSetup:setup,now,strategyCollection:{status:()=>value}});t.ui.navigate('execution');await t.flush();
+  assert.match(t.get('liveCollectionContext').textContent,/已跟随当前账户.*2只.*下次/);assert.match(t.get('liveCollectionContext').textContent,/有效报价仍以上方检查为准/);
+  await t.ui.refresh();await t.ui.refresh();assert.equal(t.calls.filter(call=>call.url==='/paper/api/strategy-collection/status').length,1);
+  advance(16000);value={...value,codes:['000001','600519']};await t.ui.refresh();await t.flush();assert.match(t.get('liveCollectionContext').textContent,/关联尚待核对/);
+  advance(16000);value={...value,codes:['000001','600036'],enabled:false};await t.ui.refresh();await t.flush();assert.match(t.get('liveCollectionContext').textContent,/尚未开启数据跟随/);
+  assert.equal(t.calls.some(call=>call.options.method==='POST'),false);assert.equal(desk.status().revision,account.revision);assert.equal(desk.status().tradingEnabled,false);
+}));
+
+test('a delayed collection association cannot label a different active account and the new account is checked immediately',()=>fixture(async({desk,setup,now})=>{
+  const draft=setup.preview({strategy_id:'example',mode:'external'}),old=setup.create({preview_id:draft.previewId,request_id:'old-association',expected_id:null,expected_revision:null});
+  let release,count=0;const strategyCollection={status:()=>{count++;if(count===1)return new Promise(resolve=>{release=()=>resolve({accountId:old.id,codes:['000001','600036'],targetCount:2,enabled:true});});const current=desk.status();return {accountId:current.id,codes:current.quotes.map(q=>q.code),targetCount:current.quotes.length,enabled:false};}};
+  const t=await deskUI(desk,{accountSetup:setup,now,strategyCollection});t.ui.navigate('execution');await t.flush();
+  const next=setup.preview({strategy_id:'example',mode:'external',targets:[{symbol:'000001',target_weight:.1,target_quantity:null}]});
+  const active=setup.create({preview_id:next.previewId,request_id:'new-association',expected_id:old.id,expected_revision:old.revision});await t.ui.refresh();
+  assert.match(t.get('liveCollectionContext').textContent,/正在核对当前账户/);release();await t.flush();
+  assert.equal(count,2);assert.equal(t.ui.getState().id,active.id);assert.equal(t.get('liveCodes').value,'000001');assert.match(t.get('liveCollectionContext').textContent,/尚未开启数据跟随/);assert.doesNotMatch(t.get('liveCollectionContext').textContent,/已跟随当前账户/);
+  assert.equal(t.calls.some(call=>call.options.method==='POST'),false);assert.equal(desk.status().tradingEnabled,false);
+}));

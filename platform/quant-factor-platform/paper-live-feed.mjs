@@ -4,11 +4,70 @@ import {join} from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {SNAPSHOT_POLICY,snapshotPhase} from './paper-snapshot.mjs';
 import {createCenterPaperFeed} from './paper-center-consumer.mjs';
-export function quoteWorker({projectRoot,python,codes}) {
-  return new Promise((resolve,reject)=>{const child=spawn(python,[join(projectRoot,'tools/paper_quote_fetch.py'),'--codes',codes.join(',')],{cwd:projectRoot,windowsHide:true,stdio:['ignore','pipe','pipe']});let out='',error='',settled=false;
-    const done=(err,value)=>{if(settled)return;settled=true;clearTimeout(timer);err?reject(err):resolve(value);};
-    const timer=setTimeout(()=>{child.kill();done(Error('实际报价请求超过8秒，已中止并等待重试'));},8000);timer.unref?.();
-    child.stdout.setEncoding('utf8');child.stderr.setEncoding('utf8');child.stdout.on('data',chunk=>{out+=chunk;if(out.length>2e6){child.kill();done(Error('报价响应超过2MB，未接收'));}});child.stderr.on('data',chunk=>{error=(error+chunk).slice(-1000);});child.on('error',err=>done(err));child.on('close',code=>{try{if(code!==0)throw Error(error||'报价进程未完成');const body=JSON.parse(out);if(body.error)throw Error(body.error);done(null,body);}catch(err){done(err);}});
+// Large universes exceed Windows' command line limit. Use stdin for a single
+// request, without replaying a failed or cancelled fetch through another path.
+export function quoteWorker({projectRoot,python,codes,signal,batchSize=100}) {
+  return new Promise((resolve,reject)=>{
+    if(!Array.isArray(codes)||codes.length<1||codes.length>10000||
+       codes.some(code=>typeof code!=='string'||!/^\d{6}$/.test(code))||new Set(codes).size!==codes.length)
+      throw Error('报价请求需要 1—10000 个不重复的六位证券代码');
+    const cancelled=()=>Object.assign(Error('行情请求已取消'),{name:'AbortError',code:'ABORT_ERR'});
+    if(signal?.aborted)throw cancelled();
+    const useInput=codes.length>200;
+    const args=useInput?['--stdin']:['--codes',codes.join(',')];
+    if(!Number.isInteger(batchSize)||batchSize<1||batchSize>200)throw Error('HTTP 每批数量需为 1—200');
+    if(batchSize!==100)args.push('--batch-size',String(batchSize));
+    const child=spawn(python,[join(projectRoot,'tools/paper_quote_fetch.py'),...args],{
+      cwd:projectRoot,windowsHide:true,stdio:[useInput?'pipe':'ignore','pipe','pipe']
+    });
+    // The two providers run in parallel. Each can take up to 6 s per 100 codes.
+    const timeoutMs=8000*Math.ceil(codes.length/Math.min(batchSize,100));
+    const maxBytes=Math.max(2*1024*1024,codes.length*8192);
+    let size=0,stderr='',settled=false,stopReason=null;
+    const chunks=[];
+    function finish(err,value){
+      if(settled)return;
+      settled=true;
+      clearTimeout(timer);
+      signal?.removeEventListener('abort',abort);
+      if(err)reject(err);else resolve(value);
+    }
+    function stop(err){
+      if(settled||stopReason)return;
+      // Wait for close so a subsequent request cannot overlap the cancelled worker.
+      stopReason=err;
+      if(child.exitCode===null&&!child.killed)child.kill('SIGKILL');
+    }
+    const abort=()=>stop(cancelled());
+    const timer=setTimeout(()=>stop(Error('实际报价请求超过'+timeoutMs/1000+'秒，已中止')),timeoutMs);
+    timer.unref?.();
+    signal?.addEventListener('abort',abort,{once:true});
+    child.once('error',err=>finish(stopReason||err));
+    child.stdout.on('error',stop);
+    child.stderr.on('error',stop);
+    child.stdout.on('data',chunk=>{
+      if(settled||stopReason)return;
+      size+=chunk.length;
+      if(size>maxBytes)return stop(Error('报价响应超过安全容量，未接收'));
+      chunks.push(chunk);
+    });
+    child.stderr.setEncoding('utf8');
+    child.stderr.on('data',chunk=>{stderr=(stderr+chunk).slice(-1000);});
+    child.once('close',code=>{
+      if(settled)return;
+      if(stopReason)return finish(stopReason);
+      try{
+        const out=Buffer.concat(chunks,size).toString('utf8');
+        if(code!==0)throw Error(stderr.trim()||out.slice(0,500)||'报价进程未完成');
+        const body=JSON.parse(out);
+        if(body.error)throw Error(body.error);
+        finish(null,body);
+      }catch(err){finish(err);}
+    });
+    if(useInput){
+      child.stdin.on('error',stop);
+      child.stdin.end(JSON.stringify(codes)+'\n');
+    }
   });
 }
 export function createPaperLiveFeed({projectRoot,python,desk,now=()=>new Date(),fetchQuotes, timers=true,marketCenter}={}) {

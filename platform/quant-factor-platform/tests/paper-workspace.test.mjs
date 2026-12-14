@@ -81,3 +81,16 @@ test('legacy feature frames mount only on demand and cannot route when another f
   events.get('message')({origin:host.location.origin,source:frames.terminal.contentWindow,data:{type:'paper-workspace:route',page:'observe'}});assert.equal(host.location.hash,'#paper/step');
   navigate('orders');frames.desk.handlers.load();assert.equal(sent.at(-1).data.target,'ordersPanel');assert.equal(sources.length,3);ui.dispose();
 });
+
+test('the linked observation opens the strategy source on a new or reused terminal and rejects arbitrary source requests',()=>{
+  const events=new Map(),sent=[],sources=[];
+  const makeFrame=kind=>({hidden:true,style:{},source:null,handlers:{},contentWindow:{postMessage:data=>sent.push({kind,data})},getAttribute(){return this.source;},setAttribute(name,value){this.source=value;sources.push({kind,value});},addEventListener(name,fn){this.handlers[name]=fn;},removeEventListener(){}});
+  const desk=makeFrame('desk'),terminal=makeFrame('terminal'),nodes={'#paper-flow':{},'#paper-function':{},'#paper-function-frame':desk,'#paper-terminal-frame':terminal};
+  const host={location:{hash:'#paper/execution',origin:'http://localhost'},addEventListener:(n,fn)=>events.set(n,fn),removeEventListener:n=>events.delete(n)};
+  const ui=mountPaperWorkspace({root:{dataset:{},classList:{contains:()=>true},querySelector:s=>nodes[s]},host});desk.handlers.load();
+  const request=source=>events.get('message')({origin:host.location.origin,source:desk.contentWindow,data:{type:'paper-workspace:route',page:'observe',source}});
+  request('sina');assert.equal(host.location.hash,'#paper/execution');request('strategy-collection');ui.sync();
+  assert.equal(terminal.source,'/paper/?embedded=1&panel=observe&source=strategy-collection');terminal.handlers.load();assert.equal(sent.at(-1).data.source,'strategy-collection');
+  host.location.hash='#paper/execution';ui.sync();request('strategy-collection');ui.sync();assert.equal(sources.length,2);assert.equal(sent.at(-1).data.source,'strategy-collection');
+  ui.sync();assert.equal(sent.at(-1).data.source,undefined);ui.dispose();
+});

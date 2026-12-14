@@ -3,7 +3,7 @@
    ---------------------------------------------------------
    · 日/周/月/季/年：由日线聚合；
    · 分时/5日：由数据源提供的分钟序列还原，缺数据则该视图为空；
-   · 分钟周期：把分钟序列按 N 分钟切成 K 线。
+   · 1 分 K：逐条使用行情源提供的分钟开高低收。
    ========================================================= */
 /* =========================================================
    4. 图表数据组装
@@ -14,7 +14,7 @@ const state = {
   ind: 'MACD',
   tab: 'pos',
   side: 'buy',
-  view: { count: 110, end: null },
+  view: { count: 110, end: null, minuteRange: 'recent' },
   hover: null,
   geom: null,
   dragging: null,
@@ -24,9 +24,9 @@ const state = {
   data: null
 };
 
-state.ui = { hollow: false, crosshair: true, ma: { 5: true, 10: true, 20: true, 30: true, 60: true } };
+state.ui = { hollow: false, crosshair: true, minuteMA: false, ma: { 5: true, 10: true, 20: true, 30: true, 60: true } };
 
-const COUNTS = { '分时': 0, '5日': 0, '日': 90, '周': 80, '月': 70, '季': 50, '年': 40, '1分': 120, '5分': 120, '15分': 90, '30分': 70, '60分': 48 };
+const COUNTS = { '分时': 0, '5日': 0, '日': 90, '周': 80, '月': 70, '季': 50, '年': 40, '5分': 120, '15分': 90, '30分': 70, '60分': 48 };
 
 function weekKey(d) {
   const t = new Date(d.getFullYear(), d.getMonth(), d.getDate());
@@ -135,14 +135,18 @@ function noonSplit(g) {
   return -1;
 }
 
-/* 分钟周期 K 线：把分钟序列按 N 分钟合成，跨日切分 */
+/* 最近若干交易日的原始分钟 K 线 */
 function makeMinuteCandleData(s, tf) {
   // Only source-provided one-minute OHLC is accepted. Price samples never become candles.
   if (tf !== '1分') return null;
-  const points = minuteGroups(s).slice(-MINUTE_DAYS).flatMap(g => g.pts);
+  const groups = minuteGroups(s).slice(-MINUTE_DAYS);
+  const points = groups.flatMap(g => g.pts);
   if (!points.length || points.some(m => !m.ohlc)) return null;
   const bars = points.map(m => ({ date: m.date, ...m.ohlc, v: m.v, amount:m.amount,...normalizeTradingExtras(m), label: m.day + ' ' + m.hhmm }));
-  const d = decorateCandles(bars, tf); d.labels = bars.map(b => b.label); return d;
+  const d = decorateCandles(bars, tf);
+  d.labels = bars.map(b => b.label);
+  d.sessionCount = groups.at(-1).pts.length;
+  return d;
 }
 
 /* 分时 / 5 日线：直接使用数据源提供的分钟序列，不做任何插值 */

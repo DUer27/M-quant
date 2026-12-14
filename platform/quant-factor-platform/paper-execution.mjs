@@ -10,6 +10,7 @@ export const paperDay=time=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shan
 const stable=value=>Array.isArray(value)?value.map(stable):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().map(key=>[key,stable(value[key])])):value;
 export const paperHash=value=>createHash('sha256').update(JSON.stringify(stable(value))).digest('hex');
 const policy=s=>({source:s.source,sourceBinding:s.sourceBinding,metadataVerified:s.metadataVerified,initialCash:s.initialCash,instruments:s.instruments,risk:s.risk,...(s.executionPolicy?{executionPolicy:s.executionPolicy}:{}),...(s.accountSetup?{accountSetup:s.accountSetup,accountName:s.accountName}:{})});
+export const paperPolicyHash=s=>paperHash(policy(s));
 const zeroFees=()=>({commission:0,transfer:0,stamp:0,total:0});
 export const openPaperOrders=s=>s.orders.filter(open);
 export function paperReservation(s) {
@@ -26,9 +27,13 @@ export function paperEquity(s) {
   let mv=0;for(const [code,p] of Object.entries(s.positions)){const quote=s.quotes[code];if(p.qty&&!quote)throw Error('持仓缺少已知估值，不能计算权益');mv+=p.qty*(quote?.last||0);}
   return {mv,total:s.cash+mv,pnl:s.cash+mv-s.initialCash};
 }
-export function newPaperExecution({source='virtual',codes=['SIM001','SIM002','SIM003'],initialCash=1000000,id=randomUUID(),time='2026-12-02T01:30:00.000Z',executionPolicy,provider='sina'}={}) {
+export function newPaperExecution(options={}) {return initializePaperExecution(options,false);}
+export function newEmptyPaperExecution({provider,initialCash,time}={}) {
+  return initializePaperExecution({source:'external',codes:[],executionPolicy:SNAPSHOT_POLICY,provider,initialCash,time},true);
+}
+function initializePaperExecution({source='virtual',codes=['SIM001','SIM002','SIM003'],initialCash=1000000,id=randomUUID(),time='2026-12-02T01:30:00.000Z',executionPolicy,provider='sina'},emptyDynamic) {
   if(!['virtual','external'].includes(source))throw Error('数据来源无效');
-  if(!Array.isArray(codes)||!codes.length||codes.length>50||new Set(codes).size!==codes.length||codes.some(code=>typeof code!=='string'||!(source==='virtual'?/^SIM\d{3}$/:/^(00|30|60)\d{4}$/).test(code)))throw Error('请选择1—50只符合来源的股票，虚拟样本代码为SIM加三位数字');
+  if(!Array.isArray(codes)||(!codes.length&&!(emptyDynamic===true&&source==='external'&&executionPolicy===SNAPSHOT_POLICY))||codes.length>50||new Set(codes).size!==codes.length||codes.some(code=>typeof code!=='string'||!(source==='virtual'?/^SIM\d{3}$/:/^(00|30|60)\d{4}$/).test(code)))throw Error('请选择1—50只符合来源的股票，虚拟样本代码为SIM加三位数字');
   if(typeof initialCash!=='number'||!Number.isFinite(initialCash)||initialCash<1000||initialCash>100000000||Math.abs(initialCash*100-Math.round(initialCash*100))>1e-5)throw Error('初始模拟资金需在1000元至1亿元之间，精确到分');const cash=Math.round(initialCash*100);
   if(!Number.isFinite(Date.parse(time)))throw Error('模拟时钟无效');
   const s={schema:'paper.execution.v1',id,revision:1,source,sourceBinding:source==='virtual'?'virtual.generator.v1':'external.pending-verification',clock:new Date(time).toISOString(),initialCash:cash,cash,dayOpeningEquity:cash,day:paperDay(time),
@@ -145,6 +150,24 @@ export function auditPaperExecution(s) {
     check(Object.keys(s.positions).sort().join(',')===s.instruments.map(i=>i.code).sort().join(','),'持仓股票池不一致');
     for(const [code,q] of Object.entries(s.quotes)){check(s.instruments.some(i=>i.code===code)&&q.source===s.sourceBinding&&q.code===code,'行情股票池或来源不一致');check(['last','bid','ask','lowerLimit','upperLimit'].every(k=>integer(q[k],1))&&q.bid<=q.ask&&q.lowerLimit<=q.last&&q.last<=q.upperLimit&&q.bid>=q.lowerLimit&&q.ask<=q.upperLimit,'已存行情价格异常');check(integer(q.sequence)&&Number.isFinite(Date.parse(q.sourceTime))&&Date.parse(q.sourceTime)<=Date.parse(s.clock),'已存行情时钟异常');}
     let cash=s.initialCash;const positions=Object.fromEntries(s.instruments.map(i=>[i.code,{qty:0,cost:0,lots:[]} ]));
+    // Reconstruct retired symbols too. They must really net to zero in the original fills.
+    const retired=s.accountSetup?.dynamic?s.accountSetup.retired:{};
+    if(s.accountSetup?.dynamic){
+      check(s.source==='external'&&s.executionPolicy===SNAPSHOT_POLICY&&['strategy','ai'].includes(s.accountSetup.namespace),'动态账户类型无效');
+      const changes=s.requests.filter(r=>r.action==='sync-universe');
+      let prior=null;
+      for(const r of changes){
+        const {checksum,...payload}=r;
+        check(checksum===paperHash(payload)&&(!prior||prior.policyHash===r.previousPolicyHash),'动态股票池变更回执校验失败');
+        prior=r;
+      }
+      check(prior?prior.policyHash===s.policyHash&&prior.identityHash===s.accountSetup.signalIdentityHash:!s.instruments.length&&!s.accountSetup.signalId,'动态股票池缺少对应变更回执');
+      for(const [code,last] of Object.entries(retired)){
+        check(/^(00|30|60)\d{4}$/.test(code)&&integer(last.sequence)&&(!last.sequence||Date.parse(last.sourceTime)<=Date.parse(s.clock)),'移出股票最后行情记录异常');
+        positions[code]={qty:0,cost:0,lots:[]};
+      }
+      check(openPaperOrders(s).every(o=>Object.hasOwn(s.positions,o.code)),'未结委托股票不能移出行情池');
+    }
     check(s.flows.length===s.trades.length,'成交流水数量不一致');
     for(const [index,t] of s.trades.entries()) {
       const o=s.orders.find(o=>o.id===t.orderId),p=positions[t.code],f=s.flows[index];check(!!o&&o.code===t.code&&o.side===t.side,'成交委托关联无效');check(t.amount===t.price*t.qty&&integer(t.qty,1),'成交金额无效');
@@ -155,7 +178,11 @@ export function auditPaperExecution(s) {
       if(t.side==='buy'){p.qty+=t.qty;p.cost+=t.amount+t.fees.total;p.lots.push({day:t.date,qty:t.qty});}
       else {check(p.qty>=t.qty,'卖出超过持仓');p.cost=Math.round(p.cost*(p.qty-t.qty)/p.qty);p.qty-=t.qty;let left=t.qty;for(const lot of p.lots){const take=Math.min(left,lot.qty);if(take)check(lot.day<t.date,'T+1违规');lot.qty-=take;left-=take;}p.lots=p.lots.filter(l=>l.qty>0);}
     }
-    check(cash===s.cash,'现金与流水不一致');for(const [code,p] of Object.entries(positions))check(JSON.stringify(p)===JSON.stringify(s.positions[code]),code+'持仓成本或批次不一致');
+    check(cash===s.cash,'现金与流水不一致');
+    for(const [code,p] of Object.entries(positions)){
+      if(!Object.hasOwn(s.positions,code)&&Object.hasOwn(retired,code))check(!p.qty&&!p.cost&&!p.lots.length,code+'仍有持仓，不能移出行情池');
+      else check(JSON.stringify(p)===JSON.stringify(s.positions[code]),code+'持仓成本或批次不一致');
+    }
     if(s.executionPolicy){const groups=new Map();for(const t of s.trades){const key=t.code+'|'+t.sequence+'|'+t.sourceTime,g=groups.get(key)||{qty:0,buy:0,sell:0,evidence:t.eventEvidence};g.qty+=t.qty;g[t.side]+=t.qty;groups.set(key,g);}for(const g of groups.values())check(g.qty<=g.evidence.availableVolume&&g.buy<=g.evidence.askSize&&g.sell<=g.evidence.bidSize,'报价模型同一事件容量被重复消费');}
     for(const o of s.orders) {
       const trades=s.trades.filter(t=>t.orderId===o.id);check(o.filled===trades.reduce((n,t)=>n+t.qty,0)&&o.notional===trades.reduce((n,t)=>n+t.amount,0),'委托累计成交不一致');
@@ -226,7 +253,7 @@ export function paperExecutionView(s,{now=new Date().toISOString()}={}) {
   if(!s)return {available:false,brokerExecutionAllowed:false};
   const held=paperReservation(s),equity=paperEquity(s),clock=s.source==='virtual'?s.clock:now;
   const positions=Object.entries(s.positions).map(([code,p])=>({code,name:s.instruments.find(i=>i.code===code).name,qty:p.qty,cost:p.qty?p.cost/p.qty/100:0,sellable:Math.max(0,p.lots.filter(l=>l.day<s.day).reduce((n,l)=>n+l.qty,0)-(held.shares[code]||0)),reservedShares:held.shares[code]||0,marketValue:p.qty*(s.quotes[code]?.last||0)/100,unrealized:(p.qty*(s.quotes[code]?.last||0)-p.cost)/100}));
-  return {available:true,id:s.id,accountName:s.accountName||null,accountSetup:s.accountSetup?{sourceKind:s.accountSetup.sourceKind,sourceHash:s.accountSetup.sourceHash,screenId:s.accountSetup.screenId||null,priceBasis:s.accountSetup.priceBasis||null,selectionDate:s.accountSetup.selectionDate||null,strategyId:s.accountSetup.strategyId,strategyVersion:s.accountSetup.strategyVersion,signalId:s.accountSetup.signalId,action:s.accountSetup.action,targets:s.accountSetup.targets,originalTargets:s.accountSetup.originalTargets,allocationScale:s.accountSetup.allocationScale??1,mapping:s.accountSetup.mapping}:null,revision:s.revision,strategyReceiptCount:s.strategyReceipts?.length||0,source:s.source,sourceBinding:s.sourceBinding,executionPolicy:s.executionPolicy||null,lastSnapshot:s.lastSnapshot||null,clock:s.clock,day:s.day,running:s.running,tradingEnabled:s.tradingEnabled,signalsEnabled:s.signalsEnabled,halted:s.halted,haltReason:s.haltReason,brokerExecutionAllowed:false,
+  return {available:true,id:s.id,accountName:s.accountName||null,accountSetup:s.accountSetup?{...(s.accountSetup.dynamic?{dynamic:true,signalIdentityHash:s.accountSetup.signalIdentityHash,signalDate:s.accountSetup.signalDate,expiresAt:s.accountSetup.expiresAt}:{}),sourceKind:s.accountSetup.sourceKind,sourceHash:s.accountSetup.sourceHash,screenId:s.accountSetup.screenId||null,priceBasis:s.accountSetup.priceBasis||null,selectionDate:s.accountSetup.selectionDate||null,strategyId:s.accountSetup.strategyId,strategyVersion:s.accountSetup.strategyVersion,signalId:s.accountSetup.signalId,action:s.accountSetup.action,targets:s.accountSetup.targets,originalTargets:s.accountSetup.originalTargets,allocationScale:s.accountSetup.allocationScale??1,mapping:s.accountSetup.mapping}:null,revision:s.revision,strategyReceiptCount:s.strategyReceipts?.length||0,source:s.source,sourceBinding:s.sourceBinding,executionPolicy:s.executionPolicy||null,lastSnapshot:s.lastSnapshot||null,clock:s.clock,day:s.day,running:s.running,tradingEnabled:s.tradingEnabled,signalsEnabled:s.signalsEnabled,halted:s.halted,haltReason:s.haltReason,brokerExecutionAllowed:false,
     cash:s.cash/100,availableCash:(s.cash-held.cash)/100,reservedCash:held.cash/100,initialCash:s.initialCash/100,total:equity.total/100,mv:equity.mv/100,pnl:equity.pnl/100,dayPnl:(equity.total-s.dayOpeningEquity)/100,unrealized:positions.reduce((n,p)=>n+p.unrealized,0),realized:(s.cash+Object.values(s.positions).reduce((n,p)=>n+p.cost,0)-s.initialCash)/100,positions,metadataVerified:s.metadataVerified,lastRequestId:s.requests.at(-1)?.id||null,
     quotes:s.instruments.map(i=>{const q=s.quotes[i.code];return {code:i.code,name:q?.name||i.name,problem:quoteProblem(s,i.code,clock),...(q?{last:q.last/100,bid:q.bid/100,ask:q.ask/100,lowerLimit:q.lowerLimit/100,upperLimit:q.upperLimit/100,sourceTime:q.sourceTime,receivedAt:q.receivedAt,sequence:q.sequence,status:q.status,phase:q.phase,availableVolume:q.availableVolume,cumulativeVolume:q.cumulativeVolume,deltaVolume:q.deltaVolume,baselineReset:q.baselineReset,securityStatusQuality:q.securityStatusQuality,modelNote:q.modelNote}:{} )};}),
     orders:s.orders.map(o=>({...o,price:o.price?o.price/100:null,cap:o.cap/100,notional:o.notional/100,reserve:o.reserve/100,fees:Object.fromEntries(Object.entries(o.fees).map(([k,v])=>[k,v/100]))})),trades:s.trades.map(t=>({...t,price:t.price/100,amount:t.amount/100,fees:Object.fromEntries(Object.entries(t.fees).map(([k,v])=>[k,v/100]))})),flows:s.flows.map(f=>({...f,amount:f.amount/100,balance:f.balance/100})),

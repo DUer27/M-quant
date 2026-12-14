@@ -48,6 +48,9 @@ function scheduleDraw() {
 function draw() {
   if(typeof renderNativeTradeCard==='function')renderNativeTradeCard();
   const d = state.data;
+  const minute = d?.tf === '1分';
+  $('#minuteTools').hidden = !minute;
+  $('#minuteChartNote').hidden = !minute;
   if (!CW || !CH) return;
   if (!d || (d.mode === "line" ? !d.points.length : !d.bars.length)) {
     state.geom = null;
@@ -69,7 +72,7 @@ function draw() {
   const lineMode = d.mode === 'line';
   const padL = lineMode ? 54 : 8;
   const padR = 62;
-  const padT = 24;
+  const padT = minute ? Math.max(28, ($('#legend').offsetHeight || 0) + 10) : 24;
   const padB = 20;
   const innerW = CW - padL - padR;
   const innerH = CH - padT - padB;
@@ -98,13 +101,66 @@ function draw() {
 
 /* ---------- K线 ---------- */
 function candleMinCount(width,total) {return Math.min(total,Math.max(8,Math.ceil(width/24)));}
+function candleDirection(bar,previousClose){return bar.c===bar.o?(bar.c>previousClose?1:bar.c<previousClose?-1:0):bar.c>bar.o?1:-1;}
+function minutePriceScale(low, high, tick = .01, height = 200) {
+  // 价格按整档计算。给上下影线留边，窄幅时仍逐分标价。
+  const lo = Math.floor(low / tick + 1e-7), hi = Math.ceil(high / tick - 1e-7);
+  const span = Math.max(6, hi - lo + Math.max(2, Math.ceil((hi - lo) * .16)));
+  const bottom = Math.max(0, (hi + lo - span) / 2), top = bottom + span;
+  const intervals = clamp(Math.floor(height / 23), 2, 8);
+  const step = Math.max(1, Math.ceil((span - 2) / intervals));
+  const price = n => Number((n * tick).toFixed(8));
+  const ticks = [];
+  for (let n = Math.ceil((bottom + .25) / step) * step; n <= top - .25; n += step) ticks.push(price(n));
+  return { min: price(bottom), max: price(top), ticks };
+}
+
+function updateMinuteTools(d, start, end) {
+  const first = d.labels[start], last = d.labels[end];
+  const sameDate = first.slice(0, 10) === last.slice(0, 10);
+  const range = first + ' – ' + last.slice(sameDate ? 11 : 0);
+  const text = range + '  ·  ' + (end - start + 1) + '/' + d.bars.length + '根';
+  const note = $('#minuteChartNote');
+  if (note.textContent !== text) note.textContent = text;
+  $('#minuteRecent').setAttribute('aria-pressed', String(state.view.minuteRange === 'recent'));
+  $('#minuteSession').setAttribute('aria-pressed', String(state.view.minuteRange === 'session'));
+  $('#minuteMA').setAttribute('aria-pressed', String(state.ui.minuteMA));
+}
+
+function minuteAxisLabels(d, { start, end, step, xOf }, g) {
+  const labels = [];
+  const interval = [5, 10, 15, 30, 60].find(n => n * step >= 68) || 60;
+  const multiDay = d.labels[start].slice(0, 10) !== d.labels[end].slice(0, 10);
+  let previous;
+  for (let i = start; i <= end; i++) {
+    const stamp = d.labels[i], time = stamp.slice(-5), day = stamp.slice(0, 10);
+    const newDay = previous && previous.slice(0, 10) !== day;
+    const afternoon = previous && previous.slice(-5) < '13:00' && time >= '13:00';
+    if (newDay || afternoon) {
+      const x = xOf(i) - step / 2;
+      drawDashed(x, g.priceTop, x, g.subBot, chartInk('#45536a','#aec2d4'));
+    }
+    previous = stamp;
+    if (i !== start && i !== end && !newDay && !afternoon && Number(time.slice(3)) % interval) continue;
+    const text = multiDay ? stamp.slice(5) : time;
+    const gap = multiDay ? 100 : 54;
+    if (i !== end && xOf(end) - xOf(i) < gap) continue;
+    if (labels.length && xOf(i) - labels.at(-1).x < gap) continue;
+    labels.push({ x: xOf(i), text });
+  }
+  return labels;
+}
 function drawCandleChart(d, g) {
   const bars = d.bars;
   const total = bars.length;
-  let count = clamp(state.view.count, candleMinCount(g.innerW,total), total);
-  let end = state.view.end == null ? total - 1 : clamp(state.view.end, count - 1, total - 1);
-  let start = Math.max(0, end - count + 1);
-  count = end - start + 1;
+  const minute = d.tf === '1分', symbol = market.get(state.code);
+  const range = minute && state.view.minuteRange;
+  // 自动视图随布局调整，手动缩放或拖动后保持用户选取的范围。
+  const count = range === 'session' ? d.sessionCount
+    : clamp(range === 'recent' ? Math.floor(g.innerW / 11) : state.view.count, candleMinCount(g.innerW, total), total);
+  const end = state.view.end == null ? total - 1 : clamp(state.view.end, count - 1, total - 1);
+  const start = end - count + 1;
+  if (minute) updateMinuteTools(d, start, end);
   const step = Math.min(24,g.innerW / count),dataL=g.plotR-step*count;
 
   let min = Infinity, max = -Infinity;
@@ -122,9 +178,15 @@ function drawCandleChart(d, g) {
     }
   }
   if(typeof nativeTradePrices==='function')for(const price of nativeTradePrices(bars,start,end)){min=Math.min(min,price);max=Math.max(max,price);}
-  const span = max - min || max * 0.02;
-  min -= span * 0.07;
-  max += span * 0.07;
+  const scale = minute ? minutePriceScale(min, max, symbol?.tick, g.priceBot - g.priceTop) : null;
+  if (scale) {
+    min = scale.min;
+    max = scale.max;
+  } else {
+    const span = max - min || max * 0.02;
+    min -= span * 0.07;
+    max += span * 0.07;
+  }
 
   const yOf = v => g.priceTop + (max - v) / (max - min) * (g.priceBot - g.priceTop);
   const xOf = i => dataL + (i - start + 0.5) * step;
@@ -132,57 +194,61 @@ function drawCandleChart(d, g) {
   state.geom = { mode: 'candle', plotL: g.plotL, plotR: g.plotR, dataL,plotW: g.innerW, step, start, end, count, priceTop: g.priceTop, priceBot: g.priceBot, volTop: g.volTop, volBot: g.volBot, yMin: min, yMax: max, yOf, xOf };
   if(typeof updateNativeTradeRange==='function')updateNativeTradeRange(d,state.geom);
 
-  const dp = (market.get(state.code) || { dp: 2 }).dp;
-  ctx.font = fontOf(10);
+  const dp = symbol?.dp ?? 2;
+  ctx.font = fontOf(minute ? 11 : 10);
   ctx.textAlign = 'right';
   ctx.textBaseline = 'middle';
-  for (let i = 0; i <= 4; i++) {
-    const y = g.priceTop + (g.priceBot - g.priceTop) * i / 4;
-    const val = max - (max - min) * i / 4;
-    drawDashed(g.plotL, y, g.plotR, y, 'rgba(35,46,63,.55)');
+  const priceTicks=scale?scale.ticks:Array.from({length:5},(_,i)=>max-(max-min)*i/4);
+  const marker = minute ? bars[clamp(state.hover ?? end, start, end)].c : null;
+  for (const val of priceTicks) {
+    const y = yOf(val);
+    drawDashed(g.plotL, y, g.plotR, y, minute ? chartInk('#2b3c51','#cfdae6') : 'rgba(35,46,63,.55)');
     ctx.fillStyle = '#5b6879';
-    ctx.fillText(fmt(val, dp), CW - 8, y);
+    if (!minute || Math.abs(y - yOf(marker)) >= 14) ctx.fillText(fmt(val, dp), CW - 8, y);
   }
 
-  /* 蜡烛图：影线两批 + 实体两批，各一次 path，避免逐根绘制 */
-  const cw = Math.max(1, Math.min(18, step * 0.72));
-  const bw = Math.max(1, Math.round(cw));
-  const yTopOf = i => Math.round(yOf(Math.max(bars[i].o, bars[i].c)));
-  const yBotOf = i => Math.round(yOf(Math.min(bars[i].o, bars[i].c)));
-  ctx.lineWidth = Math.max(1, Math.min(1.5, step * 0.11));
-  for (let pass = 0; pass < 2; pass++) {
-    const wantUp = pass === 0;
-    ctx.strokeStyle = wantUp ? UP_COLOR : DOWN_COLOR;
+  // 在设备像素上对齐实体、上下影线和十字星。空心阳线内部保持空白。
+  const px = value => Math.round(value * DPR) / DPR;
+  const cw = Math.max(1 / DPR, px(Math.min(18, step * (minute ? .7 : .72))));
+  const wick = Math.max(1 / DPR, px(Math.min(1.2, step * .22)));
+  const direction = i => candleDirection(bars[i], bars[i-1]?.c ?? symbol?.prevClose ?? bars[i].o);
+  const candleColors = minute
+    ? { 1: '#e84555', '-1': '#0aa47d', 0: chartInk('#a3adbd','#64788d') }
+    : { 1: UP_COLOR, '-1': DOWN_COLOR, 0: chartInk('#a3adbd','#65778a') };
+  for (const trend of [1, -1, 0]) {
+    ctx.fillStyle = candleColors[trend];
     ctx.beginPath();
     for (let i = start; i <= end; i++) {
-      const b = bars[i];
-      if (!b || (b.c >= b.o) !== wantUp) continue;
-      const x = Math.round(xOf(i)) + 0.5;
-      ctx.moveTo(x, Math.round(yOf(b.h)) + 0.5);
-      ctx.lineTo(x, Math.round(yOf(b.l)) + 0.5);
+      if (direction(i) !== trend) continue;
+      const b = bars[i], x = xOf(i);
+      const left = px(x - cw / 2), stem = px(x - wick / 2);
+      const high = px(yOf(b.h)), low = px(yOf(b.l));
+      const top = px(yOf(Math.max(b.o, b.c))), bottom = px(yOf(Math.min(b.o, b.c)));
+      if (high < top) ctx.rect(stem, high, wick, top - high);
+      if (low > bottom) ctx.rect(stem, bottom, wick, low - bottom);
+      if (b.o === b.c) {
+        const thickness = px(minute ? 2 : 1.5);
+        ctx.rect(left, px(top - thickness / 2), cw, thickness);
+      } else if (state.ui.hollow && trend === 1 && cw > 2 * wick && bottom - top > 2 * wick) {
+        ctx.rect(left, top, cw, wick);
+        ctx.rect(left, bottom - wick, cw, wick);
+        ctx.rect(left, top + wick, wick, bottom - top - 2 * wick);
+        ctx.rect(left + cw - wick, top + wick, wick, bottom - top - 2 * wick);
+      } else {
+        ctx.rect(left, top, cw, Math.max(1 / DPR, bottom - top));
+      }
     }
-    ctx.stroke();
-  }
-  for (let pass = 0; pass < 2; pass++) {
-    const wantUp = pass === 0;
-    const color = wantUp ? UP_COLOR : DOWN_COLOR;
-    ctx.beginPath();
-    for (let i = start; i <= end; i++) {
-      const b = bars[i];
-      if (!b || (b.c >= b.o) !== wantUp) continue;
-      ctx.rect(Math.round(xOf(i) - bw / 2) + 0.5, yTopOf(i) + 0.5, Math.max(1, bw - 1), Math.max(1, yBotOf(i) - yTopOf(i)));
-    }
-    if (state.ui.hollow && wantUp) { ctx.strokeStyle = color; ctx.lineWidth = 1; ctx.stroke(); }
-    else { ctx.fillStyle = color; ctx.fill(); }
+    ctx.fill();
   }
 
+  if (minute) drawAxisTag(CW - 5, yOf(marker), fmt(marker, dp), '#395c7d');
   const lineW = Math.max(1, Math.min(1.4, step * 0.09));
   ctx.save();
   ctx.beginPath();
   ctx.rect(g.plotL, g.priceTop, g.innerW, g.priceBot - g.priceTop);
   ctx.clip();
   for (const k of [5, 10, 20, 30, 60]) {
-    if (!state.ui.ma[k]) continue;
+    if (!state.ui.ma[k] || (minute && !state.ui.minuteMA)) continue;
     const arr = d.ma[k];
     ctx.strokeStyle = MA_COLORS[k];
     ctx.lineWidth = lineW;
@@ -222,21 +288,23 @@ function drawCandleChart(d, g) {
   ctx.textAlign = 'left';
   ctx.fillStyle = '#4b5768';
   ctx.font = fontOf(9.5);
-  ctx.fillText('VOL', g.plotL, g.volTop + 8);
+  const volumeIndex = clamp(state.hover ?? end, start, end);
+  ctx.fillText(minute ? 'VOL  ' + fmtHand(bars[volumeIndex].v) : 'VOL', g.plotL, g.volTop + 8);
   for (let i = start; i <= end; i++) {
     const b = bars[i];
     const x = xOf(i);
-    const h = (b.v / vmax) * (g.volBot - g.volTop - 4);
-    ctx.fillStyle = b.c >= b.o ? 'rgba(255,77,94,.55)' : 'rgba(18,201,140,.55)';
-    ctx.fillRect(Math.round(x - cw / 2), g.volBot - h, Math.max(1, Math.round(cw)), h);
+    const h = (b.v / vmax) * Math.max(1, g.volBot - g.volTop - (minute ? 16 : 4));
+    ctx.fillStyle = minute ? candleColors[direction(i)] + 'a6'
+      : b.c >= b.o ? 'rgba(255,77,94,.55)' : 'rgba(18,201,140,.55)';
+    ctx.fillRect(px(x - cw / 2), g.volBot - h, cw, h);
   }
 
   /* 副图 */
   drawSub(d, g, { start, end, step, xOf });
 
   /* 时间轴 */
-  const labels = [];
-  const nLab = Math.min(6, count);
+  const labels = minute ? minuteAxisLabels(d, state.geom, g) : [];
+  const nLab = minute ? 0 : Math.min(6, count);
   for (let k = 0; k < nLab; k++) {
     const idx = Math.round(start + (count - 1) * k / Math.max(1, nLab - 1));
     labels.push({ x: xOf(idx), text: d.labels[idx] || '' });
@@ -251,6 +319,7 @@ function drawCandleChart(d, g) {
 function drawSub(d, g, v) {
   const { start, end, step, xOf } = v;
   const top = g.subTop, bot = g.subBot;
+  const selected = clamp(state.hover ?? end, start, end);
   if (bot - top < 20) return;
 
   ctx.textAlign = 'left';
@@ -263,8 +332,9 @@ function drawSub(d, g, v) {
     for (let i = start; i <= end; i++) {
       mx = Math.max(mx, Math.abs(dif[i]), Math.abs(dea[i]), Math.abs(hist[i]));
     }
-    const zero = (top + bot) / 2;
-    const yOf = x => zero - x / mx * (bot - top) * 0.46;
+    const histTop = d.tf === '1分' && bot - top >= 46 ? top + 15 : top;
+    const zero = (histTop + bot) / 2;
+    const yOf = x => zero - x / mx * (bot - histTop) * 0.46;
     drawDashed(g.plotL, zero, g.plotR, zero, 'rgba(35,46,63,.6)');
     const bw = Math.max(1, Math.min(8, step * 0.6));
     for (let i = start; i <= end; i++) {
@@ -284,13 +354,14 @@ function drawSub(d, g, v) {
       }
       ctx.stroke();
     });
-    const i = state.hover != null ? state.hover : d.bars.length - 1;
-    const txt = 'MACD(12,26,9)  DIF ' + fmt(dif[i] || 0, 2) + '  DEA ' + fmt(dea[i] || 0, 2) + '  MACD ' + fmt(hist[i] || 0, 2);
+    const i = selected;
+    const precision = d.tf === '1分' && mx < .1 ? 4 : 2;
+    const txt = 'MACD(12,26,9)  DIF ' + fmt(dif[i] || 0, precision) + '  DEA ' + fmt(dea[i] || 0, precision) + '  MACD ' + fmt(hist[i] || 0, precision);
     ctx.fillStyle = '#6b7889';
     ctx.fillText(txt, g.plotL + 2, top + 8);
     ctx.fillStyle = '#8b98a9';
     ctx.textAlign = 'right';
-    ctx.fillText(fmt(mx, 2), CW - 8, top + 8);
+    ctx.fillText(fmt(mx, precision), CW - 8, top + 8);
     return;
   }
 
@@ -319,7 +390,7 @@ function drawSub(d, g, v) {
       }
       ctx.stroke();
     });
-    const i = state.hover != null ? state.hover : d.bars.length - 1;
+    const i = selected;
     ctx.textAlign = 'left';
     ctx.fillStyle = '#6b7889';
     ctx.fillText('KDJ(9,3,3)  K ' + fmt(d.kdj.K[i] || 0, 2) + '  D ' + fmt(d.kdj.D[i] || 0, 2) + '  J ' + fmt(d.kdj.J[i] || 0, 2), g.plotL + 2, top + 8);
@@ -347,7 +418,7 @@ function drawSub(d, g, v) {
       }
       ctx.stroke();
     });
-    const i = state.hover != null ? state.hover : d.bars.length - 1;
+    const i = selected;
     ctx.textAlign = 'left';
     ctx.fillStyle = '#6b7889';
     ctx.fillText('RSI(' + '6,12,24' + ')  ' + fmt(d.rsi['6'][i] || 0, 2) + ' / ' + fmt(d.rsi['12'][i] || 0, 2) + ' / ' + fmt(d.rsi['24'][i] || 0, 2), g.plotL + 2, top + 8);
@@ -373,7 +444,7 @@ function drawSub(d, g, v) {
       if (!st) { ctx.moveTo(x, y); st = true; } else ctx.lineTo(x, y);
     }
     ctx.stroke();
-    const i = state.hover != null ? state.hover : d.bars.length - 1;
+    const i = selected;
     ctx.textAlign = 'left';
     ctx.fillStyle = '#6b7889';
     ctx.fillText('WR(14)  ' + fmt(d.wr[i] || 0, 2), g.plotL + 2, top + 8);
@@ -402,7 +473,7 @@ function drawSub(d, g, v) {
       }
       ctx.stroke();
     });
-    const i = state.hover != null ? state.hover : d.bars.length - 1;
+    const i = selected;
     ctx.textAlign = 'left';
     ctx.fillStyle = '#6b7889';
     ctx.fillText('DMI(14,6)  PDI ' + fmt(d.dmi.pdi[i] || 0, 2) + '  MDI ' + fmt(d.dmi.mdi[i] || 0, 2) + '  ADX ' + fmt(d.dmi.adx[i] || 0, 2), g.plotL + 2, top + 8);
@@ -440,7 +511,7 @@ function drawSub(d, g, v) {
       if (i === start) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     }
     ctx.stroke();
-    const i = state.hover != null ? state.hover : d.bars.length - 1;
+    const i = selected;
     ctx.textAlign = 'left';
     ctx.fillStyle = '#6b7889';
     ctx.fillText('OBV  ' + fmtHandShort(d.obv[i] || 0) + ' 手', g.plotL + 2, top + 8);
@@ -621,9 +692,10 @@ function drawCrosshairCandle(d, v) {
   if (!b) return;
   const x = v.xOf(i);
   const y = v.yOf(b.c);
-  drawDashed(x, v.g.priceTop, x, v.g.volBot, 'rgba(200,214,232,.40)');
-  drawDashed(v.g.plotL, y, v.g.plotR, y, 'rgba(200,214,232,.40)');
-  const s = market.get(state.code);
-  drawAxisTag(CW - 6, y, fmt(b.c, s.dp), b.c >= b.o ? '#ff4d5e' : '#12c98c');
+  const minute = d.tf === '1分';
+  const ink = minute ? chartInk('#8296ae','#7794af') : 'rgba(200,214,232,.40)';
+  drawDashed(x, v.g.priceTop, x, minute ? v.g.subBot : v.g.volBot, ink);
+  drawDashed(v.g.plotL, y, v.g.plotR, y, ink);
+  if (!minute) drawAxisTag(CW - 6, y, fmt(b.c, market.get(state.code).dp), b.c >= b.o ? '#ff4d5e' : '#12c98c');
   drawTimeTag(x, CH - 9, d.labels[i] || '', v.g);
 }

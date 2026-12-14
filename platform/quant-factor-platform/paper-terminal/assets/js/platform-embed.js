@@ -1,8 +1,8 @@
 /* UI-only bridge for existing observation and historical simulation pages. */
 (()=>{
-  if(window.parent===window)return;
+  const embedded=window.parent!==window;
   // A legacy link may omit the query flag while still running inside a frame.
-  document.documentElement.dataset.embedded='true';
+  if(embedded)document.documentElement.dataset.embedded='true';
   const query=new URLSearchParams(location.search),terminal=!!document.getElementById('paperApp');
   const pages=['flow','screen','setup','execution','plan','monitor','review','accounts','tools','manual','orders','virtual','observe','replay','data','autosync','backtest','step'];
   const paperPage=hash=>hash==='#paper'?'flow':/^#paper\/([a-z]+)$/.exec(hash)?.[1];
@@ -14,8 +14,9 @@
     if(control?.getAttribute('aria-pressed')!=='true')control?.click();
     page=next;
   }
-  const nav=document.createElement('nav');nav.className='platform-paper-back';nav.setAttribute('aria-label','模拟盘导航');nav.innerHTML='<a href="/#paper" target="_top">← 返回模拟盘逻辑链</a>';
+  const nav=document.createElement('nav');nav.className='platform-paper-back';nav.setAttribute('aria-label','模拟盘导航');nav.innerHTML='<a class="paper-return-button" href="/#paper" target="_top">← 返回模拟盘逻辑链</a><span>模拟盘 / '+(terminal?'行情与历史模拟':page==='data'?'回测同步数据':'回测联动')+'</span>';
   document.body.prepend(nav);
+  if(!embedded)return;
   document.addEventListener('click',event=>{
     const a=event.target.closest?.('a[href]');if(!a||event.defaultPrevented||event.button>0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||a.hasAttribute('download')||a.getAttribute('href')?.startsWith('#')||(a.target&&!['_self','_top','_parent'].includes(a.target)))return;
     const url=new URL(a.href,location.href);if(url.origin!==location.origin)return;
@@ -30,7 +31,7 @@
   },true);
   window.addEventListener('message',event=>{
     if(event.origin!==location.origin||event.source!==window.parent||event.data?.type!=='paper-workspace:navigate')return;
-    if(terminal)selectTerminal(event.data.page);
+    if(terminal){selectTerminal(event.data.page);if(event.data.page==='observe'&&event.data.source==='strategy-collection'&&document.getElementById('marketSource')?.value!=='strategy-collection'&&typeof selectPaperSource==='function')selectPaperSource('strategy-collection');}
   });
   function initialize(){if(terminal&&page==='replay')selectTerminal('replay');}
   if(terminal)for(const [id,next]of [['modeObserve','observe'],['modeReplay','replay']])document.getElementById(id)?.addEventListener('click',()=>{page=next;post({type:'paper-workspace:route',page});});

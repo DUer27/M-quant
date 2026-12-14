@@ -15,18 +15,20 @@ export function mountPaperWorkspace({root=document.querySelector('#paper-view'),
   if(!root)return;
   const flow=root.querySelector('#paper-flow'),panel=root.querySelector('#paper-function');
   const frames=new Map(Object.entries({desk:'#paper-function-frame',terminal:'#paper-terminal-frame',autosync:'#paper-autosync-frame',backtest:'#paper-backtest-frame',step:'#paper-step-frame',data:'#paper-data-frame'}).map(([kind,selector])=>[kind,{element:root.querySelector(selector),loaded:false,lastHeight:0}]).filter(([,entry])=>entry.element));
-  let activeKind=null;
+  let activeKind=null,observationSource=null;
   function loadFrame(entry,url){
     entry.loaded=false;entry.url=url;entry.element.setAttribute('src',url);
   }
   function sync(){
     const page=parsePaperHash(host.location.hash);if(!page||!root.classList.contains('active'))return;
     flow.hidden=page!=='flow';panel.hidden=page==='flow';root.dataset.page=page;
+    if(page!=='observe')observationSource=null;
     if(page==='flow')return;
     const route=paperFrameRoute(page),entry=frames.get(route.kind);if(!entry)return;activeKind=route.kind;
     for(const [kind,item] of frames)item.element.hidden=kind!==activeKind;
-    if(!entry.element.getAttribute('src'))loadFrame(entry,route.url);
-    else if(entry.loaded)entry.element.contentWindow?.postMessage({type:'paper-workspace:navigate',page:route.page,target:route.target},host.location.origin);
+    const source=page==='observe'?observationSource:null;
+    if(!entry.element.getAttribute('src'))loadFrame(entry,route.url+(source?'&source='+source:''));
+    else if(entry.loaded){entry.element.contentWindow?.postMessage({type:'paper-workspace:navigate',page:route.page,target:route.target,...(source?{source}:{})},host.location.origin);observationSource=null;}
   }
   function message(event){
     if(event.origin!==host.location.origin)return;
@@ -38,12 +40,14 @@ export function mountPaperWorkspace({root=document.querySelector('#paper-view'),
       if(height!==entry.lastHeight){entry.lastHeight=height;frame.style.height=height+'px';}return;
     }
     if(data?.type!=='paper-workspace:route'||!entry.loaded||kind!==activeKind||!root.classList.contains('active')||parsePaperHash(host.location.hash)==='flow'||!['flow',...paperPages].includes(data.page))return;
+    if(data.source!==undefined){if(data.page!=='observe'||data.source!=='strategy-collection')return;observationSource=data.source;}
     if(data.accountId!==undefined){
       if(data.page!=='autosync'||typeof data.accountId!=='string'||!/^[a-f0-9-]{36}$/.test(data.accountId))return;
       const target=frames.get('autosync');if(!target)return;loadFrame(target,paperFrameRoute('autosync').url+'&autoAccount='+encodeURIComponent(data.accountId));
     }
     const hash=data.page==='flow'?'#paper':'#paper/'+data.page;
     if(host.location.hash!==hash){host.location.hash=hash;host.scrollTo?.({top:0,behavior:'instant'});}
+    else if(observationSource)sync();
   }
   for(const [kind,entry] of frames){
     entry.onLoad=()=>{

@@ -25,7 +25,11 @@ th,thead{background:#f2f6fa;color:#536a80}td,th{border-color:var(--line)}#quotes
 .legend,.chart-tip,.tip,.chart-tooltip{color:var(--text);background:#ffffffed;border-color:var(--line)}
 .ix:hover,.watch-item:hover,.wl-row:hover{background:#f0f6fc}.watch-item.on,.wl-row.on{background:#eaf3fb}.up{color:var(--up)}.down{color:var(--down)}
 .strategy-log-table th,.table-wrap th{background:#f1f5fa;color:var(--muted)}.spec-row b,.set-note{color:#6c7e90}.terminal-more button{background:#fff}
-.platform-paper-back{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 14px;padding:0 0 10px;border-bottom:1px solid var(--line);font-size:12px}.platform-paper-back a{color:#236694;text-decoration:none}
+.platform-paper-back{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px 0;background:var(--bg);border-bottom:1px solid var(--line);font-size:12px}
+:is(.platform-paper-back, .paper-layout) > a.paper-return-button:not([hidden]){display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border:1px solid #146eb4;border-radius:7px;background:#146eb4;color:#fff;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 2px 5px #146eb41f}
+:is(.platform-paper-back, .paper-layout) > a.paper-return-button:not([hidden]):hover{background:#0d5d9b}
+:is(.platform-paper-back, .paper-layout) > a.paper-return-button:not([hidden]):focus-visible{outline:3px solid #79b9ec;outline-offset:3px}
+.platform-paper-back>span{color:var(--muted)}
 html[data-embedded="true"] .workspace{padding:0;max-width:none}.platform-paper-back~.workspace .page-head{margin-top:8px}
 html[data-embedded="true"]:has(#paperApp),html[data-embedded="true"]:has(#paperApp) body{height:auto}
 html[data-embedded="true"] .app{min-width:0;max-width:100%;height:auto;min-height:0;padding:0;background:transparent}
@@ -35,3 +39,20 @@ html[data-embedded="true"] .app .dock{height:320px;min-height:320px}
 
 html[data-embedded="true"] label[for="execution-mode"],html[data-embedded="true"] #execution-mode{display:none}
 .strategy-collection-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 12px;margin:8px 0;background:#edf5fc;border:1px solid var(--line);border-radius:7px;font-size:12px}.strategy-collection-controls[hidden]{display:none}.strategy-collection-controls p{margin:5px 0}.strategy-collection-controls>div:last-child{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.strategy-collection-controls small{display:block;line-height:1.7}.strategy-collection-controls button{padding:7px 10px}#paperApp[data-strategy-source="true"] #paperOverview,#paperApp[data-strategy-waiting="true"]>.workspace{display:none}
+.minute-tools{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;padding:6px 10px 3px;color:#526981;font:11px var(--mono)}
+.minute-tools[hidden],.chart-foot .minute-hint,.minute-tools:not([hidden])~.chart-foot .hint:not(.minute-hint){display:none}
+.minute-tools:not([hidden])~.chart-foot .minute-hint{display:inline}
+.minute-tools>span{margin-right:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.minute-tools [role="group"]{display:flex;border-radius:4px;border:1px solid #dce4ed;overflow:hidden}
+.minute-tools button{font:11px/22px "Microsoft YaHei",sans-serif;padding:0 10px;border:0;border-radius:0;color:#526981;cursor:pointer}
+.minute-tools #minuteMA{border:1px solid #dce4ed;border-radius:4px}
+.minute-tools button[aria-pressed="true"]{color:#146eb4;background:#e2effa;font-weight:600}
+.minute-tools button:focus-visible{outline:2px solid #146eb4;outline-offset:-2px}
+.chart-body .legend{text-shadow:none}
+.minute-tools:not([hidden])+.chart-body .legend{color:#496179;font-size:11px;gap:3px 12px;max-width:calc(100% - 20px)}
+.minute-tools:not([hidden])+.chart-body .chart-badge{display:none}
+.minute-tools:not([hidden])+.chart-body{container-type:inline-size}
+.minute-tools:not([hidden])+.chart-body .chart-basis{bottom:auto;top:4px;right:4px;font-size:10px;background:transparent;color:#5b7085;max-width:36%}
+@container (max-width:630px){
+  .minute-tools:not([hidden])+.chart-body .chart-basis{top:auto;bottom:20px;background:#ffffffed;max-width:54%}
+}

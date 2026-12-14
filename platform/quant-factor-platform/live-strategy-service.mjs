@@ -97,7 +97,8 @@ export function createLiveStrategyService({projectRoot,marketCenter,parseCsv,now
   async function once(body){
     guard(body);if(state.running)fail('自动策略已开启，不必重复获取');prepareForCurrentDay();
     const token=epoch,accountId=state.accountId,codes=[...state.config.codes];
-    const result=await marketCenter.once({codes:[...new Set([...marketCenter.status().collection.codes,...codes])]});
+    const result=await marketCenter.once({codes,isolated:true});
+    if(result.cancelled)fail('行情请求已取消');
     if(token!==epoch||state.running||state.accountId!==accountId)fail('行情检查期间账户状态已变化，请刷新');
     if(result.error)fail('行情检查失败：'+result.error);
     const selected={...result.batch,codes,providers:(result.batch?.providers||[]).map(p=>({...p,data:(p.data||[]).filter(q=>codes.includes(q.code))}))};

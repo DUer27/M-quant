@@ -1,0 +1,18 @@
+#paperLayout[data-dynamic="true"] {display:block!important;padding:12px 16px 20px!important;max-width:1600px;margin:auto}
+#paperLayout[data-dynamic="true"] > :not(#strategyBar,#strategyWorkflow),
+#paperLayout #strategyBar[hidden],#paperLayout #strategyWorkflow[hidden]{display:none!important}
+#paperLayout #strategyBar {display:flex;align-items:center;gap:16px;margin:0 0 16px;min-height:40px;font-size:13px}
+#strategyBar a {color:#23669b;text-decoration:none}
+#strategyBar h1{font-size:18px;font-weight:650;line-height:1.4;color:#142f4c;margin:0;border-left:1px solid #d4e0ed;padding-left:16px}
+#strategyBar button {margin-left:auto;border:1px solid #ceddec;background:white;color:#204d7d;padding:7px 14px;min-height:36px;border-radius:7px;font-size:13px}
+#strategyBar button:hover {background:#eaf4ff}
+#paperLayout[data-dynamic="false"] #strategyBar {position:absolute;top:10px;right:27%;left:26%;justify-content:center}
+#paperLayout[data-dynamic="false"] #strategyBar :is(a,h1) {display:none}
+#paperLayout[data-dynamic="false"] #strategySwitch {margin:auto}
+@media(max-width:670px){
+  #paperLayout[data-dynamic="true"] {padding:8px!important}
+  #paperLayout #strategyBar {gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  #strategyBar h1{display:none}
+  #paperLayout[data-dynamic="false"] #strategyBar {position:static;grid-column:1/-1;grid-row:1;margin:0}
+  #paperLayout[data-dynamic="false"] #strategySwitch {margin:0 auto}
+}

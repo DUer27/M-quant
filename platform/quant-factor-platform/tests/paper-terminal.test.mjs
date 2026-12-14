@@ -52,3 +52,96 @@ test('changing sources chooses a supported chart without resetting account',()=>
   assert.equal(t.run('state.tf'),'1分');assert.equal(t.run('state.view.end'),null);assert.equal(t.run('acc.cash'),4321);
   t.load(feed('history'));assert.equal(t.run('state.tf'),'日');assert.equal(t.run('acc.cash'),4321);
 });
+
+function minuteFixture() {
+  const f = feed('network');
+  f.symbols[0].min=Array.from({length:238},(_,i)=>{const minute=i<119?571+i:780+i-119,time=String(Math.floor(minute/60)).padStart(2,'0')+':'+String(minute%60).padStart(2,'0');return {t:'2026-12-01 '+time,o:4.27,h:4.28,l:4.26,c:4.27,v:i+1,amount:100};});
+  f.symbols[0].day = [];
+  f.symbols[0].quote = {last:4.27,open:4.27,high:4.28,low:4.26,volume:1,amount:100};
+  return f;
+}
+
+test('minute candles fit the latest bars first and keep a full trading session one click away',()=>{
+  const t = terminal();
+  assert.equal(t.load(minuteFixture()),true);
+  t.run("setTimeframe('1分');measure();draw()");
+  assert.equal(t.run('state.geom.end'),237);
+  assert.equal(t.run('state.geom.count'),75);
+  assert.ok(t.run('state.geom.step >= 11'));
+  assert.match(t.nodes.get('minuteChartNote').textContent,/75\/238根/);
+  assert.match(t.nodes.get('legend').innerHTML,/开 .*4\.27/);
+  assert.doesNotMatch(t.nodes.get('legend').innerHTML,/MA5/);
+  t.nodes.get('minuteMA').click();
+  assert.match(t.nodes.get('legend').innerHTML,/MA5 4\.270/);
+  assert.equal(t.nodes.get('minuteMA')['aria-pressed'],'true');
+  t.nodes.get('minuteSession').click();
+  assert.equal(t.run('state.geom.count'),238);assert.equal(t.run('state.geom.start'),0);assert.equal(t.run('state.data.bars[0].o'),4.27);assert.equal(t.run('state.data.bars[0].h'),4.28);assert.equal(t.run('state.data.bars[0].v'),1);assert.equal(t.run('state.data.bars.at(-1).v'),238);
+  assert.equal(t.run('candleDirection({o:4.27,c:4.27},4.27)'),0);assert.equal(t.run('candleDirection({o:4.27,c:4.27},4.26)'),1);assert.equal(t.run('candleDirection({o:4.27,c:4.27},4.28)'),-1);
+  const axis=JSON.parse(t.run('JSON.stringify(minutePriceScale(4.26,4.30,.01))'));
+  assert.ok(axis.min<4.26 && axis.max>4.30);
+  assert.deepEqual(axis.ticks,[4.26,4.27,4.28,4.29,4.30]);
+  assert.equal(new Set(axis.ticks.map(p=>p.toFixed(2))).size,axis.ticks.length);
+  const flat=JSON.parse(t.run('JSON.stringify(minutePriceScale(4.29,4.29))'));
+  assert.ok(flat.min<4.29 && flat.max>4.29 && flat.ticks.includes(4.29));
+  assert.match(t.nodes.get('minuteChartNote').textContent,/238\/238根/);t.run("setTimeframe('分时');draw()");assert.equal(t.nodes.get('minuteChartNote').hidden,true);t.balanced();
+  assert.equal(t.nodes.get('minuteTools').hidden,true);
+});
+
+test('1-minute rendering shows the doji stroke, real body and centred wick on a scaled display',()=>{
+  const t=terminal(), f=minuteFixture();
+  Object.assign(f.symbols[0].min.at(-1),{o:4.27,c:4.28,h:4.29,l:4.26});
+  t.nodes.get('chartBody').getBoundingClientRect=()=>({width:715,height:392,left:0,top:0});
+  t.context.window.devicePixelRatio=1.25;
+  assert.equal(t.load(f),true);
+  t.calls.length=0;
+  t.run('measure();draw()');
+  const geom=t.run('state.geom');
+  assert.equal(geom.count,58);
+  const rects=t.calls.filter(([op,x,y,w])=>op==='rect' && y>=geom.priceTop && y<geom.priceBot && w<geom.step);
+  const at=i=>rects.filter(([,x,,w])=>Math.abs(x+w/2-geom.xOf(i))<.6);
+  const doji=at(236), up=at(237);
+  assert.ok(doji.some(([,,y,w,h])=>w>=7 && h>=1.5 && Math.abs(y+h/2-geom.yOf(4.27))<1));
+  assert.ok(up.some(([,,y,w,h])=>w>=7 && Math.abs(y-geom.yOf(4.28))<1 && Math.abs(y+h-geom.yOf(4.27))<1));
+  assert.equal(up.filter(([,,,w])=>w<2).length,2);
+  assert.ok(t.calls.some(([op,text])=>op==='fillText' && /MACD.*DIF -?\d+\.\d{4}/.test(text)));
+  t.run('state.ui.hollow=true');
+  t.calls.length=0;
+  t.run('draw()');
+  assert.ok(!t.calls.some(([op,x,y,w,h])=>op==='rect' && x>geom.xOf(237)-2 && w<2 && y<geom.yOf(4.28) && y+h>geom.yOf(4.27)));
+  t.balanced();
+});
+
+test('minute zoom survives a feed refresh, reset follows width and session stays on a single date',()=>{
+  const t=terminal(), f=minuteFixture();
+  const handlers = {};
+  t.context.window.addEventListener = (name, handler) => { handlers[name] = handler; };
+  const rows=f.symbols[0].min;
+  rows.push(...rows.slice(0,10).map(r=>({...r,t:r.t.replace('12-01','12-02')})));
+  assert.equal(t.load(f),true);
+  t.nodes.get('minuteSession').click();
+  assert.equal(t.run('state.geom.count'),10);
+  assert.equal(t.run('state.geom.start'),238);
+  assert.match(t.nodes.get('minuteChartNote').textContent,/12-02 09:31 – 09:40/);
+  t.nodes.get('minuteRecent').click();
+  const chart=t.nodes.get('chart');
+  chart.handlers.mousedown({clientX:410});
+  handlers.mousemove({clientX:650});
+  handlers.mouseup();
+  assert.ok(t.run('state.geom.end<238'));
+  assert.ok(t.nodes.get('legend').innerHTML.includes(t.run('state.data.labels[state.geom.end].slice(-5)')));
+  assert.equal(t.nodes.get('minuteRecent')['aria-pressed'],'false');
+  chart.handlers.wheel({deltaY:-120,clientX:410,clientY:80,preventDefault(){}});
+  const selected=t.run('JSON.stringify([state.geom.start,state.geom.end])');
+  assert.ok(t.run('state.geom.count<75'));
+  assert.equal(t.load(f),true);
+  t.flush();
+  assert.equal(t.run('JSON.stringify([state.geom.start,state.geom.end])'),selected);
+  t.nodes.get('chartBody').getBoundingClientRect=()=>({width:510,height:420,left:0,top:0});
+  t.run('measure()');
+  chart.handlers.dblclick();
+  assert.equal(t.run('state.geom.count'),40);
+  assert.equal(t.run('state.geom.end'),247);
+  assert.equal(t.nodes.get('minuteRecent')['aria-pressed'],'true');
+  assert.equal(t.nodes.get('tip').style.display,'none');
+  t.balanced();
+});

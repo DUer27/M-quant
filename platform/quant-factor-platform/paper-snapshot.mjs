@@ -12,18 +12,20 @@ export function snapshotPhase(time,calendar=[]) {
 export function normalizeSnapshotBatch(state,batch,{provider='sina',now=new Date().toISOString(),calendar=[]}={}) {
   if(state.executionPolicy!==SNAPSHOT_POLICY||state.sourceBinding!==`external.public-snapshot.${provider}.v1`)throw Error('该账户未绑定所选真实报价模型');
   if(batch.schema!=='paper.quote-batch.v1'||!['sina','tencent'].includes(provider))throw Error('实际报价格式无效');
-  const main=batch.providers.find(p=>p.provider===provider),peer=batch.providers.find(p=>p.provider!=='unknown'&&p.provider!==provider),ticks=[],rejected=[];
+  const main=batch.providers.find(p=>p.provider===provider),peer=batch.providers.find(p=>p.provider===(provider==='sina'?'tencent':'sina')),ticks=[],rejected=[];
   if(!main?.data?.length)throw Error(main?.error||'主来源未返回有效报价');
   const phase=snapshotPhase(now,calendar);
   for(const q of main.data){
     if(!state.instruments.some(i=>i.code===q.code))continue;
     try{
-      const p=peer?.data?.find(p=>p.code===q.code),prev=state.quotes[q.code],sourceMs=Date.parse(q.source_time),age=Date.parse(now)-sourceMs;
+      // A re-admitted symbol keeps sequence continuity but must build a fresh volume baseline.
+      const p=peer?.data?.find(p=>p.code===q.code),prev=state.quotes[q.code]||state.accountSetup?.retired?.[q.code],sourceMs=Date.parse(q.source_time),age=Date.parse(now)-sourceMs;
       if(!Number.isFinite(age)||age>15000||age< -2000||day(q.source_time)!==day(now))throw Error('报价源时间已过期或异常');
       if(prev&&sourceMs<=Date.parse(prev.sourceTime))throw Error('重复或倒退源时间，未重复消费成交量');
       if(sourceMs<Date.parse(state.clock))throw Error('该股源时间落后账户时钟，等待新样本');
-      if(!p||Math.abs(Date.parse(p.source_time)-sourceMs)>3000||Date.parse(now)-Date.parse(p.source_time)>15000)throw Error('交叉核对来源未到齐或源时间不一致');
-      if(cents(q.previous_close)!==cents(p.previous_close)||q.name!==p.name||/ST|退|^[NC*]/i.test(q.name))throw Error('名称/昨收不一致或不属于当前普通股模型');
+      const peerMs=Date.parse(p?.source_time),peerAge=Date.parse(now)-peerMs;
+      if(!Number.isFinite(peerAge)||Math.abs(peerMs-sourceMs)>3000||peerAge>15000||peerAge< -2000||day(peerMs)!==day(now))throw Error('交叉核对来源未到齐或源时间不一致');
+      if(!cents(p.last)||!cents(q.previous_close)||typeof q.name!=='string'||!q.name.trim()||cents(q.previous_close)!==cents(p.previous_close)||q.name!==p.name||/ST|退|^[NC*]/i.test(q.name))throw Error('名称/昨收不一致或不属于当前普通股模型');
       const price=cents(q.last),bid=cents(q.bids?.[0]?.price),ask=cents(q.asks?.[0]?.price),bidSize=q.bids?.[0]?.shares,askSize=q.asks?.[0]?.shares;
       if(!price||!bid||!ask||bid>ask||!shares(bidSize)||!shares(askSize)||!bidSize||!askSize)throw Error('有效双边盘口或股数单位不足');
       if(!shares(q.volume_shares)||!shares(p.volume_shares)||!q.volume_shares||Math.abs(q.volume_shares-p.volume_shares)>Math.max(100,Math.max(q.volume_shares,p.volume_shares)*.002))throw Error('双源累计成交量单位/数量核对未通过');

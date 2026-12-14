@@ -9,7 +9,7 @@ from paper_quote_fetch import fetch_quotes,fetch_provider
 class PaperQuotes(unittest.TestCase):
     def test_invalid_pool_never_requests_network(self):
         with patch('paper_quote_fetch.requests.Session') as session:
-            for codes in [[],['000001','000001'],['../../x'],['SIM001'],['688001']]:
+            for codes in [[],['000001','000001'],['../../x'],['SIM001'],['680001'],['92001'],['830001'],['511000'],[123],['00000１']]:
                 with self.assertRaises(ValueError):fetch_quotes(codes)
             session.assert_not_called()
 
@@ -42,21 +42,21 @@ class PaperQuotes(unittest.TestCase):
         self.assertEqual(r['data'],[])
         self.assertGreaterEqual(len(r['validation_failures']),1)
 
-    def test_pool_limit_is_500_and_fetch_is_grouped_in_50_code_requests(self):
+    def test_pool_limit_is_10000_with_independent_sources(self):
         seen=[]
         def fake(provider,codes):
             seen.append((provider,len(codes)))
             return {'provider':provider,'data':[],'validation_failures':[],'attempts':[]}
-        codes=[f'{i:06d}' for i in range(1,501)]
+        codes=[f'{i:06d}' for i in range(10000)]
         with patch('paper_quote_fetch.fetch_provider',side_effect=fake):result=fetch_quotes(codes)
-        self.assertEqual(len(result['codes']),500)
+        self.assertEqual(len(result['codes']),10000)
         self.assertEqual(len(seen),2)
-        self.assertTrue(all(size==500 for _,size in seen))
+        self.assertTrue(all(size==10000 for _,size in seen))
         with patch('paper_quote_fetch.fetch_provider') as mocked:
-            with self.assertRaises(ValueError):fetch_quotes(codes+['000501'])
+            with self.assertRaises(ValueError):fetch_quotes(codes+['300001'])
             mocked.assert_not_called()
 
-    def test_one_provider_splits_500_codes_into_50_code_http_batches(self):
+    def test_one_provider_splits_501_codes_into_100_code_http_batches(self):
         class Response:
             text='';encoding=None
             def raise_for_status(self):pass
@@ -66,11 +66,13 @@ class PaperQuotes(unittest.TestCase):
             def __enter__(self):return self
             def __exit__(self,*args):pass
             def get(self,url,**kwargs):self.calls.append((url,kwargs));return Response()
-        session=Session();codes=[f'{i:06d}' for i in range(1,501)]
-        with patch('paper_quote_fetch.requests.Session',return_value=session):result=fetch_provider('sina',codes)
-        self.assertEqual(len(session.calls),10)
-        self.assertEqual(result['attempts'][0]['count'],50)
-        self.assertEqual(result['attempts'][-1]['count'],50)
-        self.assertGreaterEqual(len(result['validation_failures']),500)
+        session=Session();codes=[f'{i:06d}' for i in range(1,502)]
+        with patch('paper_quote_fetch.requests.Session',return_value=session), patch('paper_quote_fetch.time.sleep') as sleep:
+            result=fetch_provider('sina',codes)
+        self.assertEqual(len(session.calls),6)
+        self.assertEqual(sleep.call_count,5)
+        self.assertEqual(result['attempts'][0]['count'],100)
+        self.assertEqual(result['attempts'][-1]['count'],1)
+        self.assertEqual(len(result['validation_failures']),501)
 
 if __name__=='__main__':unittest.main()

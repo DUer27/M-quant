@@ -1,10 +1,44 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>M-quant · 统一行情中心</title><link href="/paper/assets/css/continuous.css" rel="stylesheet"/><link href="/market-center/market-center.css" rel="stylesheet"/></head><body>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>M-quant · 统一行情中心</title><link href="/paper/assets/css/continuous.css" rel="stylesheet"/><link href="/market-center/market-center.css?v=20261214-universe" rel="stylesheet"/></head><body>
 <header><div><a href="/">M-quant</a><h1>统一行情中心</h1></div><nav><a href="/#data-collection">原采集与历史任务</a><a href="/paper/continuous/">连续模拟盘</a><button id="reload">刷新本区缓存</button></nav></header>
 <main><div id="message" role="status">读取中心状态…</div><section class="panel intro"><div><span class="badge">第一批 · 主表与共享行情底座</span><h2>一次采集，多处使用</h2><p>股票主表记录证券身份与来源；采集名单控制实际请求；模拟盘独立接收行情。切换账户不停止中心采集。</p></div><strong id="scope">读取已导入范围</strong></section>
 <section class="metrics"><article><label>已导入证券主表</label><strong id="masterCount">—</strong></article><article><label>本轮采集目标</label><strong id="targetCount">—</strong></article><article><label id="freshLabel">主源新鲜覆盖 / 目标</label><strong id="freshCount">—</strong></article><article><label>主源缓存覆盖 / 主表</label><strong id="coverage">—</strong></article><article><label>最近批次新增记录</label><strong id="accepted">—</strong></article><article><label>当前行情消费者</label><strong id="consumers">—</strong></article></section>
-<section class="panel" id="center-collector"><div class="row"><h2>中心采集控制</h2><strong id="collectionState">—</strong></div><div class="row"><label>采集股票（逗号分隔）<input id="targetCodes" value="000001,600036,601398"/></label><button class="primary" id="start">开启共享报价自动采集</button><button id="once">执行一轮共享报价</button><button id="pause">暂停共享报价采集</button></div><p class="hint" id="collectionNote"></p><p class="warning">主表可以收录沪深北证券；当前公开报价适配器每轮最多500只沪深普通股票（分50只批次请求）。本批未接通全市场推送，未采集的股票不会显示为已覆盖。中心暂停会影响所有消费者，账户暂停仅停止该账户接收。</p><div class="row" id="providerSummary"></div></section>
+<section class="panel" id="center-collector">
+  <div class="row"><h2>中心采集控制</h2><strong id="collectionState">—</strong></div>
+  <div class="universe-picker row">
+    <label>从股票主表载入<select id="targetExchange"><option value="">沪深北全部</option><option value="SH">上海</option><option value="SZ">深圳</option><option value="BJ">北京</option></select></label>
+    <button id="loadUniverse">载入全市场</button>
+    <button id="resetTargets">恢复中心名单</button>
+    <span id="targetSummary" role="status"></span>
+  </div>
+  <p class="hint" id="universeNote">载入只填写下方名单。请核对范围后点击单轮或自动采集。</p>
+  <details id="targetEditor"><summary>查看或编辑股票代码</summary>
+    <label>采集股票（逗号、空格或换行分隔）<textarea id="targetCodes" rows="3" spellcheck="false" autocomplete="off" placeholder="000001,600036,688001,920001"></textarea></label>
+  </details>
+  <div class="row collection-actions">
+    <button class="primary" id="once">执行一轮共享报价</button>
+    <button id="start">开启共享报价自动采集</button>
+    <button id="pause">暂停共享报价采集</button>
+  </div>
+  <div class="round-progress" id="roundProgress" hidden>
+    <div class="progress-heading"><strong id="progressText"></strong><span id="progressMeta"></span></div>
+    <progress id="progressBar" aria-label="已处理股票占目标的比例" max="1" value="0"></progress>
+    <div class="progress-stats">
+      <span>本轮有报价<strong id="progressCovered">—</strong></span>
+      <span>双源均返回<strong id="progressDual">—</strong></span>
+      <span>双源均缺失<strong id="progressFailed">—</strong></span>
+      <span><span id="currentFreshLabel">当前主源新鲜</span><strong id="currentFresh">—</strong></span>
+    </div>
+    <details id="progressErrors" hidden><summary>查看本轮异常样例</summary><ul id="progressErrorList"></ul></details>
+  </div>
+  <p class="hint" id="collectionNote"></p>
+  <div class="row" id="providerSummary"></div>
+  <p class="hint">全市场名单按主表可采代码生成，每轮最多 10,000 只，按 200 只分片，每个来源优先每批 200 只，遇到长度限制会缩小批次。盘中新鲜度按最近 15 秒计算。分片轮询期间，先返回的报价可能已过期，整轮覆盖和当前新鲜度分别统计。</p>
+  <p class="warning">当前未接通全市场推送。科创板 688、689 和北交所 920 仅供行情观察。暂停中心会影响所有消费者，账户暂停仅停止该账户接收。</p>
+</section>
 <section class="panel registry-panel" id="center-registry"><div class="row"><h2>完整交易所名录</h2><strong id="registryState">读取名录状态…</strong></div><p>从交易所当前名单获取沪深北已上市A股，另读取可用沪深退市登记。先核验候选快照，再导入。</p><div class="row"><button class="primary" id="registryFetch">获取并核对交易所名录</button><button disabled="" id="registryImport">导入已核验快照</button><button disabled="" id="registryRollback">回退最近一次导入</button><span id="registryCoverage"></span></div><p class="hint" id="registryNotes"></p><p class="warning">上交所退市表字段为“暂停上市日期”，此处按暂停事件保存，不冒充终止上市日期；深交所提供明确终止日期。当前取数适配器未提供北交所退市历史。</p></section>
-<div class="two-col"><section class="panel" id="center-master"><div class="row"><h2>股票主表</h2><button id="sync">从计划名单补充证券</button></div><div class="row"><label>名称 / 代码<input id="masterQuery" type="search"/></label><label>交易所<select id="exchange"><option value="">全部</option><option value="SH">上海</option><option value="SZ">深圳</option><option value="BJ">北京</option></select></label><button id="searchMaster">查询主表</button></div><p class="hint">上市、退市日期未知时保留空值。主表收录不等于允许交易；科创板和北交所可收录，但当前报价与模拟规则尚待适配。</p><div class="table" id="masterTable"></div><div class="row"><button id="masterPrev">上一页</button><span id="masterPage"></span><button id="masterNext">下一页</button></div><details><summary>添加 / 更新单只证券</summary><form id="masterForm"><div class="row"><label>六位代码<input id="newCode" pattern="[0-9]{6}" required=""/></label><label>名称<input id="newName" maxlength="40" required=""/></label><label>交易所<select id="newExchange"><option value="SH">上海</option><option value="SZ">深圳</option><option value="BJ">北京</option></select></label><label>上市日期（未知留空）<input id="listingDate" type="date"/></label><button type="submit">保存到主表</button></div><p class="hint">手工记录标为待核对，不改原股票库的采集开关，不删除任何历史数据。</p></form></details></section>
+<div class="two-col"><section class="panel" id="center-master"><div class="row"><h2>股票主表</h2><button id="sync">从计划名单补充证券</button></div><div class="row"><label>名称 / 代码<input id="masterQuery" type="search"/></label><label>交易所<select id="exchange"><option value="">全部</option><option value="SH">上海</option><option value="SZ">深圳</option><option value="BJ">北京</option></select></label><button id="searchMaster">查询主表</button><button id="loadMasterUniverse">载入全市场</button></div>
+<p id="masterUniverseNote" class="hint" role="status">载入范围只按交易所选择，忽略搜索条件。载入后请到共享报价任务确认采集。</p>
+<p class="hint">上市、退市日期未知时保留空值。科创板及北交所 920 行情仅供观察，模拟交易权限保持原限制。</p><div class="table" id="masterTable"></div><div class="row"><button id="masterPrev">上一页</button><span id="masterPage"></span><button id="masterNext">下一页</button></div><details><summary>添加 / 更新单只证券</summary><form id="masterForm"><div class="row"><label>六位代码<input id="newCode" pattern="[0-9]{6}" required=""/></label><label>名称<input id="newName" maxlength="40" required=""/></label><label>交易所<select id="newExchange"><option value="SH">上海</option><option value="SZ">深圳</option><option value="BJ">北京</option></select></label><label>上市日期（未知留空）<input id="listingDate" type="date"/></label><button type="submit">保存到主表</button></div><p class="hint">手工记录标为待核对，不改原股票库的采集开关，不删除任何历史数据。</p></form></details></section>
 <section class="panel" id="center-quotes"><div class="row"><h2>共享最新行情</h2><label>来源<select id="quoteProvider"><option value="sina">新浪</option><option value="tencent">腾讯</option></select></label></div><div class="row"><label>名称 / 代码<input id="quoteQuery" type="search"/></label><button id="searchQuotes">筛选行情</button></div><p class="hint">按来源分别保存，不拼接价格。刷新页面仅读取缓存，不发出市场请求。盘中新鲜度上限15秒；休市时可手动获取最近交易时段的收盘快照，单独标注且仅供观察。缺失、过期和异常时间仍会拦截。</p><div class="table" id="quoteTable"></div><div class="row"><button id="quotePrev">上一页</button><span id="quotePage"></span><button id="quoteNext">下一页</button></div></section></div>
-<section class="panel" id="center-batches"><h2>最近批次与异常</h2><div class="table" id="batchTable"></div><details><summary>本批能力和保存范围</summary><pre id="capabilities"></pre><p class="hint">主表及短期行情使用SQLite批量事务保存；最新值按证券、来源去重，账户账本独立保存。本批尚未建立Parquet冷归档或全市场订阅，不将性能测试的虚拟样本计入实际覆盖率。</p></details></section><footer>数据源时间、接收时间和来源保留；行情中心只提供数据，不能下真实订单。原模拟账本与采集配置保持独立。</footer><section class="panel" id="center-consumers"><h2>使用方接收状态</h2><div class="table" id="consumerTable"></div></section></main><script src="/market-center/market-center.js"></script></body></html>
+<section class="panel" id="center-batches"><h2>最近批次与异常</h2><div class="table" id="batchTable"></div><details><summary>本批能力和保存范围</summary><pre id="capabilities"></pre><p class="hint">主表及短期行情使用SQLite批量事务保存；最新值按证券、来源去重，账户账本独立保存。本批尚未建立Parquet冷归档或全市场订阅，不将性能测试的虚拟样本计入实际覆盖率。</p></details></section><footer>数据源时间、接收时间和来源保留；行情中心只提供数据，不能下真实订单。原模拟账本与采集配置保持独立。</footer><section class="panel" id="center-consumers"><h2>使用方接收状态</h2><div class="table" id="consumerTable"></div></section></main><script src="/market-center/market-center.js?v=20261214-universe"></script></body></html>

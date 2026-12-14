@@ -1,15 +1,21 @@
 /* =========================================================
    8. 交互
    ========================================================= */
+function resetChartView(minuteRange = 'recent') {
+  state.view.count = COUNTS[state.tf] || 100;
+  state.view.end = null;
+  state.view.minuteRange = minuteRange;
+  state.hover = null;
+  $('#tip').style.display = 'none';
+}
+
 function setSymbol(code) {
   if (!market.has(code)) return;
   state.code = code;
   const supported=availableTimeframes(market.get(code));
   if(supported.length && !supported.includes(state.tf))state.tf=supported.includes('日')?'日':supported.includes('1分')?'1分':supported[0];
   els.inpPrice.value = market.get(code).last.toFixed(market.get(code).dp);
-  state.view.end = null;
-  state.view.count = COUNTS[state.tf] || 100;
-  state.hover = null;
+  resetChartView();
   state.mkt = false;
   buildChartData();
   renderHeader();
@@ -25,9 +31,7 @@ function setSymbol(code) {
 
 function setTimeframe(tf) {
   state.tf = tf;
-  state.view.end = null;
-  state.view.count = COUNTS[tf] || 100;
-  state.hover = null;
+  resetChartView();
   $$('#tf button').forEach(b => b.classList.toggle('on', b.dataset.tf === tf));
   buildChartData();
   renderHeader();
@@ -117,7 +121,29 @@ function bindEvents() {
 
   /* 下单 */
   els.btnSubmit.addEventListener('click', submitOrder);
-  document.getElementById('latestChart').addEventListener('click',()=>{state.view.end=null;state.hover=null;draw();});
+  document.getElementById('latestChart').addEventListener('click',()=>{
+    state.view.end = null;
+    state.hover = null;
+    updateLegend();
+    draw();
+  });
+  for (const [id, range] of [['minuteRecent','recent'], ['minuteSession','session']]) {
+    document.getElementById(id).addEventListener('click', () => {
+      resetChartView(range);
+      updateLegend();
+      draw();
+    });
+  }
+  $('#minuteMA').addEventListener('click', () => {
+    if (!Object.values(state.ui.ma).some(Boolean)) {
+      toast('请先在图表设置中选择均线周期');
+      return;
+    }
+    state.ui.minuteMA = !state.ui.minuteMA;
+    saveUI();
+    updateLegend();
+    draw();
+  });
 
   /* 记录 tabs */
   els.recTabs.addEventListener('click', e => {
@@ -177,6 +203,9 @@ function bindEvents() {
     const b = e.target.closest('button');
     if (!b) return;
     state.ui.ma[b.dataset.ma] = !state.ui.ma[b.dataset.ma];
+    if (state.tf === '1分' || !Object.values(state.ui.ma).some(Boolean)) {
+      state.ui.minuteMA = Object.values(state.ui.ma).some(Boolean);
+    }
     renderSetUI(); saveUI(); updateLegend(); draw();
   });
   els.hollowChips.addEventListener('click', e => {
@@ -240,8 +269,14 @@ function bindEvents() {
     const count = state.geom.count;
     let end = state.dragging.end + shift;
     end = clamp(end, count - 1, total - 1);
-    if (end !== state.view.end) {
-      state.view.end = end;
+    if (end !== state.geom.end) {
+      if (state.tf === '1分') {
+        state.view.minuteRange = null;
+        state.view.count = count;
+        state.hover = null;
+      }
+      state.view.end = end === total - 1 ? null : end;
+      updateLegend();
       draw();
     }
   });
@@ -250,8 +285,8 @@ function bindEvents() {
     canvas.classList.remove('dragging');
   });
   canvas.addEventListener('dblclick', () => {
-    state.view.count = COUNTS[state.tf] || 100;
-    state.view.end = null;
+    resetChartView();
+    updateLegend();
     draw();
   });
   canvas.addEventListener('wheel', e => {
@@ -269,7 +304,8 @@ function bindEvents() {
     const anchor=g.start+(mx-g.dataL)/g.step-.5,step=Math.min(24,g.plotW/next),left=g.plotR-step*next;
     const start=clamp(Math.round(anchor+.5-(mx-left)/step),0,total-next);
     state.view.count = next;
-    state.view.end = start+next-1;
+    if (state.tf === '1分') state.view.minuteRange = null;
+    state.view.end = start+next === total ? null : start+next-1;
     state.hover=clamp(Math.round(anchor),start,start+next-1);
     draw();
     updateLegend();
@@ -305,6 +341,7 @@ function onChartMove(e) {
     if (mx < g.dataL || mx > g.plotR) {
       state.hover = null;
       $('#tip').style.display = 'none';
+      updateLegend();
       draw();
       return;
     }

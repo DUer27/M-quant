@@ -6,7 +6,7 @@
 <title>M-quant · 模拟盘工作台</title>
 <link rel="stylesheet" href="assets/css/main.css" />
 <link rel="stylesheet" href="assets/css/source-guide.css" />
-<script>document.documentElement.dataset.theme='light';if(new URLSearchParams(location.search).get('embedded')==='1')document.documentElement.dataset.embedded='true';</script><link rel="stylesheet" href="/paper/assets/css/platform-light.css?v=20261213-light" /></head>
+<script>document.documentElement.dataset.theme='light';if(new URLSearchParams(location.search).get('embedded')==='1')document.documentElement.dataset.embedded='true';</script><link rel="stylesheet" href="/paper/assets/css/platform-light.css?v=20261214-minute2" /></head>
 <body>
 <div class="app mode-observe" id="paperApp">
 
@@ -137,6 +137,14 @@
           </div>
         </div>
       </div>
+      <div id="minuteTools" class="minute-tools" hidden>
+        <span id="minuteChartNote" hidden></span>
+        <button type="button" id="minuteMA" aria-pressed="false" title="显示或隐藏设置中选定的均线">均线</button>
+        <div role="group" aria-label="1 分 K 视图">
+          <button type="button" id="minuteRecent" aria-pressed="true" title="根据图表宽度放大最近一段">最近</button>
+          <button type="button" id="minuteSession" aria-pressed="false" title="显示最新交易日已有的全部分钟线">全天</button>
+        </div>
+      </div>
       <div class="chart-body" id="chartBody">
         <canvas id="chart"></canvas>
         <div class="legend" id="legend"></div>
@@ -160,6 +168,7 @@
         <button class="btn-ghost" id="openTodayIntraday" type="button" title="单独获取当前股票今日分钟数据，不改变历史账户">今日分时 ↻</button>
         <button class="btn-ghost" id="latestChart" type="button" title="显示当前行情序列最后的K线；固定回放账户需先退出才能查看更新的行情">回到最新K线</button>
         <span class="hint">点击日K查看当日分时 · 滚轮围绕指针缩放 · 拖动平移 · 双击复位</span>
+        <span class="hint minute-hint">横线表示开收相同 · 滚轮缩放 · 拖动平移 · 双击复位</span>
       </div>
     </section>
 
@@ -345,15 +354,15 @@
 <script src="assets/js/utils.js"></script>
 <script src="assets/js/feed.js"></script>
 <script src="assets/js/indicators.js"></script>
-<script src="assets/js/series.js"></script>
+<script src="assets/js/series.js?v=20261214-minute2"></script>
 <link rel="stylesheet" href="assets/css/trade-points.css?v=20261208-local-fix" />
 <script src="assets/js/trade-points.js?v=20261208-local-fix"></script>
-<script src="assets/js/chart.js?v=20261208-local-fix"></script>
+<script src="assets/js/chart.js?v=20261214-minute2"></script>
 <script src="assets/js/account.js"></script>
 <script src="assets/js/order-reports.js"></script>
-<script src="assets/js/ui.js?v=20261208"></script>
+<script src="assets/js/ui.js?v=20261214-minute2"></script>
 <script src="assets/js/intraday-dialog.js?v=20261208"></script>
-<script src="assets/js/events.js?v=20261208"></script>
+<script src="assets/js/events.js?v=20261214-minute2"></script>
 <script src="assets/js/boot.js?v=20261208-local-fix"></script>
 <script src="assets/js/replay-ui.js"></script>
 <script src="assets/js/trade-points-native.js?v=20261208-local-fix"></script>

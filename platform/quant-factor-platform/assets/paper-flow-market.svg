@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 160" fill="none">
+  <defs>
+    <linearGradient id="edge">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".36" stop-color="white" stop-opacity=".54"/>
+      <stop offset=".8" stop-color="white"/>
+    </linearGradient>
+    <linearGradient id="depth" x2="0" y2="1">
+      <stop offset=".32" stop-color="white"/>
+      <stop offset=".95" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="area" x2="0" y2="1">
+      <stop stop-color="#64edff" stop-opacity=".14"/>
+      <stop offset=".8" stop-color="#65b6ff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="fade">
+      <rect width="720" height="160" fill="url(#edge)"/>
+    </mask>
+    <mask id="base">
+      <rect width="720" height="160" fill="url(#depth)"/>
+    </mask>
+    <pattern id="grid" width="60" height="24" patternUnits="userSpaceOnUse" x="7.5" y="8">
+      <path d="M0 24V0H60" stroke="#afdbff" stroke-opacity=".22"/>
+      <circle cx="30" cy="12" r=".85" fill="#aeedff" fill-opacity=".27"/>
+    </pattern>
+  </defs>
+  <g mask="url(#fade)">
+    <g mask="url(#base)">
+      <rect width="720" height="160" fill="url(#grid)"/>
+      <path d="M0 80 51 69 79 67 131 50 155 51 209 66 236 64 271 51 289 49 326 36 356 37 391 49 428 57 459 52 504 37 532 30 560 26 617 38 649 35 683 26 720 21V160H0Z" fill="url(#area)"/>
+      <path d="M0 87C69 80 101 57 142 58S221 73 258 64 320 42 358 44 414 61 460 56 525 32 562 34 616 47 658 39 702 28 720 25" stroke="#9cbbff" stroke-width="1.2" stroke-opacity=".47"/>
+      <g stroke="#7af4ff" opacity=".53">
+        <path d="M15 65V82M45 62V79M60 50V69M90 52V67M105 41V60M120 35V53M165 42V55M210 55V71M240 52V68M255 49V63M270 35V59M300 31V53M315 24V41M345 25V39M390 36V52M435 51V63M450 38V59M480 36V51M495 21V48M510 17V34M540 16V34M555 9V28M600 25V40M630 31V44M645 24V40M675 16V39M690 8V26M720 11V25"/>
+        <path stroke-width="6.5" d="M15 70V76M45 65V73M60 57V66M90 56V60M105 47V57M120 41V46M165 46V51M210 61V65M240 57V65M255 53V57M270 42V54M300 36V46M315 30V35M345 30V33M390 43V47M435 55V58M450 45V55M480 41V48M495 28V40M510 23V29M540 22V27M555 17V21M600 30V34M630 36V39M645 29V35M675 21V33M690 15V22M720 17V20"/>
+      </g>
+      <g stroke="#c5daff" opacity=".35">
+        <path d="M30 64V77M75 51V65M135 36V49M150 40V58M180 40V59M195 50V74M225 58V71M285 36V51M330 22V39M360 26V42M375 31V54M405 39V59M420 47V65M465 40V54M525 18V33M570 12V31M585 19V43M615 27V46M660 24V36M705 10V26"/>
+        <path stroke-width="6.5" d="M30 69V72M75 57V60M135 40V44M150 44V50M180 46V54M195 53V65M225 60V64M285 42V46M330 29V33M360 30V36M375 35V47M405 42V52M420 51V57M465 44V47M525 23V27M570 17V25M585 24V33M615 30V38M660 29V32M705 14V20"/>
+      </g>
+      <path d="M0 80 51 69 79 67 131 50 155 51 209 66 236 64 271 51 289 49 326 36 356 37 391 49 428 57 459 52 504 37 532 30 560 26 617 38 649 35 683 26 720 21" stroke="#8af7ff" stroke-opacity=".65" stroke-width="1.25" stroke-linejoin="round"/>
+      <g fill="#abf9ff">
+        <circle cx="326" cy="36" r="2" fill-opacity=".66"/>
+        <circle cx="504" cy="37" r="6" fill-opacity=".15"/>
+        <circle cx="504" cy="37" r="2.25" fill-opacity=".9"/>
+        <circle cx="649" cy="35" r="2" fill-opacity=".74"/>
+      </g>
+    </g>
+  </g>
+</svg>

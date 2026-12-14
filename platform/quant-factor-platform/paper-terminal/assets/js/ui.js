@@ -509,10 +509,18 @@ function updateLegend() {
       '<span style="color:#4b5768">' + (state.tf === '5日' ? '5日分时' : '分时') + '</span>';
     return;
   }
-  const i = state.hover != null ? clamp(state.hover, 0, d.bars.length - 1) : d.bars.length - 1;
+  const minute = d.tf === '1分';
+  const i = clamp(state.hover ?? (minute ? state.view.end : null) ?? d.bars.length - 1, 0, d.bars.length - 1);
+  if (minute && !state.ui.minuteMA) {
+    const bar = d.bars[i], dp = market.get(state.code).dp;
+    els.legend.innerHTML = '<span>' + esc(bar.label.slice(-5)) + '</span>' +
+      [['开','o'], ['高','h'], ['低','l'], ['收','c']].map(([name, key]) =>
+        '<span>' + name + ' <b>' + fmt(bar[key], dp) + '</b></span>').join('');
+    return;
+  }
   let html = [5, 10, 20, 30, 60].filter(n => state.ui.ma[n]).map(n => {
     const v = d.ma[n][i];
-    return '<span style="color:' + MA_COLORS[n] + '">MA' + n + ' ' + (v == null ? '--' : fmt(v, 2)) + '</span>';
+    return '<span style="color:' + MA_COLORS[n] + '">MA' + n + ' ' + (v == null ? '--' : fmt(v, minute ? 3 : 2)) + '</span>';
   }).join('');
   if (state.ind === 'BOLL') {
     html += '<span style="color:#ff9f43">UP ' + fmt(d.boll.up[i], 2) + '</span>';
@@ -529,6 +537,7 @@ function loadUI() {
     if (!o || typeof o !== 'object') return;
     if (typeof o.hollow === 'boolean') state.ui.hollow = o.hollow;
     if (typeof o.crosshair === 'boolean') state.ui.crosshair = o.crosshair;
+    if (typeof o.minuteMA === 'boolean') state.ui.minuteMA = o.minuteMA;
     if (o.ma && typeof o.ma === 'object') {
       [5, 10, 20, 30, 60].forEach(n => { if (typeof o.ma[n] === 'boolean') state.ui.ma[n] = o.ma[n]; });
     }
@@ -536,7 +545,7 @@ function loadUI() {
 }
 function saveUI() {
   try {
-    localStorage.setItem(UI_KEY, JSON.stringify({ hollow: state.ui.hollow, crosshair: state.ui.crosshair, ma: state.ui.ma }));
+    localStorage.setItem(UI_KEY, JSON.stringify({ hollow: state.ui.hollow, crosshair: state.ui.crosshair, ma: state.ui.ma, minuteMA: state.ui.minuteMA }));
   } catch (e) { /* 隐私模式下忽略 */ }
 }
 function renderSetUI() {

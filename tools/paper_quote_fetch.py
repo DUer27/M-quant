@@ -1,4 +1,4 @@
-"""Bounded live quote reads for the paper desk. No broker/order or history calls."""
+"""Read-only L1 quote collection for the paper market center."""
 import argparse
 import concurrent.futures
 import json
@@ -9,7 +9,16 @@ import time
 from datetime import datetime
 
 import requests
-from intraday_probe import CHINA, parse_quote_batch, parse_sina, parse_tencent, symbol
+from quote_schema import CHINA, parse_quote_batch, parse_sina, parse_tencent, quote_records, quote_symbol
+
+
+MAX_CODES = 10_000
+DEFAULT_BATCH_SIZE = 100
+MAX_BATCH_SIZE = 200
+MIN_REQUEST_INTERVAL = 0.2
+QUOTE_CODE = re.compile(r'(?:(?:00|30|60)[0-9]{4}|(?:688|689|920)[0-9]{3})')
+URLS = {'sina': 'https://hq.sinajs.cn/list=', 'tencent': 'https://qt.gtimg.cn/q='}
+HEADERS = {'Referer': 'https://finance.sina.com.cn/', 'User-Agent': 'Mozilla/5.0'}
 
 
 def optional_turnover(fields):
@@ -20,47 +29,142 @@ def optional_turnover(fields):
         return None
 
 
-def fetch_provider(source, codes):
-    start=time.monotonic();data=[];failures=[];attempts=[]
+def validate_codes(codes):
+    if (not isinstance(codes, list) or not 1 <= len(codes) <= MAX_CODES
+            or not all(isinstance(c, str) and QUOTE_CODE.fullmatch(c) for c in codes)
+            or len(set(codes)) != len(codes)):
+        raise ValueError('行情池需 1—10000 个不重复的六位代码，支持 00、30、60、688、689、920 开头的证券')
+
+
+def validate_size(size):
+    if type(size) is not int or not 1 <= size <= MAX_BATCH_SIZE:
+        raise ValueError('HTTP 每批数量需为 1—200 的整数')
+
+
+def parse_response(source, records, codes, received):
+    parser = parse_sina if source == 'sina' else parse_tencent
+    parsed = parse_quote_batch(parser, records, codes, received)
+    if source == 'tencent':
+        for row in parsed['data']:
+            fields = records[quote_symbol(row['code'])].split('~')
+            row['reported_limit_candidates'] = {
+                'upper': fields[47] if len(fields) > 48 else None,
+                'lower': fields[48] if len(fields) > 48 else None,
+            }
+            row['turnover_pct'] = optional_turnover(fields)
+    return parsed
+
+
+def elapsed(start):
+    return round((time.monotonic() - start) * 1000, 2)
+
+
+def fetch_provider(source, codes, batch_size=DEFAULT_BATCH_SIZE):
+    validate_codes(codes)
+    validate_size(batch_size)
+    base_url = URLS[source]
+    start = time.monotonic()
+    data, failures, attempts = [], [], []
+    result = {'provider': source, 'data': data, 'validation_failures': failures,
+              'attempts': attempts, 'batchSize': batch_size}
+    offset, next_request = 0, start
     with requests.Session() as session:
-        session.trust_env=False
-        for offset in range(0,len(codes),50):
-            part=codes[offset:offset+50];url=('https://hq.sinajs.cn/list=' if source=='sina' else 'https://qt.gtimg.cn/q=')+','.join(map(symbol,part));sent=time.monotonic()
+        session.trust_env = False
+        while offset < len(codes):
+            part = codes[offset:offset + batch_size]
+            symbols = [quote_symbol(code) for code in part]
+            wait = next_request - time.monotonic()
+            if wait > 0:
+                time.sleep(wait)
+            sent = time.monotonic()
+            next_request = sent + MIN_REQUEST_INTERVAL
+            attempt = {'offset': offset, 'count': len(part)}
+            attempts.append(attempt)
             try:
-                response=session.get(url,headers={'Referer':'https://finance.sina.com.cn/','User-Agent':'Mozilla/5.0'},timeout=(2,4));response.raise_for_status();response.encoding='gb18030';received=datetime.now(CHINA)
-                parsed=parse_quote_batch(parse_sina if source=='sina' else parse_tencent,response.text,part,received);data.extend(parsed['data']);failures.extend(parsed['validation_failures']);attempts.append({'count':len(part),'httpStatus':response.status_code,'requestMs':round((time.monotonic()-sent)*1000,2),'receivedAt':received.isoformat()})
-                if source=='tencent':
-                    records=dict(re.findall(r'v_((?:sh|sz)\d{6})="([^"\r\n]*)";',response.text))
-                    for row in parsed['data']:
-                        fields=records[symbol(row['code'])].split('~');row['reported_limit_candidates']={'upper':fields[47] if len(fields)>48 else None,'lower':fields[48] if len(fields)>48 else None}
-                        row['turnover_pct']=optional_turnover(fields)
-            except Exception as error:
-                failures.extend({'code':code,'reason':'chunk '+type(error).__name__+': '+str(error)[:150]} for code in part);attempts.append({'count':len(part),'error':type(error).__name__+': '+str(error)[:180],'requestMs':round((time.monotonic()-sent)*1000,2)})
-                if isinstance(error,(requests.RequestException,TimeoutError,ConnectionError)) or '429' in str(error) or '403' in str(error):break
-            if len(codes)>50:time.sleep(.2)
-    return {'provider':source,'receivedAt':datetime.now(CHINA).isoformat(),'requestMs':round((time.monotonic()-start)*1000,2),'data':data,'validation_failures':failures,'attempts':attempts}
+                response = session.get(base_url + ','.join(symbols), headers=HEADERS, timeout=(2, 4),
+                                       allow_redirects=False)
+                received = datetime.now(CHINA)
+                status = getattr(response, 'status_code', 200)
+                attempt.update(httpStatus=status, receivedAt=received.isoformat())
+                # Only size errors can retry the same slice. Access or rate denials stop this source.
+                if status in (413, 414, 431) and len(part) > 1:
+                    batch_size = len(part) // 2
+                    attempt['reducedTo'] = batch_size
+                    continue
+                if status != 200:
+                    result['httpStatus'] = status
+                    raise requests.HTTPError(f'HTTP {status}')
+                response.raise_for_status()
+                response.encoding = 'gb18030'
+                records = quote_records(source, response.text)
+                # Some endpoints return only a prefix of a long request with HTTP 200.
+                # Preserve that prefix, then continue with the missing suffix at the observed size.
+                present = [key in records for key in symbols]
+                count = sum(present)
+                if 50 <= count < len(part) and all(present[:count]):
+                    batch_size = count
+                    part = part[:count]
+                    attempt['reducedTo'] = batch_size
+                parsed = parse_response(source, records, part, received)
+                data.extend(parsed['data'])
+                failures.extend(parsed['validation_failures'])
+                attempt.update(accepted=len(parsed['data']), rejected=len(parsed['validation_failures']))
+                offset += len(part)
+            except (requests.RequestException, OSError) as error:
+                reason = type(error).__name__ + ': ' + str(error)[:160]
+                attempt['error'] = result['error'] = reason
+                failures.extend({'code': c, 'reason': reason} for c in part)
+                failures.extend({'code': c, 'reason': '来源请求已停止，未采集'} for c in codes[offset + len(part):])
+                break
+            finally:
+                attempt['requestMs'] = elapsed(sent)
+    result.update(receivedAt=datetime.now(CHINA).isoformat(), requestMs=elapsed(start),
+                  effectiveBatchSize=batch_size)
+    return result
 
 
-def fetch_quotes(codes):
-    if not isinstance(codes, list) or not 1 <= len(codes) <= 500 or len(set(codes)) != len(codes) or any(not re.fullmatch(r'(?:00|30|60)\d{4}', c) for c in codes):
-        raise ValueError('当前实测通道仅支持1—500个沪深普通股票代码；科创板和北交所需另行适配')
+def fetch_quotes(codes, *, batch_size=DEFAULT_BATCH_SIZE, sina_batch_size=None, tencent_batch_size=None):
+    validate_codes(codes)
+    validate_size(batch_size)
+    sizes = {'sina': sina_batch_size, 'tencent': tencent_batch_size}
+    for size in sizes.values():
+        if size is not None:
+            validate_size(size)
     results = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
-        tasks = {pool.submit(fetch_provider, provider, codes): provider for provider in ['sina', 'tencent']}
+        tasks = {}
+        for source, size in sizes.items():
+            size = batch_size if size is None else size
+            options = {} if size == DEFAULT_BATCH_SIZE else {'batch_size': size}
+            tasks[pool.submit(fetch_provider, source, codes, **options)] = source
         for task in concurrent.futures.as_completed(tasks):
             try:
                 results.append(task.result())
             except Exception as error:
                 results.append({'provider': tasks[task], 'error': type(error).__name__ + ': ' + str(error)[:200], 'data': []})
-    return {'schema': 'paper.quote-batch.v1', 'receivedAt': datetime.now(CHINA).isoformat(), 'codes': codes, 'providers': sorted(results, key=lambda x: x['provider']), 'brokerExecutionAllowed': False}
+    return {'schema': 'paper.quote-batch.v1', 'receivedAt': datetime.now(CHINA).isoformat(), 'codes': codes,
+            'providers': sorted(results, key=lambda x: x['provider']), 'brokerExecutionAllowed': False}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser()
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument('--codes')
+    group.add_argument('--stdin', action='store_true', help='Read a JSON array of quote codes from stdin')
+    parser.add_argument('--batch-size', type=int, default=DEFAULT_BATCH_SIZE)
+    parser.add_argument('--sina-batch-size', type=int)
+    parser.add_argument('--tencent-batch-size', type=int)
+    args = parser.parse_args(argv)
+    try:
+        codes = json.load(sys.stdin) if args.stdin else args.codes.split(',')
+        batch = fetch_quotes(codes, batch_size=args.batch_size, sina_batch_size=args.sina_batch_size,
+                             tencent_batch_size=args.tencent_batch_size)
+        print(json.dumps(batch, ensure_ascii=True, allow_nan=False, separators=(',', ':')))
+        return 0
+    except Exception as error:
+        print(json.dumps({'error': type(error).__name__ + ': ' + str(error)[:200]}))
+        return 1
 
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser()
-    parser.add_argument('--codes', required=True)
-    args = parser.parse_args()
-    try:
-        print(json.dumps(fetch_quotes(args.codes.split(',')), ensure_ascii=True, allow_nan=False))
-    except Exception as error:
-        print(json.dumps({'error': type(error).__name__ + ': ' + str(error)[:200]}))
-        sys.exit(1)
+    sys.exit(main())

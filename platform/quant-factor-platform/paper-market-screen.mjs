@@ -9,8 +9,8 @@ import {createScreenCoverage} from './paper-screen-coverage.mjs';
 const validId=id=>typeof id==='string'&&/^[a-f0-9-]{36}$/.test(id);
 const read=path=>JSON.parse(readFileSync(path,'utf8').replace(/^\uFEFF/,''));
 function verified(result){const {checksum,...payload}=result||{};if(payload.schema!=='paper.market-screen.v1'||!validId(payload.id)||checksum!==paperHash(payload))throw Error('市场筛选结果SHA或格式异常，拒绝使用');return result;}
-export function createPaperMarketScreen({projectRoot,now=()=>new Date(),admissionProvider=()=>false,workerFactory=(url,options)=>new Worker(url,options)}={}){
-  const dir=join(projectRoot,'outputs/live-market-data/paper-market-screen'),latestFile=join(dir,'latest.json'),usableFile=join(dir,'last-usable.json'),dateCoverage=createScreenCoverage({projectRoot,now});let worker=null,latest=null,lastUsable=null,state={state:'idle',processed:0,total:0};
+export function createPaperMarketScreen({projectRoot,dynamic=false,now=()=>new Date(),admissionProvider=()=>false,workerFactory=(url,options)=>new Worker(url,options)}={}){
+  const dir=join(projectRoot,'outputs/live-market-data',dynamic?'paper-auto-screen':'paper-market-screen'),latestFile=join(dir,'latest.json'),usableFile=join(dir,'last-usable.json'),dateCoverage=createScreenCoverage({projectRoot,now});let worker=null,latest=null,lastUsable=null,state={state:'idle',processed:0,total:0};
   const atomic=(file,data)=>{mkdirSync(dir,{recursive:true});const temp=file+'.'+randomUUID()+'.tmp';writeFileSync(temp,JSON.stringify(data));renameSync(temp,file);};
   const admitted=()=>{try{return admissionProvider()===true;}catch{return false;}};
   try{if(existsSync(latestFile)){latest=verified(read(latestFile));state={state:'ready',processed:latest.universe.published,total:latest.universe.published};}}catch(error){state={state:'failed',processed:0,total:0,error:error.message};}
