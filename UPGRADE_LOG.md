@@ -2,6 +2,12 @@
 
 > This file is the human-readable upgrade ledger. Every meaningful platform, data, factor, or strategy change should be recorded here with the matching local git commit.
 
+## 2026-12-14 · 模拟盘独立账户、行情巡检与日K同步
+
+- `deb7afed`　新增策略和 AI 独立模拟账户、自动模拟流程、全市场巡检与报价校验。改进分钟图、账户配置和内嵌导航。详见[自动模拟交易](docs/paper-automation.md)。
+- `28558568`　补充 12 月 14 日三轮日K快照与九个增量分包。最新快照 `6536456f` 提供 5,575 只股票的历史，目标日 5,568 只通过核验。全市场核查范围 5,582 只，另有 14 只仍待核实。
+- `9649ca00`　合并远端主分支，保留导入策略、可搜索更新日志、行情单股加载与压缩。已通过 652 项 Node 和 112 项 Python 定向测试。
+
 ## 2026-12-14 · 模拟盘全A行情按需加载
 
 - `f74b51a3`　行情观察首屏、切换和刷新均按单股加载。股票库独立分页，页面区分加载中、旧行情、读取失败和登录过期。行情响应根据客户端支持自动压缩。
