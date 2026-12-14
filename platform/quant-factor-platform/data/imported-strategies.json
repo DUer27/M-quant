@@ -7,46 +7,46 @@
     "role": "涨停附近盘口候选与首板/连板观察",
     "objective": "以涨停附近价格、五档盘口封板强度、MA20和市场优先级筛选打板候选；卖出与账户执行依赖外层交易运行时。",
     "dataBasis": "用户提供的策略源文本；pytdx实时盘口，无法将粘贴文本直接视为已验证历史回测代码。",
-    "validationState": "已保存策略来源；尚未接入本地策略插件执行、历史回测或交易可行性验证。",
+    "validationState": "已保存策略来源；该策略是规则型扫描器，没有正式因子权重；尚未接入本地策略插件执行、历史回测或交易可行性验证。",
     "factorState": [
       {
         "factorId": "seal_ask_at_limit",
         "name": "卖一接近涨停",
-        "role": "封板强度",
-        "weight": 0.4,
+        "role": "规则条件/封板评分组成",
+        "weight": null,
         "bestHorizon": "待测",
         "status": "source_defined",
-        "evidence": "seal_score +40"
+        "evidence": "seal_score 计分项 +40"
       },
       {
         "factorId": "seal_bid_ask_imbalance",
         "name": "买一卖一量比",
-        "role": "封板强度",
-        "weight": 0.3,
+        "role": "规则条件/封板评分组成",
+        "weight": null,
         "bestHorizon": "待测",
         "status": "source_defined",
-        "evidence": "seal_score +30"
+        "evidence": "seal_score 计分项 +30"
       },
       {
         "factorId": "near_limit_change",
         "name": "涨幅接近涨停",
-        "role": "价格门禁",
-        "weight": 0.2,
+        "role": "规则条件/封板评分组成",
+        "weight": null,
         "bestHorizon": "待测",
         "status": "source_defined",
-        "evidence": "seal_score +20"
+        "evidence": "seal_score 计分项 +20"
       },
       {
         "factorId": "volume_threshold",
         "name": "成交量阈值",
-        "role": "流动性确认",
-        "weight": 0.1,
+        "role": "规则条件/封板评分组成",
+        "weight": null,
         "bestHorizon": "待测",
         "status": "source_defined",
-        "evidence": "seal_score +10"
+        "evidence": "seal_score 计分项 +10"
       }
     ],
-    "rankingFormula": "seal_score = 0.40*卖一接近涨停 + 0.30*买卖一量比 + 0.20*涨幅接近涨停 + 0.10*成交量阈值；通过后按市场优先级、行业热度和涨幅排序。",
+    "rankingFormula": "seal_score 使用40/30/20/10的规则计分项；这些是评分点数，不是经过验证的因子权重。通过阈值后按市场优先级、行业热度和涨幅排序。",
     "entryRules": [
       "价格位于涨停附近且尚未封死",
       "封板强度达到阈值",
@@ -78,19 +78,19 @@
     "role": "单因子中期趋势动量",
     "objective": "MACD金叉、DIF位于零轴上方且当日涨幅达到阈值后，按DIF强度排序选取前50只。",
     "dataBasis": "用户提供的DOCX策略代码；参数为MACD(12,26,9)、当日涨幅阈值1%。",
-    "validationState": "代码已从DOCX提取并通过Python AST语法解析；尚未完成真实历史回测。",
+    "validationState": "代码已从DOCX提取并通过Python AST语法解析；该策略只有一个MACD评分信号，没有显式因子权重；尚未完成真实历史回测。",
     "factorState": [
       {
         "factorId": "macd_dif_strength",
         "name": "MACD DIF相对强度",
-        "role": "唯一排名因子",
-        "weight": 1.0,
+        "role": "唯一评分信号，不设因子权重",
+        "weight": null,
         "bestHorizon": "待测",
         "status": "source_defined",
-        "evidence": "score = DIF * 100"
+        "evidence": "score = DIF * 100；这是评分缩放，不是因子权重"
       }
     ],
-    "rankingFormula": "通过MACD金叉、DIF>0和涨幅>=1%后，score = DIF * 100，Top50。",
+    "rankingFormula": "通过MACD金叉、DIF>0和涨幅>=1%后，score = DIF * 100；这是单信号评分，不代表显式因子权重。",
     "entryRules": [
       "历史K线长度至少37根",
       "当日DIF上穿DEA",
