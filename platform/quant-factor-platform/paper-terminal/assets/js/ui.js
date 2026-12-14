@@ -65,7 +65,7 @@ function buildTicker() {
   }).join('');
   els.ticker.onclick = e => {
     const card = e.target.closest('.ix');
-    if (card) setSymbol(card.dataset.code);
+    if (card) showLoadedSymbol(card.dataset.code);
   };
 }
 
@@ -84,8 +84,19 @@ function buildWatchlist() {
   ).join('');
   els.watchlist.onclick = e => {
     const row = e.target.closest('.wl-row');
-    if (row) setSymbol(row.dataset.code);
+    if (row) showLoadedSymbol(row.dataset.code);
   };
+}
+
+function showLoadedSymbol(code) {
+  if (bridge.source === 'a-share-unified' && CFG?.meta?.mode === bridge.source && market.has(code)) {
+    bridge.generation++;
+    cancelMarketRead();
+    bridge.marketCode = code;
+    bootState.error = null;
+    document.getElementById('paperDataGuide').hidden = true;
+  }
+  setSymbol(code);
 }
 
 function buildTimeframes() {

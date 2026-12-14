@@ -85,5 +85,13 @@ test('member hashes still protect payloads when the outer ZIP digest was regener
 test('concurrent first starts do not overwrite or corrupt cache payloads',async()=>{
   const f=fixture(),script=join(repository,'tools/bootstrap_paper_history.mjs');
   const start=()=>new Promise((resolve,reject)=>{const child=spawn(process.execPath,[script,'--data-root',f.root],{stdio:['ignore','pipe','pipe'],windowsHide:true});let output='';child.stdout.on('data',s=>output+=s);child.stderr.on('data',s=>output+=s);child.once('error',reject);child.once('close',code=>code===0?resolve():reject(Error(output)));});
-  try{await Promise.all([start(),start()]);const entries=f.entries();for(const code of read(join(f.config,'stock-library.json')).stocks.filter(s=>s.daily).map(s=>s.code))assert.equal(hash(readFileSync(join(f.runtime,'cache',code+'.json'))),hash(entries.get('cache/'+code+'.json')));assert.equal(read(join(f.runtime,'bundled-history.json')).schema,'mquant.bundled-history-receipt.v1');assert.equal(readdirSync(join(f.runtime,'cache')).filter(n=>n.endsWith('.tmp')).length,0);}finally{f.cleanup();}
+  try{
+    // Wait for both writers before cleanup so a real failure is not hidden by ENOTEMPTY.
+    const outcomes=await Promise.allSettled([start(),start()]);
+    for(const result of outcomes)if(result.status==='rejected')throw result.reason;
+    const entries=f.entries();
+    for(const code of read(join(f.config,'stock-library.json')).stocks.filter(s=>s.daily).map(s=>s.code))assert.equal(hash(readFileSync(join(f.runtime,'cache',code+'.json'))),hash(entries.get('cache/'+code+'.json')));
+    assert.equal(read(join(f.runtime,'bundled-history.json')).schema,'mquant.bundled-history-receipt.v1');
+    assert.equal(readdirSync(join(f.runtime,'cache')).filter(n=>n.endsWith('.tmp')).length,0);
+  }finally{f.cleanup();}
 });

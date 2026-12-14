@@ -2651,6 +2651,7 @@ function renderOperationsStrategyDetail(detail, codeId = '') {
   if (!body || !detail) return;
   const strategy = detail.strategy || {};
   const factors = Array.isArray(detail.factors) ? detail.factors : [];
+  const hasExplicitFactorWeights = factors.some((factor) => typeof factor.weight === 'number' && Number.isFinite(factor.weight));
   const artifacts = Array.isArray(detail.codeArtifacts) ? detail.codeArtifacts : [];
   const activeArtifact = artifacts.find((item) => item.id === codeId) || artifacts[0] || null;
   currentOperationsStrategyCodeId = activeArtifact?.id || '';
@@ -2663,7 +2664,7 @@ function renderOperationsStrategyDetail(detail, codeId = '') {
       ${strategy.validationState ? `<small><strong>验证状态：</strong>${escapeHtml(strategy.validationState)}</small>` : ''}
     </section>
     <section class="operations-strategy-detail-section">
-      <div class="operations-strategy-detail-section-head"><h3>因子权重</h3><span>${factors.length} 个因子</span></div>
+      <div class="operations-strategy-detail-section-head"><h3>${hasExplicitFactorWeights ? '因子权重' : '信号与规则（未配置因子权重）'}</h3><span>${factors.length} 个信号/规则项</span></div>
       ${factors.length ? `<div class="operations-strategy-factor-table-wrap"><table class="operations-strategy-factor-table"><thead><tr><th>因子</th><th>角色</th><th>权重</th><th>最佳周期</th><th>状态</th></tr></thead><tbody>${factors.map((factor) => `<tr><td><strong>${escapeHtml(factor.name || factor.factorId)}</strong><small>${escapeHtml(factor.factorId)}</small></td><td>${escapeHtml(factor.role || '-')}</td><td class="operations-strategy-weight">${escapeHtml(operationsStrategyWeightText(factor.weight))}</td><td>${escapeHtml(factor.bestHorizon || '-')}</td><td>${escapeHtml(factor.status || '-')}</td></tr>`).join('')}</tbody></table></div>` : '<p class="operations-strategy-detail-empty">当前策略没有登记因子权重。</p>'}
     </section>
     <section class="operations-strategy-detail-section operations-strategy-rules-grid">
@@ -3842,7 +3843,7 @@ function showView(viewName) {
     button.setAttribute('aria-selected', String(isActive));
   });
   const linkedHash = resolvedView === 'backtest-center' ? '#investor-research'
-    : ['data-collection', 'factor-activity','paper'].includes(resolvedView) ? `#${resolvedView}` : null;
+    : ['data-collection', 'factor-activity', 'paper', 'changelog'].includes(resolvedView) ? `#${resolvedView}` : null;
   const currentDeepLink = typeof parseDeepLinkHash === 'function' ? parseDeepLinkHash(window.location.hash) : (window.location.hash === '#data-collection' ? 'data-collection' : window.location.hash === '#factor-activity' ? 'factor-activity' : window.location.hash === '#investor-research' ? 'backtest-center' : null);
   if (linkedHash && currentDeepLink !== resolvedView) {
     window.history.replaceState(null, '', linkedHash);
@@ -4701,6 +4702,8 @@ import { bindInvestorResearchNavigation } from './investor-research-navigation.j
 bindInvestorResearchNavigation({ showView, syncCollapsibleData });
 import {mountPaperWorkspace} from './paper-workspace.js';
 mountPaperWorkspace();
+import { mountChangelog } from './changelog.js';
+mountChangelog(document.querySelector('#changelog-view'));
 import { parseDeepLinkHash } from './view-route.js';
 const openDeepLinkView = () => {
   const view = parseDeepLinkHash(window.location.hash);

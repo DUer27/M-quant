@@ -33,6 +33,7 @@ import { createCandleHistory } from './candle-history.mjs';
 import { createSourceCatalog } from './source-catalog.mjs';
 import { createTdxCollection } from './tdx-collection.mjs';
 import { createPaperMarket } from './paper-market.mjs';
+import { sendMarketJson } from './market-json.mjs';
 import { createTdxHistory } from './tdx-history.mjs';
 import { createSourceRefresh } from './source-refresh.mjs';
 import { createPaperReplay } from './paper-replay.mjs';
@@ -204,6 +205,7 @@ const quantEngineerConstraints = [
 const capitalFactorResultsPath = outputPath('capital-flow-factors', 'yiwan-capital-factor-results.json');
 const capitalFactorSummaryPath = outputPath('capital-flow-factors', 'yiwan-capital-factor-summary.json');
 const strategyDefinitionsPath = join(dataDir, 'strategy-definitions.json');
+const importedStrategyDefinitionsPath = join(dataDir, 'imported-strategies.json');
 function getStrategyDefinitions() {
   return [...readJsonFile(strategyDefinitionsPath, []), ...quantEngineerDb.listPoolStrategies()].filter(isStrategyPoolEntry);
 }
@@ -2414,7 +2416,15 @@ function buildOperationsStrategyDetail(strategyId) {
   ];
   const codeArtifacts = [];
   const directCode = strategy.implementation?.code || strategy.code || strategy.strategyCode || '';
-  if (directCode) codeArtifacts.push({ id: 'implementation', label: '当前策略实现代码', filename: `${safeFilename(strategyId)}.py`, code: String(directCode) });
+  if (directCode) {
+    const sourceTextOnly = strategy.codeStatus === 'source_text_only';
+    codeArtifacts.push({
+      id: 'implementation',
+      label: sourceTextOnly ? '策略来源文本（粘贴版）' : '当前策略实现代码',
+      filename: `${safeFilename(strategyId)}${sourceTextOnly ? '.txt' : '.py'}`,
+      code: String(directCode),
+    });
+  }
   for (const [id, label, builder] of artifactBuilders) {
     try {
       const code = builder(strategyId);
@@ -2453,7 +2463,9 @@ function buildOperationsStrategyDetail(strategyId) {
     factors,
     codeArtifacts,
     source: signalPack?.source || packageInfo?.source || '',
-    note: codeArtifacts.length ? '代码来自当前策略路线的可下载脚本；每个标签对应一份完整 Python 文件。' : '当前策略暂未登记可查看的完整 Python 代码。',
+    note: codeArtifacts.length
+      ? (strategy.codeStatus === 'source_text_only' ? '当前显示的是策略来源粘贴文本，不代表已恢复为可执行 Python 文件。' : '代码来自当前策略路线的可下载脚本；每个标签对应一份完整 Python 文件。')
+      : '当前策略暂未登记可查看的完整 Python 代码。',
   };
 }
 
@@ -7280,6 +7292,9 @@ function buildLiveStrategySignals() {
     ...entryCandidates.slice(0, 25),
     ...capitalCandidates.slice(0, 15),
   ];
+  const importedStrategies = readJsonFile(importedStrategyDefinitionsPath, [])
+    .filter((entry) => entry && typeof entry.id === 'string' && entry.id.trim())
+    .map((entry) => ({ pool: 'imported_strategy', ...entry }));
   const strategyResultStats = summarizeStrategyResultsById();
   const coreStrategyStats = strategyResultStats.core_volume_price_trend_v1;
   const coreValidation = buildStrategyValidation(coreStrategyStats, '策略');
@@ -8113,6 +8128,7 @@ function buildLiveStrategySignals() {
         computedSignalCount: marketRegimeValidation.bestResult?.packetSample?.market_rows || capitalRegimes.length,
         exportStatus: marketRegimeTested ? '已有真实指数仓位模块结果；等待叠加个股策略净值' : '市场状态已计算；仓位效果待验证',
       },
+      ...importedStrategies,
     ].filter(isStrategyPoolEntry),
     formalPolicy: {
       status: formalStrategies.length ? 'has_formal_candidates' : 'empty',
@@ -8927,7 +8943,10 @@ async function handleApi(req, res, pathname) {
       const url=new URL(req.url,'http://localhost');
       if(req.method==='GET' && pathname.endsWith('source-options')){sendJson(res,sourceRefresh.options());return true;}
       if(req.method==='GET' && pathname.endsWith('source-refresh')){sendJson(res,sourceRefresh.status(url.searchParams.get('source')));return true;}
-      if(req.method==='GET' && pathname.endsWith('source-data')){sendJson(res,sourceRefresh.data(url.searchParams.get('source')));return true;}
+      if(req.method==='GET' && pathname.endsWith('source-data')){
+        const summary=url.searchParams.get('view')==='summary';
+        sendMarketJson(req,res,sourceRefresh.data(url.searchParams.get('source'),{summary}));return true;
+      }
       if(req.method==='POST' && pathname.endsWith('source-refresh')){
         if(req.headers.origin && new URL(req.headers.origin).host!==req.headers.host){sendError(res,'只允许本平台手动取数',403);return true;}
         const result=sourceRefresh.start(await readJsonBody(req));sendJson(res,result,result.accepted?202:409);return true;
@@ -10211,14 +10230,14 @@ function handlePaperRequest(req, res, pathname) {
   if (pathname === '/paper/api/market') {
     if (req.method !== 'GET') { sendError(res, '行情接口只支持读取', 405); return true; }
     const params=new URL(req.url, 'http://localhost').searchParams,mode = params.get('source') || 'tdx';
-    try { sendJson(res, mode==='strategy-collection'?paperStrategyMarket.get():paperMarket.get(mode,{code:params.get('code')})); }
+    try { sendMarketJson(req, res, mode==='strategy-collection'?paperStrategyMarket.get():paperMarket.get(mode,{code:params.get('code')})); }
     catch (e) { sendJson(res,{error:e.message,code:e.code==='SOURCE_NOT_READY'?e.code:undefined,source:e.source},e.status||(['tdx','network','history','tdx-history','sina','sina-daily','a-share-daily','a-share-2026','a-share-unified'].includes(mode)?503:400)); }
     return true;
   }
   if(pathname==='/paper/api/daily-universe'){
     if(req.method!=='GET'){sendError(res,'全A历史名单接口只支持读取',405);return true;}
     const params=new URL(req.url,'http://localhost').searchParams;
-    try{sendJson(res,paperMarket.dailyUniverse({query:params.get('q')||'',offset:params.get('offset')||0,limit:params.get('limit')||30}));}
+    try{sendMarketJson(req,res,paperMarket.dailyUniverse({query:params.get('q')||'',offset:params.get('offset')||0,limit:params.get('limit')||30}));}
     catch(error){sendError(res,error.message,400);}
     return true;
   }

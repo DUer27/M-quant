@@ -22,6 +22,7 @@
     <link rel="stylesheet" href="/assets/comparison-charts.css?v=20261201" />
     <link rel="stylesheet" href="/assets/history-data.css?v=20261128" />
     <link rel="stylesheet" href="/assets/collection-workspace.css?v=20261207-workspace" />
+    <link rel="stylesheet" href="/assets/changelog.css" />
     <link rel="stylesheet" href="/assets/paper-workspace.css?v=20261214-flow" />
   <link rel="stylesheet" href="/assets/gap-audit.css?v=20261211">
 </head>
@@ -46,6 +47,7 @@
           <button data-view-target="position-stress"><svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#stress"/></svg>建仓压力测试</button>
           <button data-view-target="data-backtest" aria-controls="data-backtest-view"><svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#chart"/></svg>数据回测</button>
           <button type="button" data-view-target="model-explanation"><svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#book"/></svg>模型解释</button>
+          <button type="button" data-view-target="changelog" aria-controls="changelog-view">更新日志</button>
         </nav>
       </aside>
 
@@ -1762,19 +1764,40 @@
           </section>
         </div>
 
-
+        <section class="view" id="changelog-view" aria-labelledby="changelog-title">
+          <div class="panel changelog-panel">
+            <header class="changelog-header">
+              <div>
+                <div class="changelog-heading">
+                  <h2 id="changelog-title">更新日志</h2>
+                  <a href="https://github.com/DUer27/M-quant/commits/main/" target="_blank" rel="noopener noreferrer">GitHub · main ↗</a>
+                </div>
+                <div class="changelog-meta">
+                  <span role="status">正在读取更新日志…</span>
+                  <button type="button" data-changelog-reset hidden>清除筛选</button>
+                  <button type="button" data-changelog-retry hidden>重新加载</button>
+                </div>
+              </div>
+              <div class="changelog-filters">
+                <input type="search" placeholder="搜索内容或提交号" aria-label="搜索更新内容或提交编号" disabled />
+                <select aria-label="按更新月份筛选" disabled><option value="">全部月份</option></select>
+              </div>
+            </header>
+            <div class="changelog-list"></div>
+          </div>
+        </section>
       </main>
 
     </div>
 
     <script type="module" src="/assets/paper-sidebar.js?v=20261201-history"></script>
     <script type="module">
-      import { mountSourceRefresh } from '/assets/source-refresh.js';
+      import { mountSourceRefresh } from '/assets/source-refresh.js?v=20261214-single';
       const sourceView=()=>!document.hidden&&document.querySelector('#data-collection-view').classList.contains('active')&&document.querySelector('#collection-source-controls').getClientRects().length>0;
       const controls=mountSourceRefresh({root:document.querySelector('#collection-source-controls'),isVisible:sourceView});
       window.addEventListener('platform:viewchange',()=>{if(sourceView())controls?.cache();});
     </script>
-    <script type="module" src="/assets/app.js?v=20261213-guided-accounts"></script>
+    <script type="module" src="/assets/app.js?v=20261214-changelog"></script>
     <script type="module" src="/assets/paper-flow.js?v=20261214-flow"></script>
     <script type="module">
       import('/assets/investor-research.js?v=20261207')

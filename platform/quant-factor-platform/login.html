@@ -68,6 +68,10 @@
         if (!response.ok) throw new Error(data.error || '登录失败');
         status.className = 'status ok'; status.textContent = '登录成功，正在进入平台…';
         const requested=new URLSearchParams(location.search).get('returnTo');
+        if (!requested && location.hash === '#changelog' && ['/', '/index.html'].includes(location.pathname)) {
+          location.reload();
+          return;
+        }
         const target=new URL(requested||'/',location.origin);
         location.href=target.origin===location.origin?target.pathname+target.search+target.hash:'/';
       } catch (error) {

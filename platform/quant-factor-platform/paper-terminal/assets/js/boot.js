@@ -50,9 +50,13 @@ function importFile(file) {
   }
   if(typeof replayUI !== 'undefined') { replayUI.active=false;replayUI.error=null;if(bootState.started)loadAcc(); }
   bridge.source = 'import'; bridge.generation++; document.getElementById('marketSource').value = 'import';
+  cancelMarketRead();
+  syncDailyPicker();
+  const generation = bridge.generation;
   setLoaderError([]);
   showLoader('正在解析 ' + file.name + ' …');
   loadFeedFromFile(file).then(res => {
+    if (generation !== bridge.generation) return;
     if (!res.ok) { setLoaderError(res.errors); return; }
     start(res.data, '本地文件 ' + file.name);
   });
@@ -73,6 +77,7 @@ function start(raw, label) {
     setLoaderError(res.errors); reportFeedError(res.errors.join('；')); return false;
   }
   hideLoader(); setLoaderError([]); bootState.error = null;
+  document.getElementById('paperDataGuide').hidden = true;
   const firstStart = !bootState.started;
   if (firstStart) {
     bootState.started = true; loadAcc(); buildTimeframes(); bindEvents(); measure();
@@ -99,7 +104,7 @@ function start(raw, label) {
 }
 
 // Poll saved results only: does not enable collection, request vendor data or change a ledger.
-const bridge = { source: 'sina', busy: false, generation: 0 };
+const bridge = { source: 'sina', pending: null, generation: 0, marketCode: null };
 let sourceRefreshControl=null;
 const isFullMarketSource = source => ['a-share-daily','a-share-2026','a-share-unified'].includes(source);
 function retainUnifiedSymbols(feed){
@@ -111,14 +116,29 @@ function retainUnifiedSymbols(feed){
   const symbols=[...stocks.values()];
   return {...feed,meta:{...feed.meta,available:symbols.length},symbols,watchlist:symbols.map(s=>s.code)};
 }
+function selectedSourceLabel() {
+  return document.getElementById('marketSource').selectedOptions?.[0]?.textContent ||
+    (bridge.source === 'a-share-unified' ? '全A合并行情' : bridge.source);
+}
+function previousFeedNotice() {
+  if (!bootState.started) return '';
+  return '。图表仍显示「' + (CFG?.meta?.source || '上次来源') + '」' + (state.code || '') + ' 的上次成功数据';
+}
 function reportFeedError(message) {
   message=String(message).replace(/^读取失败：/,'').replace(/[。；]+$/,'');
   bootState.error = message;
   refreshIntradayDialog({error:message});
   const el = document.getElementById('feedStatus');
-  el.textContent = '读取失败：' + message + (bootState.started ? '；当前仍显示「'+(CFG?.meta?.source||'上次来源')+'」的上次成功数据，所选来源未加载成功。' : '；可切换其他来源重试。');
+  el.textContent = '读取失败：' + message + previousFeedNotice() + '。';
   el.classList.add('error');
-  const guide=document.getElementById('paperDataGuide');if(guide)guide.hidden=paperAuth.required;
+  const guide = document.getElementById('paperDataGuide');
+  guide.hidden = paperAuth.required || ['replay','import'].includes(bridge.source);
+  if (!guide.hidden) {
+    document.getElementById('paperReadTitle').textContent = selectedSourceLabel() + ' 本次未载入';
+    document.getElementById('paperReadHint').textContent = isFullMarketSource(bridge.source)
+      ? '可重试读取已保存的历史，或从全A股票库选择其他股票。重试不会启动采集。'
+      : '可重试读取已保存的行情，或切换其他来源。';
+  }
   if(!bootState.started)hideLoader();
 }
 function afterHoursCoverageText(coverage){
@@ -131,6 +151,12 @@ function afterHoursCoverageDetails(coverage){
 function renderDataStatus() {
   if(typeof renderStrategyCollectionSource==='function')renderStrategyCollectionSource();
   const el = document.getElementById('feedStatus');
+  const pending = bridge.pending;
+  if (pending && pending.generation === bridge.generation) {
+    el.classList.remove('error');
+    el.textContent = '正在读取「' + selectedSourceLabel() + '」' + (pending.code || '') + previousFeedNotice() + '…';
+    return;
+  }
   if (bootState.error) { reportFeedError(bootState.error); return; }
   const s = market.get(state.code); if (!s) return;
   const m = CFG.meta || {}, p = s.provenance;
@@ -143,8 +169,8 @@ function renderDataStatus() {
     m.mode==='a-share-daily'?' · 五年日线'+(p.historyBars||s.bars.length)+'根 · '+(p.historyStart||'未知')+'—'+(p.dailyAsOf||p.sourceDate||'未知')+(p.historyComplete?'':' · 本地缓存未覆盖完整五年'):
     m.mode==='a-share-2026'?' · 2026月K'+(p.monthlyBars||0)+'根 · 完整月'+(p.completedMonthlyBars||0)+'根 · '+(p.historyStart||'未知')+'—'+(p.dailyAsOf||p.sourceDate||'未知')+(p.partialCurrentMonth?' · 当月未收盘':''):'';
   const coverageText=m.mode==='a-share-2026'?' · 股票库'+m.coverage.total+'只 · 已载入'+m.available+'只 · 月K'+(p.monthlyBars||0)+'根':m.coverage&&m.coverage.quotes!=null?' · 可看报价'+m.coverage.quotes+'只 / 分时'+m.coverage.minutes+'只 / 日线'+m.coverage.daily+'只':'';
-  const loadedText=m.mode==='a-share-unified'?' · '+(m.publication?'已同步模拟盘'+m.publication.stocks+'只 · ':'')+'股票库'+m.requested+'只 · 本页已载入'+m.available+'只':' · '+(m.available||market.size)+'/'+(m.requested||market.size)+'只';
-  const collectionText=m.publication?' · 已合并采集记录 '+m.publication.stocks+'只 · 截至 '+m.publication.target:'';
+  const loadedText=m.mode==='a-share-unified'?' · 股票库'+m.requested+'只 · 本页已载入'+m.available+'只，可搜索更多':' · '+(m.available||market.size)+'/'+(m.requested||market.size)+'只';
+  const collectionText=m.publication?' · 已发布历史'+(m.publication.totalStocks??m.publication.stocks)+'只 · '+m.publication.target+' 本轮已同步模拟盘'+m.publication.stocks+'只':'';
   const afterHoursText=p.afterHoursCoverage?' · 2026盘后 '+afterHoursCoverageText(p.afterHoursCoverage):'';
   el.textContent = (m.source || '导入观察数据') + loadedText + collectionText + coverageText + historyText + afterHoursText + ' · ' + ageText + ' · ' + (p.adjust === 'qfq' ? '前复权' : p.adjust === 'none' ? '不复权' : p.adjust === 'by_series' ? '分时不复权 / 长周期前复权' : '口径待核实');
   const summary = document.getElementById('feedDetails');
@@ -161,52 +187,109 @@ function renderDataStatus() {
     (m.mode==='a-share-unified'?'<p>合并历史缺失字段：成交额 '+p.missingAmount+' 根，换手率 '+p.missingTurnover+' 根。首尾月份可能不完整，当前月只包含已保存日K。搜索并载入的股票会保留在本页列表中，可勾选2—10只建立组合历史模拟。</p>':'')+
     '<p>当前标的：' + esc(p.minuteLastTime ? '分钟末标签 ' + p.minuteLastTime + '；分钟接收 ' + p.minuteReceivedAt + '；内部缺口 ' + p.gapCount + '处（不代表整日完整）' : '该来源没有分钟序列') + '。切换来源会改变图表口径，请核对复权说明。</p>';
 }
-async function refreshSaved() {
-  if (bridge.source === 'replay') { if(typeof restoreReplay === 'function') return restoreReplay(); return; }
-  if (bridge.source === 'import' || bridge.busy) return;
-  const generation = bridge.generation, source = bridge.source;
-  bridge.busy = true; document.getElementById('refreshMarket').disabled = true;
+function cancelMarketRead() {
+  bridge.pending?.controller.abort();
+  bridge.pending = null;
+  document.getElementById('refreshMarket').disabled = paperUX.acquiring;
+}
+
+function syncDailyPicker() {
+  const picker = document.getElementById('fullDailyPicker');
+  picker.hidden = !isFullMarketSource(bridge.source);
+  if (picker.hidden) {
+    fullDailyRequest++;
+    listController?.abort();
+    clearTimeout(fullDailyTimer);
+  }
+}
+
+// A new run is identified by the response itself. Never drop the code on a new
+// publication: an unscoped request would download 100 five-year histories.
+async function refreshSaved({ pick = null, background = false, focus = true } = {}) {
+  const { generation, source } = bridge;
+  if (source === 'replay') return typeof restoreReplay === 'function' ? restoreReplay() : null;
+  if (source === 'import' || (background && (bridge.pending || paperUX.acquiring))) return null;
+  const daily = isFullMarketSource(source);
+  const current = CFG?.meta?.mode === source && market.has(state.code) ? state.code : null;
+  const retry = daily && bootState.error && bridge.marketCode;
+  const code = daily ? (pick || retry || current || bridge.marketCode || '000001') : null;
+  const query = new URLSearchParams({ source });
+  if (daily) {
+    query.set('code', code);
+    bridge.marketCode = code;
+  }
+  cancelMarketRead();
+  const request = { generation, controller: new AbortController(), code };
+  bridge.pending = request;
+  const refresh = document.getElementById('refreshMarket');
+  refresh.disabled = true;
+  bootState.error = null;
+  document.getElementById('paperDataGuide').hidden = true;
   try {
-    let publicationChanged=false;
-    if(source==='a-share-unified'){
-      try{const response=await fetch('/market-data-api/source-refresh?source=a-share-unified',{cache:'no-store'});paperAuthResponse(response);if(response.ok){const saved=await response.json();publicationChanged=!!saved.paper_publication&&saved.paper_publication.run_id!==CFG?.meta?.publication?.runId;}}catch(error){if(error.code==='AUTH_REQUIRED')throw error;}
+    renderDataStatus();
+    syncDailyPicker();
+    if (daily && !pick) loadDailyUniversePage();
+    const result = await loadFeedFromUrl('/paper/api/market?' + query, {
+      controller: request.controller,
+      timeoutMs: daily ? 20000 : 45000,
+      label: daily ? '股票 ' + code + ' 的历史行情' : '行情'
+    });
+    if (bridge.pending !== request || generation !== bridge.generation || source !== bridge.source) return null;
+    if (!result.ok) {
+      reportFeedError(result.errors.join('；'));
+      if (!bootState.started) setLoaderError(result.errors);
+      return null;
     }
-    const query=new URLSearchParams({source,...(isFullMarketSource(source)&&!publicationChanged?{code:bridge.marketCode||'000001'}:{})});
-    const result = await loadFeedFromUrl('/paper/api/market?' + query.toString());
-    if (generation !== bridge.generation) return;
-    if (!result.ok) { reportFeedError(result.errors.join('；')); if (!bootState.started) setLoaderError(result.errors); return; }
-    if(start(retainUnifiedSymbols(result.data), result.data.meta?.source)){
-      document.getElementById('paperDataGuide').hidden=true;
-      if(isFullMarketSource(source))loadDailyUniversePage();
+    const incoming = result.data;
+    if (daily && (incoming?.meta?.mode !== source || incoming.symbols?.length !== 1 || incoming.symbols[0]?.code !== code)) {
+      reportFeedError('返回的行情与所选来源或股票 ' + code + ' 不符');
+      return null;
     }
+    const feed = retainUnifiedSymbols(incoming);
+    if (!start(feed, feed.meta?.source)) return null;
+    if (focus && (pick || retry) && state.code !== code) {
+      setSymbol(code);
+      setTimeframe(state.tf);
+    }
+    return feed;
+  } catch (error) {
+    if (bridge.pending === request && generation === bridge.generation) reportFeedError(error.message);
+    return null;
   } finally {
-    bridge.busy = false; document.getElementById('refreshMarket').disabled = false;
-    if (generation !== bridge.generation && bridge.source !== 'import') refreshSaved();
+    if (bridge.pending === request) {
+      bridge.pending = null;
+      refresh.disabled = paperUX.acquiring;
+      if (generation === bridge.generation) {
+        renderDataStatus();
+        if (bootState.error) renderReplayControls();
+      }
+    }
   }
 }
 
 function selectPaperSource(source) {
   paperUX.intent='observe';bridge.source=source;bridge.generation++;bootState.error=null;
-  if(isFullMarketSource(source))bridge.marketCode=bridge.marketCode||'000001';
   document.getElementById('marketSource').value=source;
-  document.getElementById('fullDailyPicker').hidden=!isFullMarketSource(source);
-  if(isFullMarketSource(source))loadDailyUniversePage();
   if(typeof replayUI!=='undefined'){replayUI.active=false;replayUI.error=null;if(bootState.started)loadAcc();}
   hideLoader();renderReplayControls();return refreshSaved();
 }
 
 let fullDailyQuery='',fullDailyOffset=0,fullDailyLimit=24,fullDailyRequest=0,fullDailyTotal=0,fullDailyTimer=null;
+let listController = null;
 async function loadDailyUniversePage(){
   if(!isFullMarketSource(bridge.source))return;
+  listController?.abort();
+  const controller = listController = new AbortController();
   const request=++fullDailyRequest,query=fullDailyQuery,offset=fullDailyOffset;
   const status=document.getElementById('fullDailyStatus'),results=document.getElementById('fullDailyResults');
   try{
     const params=new URLSearchParams({q:query,offset:String(offset),limit:String(fullDailyLimit)});
-    const response=await fetch('/paper/api/daily-universe?'+params.toString(),{cache:'no-store'});paperAuthResponse(response);
-    const body=await response.text();let data;
-    try{data=JSON.parse(body);}catch{throw Error(response.ok?'股票名单接口返回了非JSON内容':('股票名单接口未就绪（HTTP '+response.status+'）：'+body.slice(0,100)));}
-    if(!response.ok)throw Error(data.error||'读取全A股票名单失败（HTTP '+response.status+'）');
+    const result = await loadFeedFromUrl('/paper/api/daily-universe?' + params, {
+      controller, timeoutMs: 15000, label: '股票名单', clearAuth: false
+    });
     if(request!==fullDailyRequest||!isFullMarketSource(bridge.source))return;
+    if (!result.ok) throw Error(result.errors.join('；'));
+    const data = result.data;
     fullDailyTotal=data.total;fullDailyOffset=data.offset;results.replaceChildren();
     for(const stock of data.records){const button=document.createElement('button');button.type='button';button.dataset.code=stock.code;
       const identity=document.createElement('span');identity.textContent=stock.name+' '+stock.code;
@@ -223,34 +306,19 @@ async function loadDailyUniversePage(){
     const cached=data.records.filter(stock=>stock.hasLocalHistory).length;
     const annualCached=data.records.filter(stock=>(stock.year2026?.months||0)>0).length;
     status.textContent=fullDailyTotal?'股票库共'+fullDailyTotal+'只；'+(bridge.source==='a-share-unified'&&data.publication?'本轮已同步模拟盘'+data.publication.stocks+'只；':'')+'本页'+cached+'/'+data.records.length+'只有历史缓存，'+annualCached+'只有2026月K索引，可按代码或名称搜索并载入单股。':'没有匹配股票';
-  }catch(error){if(request===fullDailyRequest)status.textContent=error.message;}
+  }catch(error){if(request===fullDailyRequest)status.textContent='股票名单未更新。'+error.message;}
+  finally { if (listController === controller) listController = null; }
 }
-async function loadFullDailyCode(code){
-  if(bridge.busy||!isFullMarketSource(bridge.source))return;
-  bridge.marketCode=code;bridge.generation++;bootState.error=null;bridge.busy=true;
-  document.getElementById('fullDailyStatus').textContent=bridge.source==='a-share-2026'?'正在读取'+code+'的2026历史行情与月K…':'正在读取'+code+'五年范围内的本地日线…';
-  try{const query=new URLSearchParams({source:bridge.source,code});const result=await loadFeedFromUrl('/paper/api/market?'+query.toString());
-    if(!result.ok)throw Error(result.errors.join('；'));
-    if(start(retainUnifiedSymbols(result.data),result.data.meta?.source)){
-      if(bridge.source==='a-share-unified'){state.view.end=null;setSymbol(code);setTimeframe(state.tf);}
-      document.getElementById('paperDataGuide').hidden=true;
-      const coverage=result.data.meta.coverage?.history;
-      document.getElementById('fullDailyStatus').textContent=bridge.source==='a-share-2026'?
-        code+' 已载入'+coverage.bars+'根日线、'+coverage.monthlyBars+'根2026月K（其中完整月'+coverage.completedMonthlyBars+'根），日期 '+coverage.firstDate+'—'+coverage.lastDate+(coverage.partialCurrentMonth?'；当前月未收盘':'')+'；仅作历史行情观察，不产生实时成交。':
-        coverage?code+' 已载入'+coverage.bars+'根：'+coverage.firstDate+'—'+coverage.lastDate+'；'+(coverage.complete?'五年起始边界覆盖到位':'本地缓存起始较晚')+'，区间缺口未核验；缩放图表可浏览全部已载入K线。':
-        code+' 已载入 '+result.data.symbols[0].day.length+' 根日线';
-    }
-  }catch(error){reportFeedError(error.message);document.getElementById('fullDailyStatus').textContent=error.message;}
-  finally{bridge.busy=false;}
+async function loadFullDailyCode(code) {
+  if (!isFullMarketSource(bridge.source)) return;
+  bridge.generation++;
+  return refreshSaved({ pick: code });
 }
 function bindFullDailyPicker(){
-  const picker=document.getElementById('fullDailyPicker');
-  const sync=()=>{picker.hidden=!isFullMarketSource(bridge.source);if(!picker.hidden)loadDailyUniversePage();};
   document.getElementById('fullDailyQuery').addEventListener('input',()=>{fullDailyRequest++;clearTimeout(fullDailyTimer);fullDailyTimer=setTimeout(()=>{fullDailyQuery=document.getElementById('fullDailyQuery').value.trim();fullDailyOffset=0;loadDailyUniversePage();},180);});
   document.getElementById('fullDailyPrev').addEventListener('click',()=>{fullDailyOffset=Math.max(0,fullDailyOffset-fullDailyLimit);loadDailyUniversePage();});
   document.getElementById('fullDailyNext').addEventListener('click',()=>{fullDailyOffset+=fullDailyLimit;loadDailyUniversePage();});
   document.getElementById('fullDailyResults').addEventListener('click',event=>{const button=event.target.closest('button[data-code]');if(button)loadFullDailyCode(button.dataset.code);});
-  document.getElementById('marketSource').addEventListener('change',sync);sync();
 }
 
 /* ---------------- 空壳事件 ---------------- */
@@ -293,12 +361,20 @@ function boot() {
   cacheEls(); loadUI(); bindShellEvents(); updateClock(); setInterval(updateClock, 1000);
   bindFullDailyPicker();
   if(typeof bindReplayUI === 'function')bindReplayUI();
-  import('/assets/source-refresh.js').then(({mountSourceRefresh})=>{sourceRefreshControl=mountSourceRefresh({root:document.getElementById('paperSourceControls'),select:document.getElementById('marketSource'),onAuthRequired:()=>{try{paperAuthResponse({status:401});}finally{renderReplayControls();}},onCache:()=>refreshSaved(),onBusy:busy=>{paperUX.acquiring=busy;renderReplayControls();},onData:data=>{if(bridge.source!=='replay'&&bridge.source!=='import'){const ok=start(retainUnifiedSymbols(data),data.meta.source);if(ok)document.getElementById('paperDataGuide').hidden=true;return ok;}return false;}});}).catch(e=>{document.querySelector('[data-source-control="status"]').textContent='取数控件载入失败：'+e.message;});
-  document.getElementById('paperPrepareHistory').addEventListener('click',()=>selectPaperSource('a-share-unified'));
+  import('/assets/source-refresh.js?v=20261214-single').then(({ mountSourceRefresh }) => {
+    sourceRefreshControl = mountSourceRefresh({
+      root: document.getElementById('paperSourceControls'),
+      select: document.getElementById('marketSource'),
+      onAuthRequired: () => { try { paperAuthResponse({status:401}); } finally { renderReplayControls(); } },
+      onCache: () => refreshSaved(),
+      onBusy: busy => { paperUX.acquiring = busy; renderReplayControls(); }
+    });
+  }).catch(e => { document.querySelector('[data-source-control="status"]').textContent = '取数控件载入失败：' + e.message; });
+  document.getElementById('paperPrepareHistory').addEventListener('click', () => refreshSaved());
   document.getElementById('ldClose').addEventListener('click', hideLoader);
   document.getElementById('marketSource').addEventListener('change', e => {
     if(e.target.value==='replay'){restoreReplay();return;}
-    if(e.target.value==='import'){bridge.source='import';showLoader('请选择观察数据包');return;}
+    if(e.target.value==='import'){bridge.source='import';bridge.generation++;cancelMarketRead();syncDailyPicker();showLoader('请选择观察数据包');return;}
     selectPaperSource(e.target.value);
   });
   if (window.SIMUTRADE_DATA && typeof window.SIMUTRADE_DATA === 'object') {
@@ -309,11 +385,9 @@ function boot() {
     const defaultSource='a-share-unified';
     bridge.source = ['strategy-collection','tdx-history','tdx','sina','sina-daily','a-share-daily','a-share-2026','a-share-unified'].includes(requested) ? requested : defaultSource;
     document.getElementById('marketSource').value = bridge.source;
-    document.getElementById('fullDailyPicker').hidden=!isFullMarketSource(bridge.source);
-    if(isFullMarketSource(bridge.source))loadDailyUniversePage();
     hideLoader();document.getElementById('feedStatus').textContent='正在核对所选来源的已保存行情…';refreshSaved();
   }
-  setInterval(() => { if (!document.hidden) refreshSaved(); }, 30000);
+  setInterval(() => { if (!document.hidden) refreshSaved({ background: true }); }, 30000);
   if(typeof bindStrategyCollection==='function')bindStrategyCollection();
 }
 document.addEventListener('DOMContentLoaded', boot);

@@ -2,6 +2,19 @@
 
 > This file is the human-readable upgrade ledger. Every meaningful platform, data, factor, or strategy change should be recorded here with the matching local git commit.
 
+## 2026-12-14 · 模拟盘全A行情按需加载
+
+- `f74b51a3`　行情观察首屏、切换和刷新均按单股加载。股票库独立分页，页面区分加载中、旧行情、读取失败和登录过期。行情响应根据客户端支持自动压缩。
+- `f9b11c99`　数据采集中心的全A预览保留原有表格覆盖，使用轻量摘要。原有完整行情接口保持兼容。
+- `263878ec`　两个进程同时初始化时，内容相同的不可变日K文件可安全复用。文件内容冲突仍会阻止导入。
+- [部署和验收说明](docs/paper-market-loading.md)包含生效步骤、页面计数和本地限速测试范围。
+
+## 2026-12-14 · 平台更新日志
+
+- 从主导航「模型解释」下方进入「更新日志」，或访问 `/#changelog`。按月份、关键词或提交编号查找更新，展开某天可查看提交时间、原始标题和 GitHub 链接。
+- 首批记录来自 GitHub Desktop 仓库的 `origin/main`，截至 `c61249ed` 共 43 天、275 次提交，其中 37 次合并单独标记。按北京时间的 Git 提交日期归档，实际推送和部署时间可能不同。
+- 页面只读取随应用分发的 `platform/quant-factor-platform/assets/changelog.json`。维护时先在 GitHub Desktop 获取最新主分支，再从仓库根目录运行 `node tools/update_changelog.mjs`。核对新增标题，在 JSON 中编辑当天的 `title` 和 `changes`，最后运行 `node tools/update_changelog.mjs --check` 核对原始提交记录。重新生成会保留已有中文摘要。
+
 ## 2026-12-12 · 回测图表逐日生成与只读进度条
 
 - 原项目回测及三银行示例在每个交易日完成撮合、估值和账本核对后追加当天曲线与账户摘要，明确标记为运行中阶段状态，完成后切换到正式结果。

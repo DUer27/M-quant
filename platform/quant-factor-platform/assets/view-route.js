@@ -1,4 +1,4 @@
-const deepLinkViews = new Set(['data-collection', 'factor-activity', 'backtest-center']);
+const deepLinkViews = new Set(['data-collection', 'factor-activity', 'backtest-center', 'changelog']);
 export const paperPages=Object.freeze(['screen','setup','execution','plan','monitor','activity','review','accounts','tools','manual','orders','virtual','observe','replay','data','autosync','backtest','step']);
 export function parsePaperHash(hash){
   if(hash==='#paper'||hash==='#paper/flow')return 'flow';
