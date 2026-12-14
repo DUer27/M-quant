@@ -9,13 +9,14 @@ import {LONG_DEFAULT_CONFIG,prepareLongConfig,inspectLongSnapshot,blocked} from 
 import {readAnnualPipeline} from './pipeline-status.mjs';
 import {csvText,createChartSvg} from '../assets/data-backtest-io.js';
 import {saveReportView,readReportView,completedProgress} from './report-view.mjs';
+import {inspectLongUniverse} from './long-universe.mjs';
 const read=(path,fallback=null)=>existsSync(path)?JSON.parse(readFileSync(path,'utf8')):fallback;
 function atomic(path,value){mkdirSync(join(path,'..'),{recursive:true});const temp=path+'.'+randomUUID()+'.tmp';writeFileSync(temp,JSON.stringify(value,null,2));renameSync(temp,path);}
 
-export function createLongBacktestService({projectRoot,python=process.env.PYTHON||'python',workerFactory,spawnProcess=spawn,onCompleted}={}){
+export function createLongBacktestService({projectRoot,python=process.env.PYTHON||'python',workerFactory,spawnProcess=spawn,onCompleted,recoverInterrupted=true}={}){
   const root=join(projectRoot,'outputs/long-backtest'),runs=join(root,'runs');mkdirSync(runs,{recursive:true});
   let active=null,preparing=null;
-  for(const id of readdirSync(runs))if(/^[a-f0-9-]{36}$/.test(id)){
+  if(recoverInterrupted)for(const id of readdirSync(runs))if(/^[a-f0-9-]{36}$/.test(id)){
     const job=read(join(runs,id,'job.json'));if(job&&['running','queued','cancelling'].includes(job.status))atomic(join(runs,id,'job.json'),{...job,status:'interrupted',error:'平台重启，年度任务中断；不发布部分收益'});
   }
   const get=id=>{if(!/^[a-f0-9-]{36}$/.test(id||''))throw blocked('年度任务ID无效');const j=read(join(runs,id,'job.json'));if(!j)throw Object.assign(Error('未找到年度任务'),{status:404});return completedProgress(j);};
@@ -24,7 +25,7 @@ export function createLongBacktestService({projectRoot,python=process.env.PYTHON
     return {schema:'long-backtest-service.v1',defaults:LONG_DEFAULT_CONFIG,target:'历史沪深北全A，2023—2025连续三年，年度统计不重置账户',
       snapshot:manifest,canSubmit:availability.available,canRunBacktest:availability.available,submissionBlocker:availability.available?null:{code:availability.code,message:availability.message},snapshotFile:{present:availability.available,bytes:availability.bytes??null},requiresRuntimeAudit:true,readiness,pipeline:readAnnualPipeline(root),
       preparation:{...read(join(root,'preparation-status.json'),{state:'not_started'}),running:!!preparing},activeRunId:active?.id||null,runs:list(),
-      limitations:['无数据时展示阻断原因，不返回模拟收益','红利税为固定税率假设，默认0%为税前红利','未知公司行动和退市退出仍须明确证据或停止；零碎股默认严格保护，可显式选择向下取整并披露估值差的回测近似']};}
+      limitations:['无数据时展示阻断原因，不返回模拟收益','红利税为固定税率假设，默认0%为税前红利','未知公司行动和退市退出仍须明确证据或停止；完整三年零碎送转股默认向下取整并披露发生日估值差，可选择严格模式。其他区间默认严格停止']};}
   function prepare(input={}){
     if(preparing||active)throw blocked('已有年度准备或回测任务运行中');
     if(Object.keys(input).some(k=>!['startYear','endYear'].includes(k)))throw blocked('年度准备仅接受startYear和endYear');
@@ -58,11 +59,13 @@ export function createLongBacktestService({projectRoot,python=process.env.PYTHON
     if(active||preparing)throw blocked('已有年度任务运行中');const prepared=prepareLongConfig(input),availability=inspectLongSnapshot(projectRoot);
     if(!availability.available)throw blocked('全A年度数据未就绪：'+availability.message,availability.code);
     const manifest=availability.manifest;
-    const files=['run-preview.mjs','long-data.mjs','long-data-validation.mjs','long-validation-cache.mjs','long-engine.mjs','long-worker.mjs','account-engine.mjs','corporate-actions.mjs','market-rules.mjs','metrics.mjs','contracts.mjs','spec.mjs','adapters/core-volume-price.mjs','adapters/kline-confirmation.mjs','kline-factors.mjs','factor-availability.mjs'];
+    const universe=inspectUniverse(prepared.config);if(!universe.available)throw blocked(universe.message,universe.code);
+    const files=['run-preview.mjs','long-data.mjs','long-data-validation.mjs','long-validation-cache.mjs','long-universe.mjs','long-engine.mjs','long-worker.mjs','account-engine.mjs','corporate-actions.mjs','market-rules.mjs','metrics.mjs','contracts.mjs','../assets/fractional-shares.js','spec.mjs','adapters/core-volume-price.mjs','adapters/kline-confirmation.mjs','kline-factors.mjs','factor-availability.mjs'];
     const codeHashes=Object.fromEntries(files.map(name=>[name,createHash('sha256').update(readFileSync(fileURLToPath(new URL(name,import.meta.url)))).digest('hex')]));
     const id=randomUUID(),directory=join(runs,id),jobPath=join(directory,'job.json'),job={runId:id,status:'running',createdAt:new Date().toISOString(),config:prepared.config,configHash:prepared.configHash,snapshotId:manifest.snapshotId,codeHashes,progress:{phase:'auditing',processed:0,total:0}};
+    job.universeBinding=universe.binding;
     atomic(jobPath,job);let worker;
-    try{worker=workerFactory?workerFactory(job):new Worker(new URL('./long-worker.mjs',import.meta.url),{execArgv:[],workerData:{projectRoot,runId:id,config:prepared.config,snapshotId:manifest.snapshotId,codeHashes}});}
+    try{worker=workerFactory?workerFactory(job):new Worker(new URL('./long-worker.mjs',import.meta.url),{execArgv:[],workerData:{projectRoot,runId:id,config:prepared.config,snapshotId:manifest.snapshotId,codeHashes,universeBinding:universe.binding}});}
     catch(e){atomic(jobPath,{...job,status:'failed',error:e.message});throw e;}
     active={id,worker,preview:createRunPreview({runId:id})};
     function finish(status,extra={}){if(active?.id!==id)return;atomic(jobPath,{...get(id),...extra,status,finishedAt:new Date().toISOString()});active=null;}
@@ -93,5 +96,7 @@ export function createLongBacktestService({projectRoot,python=process.env.PYTHON
   function result(id){if(get(id).status!=='succeeded')throw blocked('年度任务尚未成功，不展示收益');return read(join(runs,id,'result.json'));}
   function resultFile(id){if(get(id).status!=='succeeded')throw blocked('年度任务尚未成功，不展示收益');const file=join(runs,id,'result.json');if(!existsSync(file))throw Object.assign(Error('年度完整报告文件缺失，请检查服务器归档'),{status:404});return file;}
   function summary(id){resultFile(id);return readReportView(join(runs,id));}
-  return {spec,prepare,create,list,get:id=>{const job=get(id);return active?.id===id?active.preview.attach(job):job;},cancel,result,summary,resultFile,availability:()=>({...inspectLongSnapshot(projectRoot),activeRunId:active?.id||null})};
+  function inspectUniverse(config){const current=inspectLongSnapshot(projectRoot);if(!current.available)return current;
+    return inspectLongUniverse(projectRoot,{strategyId:config.strategy.id,universeId:config.universe.id,period:config.period},current.manifest);}
+  return {spec,prepare,create,inspectUniverse,list,get:id=>{const job=get(id);return active?.id===id?active.preview.attach(job):job;},cancel,result,summary,resultFile,availability:()=>({...inspectLongSnapshot(projectRoot),activeRunId:active?.id||null})};
 }

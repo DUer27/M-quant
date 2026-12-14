@@ -13,11 +13,10 @@ const families={
   csi500_low_crowding_reversal_index_enhancement_v1:['market_daily','日线量价'],
   csi500_low_crowding_reversal_index_enhancement_v2:['market_daily','日线量价'],
   csi500_low_crowding_reversal_index_enhancement_v2_1:['market_daily','日线量价'],
-  jq_quality_profit_liquidity_v1:['financial','财报与基本面（后续接入）'],
+  jq_quality_profit_liquidity_v1:['financial','财报与基本面'],
   capital_follow_v0:['capital_flow','资金流'],
   money_flow_kline_confirmation_v0:['capital_flow','资金流'],
   market_capital_regime_position:['position_overlay','资金仓位模块'],
-  structured_reversal_csi500_v1:['intraday','历史分钟因子'],
   huafu_emotion_weighted_kline:['sentiment','情绪与量价'],
   akshare_index_enhancement_volume_confirmation_v0:['factor_research','日线因子研究'],
 };
@@ -27,7 +26,7 @@ export function describeProjectAdapter(id,{strategyDefinition}={}){
     const readiness=assessAssembledExecution(strategyDefinition);
     return {...readiness,family:'generated_strategy',familyLabel:'工程师生成策略',requiresFinancials:readiness.configReady?false:null,statusLabel:readiness.label,outputs:readiness.localAdapterReady?['rankedCandidates','rebalanceSignals']:[]};
   }
-  if(poolStrategy(id))return {family:'market_daily',familyLabel:'策略池量价路线',requiresFinancials:false,localAdapterReady:true,stage:'awaiting_strategy_snapshot',statusLabel:'原规则执行已接入，需本策略冻结输入通过核验',outputs:['rankedCandidates','selectedCodes'],canRunBacktest:false};
+  if(poolStrategy(id))return {family:families[id]?.[0]||'market_daily',familyLabel:families[id]?.[1]||'策略池量价路线',requiresFinancials:id==='jq_quality_profit_liquidity_v1',localAdapterReady:true,stage:'awaiting_strategy_snapshot',statusLabel:'原规则执行已接入，需本策略冻结输入通过核验',outputs:['rankedCandidates','selectedCodes'],canRunBacktest:false};
   if(POOL_DEFERRED[id])return {family:families[id]?.[0]||'unclassified',familyLabel:families[id]?.[1]||'待完善路线',requiresFinancials:id==='jq_quality_profit_liquidity_v1',localAdapterReady:false,stage:id==='jq_quality_profit_liquidity_v1'?'deferred_financial':POOL_DEFERRED[id].stage,statusLabel:POOL_DEFERRED[id].reason,outputs:[],canRunBacktest:false};
   const [family,familyLabel]=families[id]||['unclassified','待声明数据类型'];
   const adapter=id===CORE_PRICE_ADAPTER.id?CORE_PRICE_ADAPTER:id===KLINE_ADAPTER.id?KLINE_ADAPTER:null;

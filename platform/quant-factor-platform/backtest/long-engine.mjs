@@ -28,7 +28,8 @@ export async function runLongBacktest(store,input={},identity={},onProgress=()=>
         const expected=store.calendar.filter(day=>day>=stock.ipoDate&&day<=q.sessionDate&&(!stock.outDate||day<stock.outDate));
         if(raw.length<121||raw.length!==expected.length||raw.some((bar,index)=>bar.date!==expected[index]||bar.code!==code))throw blocked(`${code} ${q.sessionDate} K线窗口不足或历史交易日缺失`,'KLINE_HISTORY_REQUIRED');
         if(++processed%100===0)onProgress({phase:'computing_factors',date:q.sessionDate,processed:data.dates.indexOf(q.sessionDate),total:data.dates.length,symbolsProcessed:processed,symbolsTotal:codes.length});
-        return adjustKlineHistory(raw.map(bar=>({...bar,code:stock.security})),stock,q.sessionDate,code);
+        // 预热只计算OHLCV；运行区间的ST及交易状态已由年度行情核验逐日检查。
+        return adjustKlineHistory(raw.map(bar=>({...bar,code:stock.security})),stock,q.sessionDate,code,{allowUnknownSTBefore:data.dates[0]});
       }});
       rows=computeKlineFromHistories(histories,q.sessionDate,codes).rows.map(row=>({...row,availableAt:q.asOf}));
     }

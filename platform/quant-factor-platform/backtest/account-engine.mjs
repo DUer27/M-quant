@@ -109,7 +109,8 @@ export function* accountSteps({snapshot,data,config,strategy:STRATEGY,portfolio,
     const selected=plan.selectedCodes;
     invariant(Array.isArray(selected)&&new Set(selected).size===selected.length&&selected.every(c=>symbols.includes(c)),'策略返回未知或重复证券');
     if(plan.targetQuantities!==undefined)invariant(config.signalPositionContext&&plan.targetQuantities&&Object.keys(plan.targetQuantities).every(code=>selected.includes(code)&&Number.isFinite(plan.targetQuantities[code])&&plan.targetQuantities[code]>=0),'策略目标数量无效');
-    const selectedSet=new Set(selected),equity=cash+valueAt(day)+corporate.receivable,weight=selected.length?Math.min(portfolio.targetExposure/selected.length,portfolio.maxSingleWeight):0;
+    if(plan.targetExposure!==undefined)invariant(config.signalPositionContext&&Number.isFinite(plan.targetExposure)&&plan.targetExposure>=0&&plan.targetExposure<=portfolio.targetExposure,'策略目标仓位无效');
+    const selectedSet=new Set(selected),equity=cash+valueAt(day)+corporate.receivable,weight=selected.length?Math.min((plan.targetExposure??portfolio.targetExposure)/selected.length,portfolio.maxSingleWeight):0;
     for(const order of pending()){order.status='cancelled';order.cancelledAt=day;log(day,'cancel','调仓信号取消上一轮剩余委托',{orderId:order.id});}
     const sig={id:`signal-${signals.length+1}`,date:day,availableAt:day+'T18:30:00+08:00',selectedCodes:selected,selected:selected.length===1?selected[0]:null,scores:plan.rankedCandidates||[],targetWeight:weight,adapter:plan.adapter||null,...(plan.targetQuantities?{targetQuantities:{...plan.targetQuantities},exitReasons:plan.exitReasons}: {})};
     signals.push(sig);log(day,'signal',plan.message||`核心量价调仓：入选${selected.length}只，单股目标${(weight*100).toFixed(3)}%`,{signalId:sig.id,scores:sig.scores,selectedCodes:selected});
@@ -212,13 +213,15 @@ export function* accountSteps({snapshot,data,config,strategy:STRATEGY,portfolio,
   invariant(initialCash+realized+openPnl===fen(last.equity),'已实现/未实现盈亏与账户资产不平');
   invariant(initialCash+realizedTotal+corporate.income+unrealized===fen(last.equity),'部分平仓损益与剩余持仓成本不平');
   const configHash=createHash('sha256').update(JSON.stringify(config)).digest('hex');
+  const corporateSummary=corporate.summary();
   const report={...metrics,status:'succeeded',runId,config,configHash,strategy:STRATEGY,actualRange:{...metrics.actualRange,requestedStart:config.start,requestedEnd:config.end},
-    orders,fills,events,signals,daily,initial,closedPositions,openPositions,corporateActionLedger:corporate.entries,corporateActions:corporate.summary(),
+    orders,fills,events,signals,daily,initial,closedPositions,openPositions,corporateActionLedger:corporate.entries,corporateActions:corporateSummary,
     finalAccount:{cash:last.cash,marketValue:last.marketValue,dividendsReceivable:last.dividendsReceivable,equity:last.equity,realizedPnl:yuan(realizedTotal+corporate.income),tradingRealizedPnl:yuan(realizedTotal),dividendIncome:yuan(corporate.income),unrealizedPnl:yuan(unrealized),closedCyclePnl:yuan(realized),openCyclePnl:yuan(openPnl)},
     dataAudit:data.audit,feeRules:typeof rules==='function'?{mode:'effective_date',versions:[...new Set(data.dates.map(d=>rules(d).id))]}:rules,engineVersion:ACCOUNT_ENGINE_VERSION,
     checks:{cashLedger:true,portfolioValuation:true,realizedAndOpenPnl:true,corporateActionLedger:true,dailyPnlBalance:true,nonnegativeCash:true,quantitySettlement:'T+1',allSignalsBeforeFills:fills.every(f=>f.signalDate<f.date),...((config.signalPositionContext||config.directOrders)?{maxHoldings:daily.every(day=>day.holdings.length<=portfolio.maxHoldings)}:{})},
     provenance:{...metrics.provenance,source:'strategy_execution',snapshotId:identity.snapshotId||null,strategyId:STRATEGY.id,engineVersion:ACCOUNT_ENGINE_VERSION,
-      feeStatus:'recorded',corporateActionVersion:CORPORATE_ACTION_VERSION,corporateActionTaxNotice:corporate.summary().taxNotice,feeTreatment:'逐笔扣除交易费用；红利税按显式模拟税率处理；滑点只进入成交价；指标层不重复扣费',
+      feeStatus:'recorded',corporateActionVersion:CORPORATE_ACTION_VERSION,corporateActionTaxNotice:corporateSummary.taxNotice,
+      fractionalSharePolicy:corporateSummary.fractionalAllocation.policy,fractionalAllocation:corporateSummary.fractionalAllocation,feeTreatment:'逐笔扣除交易费用；红利税按显式模拟税率处理；滑点只进入成交价；指标层不重复扣费',
       boundary:STRATEGY.boundary,executionModel:'原价、收盘信号、次交易日开盘代理撮合、T+1；主板/创业板/科创板各自交易单位和价格限制；信号日已知成交量1%日限额；期末持仓按市值保留'}};
   return stopAfterDate?{kind:'account-checkpoint',checkpoint:checkpoint(data.dates.length),frame:frame(),completed:true,report}:report;
 }

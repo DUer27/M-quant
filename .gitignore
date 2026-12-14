@@ -5,6 +5,8 @@ platform/quant-factor-platform/data/return-mapping/
 node_modules/
 outputs/backtest-database/
 outputs/pool-backtest/
+outputs/strategy-pool-data/
+outputs/backtest-batches/
 outputs/paper-backtest-inputs/
 outputs/live-market-data/
 outputs/research-market-data/
@@ -71,3 +73,8 @@ outputs/live-market-data/backtest-auto-sync/
 /outputs/audits/backtest-admission-gap-20261211-163114/
 /outputs/audits/gap-audit-module-20261211-165609/
 /outputs/core-backtest/runs/7d6f43c7-d1ec-4b58-8882-15c4279a4162/summary.json
+
+# Local three-year packages and raw inputs stay outside Git.
+/outputs/three-year-release-*/**/*.zip
+/outputs/audits/ready*-*/
+/outputs/audits/three-year-release-*/

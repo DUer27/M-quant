@@ -44,6 +44,7 @@ const {randomUUID}=require('node:crypto'),{pathToFileURL}=require('node:url');
     if(match){
       const state=scenarios[match[1]==='test-core'?'core':'short'],route=match[2];requests.push({method:req.method,route,target:match[1]});
       if(route==='execution-status')return send({activeRunId:null,recentRuns:[]});
+      if(route==='batches')return send({batches:[]});
       if(route==='spec')return send({canRun:true,defaults:shortReport.config,recentRuns:[],metricDefinitions:[],strategy:shortReport.strategy});
       if(route==='runs'&&req.method==='POST'){state.status='running';state.cursor=1;state.runId=randomUUID();state.starts++;return send(job(state),202);}
       if(route==='runs')return send({runs:state.status==='none'?[]:[job(state)]});

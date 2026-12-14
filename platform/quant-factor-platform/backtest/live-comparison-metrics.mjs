@@ -26,6 +26,7 @@ export function buildLiveComparison(reports,{start,end,groupBy='full',unavailabl
         engine:'live',engineLabel:'本次实时重算',period,partial,start:slice[0].date,end:slice.at(-1).date,baseDate:initial.date,observations:slice.length,
         requestedStart:start,requestedEnd:end,initialCash:config.account.initialCash,currency:config.account.currency,universeId:config.universe.id,benchmarkId:config.benchmark.id,benchmarkType:config.benchmark.returnType,
         snapshotId:report.provenance.snapshotId,configHash:report.configHash,reportHash,metrics:measured.metrics,metricAvailability:measured.metricAvailability,
+        fractionalAllocation:report.provenance.fractionalAllocation||report.corporateActions?.fractionalAllocation,
         evidence:{signals:report.signals.length,fills:report.fills.length,firstSignal:report.signals[0]?.date??null,firstFill:report.fills[0]?.date??null,checks:report.checks,createdAt:report.createdAt,finishedAt:report.finishedAt},
         provenance:{boundary:report.provenance.boundary,executionModel:report.provenance.executionModel,availabilityModel:report.provenance.availabilityModel,...(report.provenance.dataValidation?{dataValidation:report.provenance.dataValidation}:{})},config});
       first=i;

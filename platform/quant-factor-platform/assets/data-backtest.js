@@ -1,5 +1,6 @@
+import {bindFractionalPolicy} from './fractional-shares.js';
 import {mountShortBacktest} from './short-backtest.js?v=20261212-daily-state';
-import {mountCoreBacktest} from './core-backtest.js?v=20261212-daily-state-validation';
+import {mountCoreBacktest} from './core-backtest.js?v=20261214-fractional';
 import {mountPaperInputs} from './paper-inputs-ui.js?v=20261208-archive';
 import {strategySelectionName} from './strategy-labels.js';
 import {STRATEGY_POOL_UPDATED} from './strategy-pool-events.js';
@@ -8,14 +9,17 @@ mountShortBacktest();
 const field = (id) => root.querySelector(`#db-${id}`);
 const state = { spec: null, catalog: [], loading: false, approved: null, revision: 0, preflightRevision: 0, pendingStrategyId: null, catalogRefreshRequested: false, catalogRevision: 0 };
 let coreExecution=null;
-state.paperInput=null;
+const fractional=bindFractionalPolicy(field('fractional'),field('fractional-note'),()=>({
+  start:field('start').value,end:field('end-policy').value==='explicit'?field('end').value:null,
+}));
+for(const id of ['start','end','end-policy'])field(id).addEventListener('input',fractional.refresh);
 const primaryIds = ['strategy_return', 'strategy_annual_return', 'excess_return', 'benchmark_return'];
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const clone = (value) => JSON.parse(JSON.stringify(value));
 
 async function request(path, options = {}) {
   const {timeoutMs=30000,...fetchOptions}=options;
-  const inputHeaders=fetchOptions.method==='POST'&&['runs','preflight'].includes(path)?state.paperInput?.headers()||{}:{};
+  const inputHeaders=fetchOptions.method==='POST'&&['runs','preflight','batches'].includes(path)?state.paperInput?.headers()||{}:{};
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeoutMs);
   try{
     const response=await fetch(`/strategy-backtest-api/${path}`,{...fetchOptions,cache:'no-store',signal:controller.signal,headers:{'Content-Type':'application/json',...fetchOptions.headers,...inputHeaders}});
@@ -62,7 +66,7 @@ function updateStrategyState(){
   field('preflight').hidden=true;state.preflightRevision++;
 }
 
-function setForm(config) {
+function setForm(config,keepPolicy=false) {
   field('strategy').value = config.strategy.id;
   if(![...field('universe').options].some(option=>option.value===config.universe.id)){const option=document.createElement('option');option.value=config.universe.id;option.textContent=config.universe.id==='fixed_research'?'固定名单试验（含事后选样偏差）':config.universe.id;field('universe').append(option);}
   field('universe').value = config.universe.id;
@@ -78,7 +82,7 @@ function setForm(config) {
   field('commission').value = config.costs.commissionRate * 10000;
   field('min-commission').value = config.costs.minimumCommission;
   field('dividend-tax').value = (config.corporateActions?.cashTaxRate ?? 0) * 100;
-  if(field('fractional'))field('fractional').value=config.corporateActions?.fractionalSharePolicy||'block';
+  if(keepPolicy)fractional.refresh();else fractional.load(config.corporateActions?.fractionalSharePolicy);
   field('slippage').value = config.costs.slippageBps;
   field('risk-free').value = config.statistics.riskFree.annualRate * 100;
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
@@ -143,7 +147,7 @@ async function refreshStrategyCatalog(strategyId = null) {
     state.pendingStrategyId = null;
     if (field('strategy').value !== previous) {
       const chosen=state.catalog.find(row=>row.id===field('strategy').value);
-      if(chosen?.defaultConfig){const current=readForm(),config=clone(chosen.defaultConfig);config.account=current.account;config.costs=current.costs;config.statistics=current.statistics;if(current.period.endPolicy==='explicit')config.period=current.period;setForm(config);}
+      if(chosen?.defaultConfig){const current=readForm(),config=clone(chosen.defaultConfig);config.account=current.account;config.costs=current.costs;config.statistics=current.statistics;config.corporateActions.cashTaxRate=current.corporateActions.cashTaxRate;if(current.period.endPolicy==='explicit')config.period=current.period;setForm(config,true);}
       invalidate();
       updateStrategyState();
       message('已选中入池策略，请查看执行适配状态及数据检查结果。');
@@ -193,10 +197,10 @@ field('form').addEventListener('input', invalidate);
 field('form').addEventListener('change', () => { updateEndDate(); updateBenchmarkCaption(); });
 field('strategy').addEventListener('change',()=>{
   const chosen=state.catalog.find(strategy=>strategy.id===field('strategy').value);
-  if(chosen?.defaultConfig){const current=readForm(),config=clone(chosen.defaultConfig);config.account=current.account;config.costs=current.costs;config.statistics=current.statistics;
+  if(chosen?.defaultConfig){const current=readForm(),config=clone(chosen.defaultConfig);config.account=current.account;config.costs=current.costs;config.statistics=current.statistics;config.corporateActions.cashTaxRate=current.corporateActions.cashTaxRate;
     if(current.period.endPolicy==='explicit')config.period=current.period;
     if(state.paperInput?.isPaper()&&['core_volume_price_trend_v1','kline_assisted_confirmation'].includes(chosen.id)){const {start,end}=state.paperInput.range();config.period={start,end,endPolicy:'explicit'};config.universe.id='csi300';config.universe.minListedTradingDays=60;}
-    setForm(config);message('已载入该策略的股票池和规则，请求日期、资金与费用设置保留。');}
+    setForm(config,true);message('已载入该策略的股票池和规则，请求日期、资金与费用设置保留。');}
   updateStrategyState();invalidate();
 });
 field('open-pool').addEventListener('click',()=>{document.querySelector('[data-view-target="research-strategy"]')?.click();document.querySelector('[data-subview-target="strategy-library"]')?.click();});

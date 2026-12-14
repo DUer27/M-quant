@@ -10,7 +10,7 @@ import hashlib
 import json
 import sys
 import urllib.request
-import importlib.util
+from lcr_input_contract import inspect_lcr_inputs, load_original_scores
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -31,54 +31,76 @@ def fingerprint(path):
     return {'file': str(path.relative_to(ROOT)).replace('\\', '/'), 'sha256': digest.hexdigest()}
 
 
-def index_rows(start, end, base, output):
+def index_rows(start, end, base, output, expected_dates=None):
     cache = output / 'source-cache'
     cache.mkdir(parents=True, exist_ok=True)
-    target = cache / f'csi500-tencent-{base}-{end}.json'
-    url = f'https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000905,day,{base},{end},640,'
-    if not target.exists():
-        request = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
-        with urllib.request.urlopen(request, timeout=30) as response:
-            payload = response.read(8 * 1024 * 1024)
-        data = json.loads(payload)
-        if data.get('code') != 0 or not data.get('data', {}).get('sh000905', {}).get('day'):
-            raise ValueError('中证500指数原始行情请求失败，不能用同代码个股代替')
-        target.write_bytes(payload)
-    data = read(target)
-    raw = data.get('data', {}).get('sh000905', {}).get('day', [])
-    rows = [{'date': row[0], 'close': float(row[2])} for row in raw if base <= row[0] <= end]
+    by_date, sources = {}, []
+    # 单次接口最多640行，三年须分年读取并逐交易日核对，不能按总行数误放行。
+    for year in range(int(base[:4]), int(end[:4]) + 1):
+        low, high = max(base, f'{year}-01-01'), min(end, f'{year}-12-31')
+        target = cache / f'csi500-tencent-{low}-{high}.json'
+        url = f'https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000905,day,{low},{high},640,'
+        if not target.exists():
+            request = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+            with urllib.request.urlopen(request, timeout=30) as response:
+                payload = response.read(8 * 1024 * 1024)
+            data = json.loads(payload)
+            if data.get('code') != 0 or not data.get('data', {}).get('sh000905', {}).get('day'):
+                raise ValueError('中证500指数原始行情请求失败，不能用同代码个股代替')
+            temporary = target.with_suffix('.tmp')
+            temporary.write_bytes(payload)
+            temporary.replace(target)
+        data = read(target)
+        for row in data.get('data', {}).get('sh000905', {}).get('day', []):
+            if low <= row[0] <= high:
+                if row[0] in by_date:
+                    raise ValueError('中证500基准日期重复')
+                by_date[row[0]] = {'date': row[0], 'close': float(row[2])}
+        sources.append(fingerprint(target))
+    rows = [by_date[day] for day in sorted(by_date)]
     if not rows or rows[0]['date'] != base or rows[-1]['date'] != end:
         raise ValueError('中证500基准未完整覆盖请求区间及起始基点')
-    return {'id': '000905.XSHG', 'source': url, 'rows': rows}, fingerprint(target)
+    if expected_dates is not None and sorted(by_date) != list(expected_dates):
+        raise ValueError('中证500基准逐日日期与交易日历不一致')
+    if any(not 0 < row['close'] < float('inf') for row in rows):
+        raise ValueError('中证500基准价格无效')
+    return {'id': '000905.XSHG', 'source': 'Tencent sh000905 daily, partitioned by year', 'rows': rows}, sources
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--start', default='2025-10-09')
     parser.add_argument('--end', default='2025-12-31')
     parser.add_argument('--strategies', nargs='+', choices=['v0', 'v1', 'v2', 'v2_1'], default=['v0', 'v1', 'v2', 'v2_1'])
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     bundle = ROOT / 'outputs/long-backtest/bundle'
     output = ROOT / 'outputs/pool-backtest'
     input_audit = read(ROOT / 'outputs/long-backtest/pipeline/completion/bundle-input-audit.json')
     if input_audit.get('status') != 'passed':
         raise ValueError('标准行情输入尚未核对通过，不读取未完成的年度数据')
     calendar = [json.loads(line)['date'] for line in (bundle / 'calendar.jsonl').read_text(encoding='utf-8').splitlines()]
-    first, last = calendar.index(args.start), calendar.index(args.end)
+    run_dates = [day for day in calendar if args.start <= day <= args.end]
+    if not run_dates:
+        raise ValueError('请求区间没有真实交易日')
+    first, last = calendar.index(run_dates[0]), calendar.index(run_dates[-1])
     if first < 1 or last < first:
         raise ValueError('缺少起始基点或日期顺序无效')
     base = calendar[first - 1]
     calendar = calendar[max(0, first - 260):last + 1]
     history_start = calendar[0]
+    check = inspect_lcr_inputs(args.start, args.end, calendar=calendar, versions=args.strategies)
+    if not check['ready']:
+        raise ValueError(json.dumps(check, ensure_ascii=False))
     scripts = ROOT / 'outputs/sources/joinquant/scripts'
     sys.path.insert(0, str(scripts))
     import pandas as pd
     import optimize_csi500_lcr_candidates as optimizer
 
     frames, sources = [], [fingerprint(bundle / 'meta.json'), fingerprint(ROOT / 'outputs/long-backtest/pipeline/completion/bundle-input-audit.json')]
+    prior_membership = max((day for day in check['observedMembershipDates'] if day <= run_dates[0]), default=None)
     for path in sorted((ROOT / 'outputs/sources/joinquant/inbox/csi500_lcr_slices').glob('*.json')):
         data = read(path)
-        rows = [row for row in data.get('factor_rows', []) if args.start <= row['date'] <= args.end]
+        rows = [row for row in data.get('factor_rows', []) if args.start <= row['date'] <= args.end or row['date'] == prior_membership]
         if not rows:
             continue
         if data.get('source') != 'joinquant_csi500_low_crowding_reversal_index_enhancement_v0':
@@ -92,10 +114,11 @@ def main():
     table = pd.concat(frames, ignore_index=True)
     if table.duplicated(['date', 'code']).any():
         raise ValueError('因子切片有重复记录，请先核对冲突')
-    for field in ['money_ma_20', 'money', 'turnover_ratio', 'market_cap_rank_pct', 'jq_lcr_volume_stability']:
-        if field not in table or not pd.to_numeric(table[field], errors='coerce').notna().any():
-            raise ValueError('缺少v1原始工程因子输入：' + field)
-    table = optimizer.add_engineered_factors(table)
+    if any(version in args.strategies for version in ['v0', 'v1']):
+        for field in ['money_ma_20', 'money', 'turnover_ratio', 'market_cap_rank_pct', 'jq_lcr_volume_stability']:
+            if field not in table or not pd.to_numeric(table[field], errors='coerce').notna().any():
+                raise ValueError('缺少原始工程因子输入：' + field)
+        table = optimizer.add_engineered_factors(table)
     codes = set(table['code'])
     fixed_codes = []
     if 'v2' in args.strategies:
@@ -130,15 +153,12 @@ def main():
             stocks[row['code']]['adjustments' if payload['kind'] == 'adjustment' else 'dividends'].append(payload['row'])
     sources.append(fingerprint(bundle / 'actions.jsonl'))
     bars = {code: {row['date']: row for row in stock['bars']} for code, stock in stocks.items()}
-    benchmark, benchmark_source = index_rows(args.start, args.end, base, output)
-    sources.append(benchmark_source)
+    benchmark, benchmark_sources = index_rows(run_dates[0], run_dates[-1], base, output, [base, *run_dates])
+    sources.extend(benchmark_sources)
     dynamic_scores = None
     if any(version in args.strategies for version in ['v2', 'v2_1']):
         path = ROOT / 'outputs/position-stress/scripts/position_stress_lab.py'
-        module_spec = importlib.util.spec_from_file_location('pool_original_pressure_rules', path)
-        module = importlib.util.module_from_spec(module_spec)
-        sys.modules[module_spec.name] = module
-        module_spec.loader.exec_module(module)
+        original_scores = load_original_scores()
         history_rows = []
         for code, stock in stocks.items():
             adjustments = sorted(stock['adjustments'], key=lambda row: row['dividOperateDate'])
@@ -156,7 +176,7 @@ def main():
         history = pd.DataFrame(history_rows).sort_values(['code', 'date'])
         history['change_pct'] = (history['close'] / history.groupby('code')['close'].shift(1) - 1) * 100
         keys = history.loc[(history['date'] >= args.start) & (history['date'] <= args.end), ['code', 'date']]
-        dynamic_scores = module.add_strategy_scores(keys, history)
+        dynamic_scores = original_scores(keys, history)
         sources.append(fingerprint(path))
     execution_stocks = {code: {**stock, 'bars': [bar for bar in stock['bars'] if bar['date'] >= base]} for code, stock in stocks.items()}
     execution_calendar = [date for date in calendar if date >= base]
@@ -170,6 +190,8 @@ def main():
         original_dates = sorted(table['date'].unique())
         groups = list(dynamic_scores.groupby('date', sort=True)) if dynamic else list(table.groupby('date', sort=True))
         for date, original_part in groups:
+            if not args.start <= date <= args.end:
+                continue
             if dynamic:
                 observed = max((day for day in original_dates if day <= date), default=None)
                 if observed is None:
@@ -228,9 +250,14 @@ def main():
         snapshot_id = hashlib.sha256(payload).hexdigest()
         directory = output / 'inputs' / (PREFIX + version)
         directory.mkdir(parents=True, exist_ok=True)
-        (directory / (snapshot_id + '.json')).write_bytes(payload)
+        snapshot_file = directory / (snapshot_id + '.json')
+        temporary = snapshot_file.with_suffix('.tmp')
+        temporary.write_bytes(payload)
+        temporary.replace(snapshot_file)
         manifest = {'strategyId': PREFIX + version, 'snapshotId': snapshot_id, 'period': snapshot['period'], 'stocks': len(stocks), 'factorDates': len(snapshots), 'createdAt': snapshot['createdAt']}
-        (directory / 'latest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding='utf-8')
+        temporary = directory / 'latest.json.tmp'
+        temporary.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding='utf-8')
+        temporary.replace(directory / 'latest.json')
         emitted.append(manifest)
     print(json.dumps({'phase': 'completed', 'snapshots': emitted}, ensure_ascii=False), flush=True)
 

@@ -8,7 +8,7 @@ import {createStrategyBacktestService} from '../backtest/service.mjs';
 import {OHLCV_STRATEGIES} from '../backtest/ohlcv-strategies.mjs';
 import {DAILY_STRATEGY_SPECS} from '../backtest/spec.mjs';
 import {POOL_STRATEGIES} from '../backtest/pool-strategies.mjs';
-const expectedStrategyCount=new Set(['core_volume_price_trend_v1','capital_follow_v0','structured_reversal_csi500_v1',...DAILY_STRATEGY_SPECS.map(row=>row.id),...POOL_STRATEGIES.map(row=>row.id)]).size;
+const expectedStrategyCount=new Set([...DAILY_STRATEGY_SPECS.map(row=>row.id),...POOL_STRATEGIES.map(row=>row.id)]).size;
 
 function fixture(t,{summary=true}={}){
   const root=mkdtempSync(join(tmpdir(),'mquant-strategy-catalog-'));t.after(()=>rmSync(root,{recursive:true,force:true}));
@@ -29,14 +29,14 @@ test('documented after-close signal and next-open execution cannot be overridden
   const {catalog}=fixture(t);const result=catalog.preflight({strategyId:'core_volume_price_trend_v1'});assert.equal(result.signalTiming,'after_close');assert.equal(result.executionTiming,'next_open');assert.throws(()=>catalog.preflight({strategyId:'core_volume_price_trend_v1',executionTiming:'same_close'}));
 });
 test('specialized strategies report missing real inputs rather than OHLCV substitutes',t=>{
-  const {catalog}=fixture(t);assert.ok(catalog.preflight({strategyId:'capital_follow_v0'}).blockers.some(row=>row.code==='historical_capital_flow'));assert.ok(catalog.preflight({strategyId:'structured_reversal_csi500_v1'}).blockers.some(row=>row.code==='historical_10m_bars'));
+  const {catalog}=fixture(t);assert.ok(catalog.preflight({strategyId:'capital_follow_v0'}).blockers.some(row=>row.code==='historical_capital_flow'));assert.throws(()=>catalog.preflight({strategyId:'structured_reversal_csi500_v1'}),{status:404});
 });
-test('策略池区分量价适配与财报暂缓，核心量价准入不要求财报字段',t=>{
+test('财务执行已接入但缺输入仍阻断，核心量价准入不要求财报字段',t=>{
   const {options}=fixture(t);const catalog=createProjectStrategyCatalog({...options,getDefinitions:()=>[{id:'jq_quality_profit_liquidity_v1',name:'JQ质量利润流动性策略 v1'}]});
-  const list=catalog.list();assert.equal(list.financialSupport,'reserved_for_future');
+  const list=catalog.list();assert.equal(list.financialSupport,'point_in_time_snapshot_required');
   const core=list.strategies.find(row=>row.id==='core_volume_price_trend_v1');assert.equal(core.adaptation.localAdapterReady,true);assert.equal(core.adaptation.requiresFinancials,false);assert.match(core.implementation,/adapters\/core-volume-price/);
   assert.ok(!catalog.preflight({strategyId:core.id}).blockers.some(row=>row.code==='point_in_time_financials'));
-  const financial=list.strategies.find(row=>row.id==='jq_quality_profit_liquidity_v1');assert.equal(financial.adaptation.stage,'deferred_financial');assert.equal(financial.canConfigure,false);assert.equal(financial.canRunBacktest,false);
+  const financial=list.strategies.find(row=>row.id==='jq_quality_profit_liquidity_v1');assert.equal(financial.adaptation.stage,'awaiting_strategy_snapshot');assert.equal(financial.canConfigure,true);assert.equal(financial.canRunBacktest,false);
   assert.ok(catalog.preflight({strategyId:financial.id}).blockers.some(row=>row.code==='point_in_time_financials'));
 });
 test('unknown strategy, future dates, reversed dates and invalid dates fail explicitly',t=>{

@@ -1,3 +1,4 @@
+import {defaultFractionalPolicy} from '../assets/fractional-shares.js';
 import {FIRST_STRATEGY_SPEC,dailyStrategySpec} from './spec.mjs';
 import {LONG_DEFAULT_CONFIG,prepareLongConfig,blocked} from './long-data.mjs';
 
@@ -27,10 +28,24 @@ export function createProjectExecution({core,annual,python}){
       const ranges=[];
       if(strategy.availableRange)ranges.push({...strategy.availableRange,engine:'core',canRunBacktest:strategy.canRunBacktest,
         universes:[strategy.defaultConfig?.universe.id],minListedTradingDays:strategy.defaultConfig?.universe.minListedTradingDays,reason:strategy.reason});
-      if(!dailyStrategySpec(strategy.id))return {...strategy,availableRanges:ranges};
+      if(!dailyStrategySpec(strategy.id)){
+        if(python?.has(strategy.id)&&long.available){
+          const defaults=structuredClone(strategy.defaultConfig);
+          defaults.period={...LONG_RANGE,endPolicy:'explicit'};
+          defaults.corporateActions={...defaults.corporateActions,fractionalSharePolicy:defaultFractionalPolicy(defaults.period)};
+          defaults.universe={...defaults.universe,id:'all_a'};
+          ranges.unshift({...LONG_RANGE,engine:'annual',universes:['all_a'],minListedTradingDays:defaults.universe.minListedTradingDays,canRunBacktest:true,requiresRuntimeAudit:true});
+          return {...strategy,canConfigure:true,canRunBacktest:true,availableRange:LONG_RANGE,availableRanges:ranges,defaultConfig:defaults,reason:null,requiresRuntimeAudit:true};
+        }
+        return {...strategy,availableRanges:ranges};
+      }
       const core=strategy.id===FIRST_STRATEGY_SPEC.id;
       const defaults=core?structuredClone(LONG_DEFAULT_CONFIG):{...structuredClone(strategy.defaultConfig),period:{...LONG_RANGE,endPolicy:'explicit'}};
-      ranges.unshift({...LONG_RANGE,engine:'annual',universes:[defaults.universe.id],minListedTradingDays:defaults.universe.minListedTradingDays,canRunBacktest:long.available,requiresRuntimeAudit:true,reason:long.message||null});
+      if(!core)defaults.corporateActions={...defaults.corporateActions,fractionalSharePolicy:defaultFractionalPolicy(defaults.period)};
+      if(!core){defaults.universe.id=long.manifest?.universe?.id||'all_a';defaults.universe.minListedTradingDays=Math.max(121,defaults.universe.minListedTradingDays);}
+      const universes=[defaults.universe.id];
+      if(!core&&defaults.universe.id!=='csi300'&&annual.inspectUniverse?.({...defaults,universe:{...defaults.universe,id:'csi300'}}).available)universes.push('csi300');
+      ranges.unshift({...LONG_RANGE,engine:'annual',universes,minListedTradingDays:defaults.universe.minListedTradingDays,canRunBacktest:long.available,requiresRuntimeAudit:true,reason:long.message||null});
       return {...strategy,canConfigure:true,canRunBacktest:strategy.canRunBacktest||long.available,availableRanges:ranges,
         ...(long.available?{availableRange:LONG_RANGE,defaultConfig:defaults,reason:null,audit:null,requiresRuntimeAudit:true}:{})};
     });
@@ -57,14 +72,18 @@ export function createProjectExecution({core,annual,python}){
     if(Object.keys(body).some(k=>!['strategyId','start','end','universeId'].includes(k)))throw blocked('数据检查仅接受策略ID、日期和股票池');
     const input=structuredClone(LONG_DEFAULT_CONFIG);
     const strategy=dailyStrategySpec(body.strategyId);
-    input.strategy={id:strategy.id,version:strategy.version||'v1',variant:strategy.variant};input.period={start:body.start,end:body.end,endPolicy:'explicit'};input.universe.id=body.universeId??(strategy.id===FIRST_STRATEGY_SPEC.id?'all_a':'csi300');input.universe.minListedTradingDays=strategy.id===FIRST_STRATEGY_SPEC.id?126:60;
+    input.strategy={id:strategy.id,version:strategy.version||'v1',variant:strategy.variant};input.period={start:body.start,end:body.end,endPolicy:'explicit'};input.universe.id=body.universeId??annual.availability().manifest?.universe?.id??'all_a';input.universe.minListedTradingDays=strategy.id===FIRST_STRATEGY_SPEC.id?126:121;
     const common={strategy:{id:body.strategyId,name:dailyStrategySpec(body.strategyId)?.name||body.strategyId},requestedRange:input.period,metrics:null,trades:null,dailyNav:null};
     try{
       prepare(input);const state=annual.availability();if(!state.available)throw blocked(state.message,state.code);
+      const universe=annual.inspectUniverse?.(input);
+      if(universe&&!universe.available)throw blocked(universe.message,universe.code);
+      if(!universe&&state.manifest?.universe?.id&&state.manifest.universe.id!==input.universe.id)throw blocked(`请求股票池 ${input.universe.id}，现有年度输入为 ${state.manifest.universe.id}；需补齐匹配的历史成分快照`,'HISTORICAL_UNIVERSE_REQUIRED');
       return {...common,decision:'runtime_audit_required',canRunBacktest:true,requiresRuntimeAudit:true,blockers:[],
-        archive:{scope:'long_strategy_snapshot',runId:state.manifest.snapshotId,bytes:state.bytes},
+        archive:{scope:'long_strategy_snapshot',runId:state.manifest.snapshotId,bytes:state.bytes,universeBinding:universe?.binding||null},
         note:'已找到年度输入文件；本次执行时核对股票池、SHA-256、交易日历、策略所需因子、公司行动和账户账本。'};
     }catch(error){return {...common,decision:'blocked',canRunBacktest:false,blockers:[{code:error.code||'LONG_DATA_BLOCKED',message:error.message}]};}
   }
-  return {spec,prepare,create,list,get,result,summary,resultFile,cancel,preflight,usesLongData};
+  const isActive=id=>core.activeRunId()===id||annual.availability().activeRunId===id||python?.activeRunId()===id;
+  return {spec,prepare,create,list,get,result,summary,resultFile,cancel,preflight,usesLongData,isActive};
 }

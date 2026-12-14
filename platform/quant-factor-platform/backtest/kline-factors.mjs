@@ -8,8 +8,10 @@ export const KLINE_FORMULA_SHA256=createHash('sha256').update(readFileSync(new U
 const blocked=message=>{throw Object.assign(Error(message),{code:'KLINE_DATA_BLOCKED',status:409});};
 const clip=value=>Math.max(0,Math.min(1,value));
 export function averageRanks(rows,key){
-  const sorted=rows.map(row=>({code:row.code,value:row[key]??row.values?.[key]})).sort((a,b)=>a.value-b.value||a.code.localeCompare(b.code));
-  const result=new Map();
+  const values=rows.map(row=>({code:row.code,value:row[key]??row.values?.[key]}));
+  const sorted=values.filter(row=>typeof row.value==='number'&&Number.isFinite(row.value)).sort((a,b)=>a.value-b.value||a.code.localeCompare(b.code));
+  // 原Python rank01：先排除NaN/Infinity，再对无定义比率使用明确的0.5排名。
+  const result=new Map(values.filter(row=>!Number.isFinite(row.value)).map(row=>[row.code,.5]));
   for(let i=0;i<sorted.length;){let j=i+1;while(j<sorted.length&&sorted[j].value===sorted[i].value)j++;const rank=(i+1+j)/2/sorted.length;for(let k=i;k<j;k++)result.set(sorted[k].code,rank);i=j;}
   return result;
 }
@@ -33,12 +35,13 @@ function historyFor(snapshot,code,day){
   if(raw.length<121||raw.length!==expected.length||raw.some((row,i)=>row.date!==expected[i]))blocked(code+' '+day+'K线窗口不足或历史交易日缺失');
   return adjustKlineHistory(raw,stock,day,code);
 }
-export function adjustKlineHistory(raw,stock,day,code=stock.security){
+export function adjustKlineHistory(raw,stock,day,code=stock.security,{allowUnknownSTBefore=null}={}){
   const adjustments=stock.adjustments.filter(event=>event.dividOperateDate<=day).sort((a,b)=>a.dividOperateDate.localeCompare(b.dividOperateDate));
   const factorAt=date=>{let factor=1;for(const event of adjustments){if(event.dividOperateDate>date)break;factor=Number(event.backAdjustFactor);if(!Number.isFinite(factor)||factor<=0)blocked(code+'复权因子无效');}return factor;};
   const anchor=factorAt(day);
   return raw.map(row=>{
-    if(!['0','1'].includes(row.tradestatus)||!['0','1'].includes(row.isST)||row.code!==stock.security||row.adjustflag!=='3')blocked(code+'历史量价身份或状态缺失');
+    const warmupUnknownST=allowUnknownSTBefore&&row.date<allowUnknownSTBefore&&row.isST==null;
+    if(!['0','1'].includes(row.tradestatus)||!['0','1'].includes(row.isST)&&!warmupUnknownST||row.code!==stock.security||row.adjustflag!=='3')blocked(code+'历史量价身份或状态缺失');
     const ratio=factorAt(row.date)/anchor,result={date:row.date};
     for(const key of ['open','high','low','close','volume','amount']){
       const value=row[key];
@@ -62,13 +65,13 @@ export function computeKlineFromHistories(histories,day,codes,{minimumCrossSecti
     if(!history||history.length<121)blocked(code+'K线历史不足');
     if(bar.date!==day)blocked(code+'缺少决策日行情');
     const volume20=mean(history,'volume',20),volume240=mean(history,'volume',240),money240=mean(history,'amount',240);
-    if(!(volume20>0&&volume240>0&&money240>0))blocked(code+'成交量或金额窗口无效');
+    if(![volume20,volume240,money240].every(value=>Number.isFinite(value)&&value>=0))blocked(code+'成交量或金额窗口无效');
     const range=bar.high-bar.low,body=range?Math.abs(bar.close-bar.open)/range:0,upper=range?(bar.high-Math.max(bar.open,bar.close))/range:0,lower=range?(Math.min(bar.open,bar.close)-bar.low)/range:0,closePosition=range?(bar.close-bar.low)/range:.5;
     const ma20=mean(history,'close',20),ma60=mean(history,'close',60);
     const directions=Object.fromEntries([20,60,120,240].map(window=>[window,mean(history,'close',window)-mean(history,'close',window,1)]));
     return {code,bar,body,upper,lower,closePosition,ma20,directions,
       signedReturn:(bar.close-bar.open)/bar.open,
-      volumeRatio20:bar.volume/volume20,volumeRatio240:bar.volume/volume240,moneyRatio240:bar.amount/money240,money:bar.amount,
+      volumeRatio20:volume20?bar.volume/volume20:NaN,volumeRatio240:volume240?bar.volume/volume240:NaN,moneyRatio240:money240?bar.amount/money240:NaN,money:bar.amount,
       amplitude:range/previous.close,changePct:(bar.close/previous.close-1)*100,
       trend_context:clip(.25*(bar.close>ma20)+.20*(directions[20]>0)+.20*(bar.close>ma60)+.15*(directions[60]>0)+.10*(directions[120]>0)+.10*(directions[240]>0)),
       candleQuality:clip(.42*closePosition+.24*(range?clip(((bar.close-bar.open)/range+1)/2):.5)+.20*lower+.14*(1-upper)),

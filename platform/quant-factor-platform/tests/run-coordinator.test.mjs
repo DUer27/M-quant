@@ -87,6 +87,18 @@ test('旧批次在新回测开始后不能用下一条策略重新抢回执行�
   assert.equal(count,3);assert.equal(jobs.get('new-request').status,'running');
 });
 
+test('批量成功项之后连续输入失败仍继续后续策略，独立新请求失败也会撤销旧批次',async()=>{
+  const coordinator=createBacktestRunCoordinator(),jobs=new Map();let count=0;
+  const start=(id,afterRunId,fail=false)=>coordinator.start({afterRunId,create:()=>{if(fail)throw Error('本策略缺少历史输入');count++;const job={runId:id,status:'succeeded'};jobs.set(id,job);return job;},get:runId=>jobs.get(runId),cancel:async()=>{throw Error('终态任务不应取消');}});
+  await start('first');
+  await assert.rejects(start('missing-1','first',true),/缺少历史输入/);
+  await assert.rejects(start('missing-2','first',true),/缺少历史输入/);
+  await start('last','first');assert.equal(count,2);
+  await assert.rejects(start('independent',undefined,true),/缺少历史输入/);
+  await assert.rejects(start('stale','last'),{code:'BACKTEST_REQUEST_SUPERSEDED'});
+  assert.equal(count,2);
+});
+
 test('新请求正等待旧线程退出时，旧批次也不能撤销这个新请求',async()=>{
   const coordinator=createBacktestRunCoordinator(),stopping=deferred();let created=false;
   await coordinator.start({create:()=>({runId:'old',status:'running'}),get:()=>({status:'running'}),cancel:()=>stopping.promise});

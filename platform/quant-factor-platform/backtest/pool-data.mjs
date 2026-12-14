@@ -1,3 +1,4 @@
+import {defaultFractionalPolicy} from '../assets/fractional-shares.js';
 import {readFileSync,existsSync,statSync} from 'node:fs';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
@@ -15,12 +16,14 @@ export const usesShortPoolRules=(config,spec=poolStrategy(config.strategy.id))=>
 const validDay=day=>typeof day==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(day)&&new Date(day+'T00:00:00Z').toISOString().slice(0,10)===day;
 export function poolDefaultConfig(spec,period){
   const config=structuredClone(DEFAULT_BACKTEST_CONFIG);
+  config.corporateActions.fractionalSharePolicy=defaultFractionalPolicy(period);
   config.strategy={id:spec.id,version:'v1',variant:spec.variant||POOL_VARIANT};
   config.period={...period,endPolicy:'explicit'};config.universe.id=spec.universe;
   if(spec.mode==='lcr_fixed_dynamic'){config.universe.membership='fixed_research_hindsight';config.universe.includeDelisted=false;}
   if(spec.mode==='lcr_pool_dynamic')config.universe.membership='last_observed_historical_slice';
   config.universe.minListedTradingDays=60;config.benchmark.id=spec.benchmarkId||'000905.XSHG';
   config.portfolio.selectionCount=spec.topN;config.portfolio.maxHoldings=spec.topN;
+  if(spec.maxSingleWeight!==undefined)config.portfolio.maxSingleWeight=spec.maxSingleWeight;
   config.portfolio.rebalanceEveryTradingDays=spec.mode.includes('dynamic')?1:5;
   return config;
 }
@@ -35,21 +38,27 @@ export function preparePoolConfig(input,snapshot){
   const validated=prepareBacktestConfig({...patch,strategy:DEFAULT_BACKTEST_CONFIG.strategy,universe:{...patch.universe,id:'csi500',membership:'point_in_time',includeDelisted:true}}).config;
   const config={...validated,strategy:patch.strategy,universe:patch.universe};
   if(config.portfolio.selectionCount>config.portfolio.maxHoldings)throw poolBlocked('选股数量超过持仓上限');
+  if(spec.maxSingleWeight!==undefined&&config.portfolio.maxSingleWeight>spec.maxSingleWeight)throw poolBlocked('本策略原执行包的单股权重上限为'+spec.maxSingleWeight);
   if(spec.mode.includes('dynamic')&&config.portfolio.rebalanceEveryTradingDays!==1)throw poolBlocked('信号驱动版本必须逐日检查持仓规则');
   return {config,configHash:poolHash(config)};
 }
 const cache=new Map();
-export function readPoolSnapshot(projectRoot,strategyId){
+export function inspectPoolSnapshot(projectRoot,strategyId){
   if(!poolStrategy(strategyId))throw poolBlocked('策略未登记');
   const directory=join(projectRoot,'outputs/pool-backtest/inputs',strategyId),manifestFile=join(directory,'latest.json');
-  if(!existsSync(manifestFile))throw poolBlocked('执行规则已接入，尚缺本策略冻结输入；需准备原始因子、历史股票池、原价、交易状态及公司行动','POOL_SNAPSHOT_REQUIRED');
+  if(!existsSync(manifestFile))throw poolBlocked('执行规则已接入，尚缺本策略冻结输入；需准备原始因子、历史股票池、原价、交易状态及公司行动',poolStrategy(strategyId).missingInputCode||'POOL_SNAPSHOT_REQUIRED');
   const manifest=JSON.parse(readFileSync(manifestFile,'utf8'));
   if(!/^[a-f0-9]{64}$/.test(manifest.snapshotId||'')||manifest.strategyId!==strategyId)throw poolBlocked('策略输入清单或身份无效');
-  const file=join(directory,manifest.snapshotId+'.json'),stat=statSync(file),key=file+':'+stat.size+':'+stat.mtimeMs;
+  const file=join(directory,manifest.snapshotId+'.json'),stat=statSync(file);
+  if(!stat.isFile()||!stat.size)throw poolBlocked('策略输入文件为空','POOL_SNAPSHOT_REQUIRED');
+  return {manifest,file,bytes:stat.size,mtimeMs:stat.mtimeMs};
+}
+export function readPoolSnapshot(projectRoot,strategyId){
+  const {manifest,file,bytes:size,mtimeMs}=inspectPoolSnapshot(projectRoot,strategyId),key=file+':'+size+':'+mtimeMs;
   if(cache.has(key))return cache.get(key);
   const bytes=readFileSync(file);if(poolHash(bytes)!==manifest.snapshotId)throw poolBlocked('策略输入SHA-256不匹配');
   const result={manifest,snapshot:JSON.parse(bytes),file};
-  if(cache.size>8)cache.clear();cache.set(key,result);return result;
+  cache.clear();cache.set(key,result);return result;
 }
 export function validatePoolData(snapshot,config){
   const spec=poolStrategy(config.strategy.id);
@@ -58,9 +67,14 @@ export function validatePoolData(snapshot,config){
   if(spec.universe!=='fixed_research'&&snapshot.universe.membership!==config.universe.membership)throw poolBlocked('输入历史成分口径不匹配');
   if(!Array.isArray(snapshot.sourceFiles)||!snapshot.sourceFiles.length||snapshot.sourceFiles.some(row=>!row.file||!/^[a-f0-9]{64}$/.test(row.sha256)))throw poolBlocked('输入缺少来源文件指纹');
   if(!snapshot.sourcePolicy||!snapshot.sourceScriptSha256||snapshot.benchmark?.id!==config.benchmark.id)throw poolBlocked('输入缺少数据口径、公式版本或基准身份');
+  if(spec.requiredEvidence&&!snapshot.sourceFiles.some(row=>row.file===spec.source))throw poolBlocked('专属输入缺少本策略原公式文件指纹','STRATEGY_FORMULA_REQUIRED');
+  for(const key of spec.requiredEvidence||[]){const evidence=snapshot.inputEvidence?.[key];
+    if(evidence?.verified!==true||!Array.isArray(evidence.sourceFiles)||!evidence.sourceFiles.length||evidence.sourceFiles.some(row=>!snapshot.sourceFiles.some(source=>source.file===row.file&&source.sha256===row.sha256)))throw poolBlocked('缺少原策略输入证据：'+key,spec.missingInputCode);
+  }
   const calendar=snapshot.calendar;
   if(!Array.isArray(calendar)||calendar.some((day,i)=>!validDay(day)||i&&day<=calendar[i-1]))throw poolBlocked('历史交易日历无效');
-  const first=calendar.indexOf(config.period.start),last=calendar.indexOf(config.period.end);
+  const first=calendar.findIndex(day=>day>=config.period.start&&day<=config.period.end);
+  const last=calendar.findLastIndex(day=>day>=config.period.start&&day<=config.period.end);
   if(first<1||last<first)throw poolBlocked('所选日期不在交易日历中或缺少起始基点');
   const dates=calendar.slice(first,last+1),baseDate=calendar[first-1],bars={},stocks=snapshot.stocks;
   if(!stocks||!Object.keys(stocks).length)throw poolBlocked('缺少证券与行情');

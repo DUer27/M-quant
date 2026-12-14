@@ -933,6 +933,7 @@
             <p data-br="sync-notice" class="db-help"></p>
             <div class="br-pool-heading"><h4>选择对比策略 <span data-br="pool-count" class="tag neutral">读取中</span></h4><p class="db-help">全部策略可勾选，点击后逐条实际运行。失败项当场显示错误代码、报错信息和Traceback，其他策略继续计算；不预存失败原因，也不保存本次对比结果。</p></div>
             <div class="br-compare-controls" data-br="live-controls"><label>共同开始日期<input data-br="live-start" type="date" required></label><label>共同结束日期<input data-br="live-end" type="date" required></label><label>共同初始资金（元）<input data-br="live-capital" type="number" min="10000" max="100000000" step="0.01" value="1000000" required></label><label>零碎送转股<select data-br="live-fractional"><option value="block">缺明细时停止</option><option value="floor_with_audit">向下取整并披露（模拟近似）</option></select></label><label>显示分组<select data-br="group"><option value="full">共同完整区间</option><option value="year">按自然年切片</option><option value="month">按月切片</option><option value="decade">按年代切片</option></select></label></div>
+            <p class="db-help" data-br="fractional-note" aria-live="polite"></p>
             <div class="db-config-actions"><button data-br="select-all" class="db-button" type="button">全选策略</button><button data-br="compare" class="db-button db-button-primary" type="button" disabled>实时回测对比</button><button data-br="cancel-live" class="db-button" type="button" disabled>取消本次计算</button><button data-br="clear" class="db-button" type="button" disabled>清空选择</button><span data-br="selected" class="db-help">已选0条策略</span></div>
             <div data-br="strategy-pool" class="br-strategy-pool" aria-label="对比策略池"></div>
             <details data-br="run-history" class="br-run-history"><summary>查看以前已保存的历史记录</summary><p class="db-help">此处仅查询历史归档，不作为本次实时对比的数据来源。</p>
@@ -1038,10 +1039,11 @@
                         <label>无风险年利率（%）<input id="db-risk-free" name="riskFree" type="number" min="-99" max="100" step="any" value="0" required /></label>
                       </div>
                       <label>模拟红利税率（%）<input id="db-dividend-tax" name="dividendTax" type="number" min="0" max="100" step="any" value="0" required /></label>
-                      <label>零碎送转股处理<select id="db-fractional" name="fractional"><option value="block">缺少明细时停止</option><option value="floor_with_audit">向下取整并披露（模拟近似）</option></select></label>
                       <p class="db-help">无风险利率默认0为计算假设。红利税采用固定税率模拟；默认0%为税前红利，未实现自然人按持有期补税。印花税与过户费按成交日期匹配规则。</p>
                     </div>
                   </details>
+                  <label>零碎送转股处理<select id="db-fractional" name="fractional"><option value="block">缺少明细时停止</option><option value="floor_with_audit">向下取整并披露（模拟近似）</option></select></label>
+                  <p class="db-help" id="db-fractional-note" aria-live="polite"></p>
                   <div class="db-rule-tags" aria-label="交易规则"><span>T+1</span><span>停牌过滤</span><span>涨跌停约束</span><span>次日开盘成交</span></div>
                   <div class="db-config-actions"><button id="db-validate" type="submit" class="db-button db-button-primary">校验参数</button><button id="db-reset" type="button" class="db-button">恢复默认</button></div>
                 </fieldset>
@@ -1050,7 +1052,7 @@
               <button id="db-retry" type="button" class="db-button" hidden>重新加载</button>
               <button id="db-retry-result" type="button" class="db-button" hidden>重新读取结果</button>
               <button id="db-retry-status" type="button" class="db-button" hidden>重新读取任务状态</button>
-              <div class="db-footer-actions"><button id="db-export" type="button" class="db-button" disabled>导出参数</button><button id="db-run" type="button" class="db-button db-button-primary" disabled>运行所选策略</button><button id="db-run-all" type="button" class="db-button" disabled>逐条回测全部策略</button><button id="db-cancel" type="button" class="db-button" disabled>取消任务</button></div>
+              <div class="db-footer-actions"><button id="db-export" type="button" class="db-button" disabled>导出参数</button><button id="db-run" type="button" class="db-button db-button-primary" disabled>运行所选策略</button><button id="db-run-all" type="button" class="db-button" disabled>并行回测全部策略</button><button id="db-cancel" type="button" class="db-button" disabled>取消任务</button></div>
               <p id="db-batch-status" class="db-help" role="status" aria-live="polite" hidden></p>
               <p class="db-help"><a href="/paper/strategies/">进入实时策略模拟</a>：盘中持续接收行情并由盘中版本生成模拟信号，使用独立账户。</p>
               <label class="db-help">原策略运行记录<select id="db-history"><option value="">尚无记录</option></select></label>
@@ -1658,8 +1660,8 @@
         console.error('Return mapping interface failed to load', error);
       });
     </script>
-    <script type="module" src="/assets/data-backtest.js?v=20261212-daily-state-validation"></script>
-    <script type="module" src="/assets/live-comparison.js?v=20261212-shared-validation"></script>
+    <script type="module" src="/assets/data-backtest.js?v=20261214-fractional"></script>
+    <script type="module" src="/assets/live-comparison.js?v=20261214-fractional"></script>
     <script type="module" src="/assets/quant-engineer.js?v=20261204-incomplete-records"></script>
     <script>
       document.querySelector('#mquant-logout')?.addEventListener('click', async () => {

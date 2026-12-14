@@ -24,7 +24,7 @@ const {chromium}=require(path.join(os.homedir(),'.cache/codex-runtimes/codex-pri
   }
   const markup=fs.readFileSync(path.join(platform,'index.html'),'utf8');
   assert.ok(!markup.includes('id="db-annual-backtest"'));assert.ok(!markup.includes('annual-backtest-loader.js'));
-  const fragment=markup.slice(markup.indexOf('          <h3>项目原策略回测</h3>'),markup.indexOf('        <div id="position-stress-view"'));
+  const section=markup.indexOf('<div id="data-backtest-view"'),fragment=markup.slice(markup.indexOf('>',section)+1,markup.indexOf('        <div id="position-stress-view"'));
   const html=`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/assets/styles.css"><link rel="stylesheet" href="/assets/data-backtest.css"></head><body><main><div id="data-backtest-view" class="view db-page active">${fragment}</main><script type="module" src="/assets/data-backtest.js"></script></body></html>`;
   const output=process.env.MQUANT_UI_OUTPUT||path.join(project,'outputs/audits/project-backtest-range-20261205');fs.mkdirSync(output,{recursive:true});
   let browser;
@@ -55,7 +55,7 @@ const {chromium}=require(path.join(os.homedir(),'.cache/codex-runtimes/codex-pri
     await f('strategy').selectOption('capital_follow_v0');assert.equal(await f('run').isDisabled(),false);
     assert.equal(await f('start').inputValue(),'2023-01-01');assert.equal(await f('end').inputValue(),'2025-12-31');
     assert.doesNotMatch(await f('strategy-adaptation').innerText(),/暂缓|缺少历史|尚未适配/);
-    await f('run').click();await f('message').filter({hasText:'STRATEGY_ADAPTER_REQUIRED'}).waitFor();
+    await f('run').click();await f('message').filter({hasText:'HISTORICAL_CAPITAL_FLOW_REQUIRED'}).waitFor();
     assert.match(await f('message').innerText(),/core-service\.mjs:\d+/);
     assert.deepEqual(fs.readdirSync(temporary,{recursive:true}).map(String).sort(),beforeUnsupported);
     await f('strategy').selectOption('core_volume_price_trend_v1');
@@ -93,12 +93,24 @@ const {chromium}=require(path.join(os.homedir(),'.cache/codex-runtimes/codex-pri
     await page.setViewportSize({width:390,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     await page.screenshot({path:path.join(output,'original-form-mobile.png'),fullPage:true});
     await page.setViewportSize({width:1440,height:1000});const beforeBatch=requests.length;
-    await f('run-all').click();await f('batch-status').filter({hasText:'批量回测结束。'}).waitFor({timeout:60000});
-    const batchPosts=requests.slice(beforeBatch).filter(row=>row.method==='POST'&&row.path==='/strategy-backtest-api/runs');
-    assert.equal(batchPosts.length,await f('strategy').locator('option').count());assert.equal(batchPosts[0].body.strategy.id,'capital_follow_v0');
-    assert.ok(batchPosts.every(row=>row.body.period.start==='2023-01-01'&&row.body.period.end==='2025-12-31'));
-    assert.match(await f('batch-status').innerText(),/运行时异常验收策略.*STRATEGY_ADAPTER_REQUIRED/);assert.match(await f('batch-status').innerText(),/核心量价.*已完成并归档/);
-    checks.push('原批量按钮提交全部策略；首条抛错后核心策略仍成功，所有请求保留三年区间，不偷换为短期窗口');
+    await f('run-all').click();
+    await page.waitForFunction(()=>document.querySelector('#db-batch-status')?.textContent.includes('服务器继续运行'));
+    const created=requests.slice(beforeBatch).find(row=>row.method==='POST'&&row.path==='/strategy-backtest-api/batches');
+    assert.equal(created.body.strategyIds.length,await f('strategy').locator('option').count());
+    assert.equal(created.body.config.period.start,'2023-01-01');assert.equal(created.body.config.period.end,'2025-12-31');
+    // 真正刷新页面；后续策略继续由服务端队列提交，浏览器不再逐个POST runs。
+    await page.reload();await f('batch-status').filter({hasText:'已结束，含未成功项'}).waitFor({timeout:60000});
+    assert.equal(requests.slice(beforeBatch).filter(row=>row.method==='POST'&&row.path==='/strategy-backtest-api/runs').length,0);
+    const batches=JSON.parse((await invoke('GET','/strategy-backtest-api/batches')).body).batches,batch=batches[0];
+    assert.equal(batch.mode,'parallel');assert.equal(batch.concurrency,batch.items.length);
+    assert.match(await f('batch-status').innerText(),/并行批量任务.*并发上限/);
+    assert.equal(batch.items.length,created.body.strategyIds.length);assert.equal(batch.items[0].strategyId,'capital_follow_v0');
+    assert.ok(batch.items.every(row=>row.config.period.start==='2023-01-01'&&row.config.period.end==='2025-12-31'));
+    assert.match(await f('batch-status').innerText(),/运行时异常验收策略.*HISTORICAL_CAPITAL_FLOW_REQUIRED/);assert.match(await f('batch-status').innerText(),/核心量价.*已完成并归档/);
+    checks.push('原批量按钮一次提交全部策略；刷新页面后服务端仍接续，首条抛错后核心策略仍成功，所有请求保留三年区间（仅合成数据）');
+    await page.screenshot({path:path.join(output,'durable-batch-desktop.png'),fullPage:true});
+    await page.setViewportSize({width:390,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    await page.screenshot({path:path.join(output,'durable-batch-mobile.png'),fullPage:true});
     assert.deepEqual(errors,[]);
     const result={scope:'offline_intercepted_ui_actual_api_worker_synthetic_data_only',checks,errors,posts:requests.filter(row=>row.method==='POST'&&row.path==='/strategy-backtest-api/runs').length,externalNetwork:false};
     fs.writeFileSync(path.join(output,'validation.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));

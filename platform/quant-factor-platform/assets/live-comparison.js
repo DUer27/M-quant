@@ -1,3 +1,4 @@
+import {bindFractionalPolicy,describeFractionalAllocation} from './fractional-shares.js';
 import {STRATEGY_POOL_UPDATED} from './strategy-pool-events.js';
 import {strategySelectionName,benchmarkLabel,universeLabel} from './strategy-labels.js';
 import {mountComparisonCharts} from './comparison-charts.js?v=20261201-bars';
@@ -20,6 +21,7 @@ async function request(route='',body,prefix='/strategy-backtest-api/database'){
 }
 const live=(route='',body)=>request(route,body,'/strategy-backtest-api/live-comparisons');
 const period=()=>({start:f('live-start').value,end:f('live-end').value});
+const fractional=root?bindFractionalPolicy(f('live-fractional'),f('fractional-note'),period):null;
 function message(text){f('message').textContent=text;}
 function updateSelection(){
   const count=selectedStrategies.size;f('selected').textContent=`已选${count}条策略`;
@@ -59,7 +61,7 @@ function renderOverview(data){
 }
 function renderRuns(data){
   total=data.total;
-  f('runs').innerHTML=data.runs.length?data.runs.map(row=>`<tr><td>${esc(strategySelectionName(row.strategyName))}<small>${esc(row.runId.slice(0,8))}</small></td><td>${esc(row.engineLabel)}</td><td>${esc(row.start)}<br>至 ${esc(row.end)}</td><td>${row.observations}</td><td><button type="button" class="db-button" data-br-report="${esc(row.id)}">导出历史报告</button></td></tr>`).join(''):'<tr><td colspan="5" class="br-empty">当前筛选暂无历史记录；不影响实时对比。</td></tr>';
+  f('runs').innerHTML=data.runs.length?data.runs.map(row=>`<tr><td>${esc(strategySelectionName(row.strategyName))}<small>${esc(row.runId.slice(0,8))}</small><small>${esc(describeFractionalAllocation(row.fractionalAllocation))}</small></td><td>${esc(row.engineLabel)}</td><td>${esc(row.start)}<br>至 ${esc(row.end)}</td><td>${row.observations}</td><td><button type="button" class="db-button" data-br-report="${esc(row.id)}">导出历史报告</button></td></tr>`).join(''):'<tr><td colspan="5" class="br-empty">当前筛选暂无历史记录；不影响实时对比。</td></tr>';
   f('pagination').textContent=total?`共${total}条，显示${offset+1}—${Math.min(offset+20,total)}条`:'当前筛选0条记录';
   f('previous').disabled=offset===0;f('next').disabled=offset+20>=total;
 }
@@ -73,7 +75,7 @@ async function refresh(){
   if(!root)return;const token=++revision;loading=true;
   try{
     const spec=await live('/spec');if(token!==revision)return;strategyPool=spec.strategies||[];
-    if(!f('live-start').value||!f('live-end').value){const range=spec.defaultRange||strategyPool.find(row=>row.canRunBacktest)?.availableRange;if(range){f('live-start').value=range.start;f('live-end').value=range.end;}}
+    if(!f('live-start').value||!f('live-end').value){const range=spec.defaultRange||strategyPool.find(row=>row.canRunBacktest)?.availableRange;if(range){f('live-start').value=range.start;f('live-end').value=range.end;fractional.refresh();}}
     if(!initialized){selectedStrategies=new Set(strategyPool.filter(row=>comparisonEligibility(row,period()).enabled).map(row=>row.id));initialized=true;}
     renderPool();message(`已连接完整策略池；${strategyPool.length}条均可直接运行。失败项当场显示错误代码和Traceback，其余继续计算；结果和错误不保存。`);
   }catch(error){if(token===revision)message('实时策略池读取失败：'+error.message);}
@@ -85,13 +87,13 @@ function renderComparison(data){
   comparison=data;f('comparison').hidden=false;
   f('warnings').innerHTML=data.warnings.map(text=>`<li>${esc(text)}</li>`).join('');
   renderRuntimeErrors(data.unavailable||[]);
-  f('comparison-rows').innerHTML=data.rows.length?data.rows.map(row=>`<tr><td>${esc(row.period)}<small>${row.partial?'部分区间':'本次重算'}</small></td><td class="br-strategy">${esc(row.strategyName)}<small>${esc(row.runId.slice(0,8))} · ${row.evidence.fills}笔成交</small><button type="button" class="db-button" data-br-live-detail="${esc(row.id)}">查看本次指标</button></td><td>${esc(universeLabel(row.universeId))}</td><td>${esc(benchmarkLabel(row.benchmarkId))}</td><td>${esc(row.start)}<br>至 ${esc(row.end)}</td><td>${row.observations}</td>${metricIds.map(id=>cell(row,id)).join('')}</tr>`).join(''):'<tr><td colspan="15" class="br-empty">本次没有成功执行的策略，未生成或补填收益。</td></tr>';
+  f('comparison-rows').innerHTML=data.rows.length?data.rows.map(row=>`<tr><td>${esc(row.period)}<small>${row.partial?'部分区间':'本次重算'}</small></td><td class="br-strategy">${esc(row.strategyName)}<small>${esc(row.runId.slice(0,8))} · ${row.evidence.fills}笔成交</small><small>${esc(describeFractionalAllocation(row.fractionalAllocation))}</small><button type="button" class="db-button" data-br-live-detail="${esc(row.id)}">查看本次指标</button></td><td>${esc(universeLabel(row.universeId))}</td><td>${esc(benchmarkLabel(row.benchmarkId))}</td><td>${esc(row.start)}<br>至 ${esc(row.end)}</td><td>${row.observations}</td>${metricIds.map(id=>cell(row,id)).join('')}</tr>`).join(''):'<tr><td colspan="15" class="br-empty">本次没有成功执行的策略，未生成或补填收益。</td></tr>';
   f('comparison-note').textContent=`本次计算：${new Date(data.computedAt).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false})}。${data.selectionNote} ${data.note}`;
   comparisonCharts?.setComparison(data);
 }
 function showLiveDetail(id){
   const row=comparison?.rows.find(row=>row.id===id);if(!row)return;
-  f('detail-body').innerHTML=`<p>${esc(row.strategyName)} · 本次重新执行<br>运行ID：${esc(row.runId)}<br>交易日期：${esc(row.start)}—${esc(row.end)}；${row.observations}日<br>初始资金：${number(row.initialCash)}元；信号${row.evidence.signals}次；成交${row.evidence.fills}笔<br>数据快照：${esc(row.snapshotId)}<br>首次信号${esc(row.evidence.firstSignal||'无')}；首次成交${esc(row.evidence.firstFill||'无')}<br>开始计算：${esc(row.evidence.createdAt)}；完成：${esc(row.evidence.finishedAt)}</p><div class="br-metrics">${comparison.metrics.map(definition=>{const value=row.metrics[definition.id];return `<div><span>${esc(definition.label)}</span><strong>${value===null?'--':definition.unit==='percent'?percent(value):typeof value==='object'?esc(value.start+'—'+value.end):number(value)}</strong><small>${esc(row.metricAvailability[definition.id]?.reason||definition.formula)}</small></div>`;}).join('')}</div><p>本次结果仅保留在页面内存，不写入历史结果库。</p><pre>${esc(JSON.stringify({config:row.config,checks:row.evidence.checks,provenance:row.provenance},null,2))}</pre>`;
+  f('detail-body').innerHTML=`<p>${esc(row.strategyName)} · 本次重新执行<br>运行ID：${esc(row.runId)}<br>交易日期：${esc(row.start)}—${esc(row.end)}；${row.observations}日<br>初始资金：${number(row.initialCash)}元；信号${row.evidence.signals}次；成交${row.evidence.fills}笔<br>数据快照：${esc(row.snapshotId)}<br>首次信号${esc(row.evidence.firstSignal||'无')}；首次成交${esc(row.evidence.firstFill||'无')}<br>${esc(describeFractionalAllocation(row.fractionalAllocation))}<br>开始计算：${esc(row.evidence.createdAt)}；完成：${esc(row.evidence.finishedAt)}</p><div class="br-metrics">${comparison.metrics.map(definition=>{const value=row.metrics[definition.id];return `<div><span>${esc(definition.label)}</span><strong>${value===null?'--':definition.unit==='percent'?percent(value):typeof value==='object'?esc(value.start+'—'+value.end):number(value)}</strong><small>${esc(row.metricAvailability[definition.id]?.reason||definition.formula)}</small></div>`;}).join('')}</div><p>本次结果仅保留在页面内存，不写入历史结果库。</p><pre>${esc(JSON.stringify({config:row.config,checks:row.evidence.checks,fractionalAllocation:row.fractionalAllocation,provenance:row.provenance},null,2))}</pre>`;
   f('detail').showModal();
 }
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -127,7 +129,7 @@ if(root){
   f('strategy-pool').addEventListener('change',event=>{const box=event.target.closest('[data-br-strategy-select]');if(!box)return;const strategy=strategyPool.find(row=>row.id===box.dataset.brStrategySelect);if(busy||!strategy||!comparisonEligibility(strategy,period()).enabled){box.checked=false;return;}if(box.checked)selectedStrategies.add(strategy.id);else selectedStrategies.delete(strategy.id);invalidateComparison();updateSelection();});
   f('select-all').addEventListener('click',()=>{selectedStrategies=new Set(strategyPool.filter(row=>comparisonEligibility(row,period()).enabled).map(row=>row.id));invalidateComparison();renderPool();});
   f('clear').addEventListener('click',()=>{selectedStrategies.clear();invalidateComparison();renderPool();});
-  for(const id of ['live-start','live-end','live-capital','group','live-fractional'])f(id).addEventListener('input',()=>{invalidateComparison();renderPool();});
+  for(const id of ['live-start','live-end','live-capital','group','live-fractional'])f(id).addEventListener('input',()=>{if(id==='live-start'||id==='live-end')fractional.refresh();invalidateComparison();renderPool();});
   f('compare').addEventListener('click',runComparison);
   f('cancel-live').addEventListener('click',()=>{invalidateComparison();message('已取消本次对比，临时计算和结果已释放。');});
   root.addEventListener('click',async event=>{
@@ -137,7 +139,7 @@ if(root){
   f('close-detail').addEventListener('click',()=>f('detail').close());
   document.addEventListener('backtest-results-updated',()=>refreshHistory().catch(()=>{}));
   window.addEventListener(STRATEGY_POOL_UPDATED,()=>{invalidateComparison();refresh();});
-  document.addEventListener('backtest-compare-reference',async event=>{const record=event.detail?.record;if(!record)return;invalidateComparison();f('live-start').value=record.requestedStart;f('live-end').value=record.requestedEnd;f('live-capital').value=record.initialCash;await refresh();selectedStrategies=new Set(strategyPool.filter(row=>comparisonEligibility(row,period()).enabled).map(row=>row.id));renderPool();root.scrollIntoView({behavior:'smooth',block:'start'});message('已载入日期和资金；点击实时回测对比后会重新计算所选策略。');});
+  document.addEventListener('backtest-compare-reference',async event=>{const record=event.detail?.record;if(!record)return;invalidateComparison();f('live-start').value=record.requestedStart;f('live-end').value=record.requestedEnd;fractional.load(record.config?.corporateActions?.fractionalSharePolicy??record.fractionalAllocation?.policy);f('live-capital').value=record.initialCash;await refresh();selectedStrategies=new Set(strategyPool.filter(row=>comparisonEligibility(row,period()).enabled).map(row=>row.id));renderPool();root.scrollIntoView({behavior:'smooth',block:'start'});message('已载入日期和资金；点击实时回测对比后会重新计算所选策略。');});
   document.addEventListener('click',event=>{if(event.target.closest('[data-view-target="data-backtest"]')&&!loading&&!busy)refresh();});
   window.addEventListener('pagehide',()=>{if(activeId)navigator.sendBeacon('/strategy-backtest-api/live-comparisons/'+activeId+'/cancel',new Blob(['{}'],{type:'application/json'}));});
   refresh();

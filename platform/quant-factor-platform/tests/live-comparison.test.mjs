@@ -77,9 +77,9 @@ test('单条策略的指标计算异常不会阻断其余成功项',()=>{
 test('缺数据或规则的策略可提交，运行后逐条返回错误，未知ID仍拒绝且不写文件',async t=>{
   const {root,service}=fixture(t),before=files(root),spec=service.spec();
   assert.ok(spec.strategies.length>=13);assert.equal(Object.hasOwn(spec.strategies.find(row=>row.id==='capital_follow_v0'),'canRunBacktest'),false);assert.equal(Object.hasOwn(spec.strategies.find(row=>row.id==='capital_follow_v0'),'reason'),false);assert.equal(spec.strategies.find(row=>row.id==='capital_follow_v0').canSelect,true);
-  const missing=await finish(service,service.create({...input,strategyIds:['capital_follow_v0']}).id);assert.equal(missing.rows.length,0);assert.equal(missing.unavailable[0].status,'STRATEGY_ADAPTER_REQUIRED');assert.match(missing.unavailable[0].exception.stack,/executeLiveComparisonStrategy/);
-  assert.match(missing.unavailable[0].reason,/capital_follow_v0.*可执行规则/);assert.doesNotMatch(missing.unavailable[0].reason,/缺少历史资金流/);
-  assert.equal(missing.unavailable[0].error.code,'STRATEGY_ADAPTER_REQUIRED');assert.match(missing.unavailable[0].error.traceback,/live-comparison-execution\.mjs:\d+/);
+  const missing=await finish(service,service.create({...input,strategyIds:['capital_follow_v0']}).id);assert.equal(missing.rows.length,0);assert.equal(missing.unavailable[0].status,'HISTORICAL_CAPITAL_FLOW_REQUIRED');assert.match(missing.unavailable[0].exception.stack,/executeLiveComparisonStrategy/);
+  assert.match(missing.unavailable[0].reason,/冻结输入/);
+  assert.equal(missing.unavailable[0].error.code,'HISTORICAL_CAPITAL_FLOW_REQUIRED');assert.match(missing.unavailable[0].error.traceback,/live-comparison-execution\.mjs:\d+/);
   const outside=await finish(service,service.create({...input,end:'2026-11-30'}).id);assert.equal(outside.rows.length,0);assert.equal(outside.unavailable[0].status,'DATA_RANGE_MISSING');
   assert.throws(()=>service.create({...input,strategyIds:['unknown']}),/没有策略/);
   assert.deepEqual(files(root),before);
@@ -105,6 +105,8 @@ test('上市已有三年数据的年度核心入口在工作进程执行，无�
   assert.equal(result.unavailable.length,0);assert.equal(result.rows.length,1);assert.equal(result.rows[0].universeId,'all_a');assert.equal(result.rows[0].requestedStart,'2023-01-02');
   assert.ok(result.rows[0].evidence.fills>0);assert.deepEqual(files(root),before);
   assert.equal(result.rows[0].provenance.dataValidation.market,'full');
+  assert.equal(result.rows[0].fractionalAllocation.policy,'block');
+  assert.equal(result.rows[0].fractionalAllocation.count,0);
   const repeated=await finish(service,service.create({...input,start:'2023-01-02',end:'2023-01-13'}).id);
   assert.equal(repeated.rows[0].provenance.dataValidation.integrity,'cached');assert.equal(repeated.rows[0].provenance.dataValidation.market,'cached');assert.equal(repeated.rows[0].provenance.dataValidation.factors,'cached');
   assert.notEqual(repeated.rows[0].runId,result.rows[0].runId);assert.deepEqual(repeated.rows[0].metrics,result.rows[0].metrics);
@@ -148,8 +150,8 @@ test('三年混合请求保留能运行的年度结果，另一策略缺历史�
   t.after(async()=>{await service.close();rmSync(root,{recursive:true,force:true,maxRetries:3});});
   const result=await finish(service,service.create({...input,start:'2023-01-02',end:'2023-01-13',strategyIds:[input.strategyIds[0],'kline_assisted_confirmation','capital_follow_v0']}).id);
   assert.deepEqual(result.executionSummary,{requested:3,succeeded:1,failed:2});assert.equal(result.rows[0].strategyId,input.strategyIds[0]);
-  const kline=result.unavailable.find(row=>row.strategyId==='kline_assisted_confirmation');assert.equal(kline.status,'HISTORICAL_UNIVERSE_REQUIRED');assert.match(kline.error.traceback,/auditLongData/);
-  assert.match(kline.reason,/csi300.*all_a/);assert.ok(result.unavailable.every(row=>!row.reason.includes('旧的固定失败原因')));assert.deepEqual(files(root),before);
+  const kline=result.unavailable.find(row=>row.strategyId==='kline_assisted_confirmation');assert.equal(kline.status,'HISTORICAL_UNIVERSE_REQUIRED');assert.match(kline.error.traceback,/resolveLongUniverse/);
+  assert.match(kline.reason,/沪深300历史成分/);assert.ok(result.unavailable.every(row=>!row.reason.includes('旧的固定失败原因')));assert.deepEqual(files(root),before);
 });
 
 test('新确认入池的工程师成品自动加入目录并能实时重算，无需手工添加策略ID',async t=>{
@@ -178,7 +180,7 @@ test('超过十条策略仍可完整选择，避免原对比的10项限制漏策
   const {root,status}=fixture(t);
   const strategies=POOL_STRATEGIES.map(spec=>({id:spec.id,name:spec.name,canRunBacktest:true,availableRange:{start:input.start,end:input.end},defaultConfig:poolDefaultConfig(spec,input)}));
   const service=createLiveComparisonService({projectRoot:root,getExecutionStatus:()=>({...status,strategies:[...status.strategies.slice(0,2),...strategies]}),workerFactory:()=>{const worker=new EventEmitter();worker.terminate=async()=>0;return worker;}});t.after(()=>service.close());
-  const created=service.create({...input,strategyIds:[...status.strategies.slice(0,2),...strategies].map(row=>row.id)});assert.equal(created.progress.total,12);await service.cancel(created.id);
+  const created=service.create({...input,strategyIds:[...status.strategies.slice(0,2),...strategies].map(row=>row.id)});assert.equal(created.progress.total,2+POOL_STRATEGIES.length);await service.cancel(created.id);
 });
 
 test('实时接口拒绝跨域提交，结果禁止HTTP缓存',async t=>{

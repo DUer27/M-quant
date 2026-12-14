@@ -2,7 +2,9 @@ import { ASSEMBLED_CONTRACT_VERSION, ASSEMBLED_FACTOR_VARIANT, ASSEMBLED_FORMULA
 
 // 隔离验收样例。没有真实模型生成或投资绩效含义。
 export function makeAssembledResult() {
-  const factors = ASSEMBLED_FACTORS.map(factor => ({ id: factor.id, name: factor.name, formula: factor.formula }));
+  const factors = ASSEMBLED_FACTORS.map(factor => ({ id: factor.id, name: factor.name, formula: factor.formula,
+    implementation: {language: 'python', function_name: `compute_${factor.id}`, code: `def compute_${factor.id}(data, as_of):\n    return data["${factor.id}"]`},
+  }));
   const skeleton = { ...ASSEMBLED_SKELETON, universe: '沪深300逐日历史成分', ranking: '候选内截面平均百分位秩加权', rebalance: '每5交易日', risk: '等权、单股上限与剩余现金' };
   const product = {
     id: 'assembled_audit_v1', kind: 'assembled_strategy', name: '首版组合信号验收样例（非模型生成）', version: '1',

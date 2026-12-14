@@ -14,7 +14,7 @@ import {setImmediate} from 'node:timers/promises';
 async function fixture(t){
   const root=mkdtempSync(join(tmpdir(),'mquant-replace-api-'));writeLongSnapshotFixture(root);
   // 短区间仅复制既有冻结输入至临时目录；年度输入为明确的合成测试样例。
-  const project=resolve(import.meta.dirname,'../../..');
+  const project=resolve(process.env.MQUANT_TEST_DATA_ROOT||resolve(import.meta.dirname,'../../..'));
   const shortManifest=JSON.parse(readFileSync(join(project,'outputs/short-backtest/latest-snapshot.json'),'utf8'));
   const destination=join(root,'outputs/short-backtest/snapshots',shortManifest.snapshotId);mkdirSync(destination,{recursive:true});
   writeFileSync(join(destination,'data.json'),readFileSync(join(project,'outputs/short-backtest/snapshots',shortManifest.snapshotId,'data.json')));

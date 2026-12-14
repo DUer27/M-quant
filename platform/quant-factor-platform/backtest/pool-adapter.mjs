@@ -18,6 +18,20 @@ export function selectPoolCandidates(spec,rows,heldCodes=[],topN=spec.topN){
     for(const field of fields)if(typeof row.values?.[field]!=='number'||!Number.isFinite(row.values[field]))throw poolBlocked(`${row.code} 缺少原策略字段 ${field}`);
     if(spec.mode==='lcr_v1'&&(!buckets.includes(row.marketCapBucket)||!['high_volatility','medium_volatility','low_volatility'].includes(row.marketRegime)))throw poolBlocked('v1缺少原始市值分层或市场状态');
   }
+  if(spec.mode==='original_rank'){
+    const eligible=rows.filter(row=>Object.entries(spec.entryRules||{}).every(([key,rule])=>
+      (rule.min===undefined||row.values[key]>=rule.min)&&(rule.max===undefined||row.values[key]<=rule.max)));
+    const scores=new Map(eligible.map(row=>[row.code,0]));
+    for(const [key,weight] of Object.entries(spec.factors)){
+      const sorted=[...eligible].sort((a,b)=>a.values[key]-b.values[key]);
+      for(let i=0;i<sorted.length;){let end=i+1;while(end<sorted.length&&sorted[end].values[key]===sorted[i].values[key])end++;
+        const rank=((i+1)+end)/2/sorted.length,contribution=Math.abs(weight)*(weight>=0?rank:1-rank);
+        for(let j=i;j<end;j++)scores.set(sorted[j].code,scores.get(sorted[j].code)+contribution);i=end;
+      }
+    }
+    const ranked=eligible.map(row=>({...row,score:Number(scores.get(row.code).toFixed(12))})).sort(order);
+    return {ranked,selected:ranked.slice(0,topN)};
+  }
   let work=rows.filter(row=>row.values.close>0&&row.values.money>0).map(row=>{
     const score=Object.entries(spec.factors).reduce((n,[key,w])=>n+w*(['lcr_v0','lcr_v1'].includes(spec.mode)?(row.values[key]*2-1):row.values[key]),spec.scoreOffset||0);
     // 新组合以12位小数消除浮点加法次序产生的伪差异，使数学同分按代码稳定排序。
@@ -46,7 +60,9 @@ export function createPoolStrategyAdapter({strategyId,config,dataAccess}){
       if(!snapshotId||context.dataSnapshotId!==snapshotId||context.phase!=='after_close'||context.asOf!==context.sessionDate+'T18:30:00+08:00'||timestamp(context.nextSessionOpen)<=timestamp(context.asOf))throw poolBlocked('策略信号时序或快照无效');
       if(!context.signalDue)return {status:'not_due'};
       const input=await dataAccess.getFactorsAsOf(context);
+      if(spec.minCrossSection&&input.rows.length<spec.minCrossSection)return {status:'not_due',reason:'original_min_cross_section'};
       const selected=selectPoolCandidates(spec,input.rows,context.heldCodes,config.portfolio.selectionCount);
+      if(spec.mode==='original_rank'&&!selected.selected.length)return {status:'not_due',reason:'original_no_candidates'};
       if(spec.mode.includes('dynamic')){
         if(!Array.isArray(context.positionDetails)||!context.prices)throw poolBlocked('动态持仓需要账户提供真实成交成本、持仓天数和当日原价');
         const byCode=new Map(selected.ranked.map((row,index)=>[row.code,{...row,rank:index+1}])),keep=[],exitReasons={};

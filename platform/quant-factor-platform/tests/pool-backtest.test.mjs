@@ -63,6 +63,13 @@ test('冻结输入经SHA校验，真实worker任务完成并保留策略身份�
   writeFileSync(join(directory,hash+'.json'),'{}');assert.throws(()=>readPoolSnapshot(root,snapshot.strategyId),/SHA-256/);
 });
 
+test('自然日起止日期按实际交易日运行并保留请求区间，不要求假期本身有K线',async()=>{
+  const {snapshot,config}=fixture();snapshot.period.start='2025-10-01';config.period.start='2025-10-01';
+  const report=await runPoolBacktest(snapshot,config,{runId:'synthetic-calendar-bounds',snapshotId:'a'.repeat(64)});
+  assert.equal(report.config.period.start,'2025-10-01');assert.equal(report.actualRange.start,'2025-10-09');
+  assert.ok(report.fills.length>0);assert.equal(report.checks.cashLedger,true);
+});
+
 test('动态策略旧持仓卖出受阻时，不因现金尚足而突破最大持仓数',()=>{
   const {snapshot,config}=fixture(),last=snapshot.stocks['000001'].bars.at(-1);Object.assign(last,{open:9,low:9,close:9.1});
   const data=validatePoolData(snapshot,config),portfolio={...config.portfolio,maxHoldings:1,selectionCount:1,maxSingleWeight:1};

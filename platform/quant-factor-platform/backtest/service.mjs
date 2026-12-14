@@ -1,3 +1,4 @@
+import {defaultFractionalPolicy} from '../assets/fractional-shares.js';
 import { CONTRACT_VERSION, DEFAULT_BACKTEST_CONFIG, FIRST_STRATEGY_SPEC, METRIC_DEFINITIONS, MODULE_INTERFACES, IMPLEMENTATION_PHASES, FRAMEWORK_PLAN, dailyStrategySpec } from './spec.mjs';
 import { prepareBacktestConfig, createResultContract, canonicalJson } from './contracts.mjs';
 import { createProjectStrategyCatalog } from './strategy-catalog.mjs';
@@ -15,10 +16,14 @@ import {createLiveComparisonService,createLiveComparisonApi} from './live-compar
 import {runtimeError} from './runtime-error.mjs';
 import {createBacktestRunCoordinator} from './run-coordinator.mjs';
 import {createPythonBacktestService} from './python-service.mjs';
+import {inspectThreeYearInputs} from './three-year-inputs.mjs';
+import {createBacktestBatchService} from './batch-service.mjs';
+import {archiveBacktestResult} from '../assets/backtest-task-client.js';
+import {createParallelProjectExecution} from './parallel-execution.mjs';
 import {createPaperInputService} from './paper-input-service.mjs';
 import {createGapAuditService} from './gap-audit-service.mjs';
 
-export function createStrategyBacktestService({ sendJson, readJsonBody, projectRoot, getLiveStrategies, getDefinitions, workerFactories={},pythonSessionFactory,python:pythonExecutable=process.env.PYTHON||'python',paperAutoSync=null }) {
+export function createStrategyBacktestService({ sendJson, readJsonBody, projectRoot, getLiveStrategies, getDefinitions, workerFactories={},pythonSessionFactory,python:pythonExecutable=process.env.PYTHON||'python',paperAutoSync=null,batchConcurrency=process.env.MQUANT_BACKTEST_CONCURRENCY }) {
   const database=projectRoot?createResultsDatabase({projectRoot}):null;
   const completed=engine=>(job,report)=>{
     let archived;
@@ -33,11 +38,19 @@ export function createStrategyBacktestService({ sendJson, readJsonBody, projectR
   const core=projectRoot?createCoreBacktestService({projectRoot,onCompleted:completed('core'),getDefinitions,workerFactory:workerFactories.core}):null;
   const annual=projectRoot?createLongBacktestService({projectRoot,onCompleted:completed('annual'),workerFactory:workerFactories.annual}):null;
   const python=projectRoot?createPythonBacktestService({projectRoot,getDefinitions,onCompleted:completed('core'),workerFactory:workerFactories.python,sessionFactory:pythonSessionFactory}):null;
-  const execution=core&&annual?createProjectExecution({core,annual,python}):null;
+  const execution=core&&annual?createParallelProjectExecution({execution:createProjectExecution({core,annual,python}),createLane:()=>{
+    const options={projectRoot,recoverInterrupted:false};
+    return createProjectExecution({
+      core:createCoreBacktestService({...options,onCompleted:completed('core'),getDefinitions,workerFactory:workerFactories.core}),
+      annual:createLongBacktestService({...options,onCompleted:completed('annual'),workerFactory:workerFactories.annual}),
+      python:createPythonBacktestService({...options,getDefinitions,onCompleted:completed('core'),workerFactory:workerFactories.python,sessionFactory:pythonSessionFactory}),
+    });
+  }}):null;
   const liveComparison=projectRoot?createLiveComparisonService({projectRoot,getStrategies:()=>catalog?.list().strategies||[],getDefinitions,workerFactory:workerFactories.comparison,pythonSessionFactory}):null;
   const paperInputs=projectRoot?createPaperInputService({projectRoot,python:pythonExecutable,workerFactory:workerFactories.paperInput}):null;
   const gapAudit=projectRoot?createGapAuditService({projectRoot,workerFactory:workerFactories.gapAudit}):null;
   const coordinator=createBacktestRunCoordinator();
+  let batches=null;
   const requests=new Map();
   const start=(service,input,afterRunId,requestId,options={})=>{
     const launch=()=>coordinator.start({create:()=>service.create(input,options),get:id=>service.get(id),cancel:(id,options)=>service.cancel(id,options),afterRunId});
@@ -50,14 +63,39 @@ export function createStrategyBacktestService({ sendJson, readJsonBody, projectR
     const promise=launch();requests.set(requestId,{service,signature,promise,createdAt:Date.now()});promise.catch(()=>requests.delete(requestId));return promise;
   };
   function inputOptions(req){const source=req.headers['x-backtest-data-source'],snapshotId=req.headers['x-backtest-paper-snapshot'];if(!source&&!snapshotId)return {};if(source!=='paper-daily'||!snapshotId)throw Object.assign(Error('模拟盘回测必须同时指定来源和冻结快照ID'),{status:400});return {inputSnapshot:paperInputs.resolve(snapshotId)};}
-  const cancel=(service,id)=>coordinator.cancel(id,id=>service.cancel(id));
+  const cancel=(service,id)=>execution?.owns(id)?execution.cancel(id):coordinator.cancel(id,id=>service.cancel(id));
+  if(execution)batches=createBacktestBatchService({projectRoot,concurrency:batchConcurrency,
+    buildItems:input=>{
+      if(!input||Object.keys(input).some(key=>!['strategyIds','config','maxConcurrency','inputSource'].includes(key))||!input.config?.period)throw Object.assign(Error('批量提交需提供共同参数和日期'),{status:400});
+      const ids=input.strategyIds??catalog.list().strategies.map(row=>row.id);
+      if(!Array.isArray(ids)||!ids.length||ids.length>200||new Set(ids).size!==ids.length)throw Object.assign(Error('批量策略列表为空、重复或超过200条'),{status:400});
+      const registered=catalog.list().strategies,available=execution.spec().strategies;
+      return ids.map(id=>{
+        const strategy=registered.find(row=>row.id===id);if(!strategy)throw Object.assign(Error('策略不在当前策略池：'+id),{status:400});
+        const own=available.find(row=>row.id===id)?.defaultConfig;
+        const config=structuredClone(own||input.config);config.strategy={...(own?.strategy||{}),id};
+        for(const key of ['period','account','costs','statistics','corporateActions'])if(input.config[key]!==undefined)config[key]=structuredClone(input.config[key]);
+        // 只在创建新批次时确定共同口径，已保存批次恢复时沿用原配置。
+        if(input.config.corporateActions?.fractionalSharePolicy===undefined){
+          config.corporateActions={...config.corporateActions,fractionalSharePolicy:defaultFractionalPolicy(config.period)};
+        }
+        if(input.inputSource){
+          config.universe=structuredClone(input.config.universe);config.benchmark=structuredClone(input.config.benchmark);
+          paperInputs.validateConfig(config,input.inputSource.snapshotId);
+        }
+        return {strategyId:id,name:strategy.name,config,...(input.inputSource?{inputSource:input.inputSource}:{})};
+      });
+    },start:(config,item)=>execution.createConcurrent(config,item.inputSource?{inputSnapshot:paperInputs.resolve(item.inputSource.snapshotId)}:{}),
+    get:id=>execution.get(id),cancel:id=>cancel(execution,id),
+    archive:job=>archiveBacktestResult(job,body=>database.saveCompleted(body)),
+  });
   const handleLiveComparison=createLiveComparisonApi({service:liveComparison,sendJson,readJsonBody,
     startRun:input=>start(liveComparison,input),cancelRun:id=>cancel(liveComparison,id)});
   database?.sync();
   return async function handleStrategyBacktestApi(req, res, pathname) {
     if (!pathname.startsWith('/strategy-backtest-api/')) return false;
     try {
-      if(req.method==='POST'&&(req.headers['x-backtest-data-source']||req.headers['x-backtest-paper-snapshot'])&&!['/strategy-backtest-api/runs','/strategy-backtest-api/preflight'].includes(pathname))throw Object.assign(Error('此入口不支持模拟盘冻结输入，请使用项目策略回测入口'),{status:400});
+      if(req.method==='POST'&&(req.headers['x-backtest-data-source']||req.headers['x-backtest-paper-snapshot'])&&!['/strategy-backtest-api/runs','/strategy-backtest-api/preflight','/strategy-backtest-api/batches'].includes(pathname))throw Object.assign(Error('此入口不支持模拟盘冻结输入，请使用项目策略回测入口'),{status:400});
       if(pathname==='/strategy-backtest-api/paper-sync'||pathname.startsWith('/strategy-backtest-api/paper-sync/')){
         if(!paperAutoSync){sendJson(res,{enabled:false,records:[],counts:{}});return true;}
         if(req.method==='GET'&&pathname==='/strategy-backtest-api/paper-sync'){sendJson(res,paperAutoSync.status());return true;}
@@ -98,8 +136,24 @@ export function createStrategyBacktestService({ sendJson, readJsonBody, projectR
         if(req.method==='POST'&&pathname==='/strategy-backtest-api/paper-inputs/prepare'){sendJson(res,paperInputs.prepare(await readJsonBody(req)),202);return true;}
         sendJson(res,{error:'模拟盘回测输入接口不存在'},404);return true;
       }
+      if(pathname==='/strategy-backtest-api/batches'||pathname.startsWith('/strategy-backtest-api/batches/')){
+        if(!batches){sendJson(res,{error:'尚未连接批量执行器'},503);return true;}
+        if(req.method==='POST'&&req.headers.origin&&new URL(req.headers.origin).host!==req.headers.host){sendJson(res,{error:'只允许从本平台管理批量任务'},403);return true;}
+        if(req.method==='GET'&&pathname==='/strategy-backtest-api/batches'){sendJson(res,{batches:batches.list()});return true;}
+        if(req.method==='POST'&&pathname==='/strategy-backtest-api/batches'){
+          const input=await readJsonBody(req);if(!input||Object.keys(input).some(key=>!['strategyIds','config','maxConcurrency'].includes(key)))throw Object.assign(Error('批量提交仅接受策略、共同配置和并发上限'),{status:400});
+          const options=inputOptions(req);if(options.inputSnapshot)input.inputSource={dataSource:'paper-daily',snapshotId:options.inputSnapshot.manifest.snapshotId};
+          sendJson(res,batches.create(input),202);return true;
+        }
+        const match=pathname.match(/^\/strategy-backtest-api\/batches\/([a-f0-9-]{36})(?:\/(resume|cancel))?$/);
+        if(match&&req.method==='GET'&&!match[2]){sendJson(res,batches.get(match[1]));return true;}
+        if(match&&req.method==='POST'&&match[2]==='resume'){sendJson(res,batches.resume(match[1]),202);return true;}
+        if(match&&req.method==='POST'&&match[2]==='cancel'){sendJson(res,await batches.cancel(match[1]));return true;}
+        sendJson(res,{error:'批量任务接口不存在'},404);return true;
+      }
       if(await handleLiveComparison(req,res,pathname))return true;
       if(await handleDatabase(req,res,pathname))return true;
+      if(req.method==='GET'&&pathname==='/strategy-backtest-api/three-year-inputs'){sendJson(res,inspectThreeYearInputs(projectRoot,catalog?.list().strategies||[]));return true;}
       if(pathname.startsWith('/strategy-backtest-api/annual/')){
         if(!annual){sendJson(res,{error:'年度执行器尚未连接项目目录'},503);return true;}
         if(req.method==='POST'&&req.headers.origin&&new URL(req.headers.origin).host!==req.headers.host){sendJson(res,{error:'只允许从本平台提交年度任务'},403);return true;}

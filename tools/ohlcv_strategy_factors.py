@@ -139,7 +139,7 @@ def build_history(core, source_paths, start, end):
             if day > end:
                 continue
             row = {'date': day, 'code': code, 'turnover': np.nan, 'isST': raw['isST'], 'tradestatus': raw['tradestatus'],
-                   'listedSessions': sum(stock['ipoDate'] <= date <= day for date in core['calendar'])}
+                   'listedSessions': raw['listedSessions'] if 'listedSessions' in raw else sum(stock['ipoDate'] <= date <= day for date in core['calendar'])}
             for key in numeric:
                 value = raw.get(key)
                 row[key] = float(value) if value not in ['', None] else (0. if key in ['volume', 'amount'] and raw['tradestatus'] == '0' else np.nan)
@@ -163,11 +163,15 @@ def build_history(core, source_paths, start, end):
     return pd.DataFrame(rows)
 
 
-def build_snapshots(core, source_path, source_paths, start, end):
+def build_snapshots(core, source_path, source_paths, start, end, provenance=None):
+    provenance = provenance or {}
     registry = json.loads(REGISTRY.read_text(encoding='utf-8'))
     history = build_history(core, source_paths, start, end)
     days = ranked_features(raw_features(history), core['memberships'], start, end)
-    first = core['calendar'].index(start)
+    actual_dates = [day for day in core['calendar'] if start <= day <= end]
+    if not actual_dates:
+        raise ValueError('请求区间没有实际交易日')
+    first = core['calendar'].index(actual_dates[0])
     if first < 61:
         raise ValueError('因子预热不足61个交易日')
     base = core['calendar'][first - 1]
@@ -180,7 +184,7 @@ def build_snapshots(core, source_path, source_paths, start, end):
             converted = {**raw, 'code': code}
             for key in ['open', 'high', 'low', 'close', 'preclose', 'volume', 'amount']:
                 converted[key] = float(raw[key])
-            converted['listedSessions'] = sum(stock['ipoDate'] <= day <= raw['date'] for day in core['calendar'])
+            converted['listedSessions'] = raw['listedSessions'] if 'listedSessions' in raw else sum(stock['ipoDate'] <= day <= raw['date'] for day in core['calendar'])
             bars.append(converted)
         stocks[code] = {**{key: value for key, value in stock.items() if key != 'bars'}, 'bars': bars}
     implementation_files = [ROOT / registry['source'], REGISTRY, Path(__file__), ROOT / 'tools/prepare_ohlcv_pool_backtests.py']
@@ -198,13 +202,13 @@ def build_snapshots(core, source_path, source_paths, start, end):
             if len(rows) < 30:
                 raise ValueError(date + '有效截面不足原研究要求的30只')
             factors[date] = {'asOf': date + 'T18:30:00+08:00', 'sourceVersion': formula_hash,
-                             'membershipSource': 'BaoStock逐日query_hs300_stocks；保留原300只成员及所有排除原因',
+                             'membershipSource': provenance.get('membershipSource', 'BaoStock逐日query_hs300_stocks；保留原300只成员及所有排除原因'),
                              'membershipAvailableAt': data['membershipAvailableAt'], 'members': data['members'], 'rows': rows, 'excluded': data['excluded']}
         snapshots.append({'schema': 'pool-backtest-snapshot.v1', 'strategyId': spec['id'], 'variant': registry['variant'],
                           'universe': {'id': 'csi300', 'membership': 'point_in_time'}, 'period': {'start': start, 'end': end},
                           'calendar': [day for day in core['calendar'] if day <= end], 'stocks': stocks,
-                          'benchmark': {'id': '000300.XSHG', 'source': 'BaoStock sh.000300原始价格指数', 'rows': [{'date': row['date'], 'close': float(row['close'])} for row in core['benchmark'] if base <= row['date'] <= end]},
+                          'benchmark': {'id': '000300.XSHG', 'source': provenance.get('benchmarkSource', 'BaoStock sh.000300原始价格指数'), 'rows': [{'date': row['date'], 'close': float(row['close'])} for row in core['benchmark'] if base <= row['date'] <= end]},
                           'factorSnapshots': factors, 'factorWarmupStart': core['calendar'][0], 'sourceFiles': sources, 'sourceScriptSha256': formula_hash,
-                          'sourcePolicy': '原AkShare研究脚本的六个日线组合公式，使用BaoStock沪深300逐日历史成分、原价、截至当日生效的后复权因子及补采换手率重建。截面仅含当日可交易、非ST、上市满60交易日且特征完整成员；缺失显式排除。未使用future_return标签或全样本市场分层；非原AkShare全样本收益复现。18:30为历史重建可见时点，不代表逐条原始发布时间；日线开盘撮合为模拟。',
+                          'sourcePolicy': provenance.get('sourcePolicy', '原AkShare研究脚本的六个日线组合公式，使用BaoStock沪深300逐日历史成分、原价、截至当日生效的后复权因子及补采换手率重建。截面仅含当日可交易、非ST、上市满60交易日且特征完整成员；缺失显式排除。未使用future_return标签或全样本市场分层；非原AkShare全样本收益复现。18:30为历史重建可见时点，不代表逐条原始发布时间；日线开盘撮合为模拟。'),
                           'createdAt': datetime.now(timezone.utc).isoformat()})
     return snapshots

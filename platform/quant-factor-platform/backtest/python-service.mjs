@@ -11,7 +11,7 @@ const read=path=>JSON.parse(readFileSync(path,'utf8'));
 const atomic=(path,value)=>{mkdirSync(join(path,'..'),{recursive:true});const temp=path+'.'+randomUUID()+'.tmp';writeFileSync(temp,JSON.stringify(value,null,2));renameSync(temp,path);};
 const terminal=new Set(['succeeded','failed','cancelled','interrupted']);
 
-export function createPythonBacktestService({projectRoot,getDefinitions=()=>[],now=()=>new Date(),workerFactory,sessionFactory,onCompleted,runTimeoutMs=3600000}={}){
+export function createPythonBacktestService({projectRoot,getDefinitions=()=>[],now=()=>new Date(),workerFactory,sessionFactory,onCompleted,runTimeoutMs=3600000,recoverInterrupted=true}={}){
   // 继续使用项目回测归档目录和数据库类别，runtime 字段区分源码执行层。
   const root=join(projectRoot,'outputs/core-backtest'),runs=join(root,'runs');mkdirSync(runs,{recursive:true});let active=null;
   const definition=id=>(getDefinitions()||[]).find(row=>row?.id===id&&isPythonStrategy(row));
@@ -19,10 +19,10 @@ export function createPythonBacktestService({projectRoot,getDefinitions=()=>[],n
   const path=id=>{if(!/^[a-f0-9-]{36}$/.test(id||''))throw pythonError('任务ID无效','RUN_ID_INVALID',400);return join(runs,id,'job.json');};
   function get(id){const file=path(id);if(!existsSync(file))throw pythonError('未找到Python回测任务','RUN_NOT_FOUND',404);const job=read(file);if(job.runtime!==PYTHON_CONTRACT)throw pythonError('不是Python回测任务','RUN_NOT_FOUND',404);return active?.id===id?active.preview.attach(job):job;}
   function list(){return readdirSync(runs).filter(id=>/^[a-f0-9-]{36}$/.test(id)&&existsSync(join(runs,id,'job.json'))).flatMap(id=>{const job=read(join(runs,id,'job.json'));return job.runtime===PYTHON_CONTRACT?[job]:[];}).sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).slice(0,20);}
-  for(const job of list())if(!terminal.has(job.status))atomic(path(job.runId),{...job,status:'interrupted',finishedAt:now().toISOString(),error:'服务重启，Python任务中断；未发布部分结果'});
+  if(recoverInterrupted)for(const job of list())if(!terminal.has(job.status))atomic(path(job.runId),{...job,status:'interrupted',finishedAt:now().toISOString(),error:'服务重启，Python任务中断；未发布部分结果'});
   const prepareConfig=input=>{const row=definition(input?.strategy?.id);if(!row)throw pythonError('策略池中没有该Python策略','STRATEGY_NOT_FOUND',404);publishedPythonStrategy(row);return preparePythonConfig(input,row);};
   function spec(){return {activeRunId:active?.id||null,strategies:(getDefinitions()||[]).filter(isPythonStrategy).map(row=>{try{publishedPythonStrategy(row);return {id:row.id,name:row.name,variant:PYTHON_CONTRACT,canConfigure:true,canRunBacktest:true,requiresRuntimeAudit:true,defaultConfig:pythonDefaultConfig(row),reason:null,runtime:PYTHON_CONTRACT};}catch(error){return {id:row.id,name:row.name,canConfigure:false,canRunBacktest:false,reason:error.message};}})};}
-  function preflight(body){const input={strategy:{id:body?.strategyId},...(body?.start?{period:{start:body.start,end:body.end,endPolicy:'explicit'}}:{}),...(body?.universeId?{universe:{id:body.universeId}}:{})};const prepared=prepareConfig(input);return {strategy:{id:body.strategyId},requestedRange:prepared.config.period,canRunBacktest:true,requiresRuntimeAudit:true,decision:'runtime_audit_required',blockers:[],metrics:null,trades:null,dailyNav:null,note:'运行时核对源码、依赖、隔离环境、历史数据和实际API请求；预检不生成收益。'};}
+  function preflight(body){const annual=body?.start>='2023-01-01'&&body?.end<='2025-12-31';const input={strategy:{id:body?.strategyId},...(body?.start?{period:{start:body.start,end:body.end,endPolicy:'explicit'}}:{}),...(body?.universeId?{universe:{id:body.universeId}}:annual?{universe:{id:'all_a'}}:{})};const prepared=prepareConfig(input);return {strategy:{id:body.strategyId},requestedRange:prepared.config.period,universeId:prepared.config.universe.id,canRunBacktest:true,requiresRuntimeAudit:true,decision:'runtime_audit_required',blockers:[],metrics:null,trades:null,dailyNav:null,note:'运行时核对源码、依赖、隔离环境、历史数据和实际API请求；预检不生成收益。'};}
   function resultFile(id){if(get(id).status!=='succeeded')throw pythonError('该任务未成功，不提供部分收益','RESULT_UNAVAILABLE');return join(runs,id,'result.json');}
   const result=id=>read(resultFile(id)),summary=id=>{resultFile(id);return readReportView(join(runs,id));};
   function create(input={}){

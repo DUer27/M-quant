@@ -1,3 +1,4 @@
+import {defaultFractionalPolicy} from '../assets/fractional-shares.js';
 import { createHash } from 'node:crypto';
 import { CONTRACT_VERSION, DEFAULT_BACKTEST_CONFIG, METRIC_DEFINITIONS, DAILY_STRATEGY_SPECS, deepFreeze } from './spec.mjs';
 
@@ -43,6 +44,7 @@ export function shanghaiDate(now = new Date()) {
 
 export function validateBacktestConfig(input = {}, { asOfDate = shanghaiDate(), strategySpec: trustedStrategy, allowCashRemainder = false } = {}) {
   const c = mergeKnown(DEFAULT_BACKTEST_CONFIG, input);
+  if (input.corporateActions?.fractionalSharePolicy === undefined) c.corporateActions.fractionalSharePolicy = defaultFractionalPolicy(c.period);
   isoDate(asOfDate, '校验日期');
   oneOf(c.contractVersion, [CONTRACT_VERSION], '契约版本');
   oneOf(c.market, ['CN_A'], '市场');

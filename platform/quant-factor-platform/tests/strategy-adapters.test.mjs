@@ -95,12 +95,16 @@ test('财报接口拒绝不明来源、池外记录、错误可见时间、缺�
   await assert.rejects(createStrategyDataAccess().getFinancialsAsOf({...query,fields:[]}));
   assert.throws(()=>timestamp('2026-02-30T15:00:00+08:00'));
 });
-test('策略池分类不把财报、资金、分钟路线标为量价已适配',()=>{
+test('财报、资金路线独立适配但仍等待真实输入，不标为量价或可运行',()=>{
   const contract=describeStrategyAdapterContract();assert.equal(contract.canRunBacktest,false);assert.equal(contract.firstAdapter.requiresFinancials,false);assert.equal(contract.dataAccess.financials.method,'getFinancialsAsOf');
   assert.equal(describeProjectAdapter('core_volume_price_trend_v1').localAdapterReady,true);
   assert.equal(describeProjectAdapter('kline_assisted_confirmation').localAdapterReady,true);
-  const financial=describeProjectAdapter('jq_quality_profit_liquidity_v1');assert.equal(financial.requiresFinancials,true);assert.equal(financial.stage,'deferred_financial');
-  for(const id of ['jq_quality_profit_liquidity_v1','capital_follow_v0','structured_reversal_csi500_v1','unknown']){
-    assert.equal(describeProjectAdapter(id).localAdapterReady,false);assert.throws(()=>createProjectStrategyAdapter(id),{code:'ADAPTER_NOT_IMPLEMENTED'});
+  const financial=describeProjectAdapter('jq_quality_profit_liquidity_v1');assert.equal(financial.requiresFinancials,true);assert.equal(financial.stage,'awaiting_strategy_snapshot');
+  for(const id of ['jq_quality_profit_liquidity_v1','capital_follow_v0','money_flow_kline_confirmation_v0']){
+    assert.equal(describeProjectAdapter(id).localAdapterReady,true);assert.equal(describeProjectAdapter(id).canRunBacktest,false);assert.notEqual(describeProjectAdapter(id).family,'market_daily');
+    assert.equal(createProjectStrategyAdapter(id).describe().id,id);
   }
+  assert.equal(describeProjectAdapter('structured_reversal_csi500_v1').localAdapterReady,false);
+  assert.throws(()=>createProjectStrategyAdapter('structured_reversal_csi500_v1'),{code:'ADAPTER_NOT_IMPLEMENTED'});
+  assert.equal(describeProjectAdapter('unknown').localAdapterReady,false);assert.throws(()=>createProjectStrategyAdapter('unknown'),{code:'ADAPTER_NOT_IMPLEMENTED'});
 });

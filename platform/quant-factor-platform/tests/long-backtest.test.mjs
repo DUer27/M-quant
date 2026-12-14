@@ -67,6 +67,11 @@ test('年度K线按自己的公式重算，核心因子缺失不拦截；保留�
   assert.equal(report.strategy.id,'kline_assisted_confirmation');assert.equal(report.config.universe.id,'csi300');assert.ok(report.fills.length>0);
   assert.equal(report.yearly.length,2);assert.equal(report.provenance.strategyAdapter.id,'kline_assisted_confirmation');
   assert.equal(report.checks.cashLedger,true);assert.equal(report.checks.dailyPnlBalance,true);assert.equal(report.dataAudit.factorRows,0);
+  const originalWarmup=store.loadHistoryWindow;
+  store.loadHistoryWindow=(code,date,count)=>originalWarmup(code,date,count).map(bar=>bar.date<config.period.start?{...bar,isST:null}:bar);
+  const warmupReport=await runLongBacktest(store,config,{runId:'synthetic-annual-kline',snapshotId:'synthetic-test-only'});
+  assert.deepEqual(warmupReport.fills,report.fills);
+  store.loadHistoryWindow=originalWarmup;
   const originalHistory=store.loadHistoryWindow;store.loadHistoryWindow=(code,date,count)=>originalHistory(code,date,count).slice(1);
   await assert.rejects(runLongBacktest(store,config,{runId:'synthetic-missing-history',snapshotId:'synthetic-test-only'}),error=>error.code==='KLINE_HISTORY_REQUIRED');
 });

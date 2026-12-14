@@ -1,3 +1,4 @@
+import {defaultFractionalPolicy} from '../assets/fractional-shares.js';
 import {createHash} from 'node:crypto';
 import {prepareBacktestConfig} from './contracts.mjs';
 import {CORE_DEFAULT_CONFIG} from './core-data.mjs';
@@ -37,6 +38,7 @@ export function preparePythonConfig(input,definition){
   if(input?.strategy&&Object.entries(input.strategy).some(([key,value])=>!Object.hasOwn(base.strategy,key)||value!==base.strategy[key]))throw pythonError('Python 策略版本与冻结身份不匹配','STRATEGY_ID_MISMATCH');
   const patch={...base,...input,strategy:base.strategy};
   for(const key of ['period','universe','benchmark','account','corporateActions','portfolio','execution','costs','statistics'])patch[key]={...base[key],...input?.[key]};
+  if(input?.corporateActions?.fractionalSharePolicy===undefined)patch.corporateActions.fractionalSharePolicy=defaultFractionalPolicy(patch.period);
   const prepared=prepareBacktestConfig(patch,{strategySpec:base.strategy,allowCashRemainder:true});
   return {...prepared,sourceSha256:bundle.sourceSha256};
 }

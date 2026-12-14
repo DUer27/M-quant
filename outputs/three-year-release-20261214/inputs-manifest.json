@@ -1,0 +1,234 @@
+{
+  "bundle": "inputs-13-of-16.zip",
+  "sha256": "5b23fa976993ac298337f41944bd1c15b3a6a0e7b13c8ea34603cff3c644801b",
+  "bytes": 369373901,
+  "mode": "offline_preparation_13_of_16",
+  "targetVerified": false,
+  "canTransfer": false,
+  "baseMatched": null,
+  "requiredBase": {
+    "snapshotId": "5965519cec9743fd1c922fc96671ad830fb3f881d9b56d1e9c9b9b7823390f09",
+    "file": "outputs/long-backtest/snapshots/5965519cec9743fd1c922fc96671ad830fb3f881d9b56d1e9c9b9b7823390f09/data.sqlite",
+    "sha256": "5965519cec9743fd1c922fc96671ad830fb3f881d9b56d1e9c9b9b7823390f09",
+    "bytes": 5159571456
+  },
+  "transfer": [
+    "outputs/long-backtest/latest-snapshot.json",
+    "outputs/long-backtest/pipeline/verified-symbol-mappings.csv",
+    "outputs/long-backtest/snapshots/5965519cec9743fd1c922fc96671ad830fb3f881d9b56d1e9c9b9b7823390f09/manifest.json",
+    "outputs/pool-backtest/inputs/ak_anti_crowding_reversal_combo/3ed337372486148fa71afe2d1032b82c209db68518e6b3fa6eb55f7d363e6e21.json",
+    "outputs/pool-backtest/inputs/ak_anti_crowding_reversal_combo/latest.json",
+    "outputs/pool-backtest/inputs/ak_contraction_breakout_combo/257852b026cd653aa8fbe06b9a1df4a7024c5132d8ccb7fb0926fc5242f55dbb.json",
+    "outputs/pool-backtest/inputs/ak_contraction_breakout_combo/latest.json",
+    "outputs/pool-backtest/inputs/ak_defensive_quality_combo/5edc8af1a9eb5ce0afbeff6ff8eaed934c4c2cbb5b99dd629d306d98be0d2b65.json",
+    "outputs/pool-backtest/inputs/ak_defensive_quality_combo/latest.json",
+    "outputs/pool-backtest/inputs/ak_mean_reversion_quality_combo/713775a6500a48cdc6fe2c13df426466ec675d2d09877f46be4cfdb3450773fa.json",
+    "outputs/pool-backtest/inputs/ak_mean_reversion_quality_combo/latest.json",
+    "outputs/pool-backtest/inputs/ak_trend_pullback_reversal_combo/2a9bb38988fb8b370899892dbcf6fa7eadd048975e0f7ca7dd734bd76d37d600.json",
+    "outputs/pool-backtest/inputs/ak_trend_pullback_reversal_combo/latest.json",
+    "outputs/pool-backtest/inputs/ak_volume_trend_quality_combo/01a8f44f745d8a21009d388f21022c5cb438081d5389fb8f312abfb80fcf7c4b.json",
+    "outputs/pool-backtest/inputs/ak_volume_trend_quality_combo/latest.json",
+    "outputs/pool-backtest/inputs/akshare_regime_switch_contraction_mean_reversion_v1/aebf02a502fdac5ce5b33b2db7aa31f036e7b287ca842fd31a6521896e68d98c.json",
+    "outputs/pool-backtest/inputs/akshare_regime_switch_contraction_mean_reversion_v1/latest.json",
+    "outputs/pool-backtest/inputs/csi500_low_crowding_reversal_index_enhancement_v0/916fe949aaf02109432823ce021b30e878fa218f5c6eaaffc5605af8f8b90150.json",
+    "outputs/pool-backtest/inputs/csi500_low_crowding_reversal_index_enhancement_v0/latest.json",
+    "outputs/pool-backtest/inputs/csi500_low_crowding_reversal_index_enhancement_v1/b38e2fc3505a27a2fc38b483b3158dcca0064f36094df4e08299a7dcf1aa412e.json",
+    "outputs/pool-backtest/inputs/csi500_low_crowding_reversal_index_enhancement_v1/latest.json",
+    "outputs/pool-backtest/inputs/csi500_low_crowding_reversal_index_enhancement_v2/03d39bab0ce3b7d20494555a16277a2b18b56528686c1147d9131f741eadf9c7.json",
+    "outputs/pool-backtest/inputs/csi500_low_crowding_reversal_index_enhancement_v2/latest.json",
+    "outputs/pool-backtest/inputs/csi500_low_crowding_reversal_index_enhancement_v2_1/45a26415ab7784b13d3bdc63b8fef45166704044f0dfd618f4e325dc84579a68.json",
+    "outputs/pool-backtest/inputs/csi500_low_crowding_reversal_index_enhancement_v2_1/latest.json",
+    "outputs/strategy-pool-data/benchmark-manifest.json",
+    "outputs/strategy-pool-data/benchmarks/000300.XSHG.json",
+    "outputs/strategy-pool-data/benchmarks/000905.XSHG.json",
+    "outputs/strategy-pool-data/lcr-inputs-manifest.json",
+    "outputs/strategy-pool-data/membership-manifest.json",
+    "outputs/strategy-pool-data/memberships-warmup-manifest.json",
+    "outputs/strategy-pool-data/memberships-warmup/000300.json",
+    "outputs/strategy-pool-data/memberships-warmup/000905.json",
+    "outputs/strategy-pool-data/memberships/000300.json",
+    "outputs/strategy-pool-data/memberships/000905.json",
+    "outputs/strategy-pool-data/ohlcv-inputs-manifest.json",
+    "outputs/strategy-pool-data/regime-input-manifest.json"
+  ],
+  "transferBytes": 3064309763,
+  "ready": 13,
+  "total": 16,
+  "missing": [
+    "jq_quality_profit_liquidity_v1",
+    "capital_follow_v0",
+    "money_flow_kline_confirmation_v0"
+  ],
+  "complete": false,
+  "checkedAt": "2026-12-14T10:03:12.407336+00:00",
+  "auditSha256": "21f9eeaa8543869544dacc762dd0a967748ee8dc70b3ec1342b32ea2c5953a09",
+  "period": {
+    "start": "2023-01-01",
+    "end": "2025-12-31"
+  },
+  "pools": {
+    "csi500_low_crowding_reversal_index_enhancement_v0": "916fe949aaf02109432823ce021b30e878fa218f5c6eaaffc5605af8f8b90150",
+    "csi500_low_crowding_reversal_index_enhancement_v1": "b38e2fc3505a27a2fc38b483b3158dcca0064f36094df4e08299a7dcf1aa412e",
+    "csi500_low_crowding_reversal_index_enhancement_v2": "03d39bab0ce3b7d20494555a16277a2b18b56528686c1147d9131f741eadf9c7",
+    "csi500_low_crowding_reversal_index_enhancement_v2_1": "45a26415ab7784b13d3bdc63b8fef45166704044f0dfd618f4e325dc84579a68",
+    "ak_volume_trend_quality_combo": "01a8f44f745d8a21009d388f21022c5cb438081d5389fb8f312abfb80fcf7c4b",
+    "ak_defensive_quality_combo": "5edc8af1a9eb5ce0afbeff6ff8eaed934c4c2cbb5b99dd629d306d98be0d2b65",
+    "ak_mean_reversion_quality_combo": "713775a6500a48cdc6fe2c13df426466ec675d2d09877f46be4cfdb3450773fa",
+    "ak_anti_crowding_reversal_combo": "3ed337372486148fa71afe2d1032b82c209db68518e6b3fa6eb55f7d363e6e21",
+    "ak_contraction_breakout_combo": "257852b026cd653aa8fbe06b9a1df4a7024c5132d8ccb7fb0926fc5242f55dbb",
+    "ak_trend_pullback_reversal_combo": "2a9bb38988fb8b370899892dbcf6fa7eadd048975e0f7ca7dd734bd76d37d600",
+    "akshare_regime_switch_contraction_mean_reversion_v1": "aebf02a502fdac5ce5b33b2db7aa31f036e7b287ca842fd31a6521896e68d98c"
+  },
+  "files": {
+    "outputs/long-backtest/latest-snapshot.json": {
+      "sha256": "e7232cec0dff58fcaaa3d1f1b1a6a58b22a1e9013153fdd0234c785551d86d37",
+      "bytes": 2920
+    },
+    "outputs/long-backtest/pipeline/verified-symbol-mappings.csv": {
+      "sha256": "53debea2a81afbdc3a7da82ff936be2bd990e748fdd75b942730672e8324a600",
+      "bytes": 36676
+    },
+    "outputs/long-backtest/snapshots/5965519cec9743fd1c922fc96671ad830fb3f881d9b56d1e9c9b9b7823390f09/manifest.json": {
+      "sha256": "e7232cec0dff58fcaaa3d1f1b1a6a58b22a1e9013153fdd0234c785551d86d37",
+      "bytes": 2920
+    },
+    "outputs/pool-backtest/inputs/ak_anti_crowding_reversal_combo/3ed337372486148fa71afe2d1032b82c209db68518e6b3fa6eb55f7d363e6e21.json": {
+      "sha256": "3ed337372486148fa71afe2d1032b82c209db68518e6b3fa6eb55f7d363e6e21",
+      "bytes": 215916968
+    },
+    "outputs/pool-backtest/inputs/ak_anti_crowding_reversal_combo/latest.json": {
+      "sha256": "c0855fb9151f1ea4d4df13aed45f525fdbe05831a62576509d9f0977a38b642c",
+      "bytes": 257
+    },
+    "outputs/pool-backtest/inputs/ak_contraction_breakout_combo/257852b026cd653aa8fbe06b9a1df4a7024c5132d8ccb7fb0926fc5242f55dbb.json": {
+      "sha256": "257852b026cd653aa8fbe06b9a1df4a7024c5132d8ccb7fb0926fc5242f55dbb",
+      "bytes": 227187596
+    },
+    "outputs/pool-backtest/inputs/ak_contraction_breakout_combo/latest.json": {
+      "sha256": "2669494ba52aa3548ec4c33f77ab8467abe4e386176df2be4f0268d9ec2e3ed6",
+      "bytes": 255
+    },
+    "outputs/pool-backtest/inputs/ak_defensive_quality_combo/5edc8af1a9eb5ce0afbeff6ff8eaed934c4c2cbb5b99dd629d306d98be0d2b65.json": {
+      "sha256": "5edc8af1a9eb5ce0afbeff6ff8eaed934c4c2cbb5b99dd629d306d98be0d2b65",
+      "bytes": 215916963
+    },
+    "outputs/pool-backtest/inputs/ak_defensive_quality_combo/latest.json": {
+      "sha256": "a1e5d2be309b177761154f18f281d516ed77d55807b60789fc7596a6a2894f0b",
+      "bytes": 252
+    },
+    "outputs/pool-backtest/inputs/ak_mean_reversion_quality_combo/713775a6500a48cdc6fe2c13df426466ec675d2d09877f46be4cfdb3450773fa.json": {
+      "sha256": "713775a6500a48cdc6fe2c13df426466ec675d2d09877f46be4cfdb3450773fa",
+      "bytes": 215916968
+    },
+    "outputs/pool-backtest/inputs/ak_mean_reversion_quality_combo/latest.json": {
+      "sha256": "fb46eef59ae442c8c26edfc4c02b5729d79910df7b49d9de9046c62c9c9ecb9a",
+      "bytes": 257
+    },
+    "outputs/pool-backtest/inputs/ak_trend_pullback_reversal_combo/2a9bb38988fb8b370899892dbcf6fa7eadd048975e0f7ca7dd734bd76d37d600.json": {
+      "sha256": "2a9bb38988fb8b370899892dbcf6fa7eadd048975e0f7ca7dd734bd76d37d600",
+      "bytes": 224575194
+    },
+    "outputs/pool-backtest/inputs/ak_trend_pullback_reversal_combo/latest.json": {
+      "sha256": "4491e0d7654cf0719f71a191a05ee41f53d6c583b5beeef0bb0f66fbbf91383b",
+      "bytes": 258
+    },
+    "outputs/pool-backtest/inputs/ak_volume_trend_quality_combo/01a8f44f745d8a21009d388f21022c5cb438081d5389fb8f312abfb80fcf7c4b.json": {
+      "sha256": "01a8f44f745d8a21009d388f21022c5cb438081d5389fb8f312abfb80fcf7c4b",
+      "bytes": 215916966
+    },
+    "outputs/pool-backtest/inputs/ak_volume_trend_quality_combo/latest.json": {
+      "sha256": "e3b9cea6e55372546113b78ff4287199cb14bed96b74c20f2c27ac5d16cf2d03",
+      "bytes": 255
+    },
+    "outputs/pool-backtest/inputs/akshare_regime_switch_contraction_mean_reversion_v1/aebf02a502fdac5ce5b33b2db7aa31f036e7b287ca842fd31a6521896e68d98c.json": {
+      "sha256": "aebf02a502fdac5ce5b33b2db7aa31f036e7b287ca842fd31a6521896e68d98c",
+      "bytes": 167657437
+    },
+    "outputs/pool-backtest/inputs/akshare_regime_switch_contraction_mean_reversion_v1/latest.json": {
+      "sha256": "d49f3d71b159badb2c5eef431fe7f00177d5dcb80602ee4bdb495db726a3f568",
+      "bytes": 331
+    },
+    "outputs/pool-backtest/inputs/csi500_low_crowding_reversal_index_enhancement_v0/916fe949aaf02109432823ce021b30e878fa218f5c6eaaffc5605af8f8b90150.json": {
+      "sha256": "916fe949aaf02109432823ce021b30e878fa218f5c6eaaffc5605af8f8b90150",
+      "bytes": 449145349
+    },
+    "outputs/pool-backtest/inputs/csi500_low_crowding_reversal_index_enhancement_v0/latest.json": {
+      "sha256": "88d1230a10586965ade6508212a33c94ecc83835256855b2644d7964c931cf80",
+      "bytes": 275
+    },
+    "outputs/pool-backtest/inputs/csi500_low_crowding_reversal_index_enhancement_v1/b38e2fc3505a27a2fc38b483b3158dcca0064f36094df4e08299a7dcf1aa412e.json": {
+      "sha256": "b38e2fc3505a27a2fc38b483b3158dcca0064f36094df4e08299a7dcf1aa412e",
+      "bytes": 437426360
+    },
+    "outputs/pool-backtest/inputs/csi500_low_crowding_reversal_index_enhancement_v1/latest.json": {
+      "sha256": "21e07229b738cc6e71c8be995527ad81e0f9f21163bb93b5511d5ad06eab4667",
+      "bytes": 275
+    },
+    "outputs/pool-backtest/inputs/csi500_low_crowding_reversal_index_enhancement_v2/03d39bab0ce3b7d20494555a16277a2b18b56528686c1147d9131f741eadf9c7.json": {
+      "sha256": "03d39bab0ce3b7d20494555a16277a2b18b56528686c1147d9131f741eadf9c7",
+      "bytes": 291072713
+    },
+    "outputs/pool-backtest/inputs/csi500_low_crowding_reversal_index_enhancement_v2/latest.json": {
+      "sha256": "68573adcc36d0398690b7deed76c283982fbf6dc8da188d184ad50b4365d2151",
+      "bytes": 275
+    },
+    "outputs/pool-backtest/inputs/csi500_low_crowding_reversal_index_enhancement_v2_1/45a26415ab7784b13d3bdc63b8fef45166704044f0dfd618f4e325dc84579a68.json": {
+      "sha256": "45a26415ab7784b13d3bdc63b8fef45166704044f0dfd618f4e325dc84579a68",
+      "bytes": 390803999
+    },
+    "outputs/pool-backtest/inputs/csi500_low_crowding_reversal_index_enhancement_v2_1/latest.json": {
+      "sha256": "744235f7fd8bf658299a1bc901bf94bbf3892393d423c0f5ebfee65820e3a5c2",
+      "bytes": 277
+    },
+    "outputs/strategy-pool-data/benchmark-manifest.json": {
+      "sha256": "aa72dee2233107192bbd0ce096f61a52d998b6117a71839a8d79c2851f2b80a3",
+      "bytes": 740
+    },
+    "outputs/strategy-pool-data/benchmarks/000300.XSHG.json": {
+      "sha256": "3135965a0e8f7a31e6953562504ee57716ff0a1fcef48b08239456dcc98b0340",
+      "bytes": 169333
+    },
+    "outputs/strategy-pool-data/benchmarks/000905.XSHG.json": {
+      "sha256": "d61bbf72d7a10390d5f89f751bb4869e7c16867010feeec86253d8d6ad2b2335",
+      "bytes": 169336
+    },
+    "outputs/strategy-pool-data/lcr-inputs-manifest.json": {
+      "sha256": "42a1ed31d22081c2a163c886cd9ffabccbc1d7b795278060003ead1d076d8c48",
+      "bytes": 1181
+    },
+    "outputs/strategy-pool-data/membership-manifest.json": {
+      "sha256": "e7f865075a34784dbaa35a412e07b628e83037018ddcb441b209d70429b32a04",
+      "bytes": 535
+    },
+    "outputs/strategy-pool-data/memberships-warmup-manifest.json": {
+      "sha256": "dd514fb4cbe566b162be36f4125eb2d33c7a15c649ee737ddd8b61e17fc62c80",
+      "bytes": 549
+    },
+    "outputs/strategy-pool-data/memberships-warmup/000300.json": {
+      "sha256": "9bcbb6d304093f87cdf7ceb3b57409d7f0a7b0cdc569930b36d53b49760fdcad",
+      "bytes": 2656391
+    },
+    "outputs/strategy-pool-data/memberships-warmup/000905.json": {
+      "sha256": "211b7a890f7bfc11f313690c962e3542989ef33ef03f087ccffc5413c5277994",
+      "bytes": 4415365
+    },
+    "outputs/strategy-pool-data/memberships/000300.json": {
+      "sha256": "ac93026bec07afc4c859de4fc6a9303ed0211c5cd415e5fa2d66b6c3c2de8716",
+      "bytes": 1994953
+    },
+    "outputs/strategy-pool-data/memberships/000905.json": {
+      "sha256": "fae53c10ec06a1e6f4b7c20eb774e3df916e45c26c6921f1ac60f5da57906b5f",
+      "bytes": 3317301
+    },
+    "outputs/strategy-pool-data/ohlcv-inputs-manifest.json": {
+      "sha256": "2b650bd1ca2a2979711ff1c7b7e171312e7ea3ad8952e4513a3ed514b4d29711",
+      "bytes": 1615
+    },
+    "outputs/strategy-pool-data/regime-input-manifest.json": {
+      "sha256": "8685d57adbdf3c6439a9ba459cf040338978e9a404c8ad571ded469112f14e38",
+      "bytes": 468
+    }
+  },
+  "backtestExecuted": false,
+  "serverContacted": false
+}

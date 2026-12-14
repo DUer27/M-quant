@@ -17,7 +17,8 @@ const canonical=value=>Array.isArray(value)?value.map(canonical):value&&typeof v
 const validDate=value=>typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value+'T00:00:00Z'))&&new Date(value+'T00:00:00Z').toISOString().slice(0,10)===value;
 const normalizeId=id=>{if(typeof id!=='string'||!(/^(core|annual|short):/.test(id))||!UUID.test(id.split(':')[1])||id.split(':').length!==2)throw fail('回测记录ID无效');return id;};
 const parse=JSON.parse;
-const SUMMARY_COLUMNS='id,engine,run_id,strategy_id,strategy_name,strategy_version,variant,universe_id,benchmark_id,benchmark_type,start_date,end_date,base_date,requested_start,requested_end,observations,initial_cash,currency,created_at,finished_at,archived_at,snapshot_id,config_hash,comparison_key,report_hash,artifact_dir,metrics_json,availability_json';
+const SUMMARY_COLUMNS='id,engine,run_id,strategy_id,strategy_name,strategy_version,variant,universe_id,benchmark_id,benchmark_type,start_date,end_date,base_date,requested_start,requested_end,observations,initial_cash,currency,created_at,finished_at,archived_at,snapshot_id,config_hash,comparison_key,report_hash,artifact_dir,metrics_json,availability_json,'
+  +"json_extract(provenance_json, '$.fractionalAllocation') AS fractional_json";
 
 function inputs(report){
   const daily=report.daily.map((p,i)=>{
@@ -80,6 +81,7 @@ function summary(row){
     start:row.start_date,end:row.end_date,baseDate:row.base_date,requestedStart:row.requested_start,requestedEnd:row.requested_end,
     observations:row.observations,initialCash:row.initial_cash,currency:row.currency,createdAt:row.created_at,finishedAt:row.finished_at,archivedAt:row.archived_at,
     snapshotId:row.snapshot_id,configHash:row.config_hash,comparisonKey:row.comparison_key,reportHash:row.report_hash,artifactDir:row.artifact_dir,
+    fractionalAllocation:row.fractional_json?parse(row.fractional_json):(row.provenance_json?parse(row.provenance_json).fractionalAllocation??null:null),
     metrics:parse(row.metrics_json),metricAvailability:parse(row.availability_json)};
 }
 
@@ -206,7 +208,7 @@ export function createResultsDatabase({projectRoot,now=()=>new Date()}={}){
     return {runs:rows,total,limit,offset};
   }
 
-  function detail(id){const row=getRow(id),report=parse(row.report_json);return {...summary(row),config:parse(row.config_json),provenance:parse(row.provenance_json),fees:parse(row.fees_json),checks:report.checks,
+  function detail(id){const row=getRow(id),report=parse(row.report_json);return {...summary(row),fractionalAllocation:report.corporateActions?.fractionalAllocation??report.provenance?.fractionalAllocation??null,config:parse(row.config_json),provenance:parse(row.provenance_json),fees:parse(row.fees_json),checks:report.checks,
     periods:db.prepare('SELECT * FROM period_metrics WHERE result_id=? ORDER BY grain,period').all(id).map(periodRow)};}
 
   function saveCompleted(input={}){

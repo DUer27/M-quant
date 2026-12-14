@@ -3,12 +3,13 @@ import {createRequire} from 'node:module';
 import {mkdir} from 'node:fs/promises';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {isStrategyPoolEntry} from '../platform/quant-factor-platform/strategy-pool-policy.mjs';
 
 const require=createRequire(import.meta.url);
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const base=process.env.MQUANT_TEST_URL||'http://127.0.0.1:5555';
 const root=fileURLToPath(new URL('../',import.meta.url));
-const output=join(root,'outputs/live-market-data/strategy-replay-review/20261129');
+const output=process.env.MQUANT_UI_OUTPUT||join(root,'outputs/audits/strategy-catalog-current');
 await mkdir(output,{recursive:true});
 const browser=await chromium.launch({headless:true,...(process.env.BROWSER_EXECUTABLE?{executablePath:process.env.BROWSER_EXECUTABLE}:{channel:'msedge'})});
 const checks=[],errors=[];
@@ -19,7 +20,10 @@ try{
   await page.locator('#data-backtest-view.active').waitFor();
   await page.locator('#db-fields:not([disabled])').waitFor();
   const registry=await(await fetch(base+'/strategy-backtest-api/strategies')).json();
-  assert.equal(await page.locator('#db-strategy option').count(),registry.strategies.length);
+  const options=await page.locator('#db-strategy option').evaluateAll(rows=>rows.map(row=>row.value));
+  assert.deepEqual(options.sort(),registry.strategies.map(row=>row.id).sort());
+  assert.ok(registry.strategies.every(isStrategyPoolEntry),'策略池目录不应包含已移出的研究策略');
+  assert.ok(!options.includes('structured_reversal_csi500_v1'),'长江结构化反转已移出可回测策略池');
   assert.ok(registry.strategies.length>1);
   assert.equal(await page.locator('#db-strategy').inputValue(),'core_volume_price_trend_v1');
   assert.match(await page.locator('#db-strategy-adaptation').innerText(),/信号适配已实现/);
@@ -65,9 +69,6 @@ try{
   assert.equal(await page.locator('#db-validate').isEnabled(),false);
   await checkPreflight('capital_follow_v0','historical_capital_flow',/历史资金流字段/);
   checks.push('资金策略明确缺少历史资金字段，不使用价格代理替代');
-  await page.locator('#db-strategy').selectOption('structured_reversal_csi500_v1');
-  await checkPreflight('structured_reversal_csi500_v1','historical_10m_bars',/真实历史10分钟行情/);
-  checks.push('高频策略明确缺少分钟历史，不把日线作为分钟数据');
   await page.locator('#db-strategy').selectOption('core_volume_price_trend_v1');
   await checkPreflight('core_volume_price_trend_v1','execution_engine',/下一交易日开盘/);
   await page.screenshot({path:join(output,'data-backtest-strategies-desktop.png')});

@@ -1,5 +1,13 @@
 const running=new Set(['queued','running','cancelling']);
 
+export async function archiveBacktestResult(job,save){
+  if(job.status!=='succeeded')return null;
+  if(job.database?.status==='saved')return job.database;
+  const archived=await save({engine:job.engine||'core',runId:job.runId});
+  if(!archived?.saved||!archived.id)throw Error('计算已完成，但结果数据库未确认保存');
+  return {status:'saved',id:archived.id};
+}
+
 // 只重试任务状态查询；结果读取和渲染不允许重新进入运行轮询。
 export async function waitForBacktest({readJob,onProgress,isCurrent=()=>true,onReadError=()=>{},
   wait=ms=>new Promise(resolve=>setTimeout(resolve,ms)),interval=1000,maxReadErrors=3}){

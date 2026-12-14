@@ -60,6 +60,18 @@ test('勾选策略使用最新真实回测；无结果策略明确返回缺失�
   for(const input of [{strategyIds:['unknown']},{strategyIds:['pending','pending']},{ids:[],strategyIds:[]},{strategyIds:['pending'],groupBy:'custom',start:'2020-02-30',end:'2020-03-01'}])assert.throws(()=>invoke(input));
 });
 
+test('归档读回保留零碎股模拟口径、笔数和估值差，列表与完整报告一致',t=>{
+  const {db}=temporary(t),report=reportFixture();
+  const fractionalAllocation={policy:'floor_with_audit',count:1,discardedFractionalQuantity:.4,estimatedValueDifference:17.46};
+  report.config.corporateActions={fractionalSharePolicy:fractionalAllocation.policy};
+  report.corporateActions={fractionalAllocation};
+  report.provenance.fractionalAllocation=fractionalAllocation;
+  const {id}=db.archive('core',jobFor(report),report);
+  assert.deepEqual(db.list().runs[0].fractionalAllocation,fractionalAllocation);
+  assert.deepEqual(db.detail(id).fractionalAllocation,fractionalAllocation);
+  assert.deepEqual(db.report(id).corporateActions.fractionalAllocation,fractionalAllocation);
+});
+
 test('创建SQLite并持久保存全部21项指标、参数、净值和原报告；关闭重开不丢失',t=>{
   const root=mkdtempSync(join(tmpdir(),'mquant-persistent-'));let db=createResultsDatabase({projectRoot:root});
   try{
@@ -179,7 +191,7 @@ test('数据库API支持查询、详情、分期对比和完整报告；拒绝�
 });
 
 test('真实短区间执行完成后通过完成回调自动入库，不依赖手动同步',async t=>{
-  const {root,db}=temporary(t),project=resolve(import.meta.dirname,'../../..');
+  const {root,db}=temporary(t),project=resolve(process.env.MQUANT_TEST_DATA_ROOT||resolve(import.meta.dirname,'../../..'));
   const manifest=JSON.parse(readFileSync(join(project,'outputs/short-backtest/latest-snapshot.json'),'utf8'));
   const snapshot=readFileSync(join(project,'outputs/short-backtest/snapshots',manifest.snapshotId,'data.json'));
   const target=join(root,'outputs/short-backtest/snapshots',manifest.snapshotId);mkdirSync(target,{recursive:true});writeFileSync(join(target,'data.json'),snapshot);writeFileSync(join(root,'outputs/short-backtest/latest-snapshot.json'),JSON.stringify(manifest));

@@ -124,6 +124,7 @@ test('年度SQLite日线按需取数，不依赖固定因子快照，保持原�
   const {root,db,strategy}=published(t,['from mquant_api import order, get_history','def handle_data(c,d):','    rows=get_history("sh.600000",["close"],2)','    if c.session_date=="2023-01-02": order("sh.600000",200)'].join(NL));
   writeLongSnapshotFixture(root);
   const service=createPythonBacktestService({projectRoot:root,getDefinitions:()=>db.listPoolStrategies(),sessionFactory:trusted});
+  assert.equal(service.preflight({strategyId:strategy.id,start:'2023-01-01',end:'2025-12-31'}).universeId,'all_a');
   const job=service.create({...pythonInput,strategy:{id:strategy.id},period:{start:'2023-01-01',end:'2023-01-06',endPolicy:'explicit'}}),finished=await done(service,job.runId);assert.equal(finished.status,'succeeded',JSON.stringify(finished.exception||finished.error));
   const report=service.result(job.runId);assert.equal(report.fills[0].quantity,200);assert.equal(report.fills[0].date,'2023-01-03');assert.equal(report.dataAudit.validation.factors,'computed');assert.equal(report.config.period.start,'2023-01-01');
 });

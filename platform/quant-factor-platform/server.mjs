@@ -15,7 +15,7 @@ import { request as httpsRequest } from 'node:https';
 import { basename, extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createStrategyBacktestService } from "./backtest/service.mjs";
-import {isStrategyPoolEntry} from './strategy-pool-policy.mjs';
+import {isStrategyPoolEntry,isStrategyPoolId} from './strategy-pool-policy.mjs';
 import { createReturnMappingService } from './return-mapping-service.mjs';
 import { createFactorActivityService } from './factor-activity-service.mjs';
 import { createResearchMarketData } from './research-market-data.mjs';
@@ -4506,7 +4506,8 @@ function buildPositionStressHistory() {
 }
 
 function readPositionStressSelection() {
-  return readJsonFile(positionStressSelectionPath, null);
+  const selected = readJsonFile(positionStressSelectionPath, null);
+  return isStrategyPoolId(selected?.strategyId) ? selected : null;
 }
 
 function positionStressAdapterFor(strategyId, selectedCodes = []) {
@@ -4619,8 +4620,8 @@ function normalizePositionStressStrategy(item) {
 
 function readPositionStressImportedStrategies() {
   const value = readJsonFile(positionStressImportedStrategiesPath, null);
-  if (Array.isArray(value)) return value;
-  const legacy = readJsonFile(positionStressSelectionPath, null);
+  if (Array.isArray(value)) return value.filter((item) => isStrategyPoolId(item?.strategyId));
+  const legacy = readPositionStressSelection();
   return legacy?.strategyId ? [legacy] : [];
 }
 
@@ -4767,7 +4768,7 @@ function buildPositionStressStrategyCatalog(options = {}) {
     }));
   }
 
-  const strategies = [...byId.values()].sort((left, right) => {
+  const strategies = [...byId.values()].filter((item) => isStrategyPoolId(item.strategyId)).sort((left, right) => {
     if (left.runnable !== right.runnable) return left.runnable ? -1 : 1;
     return String(left.name).localeCompare(String(right.name), 'zh-CN');
   });

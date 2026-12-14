@@ -3,7 +3,7 @@ import {readFileSync,writeFileSync,mkdirSync,renameSync,existsSync} from 'node:f
 import {join,resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {randomUUID,createHash} from 'node:crypto';
-import {openLongDataset,prepareLongConfig} from '../platform/quant-factor-platform/backtest/long-data.mjs';
+import {openLongDataset,prepareLongConfig,LONG_DEFAULT_CONFIG} from '../platform/quant-factor-platform/backtest/long-data.mjs';
 import {runLongBacktest} from '../platform/quant-factor-platform/backtest/long-engine.mjs';
 import {createResultsDatabase} from '../platform/quant-factor-platform/backtest/results-database.mjs';
 import {csvText,createChartSvg} from '../platform/quant-factor-platform/assets/data-backtest-io.js';
@@ -16,9 +16,9 @@ const atomic=(path,value)=>{mkdirSync(dirname(path),{recursive:true});const temp
 const runId=randomUUID(),directory=join(root,'runs',runId),jobPath=join(directory,'job.json');
 const args=process.argv.slice(2);
 if(args.length&&(args.length!==2||args[0]!=='--fractional-share-policy'))throw Error('仅接受--fractional-share-policy block|floor_with_audit');
-const fractionalSharePolicy=args[1]||'block';
+const fractionalSharePolicy=args[1]??LONG_DEFAULT_CONFIG.corporateActions.fractionalSharePolicy;
 const prepared=prepareLongConfig({period:{start:'2023-01-01',end:'2025-12-31',endPolicy:'explicit'},universe:{id:'all_a',minListedTradingDays:126},corporateActions:{fractionalSharePolicy}});
-const files=['long-data.mjs','long-data-validation.mjs','long-validation-cache.mjs','long-engine.mjs','long-worker.mjs','account-engine.mjs','corporate-actions.mjs','market-rules.mjs','metrics.mjs','contracts.mjs','spec.mjs','adapters/core-volume-price.mjs','factor-availability.mjs'];
+const files=['long-data.mjs','long-data-validation.mjs','long-validation-cache.mjs','long-engine.mjs','long-worker.mjs','account-engine.mjs','corporate-actions.mjs','market-rules.mjs','metrics.mjs','contracts.mjs','../assets/fractional-shares.js','spec.mjs','adapters/core-volume-price.mjs','factor-availability.mjs'];
 const codePaths=Object.fromEntries(files.map(name=>[name,join(projectRoot,'platform/quant-factor-platform/backtest',name)]));
 const codeHashes=Object.fromEntries(Object.entries(codePaths).map(([name,path])=>[name,hash(path)]));
 let dataset,database,job;

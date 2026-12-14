@@ -6,7 +6,7 @@ export const CORPORATE_ACTION_DEFAULTS = Object.freeze({
   fractionalSharePolicy: 'block', unknownActionPolicy: 'block',
 });
 export const CORPORATE_ACTION_TAX_NOTICE = '现金红利采用显式固定税率模拟；默认0%为税前口径，不代表自然人差别化红利税已结清，未实现按持有期补税。';
-export const FRACTIONAL_SHARE_FLOOR_NOTICE = '零碎送转股采用用户明确选择的向下取整回测近似；逐笔披露舍去股数及发生日收盘价估值差，不代表中国结算实际分配结果。估值差仅衡量发生日差异，不是最终收益误差上限。';
+export const FRACTIONAL_SHARE_FLOOR_NOTICE = '零碎送转股采用向下取整的回测近似。逐笔披露舍去股数及发生日收盘价估值差。实际结算和期末收益差异可能不同。';
 
 const fail = (message, code = 'CORPORATE_ACTION_REQUIRED') => {
   throw Object.assign(Error(message), {code, status: 409});

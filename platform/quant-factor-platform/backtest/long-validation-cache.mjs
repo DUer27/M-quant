@@ -6,7 +6,7 @@ import {FIRST_STRATEGY_SPEC} from './spec.mjs';
 
 const SCHEMA='mquant-long-validation-cache.v1';
 const digest=value=>createHash('sha256').update(value).digest('hex');
-const AUDIT_SOURCES=['long-validation-cache.mjs','long-data.mjs','long-data-validation.mjs','corporate-actions.mjs','market-rules.mjs'];
+const AUDIT_SOURCES=['long-validation-cache.mjs','long-data.mjs','long-data-validation.mjs','long-universe.mjs','corporate-actions.mjs','market-rules.mjs'];
 const AUDIT_VERSION=digest(AUDIT_SOURCES.map(name=>name+'\n'+readFileSync(new URL(name,import.meta.url),'utf8')).join('\n'));
 const FACTOR_REQUIREMENTS={id:FIRST_STRATEGY_SPEC.id,variant:FIRST_STRATEGY_SPEC.variant,weights:FIRST_STRATEGY_SPEC.factorWeights};
 const FACTOR_VERSION=digest(AUDIT_VERSION+readFileSync(new URL('factor-availability.mjs',import.meta.url),'utf8')+JSON.stringify(FACTOR_REQUIREMENTS));
@@ -17,10 +17,12 @@ export function longSnapshotStamp(file){
   return [stamp(file),...['-wal','-journal'].map(suffix=>{try{return stamp(file+suffix);}catch(error){if(error.code==='ENOENT')return 'absent';throw error;}})].join('|');
 }
 
-export function createLongValidationCache({projectRoot,database,snapshotId}){
+export function createLongValidationCache({projectRoot,database,snapshotId,dependencyFiles=[]}){
   const stamp=longSnapshotStamp(database),root=join(projectRoot,'outputs/long-backtest/validation-cache',snapshotId);
   const identity={schema:SCHEMA,snapshotId,database:resolve(database),stamp};
-  const unchanged=()=>{try{return longSnapshotStamp(database)===stamp;}catch{return false;}};
+  const dependencies=dependencyFiles.map(file=>({file:resolve(file),stamp:longSnapshotStamp(file)}));
+  const binding=digest(JSON.stringify(dependencies));
+  const unchanged=()=>{try{return longSnapshotStamp(database)===stamp&&dependencies.every(row=>longSnapshotStamp(row.file)===row.stamp);}catch{return false;}};
   function read(name){
     try{
       const record=JSON.parse(gunzipSync(readFileSync(join(root,name)),{maxOutputLength:128*1024*1024}).toString('utf8'));
@@ -38,7 +40,7 @@ export function createLongValidationCache({projectRoot,database,snapshotId}){
     }catch{return false;} // 缓存不可写只影响加速，不阻断真实回测。
     finally{if(temporary)try{rmSync(temporary,{force:true});}catch{}}
   }
-  const marketKey=config=>digest(JSON.stringify({version:AUDIT_VERSION,start:config.period.start,end:config.period.end,
+  const marketKey=config=>digest(JSON.stringify({version:AUDIT_VERSION,binding,start:config.period.start,end:config.period.end,
     universe:{id:config.universe.id,membership:config.universe.membership,includeDelisted:config.universe.includeDelisted}}));
   const factorKey=config=>digest(JSON.stringify({version:FACTOR_VERSION,market:marketKey(config),
     minListedTradingDays:config.universe.minListedTradingDays,excludeST:config.universe.excludeST,requirements:FACTOR_REQUIREMENTS}));

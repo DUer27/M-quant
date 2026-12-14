@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createProjectExecution} from '../backtest/project-execution.mjs';
 import {LONG_DEFAULT_CONFIG} from '../backtest/long-data.mjs';
 
-function fixture(){
+function fixture(python){
   const calls=[],jobs=new Map(),state={coreActive:null,longActive:null,longReady:true};
   const core={
     spec:()=>({canRun:true,defaults:{period:{start:'2026-11-02',end:'2026-11-27'}},activeRunId:state.coreActive,
@@ -14,14 +14,14 @@ function fixture(){
     preflight:body=>({engine:'core',body})
   };
   const annual={
-    availability:()=>({available:state.longReady,activeRunId:state.longActive,message:state.longReady?null:'缺少数据文件',code:'LONG_SNAPSHOT_FILE_MISSING',manifest:{snapshotId:'test-only'},bytes:1}),
+    availability:()=>({available:state.longReady,activeRunId:state.longActive,message:state.longReady?null:'缺少数据文件',code:'LONG_SNAPSHOT_FILE_MISSING',manifest:{snapshotId:'test-only',universe:{id:'all_a'}},bytes:1}),
     list:()=>[...jobs.values()].filter(job=>job.engine==='annual'),
     get:id=>{const job=jobs.get(id);if(job?.engine==='annual')return job;throw Object.assign(Error('not found'),{status:404});},
     create:config=>{calls.push({engine:'annual',config});return {runId:'long-run',config};},
     summary:id=>({runId:id,status:'succeeded',series:[{nav:1}]}),
     result:id=>({runId:id,complete:true}),resultFile:()=>'/existing/result.json',cancel:async id=>({...jobs.get(id),status:'cancelled'})
   };
-  return {execution:createProjectExecution({core,annual}),calls,jobs,state};
+  return {execution:createProjectExecution({core,annual,python}),calls,jobs,state};
 }
 
 test('原运行入口按用户日期分派三年内任意区间，资金、费用、选股与日期原样传入',()=>{
@@ -48,9 +48,22 @@ test('K线请求传给年度执行器核对本次输入，其他策略保留自�
   const {execution,calls}=fixture(),config=structuredClone(LONG_DEFAULT_CONFIG);
   config.strategy={id:'kline_assisted_confirmation',version:'v1',variant:'historical_ohlcv_kline_240_v1'};config.universe={...config.universe,id:'csi300',minListedTradingDays:60};
   assert.equal(execution.create(config).engine,'annual');assert.deepEqual(calls[0].config,config);
+  const allA=structuredClone(config);allA.universe.id='all_a';
+  assert.equal(execution.create(allA).engine,'annual');assert.deepEqual(calls[1].config,allA);
   const pool={strategy:{id:'csi500_low_crowding_reversal_index_enhancement_v0'},period:{start:'2025-10-09',end:'2025-12-31'},universe:{id:'csi500'}};
-  assert.equal(execution.create(pool).engine,'core');assert.deepEqual(calls[1].config,pool);
+  assert.equal(execution.create(pool).engine,'core');assert.deepEqual(calls[2].config,pool);
   assert.equal(execution.preflight({strategyId:pool.strategy.id,start:pool.period.start,end:pool.period.end}).engine,'core');
+});
+
+test('K线年度准入按请求股票池核验，不把csi300请求改写为all_a',()=>{
+  const {execution}=fixture();
+  for(const universeId of ['all_a','csi300']){
+    const result=execution.preflight({strategyId:'kline_assisted_confirmation',start:'2023-01-03',end:'2023-01-10',universeId});
+    assert.equal(result.requestedRange.start,'2023-01-03');
+    assert.equal(result.canRunBacktest,universeId==='all_a');
+    if(universeId==='all_a')assert.equal(result.archive.scope,'long_strategy_snapshot');
+    else assert.equal(result.blockers[0].code,'HISTORICAL_UNIVERSE_REQUIRED');
+  }
 });
 
 test('同一表单统一历史记录、取消、摘要与导出，保留年度归档身份',async()=>{
@@ -66,6 +79,23 @@ test('存在任一执行器任务时阻止重复提交；默认日期和配置�
   assert.equal(spec.strategies[0].availableRanges.length,2);
   for(const key of ['coreActive','longActive']){state[key]='active';assert.throws(()=>execution.create(LONG_DEFAULT_CONFIG),/已有项目回测/);state[key]=null;}
   assert.equal(calls.length,0);
+});
+
+test('工程师Python策略公开年度全A默认配置，实际请求保留用户股票池以便运行时核验',()=>{
+  const pythonCalls=[],python={
+    has:id=>id==='qe_python_test',
+    spec:()=>({activeRunId:null,strategies:[{id:'qe_python_test',name:'工程师Python策略',canConfigure:true,canRunBacktest:true,
+      defaultConfig:{strategy:{id:'qe_python_test',version:'v1',variant:'mquant.python-strategy.v1'},period:{start:'2026-11-02',end:'2026-11-27',endPolicy:'explicit'},universe:{id:'csi300',minListedTradingDays:60}}}]}),
+    prepareConfig:config=>({config:structuredClone(config)}),
+    create:config=>{pythonCalls.push(config);return {runId:'python-run',config};},
+    activeRunId:()=>null,list:()=>[],get:()=>{throw Object.assign(Error('not found'),{status:404});}
+  };
+  const {execution}=fixture(python),status=execution.spec(),row=status.strategies.find(strategy=>strategy.id==='qe_python_test');
+  assert.equal(row.availableRange.start,'2023-01-01');assert.equal(row.availableRange.end,'2025-12-31');
+  assert.equal(row.defaultConfig.universe.id,'all_a');assert.ok(row.availableRanges.some(range=>range.engine==='annual'));
+  const config=structuredClone(row.defaultConfig);config.universe.id='csi300';config.account={initialCash:1000000};
+  assert.equal(execution.create(config).engine,'core');assert.equal(pythonCalls.length,1);
+  assert.equal(pythonCalls[0].period.start,'2023-01-01');assert.equal(pythonCalls[0].period.end,'2025-12-31');assert.equal(pythonCalls[0].universe.id,'csi300');
 });
 
 test('历史检查只说明所选文件及运行时核验，缺少数据不伪造就绪',()=>{

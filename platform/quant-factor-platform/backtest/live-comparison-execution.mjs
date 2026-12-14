@@ -1,3 +1,4 @@
+import {defaultFractionalPolicy} from '../assets/fractional-shares.js';
 import {readCoreSnapshot,CORE_DEFAULT_CONFIG,snapshotUniverse} from './core-data.mjs';
 import {dailyStrategySpec,FIRST_STRATEGY_SPEC} from './spec.mjs';
 import {poolStrategy} from './pool-strategies.mjs';
@@ -23,6 +24,7 @@ const periodFor=(snapshot,requested)=>{
 /** 只在工作进程真正运行时解析规则及输入，永不调用任务服务或结果归档器。 */
 export async function executeLiveComparisonStrategy(plan,runId,onProgress=()=>{}){
   const {projectRoot,strategyId,input,definition}=plan;
+  const fractionalSharePolicy=input.fractionalSharePolicy===undefined?defaultFractionalPolicy(input):input.fractionalSharePolicy;
   onProgress({phase:'loading_inputs',processed:0,total:0});
   if(definition?.kind==='python_strategy'){
     publishedPythonStrategy(definition);
@@ -30,7 +32,7 @@ export async function executeLiveComparisonStrategy(plan,runId,onProgress=()=>{}
     const config=pythonDefaultConfig(definition);config.period={start:input.start,end:input.end,endPolicy:'explicit'};config.account.initialCash=input.initialCash;
     if(input.start>='2023-01-01'&&input.end<='2025-12-31')config.universe.id='all_a';
     else{const {snapshot}=readCoreSnapshot(projectRoot),universe=snapshotUniverse(snapshot);config.universe.id=universe.id;config.universe.minListedTradingDays=universe.minListedTradingDays??60;}
-    if(input.fractionalSharePolicy)config.corporateActions.fractionalSharePolicy=input.fractionalSharePolicy;
+    config.corporateActions.fractionalSharePolicy=fractionalSharePolicy;
     return runPythonBacktest({projectRoot,definition,input:config,identity:{runId},onProgress,runtimeFactory:plan.pythonRuntimeFactory});
   }
   let report;
@@ -39,9 +41,11 @@ export async function executeLiveComparisonStrategy(plan,runId,onProgress=()=>{}
   if(daily&&input.start>='2023-01-01'&&input.end<='2025-12-31'){
     let dataset;
     try{
-      dataset=await openLongDatasetAsync(projectRoot,{includeFactors:strategyId===FIRST_STRATEGY_SPEC.id,validationCoordinator:plan.validationCoordinator,onProgress});
       const config=structuredClone(strategyId===FIRST_STRATEGY_SPEC.id?LONG_DEFAULT_CONFIG:CORE_DEFAULT_CONFIG);config.strategy={id:daily.id,version:'v1',variant:daily.variant};config.period={start:input.start,end:input.end,endPolicy:'explicit'};config.account.initialCash=input.initialCash;
-      if(input.fractionalSharePolicy)config.corporateActions.fractionalSharePolicy=input.fractionalSharePolicy;
+      if(strategyId!==FIRST_STRATEGY_SPEC.id)config.universe.minListedTradingDays=Math.max(121,config.universe.minListedTradingDays);
+      dataset=await openLongDatasetAsync(projectRoot,{includeFactors:strategyId===FIRST_STRATEGY_SPEC.id,validationCoordinator:plan.validationCoordinator,onProgress,
+        strategyId,universeId:config.universe.id,period:config.period});
+      config.corporateActions.fractionalSharePolicy=fractionalSharePolicy;
       report=await runLongBacktest(dataset.store,config,{runId,snapshotId:dataset.manifest.snapshotId},onProgress);
     }finally{dataset?.close();}
   }else{
@@ -58,7 +62,7 @@ export async function executeLiveComparisonStrategy(plan,runId,onProgress=()=>{}
       throw fail(`策略 ${strategyId} 尚未提供当前引擎支持的可执行规则`,'STRATEGY_ADAPTER_REQUIRED');
     }
     config.period=periodFor(snapshot,input);config.account.initialCash=input.initialCash;
-    if(input.fractionalSharePolicy)config.corporateActions.fractionalSharePolicy=input.fractionalSharePolicy;
+    config.corporateActions.fractionalSharePolicy=fractionalSharePolicy;
     const identity={runId,snapshotId:manifest.snapshotId};
     report=await (kind==='assembled'?runAssembledBacktest(snapshot,config,definition,identity,onProgress):kind==='pool'?runPoolBacktest(snapshot,config,identity,onProgress):runCoreBacktest(snapshot,config,identity,onProgress));
   }

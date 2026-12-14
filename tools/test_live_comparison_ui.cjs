@@ -8,10 +8,19 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||path.join(os.homedir(),'
   const {createStrategyBacktestService}=await load('backtest/service.mjs'),{POOL_STRATEGIES,POOL_DEFERRED}=await load('backtest/pool-strategies.mjs');
   const {isStrategyPoolEntry,RESEARCH_ONLY_STRATEGY_IDS}=await load('strategy-pool-policy.mjs');
   const dataRoot=process.env.MQUANT_TEST_DATA_ROOT||project;
-  const output=process.env.MQUANT_UI_OUTPUT||path.join(project,'outputs/audits/live-comparison-20261205');fs.mkdirSync(output,{recursive:true});
+  const output=process.env.MQUANT_UI_OUTPUT||path.join(project,'outputs/audits/live-comparison-current');fs.mkdirSync(output,{recursive:true});
   const core=JSON.parse(fs.readFileSync(path.join(dataRoot,'outputs/core-backtest/latest-snapshot.json'))),coreDir=path.join(root,'outputs/core-backtest/snapshots',core.snapshotId);fs.mkdirSync(coreDir,{recursive:true});
   fs.copyFileSync(path.join(dataRoot,'outputs/core-backtest/snapshots',core.snapshotId,'data.json'),path.join(coreDir,'data.json'));fs.writeFileSync(path.join(root,'outputs/core-backtest/latest-snapshot.json'),JSON.stringify(core));
-  for(const spec of POOL_STRATEGIES){const source=path.join(dataRoot,'outputs/pool-backtest/inputs',spec.id),manifest=JSON.parse(fs.readFileSync(path.join(source,'latest.json'))),target=path.join(root,'outputs/pool-backtest/inputs',spec.id);fs.mkdirSync(target,{recursive:true});fs.copyFileSync(path.join(source,manifest.snapshotId+'.json'),path.join(target,manifest.snapshotId+'.json'));fs.copyFileSync(path.join(source,'latest.json'),path.join(target,'latest.json'));}
+  const snapshots=[];
+  for(const spec of POOL_STRATEGIES){
+    const source=path.join(dataRoot,'outputs/pool-backtest/inputs',spec.id),latest=path.join(source,'latest.json');
+    // 缺专属输入的路线仍须进入页面，在运行时返回各自的真实错误。
+    if(!fs.existsSync(latest)&&spec.missingInputCode)continue;
+    const manifest=JSON.parse(fs.readFileSync(latest)),target=path.join(root,'outputs/pool-backtest/inputs',spec.id);
+    fs.mkdirSync(target,{recursive:true});fs.copyFileSync(path.join(source,manifest.snapshotId+'.json'),path.join(target,manifest.snapshotId+'.json'));fs.copyFileSync(latest,path.join(target,'latest.json'));
+    snapshots.push(manifest);
+  }
+  const covered=(start,end)=>snapshots.filter(row=>row.period.start<=start&&row.period.end>=end).map(row=>row.strategyId);
   const definitions=[{id:'core_volume_price_trend_v1',name:'核心量价趋势策略 v1'},{id:'kline_assisted_confirmation',name:'K线辅助确认策略'},...POOL_STRATEGIES,...Object.entries(POOL_DEFERRED).map(([id,row])=>({id,name:id,status:row.stage}))];
   const sendJson=(res,data,status=200)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(data));};
   const readJsonBody=async req=>{const chunks=[];for await(const chunk of req)chunks.push(chunk);return JSON.parse(Buffer.concat(chunks).toString()||'{}');};
@@ -35,12 +44,15 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||path.join(os.homedir(),'
     assert.ok(!(await page.locator('[data-br="strategy-pool"]').innerText()).includes('OLD_DENIAL_MUST_NOT_APPEAR'));
     const missing=page.locator('[data-br-strategy-select="capital_follow_v0"]');assert.equal(await missing.isDisabled(),false);assert.equal(await missing.isChecked(),true);
     const before=files(),databaseBefore=await get('database');assert.equal(databaseBefore.runs,0);
-    await page.locator('[data-br="compare"]').click();await page.locator('[data-br="message"]').filter({hasText:'本次已重新执行8条策略'}).waitFor({timeout:120000});
-    assert.equal(await page.locator('[data-br="comparison-rows"] tr').count(),8);assert.equal(completed.length,1);assert.equal(completed[0].unavailable.length,count-8);assert.ok(completed[0].rows.every(row=>row.evidence.fills>0&&row.evidence.checks.cashLedger));
-    assert.equal(await page.locator('[data-br="unavailable"] li').count(),count-8);assert.match(await page.locator('[data-br="unavailable"]').innerText(),/Error \[.*\]:/);assert.equal(await page.locator('[data-br-runtime-error]').count(),count-8);assert.ok(completed[0].unavailable.every(row=>row.exception?.code&&row.exception?.stack));assert.equal(await page.locator('[data-br="unavailable"] details').count(),count-8);
-    assert.equal(await page.locator('[data-br="unavailable"] li').count(),count-8);assert.match(await page.locator('[data-br="unavailable"]').innerText(),/缺少|缺失|覆盖|尚未/);
+    const expected=['core_volume_price_trend_v1','kline_assisted_confirmation',...covered(await page.locator('[data-br="live-start"]').inputValue(),await page.locator('[data-br="live-end"]').inputValue())];
+    const unavailable=count-expected.length;
+    await page.locator('[data-br="compare"]').click();await page.locator('[data-br="message"]').filter({hasText:`本次已重新执行${expected.length}条策略`}).waitFor({timeout:120000});
+    assert.equal(await page.locator('[data-br="comparison-rows"] tr').count(),expected.length);assert.equal(completed.length,1);assert.equal(completed[0].unavailable.length,unavailable);assert.ok(completed[0].rows.every(row=>row.evidence.fills>0&&row.evidence.checks.cashLedger));
+    assert.deepEqual(completed[0].rows.map(row=>row.strategyId).sort(),expected.sort());
+    assert.equal(await page.locator('[data-br="unavailable"] li').count(),unavailable);assert.match(await page.locator('[data-br="unavailable"]').innerText(),/Error \[.*\]:/);assert.equal(await page.locator('[data-br-runtime-error]').count(),unavailable);assert.ok(completed[0].unavailable.every(row=>row.exception?.code&&row.exception?.stack));assert.equal(await page.locator('[data-br="unavailable"] details').count(),unavailable);
+    assert.match(await page.locator('[data-br="unavailable"]').innerText(),/缺少|缺失|覆盖|尚未|尚缺/);
     assert.ok(completed[0].unavailable.every(row=>row.error?.code&&row.error?.traceback));
-    assert.match(await page.locator('[data-br="unavailable"]').innerText(),/STRATEGY_ADAPTER_REQUIRED|POOL_SNAPSHOT_REQUIRED/);
+    assert.match(await page.locator('[data-br="unavailable"]').innerText(),/DATA_RANGE_MISSING|POINT_IN_TIME_FINANCIALS_REQUIRED|HISTORICAL_CAPITAL_FLOW_REQUIRED|POOL_SNAPSHOT_REQUIRED/);
     assert.ok(await page.locator('[data-br="unavailable"] pre').count()>0);
     assert.doesNotMatch(await page.locator('[data-br="strategy-pool"]').innerText(),/暂跳过|尚未提供|缺少历史/);
     await page.locator('[data-br="unavailable"] details').first().evaluate(node=>{node.open=true;});
@@ -54,8 +66,9 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||path.join(os.homedir(),'
     await page.locator('[data-br="live-start"]').fill('2025-10-09');await page.locator('[data-br="live-end"]').fill('2025-12-31');
     assert.equal(await page.locator('[data-br-strategy-select]:not(:disabled)').count(),count);assert.equal(await page.locator('[data-br-strategy-select]:checked').count(),count);assert.equal(await page.locator('[data-br="compare"]').isDisabled(),false);
     await page.locator('[data-br="select-all"]').click();assert.equal(await page.locator('[data-br-strategy-select]:checked').count(),count);
-    await page.locator('[data-br="compare"]').click();await page.locator('[data-br="message"]').filter({hasText:'本次已重新执行4条策略'}).waitFor({timeout:120000});
-    assert.equal(completed[1].unavailable.length,count-4);assert.equal(completed[1].rows.length,4);assert.ok(completed[1].rows.every(row=>row.evidence.fills>0&&row.evidence.checks.cashLedger));
+    const historical=covered('2025-10-09','2025-12-31');assert.ok(historical.length>0);
+    await page.locator('[data-br="compare"]').click();await page.locator('[data-br="message"]').filter({hasText:`本次已重新执行${historical.length}条策略`}).waitFor({timeout:120000});
+    assert.equal(completed[1].unavailable.length,count-historical.length);assert.deepEqual(completed[1].rows.map(row=>row.strategyId).sort(),historical.sort());assert.ok(completed[1].rows.every(row=>row.evidence.fills>0&&row.evidence.checks.cashLedger));
     assert.equal((await get('database')).runs,0);assert.deepEqual(files(),before);
     await page.locator('[data-br="live-start"]').fill('2023-01-01');assert.equal(await page.locator('[data-br-strategy-select]:not(:disabled)').count(),count);assert.equal(await page.locator('[data-br-strategy-select]:checked').count(),count);
     assert.equal(await page.locator('.br-strategy-choice.br-strategy-unavailable').count(),0);

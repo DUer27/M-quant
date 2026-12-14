@@ -97,6 +97,20 @@ test('模拟盘预检保持策略和窗口身份，未知策略、全A和越界�
   for(const patch of [{strategyId:'capital_follow_v0'},{universeId:'all_a'},{start:'2025-01-01'},{end:'2026-11-30'}])assert.equal(service.preflight({strategyId:'core_volume_price_trend_v1',start:'2026-11-02',end:'2026-11-27',universeId:'csi300',...patch},frozen.manifest.snapshotId).canRunBacktest,false);
 });
 
+test('并行批次固定同一模拟盘来源，各策略保持自身规则并分别入库，不接受客户端伪造来源',async()=>{
+  const config=prepareCoreConfig().config,strategyIds=['core_volume_price_trend_v1','kline_assisted_confirmation'];
+  const spoofed=await api('batches',{strategyIds,config,inputSource:{dataSource:'paper-daily',snapshotId:frozen.manifest.snapshotId}});assert.equal(spoofed.status,400);
+  const started=await api('batches',{strategyIds,config},headers);assert.equal(started.status,202,JSON.stringify(started));
+  let batch;const deadline=Date.now()+60000;
+  do{await new Promise(resolve=>setTimeout(resolve,50));batch=(await api('batches/'+started.data.batchId)).data;}while(['queued','running'].includes(batch.status)&&Date.now()<deadline);
+  assert.equal(batch.status,'succeeded',JSON.stringify(batch.items));
+  for(const item of batch.items){
+    assert.deepEqual(item.inputSource,{dataSource:'paper-daily',snapshotId:frozen.manifest.snapshotId});
+    const row=(await api('database/runs/'+encodeURIComponent(item.database.id))).data;
+    assert.equal(row.strategyId,item.strategyId);assert.equal(row.snapshotId,frozen.manifest.snapshotId);assert.equal(row.provenance.inputDataSource,'paper-daily');
+  }
+});
+
 test('两条策略以冻结模拟盘输入实际回测、保存数据库/摘要/导出，再独立回放20日逐日一致',async()=>{
   for(const strategyId of ['core_volume_price_trend_v1','kline_assisted_confirmation']){
     const config=prepareCoreConfig({strategy:{id:strategyId}}).config;

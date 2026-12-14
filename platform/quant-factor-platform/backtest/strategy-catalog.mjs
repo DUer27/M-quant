@@ -15,7 +15,7 @@ const needs={
   money_flow_kline_confirmation_v0:['historical_capital_flow',...defaultNeeds],
   market_capital_regime_position:['historical_capital_flow','position_module_only'],
   jq_quality_profit_liquidity_v1:['point_in_time_financials','historical_universe',...defaultNeeds],
-  structured_reversal_csi500_v1:['historical_10m_bars','historical_universe',...defaultNeeds],
+  akshare_regime_switch_contraction_mean_reversion_v1:['historical_universe','causal_market_state','component_factors',...defaultNeeds],
   huafu_emotion_weighted_kline:['historical_sentiment_coefficients',...defaultNeeds],
 };
 const descriptions={
@@ -26,7 +26,8 @@ const descriptions={
   execution_engine:'数据回测尚未接通账户和撮合引擎；必须遵守收盘后信号、下一交易日开盘执行、T+1、数量单位、流动性与实际日期费用规则。',
   historical_capital_flow:'需要历史资金流字段；日线OHLCV不能替代原策略的资金信号。',
   point_in_time_financials:'需要当时已公告的财务数据及可见时间，本次检查的日线档案不包含这些字段。',
-  historical_10m_bars:'需要真实历史10分钟行情或经验证的分钟聚合，不能用日线插值。',
+  causal_market_state:'需要截至决策日可见的市场状态及预热证据，禁止使用全样本分位读取未来行情。',
+  component_factors:'需要原组件公式、分层路由、历史因子快照和输入指纹，旧组件收益曲线不能代替本次信号。',
   historical_sentiment_coefficients:'需要原策略的情绪系数历史与可见时点，当前日线档案不足。',
   position_module_only:'这是仓位模块，不是包含选股、买卖和账户规则的独立策略。',
   strategy_adapter:'该策略尚未注册本地执行适配器；已有定义或旧报告不能代替本次逐日执行。',
@@ -42,7 +43,7 @@ export function createProjectStrategyCatalog({projectRoot,getLiveStrategies=()=>
       if(!isStrategyPoolEntry(row)||typeof row.name!=='string')return;
       const previous=byId.get(row.id),sources=[...(previous?.sources||[]),origin];
       const generated=row.source?.module==='quant-engineer',adaptation=describeProjectAdapter(row.id,generated?{strategyDefinition:row}:{});
-      byId.set(row.id,{id:row.id,name:row.name,status:row.status||previous?.status||'unknown',sources,
+      byId.set(row.id,{id:row.id,name:row.name,kind:row.kind,status:row.status||previous?.status||'unknown',sources,
         implementation:row.kind==='python_strategy'?'backtest/python-engine.mjs：执行冻结Python源码':generated?(adaptation.localAdapterReady?'backtest/adapters/assembled-rank.mjs:createAssembledRankAdapter；待历史数据准入与账户接入':'量化工程开发师已确认策略快照；执行配置待补齐'):poolStrategy(row.id)?'backtest/pool-engine.mjs；原始规则：'+poolStrategy(row.id).source:row.id==='core_volume_price_trend_v1'?'backtest/adapters/core-volume-price.mjs:createCorePriceAdapter':row.id==='kline_assisted_confirmation'?'backtest/adapters/kline-confirmation.mjs:createKlineConfirmationAdapter':'项目内定义/信号路线，执行入口待逐项适配',
         adaptation,
         ...(row.poolEntry?{poolEntry:row.poolEntry,source:row.source}:{}),
@@ -53,7 +54,7 @@ export function createProjectStrategyCatalog({projectRoot,getLiveStrategies=()=>
     for(const row of getLiveStrategies()||[])add(row,'platform/quant-factor-platform/server.mjs:buildLiveStrategySignals');
     for(const row of definitions()||[])add(row,row.source?.module==='quant-engineer'?'platform/quant-factor-platform/data/quant-engineer/quant-engineer.sqlite:strategy_pool_entries':'platform/quant-factor-platform/data/strategy-definitions.json');
     for(const row of [...DAILY_STRATEGY_SPECS,...POOL_STRATEGIES])if(!byId.has(row.id))add({...row,status:'research_candidate'},row.source);
-    return {strategies:[...byId.values()],scope:'market_daily_first',financialSupport:'reserved_for_future',canRunBacktest:false,note:'首版优先日线量价适配；财报型保留并暂缓。清单来自项目现有策略池与定义，不把旧报告当作本次回测结果。'};
+    return {strategies:[...byId.values()],scope:'daily_and_specialized_factor_snapshots',financialSupport:'point_in_time_snapshot_required',canRunBacktest:false,note:'已登记日线、财务和资金流策略的执行规则；各策略必须提供通过核验的真实历史输入。清单来自项目现有策略池与定义，不把旧报告当作本次回测结果。'};
   }
   function preflight(body){
     if(!body||typeof body.strategyId!=='string')throw fail('请选择项目内策略');
