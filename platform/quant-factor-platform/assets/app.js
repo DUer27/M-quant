@@ -3843,7 +3843,7 @@ function showView(viewName) {
     button.setAttribute('aria-selected', String(isActive));
   });
   const linkedHash = resolvedView === 'backtest-center' ? '#investor-research'
-    : ['data-collection', 'factor-activity','paper'].includes(resolvedView) ? `#${resolvedView}` : null;
+    : ['data-collection', 'factor-activity', 'paper', 'changelog'].includes(resolvedView) ? `#${resolvedView}` : null;
   const currentDeepLink = typeof parseDeepLinkHash === 'function' ? parseDeepLinkHash(window.location.hash) : (window.location.hash === '#data-collection' ? 'data-collection' : window.location.hash === '#factor-activity' ? 'factor-activity' : window.location.hash === '#investor-research' ? 'backtest-center' : null);
   if (linkedHash && currentDeepLink !== resolvedView) {
     window.history.replaceState(null, '', linkedHash);
@@ -4702,6 +4702,8 @@ import { bindInvestorResearchNavigation } from './investor-research-navigation.j
 bindInvestorResearchNavigation({ showView, syncCollapsibleData });
 import {mountPaperWorkspace} from './paper-workspace.js';
 mountPaperWorkspace();
+import { mountChangelog } from './changelog.js';
+mountChangelog(document.querySelector('#changelog-view'));
 import { parseDeepLinkHash } from './view-route.js';
 const openDeepLinkView = () => {
   const view = parseDeepLinkHash(window.location.hash);

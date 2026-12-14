@@ -1,0 +1,1798 @@
+[
+  {
+    "date": "2026-12-14",
+    "title": "新增 MACD 动量和打板策略",
+    "changes": [
+      "策略列表收录了 MACD 动量策略和打板策略 v2（pytdx 版）。可查看源码与信号规则，两项策略均待历史回测验证。",
+      "未配置因子权重的策略，详情页只列出信号与规则。"
+    ],
+    "commits": [
+      {
+        "id": "c61249ed1851ea12e9ebe80427801d656fd76e33",
+        "time": "18:04",
+        "subject": "fix: keep imported strategies without synthetic factor weights"
+      },
+      {
+        "id": "fd27c62e191ffabd3aa3fb05649eef029b5ffc41",
+        "time": "18:01",
+        "subject": "feat: add imported MACD and breakout strategies to strategy list"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-13",
+    "title": "模拟盘新增策略账户工作台",
+    "changes": [
+      "选股、开户、数据检查、运行计划和盘中复盘集中在一个工作台，也可恢复已有账户。",
+      "报价和分钟行情可以跟随策略账户的股票池采集。开启数据联动不会自动开启模拟交易。",
+      "修复模拟盘内嵌页面重复打开整个平台的问题，补齐已核验日 K 的增量快照。"
+    ],
+    "commits": [
+      {
+        "id": "cf8db51f2af546aa94ed2552dcbbc97593564d26",
+        "time": "18:33",
+        "subject": "feat: 联通策略股票池采集并修复模拟盘内嵌导航"
+      },
+      {
+        "id": "b0677cb230c7d78c4b1568697d7fbe6783363e54",
+        "time": "15:56",
+        "subject": "merge: 合入最新策略运行时并完成模拟盘发布验收",
+        "merge": true
+      },
+      {
+        "id": "150057872aa01e54681abba39d8e387600914671",
+        "time": "15:47",
+        "subject": "data: 保存已核验日K增量快照与完整对象依赖"
+      },
+      {
+        "id": "4700dfb292dade4eb9875b89fe721f65b4ff7da7",
+        "time": "15:47",
+        "subject": "feat: 策略账户工作台与盘中模拟交易联动"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-12",
+    "title": "策略详情、逐日回测与模拟盘同步",
+    "changes": [
+      "策略详情支持查看因子权重和完整代码，回测引擎新增 Python 策略执行支持。",
+      "回测运行时，图表随交易日逐步绘制，进度条保持只读。完成后可按日回看。",
+      "新增行情缺口审计。成功的回测可自动同步到模拟盘，在独立副本中查看报告或回放已适配的策略。"
+    ],
+    "commits": [
+      {
+        "id": "272622ea9f0812909f988da6fe3c7a0b0d09e5c6",
+        "time": "18:12",
+        "subject": "merge: 合入远端运行时更新并核验207项回归",
+        "merge": true
+      },
+      {
+        "id": "891753abb6af3872f1b1e38232230abde856b2e2",
+        "time": "18:06",
+        "subject": "fix: 补合并旧暂存有效改动并整理本地残留"
+      },
+      {
+        "id": "3e32e10eb7e1ec21b377cacd3f9196a97050ad13",
+        "time": "17:26",
+        "subject": "Merge branch 'main' of https://github.com/DUer27/M-quant",
+        "merge": true
+      },
+      {
+        "id": "e9b6d175438d1600ac0dab8dcf712619b48233b2",
+        "time": "17:19",
+        "subject": "fix: resolve formal strategies in detail view"
+      },
+      {
+        "id": "7eff873d578add1ec0c59d35471d18fbbe09d710",
+        "time": "17:18",
+        "subject": "feat: integrate Python execution and backtest runtime updates"
+      },
+      {
+        "id": "76163ce17d666144b73dce367e082525b2c7285d",
+        "time": "17:08",
+        "subject": "Merge branch 'main' of https://github.com/DUer27/M-quant",
+        "merge": true
+      },
+      {
+        "id": "61c983dcad5df1deb231b177f69fd68b62d5e6e1",
+        "time": "17:01",
+        "subject": "feat: add strategy detail view with factor weights and full code"
+      },
+      {
+        "id": "559b44e2c0c1ad7c80418cf31bbddc7060065de6",
+        "time": "16:40",
+        "subject": "docs: 补记发布前追加合并与92项最终验收"
+      },
+      {
+        "id": "5743d58dede45641512f297f9b00e2c0e69762c1",
+        "time": "16:34",
+        "subject": "merge: 合入日回测图表状态与Python策略接口规范",
+        "merge": true
+      },
+      {
+        "id": "b19542b460792aeae31de248191a4cd394a14579",
+        "time": "16:24",
+        "subject": "Merge daily backtest chart states with origin/main",
+        "merge": true
+      },
+      {
+        "id": "a09bbcb47f239edf7a4a10d8c2bca2887e137b39",
+        "time": "16:24",
+        "subject": "docs: 记录12月12日合并改动与80项定向验收"
+      },
+      {
+        "id": "493928401444ca4e23448f9966b5a46aeccd89c4",
+        "time": "16:20",
+        "subject": "data: 同步12月11日日K核验包和股票库v9"
+      },
+      {
+        "id": "9142917e0814cf2f351944e5ed9edd240bd18d74",
+        "time": "16:11",
+        "subject": "Merge remote-tracking branch 'origin/main'",
+        "merge": true
+      },
+      {
+        "id": "eef4ff0a2e892fc4702d7dcbc7ff2c955c902ebf",
+        "time": "15:52",
+        "subject": "feat: show daily backtest chart states with locked progress"
+      },
+      {
+        "id": "4ee27cbb0644b9afc21842ed31e15018acb2f1c5",
+        "time": "15:47",
+        "subject": "feat: 增加缺口审计与回测结果隔离自动同步"
+      },
+      {
+        "id": "e5b51c8cd4386f4e7e7a9a1638008763d7520e2d",
+        "time": "15:36",
+        "subject": "docs: define Python strategy runtime interface contract"
+      },
+      {
+        "id": "def3973b09285d16c39897836c9ada9049f53f27",
+        "time": "15:05",
+        "subject": "release: align engineer with v0.2.0 delivery plan"
+      },
+      {
+        "id": "d2a272bf197d9aff1477c99c4ff73cf809752d44",
+        "time": "14:58",
+        "subject": "feat: harden v0.2 runnable artifact delivery"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
+    "title": "量化工程开发师分设开发页与资料库",
+    "changes": [
+      "开发页可查看分析进度和模型 Token 用量，资料库单独管理已有成果。",
+      "更新可执行策略的校验规则，量化工程开发师升至 v0.1.1。"
+    ],
+    "commits": [
+      {
+        "id": "d7935c3a6d5f709bb2024d64ed441085bc948daf",
+        "time": "17:25",
+        "subject": "release: mark strict runnable engineer v0.1.1"
+      },
+      {
+        "id": "0c62b31547f266140d2ce965df2dd0bb6d8f054d",
+        "time": "17:04",
+        "subject": "feat: align strict engineer runtime with v2.1 benchmark"
+      },
+      {
+        "id": "e04d5e8535d4ccb4e68b29f0312c20bca0a23d8d",
+        "time": "16:49",
+        "subject": "feat: align engineer with v2.1 benchmark contract"
+      },
+      {
+        "id": "547a19a50723eecb68198271cdf50f8d44d94c86",
+        "time": "15:27",
+        "subject": "Merge branch 'main' of https://github.com/DUer27/M-quant",
+        "merge": true
+      },
+      {
+        "id": "d91fa15bb41e7cd2970ff096da58fb0b63e26c05",
+        "time": "15:16",
+        "subject": "feat: separate engineer development and library pages"
+      },
+      {
+        "id": "5e797a46ed68a3a09f904a00e5f2531e7e400ebe",
+        "time": "14:55",
+        "subject": "feat: display model token usage"
+      },
+      {
+        "id": "55dea40a80c97bdc42373fcd99a9309e9bd53d6d",
+        "time": "14:47",
+        "subject": "feat: show quant engineer analysis progress"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-10",
+    "title": "加强策略代码的可运行性检查",
+    "changes": [
+      "量化工程开发师 v0.1.0 增加可执行策略检查，并迁移旧版代码。",
+      "修复完整策略池中删除按钮显示不全的问题。"
+    ],
+    "commits": [
+      {
+        "id": "07e5be98c2164fb1d1ef7db28b61c9207f4b0c2e",
+        "time": "16:58",
+        "subject": "fix: show complete strategy pool delete control"
+      },
+      {
+        "id": "74b2bc4b5b6c102d3c4a85c788a9ea1452e5094e",
+        "time": "16:55",
+        "subject": "fix: show complete strategy pool delete control"
+      },
+      {
+        "id": "70bf878c4ef9ca169e9dbf573ac10b42c698ff25",
+        "time": "16:53",
+        "subject": "feat: publish quant engineer v0.1.0 strict strategy updates"
+      },
+      {
+        "id": "7537161e6bf1ab6907f51ce0efb5db89dca29760",
+        "time": "16:22",
+        "subject": "release: mark quant engineer skill v0.1.0"
+      },
+      {
+        "id": "1a4650b81933df834ab0cb093655da62097cbb94",
+        "time": "16:06",
+        "subject": "fix: complete strict runnable strategy migration"
+      },
+      {
+        "id": "375ec5de8a9f18ec539eef3e2b6b02620cc1374f",
+        "time": "15:30",
+        "subject": "fix: migrate legacy engineer code artifacts"
+      },
+      {
+        "id": "892c04383c1973a81ccb3860f54ce7b0fc04140c",
+        "time": "15:03",
+        "subject": "feat: enforce v0.0.5 runnable strategy gates"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-09",
+    "title": "策略组合去重与来源管理",
+    "changes": [
+      "生成策略时检查重复组合，完整策略支持管理来源与删除。"
+    ],
+    "commits": [
+      {
+        "id": "ab1803962412e2e78afb2005230ba85aa85b14ba",
+        "time": "17:28",
+        "subject": "feat: manage complete strategy sources and deletion"
+      },
+      {
+        "id": "8ce2f7e044ef2c2faf2ec054ddc7a6e2300fbe4c",
+        "time": "17:06",
+        "subject": "feat: enforce unique strict strategy combinations"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-08",
+    "title": "模拟盘标注买卖点，回测支持中断恢复",
+    "changes": [
+      "在个股图表上定位模拟成交，缩放 K 线后仍可跟随交易日推进。",
+      "回测可保存数据档案并选择固定的输入区间。逐日执行中断后可从检查点恢复。",
+      "更新 12 月 8 日日 K 核验包及备用证券名单。"
+    ],
+    "commits": [
+      {
+        "id": "a4c2600ebcc42d7baf27f71f7f8d59b101b1a282",
+        "time": "22:21",
+        "subject": "docs: 记录12月8日功能数据同步与验收结果"
+      },
+      {
+        "id": "9cd96094c77af9d92e5d08624d97bbc256596871",
+        "time": "22:20",
+        "subject": "data: 同步2026年12月8日日K核验包与备用证券名单"
+      },
+      {
+        "id": "650bfbf00c958304852872af7aeaf5f005e800ec",
+        "time": "22:19",
+        "subject": "feat: 完善回测数据档案与日K逐日执行恢复"
+      },
+      {
+        "id": "6a299a6d0cb4d8fba777089a58731a09a5a86d73",
+        "time": "18:14",
+        "subject": "docs: record trade point deployment and account protection checks"
+      },
+      {
+        "id": "20e74d5a6ba90b4586baa8742d61969407cfbce1",
+        "time": "18:04",
+        "subject": "docs: record stock trade point workflow and isolated validation"
+      },
+      {
+        "id": "82c50c9ee2832ff0d0c594e93e7ab2a936766d8c",
+        "time": "17:56",
+        "subject": "Merge remote-tracking branch 'origin/main' into codex/trade-points-20261208",
+        "merge": true
+      },
+      {
+        "id": "ed2f1eb46fa6fe5e1eff3508737eab289626c817",
+        "time": "17:55",
+        "subject": "feat: show stock trade points in existing paper simulation views"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-07",
+    "title": "数学建模工作台接入已核验日 K",
+    "changes": [
+      "数学建模与近期因子评价可使用已发布的日 K 数据。采集中心按功能分区，优先处理日线并保存核验结果和增量备份。",
+      "项目回测可使用固定版本的模拟盘日线，符合条件的回测可以在独立账户里回放。",
+      "年度回测复用数据核验结果。策略对比中某一项运行失败时，其余策略仍可继续。"
+    ],
+    "commits": [
+      {
+        "id": "59abf3368f1fac8ea51a2e4d12e37352fed2a40d",
+        "time": "23:29",
+        "subject": "Merge branch 'main' of https://github.com/DUer27/M-quant",
+        "merge": true
+      },
+      {
+        "id": "b2a11f247298cbee793a5acb560a0ae98719e5ba",
+        "time": "22:57",
+        "subject": "docs: record paper input deployment and readback verification"
+      },
+      {
+        "id": "85d5453bfdf29a5828d1727016c97e302951731c",
+        "time": "22:38",
+        "subject": "fix: stabilize frozen input identity across Windows checkouts"
+      },
+      {
+        "id": "6ea6e369a7d7b38e92f750ecef6f37ada74df375",
+        "time": "22:37",
+        "subject": "feat: run project backtests on frozen paper daily data"
+      },
+      {
+        "id": "c40b9f6acfca97c7bcba976b6f0b553f3699e9bf",
+        "time": "21:48",
+        "subject": "docs: record daily backup deployment and Git-only data restoration"
+      },
+      {
+        "id": "2a34439bcbcbd4d88d93534a657ef31623599e75",
+        "time": "21:45",
+        "subject": "fix: align daily overview with durable verification and document offline restore"
+      },
+      {
+        "id": "9f8dd37bb38ed02672f87ee0cb0706143d74fb68",
+        "time": "21:38",
+        "subject": "feat: persist daily verification and distribute automatic incremental backups"
+      },
+      {
+        "id": "a093fe90d8c106f9bab1e164b61e89b657aa74fc",
+        "time": "20:41",
+        "subject": "docs: record paper backtest bridge deployment and compatibility checks"
+      },
+      {
+        "id": "e3a0c68eae71dcbc57de0d78cc09d9172888fe39",
+        "time": "20:39",
+        "subject": "fix: keep paper history bound to approved immutable daily versions"
+      },
+      {
+        "id": "6ffaec6d8a066a9895dcfc8c0f2a28ab2350f9b1",
+        "time": "20:32",
+        "subject": "feat: connect audited daily backtests to isolated paper replay"
+      },
+      {
+        "id": "1df8c40a1d0c729cfe62e79aaa550905dc332d00",
+        "time": "20:17",
+        "subject": "docs: record merged collection compatibility and live verification"
+      },
+      {
+        "id": "6bfaa07d61cfb2ce8df33e6d7904eaeb82e8c108",
+        "time": "20:11",
+        "subject": "fix: preserve research inputs when collection priority changes"
+      },
+      {
+        "id": "87f10633d92b50f56fce421afc0383dd735cbedf",
+        "time": "20:03",
+        "subject": "Merge remote-tracking branch 'origin/main'",
+        "merge": true
+      },
+      {
+        "id": "a7eb29d2c943d4c0675eeded234cc5b4f8fa7cc3",
+        "time": "20:02",
+        "subject": "docs: record live research data connectivity verification"
+      },
+      {
+        "id": "1bf6da7b6a059856f68b4cf2905da797644a1e9e",
+        "time": "19:43",
+        "subject": "Merge remote-tracking branch 'origin/main'",
+        "merge": true
+      },
+      {
+        "id": "5be45cec153971270d2cd3e402f0149f68dea16e",
+        "time": "19:43",
+        "subject": "config: expand daily priority watchlist to 100"
+      },
+      {
+        "id": "2357af930764db0f37cf04659619ae31a750f213",
+        "time": "19:39",
+        "subject": "feat: connect verified daily publications to mathematical research"
+      },
+      {
+        "id": "223a5f083fd2d91cd2222ae73666cd6f0dd2a8b6",
+        "time": "19:34",
+        "subject": "fix: acknowledge sealed automation without starting work"
+      },
+      {
+        "id": "e64eea5678cc4320d6a40d49da3a132c09669e10",
+        "time": "19:33",
+        "subject": "fix: cancel previous backtest before starting a new run"
+      },
+      {
+        "id": "04b611737926233f00c97ceeb0ec85604ca986f2",
+        "time": "19:31",
+        "subject": "feat: prioritize daily collection and seal intraday automation"
+      },
+      {
+        "id": "3eeb3ba694127791317f9aad36b5038d8addab55",
+        "time": "19:07",
+        "subject": "Merge origin/main with mathematics workbench updates",
+        "merge": true
+      },
+      {
+        "id": "7d1b0302c8afafbef05c06a7acd6eb68eeb6607c",
+        "time": "18:44",
+        "subject": "Merge remote-tracking branch 'origin/main'",
+        "merge": true
+      },
+      {
+        "id": "1fd77d71bf0589ab945e034d1e5d4dd44c7ff859",
+        "time": "18:43",
+        "subject": "perf: cache annual backtest data validation"
+      },
+      {
+        "id": "d964281effb19fca59b076b42433abe139a99a42",
+        "time": "18:42",
+        "subject": "fix: distinguish in-progress checks in collection summaries"
+      },
+      {
+        "id": "9cf15e0d9e264bafcc221973a645d0c6c7745fb6",
+        "time": "18:41",
+        "subject": "docs: expand mathematics workbench operating guide"
+      },
+      {
+        "id": "447d883f7102dc92451db46f5426e77e611ab662",
+        "time": "18:37",
+        "subject": "feat: organize collection workspace into compact functional modules"
+      },
+      {
+        "id": "af9c17bb27642cf2abfa4bd8bec8089b2e0cbb52",
+        "time": "18:36",
+        "subject": "docs: record mathematics workbench delivery verification"
+      },
+      {
+        "id": "9a2a715f461ee7a5406934aac080f1f3eb450ba6",
+        "time": "18:31",
+        "subject": "fix: preserve daily publication and paper readback across updates"
+      },
+      {
+        "id": "a00a26f4db33a5c9524f0447db49a221445a1c1b",
+        "time": "18:31",
+        "subject": "feat: add investor mathematics research workbench"
+      },
+      {
+        "id": "6287156c95f64a2b8a4430a46f3a3562f1bd2614",
+        "time": "17:53",
+        "subject": "feat: enforce strict runnable strategy generation"
+      },
+      {
+        "id": "0cf1e4d43f9cf22ed1dc726f75287bdb5a578283",
+        "time": "17:44",
+        "subject": "fix: run all selected comparisons and surface runtime exceptions"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-05",
+    "title": "五年全 A 历史行情随项目分发",
+    "changes": [
+      "整合 5,582 只股票的历史 K 线，补充成交额、换手率及部分盘后数据，启动时校验并恢复历史包。",
+      "项目策略可选择 2023 至 2025 年内的自定义回测区间。策略对比按需计算，不写入历史结果库。"
+    ],
+    "commits": [
+      {
+        "id": "75f387906707ebf0cb439b197bf8aad69445f74e",
+        "time": "18:27",
+        "subject": "Merge branch 'main' of https://github.com/DUer27/M-quant",
+        "merge": true
+      },
+      {
+        "id": "a18ef5cd1bdf0fa4a5ebbf7ebb7c0e8d422950cb",
+        "time": "18:25",
+        "subject": "fix: run arbitrary 2023-2025 ranges in existing strategy backtest"
+      },
+      {
+        "id": "31dd230b2a89beea57067f5377d8878cd536249a",
+        "time": "18:15",
+        "subject": "fix: remove unavailable research data choices"
+      },
+      {
+        "id": "b6c75816067f081950033c841226d18aaaf6457b",
+        "time": "17:48",
+        "subject": "Merge remote-tracking branch 'origin/main'",
+        "merge": true
+      },
+      {
+        "id": "3a7c8a51d6f48cf094876125360c2921da8fb67d",
+        "time": "17:36",
+        "subject": "Merge origin/main and preserve live comparison execution",
+        "merge": true
+      },
+      {
+        "id": "27d660e2e2425bebf86383401bf1efb045e333bb",
+        "time": "17:33",
+        "subject": "feat: compute strategy comparisons on demand without saving results"
+      },
+      {
+        "id": "a0ca4a1dab4b60b29720443a2f9e631c823a05da",
+        "time": "17:29",
+        "subject": "docs: record daily rollout deployment and GitHub sync"
+      },
+      {
+        "id": "54fc1951a84eb25c6f379fa2a5d94673cc503758",
+        "time": "17:28",
+        "subject": "fix: handle cross-platform lock contention and record merged verification"
+      },
+      {
+        "id": "065d44d08b9438fa5ddcecb2a0adbf29a261ef03",
+        "time": "17:27",
+        "subject": "Merge remote-tracking branch 'origin/main'",
+        "merge": true
+      },
+      {
+        "id": "307289f949f54fc093e351c653ca2573477faf76",
+        "time": "17:27",
+        "subject": "feat: stage end-of-day unified daily updates with current providers"
+      },
+      {
+        "id": "418ec0a8163d10a0ff2c08ba14906d40de48c7d8",
+        "time": "17:22",
+        "subject": "Merge branch 'main' of https://github.com/DUer27/M-quant",
+        "merge": true
+      },
+      {
+        "id": "8c5362c72c2ce1d360cc098440fdf3e66c85936d",
+        "time": "17:09",
+        "subject": "feat: refine quant engineer v0.0.2 handoff contract"
+      },
+      {
+        "id": "e910a107495d97adaa3645fefd9adfd15709e892",
+        "time": "16:13",
+        "subject": "docs: record historical data completion and verified GitHub upload"
+      },
+      {
+        "id": "70ecf86b5a33a94d7372ff61ae6598bad56ae39f",
+        "time": "16:10",
+        "subject": "perf: verify committed history restoration and accelerate warm starts"
+      },
+      {
+        "id": "43072c336d8f28523b2cf3643d7fc8886b75e4d3",
+        "time": "16:05",
+        "subject": "feat: distribute complete verified five-year A-share history"
+      },
+      {
+        "id": "e7fed0a1d27afbb5ecdd0c07e2cc527b20fac230",
+        "time": "15:50",
+        "subject": "Merge remote-tracking branch 'origin/main'",
+        "merge": true
+      },
+      {
+        "id": "5083816ee2dd66cc24199ce44bd2ac9607d5458d",
+        "time": "15:49",
+        "subject": "feat: merge and complete verified A-share historical candles"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-04",
+    "title": "策略生成与回测池接通",
+    "changes": [
+      "量化工程开发师支持后台分析，把策略骨架和完整策略分开管理，完成组装后可加入回测池。",
+      "年度回测增加数据就绪与失败原因提示，模拟盘新增全 A 历史行情包。"
+    ],
+    "commits": [
+      {
+        "id": "7546b91835ac63afa18fc1e4a1b4578df6bcdbdb",
+        "time": "20:25",
+        "subject": "Merge remote-tracking branch 'origin/main'",
+        "merge": true
+      },
+      {
+        "id": "0c947d9185344175d55ffdb3b752d7b9af962631",
+        "time": "20:25",
+        "subject": "feat: finalize quant engineer v0.0.1 strategy assembly"
+      },
+      {
+        "id": "3ca17ec25ee54d8f83acae13da511ce1d26abe25",
+        "time": "19:52",
+        "subject": "feat: bundle full A-share history for paper trading"
+      },
+      {
+        "id": "fe7e0148529034ca5a9889152eff407ecf4629cc",
+        "time": "18:29",
+        "subject": "fix: preserve release tag when publishing data bundles"
+      },
+      {
+        "id": "9e87d2fe6d2b0c5e91454af6f0516ceba2b35e59",
+        "time": "18:24",
+        "subject": "perf: parallelize verified release data transfers"
+      },
+      {
+        "id": "40f91cae3689a183b9f6d757c7bf91afff720c5b",
+        "time": "18:16",
+        "subject": "feat: distribute annual backtest data through verified release bundles"
+      },
+      {
+        "id": "3980efeb84512b53e96198b1acb261807373b745",
+        "time": "18:01",
+        "subject": "feat: separate strategy skeleton and complete pools"
+      },
+      {
+        "id": "9fc6c151555bb8da072f6f91654cddae8c27f6c7",
+        "time": "17:57",
+        "subject": "fix: make annual backtest readiness and failure feedback explicit"
+      },
+      {
+        "id": "465d408b7d01a6e3badecbd6dc89b755744e4b54",
+        "time": "17:50",
+        "subject": "fix: complete engineer strategy composition flow"
+      },
+      {
+        "id": "ebb5cfe81b8d062c34207d0440e7f33eabc94944",
+        "time": "17:15",
+        "subject": "Merge branch 'main' of https://github.com/DUer27/M-quant",
+        "merge": true
+      },
+      {
+        "id": "79d7f2890898feaec5620cabc5f824a955801bac",
+        "time": "16:50",
+        "subject": "feat: add quant engineer skill v0"
+      },
+      {
+        "id": "e9f831a6216cd4abd6d5c41b228f510ee403b33f",
+        "time": "16:50",
+        "subject": "Merge origin/main with validated local backtest and engineer updates",
+        "merge": true
+      },
+      {
+        "id": "b08af9d44e67961c7a2b24fd5c4c3ea97df2d952",
+        "time": "16:43",
+        "subject": "feat: integrate strategy pool execution and engineer result publishing"
+      },
+      {
+        "id": "5765132f4d387b87d3b10bf5ae85c2e6c101b90c",
+        "time": "15:51",
+        "subject": "feat: run engineer analysis as persistent background jobs"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-03",
+    "title": "研报解析支持多策略提取",
+    "changes": [
+      "支持解析 PDF、保留分析记录、识别重复内容和重复因子，并将组装后的策略送入回测池。",
+      "年度数据采集增加交易所记录核对和复权因子检查。模拟盘同步失败时，研究页面仍可独立加载。"
+    ],
+    "commits": [
+      {
+        "id": "e6be8b96c3a11a2c649a2118db88f0117e015734",
+        "time": "20:01",
+        "subject": "feat: preserve engineer analysis and publishable strategy outputs"
+      },
+      {
+        "id": "a1a39c514ca84aaf43435203673e33dea938600a",
+        "time": "19:19",
+        "subject": "fix: isolate optional Paper sync failures from research dashboard"
+      },
+      {
+        "id": "d4d1ed2626725ea2977a14bd0a52e9d5b4f7c171",
+        "time": "19:05",
+        "subject": "feat: improve engineer document analysis and deduplication"
+      },
+      {
+        "id": "ade67f71febdc06f908c7557d82484f33b1a64c6",
+        "time": "18:38",
+        "subject": "Merge CC'text-version into main, preserving strategy publishing",
+        "merge": true
+      },
+      {
+        "id": "6b75116bfa72fffb727665cfc1a4948d698a6757",
+        "time": "18:26",
+        "subject": "feat: publish assembled engineer strategies to backtest pool"
+      },
+      {
+        "id": "6d8465804583fd2ad2b38ccdedeec755b0202b1d",
+        "time": "18:20",
+        "subject": "feat: finalize annual collection status and local cache exclusions"
+      },
+      {
+        "id": "ceebcf1daefccc2526e46ee603a3450a8f14d6cc",
+        "time": "18:14",
+        "subject": "feat: collect verified historical adjustment factors"
+      },
+      {
+        "id": "c22e168d589c30c6de357f0515fae4ca63371b8f",
+        "time": "18:13",
+        "subject": "feat: reconcile annual trading status with exchange records"
+      },
+      {
+        "id": "31f7c875666d707fea027d244d2ac144881fb2e5",
+        "time": "18:12",
+        "subject": "Remove result sections and preserve shared model attribution"
+      },
+      {
+        "id": "1365383f623e53040dd8e97c78656afc46b21cd2",
+        "time": "18:10",
+        "subject": "feat: add validated exchange exports to annual collection"
+      },
+      {
+        "id": "d60781580e22513b0b16b66266245e8534be26f6",
+        "time": "18:06",
+        "subject": "feat: expand strategy backtests and annual data validation"
+      },
+      {
+        "id": "135589ce437222d00775bd1461f0f9e3c907bef5",
+        "time": "17:34",
+        "subject": "fix: block identical analysis fallback"
+      },
+      {
+        "id": "50d67b5384489d8f306b13e487b1c99da64e35cd",
+        "time": "17:33",
+        "subject": "feat: prevent duplicate analyses and flag duplicate factors"
+      },
+      {
+        "id": "4b055244fed535719850df9845833b57b9aac044",
+        "time": "16:59",
+        "subject": "docs: record server data persistence and backup risks"
+      },
+      {
+        "id": "39f24acec35d28af766765e180dd60ef97d6f4ea",
+        "time": "16:48",
+        "subject": "fix: hide strategy detail hint"
+      },
+      {
+        "id": "6757c3c2fe0a4024734434f286f1ce1e03feafea",
+        "time": "16:18",
+        "subject": "feat: add history files and library deletion controls"
+      },
+      {
+        "id": "e049993f14027091f20c83fdd34d3deea0edc22f",
+        "time": "16:04",
+        "subject": "fix: backfill extracted text for stored documents"
+      },
+      {
+        "id": "186532857b4bc089ec2d99d75faf7c0fbd5d16e6",
+        "time": "16:02",
+        "subject": "feat: parse pdf sources and support multiple strategies"
+      },
+      {
+        "id": "d91771cda0f1a349514bedc71423abafb8be9b89",
+        "time": "15:39",
+        "subject": "fix: make document deletion transactional"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-02",
+    "title": "模拟盘分离行情来源，数学建模可选数据源",
+    "changes": [
+      "模拟盘按来源隔离历史行情，新增 50 只股票的离线历史包，报价范围扩展到 100 只。",
+      "数学建模可以选择真实行情来源，量化工程开发师增加原文预览与下载。"
+    ],
+    "commits": [
+      {
+        "id": "9d0b6f97071342ddbdc1980bdaa6a3660aa3b1df",
+        "time": "23:48",
+        "subject": "feat: add selectable real market data for mathematical research"
+      },
+      {
+        "id": "9507f253fb12f3d39f751b63274d788f66a8fe2a",
+        "time": "19:55",
+        "subject": "docs: record clean-checkout history bundle acceptance"
+      },
+      {
+        "id": "26d06c86caa9af2c5c0ca4990055ea69531594fa",
+        "time": "19:51",
+        "subject": "Merge remote-tracking branch 'origin/main'",
+        "merge": true
+      },
+      {
+        "id": "063745ff067ceb055d93ae0885df01e44012fad8",
+        "time": "19:51",
+        "subject": "feat: bundle 50-stock history and initialize shared deployments offline"
+      },
+      {
+        "id": "960bbaf762e1c95664bd25543dd043e6c268c227",
+        "time": "19:38",
+        "subject": "Merge branch 'main' of https://github.com/DUer27/M-quant",
+        "merge": true
+      },
+      {
+        "id": "517a15474299a6c722ad00be983f81c8f2c7b9c5",
+        "time": "19:37",
+        "subject": "feat: add source document preview and download"
+      },
+      {
+        "id": "6acc040b2784a83802c3e4283c372e1179f2f9ec",
+        "time": "19:19",
+        "subject": "feat: standardize executable quant blueprints"
+      },
+      {
+        "id": "bdd3b5cf271ec0863a52ddfd6f381f6689b7dd1f",
+        "time": "19:18",
+        "subject": "docs: clarify first-use requirements for shared paper deployments"
+      },
+      {
+        "id": "b584d3a89502f9e9382fa37f901d1f6317493131",
+        "time": "19:13",
+        "subject": "fix: expose paper account exit and full history stock selection"
+      },
+      {
+        "id": "0573d1ab9a1e05e528d461f9e84430ddd725f40e",
+        "time": "18:54",
+        "subject": "fix: preserve structured quant engineer fields"
+      },
+      {
+        "id": "7fd4956bcdf5514c4bc5ccfdcc715ef3fa2eb454",
+        "time": "18:52",
+        "subject": "test: align source isolation checks with latest shared login"
+      },
+      {
+        "id": "a450414f92075ea5789c099a38ee3887b1902969",
+        "time": "18:48",
+        "subject": "Merge remote-tracking branch 'origin/main'",
+        "merge": true
+      },
+      {
+        "id": "cf7d863597e56727034898f2176fca973b0ebe05",
+        "time": "18:48",
+        "subject": "feat: isolate paper history sources and support fresh installs"
+      },
+      {
+        "id": "b39dee4f578dcf687da48c6b368c1ae742827be4",
+        "time": "18:14",
+        "subject": "fix: make shared login unlimited"
+      },
+      {
+        "id": "e4911b636af27cf5bd9858efb4d036cc505a84d5",
+        "time": "17:18",
+        "subject": "merge: integrate latest main with native paper trading and market data progress",
+        "merge": true
+      },
+      {
+        "id": "31e77bb0b9aeba68dcad0c74e403ca348db23d7e",
+        "time": "17:03",
+        "subject": "feat: save paper trading and market data progress with 100-stock quotes"
+      },
+      {
+        "id": "da0dcac7411563ed91d95b7387cfa7e6e0a6af28",
+        "time": "16:47",
+        "subject": "Merge branch 'main' of https://github.com/DUer27/M-quant",
+        "merge": true
+      },
+      {
+        "id": "c97d1adf39fcfaf069533ce25848d980e63caee4",
+        "time": "16:34",
+        "subject": "chore: remove paper watch board"
+      },
+      {
+        "id": "b7ae61aa607e3193ef796f6d411da7cc1cee1cd9",
+        "time": "16:20",
+        "subject": "feat: add shared five-session access login"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-01",
+    "title": "新增量化工程开发师与回测结果库",
+    "changes": [
+      "新增量化工程开发师工作区和资料库。回测结果可按区间查询、比较和导出，图表支持回放。"
+    ],
+    "commits": [
+      {
+        "id": "f623034d44da19c267a0fe1fdc4f950368af1e84",
+        "time": "18:11",
+        "subject": "Restore all saved CC working changes on main and preserve Shanghai data collection"
+      },
+      {
+        "id": "51003854b988758132dac80aa455169d4ff4d618",
+        "time": "18:06",
+        "subject": "Merge CC'text-version into main, preserving quant engineer and factor activity",
+        "merge": true
+      },
+      {
+        "id": "98bba4937abd7ab5d17603ed5aac7c8ac8ed2173",
+        "time": "17:51",
+        "subject": "feat: add quant engineer workspace and libraries"
+      },
+      {
+        "id": "206604cfc56ba5413ef21025bfdfd173c068b588",
+        "time": "01:59",
+        "subject": "Merge latest platform updates with factor research dashboard"
+      }
+    ]
+  },
+  {
+    "date": "2026-11-30",
+    "title": "增加近期因子评价和策略证据汇总",
+    "changes": [
+      "操作台增加模拟盘同步控制，优化可执行策略目录的生成。"
+    ],
+    "commits": [
+      {
+        "id": "6ac6127cdbffa72777b036a0801833cd2b393dfa",
+        "time": "23:55",
+        "subject": "Merge commit '69575bfe75740d137e74ab35aa8e9d9136a95ba8' into CC'text-version",
+        "merge": true
+      },
+      {
+        "id": "754d2c178242782b2a387206f48aab72fdda3e2c",
+        "time": "23:45",
+        "subject": "Add factor activity research, strategy evidence, and summary dashboard"
+      },
+      {
+        "id": "55794dde74960e062f06a90c9ca5a3d439d1fde1",
+        "time": "17:31",
+        "subject": "Merge latest partner strategy and paper sync updates",
+        "merge": true
+      },
+      {
+        "id": "69575bfe75740d137e74ab35aa8e9d9136a95ba8",
+        "time": "17:26",
+        "subject": "Add operation console paper sync controls"
+      },
+      {
+        "id": "b720aaf7f041546ac3a8d9e1731d52bcb53d2895",
+        "time": "17:03",
+        "subject": "Optimize execution catalog generation"
+      }
+    ]
+  },
+  {
+    "date": "2026-11-29",
+    "title": "短期回测加入策略类型分析",
+    "changes": [
+      "新增短区间回测流程，补充日线数据更新和历史数据管理。"
+    ],
+    "commits": [
+      {
+        "id": "bf1aa77fec1ae2d1d4404e0d96624af57f23799a",
+        "time": "18:05",
+        "subject": "短期回测+策略类型分析"
+      },
+      {
+        "id": "014995da92087d0d1e11daf3037ce9eccd9906a5",
+        "time": "17:47",
+        "subject": "回测"
+      }
+    ]
+  },
+  {
+    "date": "2026-11-28",
+    "title": "同步完整策略目录到模拟执行端",
+    "changes": [],
+    "commits": [
+      {
+        "id": "15107f392d6b2f9b8131fd9d1a91777622fda2de",
+        "time": "16:31",
+        "subject": "Sync full strategy catalog to paper execution"
+      }
+    ]
+  },
+  {
+    "date": "2026-11-27",
+    "title": "新增数据采集中心与行情图表",
+    "changes": [
+      "在数据采集中心 v0.2.0 管理股票范围、查看报价和分钟任务，并检查历史日线准备情况。"
+    ],
+    "commits": [
+      {
+        "id": "a3adcfe48c2248ef09ca5039f0a26354c9b73984",
+        "time": "16:04",
+        "subject": "merge: restore v0.2.0 data collection into model explanation branch",
+        "merge": true
+      },
+      {
+        "id": "145fb8c999e60739690c5d94077ae54cd94eb78f",
+        "time": "15:47",
+        "subject": "docs: finalize v0.2.0 features and integration verification"
+      },
+      {
+        "id": "fe9a0ec810a4b8db66a5703220dafac0a89b8316",
+        "time": "15:45",
+        "subject": "Merge remote-tracking branch 'origin/main' into codex-csi500-lcr-paper-candidate",
+        "merge": true
+      },
+      {
+        "id": "1b5bf9d257282269319341a8469e1fd55f860e48",
+        "time": "15:41",
+        "subject": "feat: v0.2.0 data collection center and market charts"
+      }
+    ]
+  },
+  {
+    "date": "2026-11-26",
+    "title": "内部策略操作台与模拟盘合入主分支",
+    "changes": [],
+    "commits": [
+      {
+        "id": "978238343c038c54f86743ccccaf131f1620525d",
+        "time": "19:00",
+        "subject": "Merge internal strategy console and paper platform into main",
+        "merge": true
+      }
+    ]
+  },
+  {
+    "date": "2026-11-25",
+    "title": "模型解释可从相关功能直接打开",
+    "changes": [
+      "增加上下文说明，完善页面跳转时的状态保护。"
+    ],
+    "commits": [
+      {
+        "id": "34d0c6cc61ccadd201b80e4a50d1baad0419b736",
+        "time": "22:40",
+        "subject": "feat: add contextual model explanations and navigation safeguards"
+      }
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "title": "增加因子收益映射研究流程",
+    "changes": [
+      "可逐步查看因子暴露、预期收益和组合约束，并核对公式与符号含义。同步调整策略操作台和模拟盘入口。"
+    ],
+    "commits": [
+      {
+        "id": "9946a36b4eb2e0f8befa111b11a5e667e244dd9b",
+        "time": "20:11",
+        "subject": "Refine internal strategy console and unify paper platform"
+      },
+      {
+        "id": "713b087f541753cdae5c1fae8b5e3014e6cfe4b9",
+        "time": "11:39",
+        "subject": "test: add interpretable factor-return mapping workflow"
+      }
+    ]
+  },
+  {
+    "date": "2026-11-23",
+    "title": "支持从研究池管理模拟盘策略",
+    "changes": [],
+    "commits": [
+      {
+        "id": "729d9bf20855ff80043bc0e44f4fa40c6cbe96af",
+        "time": "17:39",
+        "subject": "feat: manage paper strategies from research pool"
+      }
+    ]
+  },
+  {
+    "date": "2026-11-20",
+    "title": "研究数据与模拟执行接口合入主分支",
+    "changes": [],
+    "commits": [
+      {
+        "id": "f6686b6167b650c8c8049af2940fc3ee9f2f5b0f",
+        "time": "14:06",
+        "subject": "Merge latest research data and paper execution APIs",
+        "merge": true
+      }
+    ]
+  },
+  {
+    "date": "2026-11-19",
+    "title": "补充模拟执行升级计划",
+    "changes": [
+      "记录后续开发范围与改进方向。"
+    ],
+    "commits": [
+      {
+        "id": "1ca213b733bb11189aa5e126dcca07c46aca0be1",
+        "time": "17:50",
+        "subject": "Record paper execution upgrade plans"
+      }
+    ]
+  },
+  {
+    "date": "2026-11-16",
+    "title": "新增研究助手工作区和平台切换入口",
+    "changes": [
+      "研究助手可结合已有资料开展分析，模拟执行模块开放直接调用接口。"
+    ],
+    "commits": [
+      {
+        "id": "f2bbce4aebe7c40870abb3247158284b61565fd2",
+        "time": "17:10",
+        "subject": "Expose direct paper execution APIs"
+      },
+      {
+        "id": "2a40914bed279ea8bf5c73a3ec6974fdaa62d367",
+        "time": "01:44",
+        "subject": "Style platform switch as segmented control"
+      },
+      {
+        "id": "7db871daff54b63cc465b57a0afa52c0b1a8cb2f",
+        "time": "01:40",
+        "subject": "Add top-level platform switch"
+      },
+      {
+        "id": "bd0168a95d43d97a7938a36a2a71c9ac6c6a1a1b",
+        "time": "01:32",
+        "subject": "Add grounded research agent workspace"
+      }
+    ]
+  },
+  {
+    "date": "2026-11-11",
+    "title": "整合研究与策略、证据与复测导航",
+    "changes": [],
+    "commits": [
+      {
+        "id": "19b5ee0ddb2c1380becfd788e0fc593a872f1de6",
+        "time": "00:28",
+        "subject": "Consolidate research and evidence navigation"
+      }
+    ]
+  },
+  {
+    "date": "2026-11-10",
+    "title": "导出时统一归一化目标持仓权重",
+    "changes": [],
+    "commits": [
+      {
+        "id": "b68982b45e70ec4e73fdbbb57dd81ac1ccab4eaa",
+        "time": "18:06",
+        "subject": "Normalize exported target weights"
+      }
+    ]
+  },
+  {
+    "date": "2026-11-02",
+    "title": "建仓压力测试中可查看模拟导出选项",
+    "changes": [
+      "把导出操作集中到策略选择区，未通过准入的策略也能查看相应入口。"
+    ],
+    "commits": [
+      {
+        "id": "f21952cdfaaa32edfa5a5c1fe1f7d17c973da70e",
+        "time": "15:55",
+        "subject": "Add paper export controls to stress strategy selector"
+      },
+      {
+        "id": "7982b69ea81137b70adee486ba3c6a132dbca7e0",
+        "time": "15:48",
+        "subject": "Move paper exports into stress test selector"
+      },
+      {
+        "id": "093d896f69416052d4d783bdb29b4c08e2bd5881",
+        "time": "15:35",
+        "subject": "Show paper export actions for blocked strategies"
+      }
+    ]
+  },
+  {
+    "date": "2026-11-01",
+    "title": "搭建模拟执行框架与信号导出流程",
+    "changes": [
+      "明确观察信号仅用于记录，导出信号不会触发实际交易。"
+    ],
+    "commits": [
+      {
+        "id": "ac55bee49ee03fd5578965b384238e110676609e",
+        "time": "18:47",
+        "subject": "Clarify paper signal record-only semantics"
+      },
+      {
+        "id": "cec67aa79f59a5a20abc9259254a3bd45cc5704b",
+        "time": "16:40",
+        "subject": "Add paper signal export boundary"
+      },
+      {
+        "id": "d77af44b84645255a77b3500009a7a9a14586e85",
+        "time": "15:51",
+        "subject": "Add paper execution framework and improvement roadmap"
+      }
+    ]
+  },
+  {
+    "date": "2026-10-13",
+    "title": "建仓压力测试按策略应用各自的选股规则",
+    "changes": [],
+    "commits": [
+      {
+        "id": "ee53e8561cacd833c15780dbc03bd753b068d229",
+        "time": "14:54",
+        "subject": "Enforce strategy-specific position selection rules"
+      }
+    ]
+  },
+  {
+    "date": "2026-09-14",
+    "title": "行情更新至 9 月 11 日",
+    "changes": [
+      "同步更新历史数据，改进平台页面加载。"
+    ],
+    "commits": [
+      {
+        "id": "622a72dfd3bedb483897c71a70dc8d4fe8b86116",
+        "time": "11:05",
+        "subject": "数据更新至最近交易日2026-09-11 + 平台加载改进"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-24",
+    "title": "拆分中证 500 低拥挤反转策略 v2",
+    "changes": [
+      "修正压力测试使用的动态股票范围，增加反转策略的结构化测试结果。"
+    ],
+    "commits": [
+      {
+        "id": "065fee7c63d39441e199d88a729287e489d0f5b8",
+        "time": "16:01",
+        "subject": "Split CSI500 LCR v2 strategy variants"
+      },
+      {
+        "id": "47464cdef47ebb97061f4958ab0ea2611f3b728d",
+        "time": "15:36",
+        "subject": "Fix v2 pressure test dynamic universe"
+      },
+      {
+        "id": "9216cf9eb6c3009660698be1f349234c561b7299",
+        "time": "14:58",
+        "subject": "Add structured reversal stress outputs"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-23",
+    "title": "新增行情 K 线缓存搜索",
+    "changes": [
+      "更新 A 股数据、中证 500 低拥挤反转核验结果及建仓压力测试记录。"
+    ],
+    "commits": [
+      {
+        "id": "400631808c0ee862cb2632d05fefbf284592c65a",
+        "time": "16:04",
+        "subject": "Refresh position stress outputs"
+      },
+      {
+        "id": "c44c47a1b9b4c3b75450b0ff9516fd9c8d43f1c7",
+        "time": "15:52",
+        "subject": "Add cached market kline search"
+      },
+      {
+        "id": "de30272845c33017d2e119983bc4e31f51efabf3",
+        "time": "14:01",
+        "subject": "Refresh position stress selection timestamp"
+      },
+      {
+        "id": "633f9d3f58167b17d5dd57077a5850fdb2605487",
+        "time": "14:00",
+        "subject": "Update CSI500 LCR audit and A-share data"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-22",
+    "title": "新增 BigQuant 导出区",
+    "changes": [
+      "可以在导出区查看准入情况并下载 Python 模板。"
+    ],
+    "commits": [
+      {
+        "id": "235c219fa3c2b078b5c4ef563dddf367f10cb8f4",
+        "time": "06:06",
+        "subject": "新增导出块"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-21",
+    "title": "分批补入 A 股日线与压力测试结果",
+    "changes": [
+      "加入原始日线、处理后的数据集，以及中证 500 低拥挤反转策略的工具与说明。"
+    ],
+    "commits": [
+      {
+        "id": "e95c79a3a75f83c14ded451d73a2a3891295f6cf",
+        "time": "12:11",
+        "subject": "Add raw A-share daily data remaining batches"
+      },
+      {
+        "id": "5e7b0a1470f1bce5a865c133a90e43c2aa851905",
+        "time": "09:41",
+        "subject": "Add raw A-share daily data batch 300"
+      },
+      {
+        "id": "cca2e0aa1a97d07f1ac5096ec8501a2963a7cd90",
+        "time": "09:40",
+        "subject": "Add raw A-share daily data batch 003"
+      },
+      {
+        "id": "3f5df806ceccaf5fe3c0704fc14927cfa6476e10",
+        "time": "09:39",
+        "subject": "Add raw A-share daily data batch 002"
+      },
+      {
+        "id": "f553021eea2a1b127d889911270b5a2fbc01bcb9",
+        "time": "09:38",
+        "subject": "Add raw A-share daily data batch 001"
+      },
+      {
+        "id": "f6ae0a6ac3edbb4760e6bc8052517dbd1f8078ae",
+        "time": "09:37",
+        "subject": "Add raw A-share daily data batch 000"
+      },
+      {
+        "id": "de9f79034d00132fe7601ce6d28ab3f28791b0fe",
+        "time": "04:17",
+        "subject": "Add processed A-share datasets"
+      },
+      {
+        "id": "bad70643ec15853936fcd36ee34072b4bf264bd9",
+        "time": "04:16",
+        "subject": "Add position stress outputs"
+      },
+      {
+        "id": "af95102acff4470a87ce618f16707dd48bf94cf2",
+        "time": "04:13",
+        "subject": "Add CSI500 LCR docs and tooling updates"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-20",
+    "title": "整理中证 500 低拥挤反转 v1 候选策略包",
+    "changes": [],
+    "commits": [
+      {
+        "id": "335d342d1f666a1cf022dea29fb30ad3dbcecd28",
+        "time": "07:31",
+        "subject": "Add CSI500 LCR v1 candidate package"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-16",
+    "title": "升级建仓压力测试资金账本",
+    "changes": [
+      "恢复长区间报告并修复 Excel 导出。中证 500 低拥挤反转策略列为模拟观察候选。"
+    ],
+    "commits": [
+      {
+        "id": "80eb9e1f3a2827836be19d6d2f0d26442ac5a362",
+        "time": "16:12",
+        "subject": "Fix position stress Excel export action"
+      },
+      {
+        "id": "d8d4620176360d42d7dfb46d0ba04d2408798c5e",
+        "time": "15:48",
+        "subject": "Restore long-window position stress report"
+      },
+      {
+        "id": "5c4f71e5898459a49065650c7314b0ca80362708",
+        "time": "15:38",
+        "subject": "Upgrade position stress capital ledger"
+      },
+      {
+        "id": "947d208c6915c0db5b6733548a9ae5291c9d48f2",
+        "time": "13:56",
+        "subject": "Promote CSI500 LCR strategy to paper candidate"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-14",
+    "title": "新增 AkShare 指数增强研究",
+    "changes": [
+      "补充建仓压力测试指标，行情数据更新至 7 月 13 日。"
+    ],
+    "commits": [
+      {
+        "id": "8e9a9462563c9a7aa6f331d146f3368cf40fe2e1",
+        "time": "16:34",
+        "subject": "Add AkShare index enhancement research"
+      },
+      {
+        "id": "9171f29e7be9dc1916643dd7a0a552758e51e271",
+        "time": "10:44",
+        "subject": "Add position stress metrics and July 13 data"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-13",
+    "title": "完善模拟观察与 BigQuant 上传包",
+    "changes": [],
+    "commits": [
+      {
+        "id": "8fc944bc3ab00732a4f94c28bdbb511df6a6f053",
+        "time": "13:56",
+        "subject": "Polish paper watch and BigQuant upload pack",
+        "merge": true
+      }
+    ]
+  },
+  {
+    "date": "2026-07-12",
+    "title": "长表格和结果内容支持展开查看",
+    "changes": [
+      "调整输出文字，在较长的数据区加入展开与收起操作。"
+    ],
+    "commits": [
+      {
+        "id": "440e6559a4a574dbfeb9cfb60c624a7bd8fd3b5b",
+        "time": "03:23",
+        "subject": "展开"
+      },
+      {
+        "id": "0db099740b0979c2e9a174511be060c85cc9d7ab",
+        "time": "01:57",
+        "subject": "优化输出文本"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-10",
+    "title": "增加策略成熟度对照与交易可行性复核",
+    "changes": [
+      "补充候选策略的复核任务与信号导入检查，支持刷新模拟观察结果并导出 BigQuant 测试包。"
+    ],
+    "commits": [
+      {
+        "id": "703f7c5cd616829ddbaef6354c2d6bde9b14f4b0",
+        "time": "23:11",
+        "subject": "Add paper watch refresh and BigQuant test pack"
+      },
+      {
+        "id": "7dabd5b5c7fe28fae886ae0e99de99b26227dbda",
+        "time": "03:16",
+        "subject": "Import real signal reviews and reach paper watch target"
+      },
+      {
+        "id": "db6cf1fdc1c17b0b08e675db98bac5e67ca08e76",
+        "time": "03:03",
+        "subject": "Add conditional core sleeve promotion gate"
+      },
+      {
+        "id": "bbec246c6032e4b129fc05fb49541df6e38a510c",
+        "time": "02:54",
+        "subject": "Add core medium small signal import gate"
+      },
+      {
+        "id": "58e5ffcd37b9d5f1a132535b1130d831eb6dcbf9",
+        "time": "02:43",
+        "subject": "Add core medium small signal task pack"
+      },
+      {
+        "id": "2814fb22b3777eaf1de688ed5e9e6262e2db5337",
+        "time": "02:30",
+        "subject": "Identify mutually exclusive sleeve candidate"
+      },
+      {
+        "id": "33201a37a20bacb51215a6276e7fe9951a4c6281",
+        "time": "02:20",
+        "subject": "Add independent sleeve candidate audit"
+      },
+      {
+        "id": "fd2f65b85a02f3fae75a6ffa0a4ff2aec61d9830",
+        "time": "02:03",
+        "subject": "Add tradeability review precheck"
+      },
+      {
+        "id": "cee175c27fadf1c02294a3c13724dbf30f1372c4",
+        "time": "01:56",
+        "subject": "Harden tradeability review imports"
+      },
+      {
+        "id": "c13558c2348c0793d550140cfefea38244ec2332",
+        "time": "01:48",
+        "subject": "Refresh paper watch derived packs after review import"
+      },
+      {
+        "id": "9c3133e92974e8f5fa545d0e582252f1584a779b",
+        "time": "01:39",
+        "subject": "Add tradeability review task pack"
+      },
+      {
+        "id": "f223f5864a8b7454fe408dc18832e339a6611194",
+        "time": "01:02",
+        "subject": "Add strategy maturity matrix"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-09",
+    "title": "搭建 AkShare 本地回测和模拟观察流程",
+    "changes": [
+      "扩展沪深 300 回测样本，增加因子质量和策略稳定性检查。模拟观察支持导入 CSV 台账并跟踪复核结果。"
+    ],
+    "commits": [
+      {
+        "id": "d62f2939dbbed27b137798dc1ee5c299a6a66623",
+        "time": "23:22",
+        "subject": "Track AkShare candidate JoinQuant reviews"
+      },
+      {
+        "id": "3cc43383c6f69129301ef9b42b8e7661964bdf91",
+        "time": "23:01",
+        "subject": "Add CSV paper watch ledger import"
+      },
+      {
+        "id": "fb7b05d980726446a0cb14e0949ba1c05179d74f",
+        "time": "21:46",
+        "subject": "Add paper watch ledger templates"
+      },
+      {
+        "id": "ad43e329d97ce59b54977a1899916fabf732708e",
+        "time": "21:34",
+        "subject": "Add paper watch ledger import"
+      },
+      {
+        "id": "b3c03005b5e01df3a0d6962235b21a82cc413121",
+        "time": "20:58",
+        "subject": "Add paper watch operations pack"
+      },
+      {
+        "id": "31a2c1d281dbe0a4fd496668e77c9b3fdda5c469",
+        "time": "20:05",
+        "subject": "Add robustness audit for AkShare switch strategy"
+      },
+      {
+        "id": "0a77072a8c01e02cfec4b34b6ac561d0a7bbde98",
+        "time": "19:54",
+        "subject": "Add AkShare regime switch paper watch strategy"
+      },
+      {
+        "id": "51dd5e55eb45a893f15b1ee4e47a79c0bd90dbe5",
+        "time": "19:41",
+        "subject": "Add tradeability review import flow"
+      },
+      {
+        "id": "f8b996abd00d4e51036ead83a274eeb97fc8d741",
+        "time": "16:32",
+        "subject": "Add AkShare latest signal tradeability review script"
+      },
+      {
+        "id": "e3155b3dae21b032b2056689be260971128488aa",
+        "time": "16:22",
+        "subject": "Add AkShare local paper watch latest signal"
+      },
+      {
+        "id": "e8031bc356d5c9f23e6749fffa4b53b38035d8fe",
+        "time": "16:07",
+        "subject": "Add AkShare local paper watch execution pack"
+      },
+      {
+        "id": "e52263195c3192715d82b299c8f7e64c23cb201d",
+        "time": "15:53",
+        "subject": "Add AkShare local paper watch readiness audit"
+      },
+      {
+        "id": "758daa2743c229796afee777293be46e9ac9b60c",
+        "time": "15:37",
+        "subject": "Add paper watch independence audit"
+      },
+      {
+        "id": "0d4f5f6f3ce35bb94c0daa53215d3303cb5e9a3d",
+        "time": "15:23",
+        "subject": "Add regime switching paper watch strategy"
+      },
+      {
+        "id": "d4077bac6c553d41958e56050e8b7d27286577c7",
+        "time": "15:14",
+        "subject": "Select paper watch routes from full readiness audit"
+      },
+      {
+        "id": "ab10da8644ea37e2f766860b8df7bebf37aac8df",
+        "time": "15:04",
+        "subject": "Add paper watch readiness audit"
+      },
+      {
+        "id": "2143734d11afc05820d16ccbbeb98f92140aa76f",
+        "time": "14:50",
+        "subject": "Add AkShare OHLCV factor probe audit"
+      },
+      {
+        "id": "9364b5ef6e9676c2a3c94121bf7a1021f21b959e",
+        "time": "14:43",
+        "subject": "Add controlled paper watch execution pack"
+      },
+      {
+        "id": "d23eb4cfc6f582379188bbbec5ab6005cc41fe90",
+        "time": "14:35",
+        "subject": "Expose paper watch routes in dashboard"
+      },
+      {
+        "id": "86aec76ab5e6d2082cc06a67ae2dc94ab833f43d",
+        "time": "14:26",
+        "subject": "Add JoinQuant strategy maturity audit"
+      },
+      {
+        "id": "617a5b2608697d1a4cb5ba91444198c5c67072ec",
+        "time": "14:18",
+        "subject": "Add AkShare factor quality audit"
+      },
+      {
+        "id": "4b73cbfab116f6eb267fc64f0e481d51125ba0c7",
+        "time": "14:12",
+        "subject": "Expand AkShare OHLCV factors and review candidates"
+      },
+      {
+        "id": "f2e41dca46f71e30f83e5b526b68b5cb33ea66db",
+        "time": "14:00",
+        "subject": "Add JoinQuant review script for AkShare candidates"
+      },
+      {
+        "id": "5baf6d3a5808f8bb51c93056a4b665b41bf70ffe",
+        "time": "13:10",
+        "subject": "Add AkShare candidate stability validation"
+      },
+      {
+        "id": "951d3c2ad04b8f218b08f3148851640ac76c1c5a",
+        "time": "12:57",
+        "subject": "Complete AkShare CSI300 local backtest sample"
+      },
+      {
+        "id": "2b3e9e81483ad2649aef2857b87dac66e4dc3178",
+        "time": "12:38",
+        "subject": "Expand AkShare sample to 134 stocks"
+      },
+      {
+        "id": "8b7bf1a2fd621a128a8969c8cb6e367fc4db12fb",
+        "time": "12:16",
+        "subject": "Expand AkShare local backtest layers"
+      },
+      {
+        "id": "455ea9994d977584eeb7d44363af758852bdd609",
+        "time": "11:36",
+        "subject": "Add AkShare local backtest pipeline"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-08",
+    "title": "增加资金流因子与分层回测",
+    "changes": [
+      "接入资金流因子，按市场状态和市值分组检验策略。"
+    ],
+    "commits": [
+      {
+        "id": "b43470545ee154f8436b061ec555521cecb0f265",
+        "time": "16:33",
+        "subject": "Add real strategy backtests and layered validation"
+      },
+      {
+        "id": "d11c7b3f71d36e9b6ae97555ccf2741dce5436f6",
+        "time": "14:18",
+        "subject": "Add JoinQuant strategy regime-size backtests"
+      },
+      {
+        "id": "585026c0fbf3481907df564060c370c5bea4e4d9",
+        "time": "08:56",
+        "subject": "Add Yiwan capital flow factors"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-07",
+    "title": "建立因子研究平台与回测中心",
+    "changes": [
+      "接入真实采集数据，搭建因子库、策略看板和研究流程，支持导出聚宽单因子测试并查看验证结果。"
+    ],
+    "commits": [
+      {
+        "id": "9fbd12371ff05060caae105923799424dc8114d0",
+        "time": "15:43",
+        "subject": "Add factor research pipeline"
+      },
+      {
+        "id": "6000f0898556f96467c107b8e47204c24a5263ce",
+        "time": "15:10",
+        "subject": "Collapse backtest result import panel"
+      },
+      {
+        "id": "7c2507b0e0610c6ccbd953caa54cb3cfa886da3d",
+        "time": "14:59",
+        "subject": "Split validated results into separate page"
+      },
+      {
+        "id": "6674ca30118a42611ed87d89d47a82b42155a359",
+        "time": "14:47",
+        "subject": "Show JoinQuant backtest results"
+      },
+      {
+        "id": "ca9345c1602ba1838b54dda9bd40d34d733924b3",
+        "time": "14:29",
+        "subject": "Add JoinQuant factor test results"
+      },
+      {
+        "id": "b3013c0cf8522959978398cbf86e0c3bb3a24a2a",
+        "time": "13:47",
+        "subject": "Document single-factor export workflow"
+      },
+      {
+        "id": "5cc5d01e045ba0d889851d766997769fc705a7d6",
+        "time": "13:46",
+        "subject": "Add single-factor JoinQuant exports"
+      },
+      {
+        "id": "6a86733f584dfe1a2eb2cc0ddc33545fb186ba56",
+        "time": "13:21",
+        "subject": "Document backtest center activation"
+      },
+      {
+        "id": "1fe98251e8aef70bcffcdd96cad692335a197614",
+        "time": "13:20",
+        "subject": "Activate backtest center for JoinQuant validation"
+      },
+      {
+        "id": "3fa7d1ec5b5cebc221cebde86db6933cb0f4ba4a",
+        "time": "11:31",
+        "subject": "Document strategy board activation"
+      },
+      {
+        "id": "2af21b2d57d497c9a0dd7a38130f539c5d110b66",
+        "time": "11:30",
+        "subject": "Activate strategy board with live signals"
+      },
+      {
+        "id": "7dee78e88d5a7479e1a0da0528ace7967f71a7e5",
+        "time": "11:18",
+        "subject": "Document core decision factor upgrade"
+      },
+      {
+        "id": "0a30b5729c2e521c405597b72b54c7c654e5616d",
+        "time": "11:17",
+        "subject": "Refine core decision factors"
+      },
+      {
+        "id": "e21fa369634ca33287a8dd1e509d37669eed3098",
+        "time": "10:48",
+        "subject": "Add consolidated upgrade log"
+      },
+      {
+        "id": "1b763c3140f4bb8c492ccd9c8a3fff2c4fbb47fe",
+        "time": "10:41",
+        "subject": "Upgrade computed Yiwan factors to professional scores"
+      },
+      {
+        "id": "0d7fa79570232c3d58f4392c452a39bbc2ad242b",
+        "time": "10:26",
+        "subject": "Activate full factor library display"
+      },
+      {
+        "id": "b68c03f9461e2024e9fd2f0b5b8e6b1aad1ed396",
+        "time": "10:19",
+        "subject": "Activate real factor library view"
+      },
+      {
+        "id": "44bdc518a5d1ba966ce2fe3b197109950a7a51b1",
+        "time": "10:11",
+        "subject": "Complete scored single-candle K-line factors"
+      },
+      {
+        "id": "c615adfc352d8aa9b2bb7d62b76658edfd6de1a2",
+        "time": "10:00",
+        "subject": "Ingest real Yiwan batches and register Huafu strategy"
+      },
+      {
+        "id": "67c546391d3c96753bed7a622edbefab2bcf6676",
+        "time": "09:50",
+        "subject": "Backup quant factor platform and collection workflow"
+      },
+      {
+        "id": "ba298d21c1143d661c6294a98868aa99b3e76c90",
+        "time": "09:42",
+        "subject": "Initial commit"
+      }
+    ]
+  }
+]

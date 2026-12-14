@@ -15,6 +15,9 @@ const parse = hash => {
 
 test('known deep links accept canonical hashes and trailing copied punctuation', () => {
   assert.equal(parse('#factor-activity'), 'factor-activity');
+  assert.equal(parse('#changelog'), 'changelog');
+  assert.equal(parse('#changelog%60%E3%80%82'), 'changelog');
+  assert.equal(parse('#changelog/other'), null);
   assert.equal(parse('#data-collection'), 'data-collection');
   assert.equal(parse('#factor-activity%60%E3%80%82'), 'factor-activity');
   assert.equal(parse('#factor-activity`。 .  '), 'factor-activity');
@@ -54,6 +57,11 @@ test('page navigation preserves collection subroutes while switching mathematica
   assert.equal(updates.length, 1);
   navigate('dashboard');
   assert.deepEqual(updates, ['#investor-research', '/']);
+  navigate('changelog');
+  assert.equal(updates.at(-1), '#changelog');
+  window.location.hash = '#changelog';
+  navigate('dashboard');
+  assert.equal(updates.at(-1), '/');
 });
 
 test('unrecognized, malformed and partial hashes never become known routes', () => {

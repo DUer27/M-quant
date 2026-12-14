@@ -1,0 +1,101 @@
+#changelog-view { min-width: 0; align-content: start; }
+.changelog-panel { padding: 0; gap: 0; }
+.changelog-header, .changelog-heading, .changelog-meta, .changelog-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.changelog-header {
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 26px;
+  border-bottom: 1px solid var(--border);
+}
+.changelog-heading { gap: 16px; }
+.changelog-heading h2 { font-size: 21px; }
+.changelog-panel a, .changelog-meta button, .changelog-body summary {
+  color: var(--primary);
+  cursor: pointer;
+  font-size: 13px;
+  text-decoration: none;
+}
+.changelog-panel a:hover, .changelog-meta button:hover, .changelog-body summary:hover { text-decoration: underline; }
+.changelog-meta { color: var(--muted); font-size: 13px; margin-top: 6px; }
+.changelog-meta button { background: none; border: 0; padding: 0; }
+.changelog-filters { font-size: 14px; }
+.changelog-filters input { width: 238px; }
+.changelog-filters select { min-width: 126px; }
+.changelog-list { padding: 0 26px; }
+.changelog-day {
+  display: grid;
+  grid-template-columns: 114px minmax(0, 1fr);
+  font-variant-numeric: tabular-nums;
+}
+.changelog-day > time { padding-top: 25px; font-size: 14px; line-height: 24px; color: var(--muted); font-weight: 600; }
+.changelog-body { position: relative; padding: 24px 0 24px 28px; overflow-wrap: anywhere; }
+.changelog-body::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: #e2eaf3;
+}
+.changelog-day:first-child .changelog-body::before { top: 36px; }
+.changelog-day:last-child .changelog-body::before { bottom: calc(100% - 36px); }
+.changelog-body::after {
+  content: '';
+  position: absolute;
+  top: 32px;
+  left: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #91aac1;
+  box-shadow: 0 0 0 4px var(--panel);
+}
+.changelog-day:first-child .changelog-body::after { background: var(--primary); box-shadow: 0 0 0 5px var(--primary-soft); }
+.changelog-body h3 { margin: 0; font-size: 17px; line-height: 24px; }
+.changelog-latest, .changelog-body small {
+  display: inline-block;
+  vertical-align: 2px;
+  border-radius: 4px;
+  padding: 0 7px;
+  font-size: 12px;
+  line-height: 20px;
+}
+.changelog-latest { margin-left: 10px; color: #116751; background: #e1f6ee; }
+.changelog-body ul { margin: 9px 0 0; padding-left: 18px; color: #40556d; font-size: 14px; line-height: 1.85; }
+.changelog-body ul li::marker { color: #91aac1; }
+.changelog-body details { margin-top: 10px; }
+.changelog-body summary { width: fit-content; font-weight: 600; padding: 3px 0; }
+.changelog-body ol { margin: 10px 0 0; padding: 0; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.changelog-body ol li {
+  display: grid;
+  grid-template-columns: 44px 76px minmax(0, 1fr);
+  gap: 8px;
+  padding: 9px 12px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.changelog-body ol li + li { border-top: 1px solid #e8eef5; }
+.changelog-body ol time { color: var(--muted); }
+.changelog-body ol a { font-family: ui-monospace, monospace; }
+.changelog-body small { margin-right: 8px; color: #52647a; background: #edf2f7; vertical-align: 0; }
+.changelog-match { background: #edf7ff; }
+
+@media (max-width: 760px) {
+  .changelog-header { padding: 16px; }
+  .changelog-filters { display: grid; grid-template-columns: minmax(0, 1fr) auto; width: 100%; gap: 8px; }
+  .changelog-filters input { width: 100%; min-width: 0; }
+  .changelog-filters select { min-width: 0; }
+  .changelog-list { padding: 0 16px; }
+  .changelog-day { grid-template-columns: minmax(0, 1fr); }
+  .changelog-day + .changelog-day { border-top: 1px solid #e8eef5; }
+  .changelog-day > time { padding-top: 16px; color: var(--primary); font-size: 13px; }
+  .changelog-body { padding: 4px 0 16px; }
+  .changelog-latest { position: absolute; right: 0; bottom: calc(100% + 2px); }
+  .changelog-body::before, .changelog-body::after { display: none; }
+  .changelog-body ol li { grid-template-columns: auto 1fr; gap: 3px 12px; }
+  .changelog-body ol span { grid-column: 1 / -1; }
+}
