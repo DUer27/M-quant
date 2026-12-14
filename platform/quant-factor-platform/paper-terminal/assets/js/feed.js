@@ -134,14 +134,27 @@ function applyFeed(raw) {
   } catch (e) { return { ok: false, errors: [e.message] }; }
 }
 function clearFeed() { CFG = null; DEFS = []; TICKER_CODES = []; WATCH_CODES = []; market.clear(); }
-async function loadFeedFromUrl(url) {
-  const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 12000);
+async function loadFeedFromUrl(url, { controller = new AbortController(), timeoutMs = 45000, label = '行情', clearAuth = true } = {}) {
+  let timedOut = false;
+  const timer = setTimeout(() => { timedOut = true; controller.abort(); }, timeoutMs);
   try {
     const r = await fetch(url, { cache: 'no-store', signal: controller.signal });
-    paperAuthResponse(r);
-    const json = await r.json(); if (!r.ok) throw new Error(json.error || json.message || 'HTTP ' + r.status);
+    if (controller.signal.aborted) throw Error('请求已取消');
+    if (r.status === 401) paperAuthResponse(r);
+    let json;
+    try { json = await r.json(); }
+    catch (error) {
+      if (error.name !== 'SyntaxError') throw error;
+      throw Error(label + '接口返回的内容无法解析（HTTP ' + r.status + '），请重试');
+    }
+    if (controller.signal.aborted) throw Error('请求已取消');
+    if (!r.ok) throw Error(json?.error || json?.message || 'HTTP ' + r.status);
+    if (clearAuth) paperAuthResponse(r);
     return { ok: true, data: json };
-  } catch (e) { return { ok: false, errors: ['读取失败：' + e.message] }; }
+  } catch (e) {
+    const reason = timedOut ? label + '读取超时（' + timeoutMs / 1000 + ' 秒），请重试' : e.message;
+    return { ok: false, errors: ['读取失败：' + reason] };
+  }
   finally { clearTimeout(timer); }
 }
 function loadFeedFromFile(file) {

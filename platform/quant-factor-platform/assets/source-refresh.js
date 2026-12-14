@@ -1,13 +1,24 @@
 // Both screens use these exact source actions. Cache reads never trigger collection.
-export function mountSourceRefresh({root,select:externalSelect,onData,onCache,onBusy=()=>{},onAuthRequired=()=>{},isVisible=()=>true,fetcher=fetch,setTimer=setTimeout,now=()=>Date.now()}={}) {
+export function mountSourceRefresh({root,select:externalSelect,onData,onCache,onBusy=()=>{},onAuthRequired=()=>{},isVisible=()=>true,fetcher=fetch,setTimer=setTimeout,now=()=>Date.now(),requestTimeoutMs=15000,dataTimeoutMs=60000}={}) {
   if(!root)return;
   const field=name=>root.querySelector(`[data-source-control="${name}"]`),select=externalSelect||field('select');
   const status=field('status'),fetchButton=field('fetch'),cacheButton=field('cache');
-  let config=null,busy=false,generation=0,latest=null,loadedCount=0;
-  const request=async(url,options)=>{
-    const r=await fetcher(url,options);if(r.status===401){onAuthRequired();throw Error('登录已失效，请重新登录后重试');}const v=await r.json();if(!r.ok)throw Error(v.error||v.reason||'请求失败');return v;
+  let config=null,acquisition=null,generation=0,latest=null,loadedCount=0;
+  const request=async(url,options,timeoutMs=requestTimeoutMs)=>{
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeoutMs);
+    try{
+      const r=await fetcher(url,{...options,signal:controller.signal});
+      if(r.status===401){onAuthRequired();throw Error('登录已失效，请重新登录后重试');}
+      const v=await r.json();
+      if(!r.ok)throw Object.assign(Error(v.error||v.reason||'请求失败'),{status:r.status});
+      return v;
+    }catch(e){
+      if(controller.signal.aborted)throw Error('请求超时，请稍后重试');
+      throw e;
+    }finally{clearTimeout(timer);}
   };
   const describe=()=>{
+    const busy=!!acquisition;
     const item=config?.sources.find(s=>s.id===select.value);
     if(select.value==='strategy-collection'){
       field('description').textContent=item?`${item.name} · ${item.count}只。${item.note}`:'策略采集尚未配置。';
@@ -54,41 +65,67 @@ export function mountSourceRefresh({root,select:externalSelect,onData,onCache,on
     if(!rows.length)body.append(tr(['没有匹配的股票']));
     table.append(head,body);box.replaceChildren(table);return true;
   }
-  async function cache({quiet=false}={}) {
+  async function cache({quiet=false,expectedRun}={}) {
     const token=++generation,source=select.value;if(!config?.sources.some(s=>s.id===source))return false;
     try{
-      const data=await request('/market-data-api/source-data?source='+encodeURIComponent(source),{cache:'no-store'});
+      // The terminal owns its selected symbol, validation and rendering. Never load a second, full preview there.
+      const terminal=externalSelect&&onCache;
+      const data=terminal?await onCache():await request('/market-data-api/source-data?source='+encodeURIComponent(source),{cache:'no-store'},dataTimeoutMs);
       if(token!==generation||select.value!==source)return false;
-      if(preview(data)===false)throw Error('行情未通过页面校验，旧数据保留');
+      if(terminal){
+        if(!Number.isFinite(data?.meta?.available))throw Error('所选行情未重新载入，请查看行情提示');
+        if(expectedRun&&data.meta.publication?.runId!==expectedRun){
+          status.textContent='页面载入的日K批次与本轮发布不一致，请刷新显示并核对数据日期。';return false;
+        }
+        loadedCount=data.meta.available;
+      }else if(preview(data)===false)throw Error('行情未通过页面校验，旧数据保留');
       if(!quiet)status.textContent=data.meta.publication?`状态已更新 · 模拟盘已同步${data.meta.publication.stocks}只 · 当前载入${data.meta.available}只，其余可搜索读取 · 本次仅读取缓存，未发起取数。`:`状态已更新 · 可用${data.meta.available}/${data.meta.acquisitionRequested||data.meta.requested}只 · 本次仅读取缓存，未发起取数。`;
       return true;
-    }catch(e){if(token===generation)status.textContent='读取失败：'+e.message+'；保留旧显示，请勿当作本轮新数据。';return false;}
+    }catch(e){if(token===generation&&select.value===source)status.textContent='读取失败：'+e.message+'；保留旧显示，请勿当作本轮新数据。';return false;}
   }
-  function release(){busy=false;select.disabled=false;cacheButton.disabled=false;describe();onBusy(false);}
-  async function poll(source,before,deadline,attempt=0) {
+  function release(){acquisition=null;select.disabled=false;cacheButton.disabled=false;describe();onBusy(false);}
+  function current(job){
+    if(acquisition!==job)return false;
+    if(select.value===job.source)return true;
+    status.textContent='';release();return false;
+  }
+  async function poll(job,before,deadline,attempt=0) {
+    if(!current(job))return;
+    const {source}=job;
     try{
       const s=await request('/market-data-api/source-refresh?source='+encodeURIComponent(source),{cache:'no-store'});
+      if(!current(job))return;
       if(s.active || (!s.run||s.run===before) && attempt<2){
         status.textContent=`正在获取 ${config.sources.find(v=>v.id===source)?.name}：${({running:'取数中',partial:'部分完成',failed:'失败',synced:'同步完成',sample_available:'已取得样本'})[s.state]||s.state}。后台任务持续运行。`;
         if(now()>deadline){status.textContent='等待超过页面监控时限，请到采集监控核对；任务没有被本页面取消。';release();return;}
-        setTimer(()=>poll(source,before,deadline,attempt+1),2000);return;
+        setTimer(()=>poll(job,before,deadline,attempt+1),2000);return;
       }
-      const loaded=await cache({quiet:true});if(!loaded){release();return;}
-      status.textContent=s.paper_publication?.run_id===s.run&&s.paper_publication.state==='published'?`已合并到模拟盘 ${s.paper_publication.stocks} 只股票，数据截至 ${s.paper_publication.target}；当前载入 ${loadedCount} 只，其余可按股票搜索读取。`:s.run&&s.run!==before?`新取数轮次已结束：${({partial:'部分完成',failed:'失败',synced:'同步完成',sample_available:'已取得样本',ready:'已完成'})[s.state]||s.state}${s.error?' · '+s.error:''}。已重新读取缓存，请核对源时间和覆盖；任务结束不代表全部成功或实时更新。`:'未确认新的完成轮次，旧数据保持；请在采集监控核查。';
+      const changed=s.run&&s.run!==before;
+      const published=changed&&s.paper_publication?.run_id===s.run&&s.paper_publication.state==='published';
+      const loaded=await cache({quiet:true,expectedRun:published?s.run:undefined});
+      if(!current(job))return;
+      if(!loaded){release();return;}
+      status.textContent=published?`已合并到模拟盘 ${s.paper_publication.stocks} 只股票，数据截至 ${s.paper_publication.target}；当前载入 ${loadedCount} 只，其余可按股票搜索读取。`:changed?`新取数轮次已结束：${({partial:'部分完成',failed:'失败',synced:'同步完成',sample_available:'已取得样本',ready:'已完成'})[s.state]||s.state}${s.error?' · '+s.error:''}。已重新读取缓存，请核对源时间和覆盖；任务结束不代表全部成功或实时更新。`:'未确认新的完成轮次，旧数据保持；请在采集监控核查。';
       release();
-    }catch(e){status.textContent='同步状态读取失败：'+e.message+'；未确认本轮完成。';release();}
+    }catch(e){if(current(job)){status.textContent='同步状态读取失败：'+e.message+'；未确认本轮完成。';release();}}
   }
   async function acquire() {
-    if(busy||!config)return;const source=select.value;
-    busy=true;select.disabled=true;fetchButton.disabled=true;cacheButton.disabled=true;
+    if(acquisition||!config)return;
+    const source=select.value,job={source};
+    acquisition=job;select.disabled=true;fetchButton.disabled=true;cacheButton.disabled=true;
     onBusy(true);
+    let submitting=false;
     try {
       const before=await request('/market-data-api/source-refresh?source='+encodeURIComponent(source),{cache:'no-store'});
+      if(!current(job))return;
       const strategy=config.sources.find(s=>s.id===source);
+      submitting=true;
       const result=await request('/market-data-api/source-refresh',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source,expected_pool_version:config.pool_version,expected_source_revision:config.source_revision,...(source==='strategy-collection'?{expected_account_id:strategy.accountId,expected_strategy_pool:strategy.poolRevision}:{})})});
+      if(!current(job))return;
+      submitting=false;
       if(!result.accepted)throw Error(result.reason||'未接受任务');
-      status.textContent=result.reason;setTimer(()=>poll(source,before.run,now()+1900000),2000);
-    }catch(e){status.textContent='未开始新取数：'+e.message;release();}
+      status.textContent=result.reason;setTimer(()=>poll(job,before.run,now()+1900000),2000);
+    }catch(e){if(current(job)){status.textContent=(submitting&&!e.status?'未确认新任务是否启动，请先核对采集监控：':'未开始新取数：')+e.message;release();}}
   }
   async function initialize() {
     try{
@@ -98,7 +135,7 @@ export function mountSourceRefresh({root,select:externalSelect,onData,onCache,on
       describe();if(!externalSelect&&isVisible())await cache();
     }catch(e){status.textContent='来源列表读取失败：'+e.message;fetchButton.disabled=true;}
   }
-  select.addEventListener('change',()=>{generation++;describe();if(!externalSelect)cache();});
+  select.addEventListener('change',()=>{generation++;status.textContent='';if(acquisition)release();else describe();if(!externalSelect)cache();});
   fetchButton.addEventListener('click',acquire);cacheButton.addEventListener('click',()=>onCache?onCache():cache());
   field('filter')?.addEventListener('input',()=>{if(latest)preview(latest);});
   initialize();return{acquire,cache,initialize};

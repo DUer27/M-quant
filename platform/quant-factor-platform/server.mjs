@@ -33,6 +33,7 @@ import { createCandleHistory } from './candle-history.mjs';
 import { createSourceCatalog } from './source-catalog.mjs';
 import { createTdxCollection } from './tdx-collection.mjs';
 import { createPaperMarket } from './paper-market.mjs';
+import { sendMarketJson } from './market-json.mjs';
 import { createTdxHistory } from './tdx-history.mjs';
 import { createSourceRefresh } from './source-refresh.mjs';
 import { createPaperReplay } from './paper-replay.mjs';
@@ -8928,7 +8929,7 @@ async function handleApi(req, res, pathname) {
       const url=new URL(req.url,'http://localhost');
       if(req.method==='GET' && pathname.endsWith('source-options')){sendJson(res,sourceRefresh.options());return true;}
       if(req.method==='GET' && pathname.endsWith('source-refresh')){sendJson(res,sourceRefresh.status(url.searchParams.get('source')));return true;}
-      if(req.method==='GET' && pathname.endsWith('source-data')){sendJson(res,sourceRefresh.data(url.searchParams.get('source')));return true;}
+      if(req.method==='GET' && pathname.endsWith('source-data')){sendMarketJson(req,res,sourceRefresh.data(url.searchParams.get('source')));return true;}
       if(req.method==='POST' && pathname.endsWith('source-refresh')){
         if(req.headers.origin && new URL(req.headers.origin).host!==req.headers.host){sendError(res,'只允许本平台手动取数',403);return true;}
         const result=sourceRefresh.start(await readJsonBody(req));sendJson(res,result,result.accepted?202:409);return true;
@@ -10206,14 +10207,14 @@ function handlePaperRequest(req, res, pathname) {
   if (pathname === '/paper/api/market') {
     if (req.method !== 'GET') { sendError(res, '行情接口只支持读取', 405); return true; }
     const params=new URL(req.url, 'http://localhost').searchParams,mode = params.get('source') || 'tdx';
-    try { sendJson(res, mode==='strategy-collection'?paperStrategyMarket.get():paperMarket.get(mode,{code:params.get('code')})); }
+    try { sendMarketJson(req, res, mode==='strategy-collection'?paperStrategyMarket.get():paperMarket.get(mode,{code:params.get('code')})); }
     catch (e) { sendJson(res,{error:e.message,code:e.code==='SOURCE_NOT_READY'?e.code:undefined,source:e.source},e.status||(['tdx','network','history','tdx-history','sina','sina-daily','a-share-daily','a-share-2026','a-share-unified'].includes(mode)?503:400)); }
     return true;
   }
   if(pathname==='/paper/api/daily-universe'){
     if(req.method!=='GET'){sendError(res,'全A历史名单接口只支持读取',405);return true;}
     const params=new URL(req.url,'http://localhost').searchParams;
-    try{sendJson(res,paperMarket.dailyUniverse({query:params.get('q')||'',offset:params.get('offset')||0,limit:params.get('limit')||30}));}
+    try{sendMarketJson(req,res,paperMarket.dailyUniverse({query:params.get('q')||'',offset:params.get('offset')||0,limit:params.get('limit')||30}));}
     catch(error){sendError(res,error.message,400);}
     return true;
   }

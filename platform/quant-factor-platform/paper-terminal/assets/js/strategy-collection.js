@@ -7,7 +7,7 @@ function renderStrategyCollectionSource(){
   app.dataset.strategyWaiting=String(active&&(!!strategyCollectionUI.error||!binding?.ready||CFG?.meta?.mode!=='strategy-collection'||feed?.poolRevision!==binding.poolRevision));
   if(!active)return;
   document.getElementById('strategyCollectionTitle').textContent=(binding?.accountName||binding?.strategyId||'策略股票池')+' · '+(binding?.targetCount||0)+'只';
-  const coverage=feed?.poolRevision===binding?.poolRevision?CFG.meta.coverage:null;
+  const coverage=feed && binding && feed.poolRevision===binding.poolRevision ? CFG.meta.coverage : null;
   const schedule=!binding?.enabled?'开启后，报价与分钟按此策略名单采集。':binding.collector?.automaticEnabled?
     binding.collector.nextSessionAt?'下次自动采集 '+new Date(binding.collector.nextSessionAt).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false})+'；名单变动下一轮生效。':'按采集中心原计划运行，名单变动下一轮生效。':'采集中心自动计划未运行，可前往采集状态核对。';
   document.getElementById('strategyCollectionStatus').textContent=!binding?'正在核对策略账户…':binding.reason||

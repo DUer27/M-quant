@@ -1649,7 +1649,7 @@
 
     <script type="module" src="/assets/paper-sidebar.js?v=20261201-history"></script>
     <script type="module">
-      import { mountSourceRefresh } from '/assets/source-refresh.js';
+      import { mountSourceRefresh } from '/assets/source-refresh.js?v=20261214-single';
       const sourceView=()=>!document.hidden&&document.querySelector('#data-collection-view').classList.contains('active')&&document.querySelector('#collection-source-controls').getClientRects().length>0;
       const controls=mountSourceRefresh({root:document.querySelector('#collection-source-controls'),isVisible:sourceView});
       window.addEventListener('platform:viewchange',()=>{if(sourceView())controls?.cache();});

@@ -40,6 +40,7 @@ function applyReplay(view) {
   // Only server state can activate the UI; arbitrary imported feeds cannot unlock the old matcher.
   paperUX.intent='replay';paperUX.hasReplay=true;
   replayUI.active=true;replayUI.current=view;replayUI.error=null;bridge.source='replay';bridge.generation++;
+  cancelMarketRead();syncDailyPicker();
   replayUI.saved=view;replayUI.overviewError=null;replayUI.overviewEpoch++;replayUI.overviewReadAt=new Date();
   document.getElementById('marketSource').value='replay';
   if(entering){els.inpPrice.value=String(view.feed.symbols[0].quote.last);state.mkt=false;}
@@ -124,8 +125,23 @@ function bindReplayUI() {
     finally{replayUI.busy=false;document.getElementById('marketSource').disabled=false;renderReplayControls();}
   });
   document.getElementById('replayRestore').addEventListener('click',restoreReplay);
-  document.getElementById('portfolioDefaults').addEventListener('click',()=>{
-    if(replayUI.busy||paperUX.acquiring)return;const available=availableReplayCodes();const preferred=['000001','600519','600036'].filter(c=>available.includes(c));
+  document.getElementById('portfolioDefaults').addEventListener('click',async()=>{
+    if(replayUI.busy||paperUX.acquiring)return;
+    const defaults=['000001','600519','600036'];
+    // Fetch missing examples only on explicit selection, never on first paint.
+    if(bridge.source==='a-share-unified' && defaults.some(code=>!market.has(code))){
+      const generation=bridge.generation;
+      replayUI.busy=true;
+      renderReplayControls();
+      try {
+        for(const code of defaults) {
+          if(market.has(code))continue;
+          const feed=await refreshSaved({pick:code,focus:false});
+          if(!feed || generation!==bridge.generation)return;
+        }
+      } finally { replayUI.busy=false;renderReplayControls(); }
+    }
+    const available=availableReplayCodes(),preferred=defaults.filter(c=>available.includes(c));
     replayUI.portfolioSelection=preferred.length>=2?preferred:available.slice(0,3);renderPortfolioControls(false);
   });
   document.getElementById('portfolioClearSelection').addEventListener('click',()=>{if(replayUI.busy||paperUX.acquiring)return;replayUI.portfolioSelection=[];renderPortfolioControls(false);});
@@ -380,7 +396,8 @@ async function preparePortfolioReplay() {
   if(isReplayActive()){replayUI.active=false;loadAcc();}
   paperUX.intent='replay';replayUI.error=null;
   const ready=selectedReplaySourceReady();
-  if(!replaySourceIds.includes(bridge.source))bridge.source=preferredReplaySource();bridge.generation++;document.getElementById('marketSource').value=bridge.source;
+  if(!replaySourceIds.includes(bridge.source)){bridge.source=preferredReplaySource();bridge.generation++;}
+  document.getElementById('marketSource').value=bridge.source;
   document.getElementById('portfolioSetup').open=true;renderReplayControls();
   if(!ready)await refreshSaved();
   document.getElementById('portfolioSetup').scrollIntoView?.({behavior:'smooth',block:'center'});

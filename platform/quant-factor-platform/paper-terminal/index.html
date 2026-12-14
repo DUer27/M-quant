@@ -49,7 +49,7 @@
     </div><div id="feedStatus" class="terminal-data-status" role="status">正在连接本地数据…</div>
     <div id="strategyCollectionControls" class="strategy-collection-controls" hidden><div><strong id="strategyCollectionTitle">策略股票池</strong><p id="strategyCollectionStatus" role="status"></p><small>报价与分钟随当前已创建的策略账户更新，日K复用已发布缓存。仅联动数据采集；策略交易仍由运行计划控制。</small></div><div><button id="strategyCollectionToggle" type="button">开启按策略采集</button><a href="/#data-collection/tasks/intraday">采集状态</a><a href="/#paper/setup">配置策略账户</a></div></div>
     <div id="paperLoginNotice" class="source-guide" role="alert" hidden>登录已失效，账户操作已暂停。<a id="paperLoginLink" href="/login?returnTo=%2Fpaper%2F">重新登录并返回模拟盘</a></div>
-    <div id="paperDataGuide" class="source-guide" role="status" hidden><strong>先准备所选来源的数据</strong><p>全A合并历史提供已核验的日K、月K和盘后字段，可搜索并载入股票。其他来源可点“获取最新数据”准备缓存。</p><button id="paperPrepareHistory" type="button">选择全A合并历史</button></div>
+    <div id="paperDataGuide" class="source-guide" role="status" hidden><strong id="paperReadTitle">本次行情未载入</strong><p id="paperReadHint">可重试读取已保存的行情，或切换其他来源。</p><button id="paperPrepareHistory" type="button">重试读取</button></div>
     <details><summary>数据日期、覆盖与限制</summary><div id="feedDetails"></div></details>
     <div class="ticker" id="ticker" hidden></div>
   </section>
@@ -343,7 +343,7 @@
 </div>
 
 <script src="assets/js/utils.js"></script>
-<script src="assets/js/feed.js"></script>
+<script src="assets/js/feed.js?v=20261214-single"></script>
 <script src="assets/js/indicators.js"></script>
 <script src="assets/js/series.js"></script>
 <link rel="stylesheet" href="assets/css/trade-points.css?v=20261208-local-fix" />
@@ -351,12 +351,12 @@
 <script src="assets/js/chart.js?v=20261208-local-fix"></script>
 <script src="assets/js/account.js"></script>
 <script src="assets/js/order-reports.js"></script>
-<script src="assets/js/ui.js?v=20261208"></script>
+<script src="assets/js/ui.js?v=20261214-single"></script>
 <script src="assets/js/intraday-dialog.js?v=20261208"></script>
 <script src="assets/js/events.js?v=20261208"></script>
-<script src="assets/js/boot.js?v=20261208-local-fix"></script>
-<script src="assets/js/replay-ui.js"></script>
+<script src="assets/js/boot.js?v=20261214-single"></script>
+<script src="assets/js/replay-ui.js?v=20261214-single"></script>
 <script src="assets/js/trade-points-native.js?v=20261208-local-fix"></script>
-<script src="/paper/assets/js/strategy-collection.js?v=20261213"></script>
+<script src="/paper/assets/js/strategy-collection.js?v=20261214-single"></script>
 <script src="/paper/assets/js/platform-embed.js?v=20261213-light"></script></body>
 </html>
