@@ -1,4 +1,4 @@
-import {readFileSync,writeFileSync,mkdirSync,existsSync,renameSync,unlinkSync,openSync,closeSync,fsyncSync,statSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdirSync,existsSync,renameSync,unlinkSync,openSync,closeSync,fsyncSync,statSync,linkSync} from 'node:fs';
 import {join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash,randomUUID} from 'node:crypto';
@@ -18,12 +18,20 @@ const read=file=>JSON.parse(readFileSync(file,'utf8').replace(/^\uFEFF/,''));
 const demand=(ok,message)=>{if(!ok)throw Error(message);};
 const day=value=>typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value))&&new Date(value).toISOString().slice(0,10)===value;
 const tryRead=(file,fallback=null)=>{try{return read(file);}catch(e){if(e.code==='ENOENT')return fallback;throw e;}};
-export function durableWrite(file,data){
+export function durableWrite(file,data,{exclusive=false}={}){
   mkdirSync(dirname(file),{recursive:true});const temp=file+'.'+randomUUID()+'.tmp';let fd;
-  try{fd=openSync(temp,'wx');writeFileSync(fd,data);fsyncSync(fd);closeSync(fd);fd=null;renameSync(temp,file);}finally{if(fd!=null)closeSync(fd);if(existsSync(temp))unlinkSync(temp);}
+  try{
+    fd=openSync(temp,'wx');writeFileSync(fd,data);fsyncSync(fd);closeSync(fd);fd=null;
+    // Publish a fully written immutable object without replacing a concurrent install.
+    try{if(exclusive)linkSync(temp,file);else renameSync(temp,file);}
+    catch(error){
+      if(!['EEXIST','EPERM','EBUSY'].includes(error.code)||!existsSync(file))throw error;
+      if(hash(readFileSync(file))!==hash(data))throw error;
+    }
+  }finally{if(fd!=null)closeSync(fd);if(existsSync(temp))unlinkSync(temp);}
 }
 const atomic=(file,data)=>durableWrite(file,JSON.stringify(data));
-function immutable(file,data){if(existsSync(file)){demand(hash(readFileSync(file))===hash(data),'已有不可变数据文件校验不符：'+file);return;}durableWrite(file,data);}
+function immutable(file,data){if(existsSync(file)){demand(hash(readFileSync(file))===hash(data),'已有不可变数据文件校验不符：'+file);return;}durableWrite(file,data,{exclusive:true});}
 function baseAt(runtime,code){const file=join(runtime,'unified-history',code+'.json');try{const bytes=readFileSync(file);return {base:JSON.parse(bytes),sha:hash(bytes)};}catch(e){if(e.code==='ENOENT')return {base:null,sha:null};throw e;}}
 function proofFiles(publication){return Object.entries(publication.codes).flatMap(([code,row])=>{demand(CODE.test(code)&&row.fingerprint,'核验回执股票无效');return [...(row.fingerprint.base?[{path:'unified-history/'+code+'.json',sha256:row.fingerprint.base}]:[]),...(row.fingerprint.overlay?[{path:'daily-updates/overlays/'+code+'.'+row.fingerprint.overlay+'.json',sha256:row.fingerprint.overlay}]:[])];});}
 function saveProof(runtime,publication,snapshotId){const files=Object.fromEntries(proofFiles(publication).map(row=>{const s=statSync(join(runtime,row.path));return [row.path,{sha256:row.sha256,bytes:s.size,mtime:s.mtimeMs}];}));atomic(join(runtime,'daily-bundle/local-proof.json'),{schema:'mquant.daily-bundle-proof.v1',snapshot_id:snapshotId,publication_sha256:hash(readFileSync(join(runtime,'paper-market/daily-records.json'))),files});}

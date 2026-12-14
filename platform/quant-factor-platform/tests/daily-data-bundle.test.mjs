@@ -5,7 +5,7 @@ import {join,dirname} from 'node:path';
 import {tmpdir} from 'node:os';
 import {createHash} from 'node:crypto';
 import {EventEmitter} from 'node:events';
-import {captureDailyBundle,initializeDailyDataBundle,canonical} from '../daily-data-bundle.mjs';
+import {captureDailyBundle,initializeDailyDataBundle,canonical,durableWrite} from '../daily-data-bundle.mjs';
 import {createDailyBundleManager} from '../daily-data-bundle-manager.mjs';
 import {readDailyCompletion} from '../daily-completion.mjs';
 import {readDailyUpdate} from '../paper-daily-update.mjs';
@@ -14,6 +14,14 @@ import {collectionDailyView} from '../assets/collection-model.js';
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex'),now=()=>new Date('2026-12-05T12:00:00+08:00');
 const write=(file,value)=>{mkdirSync(dirname(file),{recursive:true});const text=typeof value==='string'?value:JSON.stringify(value);writeFileSync(file,text);return sha(text);};
 const read=file=>JSON.parse(readFileSync(file,'utf8'));
+test('concurrent immutable publication accepts identical bytes only and cleans up temp files',()=>{
+  const folder=mkdtempSync(join(tmpdir(),'mquant-immutable-')),file=join(folder,'data.json');
+  durableWrite(file,'first',{exclusive:true});
+  durableWrite(file,'first',{exclusive:true});
+  assert.throws(()=>durableWrite(file,'different',{exclusive:true}));
+  assert.equal(readFileSync(file,'utf8'),'first');
+  assert.deepEqual(readdirSync(folder),['data.json']);
+});
 const bar=d=>({d,o:10,h:11,l:9,c:10,volume_shares:1000,amount:10000,fieldSources:{}});
 function fixture(){
   const root=mkdtempSync(join(tmpdir(),'mquant-daily-bundle-')),runtime=join(root,'outputs/live-market-data'),folder=join(runtime,'all-market-daily'),bundle=join(root,'data-bundles/paper-unified-history/daily');
