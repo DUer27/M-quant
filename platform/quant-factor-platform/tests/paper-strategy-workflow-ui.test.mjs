@@ -180,6 +180,34 @@ test('dynamic pool, older holdings, pending orders, sell, buy and summary are vi
   assert.match(h.get(),/独立账户对比/);
   assert.match(h.get(),/模拟成交记录/);
 });
+test('equity hover groups interval fills, updates on poll and clears on leave',async()=>{
+  const h=await harness(),lane=h.state.lanes.strategy;
+  const stamp=i=>'2026-12-15T03:00:0'+i+'.000Z';
+  lane.account=account('equity');
+  lane.account.trades=[{code:'601766',side:'buy',qty:100,price:7.2,sourceTime:stamp(1),fees:{total:5.01}}];
+  lane.summary={curve:[1000000,999994.99,999995.99].map((total,i)=>({total,time:stamp(i*2)}))};
+  await h.poll();await h.click('route','activity');
+  const plot=h.nodes.swEquityPlot;
+  plot.getBoundingClientRect=()=>({left:100,width:400});
+  plot.clientWidth=400;
+  plot.matches=()=>true;
+  h.nodes.swEquityGuide.style={setProperty(){}};
+  Object.assign(h.nodes.swEquityTip,{style:{},offsetWidth:200});
+  plot.onpointermove({clientX:100});
+  assert.match(h.get('EquityTip'),/曲线起点/);
+  plot.onpointermove({clientX:300});
+  assert.match(h.get('EquityTip'),/-5.01.*元/);
+  assert.match(h.get('EquityTip'),/买入 601766/);
+  await h.poll();
+  assert.match(h.get('EquityTip'),/费用 5.01/);
+  plot.onpointermove({clientX:499});
+  assert.match(h.get('EquityTip'),/\+1.00/);
+  assert.match(h.get('EquityTip'),/区间内无成交/);
+  plot.onpointerleave();
+  assert.equal(h.nodes.swEquityTip.hidden,true);
+  assert.equal(h.calls.length,0);
+});
+
 test('historical account and read failures never start automatic trading',async()=>{
   const h=await harness();
   h.state.lanes.strategy.accounts=[{id:'historical',integrity:{ok:true}}];

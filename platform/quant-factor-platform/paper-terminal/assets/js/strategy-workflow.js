@@ -310,20 +310,117 @@
       ${metric('委托预留（元）',number(a.reservedCash))}</div>
       ${records(l,tab)}`,link('activity','查看收益与复盘 →','sw-text'));
   }
-  function curve(series) {
+  let hover=null, chartData=null;
+  function equityEvents(points,account) {
+    // A displayed interval may contain multiple raw samples. Count each event once.
+    const bins=points.map(()=>({fills:[],orders:[]}));
+    const dates=points.map(p=>Date.parse(p.time));
+    function add(item,stamp,key){
+      const at=Date.parse(stamp);
+      if(!Number.isFinite(at)||at<dates[0]||at>dates.at(-1))return;
+      let lo=0,hi=dates.length-1;
+      while(lo<hi){
+        const mid=(lo+hi)>>1;
+        if(dates[mid]<at)lo=mid+1;else hi=mid;
+      }
+      bins[lo][key].push(item);
+    }
+    for(const t of account.trades||[])add(t,t.sourceTime,'fills');
+    for(const o of account.orders||[])add(o,o.submittedAt,'orders');
+    return bins;
+  }
+  function equityTip(data,i){
+    const {points,events,initialCash}=data;
+    const p=points[i],prev=points[i-1];
+    const change=prev?Math.round((p.total-prev.total)*100)/100:null;
+    const rate=prev?.total?100*change/prev.total:null;
+    const fine=n=>Math.abs(n).toFixed(6)+'%';
+    const ratio=n=>(n<0?'−':'')+fine(n);
+    const {fills,orders}=events[i];
+    const describe=x=>(x.side==='buy'?'买入':'卖出')+' '+x.code+' · '+x.qty+' 股';
+    const lines=[];
+    if(fills.length){
+      const fees=fills.reduce((sum,x)=>sum+(x.fees?.total||0),0);
+      lines.push('模拟成交 '+fills.length+' 笔 · 费用 '+number(fees)+' 元');
+      for(const t of fills.slice(0,2))lines.push(describe(t)+' × '+number(t.price)+' 元');
+      if(fills.length>2)lines.push('其余 '+(fills.length-2)+' 笔见下方成交记录');
+    }else lines.push(!prev?'当前曲线起点':change===0?'行情更新，权益持平':'持仓市值变动，区间内无成交');
+    if(orders.length)lines.push('提交委托 '+orders.length+' 笔 · '+describe(orders[0])+(orders.length>1?' 等':''));
+    return `<header>${time(p.time,true)}<b>权益 · 元</b></header><strong>${number(p.total)}</strong>
+      ${prev?`<div>上一点 · ${time(prev.time)} <b>${number(prev.total)} 元</b></div>`:''}
+      <div>较上一点 <b>${prev?signed(change)+' 元':''}${rate===null?' —':'　'+signed(rate,ratio)}</b></div>
+      <div>累计盈亏 <b>${signed(Math.round((p.total-initialCash)*100)/100)} 元</b></div>
+      <footer>${lines.map(esc).join('<br>')}</footer>`;
+  }
+  function bindEquityChart(l){
+    const plot=$('EquityPlot');
+    if(!plot||!chartData){hover=null;return;}
+    const data=chartData;
+    const guide=$('EquityGuide'),tip=$('EquityTip');
+    const last=data.points.length-1;
+    function hide(){hover=null;guide.hidden=tip.hidden=true;}
+    function display(i){
+      const x=100*i/last;
+      guide.style.left=x+'%';
+      guide.style.setProperty('--mark',data.y(data.points[i].total)/1.6+'%');
+      guide.hidden=tip.hidden=false;
+      tip.innerHTML=equityTip(data,i);
+      const w=plot.clientWidth,px=w*x/100,tw=tip.offsetWidth;
+      tip.style.left=Math.max(0,Math.min(w-tw,px+tw+14<=w?px+14:px-tw-14))+'px';
+      plot.setAttribute('aria-valuenow',String(i+1));
+      plot.setAttribute('aria-valuetext',tip.textContent);
+    }
+    function move(e){
+      const box=plot.getBoundingClientRect();
+      const i=Math.max(0,Math.min(last,Math.round((e.clientX-box.left)*last/box.width)));
+      if(hover?.i===i&&!tip.hidden)return;
+      hover={id:l.account.id,i,x:e.clientX};
+      display(i);
+    }
+    plot.onpointermove=plot.onpointerdown=move;
+    plot.onpointerleave=plot.onpointercancel=hide;
+    plot.onblur=hide;
+    plot.onkeydown=e=>{
+      if(e.key==='Escape')return hide();
+      const pos=hover?.i??last;
+      const keys={ArrowLeft:Math.max(0,pos-1),ArrowRight:Math.min(last,pos+1),Home:0,End:last};
+      if(!Object.hasOwn(keys,e.key))return;
+      e.preventDefault();
+      hover={id:l.account.id,i:keys[e.key],keyboard:true};
+      display(hover.i);
+    };
+    if(hover?.id===l.account.id&&(plot.matches(':hover')||hover.keyboard)){
+      if(hover.keyboard)plot.focus({preventScroll:true});
+      if(hover.keyboard)display(Math.min(last,hover.i));
+      else {
+        const x=hover.x;
+        hover=null;
+        move({clientX:x});
+      }
+    }else hide();
+  }
+  function curve(series,account) {
     const points=(series||[]).filter(p=>Number.isFinite(p.total));
     if(points.length<2)return '<div class="sw-empty">记录两次及以上权益后显示曲线。</div>';
     const values=points.map(p=>p.total), max=Math.max(...values),min=Math.min(...values);
     const y=value=>max===min?80:12+136*(max-value)/(max-min);
+    const events=equityEvents(points,account);
+    chartData={points,events,initialCash:account.initialCash,y};
+    const marks=events.map((v,i)=>v.fills.length?
+      `<i class="sw-fill-mark" style="left:${100*i/(points.length-1)}%;top:${y(points[i].total)/1.6}%"></i>`:'').join('');
     const line=points.map(({total},i)=>`${(1000*i/(points.length-1)).toFixed(1)},${y(total).toFixed(1)}`).join(' ');
     return `<div class="sw-chart">
       <div>${number(max)}<br><span>最高</span></div>
+      <div id="swEquityPlot" tabindex="0" role="slider" aria-label="账户权益，左右方向键查看各点" aria-valuemin="1" aria-valuemax="${points.length}" aria-valuenow="${points.length}">
       <svg viewBox="0 0 1000 160" preserveAspectRatio="none" role="img" aria-label="模拟权益曲线，起始 ${number(points[0].total)} 元，最近 ${number(points.at(-1).total)} 元">
         <defs><linearGradient id="swFade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#378cde" stop-opacity=".23"/><stop offset="1" stop-color="#378cde" stop-opacity=".02"/></linearGradient></defs>
         <path d="M0 12H1000 M0 80H1000 M0 148H1000" fill="none" stroke="#d3e3f3" stroke-dasharray="5,4"/>
         <polygon fill="url(#swFade)" points="0,160 ${line} 1000,160"/>
         <polyline fill="none" stroke="#146eb4" stroke-width="2.4" vector-effect="non-scaling-stroke" points="${line}"/>
-      </svg><div>${number(min)}<br><span>最低</span></div>
+      </svg>${marks}
+      <div id="swEquityGuide" hidden><i></i></div>
+      <div id="swEquityTip" role="tooltip" hidden></div>
+      </div><div>${number(min)}<br><span>最低</span></div>
       <div class="sw-axis"><span>${time(points[0].time,true)}</span><span>${time(points.at(-1).time,true)}</span></div>
     </div>`;
   }
@@ -333,7 +430,7 @@
       ${metric('当前权益',number(a.total),'初始 '+number(a.initialCash))}
       ${metric('当日盈亏',signed(a.dayPnl))}
       ${metric('累计收益',signed(summary.returnPct,pct),'累计盈亏 '+number(a.pnl))}
-      ${metric('最大回撤',pct(summary.drawdownPct))}</div>${curve(summary.curve)}`);
+      ${metric('最大回撤',pct(summary.drawdownPct))}</div>${curve(summary.curve,a)}`);
     const comparison=table(['账户','策略','累计收益','现金占比','最大回撤','胜率','成交笔数'],Object.entries(modes).map(([key,title])=>{
       const row=state.lanes[key], s=row.summary||{};
       return [button('mode',title,'sw-text',false,key),esc(row.account.available?(row.strategyName||row.strategyId||'—'):'未创建'),
@@ -360,6 +457,8 @@
       else content=({setup:config,execution:factors,plan:quotes,monitor:trading,activity:review})[key](l);
     }
     show('Content',content);
+    if(key==='activity'&&a.available)bindEquityChart(l);
+    else hover=chartData=null;
     const evidence=[
       '账户 '+a.id,'策略 '+l.strategyId+' · '+(l.strategyVersion||a.accountSetup?.strategyVersion||'—'),
       l.model?.name&&[l.model.name,l.model.version].join(' · '),

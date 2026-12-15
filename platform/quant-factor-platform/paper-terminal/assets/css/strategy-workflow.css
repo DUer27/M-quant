@@ -127,7 +127,21 @@
 #strategyWorkflow .sw-fields label {color:#405c76;font-size:13px}
 #strategyWorkflow #swDraft p {margin-top:8px}
 #strategyWorkflow .sw-chart {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:16px;font-size:12px;text-align:right}
-#strategyWorkflow .sw-chart svg {width:100%;height:188px;grid-area:1/2/3}
+#strategyWorkflow #swEquityPlot {grid-area:1/2/3;position:relative;height:188px;cursor:crosshair;touch-action:pan-y;outline-offset:4px}
+#strategyWorkflow #swEquityPlot svg {display:block;width:100%;height:100%}
+#strategyWorkflow #swEquityGuide {position:absolute;inset-block:0;border-left:1px dashed #196db8;pointer-events:none}
+#strategyWorkflow :is(.sw-fill-mark,#swEquityGuide i) {position:absolute;pointer-events:none;transform:translate(-50%,-50%);width:9px;height:9px;background:#dc8b14;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #d58d25}
+#strategyWorkflow #swEquityGuide i {top:var(--mark);background:#176db9;width:11px;height:11px;box-shadow:0 0 0 4px #247fc22b}
+#strategyWorkflow #swEquityTip {position:absolute;z-index:5;top:0;pointer-events:none;box-sizing:border-box;width:min(274px,100%);padding:10px 13px;border-radius:10px;background:#fffffff7;border:1px solid #cadbec;box-shadow:0 5px 20px #17375a22;text-align:left;font-size:12px;line-height:1.6;color:#506982}
+#strategyWorkflow #swEquityTip :is(header,div) {display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#strategyWorkflow #swEquityTip strong {display:block;font-size:19px;color:var(--sw-ink);margin-bottom:3px}
+#strategyWorkflow #swEquityTip footer {display:block;position:static;padding:5px 0 0;border-top:1px solid var(--sw-line);margin-top:6px;color:#254e75;background:transparent;text-align:left;font:inherit}
+#strategyWorkflow #swEquityTip .sw-up {color:#c13446}
+#strategyWorkflow #swEquityTip .sw-down {color:#087b5e}
+@container(max-width:520px){
+  #strategyWorkflow #swEquityTip {width:calc(100% + 66px);margin-left:-66px;top:100%;font-size:11px}
+  #strategyWorkflow .sw-chart:has(#swEquityTip:not([hidden])) {padding-bottom:204px}
+}
 #strategyWorkflow .sw-chart>div:first-child {align-self:start}
 #strategyWorkflow .sw-chart>div:nth-child(3) {align-self:end}
 #strategyWorkflow .sw-chart span {color:var(--sw-muted)}
