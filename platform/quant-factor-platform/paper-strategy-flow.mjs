@@ -1,5 +1,6 @@
 import {paperDay, paperHash} from './paper-execution.mjs';
 import {snapshotPhase} from './paper-snapshot.mjs';
+import {createQuoteRecovery} from './paper-quote-health.mjs';
 
 const kline = 'paper_kline_adjusted_screen_v1';
 const spec = {id:kline,name:'K线辅助确认 · 动态筛选',version:'kline-market-adjusted.v1',source:'market-screen',
@@ -146,6 +147,7 @@ export function accountSummary(a) {
 // Existing global collection targets and other account subscriptions are never reconfigured.
 export function createQuotePump({marketCenter,fetchQuotes,calendar,now}) {
   let pending=false,lastRequest=-Infinity,closed=false;
+  const recovery=createQuoteRecovery();
   async function pulse(lanes){
     if(!fetchQuotes||pending||closed||+now()-lastRequest<3000)return;
     const requested=lanes.map(l=>[l,l.subscription()]).filter(([,s])=>s?.codes.length);
@@ -154,20 +156,27 @@ export function createQuotePump({marketCenter,fetchQuotes,calendar,now}) {
     pending=true;
     try {
       if(snapshotPhase(now(),calendar())!=='continuous')return;
+      const active=recovery.active(+now());
+      if(!active.length)return;
       lastRequest=+now();
-      const batch=await fetchQuotes(codes);
+      const response=await fetchQuotes(codes,active.length===1?{onlyProvider:active[0]}:{});
+      const batch=recovery.record(response,active,+now());
       if(closed||snapshotPhase(now(),calendar())!=='continuous')return;
       const live=requested.filter(([lane,s])=>lane.subscription()?.token===s.token);
       if(!live.length)return;
-      if(!batch?.providers?.some(p=>p.data?.length))throw Error('行情来源未返回报价，已停机并撤销余单');
+      if(!batch.providers.some(p=>p.data?.length))
+        throw Error(batch.providers.map(p=>(p.provider==='sina'?'新浪':'腾讯')+'：'+p.error).join('；')+'。双源均不可用，已停机并撤销余单');
       const summary=marketCenter.ingest(batch);
-      const safe=marketCenter.cachedBatch(codes);
-      for(const provider of safe.providers) {
+      const cache=marketCenter.cachedBatch(codes);
+      const providers=cache.providers.map(provider=>{
         const received=batch.providers.find(p=>p.provider===provider.provider);
-        provider.data=provider.data.filter(q=>received?.data?.some(t=>t.code===q.code && t.source_time===q.source_time)
-          && !summary.rejected?.some(r=>r.provider===provider.provider && r.code===q.code));
-      }
-      for(const [lane,s] of live)lane.receive(s.token,safe);
+        const rejected=(summary.rejected||[]).filter(r=>r.provider===provider.provider);
+        const data=provider.data.filter(q=>received?.data?.some(t=>t.code===q.code && t.source_time===q.source_time)
+          && !rejected.some(r=>r.code===q.code));
+        return {provider:provider.provider,data,rejected,receivedAt:received?.receivedAt,
+          issue:received?.error||null,retryAt:received?.retryAt||null};
+      });
+      for(const [lane,s] of live)lane.receive(s.token,{...cache,receivedAt:batch.receivedAt,providers});
     }catch(e){
       for(const [lane,s] of requested)lane.receive(s.token,null,e);
     }finally{pending=false;}

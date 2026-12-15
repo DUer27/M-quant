@@ -88,6 +88,7 @@
     if(broken(l)||l.account.halted||l.status==='扫描暂停')return ['bad',l.account.halted?'风控暂停':l.status||'核对失败'];
     if(!l.account.available)return ['idle','未创建'];
     if(!l.running)return ['bad','未运行'];
+    if(l.status==='等待行情'&&l.sync?.status==='行情源异常')return ['bad','行情源异常'];
     if(/等待|仅记录|未通过/.test(l.status) && l.status!=='等待确认')return ['wait',l.status];
     return ['ok',l.autoBuy&&l.autoSell?'自动买卖':l.autoBuy?'自动买入':l.autoSell?'自动卖出':'扫描中'];
   }
@@ -107,7 +108,7 @@
       draft?['ok','已选择']:a.available?(item?.status==='blocked'?['bad','未准入']:item?.status==='waiting'?['wait','等待条件']:['ok','已绑定']):catalogError?['bad','读取失败']:['idle','待选择'],
       !a.available?no:broken(l)?['bad','账本异常']:['ok','已创建'],
       !a.available?no:pool.length?['ok',pool.length+' 只候选']:l.scanCount?['wait','等待信号']:['idle','待扫描'],
-      !a.available?no:!l.running?['bad','未运行']:synced?['ok','已同步']:['wait','等待行情'],
+      !a.available?no:!l.running?['bad','未运行']:synced?['ok','已同步']:[l.sync?.status==='行情源异常'?'bad':'wait',l.sync?.status||'等待行情'],
       !a.available?no:accountStatus(l),
       !a.available?no:a.trades?.length?['ok',a.trades.length+' 笔成交']:['idle','暂无成交']
     ];
@@ -287,6 +288,14 @@
         ${metric('下次扫描',time(l.nextScanAt),l.running?'间隔 '+l.intervalSec+' 秒':'未开启定时扫描')}</div>
       ${records(l,factorTab)}`,link('plan','查看行情与监控 →','sw-text'));
   }
+  function quoteHealth(l) {
+    const h=l.sync?.health;
+    if(!h||!l.running||l.sync.status==='等待开盘')return '';
+    const info=h.providers.map(p=>p.name+' '+p.count+'/'+h.total+(p.issue?' · '+p.issue:'')+
+      (p.retryAt?'（'+time(p.retryAt,true)+' 后重试）':''));
+    return '<p>'+esc(info.join(' ｜ '))+' ｜ 双源通过 '+esc(h.verified)+'/'+esc(h.total)+' · '+time(h.at,true)+'</p>'+
+      (h.verified<h.total?note('本轮未通过全池核验，不能提交新模拟委托。参考价仅供观察，不参与估值或撮合。',true):'');
+  }
   function quotes(l) {
     const a=l.account, sync=l.sync||{}, sources=new Map();
     const add=(code,label)=>{if(!sources.has(code))sources.set(code,new Set());sources.get(code).add(label);};
@@ -296,14 +305,19 @@
     (sync.codes||[]).forEach(c=>{if(!sources.has(c))add(c,'订阅');});
     const quotes=new Map(a.quotes.map(q=>[q.code,q]));
     return panel('行情与监控',`<p>${l.source==='demo'?'合成行情 · 离线演练':'双源报价 · 低频模拟撮合'} · ${esc(sync.status||'等待同步')} · 最近同步 ${time(sync.at,true)}</p>
-      ${table(['股票','监控原因','最新价','买一 / 卖一','报价时间','校验'],[...sources].map(([code,labels])=>{
-        const q=quotes.get(code);
-        return [stock(q||{code}),esc([...labels].join(' · ')),number(q?.last),number(q?.bid)+' / '+number(q?.ask),time(q?.sourceTime,true),q?.problem?status('wait',q.problem):q?.sourceTime?status('ok','已收到'):status('idle','等待报价')];
+      ${quoteHealth(l)}
+      ${table(['股票','监控原因','已核验价','买一 / 卖一','核验报价时间','参考价（仅观察）','校验'],[...sources].map(([code,labels])=>{
+        const q=quotes.get(code),ref=l.observations?.[code];
+        const issue=(l.running&&sync.status!=='等待开盘'&&sync.health?.problems?.[code])||q?.problem;
+        const label=ref?.name?{code,name:ref.name}:q||{code};
+        return [stock(label),esc([...labels].join(' · ')),number(q?.last),number(q?.bid)+' / '+number(q?.ask),time(q?.sourceTime,true),
+          ref?number(ref.last)+small(ref.provider+' · '+time(ref.sourceTime)):'—',
+          issue?status('wait',issue):q?.sourceTime?status('ok','已收到'):status('idle','等待报价')];
       }),'暂无监控标的。入选股票、已有持仓和未完成委托将持续跟踪。')}`,link('monitor','查看自动交易 →','sw-text'));
   }
   function trading(l) {
     const a=l.account;
-    return panel('自动交易',`<div class="sw-metrics">
+    return panel('自动交易',`${quoteHealth(l)}<div class="sw-metrics">
       ${metric('账户权益（元）',number(a.total))}
       ${metric('可用资金（元）',number(a.availableCash))}
       ${metric('持仓市值（元）',number(a.mv))}

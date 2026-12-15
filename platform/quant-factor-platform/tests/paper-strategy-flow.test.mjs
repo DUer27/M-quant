@@ -187,3 +187,94 @@ test('K line adapter starts a dedicated daily factor calculation only on complet
   state.coverage.admissionAllowed=false;
   assert.match(flow.resolve(params).reason,/仅记录/);
 });
+
+test('single source is observation-only; no cached substitute, backoff and recovery on a fresh pair',async t=>{
+  const f=fixture(t),fetch=f.options.fetchQuotes,requests=[];
+  let missing=true;
+  f.options.fetchQuotes=async(codes,{onlyProvider})=>{
+    requests.push(onlyProvider);
+    const b=await fetch(codes);
+    if(onlyProvider)b.providers=b.providers.filter(p=>p.provider===onlyProvider);
+    else if(missing)Object.assign(b.providers[0],{data:[],error:'ReadTimeout: private diagnostics'});
+    return b;
+  };
+  const cached=f.marketCenter.cachedBatch;
+  f.marketCenter.cachedBatch=()=>{
+    const b=structuredClone(cached());
+    if(missing && b.receivedAt)b.providers=[centerBatch(b.receivedAt).providers[0],b.providers.at(-1)];
+    return b;
+  };
+  f.boot();f.create();f.start();
+  for(let i=0;i<4;i++){
+    const s=await f.tick();
+    assert.equal(s.sync.status,'行情源异常');
+    assert.match(s.detail,/新浪 0\/1（请求超时）.*腾讯 1\/1.*双源通过 0\/1/);
+    assert.doesNotMatch(s.detail,/private/);
+    assert.equal(s.observations['000001'].provider,'腾讯');
+    assert.equal(s.account.lastSnapshot,null);
+    assert.equal(s.account.quotes[0].last,undefined);
+    assert.equal(s.account.orders.length,0);
+    assert.ok(s.running&&s.autoBuy&&s.autoSell);
+  }
+  assert.deepEqual(requests,[undefined,undefined,undefined,'tencent']);
+  missing=false;
+  const wait=await f.tick(18);
+  assert.equal(wait.account.orders.length,0);
+  assert.equal(wait.sync.health.verified,0);
+  const ok=await f.tick(9);
+  assert.equal(ok.sync.health.verified,1);
+  assert.equal(ok.sync.status,'已同步');
+  assert.deepEqual(ok.observations,{});
+  assert.equal(ok.account.orders.length,1);
+  assert.equal(ok.account.trades.length,0);
+  assert.equal(ok.account.quotes[0].baselineReset,true);
+  const final=await f.tick();
+  assert.equal(final.account.trades.length,1);
+  assert.ok(final.account.integrity.ok);
+});
+
+test('403 and 429 respect provider cooldown; no opposite-side fallback, even during scheduled scans',async t=>{
+  for(const httpStatus of [403,429]){
+    const f=fixture(t),fetch=f.options.fetchQuotes;
+    const calls=[];
+    f.options.fetchQuotes=async(codes,{onlyProvider})=>{
+      calls.push(onlyProvider);
+      const b=await fetch(codes);
+      if(onlyProvider)b.providers.splice(1);
+      else if(calls.length===1)Object.assign(b.providers[1],{data:[],httpStatus,retryAfterSec:360,error:'denied'});
+      return b;
+    };
+    f.boot();f.create();f.start();
+    const s=await f.tick();
+    assert.match(s.detail,new RegExp('HTTP '+httpStatus));
+    assert.equal(s.observations['000001'].provider,'新浪');
+    assert.equal((await f.tick(301)).account.orders.length,0);
+    assert.equal(calls.at(-1),'sina');
+    assert.equal((await f.tick(59)).account.orders.length,1);
+    assert.equal(calls.at(-1),undefined);
+  }
+});
+
+test('source mismatch or stale prices cannot place orders; total outage disarms both switches',async t=>{
+  const f=fixture(t),fetch=f.options.fetchQuotes;
+  let i=0;
+  f.options.fetchQuotes=async codes=>{
+    const b=await fetch(codes);
+    if(++i===1)b.providers[1].data[0].last+=1;
+    else if(i===2)for(const p of b.providers)p.data[0].source_time='2026-12-02T01:29:00Z';
+    else for(const p of b.providers)Object.assign(p,{data:[],error:'Timeout'});
+    return b;
+  };
+  f.boot();f.create();f.start();
+  const mismatch=await f.tick();
+  assert.match(mismatch.detail,/价差异/);
+  assert.equal(mismatch.account.orders.length,0);
+  const stale=await f.tick();
+  assert.equal(stale.sync.health.verified,0);
+  assert.deepEqual(stale.observations,{});
+  assert.match(stale.detail,/过期/);
+  const stopped=await f.tick();
+  assert.match(stopped.detail,/双源均不可用/);
+  assert.equal(stopped.running||stopped.autoBuy||stopped.autoSell,false);
+  assert.equal(stopped.account.orders.length,0);
+});

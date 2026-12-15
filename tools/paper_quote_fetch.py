@@ -7,6 +7,7 @@ import re
 import sys
 import time
 from datetime import datetime
+from email.utils import parsedate_to_datetime
 
 import requests
 from quote_schema import CHINA, parse_quote_batch, parse_sina, parse_tencent, quote_records, quote_symbol
@@ -59,6 +60,15 @@ def elapsed(start):
     return round((time.monotonic() - start) * 1000, 2)
 
 
+def retry_after_seconds(value, received):
+    try:
+        if value and value.strip().isdigit():
+            return max(0, int(value.strip()))
+        return max(0, math.ceil((parsedate_to_datetime(value) - received).total_seconds()))
+    except (AttributeError, TypeError, ValueError, OverflowError):
+        return 0
+
+
 def fetch_provider(source, codes, batch_size=DEFAULT_BATCH_SIZE):
     validate_codes(codes)
     validate_size(batch_size)
@@ -93,6 +103,8 @@ def fetch_provider(source, codes, batch_size=DEFAULT_BATCH_SIZE):
                     continue
                 if status != 200:
                     result['httpStatus'] = status
+                    if status in (403, 429):
+                        result['retryAfterSec'] = retry_after_seconds(getattr(response, 'headers', {}).get('Retry-After'), received)
                     raise requests.HTTPError(f'HTTP {status}')
                 response.raise_for_status()
                 response.encoding = 'gb18030'
@@ -123,10 +135,14 @@ def fetch_provider(source, codes, batch_size=DEFAULT_BATCH_SIZE):
     return result
 
 
-def fetch_quotes(codes, *, batch_size=DEFAULT_BATCH_SIZE, sina_batch_size=None, tencent_batch_size=None):
+def fetch_quotes(codes, *, batch_size=DEFAULT_BATCH_SIZE, sina_batch_size=None, tencent_batch_size=None, only_provider=None):
     validate_codes(codes)
     validate_size(batch_size)
     sizes = {'sina': sina_batch_size, 'tencent': tencent_batch_size}
+    if only_provider is not None:
+        if only_provider not in sizes:
+            raise ValueError('未知报价来源')
+        sizes = {only_provider: sizes[only_provider]}
     for size in sizes.values():
         if size is not None:
             validate_size(size)
@@ -154,11 +170,12 @@ def main(argv=None):
     parser.add_argument('--batch-size', type=int, default=DEFAULT_BATCH_SIZE)
     parser.add_argument('--sina-batch-size', type=int)
     parser.add_argument('--tencent-batch-size', type=int)
+    parser.add_argument('--only-provider', choices=tuple(URLS))
     args = parser.parse_args(argv)
     try:
         codes = json.load(sys.stdin) if args.stdin else args.codes.split(',')
         batch = fetch_quotes(codes, batch_size=args.batch_size, sina_batch_size=args.sina_batch_size,
-                             tencent_batch_size=args.tencent_batch_size)
+                             tencent_batch_size=args.tencent_batch_size, only_provider=args.only_provider)
         print(json.dumps(batch, ensure_ascii=True, allow_nan=False, separators=(',', ':')))
         return 0
     except Exception as error:

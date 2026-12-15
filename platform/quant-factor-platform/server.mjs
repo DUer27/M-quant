@@ -154,7 +154,7 @@ const autoScreen=createPaperMarketScreen({projectRoot,dynamic:true,
 const paperResearch=createPaperResearch({projectRoot,catalogProvider:buildExecutionCatalog});
 const paperAutomation=createPaperAutomation({
   catalogProvider:buildExecutionCatalog,screen:autoScreen,research:paperResearch,
-  fetchQuotes:codes=>quoteWorker({projectRoot,python:pythonExecutable,codes}),
+  fetchQuotes:(codes,{onlyProvider}={})=>quoteWorker({projectRoot,python:pythonExecutable,codes,onlyProvider}),
   projectRoot,sourceDesk:paperDesk,marketCenter,timers:process.env.MQUANT_RESEARCH_PREVIEW!=='1',
   signalProvider:profile=>{
     if(profile.sourceKind==='platform')return buildPaperSignal(profile.strategyId);

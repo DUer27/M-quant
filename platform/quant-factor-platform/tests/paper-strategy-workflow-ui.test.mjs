@@ -282,3 +282,22 @@ test('real PAPER controller accepts UI workflow from selection through buy, T+1 
   assert.ok(lane().account.integrity.ok);
   assert.equal(api.status().lanes.ai.account.available,false);
 });
+
+test('a failed feed is explicit on monitoring and trading; observations never look like verified prices',async()=>{
+  const h=await harness(),l=h.state.lanes.strategy;
+  l.account=account('watch');
+  Object.assign(l,{source:'dynamic',running:true,status:'等待行情',detail:'新浪请求超时',autoBuy:true,autoSell:true,
+    sync:{codes:['000001'],status:'行情源异常',health:{total:1,verified:0,providers:[
+      {name:'新浪',count:0,issue:'请求超时',retryAt:'2026-12-15T06:31:00Z'},{name:'腾讯',count:1}],problems:{'000001':'新浪请求超时'}}},
+    observations:{'000001':{name:'<参考>',provider:'腾讯',last:12.12,sourceTime:'2026-12-15T06:30:00Z'}}});
+  await h.poll();
+  await h.click('route','plan');
+  assert.match(h.get('Steps'),/行情源异常/);
+  assert.match(h.get(),/新浪 0\/1.*请求超时.*后重试.*腾讯 1\/1.*双源通过 0\/1/);
+  assert.match(h.get(),/参考价（仅观察）/);
+  assert.match(h.get(),/&lt;参考&gt;/);
+  assert.match(h.get(),/12.12<small>腾讯/);
+  await h.click('route','monitor');
+  assert.match(h.get(),/不能提交新模拟委托/);
+  assert.equal(h.calls.length,0);
+});

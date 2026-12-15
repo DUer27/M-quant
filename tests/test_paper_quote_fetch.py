@@ -4,9 +4,31 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
-from paper_quote_fetch import fetch_quotes,fetch_provider
+from paper_quote_fetch import fetch_quotes,fetch_provider,retry_after_seconds
+from datetime import datetime, timezone
 
 class PaperQuotes(unittest.TestCase):
+    def test_cooldown_only_fetches_the_specified_healthy_provider(self):
+        with patch('paper_quote_fetch.fetch_provider', return_value={'provider':'tencent','data':[]}) as fetch:
+            result=fetch_quotes(['000001'],only_provider='tencent')
+            self.assertEqual([x['provider'] for x in result['providers']],['tencent'])
+            with self.assertRaises(ValueError):
+                fetch_quotes(['000001'],only_provider='other')
+            fetch.assert_called_once_with('tencent',['000001'])
+
+    def test_provider_denial_stops_the_batch_and_exposes_retry_after(self):
+        with patch('paper_quote_fetch.requests.Session') as session:
+            get=session.return_value.__enter__.return_value.get
+            get.return_value.status_code=429
+            get.return_value.headers={'Retry-After':'480'}
+            result=fetch_provider('sina',['000001','000002'],batch_size=1)
+            self.assertEqual(get.call_count,1)
+            self.assertEqual(result['retryAfterSec'],480)
+            self.assertEqual(result['httpStatus'],429)
+        now=datetime(2026,12,15,6,tzinfo=timezone.utc)
+        self.assertEqual(retry_after_seconds('Tue, 15 Dec 2026 06:10:00 GMT',now),600)
+        self.assertEqual(retry_after_seconds(None,now),0)
+
     def test_invalid_pool_never_requests_network(self):
         with patch('paper_quote_fetch.requests.Session') as session:
             for codes in [[],['000001','000001'],['../../x'],['SIM001'],['680001'],['92001'],['830001'],['511000'],[123],['00000１']]:

@@ -6,7 +6,7 @@ import {SNAPSHOT_POLICY,snapshotPhase} from './paper-snapshot.mjs';
 import {createCenterPaperFeed} from './paper-center-consumer.mjs';
 // Large universes exceed Windows' command line limit. Use stdin for a single
 // request, without replaying a failed or cancelled fetch through another path.
-export function quoteWorker({projectRoot,python,codes,signal,batchSize=100}) {
+export function quoteWorker({projectRoot,python,codes,signal,batchSize=100,onlyProvider}) {
   return new Promise((resolve,reject)=>{
     if(!Array.isArray(codes)||codes.length<1||codes.length>10000||
        codes.some(code=>typeof code!=='string'||!/^\d{6}$/.test(code))||new Set(codes).size!==codes.length)
@@ -15,6 +15,10 @@ export function quoteWorker({projectRoot,python,codes,signal,batchSize=100}) {
     if(signal?.aborted)throw cancelled();
     const useInput=codes.length>200;
     const args=useInput?['--stdin']:['--codes',codes.join(',')];
+    if(onlyProvider!==undefined){
+      if(!['sina','tencent'].includes(onlyProvider))throw Error('未知报价来源');
+      args.push('--only-provider',onlyProvider);
+    }
     if(!Number.isInteger(batchSize)||batchSize<1||batchSize>200)throw Error('HTTP 每批数量需为 1—200');
     if(batchSize!==100)args.push('--batch-size',String(batchSize));
     const child=spawn(python,[join(projectRoot,'tools/paper_quote_fetch.py'),...args],{
