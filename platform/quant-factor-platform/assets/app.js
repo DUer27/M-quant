@@ -3843,7 +3843,7 @@ function showView(viewName) {
     button.setAttribute('aria-selected', String(isActive));
   });
   const linkedHash = resolvedView === 'backtest-center' ? '#investor-research'
-    : ['data-collection', 'factor-activity', 'paper', 'changelog'].includes(resolvedView) ? `#${resolvedView}` : null;
+    : ['data-collection', 'factor-activity', 'paper'].includes(resolvedView) ? `#${resolvedView}` : null;
   const currentDeepLink = typeof parseDeepLinkHash === 'function' ? parseDeepLinkHash(window.location.hash) : (window.location.hash === '#data-collection' ? 'data-collection' : window.location.hash === '#factor-activity' ? 'factor-activity' : window.location.hash === '#investor-research' ? 'backtest-center' : null);
   if (linkedHash && currentDeepLink !== resolvedView) {
     window.history.replaceState(null, '', linkedHash);
@@ -4703,10 +4703,17 @@ bindInvestorResearchNavigation({ showView, syncCollapsibleData });
 import {mountPaperWorkspace} from './paper-workspace.js';
 mountPaperWorkspace();
 import { mountChangelog } from './changelog.js';
-mountChangelog(document.querySelector('#changelog-view'));
+const openChangelog = mountChangelog(document.querySelector('#changelog-dialog'), document.querySelector('#changelog-trigger'));
 import { parseDeepLinkHash } from './view-route.js';
-const openDeepLinkView = () => {
+const openDeepLinkView = (event) => {
   const view = parseDeepLinkHash(window.location.hash);
+  if (view === 'changelog') {
+    // Old bookmarks open the dialog over the current workspace.
+    const previousHash = event?.oldURL ? new URL(event.oldURL).hash : '';
+    window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search + previousHash);
+    openChangelog();
+    return;
+  }
   if (view) showView(view);
 };
 window.addEventListener('hashchange', openDeepLinkView);

@@ -57,8 +57,7 @@ function renderDay(day, latest, query) {
   return article;
 }
 
-export function mountChangelog(root) {
-  if (!root) return;
+export function mountChangelog(root, trigger) {
   const search = root.querySelector('input');
   const month = root.querySelector('select');
   const status = root.querySelector('[role="status"]');
@@ -77,10 +76,11 @@ export function mountChangelog(root) {
       : '没有符合条件的更新，请更换关键词或月份。';
     reset.hidden = !query && !month.value;
     list.replaceChildren(...visible.map(day => renderDay(day, day === days[0], query)));
+    list.scrollTop = 0;
   }
 
   async function load() {
-    if (days || loading || !root.classList.contains('active')) return;
+    if (days || loading) return;
     loading = true;
     retry.hidden = true;
     status.textContent = '正在读取更新日志…';
@@ -104,6 +104,16 @@ export function mountChangelog(root) {
     }
   }
 
+  function open() {
+    if (!root.open) root.showModal();
+    load();
+  }
+
+  trigger.addEventListener('click', open);
+  root.querySelector('.changelog-close').addEventListener('click', () => root.close());
+  root.addEventListener('click', event => {
+    if (event.target === root) root.close();
+  });
   search.addEventListener('input', render);
   month.addEventListener('change', render);
   reset.addEventListener('click', () => {
@@ -112,6 +122,5 @@ export function mountChangelog(root) {
     search.focus();
   });
   retry.addEventListener('click', load);
-  window.addEventListener('platform:viewchange', load);
-  load();
+  return open;
 }

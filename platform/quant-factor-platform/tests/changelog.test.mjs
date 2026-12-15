@@ -35,9 +35,11 @@ test('month and search combine across dates, editorial text, commit titles and h
   assert.deepEqual(matches('', 'a-keyword-with-no-entries'), []);
 });
 
-test('the sidebar controls a single changelog view without changing the default page', () => {
+test('the changelog opens from a separate button outside the main navigation', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  assert.match(html, /data-view-target="changelog" aria-controls="changelog-view">更新日志/);
-  assert.equal(html.match(/id="changelog-view"/g).length, 1);
-  assert.match(html, /class="view" id="changelog-view"/);
+  assert.doesNotMatch(html, /data-view-target="changelog"|id="changelog-view"/);
+  assert.doesNotMatch(html.match(/<nav[^>]*id="platform-nav"[^>]*>[\s\S]*?<\/nav>/)[0], /更新日志/);
+  assert.match(html, /<button[^>]*id="changelog-trigger"[^>]*aria-haspopup="dialog"[^>]*aria-controls="changelog-dialog"/);
+  assert.match(html, /<dialog[^>]*id="changelog-dialog"[^>]*aria-labelledby="changelog-title"/);
+  assert.match(html, /<button[^>]*aria-label="关闭更新日志"/);
 });

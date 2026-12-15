@@ -57,11 +57,6 @@ test('page navigation preserves collection subroutes while switching mathematica
   assert.equal(updates.length, 1);
   navigate('dashboard');
   assert.deepEqual(updates, ['#investor-research', '/']);
-  navigate('changelog');
-  assert.equal(updates.at(-1), '#changelog');
-  window.location.hash = '#changelog';
-  navigate('dashboard');
-  assert.equal(updates.at(-1), '/');
 });
 
 test('unrecognized, malformed and partial hashes never become known routes', () => {
@@ -70,14 +65,34 @@ test('unrecognized, malformed and partial hashes never become known routes', () 
   }
 });
 
-test('startup and hash changes use the same parsed route without navigating unknown hashes', () => {
+function runRouting(window, showView, openChangelog) {
   const source = readFileSync(new URL('../assets/app.js', import.meta.url), 'utf8');
   const start = source.lastIndexOf("import { parseDeepLinkHash }");
   assert.notEqual(start, -1, 'app must use the safe route parser');
   const routing = source.slice(start).replace(/^import[^\n]+\n/, '').replace(/\nboot\(\);\s*$/, '');
+  runInNewContext(routing, { window, URL, parseDeepLinkHash: routeModule.parseDeepLinkHash, showView, openChangelog });
+}
+
+test('changelog links open a dialog without switching the underlying view', () => {
+  const updates = [];
+  let opens = 0;
+  const window = {
+    location: { hash: '#changelog', pathname: '/', search: '?demo=1' },
+    history: { replaceState: (_state, _title, url) => updates.push(url) },
+    addEventListener(name, handler) { this[name] = handler; },
+  };
+  runRouting(window, () => assert.fail('unexpected view change'), () => opens++);
+  assert.equal(opens, 1);
+  assert.deepEqual(updates, ['/?demo=1']);
+  window.hashchange({ oldURL: 'https://example.org/?demo=1#paper/monitor' });
+  assert.equal(opens, 2);
+  assert.equal(updates.at(-1), '/?demo=1#paper/monitor');
+});
+
+test('startup and hash changes use the same parsed route without navigating unknown hashes', () => {
   const calls = [], events = new Map();
   const window = { location: { hash: '#factor-activity%60%E3%80%82' }, addEventListener: (name, callback) => events.set(name, callback) };
-  runInNewContext(routing, { window, parseDeepLinkHash: routeModule.parseDeepLinkHash, showView: route => calls.push(route) });
+  runRouting(window, route => calls.push(route));
   assert.deepEqual(calls, ['factor-activity']);
   window.location.hash = '#data-collection. ';
   events.get('hashchange')();
