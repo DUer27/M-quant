@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
+import { workspaceUrl } from '../platform/quant-factor-platform/assets/view-route.js';
 
 const html = readFileSync(new URL('../platform/quant-factor-platform/index.html', import.meta.url), 'utf8');
 const app = readFileSync(new URL('../platform/quant-factor-platform/assets/app.js', import.meta.url), 'utf8');
@@ -28,43 +29,51 @@ function declaration(source, name) {
 }
 
 function navigation() {
+  const workspace = {
+    scrollTop: 900, scrollLeft: 0,
+    scrollTo(x, y) { this.scrollLeft = x; this.scrollTop = y; },
+  };
   const elements = {
-    views: [...html.matchAll(/<div\b[^>]*\bid="[^"]+-view"[^>]*>/g)].map(([tag]) => nodeFromTag(tag)),
+    workspace,
+    views: [...html.matchAll(/<(?:div|section)\b[^>]*\bid="[^"]+-view"[^>]*>/g)].map(([tag]) => nodeFromTag(tag)),
     navButtons: [...html.matchAll(/<button\b[^>]*\bdata-view-target="[^"]+"[^>]*>/g)].map(([tag]) => nodeFromTag(tag)),
     subnavButtons: [...html.matchAll(/<button\b[^>]*\bdata-subview-target="[^"]+"[^>]*>/g)].map(([tag]) => nodeFromTag(tag)),
     subnavs: [...html.matchAll(/<div\b[^>]*\bdata-view-subnav="[^"]+"[^>]*>/g)].map(([tag]) => nodeFromTag(tag)),
   };
+  const paper = nodeFromTag(html.match(/<a class="paper-nav-link"[^>]*>/)[0]);
   const document = {
     activeElement: elements.navButtons.find((button) => button.dataset.viewTarget === 'model-explanation'),
+    getElementById: id => elements.views.find(item => item.id === id),
     querySelector: (selector) => {
       if (selector === '.view.active') return elements.views.find((view) => view.classList.contains('active'));
-      const target = selector.match(/^\[data-(view|subview)-target="([^"]+)"\]$/);
-      return target?.[1] === 'view'
-        ? elements.navButtons.find((button) => button.dataset.viewTarget === target[2])
-        : elements.subnavButtons.find((button) => button.dataset.subviewTarget === target?.[2]);
+      if (selector === '.workspace') return workspace;
+      if (selector === '.paper-nav-link') return paper;
     },
   };
   const location = { pathname: '/', search: '?preview=1', hash: '' };
   const events = [];
-  const context = { elements, document, window: {
+  const context = { elements, document, workspaceUrl,
+    getComputedStyle: () => ({ overflowY: 'auto' }), requestAnimationFrame() {}, syncCollapsibleData() {},
+    window: {
     scrollX: 0, scrollY: 900, location,
     history: { replaceState(_state, _title, value) {
       const url = new URL(value, `http://127.0.0.1/${location.search}`);
       Object.assign(location, { pathname: url.pathname, search: url.search, hash: url.hash });
     } },
-    dispatchEvent: (event) => { events.push(event); return true; },
+    dispatchEvent: (event) => {
+      if (event.type === 'platform:navigate') context.controls.showView(event.detail.view);
+      else events.push(event);
+      return true;
+    },
   }, CustomEvent: class { constructor(type, options) { this.type = type; this.detail = options.detail; } } };
-  // Exercise the existing navigation and origin capture against the page's real controls.
+  // Use the page's original controls to exercise view selection and scroll restoration.
   runInNewContext([
     app.match(/^const viewGroups = \{.*?^\};/ms)[0],
     app.match(/^const activeGroupViews = \{.*?^\};/ms)[0],
-    declaration(app, 'groupForView'), declaration(app, 'showView'),
-    'const state = {};', declaration(mapping, 'rememberExplanationOrigin'), declaration(mapping, 'jump'),
+    declaration(app, 'groupForView'), declaration(app, 'expandNavGroup'), declaration(app, 'showView'),
+    'const state = {};', declaration(mapping, 'workspaceScroller'), declaration(mapping, 'rememberExplanationOrigin'), declaration(mapping, 'jump'),
     'globalThis.controls = { state, showView, rememberExplanationOrigin, jump };',
   ].join('\n'), context);
-  for (const button of [...elements.navButtons, ...elements.subnavButtons]) {
-    button.click = () => context.controls.showView(button.dataset.viewTarget || button.dataset.subviewTarget);
-  }
   return { elements, location, events, ...context.controls };
 }
 
@@ -76,7 +85,7 @@ function assertResearchNavigation(elements) {
   assert.deepEqual(activeViews(elements), ['research-agent-view']);
   assert.equal(elements.navButtons.find((button) => button.dataset.viewTarget === 'research-strategy').classList.contains('active'), true);
   assert.equal(elements.subnavs.find((subnav) => subnav.dataset.viewSubnav === 'research-strategy').hidden, false);
-  assert.equal(elements.subnavButtons.find((button) => button.dataset.subviewTarget === 'research-agent').getAttribute('aria-selected'), 'true');
+  assert.equal(elements.subnavButtons.find((button) => button.dataset.subviewTarget === 'research-agent').getAttribute('aria-current'), 'page');
 }
 
 test('the first page displays only the research agent', () => {
@@ -109,7 +118,7 @@ test('data collection and model explanation switch independently and notify the 
   rememberExplanationOrigin();
   jump('model-explanation');
   assert.deepEqual(activeViews(elements), ['model-explanation-view']);
-  assert.equal(location.hash, '');
+  assert.equal(location.hash, '#model-explanation');
   assert.equal(location.search, '?preview=1');
   jump(state.explanationOrigin.view);
   assert.deepEqual(activeViews(elements), ['data-collection-view']);

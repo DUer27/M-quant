@@ -1,4 +1,8 @@
-const deepLinkViews = new Set(['data-collection', 'factor-activity', 'backtest-center', 'changelog']);
+const deepLinkViews = new Set([
+  'dashboard', 'quant-engineer', 'data-collection', 'research-agent', 'factor-library',
+  'strategy-library', 'research-pipeline', 'backtest-center', 'factor-activity',
+  'position-stress', 'data-backtest', 'model-explanation', 'changelog',
+]);
 export const paperPages=Object.freeze(['screen','setup','execution','plan','monitor','activity','review','accounts','tools','manual','orders','virtual','observe','replay','data','autosync','backtest','step']);
 export function parsePaperHash(hash){
   if(hash==='#paper'||hash==='#paper/flow')return 'flow';
@@ -33,4 +37,11 @@ export function parseDeepLinkHash(hash) {
     return null;
   }
   return view === 'investor-research' ? 'backtest-center' : deepLinkViews.has(view) ? view : parsePaperHash(hash)?'paper':parseCollectionHash(hash) ? 'data-collection' : null;
+}
+
+// A parent view must not replace a more specific collection or paper bookmark.
+export function workspaceUrl(view, location) {
+  if (parseDeepLinkHash(location.hash) === view) return null;
+  if (view === 'research-agent') return location.hash ? location.pathname + location.search : null;
+  return view === 'backtest-center' ? '#investor-research' : '#' + view;
 }

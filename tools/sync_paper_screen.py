@@ -1,4 +1,5 @@
-"""Supplement published paper bars with dated CSI 300 members, trading flags and adjustments."""
+"""Supplement published paper bars with dated index members, trading flags and adjustments."""
+import argparse
 import hashlib
 import json
 import math
@@ -27,8 +28,8 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def progress(state, **extra):
-    atomic(BASE / 'status.json', dict(state=state, updatedAt=datetime.now(CST).isoformat(), **extra))
+def progress(base, state, **extra):
+    atomic(base / 'status.json', dict(state=state, updatedAt=datetime.now(CST).isoformat(), **extra))
 
 
 def check_stock(stock, symbol, start, end):
@@ -102,25 +103,38 @@ def plan(pub, calendar, now, core_end):
     return sessions, dates[max(0, dates.index(sessions[0])-240)]
 
 
-def main():
+def read_benchmark(bs, dates):
+    record = query(bs.query_history_k_data_plus, code='sh.000905', fields='date,code,close',
+                   start_date=dates[0], end_date=dates[-1], frequency='d', adjustflag='3')
+    if ([r['date'] for r in record['rows']] != dates or
+            any(r['code'] != 'sh.000905' or not math.isfinite(float(r['close'])) or float(r['close']) <= 0
+                for r in record['rows'])):
+        raise ValueError('中证500基准收盘价不完整或代码不符')
+    return record
+
+
+def main(universe, base):
     import baostock as bs
+    is500 = universe == 'csi500'
+    member_query = bs.query_zz500_stocks if is500 else bs.query_hs300_stocks
+    expected = 500 if is500 else 300
     pub = read(RUNTIME / 'paper-market/daily-records.json')
     calendar_file = RUNTIME / 'calendar.json'
     calendar = read(calendar_file)['dates']
     core = ROOT/'outputs/core-backtest/latest-snapshot.json'
-    core_end = read(core)['period']['end'] if core.exists() else ''
+    core_end = read(core)['period']['end'] if not is500 and core.exists() else ''
     sessions, start = plan(pub, calendar, datetime.now(CST), core_end)
     if not sessions:
-        progress('current', target=pub['target'])
+        progress(base, 'current', target=pub['target'])
         return
     end = sessions[-1]
-    progress('collecting', target=end, processed=0, total=0)
+    progress(base, 'collecting', target=end, processed=0, total=0)
     socket.setdefaulttimeout(15)
     connected = False
     memberships = {}
     try:
         for day in reversed(sessions):
-            path = BASE/'members'/f'{day}.json'
+            path = base/'members'/f'{day}.json'
             if path.exists():
                 record = read(path)
             else:
@@ -129,29 +143,36 @@ def main():
                         if not connected:
                             start_source_worker()
                             connected = True
-                        record = query(bs.query_hs300_stocks, date=day)
+                        record = query(member_query, date=day)
                         break
                     except Exception:
                         if attempt==2:
                             raise
                         time.sleep(2)
                         connected = False
-            if record['parameters'].get('date') != day or record['errorCode'] != '0':
+            if record['method'] != member_query.__name__ or record['parameters'].get('date') != day or record['errorCode'] != '0':
                 raise ValueError(day+' 成分查询回执无效')
-            entry = membership(record, day)
+            entry = membership(record, day, universe=universe)
             if any(not re.fullmatch(r'(?:sh|sz)\.\d{6}', m['code']) for m in entry['members']):
                 raise ValueError(day+' 非法成分代码')
+            if any(date.fromisoformat(v).isoformat() != v for v in entry['versionDates']):
+                raise ValueError(day+' 成分版本日期无效')
             entry['retrievedAt'] = record['retrievedAt']
             memberships[day] = entry
             if not path.exists():
                 atomic(path,record)
                 time.sleep(.18)
             print('成分', day, entry['versionDates'],flush=True)
+        if is500:
+            if not connected:
+                start_source_worker()
+                connected = True
+            benchmark = read_benchmark(bs, [d for d in calendar if start <= d <= end])
     finally:
         if connected:
             bs.logout()
     symbols = sorted({row['code'] for entry in memberships.values() for row in entry['members']})
-    cache = BASE / 'staging' / end
+    cache = base / 'staging' / end
     stocks, failures, todo = {}, [], []
     for symbol in symbols:
         try:
@@ -163,7 +184,7 @@ def main():
             todo.append(symbol)
     total = len(symbols)
     print('窗口', start, end, '交易日',len(sessions),'证券',total,'待补',len(todo),flush=True)
-    progress('collecting', target=end, processed=len(stocks), total=total)
+    progress(base, 'collecting', target=end, processed=len(stocks), total=total)
     if todo:
         with ProcessPoolExecutor(max_workers=3, initializer=start_source_worker) as pool:
             tasks = {pool.submit(collect, symbol, start, end): symbol for symbol in todo}
@@ -177,39 +198,44 @@ def main():
                     failures.append([symbol, str(exc)[:160]])
                 done = len(stocks)+len(failures)
                 if done % 10 == 0 or done == total:
-                    progress('collecting', target=end, processed=done, total=total, failed=len(failures))
+                    progress(base, 'collecting', target=end, processed=done, total=total, failed=len(failures))
                     print(done, '/',total,'失败',len(failures),flush=True)
     if failures:
         raise ValueError('补充数据未完成，保留旧版本。'+str(failures[:3]))
     for day in sessions:
-        count = sum(any(b['date']==day for b in stocks[m['code'][3:]]['bars'])
-                    for m in memberships[day]['members'])
-        if count < 80:
-            for stock in stocks.values():
-                if stock['bars'][-1]['date'] < day:
-                    (cache / (stock['security']+'.json')).unlink(missing_ok=True)
-            raise ValueError(day+' 上游交易状态尚未就绪')
+        missing = [m['code'] for m in memberships[day]['members']
+                   if not any(b['date']==day for b in stocks[m['code'][3:]]['bars'])]
+        if expected-len(missing) < (expected if is500 else 80):
+            for symbol in missing:
+                (cache / (symbol+'.json')).unlink(missing_ok=True)
+            raise ValueError(f'{day} 上游交易状态尚未就绪，缺少{len(missing)}只 {missing[:3]}')
     snapshot = dict(schema=FORMAT, source='baostock', period=dict(start=sessions[0], end=end, warmupStart=start),
-                    universe=dict(id='csi300', expectedMemberCount=300), memberships=memberships, stocks=stocks)
+                    universe=dict(id=universe, expectedMemberCount=expected), memberships=memberships, stocks=stocks)
+    if is500:
+        snapshot['benchmark'] = benchmark
     payload = json.dumps(snapshot, ensure_ascii=False, separators=(',',':'), sort_keys=True, allow_nan=False).encode()
     key = digest(payload)
-    dest = BASE / 'snapshots' / (key+'.json')
+    dest = base / 'snapshots' / (key+'.json')
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_suffix('.tmp')
     tmp.write_bytes(payload)
     tmp.replace(dest)
     if digest(dest.read_bytes()) != key or read(calendar_file)['dates'] != calendar or read(RUNTIME/'paper-market/daily-records.json')['target'] != end:
         raise ValueError('同步期间日历、快照或日K发布版本发生变化，请重试')
-    atomic(BASE/'manifest.json', dict(schema=FORMAT, snapshotId=key, period=snapshot['period'],
+    atomic(base/'manifest.json', dict(schema=FORMAT, snapshotId=key, period=snapshot['period'],
                                     createdAt=datetime.now(CST).isoformat(), stocks=total))
-    progress('ready', target=end, processed=total, total=total, snapshotId=key)
+    progress(base, 'ready', target=end, processed=total, total=total, snapshotId=key)
     print('已同步', end, total, flush=True)
 
 
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--universe', choices=['csi300', 'csi500'], default='csi300')
+    universe = parser.parse_args().universe
+    base = BASE if universe == 'csi300' else BASE / universe
     try:
-        main()
+        main(universe, base)
     except Exception as error:
-        progress('failed', error=str(error)[:300])
+        progress(base, 'failed', error=str(error)[:300])
         raise

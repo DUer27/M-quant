@@ -28,6 +28,7 @@ import { createHistoryPreparation } from './history-preparation.mjs';
 import { createMinuteReadiness } from './minute-readiness.mjs';
 import { createMinuteSourceVerification } from './minute-source-verification.mjs';
 import { createServiceHealth } from './service-health.mjs';
+import { loadChangelog } from './changelog-history.mjs';
 import {isLocalServiceProbe} from './local-service-probe.mjs';
 import { createCandleHistory } from './candle-history.mjs';
 import { createSourceCatalog } from './source-catalog.mjs';
@@ -129,6 +130,7 @@ const tdxCollection = createTdxCollection({projectRoot,platformRoot:root,python:
 const tdxHistory = createTdxHistory({projectRoot,python:pythonExecutable,busy:()=>tdxCollection.status().active});
 const marketData = createMarketDataController({ projectRoot, platformRoot: root, python: pythonExecutable });
 const allMarketData = createAllMarketData({ projectRoot, platformRoot: root, python: pythonExecutable,onCompleted:()=>dailyBundleManager.sync() });
+const screenSync = createScreenSync({projectRoot,python:pythonExecutable});
 let strategyCollection;
 const intradayTrial = createIntradayTrial({ projectRoot, platformRoot: root, python: pythonExecutable,strategyDemand:()=>strategyCollection?.status() });
 const minuteReadiness = createMinuteReadiness({projectRoot});
@@ -155,7 +157,7 @@ const autoScreen=createPaperMarketScreen({projectRoot,dynamic:true,
 const paperResearch=createPaperResearch({projectRoot,catalogProvider:buildExecutionCatalog});
 const paperAutomation=createPaperAutomation({
   catalogProvider:buildExecutionCatalog,screen:autoScreen,research:paperResearch,
-  fetchQuotes:codes=>quoteWorker({projectRoot,python:pythonExecutable,codes}),
+  fetchQuotes:(codes,{onlyProvider}={})=>quoteWorker({projectRoot,python:pythonExecutable,codes,onlyProvider}),
   projectRoot,sourceDesk:paperDesk,marketCenter,timers:process.env.MQUANT_RESEARCH_PREVIEW!=='1',
   signalProvider:profile=>{
     if(profile.sourceKind==='platform')return buildPaperSignal(profile.strategyId);
@@ -9258,7 +9260,11 @@ async function handleApi(req, res, pathname) {
   }
   if (pathname === '/market-data-api/all-market') {
     try {
-      if (req.method === 'GET') { sendJson(res, allMarketData.status()); return true; }
+      if (req.method === 'GET') {
+        const status=allMarketData.status();
+        sendJson(res,{...status,csi500:screenSync.status(status.expansion.published_target)});
+        return true;
+      }
       if (req.method === 'POST') {
         if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) { sendError(res, '只允许从本平台操作全A更新', 403); return true; }
         const body = await readJsonBody(req);
@@ -10410,6 +10416,16 @@ createServer(async (req, res) => {
     sendError(res, '未登录', 401);
     return;
   }
+  if (req.method === 'GET' && (pathname === '/assets/changelog-versions.json' || pathname === '/assets/changelog.json')) {
+    try {
+      const { versions, source } = await loadChangelog();
+      res.setHeader('X-Changelog-Source', source);
+      sendJson(res, versions);
+    } catch {
+      sendError(res, '暂时无法读取更新日志。', 503);
+    }
+    return;
+  }
   if(pathname.startsWith('/api/warehouse/')&&!pathname.startsWith('/api/warehouse/read/'))
     return warehouse.handle(req,res,pathname);
   if(req.method==='GET'&&(/^\/(?:api|[^/]+-api|paper\/api|market-center\/api)\//.test(pathname))){
@@ -10440,7 +10456,7 @@ createServer(async (req, res) => {
     marketData.schedule();
     allMarketData.schedule();
     dailyBundleManager.schedule();
-    createScreenSync({projectRoot,python:pythonExecutable}).schedule();
+    screenSync.schedule();
     warehouse.start();
     paperResearch.schedule();
     intradayTrial.schedule();

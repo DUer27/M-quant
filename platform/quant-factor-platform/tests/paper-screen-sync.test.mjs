@@ -4,8 +4,9 @@ import {mkdtempSync,mkdirSync,writeFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {EventEmitter} from 'node:events';
+import {createHash} from 'node:crypto';
 import {createScreenSync} from '../paper-screen-sync.mjs';
-import {paperWindow,joinPaperRows} from '../paper-screen-reference.mjs';
+import {paperWindow,joinPaperRows,referenceForDay,readSupplement,screenDirectory} from '../paper-screen-reference.mjs';
 
 test('only explicit suspended sessions may supplement a gap, only paper data supplies active sessions',()=>{
   const security='sh.600000',code='600000',days=['2026-12-10','2026-12-11','2026-12-14'];
@@ -25,23 +26,72 @@ test('only explicit suspended sessions may supplement a gap, only paper data sup
   assert.throws(()=>joinPaperRows(meta,window.rows,code),/交易状态/);
 });
 
-test('sync runs once after publication and 18:30, skips already supplied days and coalesces requests',async t=>{
+function fixture(t){
   const projectRoot=mkdtempSync(join(tmpdir(),'mquant-sync-'));
   t.after(()=>rmSync(projectRoot,{recursive:true,force:true}));
   const runtime=join(projectRoot,'outputs/live-market-data'),dir=join(runtime,'paper-screen-sync');
   mkdirSync(join(runtime,'paper-market'),{recursive:true});mkdirSync(join(dir,'snapshots'),{recursive:true});
   const target='2026-12-14';
   writeFileSync(join(runtime,'paper-market/daily-records.json'),JSON.stringify({schema:'mquant.paper-daily-records.v1',target,codes:{'000001':{}}}));
-  let ms=Date.parse(target+'T10:29:59Z'),runs=0;
+  let ms=Date.parse(target+'T10:29:59Z');
+  const runs=[];
   const sync=createScreenSync({projectRoot,now:()=>new Date(ms),python:'python',launch:(python,args)=>{
-    assert.match(args[1],/sync_paper_screen.py$/);runs++;
+    assert.match(args[1],/sync_paper_screen.py$/);assert.equal(args[2],'--universe');runs.push(args[3]);
     const worker=new EventEmitter();setImmediate(()=>worker.emit('close',0));return worker;
   }});
-  await sync.check();assert.equal(runs,0);
-  ms+=1000;await Promise.all([sync.check(),sync.check()]);assert.equal(runs,1);
-  await sync.check();assert.equal(runs,1);
+  return {projectRoot,dir,target,runs,sync,advance:delta=>{ms+=delta;}};
+}
+
+function publish500(root,day,change=()=>{}){
+  const dir=screenDirectory(root,'csi500');
+  mkdirSync(join(dir,'snapshots'),{recursive:true});
+  const members=Array.from({length:500},(_,i)=>({code:'sh.'+(600000+i),updateDate:day}));
+  const stocks=Object.fromEntries(members.map(({code},i)=>[code.slice(3),{security:code,adjustments:[],
+    evidence:{adjustments:{parameters:{end_date:day}}},bars:[{date:day,code,adjustflag:'3',tradestatus:i?'1':'0',isST:'0'}]}]));
+  const schema='paper.screen-reference.v1',period={start:day,end:day};
+  const snapshot={schema,period,source:'baostock',universe:{id:'csi500',expectedMemberCount:500},stocks,
+    memberships:{[day]:{members,versionDates:[day]}},benchmark:{parameters:{code:'sh.000905'},errorCode:'0',rows:[{date:day,code:'sh.000905',close:'5500'}]}};
+  change(snapshot);
+  const bytes=JSON.stringify(snapshot),snapshotId=createHash('sha256').update(bytes).digest('hex');
+  const path=join(dir,'snapshots',snapshotId+'.json');
+  writeFileSync(path,bytes);writeFileSync(join(dir,'manifest.json'),JSON.stringify({schema,period,snapshotId}));
+  return path;
+}
+
+test('one job per index after 18:30, coalescing checks and retrying only missing publications',async t=>{
+  const {projectRoot,dir,target,runs,sync,advance}=fixture(t);
+  await sync.check();assert.deepEqual(runs,[]);
+  advance(1000);await Promise.all([sync.check(),sync.check()]);assert.deepEqual(runs,['csi300','csi500']);
+  await sync.check();assert.equal(runs.length,2);
   const snapshotId='e'.repeat(64);
   writeFileSync(join(dir,'manifest.json'),JSON.stringify({period:{end:target},snapshotId}));
   writeFileSync(join(dir,'snapshots',snapshotId+'.json'),'{}');
-  ms+=31*60_000;await sync.check();assert.equal(runs,1);
+  advance(31*60_000);await sync.check();assert.deepEqual(runs,['csi300','csi500','csi500']);
+  const path=publish500(projectRoot,target);
+  advance(31*60_000);await sync.check();assert.equal(runs.length,3);
+  assert.equal(sync.status(target).state,'ready');assert.equal(sync.status(target).suspended,1);
+  writeFileSync(path,'{}');assert.equal(sync.status(target).state,'invalid');
+  await sync.check();assert.deepEqual(runs,['csi300','csi500','csi500','csi500']);
+});
+
+test('a current CSI 300 archive cannot suppress CSI 500 or fill its missing dates',async t=>{
+  const {projectRoot,target,sync,runs,advance}=fixture(t);
+  const core=join(projectRoot,'outputs/core-backtest');mkdirSync(core,{recursive:true});
+  writeFileSync(join(core,'latest-snapshot.json'),JSON.stringify({period:{end:target}}));
+  advance(1000);await sync.check();assert.deepEqual(runs,['csi500']);
+  publish500(projectRoot,target);
+  assert.equal(readSupplement(projectRoot),null);
+  assert.equal(referenceForDay(projectRoot,target,'csi500').snapshot.memberships[target].members.length,500);
+  assert.throws(()=>referenceForDay(projectRoot,'2026-12-11','csi500'),/缺少已核验中证500/);
+  assert.throws(()=>readSupplement(projectRoot,'../other'),/未支持/);
+});
+
+test('CSI 500 rejects wrong identity, missing states and forward-dated constituents',t=>{
+  const {projectRoot,target}=fixture(t);
+  for(const change of [s=>s.universe.id='csi300',s=>s.memberships[target].members.pop(),
+    s=>s.memberships[target].members[0].updateDate='2026-12-15',s=>s.stocks['600000'].bars=[],
+    s=>s.benchmark.parameters.code='sz.000905',s=>s.stocks['600000'].adjustments=null]){
+    publish500(projectRoot,target,change);
+    assert.throws(()=>readSupplement(projectRoot,'csi500'));
+  }
 });

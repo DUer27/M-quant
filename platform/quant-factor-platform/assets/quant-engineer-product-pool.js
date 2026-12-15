@@ -110,7 +110,7 @@ async function openProduct(productId, showCode = false) {
     const assessment = assessStrategyProduct(product);
     const code = product?.definition?.implementation?.code;
     activeProductId = productId;
-    document.querySelector('[data-view-target="quant-engineer"]')?.click();
+    window.dispatchEvent(new CustomEvent('platform:navigate',{detail:{view:'quant-engineer'}}));
     document.querySelector('#quant-engineer-detail-kind').textContent = assessment.complete ? '组合策略定义' : '待补齐记录';
     document.querySelector('#quant-engineer-detail-title').textContent = product?.name || product?.definition?.name || '未命名记录';
     document.querySelector('#quant-engineer-detail-body').innerHTML = (assessment.complete ? '' : missingNotice(assessment)) + (showCode

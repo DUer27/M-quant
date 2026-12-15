@@ -199,7 +199,7 @@ field('strategy').addEventListener('change',()=>{
     setForm(config);message('已载入该策略的股票池和规则，请求日期、资金与费用设置保留。');}
   updateStrategyState();invalidate();
 });
-field('open-pool').addEventListener('click',()=>{document.querySelector('[data-view-target="research-strategy"]')?.click();document.querySelector('[data-subview-target="strategy-library"]')?.click();});
+field('open-pool').addEventListener('click',()=>{window.dispatchEvent(new CustomEvent('platform:navigate',{detail:{view:'strategy-library'}}));});
 field('check-data').addEventListener('click',async()=>{
   const revision=++state.preflightRevision;
   field('check-data').disabled=true;field('preflight').hidden=false;field('preflight').textContent='正在检查所选策略与真实历史档案，不运行交易。';

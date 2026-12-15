@@ -28,6 +28,13 @@ test('hidden collection pages stop reading, and the detail button only opens the
   const f=fixture();await f.flush();const count=f.calls.length;f.setVisible(false);await f.polls[0]();assert.equal(f.calls.length,count);
   f.field('details').click();assert.equal(f.opened(),1);assert.equal(f.calls.length,count);
 });
+test('CSI 500 reports the current member count separately from all historical securities',async()=>{
+  const f=fixture();await f.flush();
+  const show=async csi500=>{f.setStatus({state:'ready',csi500});await f.ui.refresh();return f.field('csi500').textContent;};
+  assert.ok((await show({state:'collecting',processed:30,total:550})).includes('30 / 550'));
+  assert.match(await show({state:'ready',through:'2026-12-14',sessions:20,members:500,suspended:1,st:0,benchmarkDays:260}),/2026-12-14.*20 个交易日.*500 只.*停牌 1 只.*260 日/);
+  assert.match(await show({state:'failed',through:'2026-12-11'}),/等待重试.*2026-12-11/);
+});
 test('failed status reads retain previous counters and disclose that refresh failed',async()=>{
   const f=fixture();await f.flush();f.setFailure();await f.ui.refresh();assert.equal(f.field('pool').textContent,'500 只');
   assert.equal(f.field('published').textContent,'500 只');assert.equal(f.root.dataset.state,'stale');assert.match(f.field('note').textContent,/保留上次/);

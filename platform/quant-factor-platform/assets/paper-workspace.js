@@ -21,6 +21,7 @@ export function mountPaperWorkspace({root=document.querySelector('#paper-view'),
   }
   function sync(){
     const page=parsePaperHash(host.location.hash);if(!page||!root.classList.contains('active'))return;
+    if(root.dataset.page!==page)root.closest?.('.workspace')?.scrollTo(0,0);
     flow.hidden=page!=='flow';panel.hidden=page==='flow';root.dataset.page=page;
     if(page!=='observe')observationSource=null;
     if(page==='flow')return;
@@ -74,8 +75,8 @@ export function mountPaperWorkspace({root=document.querySelector('#paper-view'),
     const show=()=>{if(!tip)return;tip.textContent=node.dataset.description;tip.hidden=false;node.setAttribute('aria-describedby',tip.id);const box=node.getBoundingClientRect(),size=tip.getBoundingClientRect();tip.style.left=Math.max(12,Math.min(box.left,host.innerWidth-size.width-12))+'px';tip.style.top=(box.bottom+size.height+12<host.innerHeight?box.bottom+8:Math.max(12,box.top-size.height-8))+'px';};
     for(const [event,handler]of [['pointerenter',show],['focus',show],['pointerleave',hideTip],['blur',hideTip],['click',hideTip]]){node.addEventListener(event,handler);tipListeners.push(()=>node.removeEventListener(event,handler));}
   }
-  host.addEventListener('scroll',hideTip);host.addEventListener('hashchange',hideTip);
+  host.addEventListener('scroll',hideTip,true);host.addEventListener('hashchange',hideTip);
   host.addEventListener('keydown',escapeTip);
   host.addEventListener('hashchange',sync);host.addEventListener('platform:viewchange',sync);host.addEventListener('message',message);sync();
-  return {sync,dispose(){for(const entry of frames.values())entry.element.removeEventListener('load',entry.onLoad);tipListeners.forEach(fn=>fn());host.removeEventListener('keydown',escapeTip);host.removeEventListener('scroll',hideTip);host.removeEventListener('hashchange',hideTip);host.removeEventListener('hashchange',sync);host.removeEventListener('platform:viewchange',sync);host.removeEventListener('message',message);}};
+  return {sync,dispose(){for(const entry of frames.values())entry.element.removeEventListener('load',entry.onLoad);tipListeners.forEach(fn=>fn());host.removeEventListener('keydown',escapeTip);host.removeEventListener('scroll',hideTip,true);host.removeEventListener('hashchange',hideTip);host.removeEventListener('hashchange',sync);host.removeEventListener('platform:viewchange',sync);host.removeEventListener('message',message);}};
 }

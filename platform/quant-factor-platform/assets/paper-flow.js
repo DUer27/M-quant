@@ -12,7 +12,9 @@ function setMenu(open) {
 }
 
 menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
-nav.addEventListener('click', () => setMenu(false));
+nav.addEventListener('click', event => {
+  if (event.target.closest('a, button:not(.group-nav)')) setMenu(false);
+});
 window.addEventListener('platform:viewchange', () => setMenu(false));
 nav.parentElement.addEventListener('keydown', event => {
   if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {

@@ -44,10 +44,11 @@ def query(method, **kwargs):
             'retrievedAt':datetime.now(timezone.utc).isoformat(),'rows':rows}
 
 
-def membership(record, day):
+def membership(record, day, *, universe='csi300'):
     rows = record['rows']
-    if len(rows) != 300 or len({r['code'] for r in rows}) != 300:
-        raise ValueError(f'{day}来源未返回300个唯一沪深300成员')
+    count, name = {'csi300': (300, '沪深300'), 'csi500': (500, '中证500')}[universe]
+    if len(rows) != count or len({r['code'][3:] for r in rows}) != count:
+        raise ValueError(f'{day}来源未返回{count}个唯一{name}成员')
     if any(not r.get('updateDate') or r['updateDate'] > day for r in rows):
         raise ValueError(f'{day}成分版本晚于请求日期，禁止用未来或当前名单回填历史')
     return {'date':day,'versionDates':sorted({r['updateDate'] for r in rows}),
