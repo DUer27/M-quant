@@ -42,6 +42,7 @@ import {createPaperBacktest} from './paper-backtest.mjs';
 import {createPaperStep} from './paper-step.mjs';
 import {createPaperAutoSync} from './paper-auto-sync.mjs';
 import {initializeDailyDataBundle} from './daily-data-bundle.mjs';
+import {createDailyWarehouseManager} from './daily-warehouse-manager.mjs';
 import {createDailyBundleManager} from './daily-data-bundle-manager.mjs';
 import {createIndependentDaily} from './independent-daily.mjs';
 import {paperWriteAllowed} from './paper-request-policy.mjs';
@@ -130,6 +131,7 @@ const tdxCollection = createTdxCollection({projectRoot,platformRoot:root,python:
 const tdxHistory = createTdxHistory({projectRoot,python:pythonExecutable,busy:()=>tdxCollection.status().active});
 const marketData = createMarketDataController({ projectRoot, platformRoot: root, python: pythonExecutable });
 const allMarketData = createAllMarketData({ projectRoot, platformRoot: root, python: pythonExecutable,onCompleted:()=>dailyBundleManager.sync() });
+const dailyWarehouse=createDailyWarehouseManager({projectRoot,busy:()=>dailyBundleManager.isBuilding()||allMarketData.status().running});
 const screenSync = createScreenSync({projectRoot,python:pythonExecutable});
 let strategyCollection;
 const intradayTrial = createIntradayTrial({ projectRoot, platformRoot: root, python: pythonExecutable,strategyDemand:()=>strategyCollection?.status() });
@@ -9258,6 +9260,11 @@ async function handleApi(req, res, pathname) {
     sendJson(res, marketData.status());
     return true;
   }
+  if (pathname === '/market-data-api/daily-warehouse') {
+    if (req.method === 'GET') sendJson(res,dailyWarehouse.status());
+    else sendError(res,'日K仓库仅支持查询',405);
+    return true;
+  }
   if (pathname === '/market-data-api/all-market') {
     try {
       if (req.method === 'GET') {
@@ -10456,6 +10463,7 @@ createServer(async (req, res) => {
     marketData.schedule();
     allMarketData.schedule();
     dailyBundleManager.schedule();
+    dailyWarehouse.schedule();
     screenSync.schedule();
     warehouse.start();
     paperResearch.schedule();

@@ -15,6 +15,8 @@ test('new datasets, overrides, lost files and recovery survive repeated scans',a
     writeFileSync(file,value);return file;
   }
   add('other/incoming/季报.xlsx');add('outputs/live-market-data/paper-ai/ledger.json');
+  add('outputs/live-market-data/daily-warehouse/current.json');
+  add('outputs/live-market-data/daily-warehouse/test.sqlite');
   add('newFolder/extra/xyz.json');add('misc/.env.local');add('outputs/qa/paper-market/daily.csv');
   const bar=add('unknown/kline/600000.csv','date,close');
   const run=api.scan();assert.equal(api.scan(),run);

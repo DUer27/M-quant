@@ -1,10 +1,9 @@
 import {warehousePath} from '../warehouse-paths.mjs';
-import {existsSync,readFileSync} from 'node:fs';
+import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {readCoreSnapshot,prepareCoreConfig,validateCoreData,CORE_WINDOW} from './core-data.mjs';
-import {readDailyUpdate} from '../paper-daily-update.mjs';
-import {validateUnifiedHistory} from '../paper-unified-history.mjs';
+import {withDailyReader} from '../daily-warehouse.mjs';
 import {PAPER_INPUT_STRATEGIES,paperRowsHash} from './paper-input-contract.mjs';
 
 const sha=value=>createHash('sha256').update(value).digest('hex');
@@ -69,38 +68,37 @@ export function auditPaperInput({projectRoot,period={},strategyId=PAPER_INPUT_ST
     factorRebuild:{scriptSha256:script?sha(script):null,formulaSha256:reference.formula.formulaSha256,recomputed:false},stocks:{},counts:{stocks:result.coverage.stocks,paperRows:0,suspensionRows:0}};
   const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(new Date());
   const stocks=Object.entries(snapshot.stocks).sort(([a],[b])=>a.localeCompare(b)),beforePrices=blockerCount;
-  for(const [code,stock]of stocks){
-    const before=blockerCount;
-    try{
-      const receipt=publication.codes[code];
-      if(!receipt||receipt.checked_through<range.end)throw blocked(code+'尚无覆盖回测结束日的模拟盘核验回执，不能移除该历史成员');
-      const file=join(runtime,'unified-history',code+'.json');let base=null,baseHash=null;
-      if(existsSync(file)){const bytes=readFileSync(file);base=JSON.parse(bytes);baseHash=sha(bytes);}
-      if(baseHash!==receipt.fingerprint?.base)throw blocked(code+'模拟盘基包与发布回执不一致');
-      const saved=readDailyUpdate(runtime,code,base,{fingerprint:receipt.fingerprint});validateUnifiedHistory(saved,code,today,{closedThrough:publication.target});
-      if(receipt.code!==code||receipt.rows!==saved.rows.length||receipt.data_date!==saved.rows.at(-1)?.d)throw blocked(code+'模拟盘发布回执与实际条数或末日不一致');
-      const paper=new Map(saved.rows.map(row=>[row.d,row]));
-      stock.bars=stock.bars.map(meta=>{
-        const gap=message=>add('PAPER_ROW_INVALID',code+' '+meta.date+message,{stock:code,date:meta.date});
-        if(!['0','1'].includes(meta.tradestatus)||!['0','1'].includes(meta.isST)||meta.adjustflag!=='3'){gap('历史状态审计缺失');return meta;}
-        if(meta.tradestatus==='0'){
-          if(paper.has(meta.date)&&paper.get(meta.date).volume_shares>0)gap('模拟盘成交与已审计停牌状态冲突');
-          binding.counts.suspensionRows++;return {...meta,marketSource:'audited_suspension'};
-        }
-        const actual=paper.get(meta.date);
-        if(!actual){gap('交易日缺少模拟盘日K，不以审计基准行情替代');return meta;}
-        if(['open','high','low','close'].some((field,i)=>Math.abs(actual[['o','h','l','c'][i]]-Number(meta[field]))>.011))gap('模拟盘原价与审计基准存在来源差异');
-        if(Math.abs(actual.volume_shares-Number(meta.volume))>101)gap('模拟盘成交量与审计基准差异超出整手精度');
-        if(!Number.isFinite(actual.amount)||actual.amount<0||Math.abs(actual.amount-Number(meta.amount))>Math.max(10000,Number(meta.amount)*.0001))gap('成交额缺失或单位/来源核对未通过');
-        binding.counts.paperRows++;
-        return {...meta,open:actual.o,high:actual.h,low:actual.l,close:actual.c,volume:actual.volume_shares,amount:actual.amount,marketSource:'paper_daily'};
-      });
-      stock.evidence={paperDaily:{provider:'mquant.unified.daily.raw',fingerprint:receipt.fingerprint,runId:receipt.run_id,checkedThrough:receipt.checked_through},metadata:{snapshotId:metadata.snapshotId,evidence:reference.stocks[code].evidence}};
-      binding.stocks[code]={base:baseHash,overlay:receipt.fingerprint.overlay,receiptRunId:receipt.run_id,checkedThrough:receipt.checked_through,rowsSha256:paperRowsHash(stock.bars)};
-    }catch(error){add('PAPER_STOCK_UNAVAILABLE',error.message,{stock:code});}
-    result.coverage.checkedStocks++;if(blockerCount>before)result.coverage.failedStocks++;
-    if(result.coverage.checkedStocks%10===0)onProgress({phase:'paper_prices',processed:result.coverage.checkedStocks,total:stocks.length});
-  }
+  withDailyReader({runtime,publication,publicationHash:binding.publicationSha256,today},reader=>{
+    for(const [code,stock]of stocks){
+      const before=blockerCount;
+      try{
+        const receipt=publication.codes[code];
+        if(!receipt||receipt.checked_through<range.end)throw blocked(code+'尚无覆盖回测结束日的模拟盘核验回执，不能移除该历史成员');
+        const saved=reader.get(code,{start:stock.bars[0]?.date,end:range.end});
+        const baseHash=receipt.fingerprint.base;
+        const paper=new Map(saved.rows.map(row=>[row.d,row]));
+        stock.bars=stock.bars.map(meta=>{
+          const gap=message=>add('PAPER_ROW_INVALID',code+' '+meta.date+message,{stock:code,date:meta.date});
+          if(!['0','1'].includes(meta.tradestatus)||!['0','1'].includes(meta.isST)||meta.adjustflag!=='3'){gap('历史状态审计缺失');return meta;}
+          if(meta.tradestatus==='0'){
+            if(paper.has(meta.date)&&paper.get(meta.date).volume_shares>0)gap('模拟盘成交与已审计停牌状态冲突');
+            binding.counts.suspensionRows++;return {...meta,marketSource:'audited_suspension'};
+          }
+          const actual=paper.get(meta.date);
+          if(!actual){gap('交易日缺少模拟盘日K，不以审计基准行情替代');return meta;}
+          if(['open','high','low','close'].some((field,i)=>Math.abs(actual[['o','h','l','c'][i]]-Number(meta[field]))>.011))gap('模拟盘原价与审计基准存在来源差异');
+          if(Math.abs(actual.volume_shares-Number(meta.volume))>101)gap('模拟盘成交量与审计基准差异超出整手精度');
+          if(!Number.isFinite(actual.amount)||actual.amount<0||Math.abs(actual.amount-Number(meta.amount))>Math.max(10000,Number(meta.amount)*.0001))gap('成交额缺失或单位/来源核对未通过');
+          binding.counts.paperRows++;
+          return {...meta,open:actual.o,high:actual.h,low:actual.l,close:actual.c,volume:actual.volume_shares,amount:actual.amount,marketSource:'paper_daily'};
+        });
+        stock.evidence={paperDaily:{provider:'mquant.unified.daily.raw',fingerprint:receipt.fingerprint,runId:receipt.run_id,checkedThrough:receipt.checked_through},metadata:{snapshotId:metadata.snapshotId,evidence:reference.stocks[code].evidence}};
+        binding.stocks[code]={base:baseHash,overlay:receipt.fingerprint.overlay,receiptRunId:receipt.run_id,checkedThrough:receipt.checked_through,rowsSha256:paperRowsHash(stock.bars)};
+      }catch(error){add('PAPER_STOCK_UNAVAILABLE',error.message,{stock:code});}
+      result.coverage.checkedStocks++;if(blockerCount>before)result.coverage.failedStocks++;
+      if(result.coverage.checkedStocks%10===0)onProgress({phase:'paper_prices',processed:result.coverage.checkedStocks,total:stocks.length});
+    }
+  });
   Object.assign(result.coverage,{paperRows:binding.counts.paperRows,suspensionRows:binding.counts.suspensionRows});
   check('prices','已发布日K、SHA与逐行核对',blockerCount===beforePrices?'passed':'blocked',`${result.coverage.checkedStocks}只已检查，${result.coverage.failedStocks}只有缺口；交易日日K ${binding.counts.paperRows}条，明确停牌估值 ${binding.counts.suspensionRows}条`);
   try{if(sha(readFileSync(publicationFile))!==binding.publicationSha256||readCoreSnapshot(projectRoot).manifest.snapshotId!==metadata.snapshotId)throw blocked('检查期间发布或审计版本已改变，请重新检查；已有冻结输入保留');}

@@ -19,13 +19,29 @@ export function mergeDailyUpdate(base,overlay,code){
     target_start:base?.target_start||overlay.target_start,as_of:ordered.at(-1)?.d,first_date:ordered[0]?.d,last_date:ordered.at(-1)?.d,count:ordered.length,rows:ordered,
     daily_update:{run_id:overlay.run_id,checked_through:overlay.checked_through}};
 }
+// Load and hash the same bytes once, even when both the receipt and overlay bind the base.
+export function readDailySource(runtime,code,receipt){
+  if(typeof code!=='string'||!/^\d{6}$/.test(code))throw Error('日增量股票代码无效');
+  const file=join(runtime,'unified-history',code+'.json');
+  const info=statSync(file,{throwIfNoEntry:false});
+  if(info?.size>12*1024*1024)throw Error('合并历史文件过大');
+  if(receipt&&!receipt.fingerprint)throw Error('已发布日K数据指纹无效');
+  const bytes=info?readFileSync(file):null;
+  return applyDailyUpdate(runtime,code,bytes?JSON.parse(bytes):null,receipt?.fingerprint,bytes?sha(bytes):null);
+}
+
 export function readDailyUpdate(runtime,code,base,{fingerprint}={}){
   if(!/^\d{6}$/.test(code))throw Error('日增量股票代码无效');
+  let baseHash=null;
+  try{baseHash=sha(readFileSync(join(runtime,'unified-history',code+'.json')));}catch(error){if(error.code!=='ENOENT')throw error;}
+  return applyDailyUpdate(runtime,code,base,fingerprint,baseHash);
+}
+
+function applyDailyUpdate(runtime,code,base,fingerprint,baseHash){
   let entry;
   if(fingerprint!==undefined){
     if(!fingerprint||!Object.hasOwn(fingerprint,'base')||!Object.hasOwn(fingerprint,'overlay')||![fingerprint.base,fingerprint.overlay].every(value=>value===null||typeof value==='string'&&/^[a-f0-9]{64}$/.test(value)))throw Error('已发布日K数据指纹无效');
-    let actual=null;try{actual=sha(readFileSync(join(runtime,'unified-history',code+'.json')));}catch(error){if(error.code!=='ENOENT')throw error;}
-    if(actual!==fingerprint.base)throw Error('模拟盘日K记录与已保存数据指纹不一致，等待重新核验');
+    if(baseHash!==fingerprint.base)throw Error('模拟盘日K记录与已保存数据指纹不一致，等待重新核验');
     // An unfinished new collection must not replace an approved immutable version.
     if(fingerprint.overlay===null)return base;
     entry={file:`overlays/${code}.${fingerprint.overlay}.json`,sha256:fingerprint.overlay};
@@ -37,8 +53,7 @@ export function readDailyUpdate(runtime,code,base,{fingerprint}={}){
   const directory=resolve(runtime,'daily-updates'),path=resolve(directory,entry.file||'');
   if(!path.startsWith(directory+sep)||!/[a-f0-9]{64}/.test(entry.sha256)||entry.file!==`overlays/${code}.${entry.sha256}.json`||statSync(path).size>12*1024*1024)throw Error('日增量文件路径或大小无效');
   const bytes=readFileSync(path);if(sha(bytes)!==entry.sha256)throw Error('日增量SHA-256核验失败');
-  const overlay=JSON.parse(bytes);let baseHash=null;
-  try{baseHash=sha(readFileSync(join(runtime,'unified-history',code+'.json')));}catch(error){if(error.code!=='ENOENT')throw error;}
+  const overlay=JSON.parse(bytes);
   if(overlay.base_sha256!==baseHash)throw Error('日增量与当前历史基包不匹配，等待重核');
   return mergeDailyUpdate(base,overlay,code);
 }

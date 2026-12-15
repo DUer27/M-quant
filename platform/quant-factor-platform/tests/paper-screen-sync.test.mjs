@@ -95,3 +95,39 @@ test('CSI 500 rejects wrong identity, missing states and forward-dated constitue
     assert.throws(()=>readSupplement(projectRoot,'csi500'));
   }
 });
+
+test('中证500窗口按当日成分读取，只有连续核验停牌允许价格回执早于查询日',async t=>{
+  const {projectRoot,target}=fixture(t),runtime=join(projectRoot,'outputs/live-market-data');
+  const {withIndexWindow}=await import('../index-daily-window.mjs');
+  const {buildDailyWarehouse}=await import('../daily-warehouse-builder.mjs');
+  const code='600000',security='sh.'+code,days=['2026-12-10','2026-12-11',target];
+  const saved={schema:'mquant.unified-history.v1',provider:'mquant.unified.daily.raw',code,adjust:'none',volume_unit:'shares',amount_unit:'yuan',
+    target_start:days[0],as_of:days[0],count:1,rows:[{d:days[0],o:10,h:10,l:10,c:10,volume_shares:100,amount:1000}]};
+  mkdirSync(join(runtime,'unified-history'));
+  const bytes=JSON.stringify(saved),base=createHash('sha256').update(bytes).digest('hex');
+  writeFileSync(join(runtime,'unified-history',code+'.json'),bytes);
+  writeFileSync(join(runtime,'calendar.json'),JSON.stringify({dates:days}));
+  writeFileSync(join(runtime,'paper-market/daily-records.json'),JSON.stringify({schema:'mquant.paper-daily-records.v1',target,
+    codes:{[code]:{code,rows:1,checked_through:days[0],data_date:days[0],fingerprint:{base,overlay:null}}}}));
+  const options={projectRoot,universe:'csi500',asOf:target,sessions:3,now:new Date(target+'T20:00:00+08:00')};
+  buildDailyWarehouse(options);
+  const publish=(active=false)=>publish500(projectRoot,target,s=>{
+    s.stocks[code].bars=days.map((date,i)=>({date,code:security,open:'10',high:'10',low:'10',close:'10',adjustflag:'3',
+      isST:'0',volume:'',amount:'',tradestatus:i===0||active&&i===1?'1':'0'}));
+    s.stocks[code].adjustments=[{code:security,dividOperateDate:'2026-12-15',backAdjustFactor:2}];
+  });
+  publish();
+  withIndexWindow(options,({get,members,stats})=>{
+    assert.equal(members.size,500);
+    assert.throws(()=>get('000001'),/成分/);
+    const data=get(code);
+    assert.deepEqual(data.suspensions,days.slice(1));
+    assert.deepEqual(data.raw.map(row=>row.volume),[100,0,0]);
+    assert.deepEqual(data.adjustments,[]);
+    assert.equal(stats.indexed,1);
+  });
+  assert.throws(()=>withIndexWindow({...options,now:target+'T17:00:00+08:00'},()=>{}),/可见/);
+  assert.throws(()=>withIndexWindow({...options,asOf:days[0]},()=>{}),/成分/);
+  publish(true);
+  assert.throws(()=>withIndexWindow(options,({get})=>get(code)),/停牌/);
+});

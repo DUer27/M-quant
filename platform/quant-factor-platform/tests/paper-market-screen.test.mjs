@@ -11,6 +11,7 @@ import {createPaperDesk} from '../paper-desk.mjs';
 import {computeKlineFactors} from '../backtest/kline-factors.mjs';
 import {rankKlineCandidates} from '../backtest/adapters/kline-confirmation.mjs';
 import {deskUI} from './paper-desk-ui-harness.mjs';
+import {buildDailyWarehouse} from '../daily-warehouse-builder.mjs';
 import {createScreenCoverage} from '../paper-screen-coverage.mjs';
 import {paperHash} from '../paper-execution.mjs';
 
@@ -53,6 +54,12 @@ test('paper data augments archived dates, respects publication hashes and reject
   assert.equal(r.universe.eligible,82);
   assert.equal(r.provenance.priceSource,'paper-daily');
   assert.equal(r.provenance.referenceId,key);
+  buildDailyWarehouse({projectRoot:root,now:new Date(day+'T19:00:00+08:00')});
+  const indexed=runMarketScreen({projectRoot:root,id:r.id,query:r.query,now:r.createdAt});
+  assert.deepEqual(indexed,r);
+  assert.throws(()=>runMarketScreen({projectRoot:root,id:r.id,query:r.query,now:r.createdAt,
+    onProgress:()=>put(file,{...data,source:'changed'})}),/SHA/);
+  put(file,data);
   const basePath=join(runtime,'unified-history/600000.json');
   const base=JSON.parse(readFileSync(basePath));base.rows.at(-1).c-=.01;put(basePath,base);
   assert.equal(run().universe.eligible,81);
