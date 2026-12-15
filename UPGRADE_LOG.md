@@ -2,11 +2,20 @@
 
 > This file is the human-readable upgrade ledger. Every meaningful platform, data, factor, or strategy change should be recorded here with the matching local git commit.
 
+## 2026-12-15 · 模拟盘权益明细与更新日志
+
+- `54e38b3c`　模拟盘权益曲线支持逐点查看权益变动、累计盈亏、区间成交和费用。
+- `d70da1a4`　更新日志改由左下角按钮打开，保留搜索、月份筛选和原有书签。
+- 截至 `d70da1a4`，已对照 GitHub 主分支核对 287 次提交，含 38 次合并。按北京时间的提交日期归入 44 个日志版本。`v2026.12.15` 这类编号仅用于检索日志，GitHub 标签和各模块版本另见当天说明。
+- 页面首次打开日志时，服务读取本机 `origin/main`。GitHub Desktop 获取主分支后，刷新页面即可看到新提交。同一天的提交归入已有版本，新日期自动建立版本。新增内容先显示原始提交标题，已编辑的中文摘要保留。此过程不访问网络，不写入仓库。
+- 未安装 Git、缺少完整历史或本机主分支缺少已归档提交时，页面显示随应用分发的离线快照。更新快照时，在仓库根目录运行 `node tools/update_changelog.mjs`，核对 `platform/quant-factor-platform/assets/changelog.json` 中的 `title` 和 `changes`，再用 `node tools/update_changelog.mjs --check` 校验记录。
+
 ## 2026-12-14 · 模拟盘独立账户、行情巡检与日K同步
 
 - `deb7afed`　新增策略和 AI 独立模拟账户、自动模拟流程、全市场巡检与报价校验。改进分钟图、账户配置和内嵌导航。详见[自动模拟交易](docs/paper-automation.md)。
 - `28558568`　补充 12 月 14 日三轮日K快照与九个增量分包。最新快照 `6536456f` 提供 5,575 只股票的历史，目标日 5,568 只通过核验。全市场核查范围 5,582 只，另有 14 只仍待核实。
 - `9649ca00`　合并远端主分支，保留导入策略、可搜索更新日志、行情单股加载与压缩。已通过 652 项 Node 和 112 项 Python 定向测试。
+- `181feff4`　沪深 300 K 线辅助确认与 MACD 动量策略新增本地模拟版本，支持复权日线研究、独立观察与准入复核。原策略的准入状态保持不变。
 
 ## 2026-12-14 · 模拟盘全A行情按需加载
 
@@ -19,7 +28,6 @@
 
 - 点击左下角的「更新日志」小按钮，或访问 `/#changelog`，在屏幕中央打开日志弹窗。按月份、关键词或提交编号查找更新，展开某天可查看提交时间、原始标题和 GitHub 链接。
 - 首批记录来自 GitHub Desktop 仓库的 `origin/main`，截至 `c61249ed` 共 43 天、275 次提交，其中 37 次合并单独标记。按北京时间的 Git 提交日期归档，实际推送和部署时间可能不同。
-- 页面只读取随应用分发的 `platform/quant-factor-platform/assets/changelog.json`。维护时先在 GitHub Desktop 获取最新主分支，再从仓库根目录运行 `node tools/update_changelog.mjs`。核对新增标题，在 JSON 中编辑当天的 `title` 和 `changes`，最后运行 `node tools/update_changelog.mjs --check` 核对原始提交记录。重新生成会保留已有中文摘要。
 
 ## 2026-12-12 · 回测图表逐日生成与只读进度条
 

@@ -28,6 +28,7 @@ import { createHistoryPreparation } from './history-preparation.mjs';
 import { createMinuteReadiness } from './minute-readiness.mjs';
 import { createMinuteSourceVerification } from './minute-source-verification.mjs';
 import { createServiceHealth } from './service-health.mjs';
+import { loadChangelog } from './changelog-history.mjs';
 import {isLocalServiceProbe} from './local-service-probe.mjs';
 import { createCandleHistory } from './candle-history.mjs';
 import { createSourceCatalog } from './source-catalog.mjs';
@@ -10366,6 +10367,16 @@ createServer(async (req, res) => {
     return;
   }
   if (handlePaperRequest(req, res, pathname)) return;
+  if (req.method === 'GET' && pathname === '/assets/changelog.json') {
+    try {
+      const { days, source } = await loadChangelog();
+      res.setHeader('X-Changelog-Source', source);
+      sendJson(res, days);
+    } catch {
+      sendError(res, '暂时无法读取更新日志。', 503);
+    }
+    return;
+  }
   const isApiRequest = pathname.startsWith('/api/')
     || pathname === '/paper/api/intraday'
     || pathname.startsWith('/factor-activity-api/')

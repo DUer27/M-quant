@@ -6,7 +6,7 @@ export function filterChangelog(days, month, query) {
   const key = normalize(query);
   return days.filter(day => {
     if (!day.date.startsWith(month)) return false;
-    if (!key || [day.date, day.title, ...day.changes].some(text => normalize(text).includes(key))) return true;
+    if (!key || [day.date, day.version || '', day.title, ...day.changes].some(text => normalize(text).includes(key))) return true;
     return day.commits.some(({ id, subject }) => id.startsWith(key) || normalize(subject).includes(key));
   });
 }
@@ -20,8 +20,9 @@ function element(tag, text, className) {
 
 function renderDay(day, latest, query) {
   const article = element('article', '', 'changelog-day');
-  const date = element('time', day.date);
+  const date = element('time', day.version || day.date);
   date.dateTime = day.date;
+  date.title = day.date + ' · 按北京时间的提交日期归档';
   const body = element('div', '', 'changelog-body');
   const title = element('h3', day.title);
   if (latest) title.append(element('span', '最新', 'changelog-latest'));
@@ -66,13 +67,14 @@ export function mountChangelog(root, trigger) {
   const retry = root.querySelector('[data-changelog-retry]');
   let days;
   let loading = false;
+  let offline = false;
 
   function render() {
     const query = normalize(search.value);
     const visible = filterChangelog(days, month.value, query);
     const count = visible.reduce((sum, day) => sum + day.commits.length, 0);
     status.textContent = visible.length
-      ? `${visible.length} 个更新日 · ${count} 次提交 · 北京时间`
+      ? `${visible.length} 个日志版本 · ${count} 次提交 · 北京时间${offline ? ' · 离线快照' : ''}`
       : '没有符合条件的更新，请更换关键词或月份。';
     reset.hidden = !query && !month.value;
     list.replaceChildren(...visible.map(day => renderDay(day, day === days[0], query)));
@@ -87,6 +89,7 @@ export function mountChangelog(root, trigger) {
     try {
       const response = await fetch('/assets/changelog.json');
       if (!response.ok) throw new Error('加载失败');
+      offline = response.headers.get('X-Changelog-Source') !== 'origin/main';
       days = await response.json();
       if (!Array.isArray(days) || !days.length) throw new Error('没有日志');
       const months = new Set(days.map(day => day.date.slice(0, 7)));

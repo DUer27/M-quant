@@ -82,10 +82,10 @@ html:has(.changelog-panel[open]) { overflow: hidden; }
 .changelog-list { padding: 0 26px; overflow-y: auto; overscroll-behavior: contain; }
 .changelog-day {
   display: grid;
-  grid-template-columns: 114px minmax(0, 1fr);
+  grid-template-columns: 124px minmax(0, 1fr);
   font-variant-numeric: tabular-nums;
 }
-.changelog-day > time { padding-top: 25px; font-size: 14px; line-height: 24px; color: var(--muted); font-weight: 600; }
+.changelog-day > time { padding-top: 25px; font-size: 14px; line-height: 24px; color: var(--primary); font-weight: 600; }
 .changelog-body { position: relative; padding: 24px 0 24px 28px; overflow-wrap: anywhere; }
 .changelog-body::before {
   content: '';
