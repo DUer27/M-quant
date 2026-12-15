@@ -126,13 +126,7 @@ function renderBusy() {
 }
 
 function jump(view, anchor) {
-  const direct = document.querySelector(`[data-view-target="${view}"]`);
-  if (direct) direct.click();
-  else {
-    const group = ['backtest-center', 'factor-activity'].includes(view) ? 'evidence-retest' : 'research-strategy';
-    document.querySelector(`[data-view-target="${group}"]`)?.click();
-    document.querySelector(`[data-subview-target="${view}"]`)?.click();
-  }
+  window.dispatchEvent(new CustomEvent('platform:navigate', {detail:{view}}));
   if (anchor) {
     const target = document.getElementById(anchor);
     const details = target?.closest('details');
@@ -548,12 +542,18 @@ function renderExplanationView() {
   }
 }
 
+function workspaceScroller() {
+  const workspace = document.querySelector('.workspace');
+  return getComputedStyle(workspace).overflowY === 'auto' ? workspace : document.scrollingElement;
+}
+
 function rememberExplanationOrigin(trigger) {
   const view = document.querySelector('.view.active');
   if (!view || view.id === 'model-explanation-view') return;
+  const scroller = workspaceScroller();
   state.explanationOrigin = {
-    view: view.id.replace(/-view$/, ''), x: window.scrollX, y: window.scrollY,
-    trigger: trigger || document.activeElement,
+    view: view.id.replace(/-view$/, ''), x: scroller.scrollLeft, y: scroller.scrollTop,
+    hash: window.location.hash, trigger: trigger || document.activeElement,
   };
 }
 
@@ -571,7 +571,7 @@ function openExplanation(section, source, factorId, trigger) {
   state.openingExplanation = true;
   try { jump('model-explanation'); } finally { state.openingExplanation = false; }
   renderExplanationView();
-  window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  workspaceScroller().scrollTo(0, 0);
   focusExplanationHeading();
 }
 
@@ -602,7 +602,7 @@ document.addEventListener('click', (event) => {
   // Wait for the application's navigation handler before reading visibility.
   window.requestAnimationFrame(() => {
     renderExplanationView();
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    workspaceScroller().scrollTo(0, 0);
     focusExplanationHeading();
   });
 }, true);
@@ -625,9 +625,12 @@ document.addEventListener('click', (event) => {
   }
   if (event.target.closest?.('[data-rm-explanation-back]')) {
     const origin = state.explanationOrigin;
+    if (origin?.hash && ['paper','data-collection'].includes(origin.view)) {
+      window.history.replaceState(null, '', origin.hash);
+    }
     jump(origin?.view || 'research-pipeline');
     window.requestAnimationFrame(() => {
-      window.scrollTo({ left: origin?.x || 0, top: origin?.y || 0, behavior: 'auto' });
+      workspaceScroller().scrollTo(origin?.x || 0, origin?.y || 0);
       if (origin?.trigger?.isConnected) origin.trigger.focus({ preventScroll: true });
     });
     return;

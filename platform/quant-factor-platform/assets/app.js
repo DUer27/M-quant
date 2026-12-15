@@ -80,6 +80,7 @@ const elements = {
   librarySourceFile: document.querySelector('#library-source-file'),
   librarySourceKind: document.querySelector('#library-source-kind'),
   libraryUnavailableCount: document.querySelector('#library-unavailable-count'),
+  workspace: document.querySelector('.workspace'),
   navButtons: document.querySelectorAll('.nav button[data-view-target]'),
   subnavButtons: document.querySelectorAll('[data-subview-target]'),
   subnavs: document.querySelectorAll('[data-view-subnav]'),
@@ -3792,13 +3793,9 @@ function updatePositionStressKlineTooltip(event) {
 
 const viewGroups = {
   'research-strategy': {
-    defaultView: 'research-agent',
-    subnav: 'research-strategy',
     views: ['research-agent', 'factor-library', 'strategy-library', 'research-pipeline'],
   },
   'evidence-retest': {
-    defaultView: 'backtest-center',
-    subnav: 'evidence-retest',
     views: ['backtest-center', 'factor-activity'],
   },
 };
@@ -3812,44 +3809,44 @@ function groupForView(viewName) {
   return Object.entries(viewGroups).find(([, group]) => group.views.includes(viewName))?.[0] || null;
 }
 
+function expandNavGroup(groupName) {
+  elements.navButtons.forEach((button) => {
+    if (button.classList.contains('group-nav')) {
+      button.setAttribute('aria-expanded', String(button.dataset.viewTarget === groupName));
+    }
+  });
+  elements.subnavs.forEach((subnav) => {
+    subnav.hidden = subnav.dataset.viewSubnav !== groupName;
+  });
+}
+
 function showView(viewName) {
   const groupName = viewGroups[viewName] ? viewName : groupForView(viewName);
-  const resolvedView = groupName
-    ? (viewGroups[groupName].defaultView && viewGroups[groupName].views.includes(viewName)
-      ? viewName
-      : activeGroupViews[groupName] || viewGroups[groupName].defaultView)
-    : viewName;
-
+  const resolvedView = viewGroups[viewName] ? activeGroupViews[viewName] : viewName;
+  const target = document.getElementById(resolvedView + '-view');
+  if (!target?.classList.contains('view')) return;
   if (groupName) activeGroupViews[groupName] = resolvedView;
 
-  elements.views.forEach((view) => {
-    view.classList.toggle('active', view.id === `${resolvedView}-view`);
-  });
-
+  if (!target.classList.contains('active')) elements.workspace.scrollTo(0, 0);
+  elements.views.forEach((view) => view.classList.toggle('active', view === target));
+  expandNavGroup(groupName);
   elements.navButtons.forEach((button) => {
-    const target = button.dataset.viewTarget;
-    button.classList.toggle('active', target === (groupName || resolvedView));
+    const name = button.dataset.viewTarget;
+    button.classList.toggle('active', name === (groupName || resolvedView));
+    button.setAttribute('aria-current', name === resolvedView ? 'page' : 'false');
   });
-  document.querySelector('.paper-nav-link')?.classList.toggle('active',resolvedView==='paper');
-
-  elements.subnavs.forEach((subnav) => {
-    const isVisible = groupName && subnav.dataset.viewSubnav === groupName;
-    subnav.hidden = !isVisible;
-  });
-
+  const paper = document.querySelector('.paper-nav-link');
+  paper.classList.toggle('active', resolvedView === 'paper');
+  paper.setAttribute('aria-current', resolvedView === 'paper' ? 'page' : 'false');
   elements.subnavButtons.forEach((button) => {
     const isActive = button.dataset.subviewTarget === resolvedView;
     button.classList.toggle('active', isActive);
-    button.setAttribute('aria-selected', String(isActive));
+    button.setAttribute('aria-current', isActive ? 'page' : 'false');
   });
-  const linkedHash = resolvedView === 'backtest-center' ? '#investor-research'
-    : ['data-collection', 'factor-activity', 'paper'].includes(resolvedView) ? `#${resolvedView}` : null;
-  const currentDeepLink = typeof parseDeepLinkHash === 'function' ? parseDeepLinkHash(window.location.hash) : (window.location.hash === '#data-collection' ? 'data-collection' : window.location.hash === '#factor-activity' ? 'factor-activity' : window.location.hash === '#investor-research' ? 'backtest-center' : null);
-  if (linkedHash && currentDeepLink !== resolvedView) {
-    window.history.replaceState(null, '', linkedHash);
-  } else if (!linkedHash && currentDeepLink) {
-    window.history.replaceState(null, '', window.location.pathname + window.location.search);
-  }
+
+  const url = workspaceUrl(resolvedView, window.location);
+  if (url !== null) window.history.replaceState(null, '', url);
+  requestAnimationFrame(syncCollapsibleData);
   window.dispatchEvent(new CustomEvent('platform:viewchange', { detail: { view: resolvedView } }));
 }
 
@@ -4195,9 +4192,6 @@ function handleStrategyCardClick(event) {
     const strategyId = stressButton.dataset.positionStressStrategy;
     currentPositionStressExplicitStrategyId = strategyId;
     showView('position-stress');
-    elements.navButtons.forEach((button) => {
-      button.classList.toggle('active', button.dataset.viewTarget === 'position-stress');
-    });
     renderPositionStressCatalog(currentPositionStressCatalog || { strategies: [], current: null });
     if (currentPositionStressReport) renderPositionStress(currentPositionStressReport);
     elements.positionStressMessage.textContent = '已选择策略，点击运行生成选股和压测结果。';
@@ -4680,17 +4674,24 @@ elements.operationsStrategyDetailDialog?.addEventListener('click', (event) => {
 
 elements.navButtons.forEach((button) => {
   button.addEventListener('click', () => {
-    showView(button.dataset.viewTarget);
-    requestAnimationFrame(syncCollapsibleData);
+    const name = button.dataset.viewTarget;
+    if (viewGroups[name]) {
+      const expanded = button.getAttribute('aria-expanded') === 'true';
+      const mobileMenuOpen = document.getElementById('paper-menu').getAttribute('aria-expanded') === 'true';
+      if (expanded || mobileMenuOpen) {
+        expandNavGroup(expanded ? null : name);
+        return;
+      }
+    }
+    showView(name);
   });
 });
 
 elements.subnavButtons.forEach((button) => {
-  button.addEventListener('click', () => {
-    showView(button.dataset.subviewTarget);
-    requestAnimationFrame(syncCollapsibleData);
-  });
+  button.addEventListener('click', () => showView(button.dataset.subviewTarget));
 });
+
+window.addEventListener('platform:navigate', (event) => showView(event.detail?.view));
 
 window.addEventListener('resize', () => {
   requestAnimationFrame(syncCollapsibleData);
@@ -4704,7 +4705,7 @@ import {mountPaperWorkspace} from './paper-workspace.js';
 mountPaperWorkspace();
 import { mountChangelog } from './changelog.js';
 const openChangelog = mountChangelog(document.querySelector('#changelog-dialog'), document.querySelector('#changelog-trigger'));
-import { parseDeepLinkHash } from './view-route.js';
+import { parseDeepLinkHash, workspaceUrl } from './view-route.js';
 const openDeepLinkView = (event) => {
   const view = parseDeepLinkHash(window.location.hash);
   if (view === 'changelog') {
@@ -4715,6 +4716,7 @@ const openDeepLinkView = (event) => {
     return;
   }
   if (view) showView(view);
+  else if (event && !window.location.hash) showView('research-agent');
 };
 window.addEventListener('hashchange', openDeepLinkView);
 openDeepLinkView();

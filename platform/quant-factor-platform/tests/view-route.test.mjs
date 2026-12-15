@@ -34,29 +34,14 @@ test('the investor research entry opens the existing research center and tolerat
 });
 
 test('page navigation preserves collection subroutes while switching mathematical and other views safely', () => {
-  const source = readFileSync(new URL('../assets/app.js', import.meta.url), 'utf8');
-  const start = source.indexOf('  const linkedHash = resolvedView');
-  const end = source.indexOf("  window.dispatchEvent(new CustomEvent('platform:viewchange'", start);
-  assert.ok(start >= 0 && end > start);
-  const updates = [];
-  const window = {
-    location: { hash: '#data-collection/config/stocks', pathname: '/', search: '' },
-    history: { replaceState: (_state, _title, url) => updates.push(url) },
-  };
-  const navigate = resolvedView => runInNewContext(source.slice(start, end), {
-    window, resolvedView, parseDeepLinkHash: routeModule.parseDeepLinkHash,
-  });
-  navigate('data-collection');
-  assert.deepEqual(updates, []);
-  window.location.hash='#paper/monitor';navigate('paper');assert.deepEqual(updates,[]);
-  window.location.hash='#data-collection/config/stocks';
-  navigate('backtest-center');
-  assert.deepEqual(updates, ['#investor-research']);
-  window.location.hash = '#investor-research';
-  navigate('backtest-center');
-  assert.equal(updates.length, 1);
-  navigate('dashboard');
-  assert.deepEqual(updates, ['#investor-research', '/']);
+  const url = (view, hash) => routeModule.workspaceUrl(view, {hash, pathname:'/',search:'?preview=1'});
+  assert.equal(url('data-collection','#data-collection/config/stocks'),null);
+  assert.equal(url('paper','#paper/monitor'),null);
+  assert.equal(url('backtest-center','#data-collection/config/stocks'),'#investor-research');
+  assert.equal(url('backtest-center','#investor-research'),null);
+  assert.equal(url('research-agent','#investor-research'),'/?preview=1');
+  assert.equal(url('dashboard','#data-backtest'),'#dashboard');
+  assert.equal(parse('#dashboard'), 'dashboard');
 });
 
 test('unrecognized, malformed and partial hashes never become known routes', () => {
@@ -67,7 +52,7 @@ test('unrecognized, malformed and partial hashes never become known routes', () 
 
 function runRouting(window, showView, openChangelog) {
   const source = readFileSync(new URL('../assets/app.js', import.meta.url), 'utf8');
-  const start = source.lastIndexOf("import { parseDeepLinkHash }");
+  const start = source.lastIndexOf("import { parseDeepLinkHash");
   assert.notEqual(start, -1, 'app must use the safe route parser');
   const routing = source.slice(start).replace(/^import[^\n]+\n/, '').replace(/\nboot\(\);\s*$/, '');
   runInNewContext(routing, { window, URL, parseDeepLinkHash: routeModule.parseDeepLinkHash, showView, openChangelog });

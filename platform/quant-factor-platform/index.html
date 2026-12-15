@@ -10,7 +10,7 @@
       }
     </script>
     <title>量化因子策略平台</title>
-    <link rel="stylesheet" href="/assets/styles.css?v=20261207-workspace" />
+    <link rel="stylesheet" href="/assets/styles.css?v=20261215-sidebar-2" />
     <script src="/config/app-config.js"></script>
     <link rel="stylesheet" href="/assets/return-mapping.css?v=20261130-collapsible-notes-v1" />
     <link rel="stylesheet" href="/assets/factor-activity-lab.css?v=20261130-summary-v1" />
@@ -22,10 +22,10 @@
     <link rel="stylesheet" href="/assets/comparison-charts.css?v=20261201" />
     <link rel="stylesheet" href="/assets/history-data.css?v=20261128" />
     <link rel="stylesheet" href="/assets/collection-workspace.css?v=20261207-workspace" />
-    <link rel="stylesheet" href="/assets/changelog.css?v=20261215-dialog" />
-    <link rel="stylesheet" href="/assets/paper-workspace.css?v=20261214-flow" />
-  <link rel="stylesheet" href="/assets/gap-audit.css?v=20261211">
-</head>
+    <link rel="stylesheet" href="/assets/changelog.css?v=20261215-sidebar-2" />
+    <link rel="stylesheet" href="/assets/paper-workspace.css?v=20261215-sidebar" />
+    <link rel="stylesheet" href="/assets/gap-audit.css?v=20261211" />
+  </head>
   <body>
     <div class="app-shell">
       <aside class="sidebar">
@@ -41,8 +41,18 @@
           <button data-view-target="dashboard"><svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#dashboard"/></svg>操作台</button>
           <button data-view-target="quant-engineer" aria-controls="quant-engineer-view"><svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#code"/></svg>量化工程开发师</button>
           <button data-view-target="data-collection" aria-controls="data-collection-view"><svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#data"/></svg>数据采集中心</button>
-          <button class="group-nav active" data-view-target="research-strategy" aria-controls="research-strategy-subnav"><svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#research"/></svg>研究与策略</button>
-          <button class="group-nav" data-view-target="evidence-retest" aria-controls="evidence-retest-subnav"><svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#evidence"/></svg>证据与复测</button>
+          <button class="group-nav active" data-view-target="research-strategy" aria-controls="research-strategy-subnav" aria-expanded="true"><svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#research"/></svg>研究与策略</button>
+          <div id="research-strategy-subnav" class="view-subnav" data-view-subnav="research-strategy" role="group" aria-label="研究与策略子页面">
+            <button type="button" class="active" aria-current="page" data-subview-target="research-agent" aria-controls="research-agent-view">研究智能体</button>
+            <button type="button" data-subview-target="factor-library" aria-controls="factor-library-view">因子库</button>
+            <button type="button" data-subview-target="strategy-library" aria-controls="strategy-library-view">策略池</button>
+            <button type="button" data-subview-target="research-pipeline" aria-controls="research-pipeline-view">研究流水线</button>
+          </div>
+          <button class="group-nav" data-view-target="evidence-retest" aria-controls="evidence-retest-subnav" aria-expanded="false"><svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#evidence"/></svg>证据与复测</button>
+          <div id="evidence-retest-subnav" class="view-subnav" data-view-subnav="evidence-retest" role="group" aria-label="证据与复测子页面" hidden>
+            <button type="button" data-subview-target="backtest-center" aria-controls="backtest-center-view">复测中心</button>
+            <button type="button" data-subview-target="factor-activity" aria-controls="factor-activity-view">因子活性</button>
+          </div>
           <a class="paper-nav-link" href="#paper" aria-controls="paper-view"><svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#candles"/></svg>模拟盘 · 逻辑链与交易</a>
           <button data-view-target="position-stress"><svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#stress"/></svg>建仓压力测试</button>
           <button data-view-target="data-backtest" aria-controls="data-backtest-view"><svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#chart"/></svg>数据回测</button>
@@ -54,7 +64,7 @@
         </button>
       </aside>
 
-      <main class="workspace">
+      <main class="workspace" tabindex="0" aria-label="板块信息">
         <header class="topbar">
           <div>
             <p class="eyebrow">Quant Factor Platform</p>
@@ -438,27 +448,6 @@
 <div hidden="" id="collection-market-center-pane"><iframe class="collection-market-center-frame" id="collection-market-center-frame" title="统一行情中心：证券主表与共享行情"></iframe></div>
 <div class="intraday-toast-wrap"><div aria-live="polite" class="intraday-toast" data-intraday="toast" hidden="" role="status"></div><button data-intraday="dismiss-toast" type="button">清除弹出提示</button></div></div>
 
-        <div id="research-strategy-subnav" class="view-subnav" data-view-subnav="research-strategy" aria-label="研究与策略子页面">
-          <div class="view-subnav-heading">
-            <span class="eyebrow">Research &amp; Strategy</span>
-            <strong>研究与策略</strong>
-          </div>
-          <div class="view-subnav-actions" role="tablist" aria-label="研究与策略子页面切换">
-            <button class="active" type="button" role="tab" aria-selected="true" data-subview-target="research-agent">研究智能体</button>
-            <button type="button" role="tab" aria-selected="false" data-subview-target="strategy-library">策略池</button>
-            <button type="button" role="tab" aria-selected="false" data-subview-target="research-pipeline">研究流水线</button>
-          </div>
-        </div>
-        <div id="evidence-retest-subnav" class="view-subnav" data-view-subnav="evidence-retest" aria-label="证据与复测子页面" hidden>
-          <div class="view-subnav-heading">
-            <span class="eyebrow">Evidence &amp; Validation</span>
-            <strong>证据与复测</strong>
-          </div>
-          <div class="view-subnav-actions" role="tablist" aria-label="证据与复测子页面切换">
-            <button class="active" type="button" role="tab" aria-selected="true" data-subview-target="backtest-center">复测中心</button>
-            <button type="button" role="tab" aria-selected="false" data-subview-target="factor-activity">因子活性</button>
-          </div>
-        </div>
         <div id="model-explanation-view" class="view">
           <section class="panel rm-panel" aria-labelledby="rm-explanation-title">
             <div class="panel-head">
@@ -1799,8 +1788,8 @@
       const controls=mountSourceRefresh({root:document.querySelector('#collection-source-controls'),isVisible:sourceView});
       window.addEventListener('platform:viewchange',()=>{if(sourceView())controls?.cache();});
     </script>
-    <script type="module" src="/assets/app.js?v=20261215-dialog"></script>
-    <script type="module" src="/assets/paper-flow.js?v=20261214-flow"></script>
+    <script type="module" src="/assets/app.js?v=20261215-sidebar"></script>
+    <script type="module" src="/assets/paper-flow.js?v=20261215-sidebar"></script>
     <script type="module">
       import('/assets/investor-research.js?v=20261207')
         .then(({ mountInvestorResearch }) => mountInvestorResearch(document.getElementById('investor-research-lab')))
@@ -1820,14 +1809,14 @@
         });
     </script>
     <script type="module">
-      import('/assets/return-mapping.js?v=20261207-published-data').catch((error) => {
+      import('/assets/return-mapping.js?v=20261215-sidebar').catch((error) => {
         document.querySelectorAll('[data-rm-explanation-content], [data-rm-config-content]').forEach((element) => {
           element.textContent = `模型界面未能载入，请刷新页面重试。原因：${error.message}`;
         });
         console.error('Return mapping interface failed to load', error);
       });
     </script>
-    <script type="module" src="/assets/data-backtest.js?v=20261212-daily-state-validation"></script>
+    <script type="module" src="/assets/data-backtest.js?v=20261215-sidebar"></script>
     <script type="module" src="/assets/live-comparison.js?v=20261212-shared-validation"></script>
     <script type="module" src="/assets/quant-engineer.js?v=20261204-incomplete-records"></script>
     <script>
