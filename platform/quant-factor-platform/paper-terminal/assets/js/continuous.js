@@ -10,6 +10,7 @@
   let analyzingVersion=null,setupDraft=null,setupSignal=null,setupVersion=0,setupSourceVersion=0,setupAutoName='',setupScreenId=null,screen={running:false,result:null},screenRequest=null,screenReading=false,screenRenderedId=null,screenDisplayedId=null;
   const screenResult=()=>screenDisplayedId&&screen.lastUsableResult?.id===screenDisplayedId?screen.lastUsableResult:screen.result;
   let setupAutoAllocation='',setupAutoTargets='',setupAllocationManual=false,setupApplied=null;
+  let showDeleted=false,confirmDelete=null,deskQuery='',feedbackFor=null,deskGeneration=0,freshSetup=false;
   let setupAccountId=null,setupUserEdited=false,setupCatalog={strategies:[]};
   let strategyDataReading=false,strategyDataAt=0,strategyDataAccount=null;
   const hasSetupSource=()=>!!(setupScreenId||setupSignal||$('setupStrategy').value);
@@ -23,7 +24,7 @@
   const notice=(text,bad=false)=>{$('notice').textContent=text;$('notice').className=bad?'bad':'';};
   function pendingView(){ $('uncertain').hidden=!pending;$('uncertainText').textContent=pending?'待核对：'+(pending.body.action||pending.path)+'；请求编号 '+pending.body.request_id:''; }
   function remember(value){if(value)localStorage.setItem(key,JSON.stringify(value));else localStorage.removeItem(key);pending=value;pendingView();}
-  try {pending=JSON.parse(localStorage.getItem(key)||'null');if(pending&&(!['action','begin','restore','setup-create'].includes(pending.path)||!pending.body?.request_id)){pending={path:'invalid',body:{request_id:'unknown'}};}}catch{notice('本机操作记录不可读，请检查浏览器存储；当前仅可读取。',true);pending={path:'invalid',body:{request_id:'unknown'}};}
+  try {pending=JSON.parse(localStorage.getItem(key)||'null');if(pending&&(!['action','begin','restore','setup-create','manage'].includes(pending.path)||!pending.body?.request_id)){pending={path:'invalid',body:{request_id:'unknown'}};}}catch{notice('本机操作记录不可读，请检查浏览器存储；当前仅可读取。',true);pending={path:'invalid',body:{request_id:'unknown'}};}
   async function fetchBounded(url,options={}){const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),8000);try{return await fetch(url,{...options,signal:abort.signal});}finally{clearTimeout(timer);}}
   async function read(path){const response=await fetchBounded(api+path,{cache:'no-store'});const body=await response.json();if(!response.ok)throw apiError(response,body);return body;}
   async function post(path,body,persist=true){
@@ -56,7 +57,11 @@
     c.strokeStyle='#146eb4';c.lineWidth=2;c.beginPath();points.forEach((p,i)=>{const x=left+(right-left)*i/Math.max(1,points.length-1),y=bottom-(p.total-min)/(max-min)*(bottom-top);if(i)c.lineTo(x,y);else c.moveTo(x,y);});c.stroke();c.fillText(date(points[0].time).slice(-8),left,h-13);c.fillText(date(points.at(-1).time).slice(-8),Math.max(left,right-60),h-13);$('chartRange').textContent=points.length+'个行情事件';
   }
   function controls(){
-    const lock=busy||!!pending,available=state.available&&state.integrity?.ok;
+    const lock=busy||!!pending||!!state.readFailed,available=state.available&&state.integrity?.ok;
+    for(const id of ['setupFile',...setupFields])$(id).disabled=busy&&analyzingVersion===null;
+    for(const id of ['workspaceNew','deskReset','deskDelete'])$(id).disabled=lock;
+    $('workspaceReload').disabled=busy;
+    $('setupStrategy').disabled=busy&&analyzingVersion===null;
     for(const id of ['begin','beginExternal','restore'])$(id).disabled=lock;
     $('setupLoad').disabled=lock;$('setupAnalyze').disabled=lock;$('setupSuggest').disabled=lock||!hasSetupSource();$('setupCreate').disabled=lock||!setupDraft;$('takeover').disabled=lock||!available;
     for(const id of ['screenLoad','screenAudited','screenStart'])$(id).disabled=lock||screen.running;
@@ -79,11 +84,15 @@
     $('retry').disabled=busy||pending?.path==='invalid';$('resolve').disabled=busy||pending?.path==='invalid';
     $('price').disabled=$('type').value==='market';$('tif').disabled=$('type').value==='market';
     document.querySelectorAll('[data-order-action]').forEach(button=>{button.disabled=lock||!available;});
-    if($('workspaceRestore'))$('workspaceRestore').disabled=lock||!index.accounts.some(a=>a.id===workspaceSelected&&a.integrity?.ok&&a.id!==state.id);
+    if($('workspaceRestore'))$('workspaceRestore').disabled=lock||!(showDeleted?index.deleted||[]:index.accounts).some(a=>a.id===workspaceSelected&&a.integrity?.ok&&a.id!==state.id);
   }
   function render(){
     const virtual=state.available&&state.source==='virtual',changed=renderedAccount!==state.id;
-    if(changed)hydrateSetupFromAccount();
+    if(state.running&&$('deskFeedback').textContent?.includes('自动运行已暂停'))feedback('');
+    if(changed){
+      if(feedbackFor&&feedbackFor!==state.id)feedback('');
+      if(!freshSetup&&!setupUserEdited&&state.available&&!hydrateSetupFromAccount()&&setupAccountId)clearSetup(false);
+    }
     if(state.executionPolicy&&changed){$('liveCodes').value=state.quotes.map(q=>q.code).join(',');$('liveProvider').value=state.sourceBinding.includes('.tencent.')?'tencent':'sina';}
     if(changed){quotePage=0;$('quoteSearch').value='';$('liveWorkspace').open=!virtual;$('virtualControls').open=virtual;renderedAccount=state.id;}
     $('virtualControls').hidden=!virtual;
@@ -145,7 +154,8 @@
     for(const row of $('activityRows').querySelectorAll?.('[data-activity-id]')||[]){const select=()=>{activitySelected=row.dataset.activityId;activityView();};row.addEventListener('click',select);row.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();select();}});}
   }
   $('activitySeries').onchange=activityView;$('activityFilter').onchange=activityView;$('activitySearch').oninput=activityView;
-  async function accountList(){index=await read('accounts');workspaceAccountsLoaded=true;const chosen=$('accounts').value;$('accounts').innerHTML='<option value="">请选择已保存账户</option>'+index.accounts.map(a=>'<option value="'+esc(a.id)+'"'+(!a.integrity.ok?' disabled':'')+'>'+esc(a.accountName|| (a.source==='virtual'?'虚拟':'实际源'))+' · '+esc(a.id.slice(0,8))+' · '+(a.codes?.length||0)+'只'+(a.id===index.activeId?'（当前）':'')+(a.integrity.ok?'':'（异常）')+'</option>').join('');if(index.accounts.some(a=>a.id===chosen))$('accounts').value=chosen;workspaceView();}
+  let listGeneration=0;
+  async function accountList(){const token=++listGeneration,next=await read('accounts');if(token!==listGeneration)return;index=next;workspaceAccountsLoaded=true;const chosen=$('accounts').value;$('accounts').innerHTML='<option value="">请选择已保存账户</option>'+index.accounts.map(a=>'<option value="'+esc(a.id)+'"'+(!a.integrity.ok?' disabled':'')+'>'+esc(a.accountName|| (a.source==='virtual'?'虚拟':'实际源'))+' · '+esc(a.id.slice(0,8))+' · '+(a.codes?.length||0)+'只'+(a.id===index.activeId?'（当前）':'')+(a.integrity.ok?'':'（异常）')+'</option>').join('');if(index.accounts.some(a=>a.id===chosen))$('accounts').value=chosen;workspaceView();}
   function workspaceTabs(tab){
     workspaceTab=['flow','stocks','records'].includes(tab)?tab:'flow';
     $('accountWorkspace').dataset.tab=workspaceTab;
@@ -197,6 +207,62 @@
     const nextOpen=waiting&&collection.nextOpenAt?' · 下次开盘 '+date(collection.nextOpenAt):'';
     lamp.title='开盘调度 · '+plan+nextOpen+((waiting||running)&&state.accountSetup?.action==='RECORD_ONLY'?'（仅记录信号）':'');
   }
+  const accountLabel=a=>a.accountName||(a.source==='virtual'?'虚拟行情演练':'实际源模拟账户');
+  const visibleAccounts=()=>showDeleted?index.deleted||[]:index.accounts;
+  function feedback(message,bad=false){
+    const el=$('deskFeedback');el.hidden=!message;el.textContent=message;el.dataset.error=String(bad);
+    feedbackFor=state.id;
+  }
+  function savedFeedback(old,verb){
+    const prior=old?.available&&old.id!==state.id?'原账户「'+accountLabel(old)+'」 '+old.id.slice(0,8)+' 已保存，持仓和记录保留。':'';
+    feedback(prior+verb+'「'+accountLabel(state)+'」 '+state.id.slice(0,8)+'，自动运行已暂停。');
+    workspaceSelected=null;confirmDelete=null;setWorkspaceAccountExpanded(false);
+  }
+  function accountView(current,run,tone){
+    const rows=visibleAccounts().filter(a=>(!$('deskSource').value||a.source===$('deskSource').value)&&
+      [accountLabel(a),a.id,a.strategyId].some(v=>String(v||'').toLowerCase().includes(deskQuery)))
+      .sort((a,b)=>Number(b.id===state.id)-Number(a.id===state.id));
+    const markup=rows.map(a=>{
+      const here=a.id===state.id,good=a.integrity?.ok;
+      const tag=!good?'核对异常':here?'当前账户':showDeleted?'已移入回收站':'已保存';
+      const stamp=a.deletedAt||a.updatedAt;
+      return '<button type="button" class="workspace-account-item" data-workspace-account="'+esc(a.id)+'" aria-pressed="'+String(a.id===(workspaceSelected||state.id))+'">'+
+        '<span class="desk-row-head"><strong>'+esc(accountLabel(a))+'</strong><span class="workspace-status" data-tone="'+(!good?'error':here?'running':'')+'">'+tag+'</span></span>'+
+        '<small>'+esc(a.source==='virtual'?'虚拟演练':'实际报价')+' · '+(a.codes?.length||0)+' 只股票 · 持仓 '+(a.holdings??'—')+' 只</small>'+
+        (a.strategyId?'<small class="desk-strategy">'+esc(a.strategyId)+(a.strategyVersion?' · '+esc(a.strategyVersion):'')+'</small>':'')+
+        '<small class="desk-money">初始资金 '+money(a.initialCash)+' 元</small>'+
+        '<small class="desk-meta"><span>'+esc(a.id.slice(0,8))+'</span><span>'+esc(date(stamp))+'</span></small></button>';
+    }).join('')||'<p class="workspace-empty">'+(!workspaceAccountsLoaded?'正在读取账户…':deskQuery||$('deskSource').value?'没有匹配的账户':showDeleted?'回收站为空':'暂无账户，点击新建账户开始配置。')+'</p>';
+    if(markup!==workspaceListMarkup){$('workspaceAccountList').innerHTML=markup;workspaceListMarkup=markup;}
+    $('workspaceAccountCount').textContent=workspaceAccountsLoaded?index.accounts.length+' 个账户':'读取中';
+    $('deskSaved').textContent='已保存 '+index.accounts.length;
+    $('deskBin').textContent='回收站 '+(index.deleted?.length||0);
+    $('deskSaved').setAttribute('aria-pressed',String(!showDeleted));
+    $('deskBin').setAttribute('aria-pressed',String(showDeleted));
+    $('deskCount').textContent='显示 '+rows.length+' 个 · '+(showDeleted?'还原仅放回列表':'点选账户查看详情');
+    const selected=rows.find(a=>a.id===workspaceSelected);
+    if(!selected)confirmDelete=null;
+    $('workspaceAccountPreview').hidden=!selected;
+    if(selected){
+      const here=selected.id===state.id;
+      $('workspacePreviewName').textContent=accountLabel(selected)+' · '+selected.id.slice(0,8);
+      $('workspacePreviewMeta').textContent='策略 '+(selected.strategyId||'未绑定')+' · 成交 '+(selected.trades??'—')+' 笔 · 未完成 '+(selected.openOrders??'—')+' 笔 · v'+(selected.revision??'—');
+      $('workspaceRestore').hidden=here||!!confirmDelete;
+      $('workspaceRestore').textContent=showDeleted?'还原到已保存':'切换并暂停';
+      $('deskDelete').hidden=here||showDeleted||!selected.integrity?.ok||!!selected.openOrders;
+      $('deskDelete').textContent=confirmDelete?'确认移入回收站':'删除账户';
+      $('deskActionNote').textContent=!selected.integrity?.ok?'账本核对异常，已禁止操作。':here?'正在使用中。删除前请先切换到另一个账户。':
+        showDeleted?'还原后保留原有记录，当前账户保持不变。':confirmDelete?'将移入回收站，持仓和成交记录仍可还原。':
+        '切换时保存当前账户，目标账户以暂停状态打开。'+(selected.openOrders?'请先处理未完成委托再删除。':'');
+    }
+    $('workspaceRestore').disabled=busy||!!pending||!!state.readFailed||!selected?.integrity?.ok;
+    $('workspaceAccountName').textContent=current?accountLabel(state):state.readFailed?'账户暂时无法读取':'尚未选择账户';
+    $('workspaceAccountCompact').textContent=current?accountLabel(state)+' · '+state.id.slice(0,8):state.readFailed?'等待读取已保存账户':'新建或选择已保存账户';
+    $('workspaceAccountCaption').textContent=current?(state.source==='virtual'?'合成行情演练':'实际源纸面模拟')+' · '+(state.accountSetup?'策略与股票池已绑定':'尚未绑定策略配置')+' · '+state.id.slice(0,8)+' / v'+state.revision:state.readFailed?'重新登录后刷新即可核对':'从策略选股或配置新账户开始';
+    if((collection.enabled&&collection.accountId===state.id||intraday.running&&intraday.accountId===state.id)&&$('deskFeedback').textContent?.includes('自动运行已暂停'))feedback('');
+    $('workspaceRunStatus').textContent=state.readFailed?'上次读取':run;
+    $('workspaceRunStatus').dataset.tone=state.readFailed?'error':tone;
+  }
   function workspaceView(){
     if(!$('accountWorkspace'))return;
     const current=state.available,linked=collection.accountId===state.id&&collection.enabled,virtual=state.source==='virtual';
@@ -205,17 +271,7 @@
     const run=!current?'未选择账户':plan==='正常运行'?(linked?'联动运行中':'策略运行中'):plan!=='未运行'?plan:state.running&&virtual?'演练推进中':'已暂停';
     const tone=issue?'error':plan===waitingLabel?'waiting':plan==='正常运行'||state.running&&virtual?'running':'';
     if(workspaceRenderedId!==state.id){workspaceStockPage=0;$('workspaceStockSearch').value='';workspaceRenderedId=state.id;if(workspaceSelected===state.id)workspaceSelected=null;}
-    const label=a=>a.accountName||(a.source==='virtual'?'虚拟行情演练':'实际源模拟账户');
-    const accountRows=[...index.accounts].sort((a,b)=>Number(b.id===state.id)-Number(a.id===state.id));
-    const markup=accountRows.map(a=>'<button type="button" class="workspace-account-item" data-workspace-account="'+esc(a.id)+'" aria-pressed="'+String(a.id===(workspaceSelected||state.id))+'"><strong>'+esc(label(a))+'</strong><small>'+esc(a.source==='virtual'?'合成行情':'实际源报价')+' · '+(a.codes?.length||0)+' 只股票</small><span class="workspace-status" data-tone="'+(a.integrity?.ok?(a.id===state.id?tone:''):'error')+'">'+esc(!a.integrity?.ok?'账本异常':a.id===state.id?run:'已保存')+'</span><small class="workspace-account-id">'+esc(a.id.slice(0,8))+(a.id===state.id?' · 当前账户':'')+'</small></button>').join('')||'<p class="workspace-empty">'+(workspaceAccountsLoaded?'暂无已保存账户。先选策略，再创建独立账户。':'正在读取已保存账户…')+'</p>';
-    if(markup!==workspaceListMarkup){$('workspaceAccountList').innerHTML=markup;workspaceListMarkup=markup;}
-    $('workspaceAccountCount').textContent=String(index.accounts.length);
-    const selected=index.accounts.find(a=>a.id===workspaceSelected&&a.id!==state.id);$('workspaceAccountPreview').hidden=!selected;
-    if(selected){$('workspacePreviewName').textContent=label(selected);$('workspacePreviewMeta').textContent='账户 '+selected.id+' · 版本 '+selected.revision+' · '+(selected.codes?.length||0)+' 只 · 保存时间 '+date(selected.updatedAt)+(selected.integrity?.ok?'':' · 账本异常，不能恢复');}
-    $('workspaceAccountName').textContent=current?state.accountName||label(state):'尚未选择账户';
-    $('workspaceAccountCompact').textContent=current?(state.accountName||label(state))+' · '+(state.quotes?.length||0)+' 只 · '+state.id.slice(0,8):'尚未选择账户';
-    $('workspaceAccountCaption').textContent=current?(virtual?'合成行情演练':'实际源纸面模拟')+' · '+(state.accountSetup?'策略与股票池已绑定':'尚未绑定策略配置')+' · '+state.id.slice(0,8)+' / v'+state.revision:'从策略选股或配置新账户开始';
-    $('workspaceRunStatus').textContent=run;$('workspaceRunStatus').dataset.tone=tone;
+    accountView(current,run,tone);
     $('workspaceInitialCash').textContent=money(state.initialCash);$('workspaceEquity').textContent=money(state.total);
     $('workspaceStockCount').textContent=current?(state.quotes?.length||0)+' 只':'—';$('workspacePositionCount').textContent=current?String((state.positions||[]).reduce((sum,p)=>sum+p.qty,0)):'—';
     const check=(id,value,t)=>{$(id).textContent=value;$(id).dataset.tone=t;};
@@ -241,7 +297,6 @@
       const events=(state.events||[]).slice(-40).reverse().map(e=>'<article><span class="workspace-record-mark">·</span><div><p>'+esc(e.message)+'</p><time>'+esc(date(e.time))+'</time></div></article>').join('');
       $('workspaceRecordRows').innerHTML=session+events||'<p class="workspace-record-empty">暂无账户运行记录。运行后将显示实际保存的事件。</p>';
     }
-    $('workspaceRestore').disabled=busy||!!pending||!selected?.integrity?.ok;
   }
   function workspaceStocks(){
     const query=$('workspaceStockSearch').value.trim().toLowerCase(),rows=(state.quotes||[]).filter(q=>!query||(q.code+' '+q.name).toLowerCase().includes(query)),pages=Math.max(1,Math.ceil(rows.length/8));workspaceStockPage=Math.min(workspaceStockPage,pages-1);
@@ -250,13 +305,57 @@
   }
   $('workspaceTabFlow').onclick=()=>workspaceTabs('flow');$('workspaceTabStocks').onclick=()=>workspaceTabs('stocks');$('workspaceTabRecords').onclick=()=>workspaceTabs('records');
   for(const [position,id]of ['workspaceTabFlow','workspaceTabStocks','workspaceTabRecords'].entries())$(id).onkeydown=event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?2:(position+(event.key==='ArrowRight'?1:2))%3;workspaceTabs(['flow','stocks','records'][next]);$(['workspaceTabFlow','workspaceTabStocks','workspaceTabRecords'][next]).focus?.();};
-  $('workspaceAccountList').onclick=event=>{const item=event.target.closest?.('[data-workspace-account]');if(!item)return;const id=item.dataset.workspaceAccount;if(!index.accounts.some(a=>a.id===id))return;workspaceSelected=id===state.id?null:id;workspaceView();};
-  $('workspacePreviewClose').onclick=()=>{workspaceSelected=null;workspaceView();};
-  function setWorkspaceAccountExpanded(expanded){activityAccountsExpanded=expanded;$('workspaceAccountRail').dataset.activityExpanded=String(expanded);$('workspaceAccountToggle').setAttribute('aria-expanded',String(expanded));$('workspaceAccountToggle').textContent=expanded?'收起账户列表':'展开账户列表';}
-  $('workspaceAccountToggle').onclick=()=>setWorkspaceAccountExpanded(!activityAccountsExpanded);
-  document.addEventListener('click',event=>{if(activityAccountsExpanded&&!event.target.closest?.('#workspaceAccountRail'))setWorkspaceAccountExpanded(false);});
-  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&activityAccountsExpanded)setWorkspaceAccountExpanded(false);});
-  $('workspaceRestore').onclick=async()=>{if(busy||pending||!index.accounts.some(a=>a.id===workspaceSelected&&a.id!==state.id&&a.integrity?.ok))return;$('accounts').value=workspaceSelected;await $('restore').onclick();workspaceView();};
+  function closeSelection(){workspaceSelected=null;confirmDelete=null;workspaceView();}
+  function changeList(deleted){
+    showDeleted=deleted;deskQuery='';$('deskSearch').value='';$('deskSource').value='';
+    closeSelection();$('workspaceAccountList').scrollTop=0;
+  }
+  $('deskSearch').oninput=()=>{deskQuery=$('deskSearch').value.trim().toLowerCase();closeSelection();};
+  $('deskSource').onchange=closeSelection;
+  $('deskSaved').onclick=()=>changeList(false);
+  $('deskBin').onclick=()=>changeList(true);
+  $('workspaceAccountList').onclick=event=>{
+    const item=event.target.closest?.('[data-workspace-account]');if(!item||busy)return;
+    const id=item.dataset.workspaceAccount;
+    if(!visibleAccounts().some(a=>a.id===id))return;
+    workspaceSelected=workspaceSelected===id?null:id;confirmDelete=null;workspaceView();
+  };
+  $('workspacePreviewClose').onclick=closeSelection;
+  function setWorkspaceAccountExpanded(expanded){
+    activityAccountsExpanded=expanded;
+    $('workspaceAccountRail').dataset.activityExpanded=String(expanded);
+    $('workspaceAccountToggle').setAttribute('aria-expanded',String(expanded));
+    $('workspaceAccountToggle').textContent=expanded?'收起账户列表':'展开账户列表';
+    if(!expanded){workspaceSelected=null;confirmDelete=null;}
+  }
+  $('workspaceAccountToggle').onclick=()=>{
+    setWorkspaceAccountExpanded(!activityAccountsExpanded);
+    if(activityAccountsExpanded){changeList(false);accountList().catch(e=>feedback(e.message,true));}
+  };
+  $('deskOpenList').onclick=()=>{changeList(false);setWorkspaceAccountExpanded(true);$('workspaceAccountRail').scrollIntoView?.({block:'start'});};
+  $('workspaceReload').onclick=()=>guarded(async()=>{await refresh();if(!state.readFailed)feedback('已核对当前账户及保存列表。');});
+  document.addEventListener('keydown',event=>{
+    if(event.key!=='Escape'||!activityAccountsExpanded)return;
+    if(workspaceSelected)closeSelection();else{setWorkspaceAccountExpanded(false);$('workspaceAccountToggle').focus?.();}
+  });
+  async function manageAccount(action,target){
+    const response=await post('manage',{action,account_id:target.id,target_revision:target.revision,expected_id:state.id??null,
+      bin_revision:index.binRevision,request_id:rid()});
+    index=response;changeList(false);
+    feedback('「'+accountLabel(target)+'」 '+target.id.slice(0,8)+(action==='recover'?' 已还原到保存列表。':' 已删除，可在回收站还原。'));
+  }
+  $('deskDelete').onclick=()=>{
+    const target=index.accounts.find(a=>a.id===workspaceSelected);
+    if(!target||target.id===state.id||showDeleted||busy||pending||state.readFailed)return;
+    if(confirmDelete!==target.id){confirmDelete=target.id;workspaceView();return;}
+    return guarded(()=>manageAccount('recycle',target));
+  };
+  $('workspaceRestore').onclick=async()=>{
+    const target=visibleAccounts().find(a=>a.id===workspaceSelected);
+    if(busy||pending||state.readFailed||!target?.integrity?.ok||state.id===target.id)return;
+    if(showDeleted)return guarded(()=>manageAccount('recover',target));
+    $('accounts').value=target.id;await $('restore').onclick();workspaceView();
+  };
   $('workspaceStockSearch').oninput=()=>{workspaceStockPage=0;workspaceStocks();};$('workspaceStockPrevious').onclick=()=>{workspaceStockPage=Math.max(0,workspaceStockPage-1);workspaceStocks();};$('workspaceStockNext').onclick=()=>{workspaceStockPage++;workspaceStocks();};
   async function liveView(){try{live=await read('live-state');$('liveStatus').textContent=(live.centerManaged?(live.running?(live.collectorRunning?'正在接收':'等待中心采集'):'接收已暂停'):(live.running?'正在接收':live.active?'正在更新':'接收已暂停'))+' · '+(live.provider==='tencent'?'腾讯':'新浪');if(live.centerManaged){$('liveStart').textContent='开始接收';$('livePause').textContent='暂停接收';$('liveOnce').textContent='单次更新';}$('liveDetails').textContent='累计 '+(live.rounds||0)+' 轮 · 更新 '+(live.accepted||0)+' 股次 · 间隔 '+((live.effectiveIntervalMs||3000)/1000)+' 秒'+(live.lastError?'；'+live.lastError:'');$('liveEvidence').textContent=JSON.stringify({notice:live.notice,...(live.lastRound||{message:'尚无实际样本'})},null,2);controls();}catch(e){live={running:false,active:false,readFailed:true};$('liveStatus').textContent='读取失败：'+e.message;}}
   async function intradayView(){try{intraday=(await read('intraday-state'))||{running:false,active:false};$('intradayStatus').textContent=intraday.accountId!==state.id?'未开启':intraday.running?'自动执行中':intraday.lastEvent?.result==='paused'?'已暂停':'未开启';$('intradayDetails').textContent=(intraday.notice||'')+(intraday.lastError?'；'+intraday.lastError:'')+(intraday.lastSignalId?'；最近信号 '+intraday.lastSignalId:'');$('intradayEvidence').textContent=JSON.stringify(intraday.lastPlan||{message:'尚无盘中策略计划'},null,2);controls();}catch(e){intraday={running:false,active:false,readFailed:true};if($('intradayStatus'))$('intradayStatus').textContent='盘中状态读取失败：'+e.message;}}
@@ -367,7 +466,28 @@
     if(typeof ResizeObserver!=='undefined')new ResizeObserver(scheduleHeight).observe($('paperLayout'));
     window.addEventListener('resize',scheduleHeight);document.addEventListener('toggle',scheduleHeight,true);scheduleHeight();
   }
-  async function refresh({quiet=false}={}){if(refreshing)return;refreshing=true;try{state=await read('state');render();await liveView();await intradayView();await collectionView();workflowView();if(currentPage==='execution')refreshStrategyData();if(!quiet)notice(state.lastAction||'账户读取完成；不会自动创建委托');}catch(e){notice(e.message,true);state={available:false,readFailed:true};render();}finally{refreshing=false;}}
+  async function refresh({quiet=false}={}){
+    const token=++deskGeneration;
+    refreshing=true;
+    try{
+      const next=await read('state');
+      if(token!==deskGeneration)return;
+      const reconnect=state.readFailed||state.available&&next.id!==state.id;
+      state=next;$('deskOffline').hidden=true;render();
+      if(reconnect)await accountList();
+      await liveView();await intradayView();await collectionView();
+      if(token!==deskGeneration)return;
+      workflowView();if(currentPage==='execution')refreshStrategyData();
+      if(!quiet&&!freshSetup)notice(state.lastAction||'账户读取完成，未自动创建委托');
+    }catch(e){
+      if(token!==deskGeneration)return;
+      notice(e.message,true);state={...state,readFailed:true};
+      $('deskOffline').hidden=false;$('deskLogin').hidden=e.status!==401;
+      $('deskOfflineReason').textContent=e.message+(state.available?' 正显示上次读取的账户。':' 暂时无法核对账户。')+' 请刷新后再操作。';
+      render();
+      if(busy&&quiet)throw e;
+    }finally{if(token===deskGeneration)refreshing=false;}
+  }
   async function refreshStrategyData(){
     if(!state.accountSetup||!state.executionPolicy){$('liveCollectionContext').textContent='创建实际报价策略账户后，可联动采集中心。';return;}
     if(strategyDataAccount!==state.id)$('liveCollectionContext').textContent='正在核对当前账户的采集中心关联…';
@@ -379,21 +499,41 @@
     }catch(error){if(state.id===accountId)$('liveCollectionContext').textContent='采集中心关联读取失败：'+error.message;}
     finally{strategyDataReading=false;if(state.id!==accountId&&currentPage==='execution')refreshStrategyData();}
   }
-  async function guarded(fn){if(busy)return;if(pending){notice('请先核对尚未确认的操作。',true);return;}busy=true;controls();try{await fn();await accountList();}catch(e){notice(e.message,true);}finally{busy=false;controls();}}
+  async function guarded(fn){
+    if(busy)return;
+    if(pending){notice('请先核对尚未确认的操作。',true);return;}
+    deskGeneration++;listGeneration++;refreshing=false;busy=true;controls();
+    try{await fn();await accountList();}
+    catch(e){notice(e.message,true);feedback(e.message,true);}
+    finally{busy=false;controls();}
+  }
+  function expectedAccount(){
+    if(state.readFailed)throw Error('请刷新核对账户。');
+    return {expected_id:state.id??null,expected_revision:state.revision??null};
+  }
+  function switched(next,verb,keepDraft=false){
+    const old=state;state=next;
+    if(!keepDraft){freshSetup=false;setupUserEdited=false;if(!state.accountSetup)clearSetup(false);}
+    render();selectedPrice();notice(state.lastAction);savedFeedback(old,verb);
+    if(keepDraft)feedback($('deskFeedback').textContent+' 已保留未提交的草稿。');
+    if(!state.accountSetup)loadSetupCatalog().catch(setupFailure);
+    $('workspaceAccountRail').scrollIntoView?.({block:'start'});
+  }
   async function mutate(body){const displayed=state.id;await refresh({quiet:true});if(!state.available)throw Error('请先新建账户');if(displayed!==state.id)throw Error('当前账户已切换，已刷新页面；请重新核对后操作');const payload={...body,account_id:state.id,expected_revision:state.revision,request_id:rid()};state=await post('action',payload);render();notice(state.lastAction||'操作已保存');return state;}
   const orderInput=()=>({code:$('code').value,side:$('side').value,type:$('type').value,price:Number($('price').value),qty:Number($('qty').value),tif:$('tif').value});
   function selectedPrice(){const q=state.quotes?.find(q=>q.code===$('code').value);if(q)$('price').value=(q.ask||q.last||0).toFixed(2);$('previewResult').textContent='价格已按所选股票最新卖一填写；提交前请核对方向与数量。';}
-  async function begin(source){await accountList();const body={source,initialCash:Number($('initialCash').value),count:Number($('count').value),request_id:rid(),expected_id:index.activeId,expected_revision:index.activeRevision};if(source==='external')body.codes=$('externalCodes').value.split(/[,，\s]+/).filter(Boolean);state=await post('begin',body);render();selectedPrice();notice(state.lastAction);}
+  async function begin(source){const body={source,initialCash:Number($('initialCash').value),count:Number($('count').value),request_id:rid(),...expectedAccount()};if(source==='external')body.codes=$('externalCodes').value.split(/[,，\s]+/).filter(Boolean);if($('setupName').value.trim())body.accountName=$('setupName').value.trim();switched(await post('begin',body),'已创建');}
   function download(name,type,content){const link=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
   // Quote text cells to prevent spreadsheet formula interpretation in exported CSV.
   const csv=rows=>'\ufeff'+rows.map(row=>row.map(v=>'"'+String(typeof v==='string'&&/^[=+@-]/.test(v)?"'"+v:v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
   $('refresh').onclick=()=>guarded(async()=>{await refresh();});
   $('begin').onclick=()=>guarded(()=>begin('virtual'));$('beginExternal').onclick=()=>guarded(()=>begin('external'));
-  function saveSetupInputs(){try{localStorage.setItem(setupKey,JSON.stringify({schema:'paper.setup-input.v1',accountId:setupAccountId,edited:setupUserEdited,screenId:setupScreenId,signal:setupSignal,strategyId:setupScreenId||setupSignal?'':$('setupStrategy').value,sourceLabel:$('setupSource').textContent,fields:Object.fromEntries(setupFields.map(id=>[id,$(id).value])),autoName:setupAutoName,autoAllocation:setupAutoAllocation,autoTargets:setupAutoTargets,allocationManual:setupAllocationManual}));}catch{/* Read-only input convenience never blocks server validation. */}}
+  function saveSetupInputs(){try{localStorage.setItem(setupKey,JSON.stringify({schema:'paper.setup-input.v1',fresh:freshSetup,accountId:setupAccountId,edited:setupUserEdited,screenId:setupScreenId,signal:setupSignal,strategyId:setupScreenId||setupSignal?'':$('setupStrategy').value,sourceLabel:$('setupSource').textContent,fields:Object.fromEntries(setupFields.map(id=>[id,$(id).value])),autoName:setupAutoName,autoAllocation:setupAutoAllocation,autoTargets:setupAutoTargets,allocationManual:setupAllocationManual}));}catch{/* Read-only input convenience never blocks server validation. */}}
   function restoreSetupInputs(){try{const text=localStorage.getItem(setupKey);if(!text||text.length>40000)return;const saved=JSON.parse(text);if(saved?.schema!=='paper.setup-input.v1'||!saved.fields)return;
     setupScreenId=typeof saved.screenId==='string'&&/^[a-f0-9-]{36}$/.test(saved.screenId)?saved.screenId:null;setupSignal=!setupScreenId&&saved.signal?.schema_version==='signal.v1'?saved.signal:null;
     const strategy=!setupScreenId&&!setupSignal&&/^[A-Za-z0-9._:-]{1,96}$/.test(saved.strategyId||'')?saved.strategyId:'';
-    if(!setupScreenId&&!setupSignal&&!strategy)return;
+    freshSetup=saved.fresh===true;
+    if(!setupScreenId&&!setupSignal&&!strategy&&!freshSetup&&!saved.edited)return;
     for(const id of setupFields)if(typeof saved.fields[id]==='string')$(id).value=saved.fields[id];
     setupAccountId=typeof saved.accountId==='string'?saved.accountId:null;setupUserEdited=saved.edited===true||saved.edited===undefined&&!!saved.fields.setupTargets?.trim();
     $('setupStrategy').innerHTML='<option value="'+(setupScreenId?'__market_screen__':setupSignal?'__imported__':esc(strategy))+'">'+esc(saved.sourceLabel||'已保存的策略来源')+'</option>';
@@ -402,6 +542,7 @@
   }catch{/* Invalid saved inputs do not become a trusted source. */}}
   function hydrateSetupFromAccount({force=false}={}){
     const profile=state.accountSetup;if(!state.available||!profile||!profile.targets?.length||setupUserEdited&&!force)return false;
+    freshSetup=false;$('setupFile').value='';
     setupVersion++;setupSourceVersion++;setupAccountId=state.id;setupUserEdited=false;setupDraft=null;setupApplied=null;setupSignal=null;
     setupScreenId=profile.sourceKind==='market-screen'?profile.screenId:null;
     const label=(state.accountName||profile.strategyId)+' · 当前账户 · '+profile.targets.length+'只';
@@ -416,7 +557,36 @@
     $('setupStatus').className='hint';$('setupStatus').textContent='已关联当前账户。修改后分析可创建新账户；当前账户继续使用原配置。';
     saveSetupInputs();return true;
   }
-  $('setupUseCurrent').onclick=()=>{if(busy||pending)return;hydrateSetupFromAccount({force:true});notice('已回填当前账户配置，未修改账户或开启交易。');controls();};
+  function clearSetup(fresh){
+    setupVersion++;setupSourceVersion++;freshSetup=fresh;
+    setupSignal=setupScreenId=setupAccountId=setupDraft=setupApplied=null;
+    const blank=$('begin').closest?.('details');if(blank)blank.open=false;
+    setupUserEdited=setupAllocationManual=false;
+    setupAutoName=setupAutoAllocation=setupAutoTargets='';
+    for(const id of ['setupFile','setupName','setupAllocation','setupTargets'])$(id).value='';
+    $('initialCash').value='1000000';$('count').value='3';
+    $('setupMode').value='virtual';$('setupProvider').value='sina';
+    sourceOption('','请选择平台策略');
+    $('setupPreview').hidden=$('setupLogin').hidden=true;
+    for(const id of ['setupSummary','setupRows','setupWarnings','setupAdviceReason'])$(id).innerHTML='';
+    $('setupSource').textContent='尚未选择策略';
+    $('setupAdvice').textContent='选择一项策略或导入信号，分析后可调整资金和目标。';
+    $('setupStatus').className='hint';
+    $('setupStatus').textContent='尚未创建。分析和编辑不会改变当前账户。';
+    if(!state.executionPolicy){$('liveCodes').value='';$('liveProvider').value='sina';$('intradayStrategyId').value='';}
+    if(fresh){notice('新账户尚未创建，当前账户及其记录已保留。');saveSetupInputs();}
+    else try{localStorage.removeItem(setupKey);}catch{/* Storage may be unavailable. */}
+    controls();
+  }
+  const replaceDraft=()=>!setupUserEdited||!window.confirm||window.confirm('有一份尚未创建的账户草稿。确定放弃这份草稿？已保存的账户不受影响。');
+  $('workspaceNew').onclick=$('deskReset').onclick=async()=>{
+    if(busy||pending||state.readFailed||!replaceDraft())return;
+    setWorkspaceAccountExpanded(false);feedback('');clearSetup(true);
+    showPage('setup',{history:true,focus:true});$('accountSetup').open=true;
+    $('accountSetup').scrollIntoView?.({block:'start'});
+    try{await loadSetupCatalog();}catch(e){setupFailure(e);}
+  };
+  $('setupUseCurrent').onclick=()=>{if(busy||pending||!replaceDraft())return;hydrateSetupFromAccount({force:true});notice('已回填当前账户配置，未修改账户或开启交易。');controls();};
   function syncSetupExecution(){
     const source=hasSetupSource(),draft=setupDraft,applied=setupApplied;
     const current=state.available&&!!state.executionPolicy,profile=state.accountSetup;
@@ -429,15 +599,16 @@
     const draftChanged=current&&source&&(setupAccountId!==state.id||setupUserEdited||!!draft);
     $('liveAccountContext').textContent=current?'当前账户：'+(state.accountName||state.id.slice(0,8))+' · '+state.quotes.length+'只 · 初始资金 '+money(state.initialCash)+'元'+(profile?' · 策略资金比例 '+Number(((profile.allocationScale??1)*100).toFixed(4))+'%':''):'';
     $('liveDraftContext').hidden=!draftChanged;$('liveDraftContext').textContent='第2步有尚未创建的新配置；当前行情仍关联上方已保存账户。新账户创建后自动切换。';
-    $('setupUseCurrent').hidden=!profile;$('setupUseCurrent').disabled=busy||!!pending;
-    $('setupContext').textContent=profile?(setupAccountId===state.id&&!setupUserEdited?'配置已关联当前账户：':'当前使用账户：')+(state.accountName||profile.strategyId)+' · '+profile.targets.length+'只'+(setupUserEdited?'；下方保留编辑中的新配置，可点击回填恢复当前账户。':'。第3步自动使用该账户的股票和报价来源。'):'未创建策略账户；选择有股票的策略后自动生成草案。';
+    $('deskDraftTitle').textContent=freshSetup||setupUserEdited?'新建账户 · 未提交':profile?'当前账户配置':'新建账户';
+    $('setupUseCurrent').hidden=!profile;$('setupUseCurrent').disabled=busy||!!pending||!!state.readFailed;
+    $('setupContext').textContent=freshSetup?(state.available?'当前使用「'+accountLabel(state)+'」 '+state.id.slice(0,8)+'。创建成功后原账户保留在已保存列表，新账户暂停运行。':'每个账户独立绑定一项策略，创建后默认暂停。'):profile?(setupAccountId===state.id&&!setupUserEdited?'配置已关联当前账户：':'当前使用账户：')+(state.accountName||profile.strategyId)+' · '+profile.targets.length+'只'+(setupUserEdited?'；下方保留编辑中的新配置，可点击回填恢复当前账户。':'。第3步自动使用该账户的股票和报价来源。'):'未创建策略账户；选择有股票的策略后自动生成草案。';
   }
   function invalidateSetup(){setupUserEdited=true;setupVersion++;setupDraft=null;$('setupPreview').hidden=true;$('setupLogin').hidden=true;$('setupStatus').className='hint';$('setupStatus').textContent='配置已修改，请重新分析；资金比例和股票目标留空时会重新生成策略建议。';saveSetupInputs();controls();}
   for(const id of ['setupName','setupMode','initialCash','setupProvider','setupTargets'])$(id).oninput=invalidateSetup;
   $('setupAllocation').oninput=()=>{setupAllocationManual=$('setupAllocation').value.trim()!=='';invalidateSetup();};
-  function resetSetupSuggestions({name=false}={}){setupAutoAllocation='';setupAutoTargets='';setupAllocationManual=false;$('setupTargets').value='';$('setupAllocation').value='';if(name){$('setupName').value='';setupAutoName='';}invalidateSetup();}
+  function resetSetupSuggestions({name=false}={}){setupAutoAllocation='';setupAutoTargets='';setupAllocationManual=false;$('setupTargets').value='';$('setupAllocation').value='';if(name){if(!freshSetup||$('setupName').value===setupAutoName)$('setupName').value='';setupAutoName='';}invalidateSetup();}
   function sourceOption(value,label){$('setupStrategy').innerHTML='<option value="'+esc(value)+'">'+esc(label)+'</option>';$('setupStrategy').value=value;}
-  $('setupStrategy').onchange=async()=>{if(['__market_screen__','__imported__'].includes($('setupStrategy').value))return;setupAccountId=null;setupSourceVersion++;setupSignal=null;setupScreenId=null;setupApplied=null;$('setupFile').value='';resetSetupSuggestions({name:true});const item=setupCatalog.strategies.find(s=>s.strategy_id===$('setupStrategy').value);if(item&&!(item.selected_count>0)){$('setupSource').textContent='该策略当前没有股票目标';setupFailure(Error('所选策略目前为0只股票，无法生成账户配置。请选择有股票的策略，或在第1步完成选股。'));return;}$('setupSource').textContent='已选择平台策略，正在自动分析';if($('setupStrategy').value)await guarded(analyzeSetup);};
+  $('setupStrategy').onchange=async()=>{if(['__market_screen__','__imported__'].includes($('setupStrategy').value))return;setupAccountId=null;setupSourceVersion++;setupSignal=null;setupScreenId=null;setupApplied=null;$('setupFile').value='';resetSetupSuggestions({name:true});const item=setupCatalog.strategies.find(s=>s.strategy_id===$('setupStrategy').value);if(item&&!(item.selected_count>0)){$('setupSource').textContent='该策略当前没有股票目标';setupFailure(Error('所选策略目前为0只股票，无法生成账户配置。请选择有股票的策略，或在第1步完成选股。'));return;}$('setupSource').textContent='已选择平台策略，正在自动分析';if($('setupStrategy').value)await guarded(analyzeSetup);else $('setupSource').textContent='尚未选择策略';};
   $('setupFile').onchange=async()=>{const token=++setupSourceVersion;setupSignal=null;setupScreenId=null;setupApplied=null;$('setupStrategy').value='';resetSetupSuggestions({name:true});try{const file=$('setupFile').files?.[0];if(!file)return;if(file.size>12000)throw Error('JSON文件超过12KB，请使用不含报告和源码的 signal.v1');const signal=JSON.parse(await file.text());if(token!==setupSourceVersion)return;setupSignal=signal;sourceOption('__imported__','导入JSON · '+(signal.metadata?.strategy_name||signal.strategy_id||file.name));$('setupSource').textContent='已导入 '+file.name+'，正在自动分析';saveSetupInputs();await guarded(analyzeSetup);}catch(error){if(token===setupSourceVersion){$('setupSource').textContent=error.message;$('setupStatus').textContent='导入失败：'+error.message;$('setupStatus').className='hint bad';}}};
   async function loadSetupCatalog(){const sourceVersion=setupSourceVersion,chosen=$('setupStrategy').value,catalog=await read('setup-catalog');setupCatalog={strategies:catalog.strategies||[]};if(sourceVersion!==setupSourceVersion)return;const currentLabel=$('setupSource').textContent;
     const retained=chosen&&!setupCatalog.strategies.some(s=>s.strategy_id===chosen)?'<option value="'+esc(chosen)+'">'+esc(currentLabel)+'</option>':'';
@@ -473,7 +644,11 @@
   }
   $('setupAnalyze').onclick=()=>guarded(analyzeSetup);
   $('setupSuggest').onclick=()=>guarded(async()=>{resetSetupSuggestions();await analyzeSetup();});
-  async function createSetupAccount(){if(!setupDraft)throw Error('请先分析配置');const draft=setupDraft;await accountList();state=await post('setup-create',{preview_id:draft.previewId,request_id:rid(),expected_id:index.activeId,expected_revision:index.activeRevision});hydrateSetupFromAccount({force:true});render();selectedPrice();$('setupStatus').textContent='已创建“'+state.accountName+'”并暂停，第3步股票和来源已关联。';notice(state.lastAction);}
+  async function createSetupAccount(){
+    if(!setupDraft)throw Error('请先分析配置');
+    switched(await post('setup-create',{preview_id:setupDraft.previewId,request_id:rid(),...expectedAccount()}),'已创建');
+    $('setupStatus').textContent='已创建「'+state.accountName+'」并暂停，第3步股票和来源已关联。';
+  }
   $('setupCreate').onclick=()=>guarded(createSetupAccount);
 
   async function screenView(){
@@ -504,12 +679,17 @@
   $('screenRejected').onclick=()=>guarded(async()=>{const r=screenResult();if(!r)return;const id=r.id,data=await read('screen-result?result_id='+encodeURIComponent(id)+'&category=rejected&limit=50');if(screenResult()?.id!==id)return;table('screenRejectedRows',['股票','排除原因'],data.rows.map(row=>[esc(row.code)+'<small>'+esc(row.name)+'</small>',esc(row.reason)]));});
   $('screenUse').onclick=async()=>{const r=screenResult();if(!r?.id||r.blocker||busy||pending||screen.running)return;setupSourceVersion++;setupSignal=null;setupScreenId=r.id;setupApplied=null;sourceOption('__market_screen__','市场筛选 · K线辅助确认策略 · '+r.dataDate);$('setupFile').value='';$('setupMode').value='external';$('setupSource').textContent='市场筛选 '+r.dataDate+' · '+r.selected.length+'只 · 原策略复权口径';resetSetupSuggestions({name:true});showPage('setup',{history:true,focus:true});$('accountSetup').open=true;await $('setupAnalyze').onclick();};
   $('takeover').onclick=()=>guarded(async()=>{await mutate({action:'manual-takeover'});showPage('monitor',{history:true,focus:true});$('manualOrder').open=true;await intradayView();});
-  $('liveBegin').onclick=()=>guarded(async()=>{if(hasSetupSource()){if(setupDraft?.mode!=='external')throw Error('请在第2步将策略配置切换为实际报价模式并重新分析');await createSetupAccount();return;}await accountList();state=await post('begin',{source:'external',executionPolicy:'snapshot-delta-paper.v1',provider:$('liveProvider').value,codes:$('liveCodes').value.split(/[,，\s]+/).filter(Boolean),initialCash:Number($('initialCash').value),request_id:rid(),expected_id:index.activeId,expected_revision:index.activeRevision,virtualTime:new Date().toISOString().slice(0,10)+'T00:00:00.000Z'});render();notice('独立实际报价账户已创建；先获取两轮行情再开启纸面委托与撮合。');});
+  $('liveBegin').onclick=()=>guarded(async()=>{if(hasSetupSource()){if(setupDraft?.mode!=='external')throw Error('请在第2步将策略配置切换为实际报价模式并重新分析');await createSetupAccount();return;}switched(await post('begin',{source:'external',executionPolicy:'snapshot-delta-paper.v1',provider:$('liveProvider').value,codes:$('liveCodes').value.split(/[,，\s]+/).filter(Boolean),initialCash:Number($('initialCash').value),request_id:rid(),...expectedAccount(),virtualTime:new Date().toISOString().slice(0,10)+'T00:00:00.000Z'}),'已创建');notice('独立实际报价账户已创建；先获取两轮行情再开启纸面委托与撮合。');});
   for(const [id,path] of [['liveOnce','live-once'],['liveStart','live-start'],['livePause','live-pause']])$(id).onclick=()=>guarded(async()=>{await refresh({quiet:true});const provider=state.sourceBinding?.includes('.tencent.')?'tencent':'sina';const r=await post(path,{account_id:state.id,expected_revision:state.revision,provider},false);await refresh({quiet:true});notice(r.error||r.feed?.lastError||r.notice||'实际报价操作已完成',!!(r.error||r.feed?.lastError));});
   if($('intradayStart'))$('intradayStart').onclick=()=>guarded(async()=>{await refresh({quiet:true});if(!state.available)throw Error('请先创建实际报价账户');const provider=state.sourceBinding?.includes('.tencent.')?'tencent':'sina';const strategy_id=$('intradayStrategyId').value.trim();if(!strategy_id)throw Error('请填写策略编号');const min_signal_interval_ms=Math.round(Number($('intradayInterval').value||30)*1000);const r=await post('collection-start',{account_id:state.id,expected_revision:state.revision,provider,strategy_id,min_signal_interval_ms},false);await refresh({quiet:true});notice(r.notice||'采集与交易联动已开启');});
   if($('intradayPause'))$('intradayPause').onclick=()=>guarded(async()=>{const r=await post('intraday-pause',{},false);await refresh({quiet:true});notice(r.notice||'盘中策略已暂停');});
   for(const [id,action] of Object.entries({run:'run',pause:'pause',step:'step',nextDay:'next-day',resumeTrading:'resume-trading',pauseTrading:'pause-trading',kill:'kill'}))$(id).onclick=()=>guarded(()=>mutate({action}));
-  $('restore').onclick=()=>guarded(async()=>{const id=$('accounts').value;if(!id)throw Error('请选择账户');await accountList();state=await post('restore',{account_id:id,expected_id:index.activeId,expected_revision:index.activeRevision,request_id:rid()});render();selectedPrice();notice(state.lastAction);});
+  $('restore').onclick=()=>guarded(async()=>{
+    const id=$('accounts').value,target=index.accounts.find(a=>a.id===id);
+    if(!target||id===state.id)throw Error('请选择其他已保存账户');
+    switched(await post('restore',{account_id:id,target_revision:target.revision,...expectedAccount(),request_id:rid()}),'已切换到',setupUserEdited);
+    $('workspaceAccountPreview').hidden=true;
+  });
   $('code').onchange=selectedPrice;$('type').onchange=controls;$('orderFilter').onchange=render;
   $('quoteSearch').oninput=()=>{quotePage=0;renderQuotes();};
   $('quotePrev').onclick=()=>{quotePage=Math.max(0,quotePage-1);renderQuotes();};

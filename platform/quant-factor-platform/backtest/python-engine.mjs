@@ -1,3 +1,4 @@
+import {strategyFinancials} from '../warehouse-finance.mjs';
 import {randomUUID} from 'node:crypto';
 import {accountSteps} from './account-engine.mjs';
 import {coreFeeRules,CORE_WINDOW} from './core-data.mjs';
@@ -16,7 +17,8 @@ export async function runPythonBacktest({projectRoot,definition,input={},identit
   let dataset,session,decision=null,phase='loading';const initializationLogs=[];
   try{
     onProgress({phase:'loading_inputs',processed:0,total:0});dataset=await openDataset(projectRoot,config,onProgress);
-    const broker=createPythonDataBroker(dataset,config),security=code=>dataset.stocks[code].security;
+    const financials=projectRoot?strategyFinancials(projectRoot):null;
+    const broker=createPythonDataBroker(dataset,config,financials),security=code=>dataset.stocks[code].security;
     const remap=row=>({...row,security:security(row.code)});
     function portfolio(){
       if(!decision)return {cash:config.account.initialCash,available_cash:config.account.initialCash,total_value:config.account.initialCash,dividends_receivable:0,positions:{}};
@@ -54,6 +56,6 @@ export async function runPythonBacktest({projectRoot,definition,input={},identit
     }
     const report=step.value;
     return {...report,config,configHash:prepared.configHash,adapterCallbacks:callbacks,actualRange:{...report.actualRange,requestedStart:config.period.start,requestedEnd:config.period.end},
-      provenance:{...report.provenance,source:'strategy_execution',runtimeContract:PYTHON_CONTRACT,sourceSha256:bundle.sourceSha256,formulaSha256:bundle.sourceSha256,sourceFile:bundle.implementation.fileName,python:environment,isolationMode:session.mode||'remote',resourceLimits:session.limits,publishedDefinitionSha256:definition.poolEntry?.definitionSha256||null,availabilityModel:dataset.data.audit.limitations||["供应商历史原价日线收盘可见模型，非逐字段原始发布档案"],universe:'historical_'+config.universe.id}};
+      provenance:{...report.provenance,financialVersions:financials?.versions()||[],source:'strategy_execution',runtimeContract:PYTHON_CONTRACT,sourceSha256:bundle.sourceSha256,formulaSha256:bundle.sourceSha256,sourceFile:bundle.implementation.fileName,python:environment,isolationMode:session.mode||'remote',resourceLimits:session.limits,publishedDefinitionSha256:definition.poolEntry?.definitionSha256||null,availabilityModel:dataset.data.audit.limitations||["供应商历史原价日线收盘可见模型，非逐字段原始发布档案"],universe:'historical_'+config.universe.id}};
   }finally{try{if(session)await session.close();}finally{dataset?.close();}}
 }

@@ -141,7 +141,7 @@ function sourceReport(row,at,study){
   return report;
 }
 
-export function createPaperResearch({projectRoot,catalogProvider,now=()=>new Date(),compute=calculate,lcr=createLcr({projectRoot,now}),
+export function createPaperResearch({projectRoot,catalogProvider,now=()=>new Date(),compute=calculate,supplied,lcr=createLcr({projectRoot,now,supplied}),
   storage=join(projectRoot,'outputs/live-market-data/paper-research'),coverage=createScreenCoverage({projectRoot,now})}){
   const root=join(projectRoot,'platform/quant-factor-platform');
   const handles=id=>lcr.handles(id)||adapters.some(s=>s.id===id);

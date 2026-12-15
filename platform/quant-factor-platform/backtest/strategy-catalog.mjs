@@ -53,7 +53,7 @@ export function createProjectStrategyCatalog({projectRoot,getLiveStrategies=()=>
     for(const row of getLiveStrategies()||[])add(row,'platform/quant-factor-platform/server.mjs:buildLiveStrategySignals');
     for(const row of definitions()||[])add(row,row.source?.module==='quant-engineer'?'platform/quant-factor-platform/data/quant-engineer/quant-engineer.sqlite:strategy_pool_entries':'platform/quant-factor-platform/data/strategy-definitions.json');
     for(const row of [...DAILY_STRATEGY_SPECS,...POOL_STRATEGIES])if(!byId.has(row.id))add({...row,status:'research_candidate'},row.source);
-    return {strategies:[...byId.values()],scope:'market_daily_first',financialSupport:'reserved_for_future',canRunBacktest:false,note:'首版优先日线量价适配；财报型保留并暂缓。清单来自项目现有策略池与定义，不把旧报告当作本次回测结果。'};
+    return {strategies:[...byId.values()],scope:'market_daily_first',financialSupport:'verified_warehouse',canRunBacktest:false,note:'Python 策略可按决策时点查询已入库财报。独立财报选股策略仍需完成规则适配。清单来自项目现有策略池与定义，不把旧报告当作本次回测结果。'};
   }
   function preflight(body){
     if(!body||typeof body.strategyId!=='string')throw fail('请选择项目内策略');

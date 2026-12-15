@@ -157,3 +157,29 @@ test('取消Python实时对比也终止真实子进程，不能留下孤儿或�
   const job=service.create({strategyIds:[strategy.id],start:'2026-11-02',end:'2026-11-06',initialCash:100000,groupBy:'full'});for(let i=0;i<100&&!sessions.length;i++)await pause(20);assert.equal(sessions.length,1);
   await service.cancel(job.id,{reason:'开始新回测',code:'BACKTEST_REPLACED'});assert.equal(service.get(job.id).status,'cancelled');assert.equal(sessions[0].closed,true);assert.throws(()=>process.kill(sessions[0].pid,0));assert.throws(()=>service.takeResult(job.id));assert.equal(existsSync(join(root,'outputs/core-backtest/runs')),false);
 });
+
+test('Python strategies see only verified versions available at decision time and record their use',async t=>{
+  const {createHash,randomUUID}=await import('node:crypto');
+  const {mkdirSync,writeFileSync}=await import('node:fs');
+  const root=mkdtempSync(join(tmpdir(),'python-finance-'));
+  t.after(()=>rmSync(root,{recursive:true,force:true}));
+  const code='600000',dir=join(root,'outputs/live-market-data/financial-reports',code);
+  function version(day,value){
+    const version=randomUUID(),collectedAt=day+'T12:00:00+08:00';
+    const raw=JSON.stringify({version,collectedAt,code,records:[{date:'2026-09-30',notice:'2026-10-30',metrics:{'累计营收':value,'基本每股收益':null}}]});
+    mkdirSync(join(dir,version),{recursive:true});
+    writeFileSync(join(dir,version,'verified.json'),raw);
+    return {code,version,collectedAt,dataHash:createHash('sha256').update(raw).digest('hex')};
+  }
+  const older=version('2026-11-02','0'),published=version('2026-11-04','102.50');
+  writeFileSync(join(dir,'state.json'),JSON.stringify({published,history:[older]}));
+  const script=['from mquant_api import get_fundamentals','def handle_data(c,d):',
+    '    row=get_fundamentals(["sh.600000"],["revenue"])[0]',
+    '    assert row["values"]["revenue"]==(0 if c.session_date<"2026-11-04" else 102.5)',
+    '    assert row["security"]=="sh.600000" and row["reportPeriod"]=="2026-09-30"'];
+  const report=await run(script.join(NL),{projectRoot:root});
+  assert.deepEqual(report.provenance.financialVersions.map(v=>v.version),[older.version,published.version]);
+  for(const [query,error] of [['["eps"]','FIELD_UNAVAILABLE'],['["revenue"],as_of="2026-11-06"','FUTURE_DATA'],['["revenue"],as_of="2026-10-30"','DATASET_UNAVAILABLE']]){
+    await assert.rejects(run([...script.slice(0,2),'    get_fundamentals(["sh.600000"],'+query+')'].join(NL),{projectRoot:root}),{code:error});
+  }
+});

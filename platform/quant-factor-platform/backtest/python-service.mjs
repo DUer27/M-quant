@@ -29,7 +29,7 @@ export function createPythonBacktestService({projectRoot,getDefinitions=()=>[],n
     if(active)throw pythonError('旧Python任务尚未退出','PROJECT_RUN_BUSY');
     const row=structuredClone(definition(input.strategy?.id));if(!row)throw pythonError('策略池中没有该Python策略','STRATEGY_NOT_FOUND',404);
     const bundle=publishedPythonStrategy(row),prepared=preparePythonConfig(input,row),id=randomUUID(),directory=join(runs,id);
-    const codeFiles=['python-engine.mjs','python-data.mjs','python-contract.mjs','python-worker.mjs','python-runtime/session.mjs','python-runtime/worker-host.mjs','python-runtime/runner.py','python-runtime/mquant_api.py','account-engine.mjs','corporate-actions.mjs','metrics.mjs','market-rules.mjs'];
+    const codeFiles=['../warehouse-finance.mjs','../financial-reports.mjs','../assets/finance-fields.js','adapters/data-access.mjs','python-engine.mjs','python-data.mjs','python-contract.mjs','python-worker.mjs','python-runtime/session.mjs','python-runtime/worker-host.mjs','python-runtime/runner.py','python-runtime/mquant_api.py','account-engine.mjs','corporate-actions.mjs','metrics.mjs','market-rules.mjs'];
     const codeHashes=Object.fromEntries(codeFiles.map(file=>[file,createHash('sha256').update(readFileSync(new URL(file,import.meta.url))).digest('hex')]));
     const job={runId:id,runtime:PYTHON_CONTRACT,status:'queued',createdAt:now().toISOString(),strategyId:row.id,config:prepared.config,configHash:prepared.configHash,sourceSha256:bundle.sourceSha256,publishedDefinitionSha256:row.poolEntry.definitionSha256,runtimeLimits:{runTimeoutMs,nodeWorkerHeapMB:512},codeHashes,progress:{phase:'queued',processed:0,total:0}};
     atomic(join(directory,'strategy-snapshot.json'),row);atomic(path(id),job);

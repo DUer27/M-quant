@@ -20,6 +20,18 @@ export function mountSourceCatalog({ isVisible = () => true } = {}) {
       const card = document.createElement('article'); card.className = 'source-category-card';
       const heading = document.createElement('h3'); heading.textContent = category.name;
       const state = document.createElement('strong'); state.textContent = category.id === 'tdx' ? `${category.capabilities?.minute === 'permission_denied' ? '分钟权限不足' : tdxStateLabels[category.state] || '尚未接入'} · 手动试验` : '现有采集通道';
+      if(category.state==='manual_finance'){
+        card.className+=' finance-source';
+        state.textContent='AKShare · 沪深单股手动采集';
+        const api=document.createElement('code'),note=document.createElement('p'),links=document.createElement('div');
+        api.textContent=category.providers[0];
+        note.textContent=category.note;
+        for(const [href,label] of [['#data-collection/tasks/finance','采集与核验'],['#strategy-library','策略池'],['#research-pipeline','研究流水线'],['#data-backtest','数据回测']]){
+          const link=document.createElement('a');link.href=href;link.textContent=label;links.append(link);
+        }
+        card.append(heading,state,api,note,links);cards.append(card);
+        continue;
+      }
       const scope = document.createElement('p'); scope.textContent = `已配置${category.codes.length}只 · ${category.providers.join(' / ')}`;
       const detail = document.createElement('p'); detail.textContent = category.note;
       const names = document.createElement('p'); names.className = 'library-source';

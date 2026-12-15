@@ -13,7 +13,7 @@ export function codesOf(codes){
 }
 export const DATA_ACCESS_CONTRACT=Object.freeze({
   version:'1.0.0',market:{method:'getFactorsAsOf',status:'provider_required',requiredMetadata:['dataSnapshotId','asOf','sessionDate','universeId','variant','sourceVersion'],requiredRowMetadata:['code','dataAsOf','availableAt','values']},
-  financials:{method:'getFinancialsAsOf',status:'reserved_not_fetched',requiredQuery:['codes','fields','asOf'],requiredRowMetadata:['code','reportPeriod','publishedAt','availableAt','values'],missingProvider:'CAPABILITY_UNAVAILABLE',visibility:'publishedAt <= availableAt <= asOf',defaultValues:false},
+  financials:{method:'getFinancialsAsOf',status:'verified_warehouse',requiredQuery:['codes','fields','asOf'],requiredRowMetadata:['code','reportPeriod','publishedAt','availableAt','values'],missingProvider:'CAPABILITY_UNAVAILABLE',visibility:'publishedAt <= availableAt <= asOf',defaultValues:false},
 });
 export function createStrategyDataAccess({market,financials}={}){
   return {

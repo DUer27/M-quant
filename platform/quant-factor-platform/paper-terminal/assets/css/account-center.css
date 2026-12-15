@@ -1,0 +1,120 @@
+/* Keep navigation, accounts and the active step in the document flow. */
+#paperLayout[data-dynamic="false"]:not([data-page="flow"]) {
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:12px;
+  padding-top:0;
+}
+#paperLayout>.account-workspace-title {display:none}
+#paperLayout[data-dynamic="false"] > #strategyBar {position:static;grid-area:1/2;min-height:36px;margin:0}
+#paperLayout > #workspaceBackTop:not([hidden]) {position:static;grid-area:1/1;justify-self:start;z-index:auto}
+#paperLayout:not([data-page="flow"]) > #accountWorkspace {grid-area:3/1/auto/-1;min-width:0}
+#paperLayout:not([data-page="flow"]) > #workspaceAccountRail {
+  position:static;grid-area:2/1/auto/-1;width:100%;max-width:none;max-height:none;z-index:auto;
+  box-sizing:border-box;border:1px solid #d7e3ef;border-radius:12px;background:#fff;
+  box-shadow:0 2px 6px #233f6508;overflow:clip;scroll-margin-top:8px;
+}
+#paperLayout #workspaceAccountRail [hidden], #swSaved[hidden] {display:none!important}
+#workspaceAccountRail .account-rail-heading, #workspaceAccountPreview:not([hidden]), #accountSetup .desk-draft,
+#workspaceAccountRail .account-rail-footer, #workspaceAccountRail .desk-actions, #workspaceAccountRail .desk-identity,
+#workspaceAccountRail .desk-filters, #workspaceAccountRail .desk-filters>div, #swHistory {
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+#workspaceAccountRail .account-rail-heading,#workspaceAccountPreview:not([hidden]),#accountSetup .desk-draft {
+  justify-content:space-between;gap:12px;padding:14px 18px;
+}
+#workspaceAccountRail .desk-identity {gap:12px;flex-wrap:nowrap;min-width:0;flex:1 1 240px}
+#workspaceAccountRail .desk-identity>div {min-width:0}
+#workspaceAccountRail .desk-logo {
+  flex:none;width:38px;height:38px;display:grid;place-items:center;
+  color:#1769b2;background:#e9f3ff;border-radius:11px;
+}
+.desk-logo svg {width:22px;height:22px}
+#workspaceAccountRail h2 {display:flex;gap:9px;align-items:center;color:#536c85;font-size:12px;font-weight:600;margin:0}
+#workspaceAccountCount {color:#1c65a8;background:#eef5ff;border-radius:10px;padding:2px 8px;font-size:11px}
+#paperLayout #workspaceAccountCompact {display:block;font-size:15px;line-height:1.5;color:#173552;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#workspaceAccountRail :is(button:not(.workspace-account-item),select,input),#accountSetup #deskReset {
+  background:#fff;border:1px solid #cddbeb;color:#284d71;min-height:36px;
+  border-radius:7px;font-size:13px;padding:7px 12px;width:auto;margin:0;white-space:nowrap;
+}
+#workspaceAccountRail button:not(:disabled):hover,#accountSetup #deskReset:hover {background:#f1f7ff;border-color:#8eb5df}
+#workspaceAccountRail .desk-actions button.desk-primary {color:#fff;background:#176ab7;border-color:#176ab7;font-weight:600}
+#workspaceAccountRail .desk-actions button.desk-primary:hover {background:#0e5599}
+#workspaceAccountRail .desk-actions button.desk-danger,#strategyWorkflow button.desk-danger {background:#fff5f4;color:#ac3830;border-color:#efc9c7}
+#workspaceAccountRail .desk-actions button.desk-danger:hover,#strategyWorkflow button.desk-danger:hover {background:#ffe8e4}
+#workspaceAccountRail button:disabled {opacity:.52;cursor:not-allowed}
+#workspaceAccountRail :focus-visible,#accountSetup :focus-visible {outline:3px solid #81b9f7;outline-offset:2px}
+#deskFeedback,#swSaved,#deskOffline {padding:11px 18px;line-height:1.65;color:#146348;background:#effaf5;font-size:13px;overflow-wrap:anywhere}
+#deskFeedback[data-error="true"],#deskOffline {background:#fff5eb;color:#994519}
+#workspaceAccountRail[data-activity-expanded="false"] .account-rail-content {display:none}
+#paperLayout #workspaceAccountRail[data-activity-expanded="true"] .account-rail-content {position:static;display:block;max-height:none;width:auto;overflow:visible;box-shadow:none;border:0;border-top:1px solid #e2eaf3}
+#workspaceAccountRail .desk-filters {padding:14px 18px 4px;gap:10px}
+#workspaceAccountRail .desk-filters>div {gap:4px;margin-right:auto;background:#f1f5fa;border-radius:9px;padding:3px}
+#workspaceAccountRail .desk-filters button {border-color:transparent;background:transparent;min-height:32px;padding:5px 13px}
+#workspaceAccountRail .desk-filters button[aria-pressed="true"],#strategyWorkflow .sw-history .sw-selected {
+  color:#175f9f;background:white;border-color:#d5e3f3;box-shadow:0 1px 4px #12365412;font-weight:600;
+}
+#workspaceAccountRail #deskSearch {flex:0 1 260px;min-width:130px}
+#workspaceAccountPreview:not([hidden]) {background:#f2f7fd;border:1px solid #cfe0f4;margin:12px 18px 0;border-radius:9px;overflow-wrap:anywhere}
+#workspaceAccountPreview h3 {color:#173958;font-size:14px}
+#workspaceAccountPreview p {font-size:12px;line-height:1.5;color:#496582;margin:5px 0 0}
+#paperLayout #workspaceAccountList {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:14px 18px;gap:12px;
+  max-height:min(54dvh,530px);overflow:auto;align-items:stretch;
+}
+#paperLayout #workspaceAccountList .workspace-account-item {
+  display:grid;align-content:start;gap:6px;text-align:left;min-height:0;height:auto;
+  background:white;border:1px solid #dce5ef;padding:14px;border-radius:10px;
+  min-width:0;line-height:1.55;color:#1c3956;box-shadow:none;
+}
+#paperLayout #workspaceAccountList .workspace-account-item:hover {border-color:#84b3e3;background:#f7fbff}
+#paperLayout #workspaceAccountList .workspace-account-item[aria-pressed="true"] {background:#eff6ff;box-shadow:inset 0 0 0 1px #3984cb;border-color:#3984cb}
+#workspaceAccountList .desk-row-head,#workspaceAccountList .desk-meta {display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0}
+#workspaceAccountList strong {color:#183d64;display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0}
+#workspaceAccountList .workspace-status {flex:none;font-size:11px;padding:3px 8px;margin:0}
+#workspaceAccountList small {font-size:12px;margin:0;color:#526983;line-height:1.55;font-variant-numeric:tabular-nums}
+#workspaceAccountList .desk-money {color:#224666;font-weight:600}
+#workspaceAccountList .desk-meta {border-top:1px solid #dee8f3;padding-top:7px;margin-top:2px;font-size:11px;color:#62778c;flex-wrap:wrap}
+#workspaceAccountList .workspace-empty {grid-column:1/-1;text-align:center;color:#637891;padding:22px}
+#workspaceAccountRail .account-rail-footer {gap:15px;font-size:12px;padding:12px 18px;color:#61758b}
+#workspaceAccountRail .account-rail-footer span {margin-right:auto}
+#workspaceAccountRail .account-rail-footer a {font-size:12px}
+#accountSetup {scroll-margin-top:14px}
+#accountSetup .desk-draft {margin:12px 0 0;background:#edf5ff;border-radius:9px;color:#195688;font-size:15px}
+#accountSetup .setup-current-context {font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+#accountSetup label,#accountSetup .hint {font-size:13px}
+#accountSetup :is(input,select,textarea) {min-width:0;font-size:14px;padding:10px;border-radius:7px;line-height:1.5;height:auto}
+#accountSetup .setup-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#accountSetup .controls button {font-size:13px;min-height:40px}
+#strategyWorkflow #swSaved {margin:0 0 12px;border-radius:9px}
+#strategyWorkflow .sw-history {display:grid;gap:10px}
+#strategyWorkflow #swChoose {min-width:0;max-width:100%;flex:1 1 260px}
+#strategyWorkflow .sw-name {display:grid;gap:6px;max-width:480px;color:#405c76;margin-bottom:16px;font-size:13px}
+#strategyWorkflow .sw-name input {width:100%;min-width:0}
+#swIdentity {overflow-wrap:anywhere}
+@media(max-width:900px){
+  #paperLayout #workspaceAccountList {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #workspaceAccountRail .desk-filters>div {flex-basis:auto}
+  #workspaceAccountRail #deskSearch {flex:1 1 150px}
+}
+@media(max-width:650px){
+  #paperLayout[data-dynamic="false"] > #strategyBar {grid-area:1/2}
+  #paperLayout #strategySwitch,#paperLayout #workspaceBackTop:not([hidden]) {font-size:12px;padding:6px 9px}
+  #workspaceAccountRail .account-rail-heading,#workspaceAccountRail .desk-filters,#paperLayout #workspaceAccountList {padding:12px}
+  #workspaceAccountRail .desk-actions {width:100%;gap:6px}
+  #workspaceAccountRail .desk-actions button:not(.workspace-account-item),#paperLayout #workspaceAccountToggle {flex:1 1 auto;font-size:12px;padding:7px}
+  #workspaceAccountRail .desk-filters>div {width:100%}
+  #workspaceAccountRail .desk-filters button {flex:1}
+  #workspaceAccountPreview:not([hidden]) {margin:0 12px;padding:12px}
+  #accountSetup .setup-grid {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:540px){
+  #paperLayout #workspaceAccountList {grid-template-columns:minmax(0,1fr)}
+  #strategyWorkflow .sw-tools {gap:6px}
+  #strategyWorkflow #swFetched {flex-basis:100%}
+}
+#workspaceAccountList .desk-strategy {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#workspaceAccountRail #deskActionNote {overflow-wrap:anywhere}
+#workspaceAccountPreview>div:first-child {min-width:0;flex:1 1 290px}
+#workspaceAccountName,#workspaceAccountCaption {overflow-wrap:anywhere}

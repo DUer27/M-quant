@@ -44,6 +44,7 @@
   let state, catalog=[], catalogError='', catalogAt=0, fetchedAt, failure='', mode='strategy', filter='all', draft=null;
   let busy=false, reading=false, generation=0, archive=false, tab='candidates', factorTab='pool';
   let query='', typed='', detailId='', searching=false, pendingSearch=false;
+  let binOpen=false,confirmId='',chosenId='',accountFeedback='',creating=false;
   let reportId='',reviewMessage='',reviewError='';
   const cache = new Map();
   function show(key,markup) {
@@ -67,6 +68,7 @@
       <div id="swIdentity"></div>
       <div class="sw-tools"><span id="swFetched"></span><button type="button" data-cmd="refresh" class="sw-text">刷新状态</button><span id="swHistory"></span></div>
     </div>
+    <div id="swSaved" role="status" hidden></div>
     <div id="swArchive"></div>
     <nav id="swSteps" aria-label="自动模拟盘流程"></nav>
     <div id="swNotice" aria-live="polite" role="status">正在核对策略和账户…</div>
@@ -74,6 +76,7 @@
     <div id="swContent"></div>
     <form id="swForm" class="sw-card" hidden>
       <div id="swDraft"></div>
+      <label class="sw-name">新账户名称<input id="swAccountName" maxlength="40" autocomplete="off" placeholder="选填，可用来区分同一策略的不同账户"></label>
       <div class="sw-fields">${fields.map(([key,title,unit,initial,min,max,step])=>`
         <label>${title}（${unit}）<input id="sw${key}" type="number" value="${initial}" min="${min}" max="${max}" step="${step}" required>
           <small>${min.toLocaleString('zh-CN')} – ${max.toLocaleString('zh-CN')} ${unit}</small>
@@ -95,14 +98,37 @@
   function drawTop(l) {
     const a=l.account, item=catalog.find(t=>t.id===l.strategyId);
     show('Modes',Object.entries(modes).map(([key,label])=>`<button data-cmd="mode" type="button" data-key="${key}" aria-pressed="${key===mode}">${label}${status(...accountStatus(state.lanes[key]))}</button>`).join(''));
-    const title=l.strategyName||item?.name||a.accountName||l.strategyId;
-    show('Identity',a.available?`<b>${esc(title)}</b> · ${esc(a.id.slice(0,8))}${small((l.source==='demo'?'合成行情':fixed(l)?'原绑定账户':'动态股票池')+' · 权益 '+number(a.total)+' 元')}`:small(mode==='ai'?'独立资金 · 本地分钟模型':'独立资金 · 策略目标组合'));
+    const title=a.accountName||l.strategyName||item?.name||l.strategyId;
+    show('Identity',a.available?`<b>${esc(title)}</b> · ${esc(a.id.slice(0,8))}${small((l.source==='demo'?'合成行情':fixed(l)?'原绑定账户':'动态股票池')+(l.strategyName&&l.strategyName!==title?' · '+l.strategyName:'')+' · 权益 '+number(a.total)+' 元')}`:small(mode==='ai'?'独立资金 · 本地分钟模型':'独立资金 · 策略目标组合'));
     $('Fetched').textContent='更新于 '+time(fetchedAt);
-    const options=(l.accounts||[]).filter(p=>p.id!==a.id && p.integrity?.ok);
-    show('History',options.length?button('history',archive?'收起历史':'历史账户','sw-text'):'');
-    const prev=$('Choose')?.value;
-    show('Archive',archive&&options.length?`<div class="sw-actions sw-history"><select id="swChoose" aria-label="历史账户">${options.map(p=>`<option value="${esc(p.id)}">${esc(p.accountName||p.strategyId||(p.source==='virtual'?'离线演练':'历史账户'))} · ${esc(p.id.slice(0,8))} · ${time(p.updatedAt,true)}</option>`).join('')}</select>${button('restore','恢复并暂停','',locked(l)||!!failure)}${small(locked(l)?'请先暂停并撤销余单':'历史账本会保留，恢复后需重新启动。')}</div>`:'');
-    if(prev&&options.some(o=>o.id===prev)&&$('Choose'))$('Choose').value=prev;
+    const saved=(l.accounts||[]).filter(p=>p.id!==a.id),deleted=l.deleted||[];
+    const options=binOpen?deleted:saved;
+    const target=options.find(p=>p.id===chosenId)||options[0];
+    if(target&&archive)chosenId=target.id;
+    if(confirmId&&target?.id!==confirmId)confirmId='';
+    const blocked=busy||!!failure||!target?.integrity?.ok;
+    const confirming=target&&confirmId===target.id;
+    const label=p=>p.accountName||p.strategyId||(p.source==='virtual'?'离线演练':'历史账户');
+    show('History',button('history',archive?'收起列表':'历史账户 '+saved.length,'sw-text')+
+      button('new','＋ 新建账户','sw-primary',busy||!!failure));
+    if(l.running&&accountFeedback.includes('自动运行已暂停'))accountFeedback='';
+    $('Saved').textContent=accountFeedback;$('Saved').hidden=!accountFeedback;
+    let markup='';
+    if(archive){
+      const tabs=button('saved','已保存 '+saved.length,binOpen?'':'sw-selected')+button('bin','回收站 '+deleted.length,binOpen?'sw-selected':'');
+      const list=options.map(p=>'<option value="'+esc(p.id)+'"'+(target===p?' selected':'')+'>'+esc(label(p))+' · '+esc(p.id.slice(0,8))+' · '+time(p.deletedAt||p.updatedAt,true)+'</option>').join('');
+      const actions=binOpen?button('recover','还原到已保存','sw-primary',blocked):
+        (confirming?button('keep','取消'):button('restore','恢复并暂停','sw-primary',blocked||locked(l)))+
+        button('recycle',confirming?'确认移入回收站':'删除账户','desk-danger',blocked||!!target?.openOrders);
+      const detail=target?('策略 '+(target.strategyId||'—')+' · 初始资金 '+number(target.initialCash)+' 元 · 持仓 '+(target.holdings??'—')+' 只 · 成交 '+(target.trades??'—')+' 笔'):'';
+      const hint=!target?(binOpen?'回收站为空':'暂无其他账户，创建新账户后可在这里切换。'):
+        !target.integrity?.ok?'账本异常，请先核对。':binOpen?'还原后只放回历史账户。':
+        confirming?'将「'+label(target)+'」移入回收站，账本可还原。':target.openOrders?'有未完成委托，暂时无法删除。':
+        locked(l)?'切换前请暂停并撤销余单。':'切换后保存当前账户，目标账户暂停运行。';
+      markup='<div class="sw-history"><div class="sw-actions">'+tabs+'</div>'+
+        (target?'<div class="sw-actions"><select id="swChoose" aria-label="历史账户">'+list+'</select>'+actions+'</div>'+small(detail):'')+small(hint)+'</div>';
+    }
+    show('Archive',markup);
     const no=['idle','待配置'], pool=l.pool||[], synced=l.sync?.status==='已同步';
     const steps=[
       draft?['ok','已选择']:a.available?(item?.status==='blocked'?['bad','未准入']:item?.status==='waiting'?['wait','等待条件']:['ok','已绑定']):catalogError?['bad','读取失败']:['idle','待选择'],
@@ -466,7 +492,7 @@
     const tools=a.available&&!setup&&(l.running||a.orders.some(open)||['setup','execution','plan','monitor'].includes(key));
     show('Controls',tools?controls(l):'');
     let content='';
-    if(key==='screen')content=strategies(l);
+    if(key==='screen')content=(creating?note('新建'+modes[mode]+' · 请选择一项策略。确认创建前，当前账户继续保留。'):'')+strategies(l);
     else if(!setup){
       if(!a.available)content=guide();
       else content=({setup:config,execution:factors,plan:quotes,monitor:trading,activity:review})[key](l);
@@ -499,7 +525,7 @@
     }finally{clearTimeout(timer);}
   }
   function reset() {
-    draft=null;archive=false;tab='candidates';factorTab='pool';
+    draft=null;archive=binOpen=creating=false;confirmId=chosenId=accountFeedback='';tab='candidates';factorTab='pool';
   }
   async function refresh(force=false,search=false) {
     if(!visible()||busy)return;
@@ -559,7 +585,17 @@
     try{
       state=await request('action',body);
       fetchedAt=new Date().toISOString();
-      if(action==='create'||action==='restore'){reset();route('execution');}
+      if(action==='create'||action==='restore'){
+        const current=selected().account;
+        reset();
+        accountFeedback=(l.account.available?'原账户 '+l.account.id.slice(0,8)+' 已保存到历史账户，持仓与记录保留。':'')+
+          (action==='create'?'已创建':'已切换到')+'「'+(current.accountName||selected().strategyName||modes[mode])+'」 '+current.id.slice(0,8)+'，自动运行已暂停。';
+        route('execution');root.scrollIntoView?.({block:'start'});
+      }
+      if(action==='recycle'||action==='recover'){
+        confirmId=chosenId='';binOpen=false;
+        accountFeedback='账户 '+params.target_id.slice(0,8)+(action==='recover'?' 已还原到历史账户。':' 已移入回收站，可随时还原。');
+      }
       if(action==='scan'||action==='start'){tab='candidates';factorTab='pool';if(page()==='setup')route('execution');}
       if(action==='advance'&&page()==='monitor')tab=selected().account.trades.length?'trades':'orders';
       if(action==='buy'||action==='sell')tab=selected().candidates.some(c=>c.status==='pending')?'candidates':'orders';
@@ -584,11 +620,24 @@
     resetList();
     return refresh(true,true);
   });
+  root.addEventListener('change',event=>{
+    if(event.target.id!=='swChoose')return;
+    chosenId=event.target.value;confirmId='';draw();
+  });
+  function resetFields(){
+    $('AccountName').value='';
+    for(const [name,,,initial] of fields)$(name).value=String(initial);
+  }
+  function canDiscard(){
+    const dirty=draft&&($('AccountName').value||fields.some(([key,,,initial])=>$(key).valueAsNumber!==initial));
+    return !dirty||!globalThis.confirm||globalThis.confirm('放弃尚未创建的账户草稿？已保存的账户不受影响。');
+  }
   $('Form').addEventListener('input',estimate);
   $('Form').addEventListener('submit',event=>{
     event.preventDefault();
     if(!draft||!state||$('Create').disabled||!$('Form').reportValidity()||page()!=='setup')return;
-    return submit('create',{source:draft.source==='demo'?'demo':'dynamic',strategy_id:draft.id,
+    const name=$('AccountName').value?.trim();
+    return submit('create',{...(name?{account_name:name}:{}),source:draft.source==='demo'?'demo':'dynamic',strategy_id:draft.id,
       ...(draft.research||draft.localLcr?{strategy_version:draft.version}:{}),
       ...Object.fromEntries(fields.map(([key])=>[key,$(key).valueAsNumber]))});
   });
@@ -600,8 +649,17 @@
     if(cmd==='refresh')return refresh(true);
     if(!state)return;
     const l=selected();
+    if(['new','mode','cancel','restore','route'].includes(cmd)&&!canDiscard())return;
+    if(cmd==='new'&&locked(l)){
+      accountFeedback='';reviewError='请先暂停扫描并撤销余单，再新建账户。';if(page()!=='screen')route('screen');else draw();return;
+    }
+    if(cmd==='new'){
+      reset();resetFields();creating=true;typed=query=reportId='';filter='all';resetList();
+      if(page()==='screen')draw();else route('screen');
+      $('Content').scrollIntoView?.({block:'start'});return;
+    }
     if(cmd==='route'||cmd==='cancel'){
-      reportId='';
+      creating=false;reportId='';
       draft=null;
       return route(cmd==='cancel'?'screen':key);
     }
@@ -612,17 +670,28 @@
     }else if(cmd==='filter'){filter=key;resetList();}
     else if(cmd==='clear-search'){typed=query='';$('Query').value='';filter='all';resetList();draw();$('Query')?.focus?.();return;}
     else if(cmd==='reason')detailId=detailId===key?'':key;
-    else if(cmd==='history')archive=!archive;
+    else if(['history','saved','bin','keep'].includes(cmd)){
+      if(cmd==='history')archive=!archive;
+      if(cmd!=='keep'){chosenId='';binOpen=cmd==='bin';}
+      confirmId='';
+    }
     else if(cmd==='tab'){
       if(page()==='execution')factorTab=key;else tab=key;
     }else if(cmd==='select'){
       draft=catalog.find(t=>t.id===key&&t.canCreate);
       if(unavailable(draft)||locked(l)||failure)return;
-      for(const [name,,,initial] of fields)$(name).value=String(initial);
+      resetFields();accountFeedback='';
       archive=false;
       return route('setup');
     }else if(!failure){
-      if(cmd==='restore'&&$('Choose')?.value&&!locked(l))return submit('restore',{restore_id:$('Choose').value});
+      if(archive&&['restore','recycle','recover'].includes(cmd)){
+        const id=$('Choose')?.value;
+        const target=(binOpen?l.deleted:l.accounts)?.find(p=>p.id===id);
+        if(!target?.integrity?.ok||id===l.account.id||binOpen!==(cmd==='recover'))return;
+        if(cmd==='restore')return !locked(l)&&submit(cmd,{restore_id:id,target_revision:target.revision});
+        if(cmd==='recycle'&&confirmId!==id){chosenId=confirmId=id;draw();return;}
+        return submit(cmd,{target_id:id,target_revision:target.revision,bin_revision:l.binRevision});
+      }
       if(cmd==='pause')return submit('pause');
       if(fixed(l))return;
       if(cmd==='auto'||cmd==='observe')return submit('start',{autoBuy:cmd==='auto',autoSell:cmd==='auto'});

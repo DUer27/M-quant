@@ -54,3 +54,42 @@ test('warehouse routes alias and legacy reads through the same provider and neve
   assert.deepEqual(calls[0],calls[1]);
   assert.equal(api.state().usage[0].count,2);
 });
+import {publishedKline} from '../warehouse-kline.mjs';
+import {warehouseReaders} from '../warehouse-paths.mjs';
+
+test('pressure chart binds published symbol and preserves units, dates and earlier batch labels',()=>{
+  assert.equal(warehouseReaders.kline,'/position-stress-api/kline-search');
+  const code='600000',name='浦发银行',target='2026-12-14';
+  const symbol={code,name,provenance:{adjust:'none',daily:'unified',dailyCollection:{runId:'batch',checkedThrough:target}},
+    day:[{d:target,o:9,h:12,l:8,c:10,v:123.45,amount:null}]};
+  const feed={meta:{mode:'a-share-unified',publication:{target,runId:'batch'}},symbols:[symbol]};
+  const market={
+    dailyUniverse:({query})=>({records:[code,name].includes(query)?[{code,name}]:[]}),
+    get:(source,options)=>{assert.equal(source,'a-share-unified');assert.deepEqual(options,{code});return feed;}
+  };
+  const {item}=publishedKline(market,name);
+  assert.equal(item.publication.current,true);
+  assert.equal(item.rows[0].volume,123.45);
+  assert.equal(item.rows[0].amount,null);
+  assert.equal(item.rows[0].security,'600000.XSHG');
+  assert.deepEqual(publishedKline(market,'600000.XSHG').item,item);
+  assert.throws(()=>publishedKline(market,'123456'),{status:404});
+  feed.meta.publication.runId='next';assert.match(publishedKline(market,code).message,/历史批次/);
+  symbol.provenance.dailyCollection.checkedThrough='2026-12-11';
+  assert.throws(()=>publishedKline(market,name),/核验范围/);
+  delete symbol.provenance.dailyCollection;
+  assert.throws(()=>publishedKline(market,code),/发布日K回执/);
+});
+
+test('supply receipts stay separate from request counts and retain the latest version per source',async()=>{
+  const api=createWarehouse({projectRoot:tmpdir()});
+  const path='/api/warehouse/read/kline';
+  await api.dispatchRead({url:path},null,path,()=>{});
+  assert.equal(api.state().usage[0].name,'仓位压力测试');
+  assert.deepEqual(api.state().supply,[]);
+  api.supplied('仓位压力测试','不复权日K','first');
+  api.supplied('仓位压力测试','不复权日K','next');
+  const [r]=api.state().supply;
+  assert.equal(r.count,2);assert.equal(r.version,'next');
+  assert.equal(api.state().usage[0].count,1);
+});

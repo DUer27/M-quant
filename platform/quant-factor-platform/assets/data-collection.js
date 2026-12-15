@@ -1,3 +1,4 @@
+import {mountFinancialReports} from './financial-reports.js';
 import {mountWarehouse} from './warehouse.js';
 import { mountCollectionSharing } from './collection-sharing.js';
 import { mountMarketDataPanel } from './market-data.js';
@@ -23,6 +24,7 @@ export function mountDataCollectionCenter({mountDaily=mountMarketDataPanel,mount
   const visible=()=>!document.hidden&&root.classList.contains('active');
   const at=(view,...sections)=>visible()&&route.view===view&&(!sections.length||sections.includes(route.section));
   const researchVisible=()=>!document.hidden&&!!document.querySelector('#strategy-library-view')?.classList?.contains('active');
+  const finance=mountFinancialReports(root.querySelector('#collection-leaf-tasks-finance'),()=>at('tasks','finance'));
   const warehouse=mountWarehouse(root.querySelector('#collection-leaf-assets-warehouse'),()=>at('assets','warehouse'));
   const sharing=mountCollectionSharing({root:root.querySelector('#collection-sharing-module'),isVisible:()=>at('sharing')});
   const dailyVisible=()=>at('tasks','daily')||at('config','plans')||researchVisible();
@@ -50,6 +52,7 @@ export function mountDataCollectionCenter({mountDaily=mountMarketDataPanel,mount
     syncFrame();
     sharing?.sync();
     warehouse?.sync();
+    finance?.sync();
     if(sourcePanel&&manual()&&!manualVisible){
       tdxHistory?.refresh();
       if(sourceControl)sourceControl.initialize();

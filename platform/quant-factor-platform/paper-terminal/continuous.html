@@ -19,7 +19,8 @@
 <link rel="stylesheet" href="/paper/assets/css/activity.css?v=20261214-plan-ready">
 <link rel="stylesheet" href="/paper/assets/css/auto-trading.css?v=20261214-auto">
 <link rel="stylesheet" href="/paper/assets/css/strategy-workflow.css?v=20261215-equity">
-<link rel="stylesheet" href="/paper/assets/css/strategy-switch.css?v=20261214-flow"></head>
+<link rel="stylesheet" href="/paper/assets/css/strategy-switch.css?v=20261214-flow">
+<link rel="stylesheet" href="/paper/assets/css/account-center.css?v=20261215"></head>
 <body>
 <header class="site-header">
   <div><a href="#flow" data-page-link="flow">M-quant PAPER</a><h1>模拟盘</h1></div>
@@ -29,7 +30,7 @@
   <header id="strategyBar" hidden>
     <a href="#flow" data-page-link="flow">← 模拟盘逻辑链</a>
     <h1>自动模拟交易</h1>
-    <button id="strategySwitch" type="button">主账户工作台</button>
+    <button id="strategySwitch" type="button" aria-pressed="false">主账户工作台</button>
   </header>
   <section id="strategyWorkflow" data-page="screen" hidden aria-label="自动模拟交易"></section>
   <aside class="panel workflow workflow-rail" id="workflowPanel" aria-labelledby="workflowTitle">
@@ -45,10 +46,24 @@
   </aside>
   <div class="account-workspace-title"><div><p>模拟盘逻辑链 / 策略与账户</p><h1>策略账户工作台</h1><span>选择账户，沿流程完成准备、运行与复盘。</span></div><a href="#flow" data-page-link="flow">← 返回逻辑链</a></div>
   <aside class="account-rail" id="workspaceAccountRail" data-activity-expanded="false" aria-label="策略账户列表">
-    <div class="account-rail-heading"><h2>策略账户</h2><span id="workspaceAccountCount">—</span><strong id="workspaceAccountCompact">尚未选择账户</strong><button id="workspaceAccountToggle" type="button" aria-expanded="false" aria-controls="workspaceAccountContent">展开账户列表</button></div>
-    <div class="account-rail-content" id="workspaceAccountContent"><div id="workspaceAccountList" class="account-rail-list">正在读取账户…</div>
-    <section id="workspaceAccountPreview" class="account-preview" hidden><h3 id="workspacePreviewName"></h3><p id="workspacePreviewMeta"></p><p class="hint">恢复后该账户自动推进、撮合与信号接收均暂停。核对后再开启。</p><button id="workspaceRestore">恢复并使用此账户</button><button id="workspacePreviewClose" class="workspace-text-button">收起详情</button></section>
-    <div class="account-rail-footer"><a href="#setup" data-page-link="setup">＋ 配置新账户</a><a href="#accounts" data-page-link="accounts">账户管理与恢复 ↗</a><a href="#tools" data-page-link="tools">工具与执行规则 ↗</a></div></div>
+    <div class="account-rail-heading">
+      <div class="desk-identity"><span class="desk-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 10h18M7 15h5"/></svg></span>
+      <div><h2>主账户工作台 <span id="workspaceAccountCount">—</span></h2><strong id="workspaceAccountCompact">正在读取账户…</strong></div></div>
+      <div class="desk-actions"><button id="workspaceReload" type="button">刷新</button><button id="workspaceAccountToggle" type="button" aria-expanded="false" aria-controls="workspaceAccountContent">展开账户列表</button><button id="workspaceNew" type="button" class="desk-primary">＋ 新建账户</button></div>
+    </div>
+    <div id="deskFeedback" role="status" hidden></div>
+    <div id="deskOffline" role="alert" hidden><span id="deskOfflineReason"></span> <a id="deskLogin" href="/" target="_blank" rel="noopener" hidden>重新登录 ↗</a></div>
+    <div class="account-rail-content" id="workspaceAccountContent">
+      <div class="desk-filters"><div><button type="button" id="deskSaved" aria-pressed="true">已保存</button><button type="button" id="deskBin" aria-pressed="false">回收站</button></div>
+        <input type="search" id="deskSearch" aria-label="搜索账户名称、策略或编号" placeholder="搜索名称、策略或编号">
+        <select id="deskSource" aria-label="筛选行情类型"><option value="">全部行情</option><option value="external">实际报价</option><option value="virtual">虚拟演练</option></select>
+      </div>
+      <section id="workspaceAccountPreview" class="account-preview" hidden><div><h3 id="workspacePreviewName"></h3><p id="workspacePreviewMeta"></p><p id="deskActionNote"></p></div>
+        <div class="desk-actions"><button type="button" id="workspaceRestore" class="desk-primary">切换并暂停</button><button type="button" id="deskDelete" class="desk-danger">删除账户</button><button type="button" id="workspacePreviewClose">取消</button></div>
+      </section>
+      <div id="workspaceAccountList" class="account-rail-list">正在读取账户…</div>
+      <div class="account-rail-footer"><span id="deskCount"></span><a href="#accounts" data-page-link="accounts">账户管理与恢复 ↗</a><a href="#tools" data-page-link="tools">工具与执行规则 ↗</a></div>
+    </div>
   </aside>
   <a id="workspaceBackTop" class="paper-return-button" href="/#paper" target="_top" data-page-link="flow" hidden>← 返回模拟盘逻辑链</a>
 <main class="account-workspace" id="accountWorkspace" data-tab="flow">
@@ -95,6 +110,7 @@
 <div class="module-view" id="viewSetup" data-module-view="setup" hidden>
 <details class="panel module-primary" id="accountSetup" open><summary>第 2 步 · 从策略配置并创建账户</summary><div class="row guide-context"><span class="hint">完成后：核对新账户，再开启联动</span><details class="step-help"><summary aria-label="配置账户指引" title="配置账户指引">?</summary><div class="step-help-body"><p><b>这一步</b>选择“实际报价模拟”，核对初始资金、股票目标和建议比例；编辑后重新分析，再点击“按草案创建暂停账户”。</p><p><b>接下来</b>账户总览出现正确的策略名和真实股票代码后，先到第3步核对数据，再到第4步开启联动。</p></div></details></div>
       <p class="hint">读取平台策略或导入 signal.v1 JSON，自动提取股票数量与目标权重；修改配置后重新分析，再创建暂停账户。</p>
+      <div class="desk-draft"><strong id="deskDraftTitle">账户设置</strong><button id="deskReset" type="button">从空白开始</button></div>
       <div class="setup-current-context"><p id="setupContext" role="status">正在关联当前策略账户…</p><button id="setupUseCurrent" type="button" hidden>回填当前账户配置</button><a href="#execution" data-page-link="execution">查看当前账户数据 →</a></div>
       <div class="form-grid setup-grid"><label>配置来源 / 平台策略<select id="setupStrategy"><option value="">点击“读取平台策略”加载</option></select></label><label>或导入策略信号 JSON<input id="setupFile" type="file" accept=".json,application/json"></label></div>
       <div class="row"><button id="setupLoad">读取平台策略</button><span id="setupSource" class="hint">尚未选择策略</span></div>
@@ -199,7 +215,7 @@
     <div class="account-health"><strong id="health">尚未核对</strong><p id="clock">—</p><strong id="runState">尚无账户</strong></div>
   </section><section class="panel" id="accountPanel">
     <div class="row section-heading"><h2>账户管理</h2><details class="step-help"><summary aria-label="账户管理指引" title="账户管理指引">?</summary><div class="step-help-body"><p><b>这一步</b>继续旧账户时先选账户，再点击“恢复所选账户”，并核对顶部总览；新建账户从逻辑链进入第1、2步。</p><p><b>接下来</b>恢复后自动运行暂停。核对策略与股票池后开启联动；“人工接管”用于暂停自动策略并保留已有成交。</p></div></details><span class="hint">恢复账户后，请重新开启所需运行</span></div>
-    <div class="row account-controls"><label class="account-picker">已保存账户<select id="accounts"><option value="">正在读取</option></select></label><button id="restore">恢复所选账户</button></div>
+    <div class="row account-controls"><button id="deskOpenList" type="button">管理账户与回收站</button><label class="account-picker">已保存账户<select id="accounts"><option value="">正在读取</option></select></label><button id="restore">恢复所选账户</button></div>
     <p id="accountModeHint" class="hint">新建独立账户不会覆盖已有模拟账本。</p>
     <p id="accountBinding" class="hint" hidden></p>
 
@@ -222,9 +238,9 @@
 <footer>本地纸面模拟 · 无券商下单功能 · 尚未覆盖完整交易日历、集合竞价、企业行动和真实盘口排队</footer>
 </main>
 </div>
-<script src="/paper/assets/js/continuous.js?v=20261214-plan-ready"></script>
+<script src="/paper/assets/js/continuous.js?v=20261215-accounts"></script>
 <script src="/paper/assets/js/auto-trading.js?v=20261214-flow"></script>
-<script src="/paper/assets/js/strategy-switch.js?v=20261214-flow"></script>
-<script src="/paper/assets/js/strategy-workflow.js?v=20261215-quote-health"></script>
+<script src="/paper/assets/js/strategy-switch.js?v=20261215-accounts"></script>
+<script src="/paper/assets/js/strategy-workflow.js?v=20261215-accounts"></script>
 </body>
 </html>

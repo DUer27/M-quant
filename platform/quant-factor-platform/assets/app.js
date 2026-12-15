@@ -2894,13 +2894,13 @@ function setPositionStressKlineNote(message, tone = 'success') {
 }
 
 function positionStressKlineDefaultNote(report = currentPositionStressReport) {
-  const klineItems = report?.kline || [];
+  const klineItems = (report?.kline || []).filter(item => !item.publication);
   const complete = Boolean(report?.complete || report?.runGate?.formalRunAllowed);
   const latestSelection = (report?.strategy?.dailySelections || []).at(-1);
   const selectedCount = latestSelection?.selectedCount ?? report?.strategy?.parameters?.topN ?? klineItems.length;
   return complete
-    ? `展示最新调仓日入选股票 K 线：${klineItems.length}/${selectedCount} 只；也可搜索本地缓存中的任意股票。`
-    : `展示当前已落地的最新入选股票 K 线：${klineItems.length}/${selectedCount} 只；也可搜索本地缓存中的任意股票。`;
+    ? `展示最新调仓日入选股票 K 线：${klineItems.length}/${selectedCount} 只；也可搜索采集中心已发布的不复权日 K。`
+    : `展示当前已落地的最新入选股票 K 线：${klineItems.length}/${selectedCount} 只；也可搜索采集中心已发布的不复权日 K。`;
 }
 
 function ensurePositionStressKlineItem(item) {
@@ -2910,13 +2910,13 @@ function ensurePositionStressKlineItem(item) {
   if (index >= 0) {
     klineItems[index] = { ...klineItems[index], ...item };
   } else {
-    klineItems.push({ ...item, fromLocalCache: true });
+    klineItems.push(item);
   }
   currentPositionStressReport.kline = klineItems;
   if (elements.positionStressKlineSelect && ![...elements.positionStressKlineSelect.options].some((option) => option.value === item.code)) {
     const option = document.createElement('option');
     option.value = item.code;
-    option.textContent = `${klineItems.length}. ${item.name || item.code} ${item.code} 本地缓存`;
+    option.textContent = `${klineItems.length}. ${item.name || item.code} ${item.code} 采集中心`;
     elements.positionStressKlineSelect.append(option);
   }
 }
@@ -2934,6 +2934,7 @@ function findPositionStressKlineItem(query) {
   const term = String(query || '').trim().toLowerCase();
   if (!term) return null;
   const klineItems = currentPositionStressReport?.kline || [];
+  if (/^\d{6}$/.test(term)) return klineItems.find(item => item.code === term) || null;
   const numericIndex = /^\d+$/.test(term) ? Number(term) - 1 : -1;
   if (numericIndex >= 0 && numericIndex < klineItems.length) {
     return klineItems[numericIndex];
@@ -2953,26 +2954,26 @@ function selectPositionStressKlineItem(item, options = {}) {
   positionStressKlineView.hoverIndex = null;
   elements.positionStressKlineTooltip.hidden = true;
   refreshPositionStressKline({ resetView: options.resetView });
-  if (options.note) setPositionStressKlineNote(options.note, options.noteTone || 'success');
+  setPositionStressKlineNote(item.publicationNote || options.note || positionStressKlineDefaultNote(), options.noteTone || 'success');
 }
 
-async function searchPositionStressKlineCache(query) {
+async function searchPublishedKline(query) {
   const term = String(query || '').trim();
   if (!term) return null;
   const params = new URLSearchParams({ q: term });
   try {
-    return await request(`/position-stress-api/kline-search?${params.toString()}`);
+    return await request(`/api/warehouse/read/kline?${params.toString()}`);
   } catch (error) {
-    return null;
+    try { return {error: JSON.parse(error.message).error}; }
+    catch { return {error: '无法读取采集中心日 K，请检查服务状态。'}; }
   }
 }
 
 async function handlePositionStressKlineSearch(query) {
   const requestId = ++positionStressKlineSearchRequestId;
   const item = findPositionStressKlineItem(query);
-  if (item) {
+  if (item && !item.publication) {
     selectPositionStressKlineItem(item, { resetView: true });
-    setPositionStressKlineNote(positionStressKlineDefaultNote(), 'success');
     return;
   }
   const term = String(query || '').trim();
@@ -2980,18 +2981,18 @@ async function handlePositionStressKlineSearch(query) {
     setPositionStressKlineNote(positionStressKlineDefaultNote(), 'success');
     return;
   }
-  setPositionStressKlineNote('当前策略名单未命中，正在查找本地全市场行情缓存...', 'success');
-  const response = await searchPositionStressKlineCache(term);
+  setPositionStressKlineNote('正在查询采集中心已发布日 K…', 'success');
+  const response = await searchPublishedKline(item?.code || term);
   if (requestId !== positionStressKlineSearchRequestId) return;
   if (response?.item) {
     selectPositionStressKlineItem(response.item, {
-      note: response.message || `已从本地行情缓存加载 ${response.item.name || response.item.code}。`,
+      note: response.message || `已从采集中心加载 ${response.item.name || response.item.code}。`,
       resetView: true,
       syncSearch: true,
     });
     return;
   }
-  setPositionStressKlineNote(`当前策略名单和本地行情缓存都没有命中：${term}`, 'error');
+  setPositionStressKlineNote(response?.error || `未找到已发布行情：${term}`, 'error');
 }
 
 function drawPositionStressKline(item, options = {}) {
@@ -3405,6 +3406,7 @@ function renderPositionStressUniverseContext(report = {}) {
   `;
 }
 function positionStressTradeEventsFor(item, report = currentPositionStressReport) {
+  if (item?.publication) return [];
   const code = String(item?.code || '').trim();
   return (report?.strategy?.trades || []).filter((trade) => String(trade.code || '').trim() === code);
 }
@@ -3682,7 +3684,7 @@ function renderPositionStress(report) {
   if (activeItem) {
     elements.positionStressKlineSelect.value = activeItem.code;
   }
-  setPositionStressKlineNote(positionStressKlineDefaultNote(report), 'success');
+  setPositionStressKlineNote(activeItem?.publicationNote || positionStressKlineDefaultNote(report), 'success');
   drawPositionStressKline(activeItem);
 }
 
@@ -4302,10 +4304,13 @@ elements.positionStressHistorySelect?.addEventListener('change', async () => {
 });
 
 elements.positionStressKlineSelect?.addEventListener('change', async () => {
+  positionStressKlineSearchRequestId++;
+  window.clearTimeout(positionStressKlineSearchTimer);
   selectPositionStressKlineItem(activePositionStressKlineItem(), { resetView: true, syncSearch: true });
 });
 
 elements.positionStressKlineSearch?.addEventListener('input', () => {
+  positionStressKlineSearchRequestId++;
   window.clearTimeout(positionStressKlineSearchTimer);
   positionStressKlineSearchTimer = window.setTimeout(() => {
     handlePositionStressKlineSearch(elements.positionStressKlineSearch.value);
@@ -4699,6 +4704,8 @@ window.addEventListener('resize', () => {
 
 import { mountDataCollectionCenter } from './data-collection.js';
 mountDataCollectionCenter();
+import {mountFinanceConsumers} from './finance-consumers.js';
+mountFinanceConsumers();
 import { bindInvestorResearchNavigation } from './investor-research-navigation.js';
 bindInvestorResearchNavigation({ showView, syncCollapsibleData });
 import {mountPaperWorkspace} from './paper-workspace.js';

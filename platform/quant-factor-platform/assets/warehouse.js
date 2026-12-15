@@ -23,7 +23,9 @@ export function mountWarehouse(root,visible,snapshot){
     <input type="search" aria-label="搜索仓库" placeholder="搜索数据集或目录"><button data-clear>重置</button></div></div>
     <div class="wh-crumb"></div><div class="wh-list"></div><div class="wh-foot"></div></section>
     <details class="wh-panel"><summary>数据范围与平台访问</summary><p>每 15 分钟扫描项目数据文件。按目录与内容类型分组，同组沿用手动分类。统计包含原始文件、快照和核验证据，更新时间取文件修改时间。入库仅登记元数据，使用时仍需通过对应的数据校验。</p>
-    <p>跳过账户账本、私密配置、测试、临时目录和链接。请将新增数据保存在项目目录内。</p><div class="wh-usage"></div></details>`;
+    <p>跳过账户账本、私密配置、测试、临时目录和链接。请将新增数据保存在项目目录内。</p><div class="wh-usage"></div>
+    <p>以下记录来自本次服务启动后已接入的业务模块。按来源统计成功读取或核验的批次，显示最近的版本或源时间。页面请求次数单独统计。</p>
+    <div class="wh-supply wh-scroll"></div></details>`;
   const msg=$('.wh-message'),list=$('.wh-list'),foot=$('.wh-foot'),scan=$('[data-scan]'),search=$('input'),status=$('select');
   let readOnly=!!snapshot;
   function setReadOnly(value){
@@ -57,7 +59,16 @@ export function mountWarehouse(root,visible,snapshot){
     $('.wh-metrics').innerHTML=[['在库文件',n(all)],['占用空间',size(bytes)],['本轮新增',n(last?.added)],['已缺失',n(total(rows,'missing'))]].map(([name,value])=>`<div>${name}<strong>${value}</strong></div>`).join('');
     $('.wh-bar').innerHTML=slices.filter(s=>s.bytes).map(s=>`<span style="background:${s.color};flex:${s.bytes}" title="${s.name} · ${size(s.bytes)}"></span>`).join('');
     $('.wh-types').innerHTML=[{key:'',name:'全部分类',count:all,bytes,color:'#183969'},...slices].map(s=>`<button data-kind="${s.key}" aria-pressed="${s.key===filter}"><b><i style="background:${s.color}"></i>${s.name}</b><small>${n(s.count)} 份 · ${size(s.bytes)}</small></button>`).join('');
+    accessStats(data);
+  }
+  function accessStats(data){
     $('.wh-usage').textContent='本次服务启动后的读取请求　'+(data.usage?.map(r=>r.name+' '+n(r.count)+' 次').join('　')||'暂无统计');
+    const records=data.supply||[];
+    $('.wh-supply').innerHTML=records.length?
+      '<table><thead><tr><th>业务</th><th>来源</th><th>次数</th><th>最近批次或时间</th><th>最近读取（北京）</th></tr></thead><tbody>'+
+      records.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.source)}</td><td>${n(r.count)}</td>
+        <td title="${esc(r.version)}">${esc(r.version?.length>32?r.version.slice(0,12):r.version||'—')}</td><td>${time(r.last)}</td></tr>`).join('')+
+      '</tbody></table>':'暂无业务取数记录';
   }
   function updateState(s){
     scan.disabled=!!s.running;
@@ -116,6 +127,7 @@ export function mountWarehouse(root,visible,snapshot){
       if(!active)return;
       if(light&&!s.offline&&!s.running&&(data.offline||scan.disabled||s.nextAt!==data.nextAt||!data.groups))Object.assign(s,await request('summary'));
       if(s.groups){setReadOnly(!!(s.offline||snapshot));data=s;rows=s.groups;await display();}
+      else if(s.usage){Object.assign(data,{usage:s.usage,supply:s.supply});accessStats(data);}
       updateState(s);schedule(s.running?1500:30000);
     }catch(e){
       if(!data.scans?.length)$('[data-wh-time]').textContent='本次未能读取索引';

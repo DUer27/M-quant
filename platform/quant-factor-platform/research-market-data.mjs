@@ -502,5 +502,15 @@ export function createResearchMarketData({projectRoot,platformRoot,pythonExecuta
     } catch(error) {sendJson(res,{error:error.status ? error.message : '无法读取或保存研究行情状态。'},error.status || 500);}
     return true;
   }
-  return {handle,status,resolveInput,signature};
+  // An unpinned calculation may only bind to a complete snapshot of the current publication.
+  // Earlier releases and independent sources require a deliberate snapshot selection.
+  function currentPublishedInput(scope,config){
+    const current=readPublication(),stocks=sample(scope,config);
+    const expected=qualifyPublication(current,stocks,config);
+    const ready=status(scope,'published').ready;
+    check(ready && isDeepStrictEqual(current.origin,ready.origin) && ready.targetDate===expected.target &&
+      ready.rows===expected.rows.length,'请先在数据共享中核验当前发布日线并生成对应的研究快照。');
+    return resolveInput(scope,ready,config);
+  }
+  return {handle,status,resolveInput,signature,currentPublishedInput};
 }

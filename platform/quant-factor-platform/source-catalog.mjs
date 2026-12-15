@@ -41,6 +41,10 @@ export function createSourceCatalog({ projectRoot, now = () => new Date() }) {
           enabled: false, quote_target_seconds: 3, minute_target_seconds: 60, codes: selected,
           providers: ['tdx.quote', 'tdx.minute'],
           note: '仅配置试验名单，尚未接入行情。报价3秒/分钟60秒为后续试验目标，不是已测速度；本页不会启动采集。' },
+        { id:'finance-sina', name:'新浪财经 · 三大财报', state:'manual_finance', codes:[],
+          providers:['stock_financial_report_sina'], note:'资产负债表、利润表、现金流量表。保留各表公告日，同名字段冲突可逐项复核。' },
+        { id:'finance-em', name:'东方财富 · 财务指标', state:'manual_finance', codes:[],
+          providers:['stock_financial_analysis_indicator_em'], note:'按报告期和单季度采集。累计营收、归母净利润与新浪交叉核验，单季值独立核算。' },
       ], note: '来源名单独立管理，同一股票可出现在多个来源；修改通达信名单不改变现有采集开关、股票池版本和历史数据。' };
   }
   function save({ codes, expected_revision, expected_library_version }) {

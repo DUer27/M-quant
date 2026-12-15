@@ -70,7 +70,7 @@ export async function openPythonDataset(projectRoot,config,onProgress=()=>{}){
   }catch(error){opened.close();throw error;}
 }
 
-export function createPythonDataBroker(dataset,config){
+export function createPythonDataBroker(dataset,config,financials){
   let current=null;
   const securities=new Map(Object.entries(dataset.stocks).map(([code,stock])=>[stock.security,code]));
   const resolve=security=>{const code=securities.get(security);if(!code)fail('证券身份不在本次冻结主表中：'+security,'SECURITY_UNAVAILABLE');return code;};
@@ -83,7 +83,15 @@ export function createPythonDataBroker(dataset,config){
     call(method,params={}){
       asOf();
       if(method==='get_current_data')return currentData(params.securities);
-      if(method==='get_fundamentals')fail('本次 Python 运行尚未配置历史财务提供者','CAPABILITY_UNAVAILABLE');
+      if(method==='get_fundamentals'){
+        if(!financials)fail('本次 Python 运行尚未配置历史财务提供者','CAPABILITY_UNAVAILABLE');
+        const end=at(params.as_of),symbols=normalizeSecurities(params.securities);
+        if(params.as_of!=null&&!validDate(params.as_of.slice(0,10)))fail('财务截止日期无效');
+        if(params.as_of!=null&&!validDate(params.as_of)&&!/T.*(?:Z|[+-]\d\d:\d\d)$/.test(params.as_of))
+          fail('财务截止时间需要日期或带时区的时间');
+        return financials.getFinancialsAsOf({codes:symbols.map(s=>s.code),fields:params.fields,asOf:new Date(end.time).toISOString()})
+          .then(result=>result.rows.map((row,i)=>({...row,security:symbols[i].security,sourceVersion:result.sourceVersion.split(',')[i]})));
+      }
       if(method==='get_universe'){const end=at(params.as_of);if(params.universe_id!==dataset.universeId)fail('本次数据没有请求的历史股票池','HISTORICAL_UNIVERSE_REQUIRED');const rows=dataset.data.universes[end.date];if(!rows)fail('缺少该时点的历史成员','HISTORICAL_UNIVERSE_REQUIRED');return (Array.isArray(rows)?rows:rows.codes).map(code=>dataset.stocks[code].security);}
       if(method!=='get_history')fail('Python 数据API尚未实现：'+method,'CAPABILITY_UNAVAILABLE');
       if((params.frequency||'1d')!=='1d'||(params.adjust||'none')!=='none')fail('本次仅提供原价日线；请求的频率或复权数据未接入','CAPABILITY_UNAVAILABLE');

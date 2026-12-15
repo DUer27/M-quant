@@ -34,3 +34,26 @@ test('two active workers bound load across users; provider caches remain indepen
 test('regression fails safely and a new China day hides every older success',()=>fixture(async f=>{
   let value=sample();const api=createPaperIntraday({...f,projectRoot:f.root,fetchMinute:async()=>value});await api.refresh('000001');f.advance(61000);value=sample('000001','sina','2026-12-03T10:04:00+08:00');const result=await api.refresh('000001');assert.match(result.error,/倒退/);assert.equal(result.data.sourceTime,'2026-12-03T10:05:00+08:00');f.advance(86400000);assert.equal(api.status('000001').data,null);
 }));
+
+import {createMinuteCollection} from '../collection-demand.mjs';
+test('two paper lanes share in-flight collection, isolate cancellation and reuse only checked data',()=>fixture(async f=>{
+  let calls=0,finish,upstream;
+  const fetchMinute=createMinuteCollection({projectRoot:f.root,now:f.now,fetch:({signal})=>{
+    calls++;upstream=signal;return new Promise(resolve=>finish=resolve);
+  }});
+  const manual=createPaperIntraday({projectRoot:f.root,now:f.now,fetchMinute});
+  const linked=createPaperIntraday({projectRoot:f.root,now:f.now,fetchMinute,accountScoped:true});
+  const token=new AbortController();
+  const a=linked.refresh('000001','sina',{signal:token.signal}),b=manual.refresh('000001');
+  await Promise.resolve();assert.equal(calls,1);
+  token.abort();assert.equal(upstream.aborted,false);finish(sample());
+  await a;assert.equal((await b).state,'available');
+  assert.equal(linked.status('000001').data.source,'sina.minute');
+  assert.equal(linked.status('000001','eastmoney').data,null);
+  await linked.refresh('000001');assert.equal(calls,1);
+  f.advance(61000);
+  const next=linked.refresh('000001');
+  await Promise.resolve();assert.equal(calls,2);
+  finish(sample('600036'));assert.equal((await next).state,'failed');
+  assert.equal(fetchMinute.latest('000001','sina'),null);
+}));

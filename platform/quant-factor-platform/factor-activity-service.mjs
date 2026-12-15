@@ -97,7 +97,7 @@ async function body(req) {
   try { return object(result ? JSON.parse(result) : {}, '请求'); } catch (e) { if (e.status) throw e; throw fail('请求须为有效 JSON 对象。'); }
 }
 
-export function createFactorActivityService({ projectRoot, pythonExecutable, sendJson, researchData }) {
+export function createFactorActivityService({ projectRoot, pythonExecutable, sendJson, researchData, supplied }) {
   const runtime = join(projectRoot, 'outputs', 'live-market-data');
   const folder = join(runtime, 'factor-activity');
   const configPath = join(folder, 'config.json'); const latestPath = join(folder, 'latest.json');
@@ -256,6 +256,7 @@ export function createFactorActivityService({ projectRoot, pythonExecutable, sen
             configHash: state.configHash, revision: state.revision, createdAt: new Date().toISOString(), sourceSignature, engineHash: implementation, serviceHash,
             ...(marketData ? { marketData } : {}) };
           mkdirSync(folder, { recursive: true }); write(join(folder, `${report.runId}.json`), report); write(latestPath, { runId: report.runId });
+          if (report.status === 'ok') supplied?.('因子活性',marketData?.sourceLabel || '本地日线跟踪池',marketData?.snapshotId || report.sourceSignature);
           sendJson(res, { report, stale: false, staleReasons: [], running: false });
         } finally { running = false; }
         return true;

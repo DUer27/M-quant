@@ -70,3 +70,16 @@ test('off-session manual acquisition saves snapshots without forwarding them to 
   const hub=createMarketCenter({projectRoot:root,now,timers:false,fetchQuotes:async()=>receivedBatch('2026-12-04T16:15:00+08:00',now().toISOString())});
   try{hub.subscribe('paper',()=>delivered++);const result=await hub.once({codes:['000001']});assert.equal(result.summary.accepted,2);assert.equal(result.center.collection.lastError,null);assert.match(result.center.collection.notice,/休市.*收盘快照/);assert.ok(result.batch.providers.every(p=>p.data.length===0));assert.equal(delivered,0);}finally{hub.dispose();}
 }));
+
+test('strategy requests share an adapter without changing the sweep or committing unbound quotes',()=>fixture(async({hub,requests})=>{
+  const codes=['000001'],before=hub.status().collection.codes;
+  const [a,b]=await Promise.all([hub.requestQuotes(codes),hub.requestQuotes(codes,{batchSize:200})]);
+  assert.equal(requests(),1);assert.deepEqual(a,b);
+  assert.equal(hub.status().storage.latestRows,0);
+  assert.deepEqual(hub.status().collection.codes,before);
+  await Promise.all([hub.requestQuotes(codes,{onlyProvider:'sina'}),hub.requestQuotes(codes,{onlyProvider:'tencent'})]);
+  assert.equal(requests(),3);
+  await assert.rejects(hub.requestQuotes(codes,{onlyProvider:'bad'}),/未知/);
+  await assert.rejects(hub.requestQuotes(['bad']),/目标/);
+  assert.equal(requests(),3);
+}));

@@ -1,3 +1,5 @@
+import {createMinuteCollection} from './collection-demand.mjs';
+import {publishedKline} from './warehouse-kline.mjs';
 import {
   createReadStream,
   existsSync,
@@ -51,6 +53,7 @@ import {initializeUnifiedHistoryBundle} from './paper-unified-bootstrap.mjs';
 import {createPaperIntraday} from './paper-intraday.mjs';
 import {createPaperIntradayTrader} from './paper-intraday-trader.mjs';
 import {createPaperAutomation} from './paper-automation.mjs';
+import {createFinancialReports} from './financial-reports.mjs';
 import {createWarehouse} from './warehouse.mjs';
 import {warehousePath} from './warehouse-paths.mjs';
 import {createPaperResearch} from './paper-research.mjs';
@@ -106,16 +109,19 @@ const outputPath = (...parts) => warehousePath(projectRoot,'outputs',...parts);
 const bundledPythonPath = '/Users/Admin/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3';
 const pythonExecutable = existsSync(bundledPythonPath) ? bundledPythonPath : (process.env.PYTHON || 'python3');
 const warehouse=createWarehouse({projectRoot,pythonExecutable,sendJson,readJsonBody});
+const {supplied}=warehouse;
 const paperAutoSync=createPaperAutoSync({projectRoot});
-const handleStrategyBacktestApi = createStrategyBacktestService({ sendJson, readJsonBody,projectRoot,python:pythonExecutable,paperAutoSync,
+const handleStrategyBacktestApi = createStrategyBacktestService({ supplied, sendJson, readJsonBody,projectRoot,python:pythonExecutable,paperAutoSync,
   getLiveStrategies:()=>{const pack=buildLiveStrategySignals();return [...(pack.formalStrategies||[]),...(pack.strategies||[])];},
   getDefinitions:()=>getStrategyDefinitions() });
 const researchData = createResearchMarketData({ projectRoot, platformRoot: root, pythonExecutable, sendJson });
 const handleInvestorResearchApi = createInvestorResearchService({ projectRoot, pythonExecutable, sendJson });
-const handleReturnMappingApi = createReturnMappingService({ root, projectRoot, pythonExecutable, sendJson, researchData });
-const handleFactorActivityApi = createFactorActivityService({ projectRoot, pythonExecutable, sendJson, researchData });
+const handleReturnMappingApi = createReturnMappingService({ supplied, root, projectRoot, pythonExecutable, sendJson, researchData });
+const handleFactorActivityApi = createFactorActivityService({ supplied, projectRoot, pythonExecutable, sendJson, researchData });
 const stockLibrary = createStockLibrary({projectRoot,platformRoot:root});
 stockLibrary.initialize();
+const financialReports=createFinancialReports({projectRoot,pythonExecutable,sendJson,readJsonBody,supplied,
+  lookup:stockLibrary.lookup});
 const bundledHistory=initializePaperHistoryBundle({projectRoot});
 console.log('[paper-history] '+bundledHistory.message);
 const bundledAshare2026=initializePaperAshare2026Bundle({projectRoot});
@@ -139,7 +145,8 @@ const serviceHealth=createServiceHealth({projectRoot,collector:()=>intradayTrial
 const candleHistory=createCandleHistory({projectRoot,parseCsv:parseDelimitedCsv});
 const paperMarket = createPaperMarket({projectRoot, parseCsv:parseDelimitedCsv});
 const independentDaily=createIndependentDaily({projectRoot,python:pythonExecutable});
-const paperIntraday=createPaperIntraday({projectRoot,python:pythonExecutable});
+const fetchMinute=createMinuteCollection({projectRoot,python:pythonExecutable,supplied});
+const paperIntraday=createPaperIntraday({projectRoot,fetchMinute});
 const sourceRefresh = createSourceRefresh({library:()=>JSON.parse(readFileSync(join(root,'config/stock-library.json'),'utf8').replace(/^\uFEFF/,'')),
   sourceCatalog,tdx:tdxCollection,tdxHistory,intraday:intradayTrial,daily:marketData,independentDaily,market:{get:(source,options)=>source==='strategy-collection'?paperStrategyMarket.get():paperMarket.get(source,options)},allMarketData,bundledHistory,bundledAshare2026,strategyCollection:()=>strategyCollection});
 const paperReplay = createPaperReplay({projectRoot,market:paperMarket});
@@ -148,16 +155,16 @@ const paperStep = createPaperStep({projectRoot,referenceCatalog:()=>paperBacktes
 const paperDesk = createPaperDesk({projectRoot});
 strategyCollection=createStrategyCollection({projectRoot,desk:paperDesk});
 const paperStrategyMarket=createPaperStrategyMarket({projectRoot,market:paperMarket,demand:strategyCollection});
-const marketCenter = (()=>{try{return createMarketCenter({projectRoot,library:()=>JSON.parse(readFileSync(join(root,'config/stock-library.json'),'utf8').replace(/^\uFEFF/,'')),fetchQuotes:(codes,options)=>quoteWorker({projectRoot,python:pythonExecutable,codes,...options})});}catch(error){console.error('Market center unavailable:',error.message);const fail=()=>{throw Error('统一行情中心不可用，原账户与文件保留：'+error.message);};return Object.fromEntries(['status','master','universe','security','upsertMaster','syncLibrary','latest','history','ingest','cachedBatch','start','pause','once','cycle','subscribe'].map(k=>[k,fail]));}})();
+const marketCenter = (()=>{try{return createMarketCenter({projectRoot,library:()=>JSON.parse(readFileSync(join(root,'config/stock-library.json'),'utf8').replace(/^\uFEFF/,'')),fetchQuotes:(codes,options)=>quoteWorker({projectRoot,python:pythonExecutable,codes,...options})});}catch(error){console.error('Market center unavailable:',error.message);const fail=()=>{throw Error('统一行情中心不可用，原账户与文件保留：'+error.message);};return Object.fromEntries(['status','master','universe','security','upsertMaster','syncLibrary','latest','history','ingest','cachedBatch','requestQuotes','start','pause','once','cycle','subscribe'].map(k=>[k,fail]));}})();
 const marketRegistry = createMarketRegistry({projectRoot,python:pythonExecutable,marketCenter});
 const paperMarketScreen=createPaperMarketScreen({projectRoot,admissionProvider:()=>buildPaperSignal('kline_assisted_confirmation')?.action==='TARGET_PORTFOLIO'});
 const paperIntradayTrader = createPaperIntradayTrader({projectRoot,desk:paperDesk,marketCenter,signalProvider:strategyId=>{if(strategyId!=='paper_kline_adjusted_screen_v1')return buildPaperSignal(strategyId);const profile=paperDesk.status().accountSetup;if(!profile?.screenId)throw Error('请先从市场筛选结果创建绑定账户，避免误用其他筛选快照');return paperMarketScreen.signal(strategyId,profile.screenId);}});
 const autoScreen=createPaperMarketScreen({projectRoot,dynamic:true,
   admissionProvider:()=>buildPaperSignal('kline_assisted_confirmation')?.action==='TARGET_PORTFOLIO'});
-const paperResearch=createPaperResearch({projectRoot,catalogProvider:buildExecutionCatalog});
+const paperResearch=createPaperResearch({projectRoot,supplied,catalogProvider:buildExecutionCatalog});
 const paperAutomation=createPaperAutomation({
   catalogProvider:buildExecutionCatalog,screen:autoScreen,research:paperResearch,
-  fetchQuotes:(codes,{onlyProvider}={})=>quoteWorker({projectRoot,python:pythonExecutable,codes,onlyProvider}),
+  supplied,fetchQuotes:marketCenter.requestQuotes,
   projectRoot,sourceDesk:paperDesk,marketCenter,timers:process.env.MQUANT_RESEARCH_PREVIEW!=='1',
   signalProvider:profile=>{
     if(profile.sourceKind==='platform')return buildPaperSignal(profile.strategyId);
@@ -166,7 +173,7 @@ const paperAutomation=createPaperAutomation({
   },
 });
 const paperLiveFeed = createPaperLiveFeed({projectRoot,python:pythonExecutable,desk:paperDesk,marketCenter});
-const paperCollectionLink=createPaperCollectionLink({projectRoot,python:pythonExecutable,desk:paperDesk,marketCenter,feed:paperLiveFeed,trader:paperIntradayTrader,timers:process.env.MQUANT_RESEARCH_PREVIEW!=='1'});
+const paperCollectionLink=createPaperCollectionLink({projectRoot,fetchMinute,desk:paperDesk,marketCenter,feed:paperLiveFeed,trader:paperIntradayTrader,timers:process.env.MQUANT_RESEARCH_PREVIEW!=='1'});
 const paperAccountSetup=createPaperAccountSetup({desk:paperDesk,signalProvider:strategyId=>buildPaperSignal(strategyId),screenProvider:id=>paperMarketScreen.setupSignal(id),quoteProvider:(provider,codes)=>marketCenter.cachedBatch(codes).providers.find(row=>row.provider===provider)?.data||[]});
 const liveStrategyService = createLiveStrategyService({projectRoot,marketCenter,parseCsv:parseDelimitedCsv});
 const handleLiveStrategyApi = createLiveStrategyApi({service:liveStrategyService,sendJson,readJsonBody});
@@ -226,18 +233,6 @@ const positionStressImportedStrategiesPath = join(dataDir, 'position-stress-impo
 const positionStressRunLedgerPath = join(dataDir, 'position-stress-run-ledger.json');
 const strictFactorAuditPath = outputPath('factors', 'joinquant', 'm_quant_strict_factor_audit_20260708.json');
 const akshareHistorySummaryPath = outputPath('sources', 'akshare', 'results', 'a_share_daily_history_summary.json');
-const akshareDailyCacheDir = outputPath('sources', 'akshare', 'raw', 'a_share_daily');
-// 数据更新脚本每次会生成带日期标签的新审计文件，这里自动选用最新一份
-const akshareCompletionAuditCandidates = readdirSync(outputPath('sources', 'akshare', 'results'))
-  .filter((name) => /^a_share_all_completion_audit_\d{8}\.csv$/.test(name))
-  .sort()
-  .reverse();
-const akshareCompletionAuditPath = akshareCompletionAuditCandidates.length
-  ? join(outputPath('sources', 'akshare', 'results'), akshareCompletionAuditCandidates[0])
-  : outputPath('sources', 'akshare', 'results', 'a_share_all_completion_audit_20260723.csv');
-const akshareCompletionAuditFallbackPath = akshareCompletionAuditCandidates[1]
-  ? join(outputPath('sources', 'akshare', 'results'), akshareCompletionAuditCandidates[1])
-  : outputPath('sources', 'akshare', 'results', 'a_share_all_completion_audit_20260720.csv');
 const akshareOhlcvBacktestPath = outputPath('sources', 'akshare', 'results', 'akshare_ohlcv_factor_backtest_results.json');
 const akshareStrategyValidationPath = outputPath('sources', 'akshare', 'results', 'akshare_strategy_candidate_validation.json');
 const akshareFactorQualityAuditPath = outputPath('sources', 'akshare', 'results', 'akshare_factor_quality_audit.json');
@@ -898,105 +893,6 @@ function parseDelimitedCsv(text) {
       return record;
     }, {});
   });
-}
-
-function normalizeStockCode(value) {
-  const match = String(value || '').match(/\d{6}/);
-  return match ? match[0] : '';
-}
-
-function akshareDailyCachePathForCode(code) {
-  const normalizedCode = normalizeStockCode(code);
-  if (!normalizedCode) return null;
-  return join(akshareDailyCacheDir, `${normalizedCode}.csv`);
-}
-
-let akshareDailyCacheIndex = null;
-
-function readAkshareDailyRows(code) {
-  const path = akshareDailyCachePathForCode(code);
-  if (!path || !existsSync(path)) return [];
-  return parseDelimitedCsv(readFileSync(path, 'utf8'))
-    .map((row) => ({
-      amount: toNumber(row.amount, null),
-      close: toNumber(row.close, null),
-      code: normalizeStockCode(row.code || code),
-      date: row.date,
-      high: toNumber(row.high, null),
-      low: toNumber(row.low, null),
-      name: row.name || '',
-      open: toNumber(row.open, null),
-      security: row.security || jqSecurityCode(row.code || code),
-      source: row.source || '',
-      volume: toNumber(row.volume, null),
-    }))
-    .filter((row) => row.date && Number.isFinite(row.open) && Number.isFinite(row.close) && Number.isFinite(row.high) && Number.isFinite(row.low))
-    .sort((left, right) => String(left.date).localeCompare(String(right.date)));
-}
-
-function buildAkshareDailyCacheIndex() {
-  if (akshareDailyCacheIndex) return akshareDailyCacheIndex;
-  const byCode = new Map();
-  const auditPath = existsSync(akshareCompletionAuditPath) ? akshareCompletionAuditPath : akshareCompletionAuditFallbackPath;
-  if (existsSync(auditPath)) {
-    parseDelimitedCsv(readFileSync(auditPath, 'utf8')).forEach((row) => {
-      const code = normalizeStockCode(row.code);
-      if (!code) return;
-      byCode.set(code, {
-        code,
-        firstDate: row.first_date || '',
-        lastDate: row.last_date || '',
-        name: row.name || '',
-        rowCount: toNumber(row.rows, 0),
-        status: row.status || '',
-      });
-    });
-  }
-  if (existsSync(akshareDailyCacheDir)) {
-    readdirSync(akshareDailyCacheDir)
-      .filter((name) => /^\d{6}\.csv$/.test(name))
-      .forEach((file) => {
-        const code = file.slice(0, 6);
-        const current = byCode.get(code) || { code, firstDate: '', lastDate: '', name: '', rowCount: 0, status: '' };
-        if (!current.name || !current.rowCount || !current.lastDate) {
-          const rows = readAkshareDailyRows(code);
-          const first = rows[0] || {};
-          const last = rows.at(-1) || {};
-          byCode.set(code, {
-            ...current,
-            firstDate: current.firstDate || first.date || '',
-            lastDate: current.lastDate || last.date || '',
-            name: current.name || last.name || first.name || '',
-            rowCount: current.rowCount || rows.length,
-          });
-        }
-      });
-  }
-  akshareDailyCacheIndex = [...byCode.values()].sort((left, right) => left.code.localeCompare(right.code));
-  return akshareDailyCacheIndex;
-}
-
-function readAkshareDailyKlineItem(query) {
-  const term = String(query || '').trim().toLowerCase();
-  if (!term) return null;
-  const normalizedCode = normalizeStockCode(term);
-  const index = buildAkshareDailyCacheIndex();
-  const match = normalizedCode
-    ? index.find((item) => item.code === normalizedCode)
-    : index.find((item) => [item.code, item.name].filter(Boolean).join(' ').toLowerCase().includes(term));
-  if (!match) return null;
-  const rows = readAkshareDailyRows(match.code);
-  if (!rows.length) return null;
-  const first = rows[0] || {};
-  const last = rows.at(-1) || {};
-  return {
-    code: match.code,
-    latestScore: null,
-    name: match.name || last.name || first.name || match.code,
-    rowCount: rows.length,
-    rows,
-    security: last.security || first.security || jqSecurityCode(match.code),
-  };
 }
 
 function relativeOutputPath(path) {
@@ -9418,12 +9314,16 @@ async function handleApi(req, res, pathname) {
     return true;
   }
   if (req.method === 'GET' && pathname === '/position-stress-api/kline-search') {
-    const item = readAkshareDailyKlineItem(url.searchParams.get('q'));
-    if (!item) {
-      sendJson(res, { error: '本地行情缓存中没有找到该股票。' }, 404);
-      return true;
+    try {
+      const result=publishedKline(paperMarket,url.searchParams.get('q'));
+      supplied('仓位压力测试','不复权日K',result.item.publication.runId);
+      sendJson(res,result);
     }
-    sendJson(res, { item, message: `已从本地行情缓存加载 ${item.name} ${item.code}。` });
+    catch (e) {
+      const message=e.status===400||e.status===404||e.code==='SOURCE_NOT_READY'
+        ? e.message : '日K未发布或核验未通过，请在采集中心检查该股发布记录。';
+      sendJson(res,{error:message},e.status||409);
+    }
     return true;
   }
   if (req.method === 'POST' && pathname === '/position-stress-api/import-strategy') {
@@ -10238,6 +10138,7 @@ function handlePaperRequest(req, res, pathname) {
     '/paper/api/desk/screen-start':body=>paperMarketScreen.start(body),
     '/paper/api/desk/screen-cancel':()=>paperMarketScreen.cancel(),
     '/paper/api/desk/restore':body=>paperDesk.restore(body),
+    '/paper/api/desk/manage':body=>paperDesk.manage(body),
     '/paper/api/desk/preview':body=>paperDesk.preview(body),
     '/paper/api/desk/live-start':body=>paperLiveFeed.start({...body,paper_collection:false}),
     '/paper/api/desk/live-pause':()=>{if(paperCollectionLink.status().enabled)paperCollectionLink.pause('账户行情接收已暂停，采集联动同步停止');paperIntradayTrader.pause('账户行情接收已暂停，策略执行同步暂停');return paperLiveFeed.pause();},
@@ -10272,7 +10173,14 @@ function handlePaperRequest(req, res, pathname) {
   if (pathname === '/paper/api/market') {
     if (req.method !== 'GET') { sendError(res, '行情接口只支持读取', 405); return true; }
     const params=new URL(req.url, 'http://localhost').searchParams,mode = params.get('source') || 'tdx';
-    try { sendMarketJson(req, res, mode==='strategy-collection'?paperStrategyMarket.get():paperMarket.get(mode,{code:params.get('code')})); }
+    try {
+      const feed=mode==='strategy-collection'?paperStrategyMarket.get():paperMarket.get(mode,{code:params.get('code')});
+      if(mode==='a-share-unified'){
+        const receipts=new Set(feed.symbols.map(s=>s.provenance?.dailyCollection?.runId||null));
+        for(const id of receipts)supplied('合并行情查询',id?'不复权日K':'未发布历史，仅展示',id);
+      }
+      sendMarketJson(req,res,feed);
+    }
     catch (e) { sendJson(res,{error:e.message,code:e.code==='SOURCE_NOT_READY'?e.code:undefined,source:e.source},e.status||(['tdx','network','history','tdx-history','sina','sina-daily','a-share-daily','a-share-2026','a-share-unified'].includes(mode)?503:400)); }
     return true;
   }
@@ -10322,6 +10230,7 @@ function handlePaperRequest(req, res, pathname) {
 
 
 async function deliverPlatformRequest(req,res,pathname){
+  if(pathname.startsWith('/financial-api/'))return financialReports.handle(req,res,pathname);
   if (handlePaperRequest(req, res, pathname)) return true;
   const isApiRequest = pathname.startsWith('/api/')
     || pathname === '/paper/api/intraday'

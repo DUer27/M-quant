@@ -41,7 +41,7 @@ function defaults(mode) {
     logs:[], status:'未创建', detail:'创建独立模拟账户后，可先扫描再确认买入。', brokerExecutionAllowed:false};
 }
 
-export function createPaperAutomation({projectRoot, sourceDesk, marketCenter, signalProvider, historyProvider, catalogProvider, screen, research, fetchQuotes,
+export function createPaperAutomation({projectRoot, sourceDesk, marketCenter, signalProvider, historyProvider, catalogProvider, screen, research, supplied, fetchQuotes,
     now=()=>new Date(), timers=true}={}) {
   const dataDir = join(projectRoot,'outputs/live-market-data');
   const stamp = () => now().toISOString();
@@ -52,7 +52,7 @@ export function createPaperAutomation({projectRoot, sourceDesk, marketCenter, si
     return dates;
   };
   const flow=createStrategyFlow({now,catalogProvider,screen,calendar,signalProvider,research});
-  const pump=createQuotePump({marketCenter,fetchQuotes,calendar,now});
+  const pump=createQuotePump({marketCenter,fetchQuotes,calendar,now,supplied});
   function binding() {
     try {
       const a = sourceDesk?.status();
@@ -112,9 +112,9 @@ export function createPaperAutomation({projectRoot, sourceDesk, marketCenter, si
         const a=desk.status();
         // Keep the UI payload independent of the potentially large event and price history.
         const {events,equityHistory,flows,...account}=a;
-        const accounts=desk.accounts().accounts;
+        const {accounts,deleted,binRevision}=desk.accounts();
         const observations=s.running&&!fault?freshReferences(references,+now()):{};
-        return structuredClone({...s,observations,account,accounts,summary:accountSummary(a),...(fault?{status:'已阻止',detail:fault,running:false,autoBuy:false,autoSell:false}:{})});
+        return structuredClone({...s,observations,account,accounts,deleted,binRevision,summary:accountSummary(a),...(fault?{status:'已阻止',detail:fault,running:false,autoBuy:false,autoSell:false}:{})});
       } catch {
         return {...defaults(mode),status:'账本异常',detail:'账户读取失败，已阻止交易',account:{available:false},accounts:[]};
       }
@@ -351,12 +351,23 @@ export function createPaperAutomation({projectRoot, sourceDesk, marketCenter, si
       if(!numberIn(settings.intervalSec,5,3600)||!numberIn(settings.maxPositions,1,10)||!numberIn(settings.budgetPct,1,20))
         throw Error('扫描间隔、持仓上限或预算不合法');
       let selected;
-      if(a.available)atomic(savedFile(a.id),{s,seen,ignored});
+      if(a.available){
+        const profile={s,seen,ignored};
+        atomic(savedFile(a.id),{...profile,checksum:paperHash(profile)});
+      }
+      let previous=null;
       if(body.action==='restore') {
         if(a.id===body.restore_id)throw Error('已是当前账户');
-        next=desk.restore({...params,account_id:body.restore_id});
+        if(!/^[a-f0-9-]{36}$/.test(body.restore_id))throw Error('账户编号无效');
+        const target=desk.accounts().accounts.find(row=>row.id===body.restore_id);
+        if(!target?.integrity?.ok||!existsSync(savedFile(body.restore_id)))throw Error('策略账户或已保存的配置缺失，请核对账户列表');
+        previous=read(savedFile(body.restore_id));
+        const {checksum,...payload}=previous;
+        if(previous.s?.accountId!==target.id||previous.s.mode!==mode||previous.s.strategyId!==target.strategyId||
+           (checksum&&checksum!==paperHash(payload)))throw Error('策略配置与所选账户不一致，已保留当前账户');
+        next=desk.restore({...params,account_id:body.restore_id,target_revision:body.target_revision});
       } else if(body.source==='demo') {
-        next=desk.begin({...params,source:'virtual',initialCash:body.initialCash,count:5});
+        next=desk.begin({...params,source:'virtual',initialCash:body.initialCash,count:5,accountName:body.account_name});
       } else if(body.source==='dynamic') {
         const catalog=flow.catalog({refresh:true});
         if(catalog.error)throw Error(catalog.error);
@@ -364,15 +375,13 @@ export function createPaperAutomation({projectRoot, sourceDesk, marketCenter, si
         if(selected&&(body.strategy_version!==undefined||research?.handles(selected.id))&&selected.version!==body.strategy_version)
           throw Error('策略版本已变化，请重新选择');
         if(!selected?.canCreate)throw Error(selected?.reason||'请选择可配置的已准入策略');
-        next=desk.beginDynamic({...params,initial_cash:body.initialCash,account_name:((mode==='ai'?'AI':'策略')+' · '+selected.name).slice(0,40),
+        next=desk.beginDynamic({...params,initial_cash:body.initialCash,account_name:body.account_name??((mode==='ai'?'AI':'策略')+' · '+selected.name).slice(0,40),
           strategy_id:selected.id,strategy_version:selected.version,provider:'sina',source_kind:selected.source});
       } else if(body.source==='bound') {
         const main=binding();
         if(!main.available || main.id!==body.source_id)throw Error(main.reason||'主账户已切换，请刷新');
-        next=desk.beginConfigured({...params,initial_cash:body.initialCash},sourceDesk.status());
+        next=desk.beginConfigured({...params,initial_cash:body.initialCash,account_name:body.account_name},sourceDesk.status());
       } else throw Error('请选择演练或绑定策略');
-      let previous=null;
-      if(body.action==='restore' && existsSync(savedFile(next.id)))previous=read(savedFile(next.id));
       const oldRevision=s.revision;
       references={};
       s={...defaults(mode),...settings,...previous?.s,accountId:next.id,revision:oldRevision,
@@ -418,7 +427,10 @@ export function createPaperAutomation({projectRoot, sourceDesk, marketCenter, si
       const a=desk.status();
       if((a.id??null)!==body.account_id || s.accountId!==body.account_id ||
           (body.revision!==s.revision && body.action!=='pause'))throw Error('账户状态已变化，请刷新再操作');
-      if(['create','restore'].includes(body.action))switchAccount(a,body);
+      if(['recycle','recover'].includes(body.action)){
+        desk.manage({action:body.action,account_id:body.target_id,expected_id:a.id??null,
+          target_revision:body.target_revision,bin_revision:body.bin_revision,request_id:body.request_id});
+      }else if(['create','restore'].includes(body.action))switchAccount(a,body);
       else if(body.action==='pause')stop(a,'停止扫描与自动买卖，撤销策略余单，既有成交保留。');
       else {
         check(a);

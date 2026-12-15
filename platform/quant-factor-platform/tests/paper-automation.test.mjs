@@ -171,3 +171,24 @@ test('invalid or missing manual quote and unknown calendar never create orders',
   assert.match(failed.detail,/日历/);
   assert.equal(failed.account.orders.length,0);
 });
+
+for(const mode of ['strategy','ai'])test(mode+' retains original settings across archive, recovery and restart and detects profile damage',t=>{
+  const f=fixture(t);
+  const first=f.act(mode,'create',{account_name:'同名测试',initialCash:25000,source:'demo',intervalSec:37});
+  const second=f.act(mode,'create',{account_name:'同名测试',initialCash:75000,source:'demo'});
+  const id=first.account.id,target=second.accounts.find(a=>a.id===id);
+  assert.equal(target.accountName,'同名测试');
+  const args={target_id:id,target_revision:target.revision,bin_revision:second.binRevision};
+  const bin=f.act(mode,'recycle',args);
+  assert.equal(bin.deleted.length,1);
+  assert.equal(f.lane(mode==='strategy'?'ai':'strategy').deleted.length,0);
+  f.restart();assert.equal(f.lane(mode).deleted[0].id,id);
+  f.act(mode,'recover',{...args,bin_revision:bin.binRevision});
+  const restored=f.act(mode,'restore',{restore_id:id,target_revision:target.revision});
+  assert.equal(restored.account.initialCash,25000);assert.equal(restored.intervalSec,37);
+  assert.equal(restored.running,false);assert.equal(restored.autoBuy,false);
+  const file=join(f.data,'paper-'+mode,'profiles',second.account.id+'.json');
+  const profile=JSON.parse(readFileSync(file));profile.s.intervalSec=18;writeFileSync(file,JSON.stringify(profile));
+  assert.throws(()=>f.act(mode,'restore',{restore_id:second.account.id}),/配置/);
+  assert.equal(f.lane(mode).account.id,id);
+});

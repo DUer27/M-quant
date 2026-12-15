@@ -33,7 +33,7 @@ test('specialized strategies report missing real inputs rather than OHLCV substi
 });
 test('策略池区分量价适配与财报暂缓，核心量价准入不要求财报字段',t=>{
   const {options}=fixture(t);const catalog=createProjectStrategyCatalog({...options,getDefinitions:()=>[{id:'jq_quality_profit_liquidity_v1',name:'JQ质量利润流动性策略 v1'}]});
-  const list=catalog.list();assert.equal(list.financialSupport,'reserved_for_future');
+  const list=catalog.list();assert.equal(list.financialSupport,'verified_warehouse');
   const core=list.strategies.find(row=>row.id==='core_volume_price_trend_v1');assert.equal(core.adaptation.localAdapterReady,true);assert.equal(core.adaptation.requiresFinancials,false);assert.match(core.implementation,/adapters\/core-volume-price/);
   assert.ok(!catalog.preflight({strategyId:core.id}).blockers.some(row=>row.code==='point_in_time_financials'));
   const financial=list.strategies.find(row=>row.id==='jq_quality_profit_liquidity_v1');assert.equal(financial.adaptation.stage,'deferred_financial');assert.equal(financial.canConfigure,false);assert.equal(financial.canRunBacktest,false);

@@ -1,6 +1,7 @@
+import {lcrInputs,createLcr,rankLcr} from '../paper-lcr.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtempSync,mkdirSync,writeFileSync,rmSync} from 'node:fs';
+import {mkdtempSync,mkdirSync,writeFileSync,rmSync,unlinkSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {EventEmitter} from 'node:events';
@@ -94,4 +95,35 @@ test('CSI 500 rejects wrong identity, missing states and forward-dated constitue
     publish500(projectRoot,target,change);
     assert.throws(()=>readSupplement(projectRoot,'csi500'));
   }
+});
+
+test('LCR follows the verified CSI500 day, invalidates its cache and keeps the fixed basket independent',async t=>{
+  const {projectRoot,target}=fixture(t);
+  const runtime=join(projectRoot,'outputs/live-market-data'),now=()=>new Date('2026-12-15T09:35:00+08:00');
+  writeFileSync(join(runtime,'paper-market/daily-records.json'),JSON.stringify({schema:'mquant.paper-daily-records.v1',target,last_run:'demo'}));
+  writeFileSync(join(runtime,'calendar.json'),JSON.stringify({dates:[target,'2026-12-15']}));
+  const local=join(projectRoot,'outputs/sources/akshare/index_enhancement/processed');
+  mkdirSync(local,{recursive:true});
+  writeFileSync(join(local,'csi500_pool.csv'),'code,name\n'+Array.from({length:500},(_,i)=>String(i+1).padStart(6,'0')+',demo').join('\n'));
+  const calls=[];
+  const lcr=createLcr({projectRoot,now,calculate:async(_,i)=>{calls.push(i);return rankLcr(i,[]);}});
+  await lcr.refresh();assert.equal(calls[0].provenance.poolSource,'csi500-static');
+  const path=publish500(projectRoot,target,s=>s.stocks['600001'].bars[0].isST='1');
+  await lcr.refresh();const input=calls[1];
+  assert.equal(input.pool[0],'600000');
+  assert.equal(input.provenance.poolSource,'csi500-sync');
+  assert.ok(path.endsWith(input.provenance.poolSnapshotId+'.json'));
+  assert.deepEqual(input.excluded,['600000','600001']);
+  const sessions=Array.from({length:21},(_,i)=>new Date(Date.parse(target)-(20-i)*86400000).toISOString().slice(0,10));
+  const result=rankLcr({...input,sessions,basket:['600000']},input.pool.slice(0,3).map(code=>({
+    code,name:'测试',day:sessions.map(d=>({d,c:10,h:11,l:9,v:100,amount:100000})),
+    provenance:{adjust:'none',dailyCollection:{runId:'demo',checkedThrough:target}}
+  })));
+  assert.equal(result.paper_lcr_v1.eligible,1);assert.equal(result.paper_lcr_v2.eligible,1);
+  writeFileSync(path,'{}');await lcr.refresh();
+  assert.match(calls[2].poolIssue,/SHA/);assert.equal(calls[2].pool.length,0);
+  publish500(projectRoot,'2026-12-11');
+  assert.match(lcrInputs(projectRoot,now()).poolIssue,/缺少已同步/);
+  unlinkSync(join(screenDirectory(projectRoot,'csi500'),'manifest.json'));
+  assert.match(lcrInputs(projectRoot,now()).poolIssue,/清单缺失/);
 });

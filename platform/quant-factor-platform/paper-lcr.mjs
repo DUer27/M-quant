@@ -1,5 +1,6 @@
+import {readSupplement,syncFingerprint,screenDirectory} from './paper-screen-reference.mjs';
 import {warehousePath} from './warehouse-paths.mjs';
-import {readFileSync,statSync} from 'node:fs';
+import {readFileSync,statSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {Worker,workerData,parentPort} from 'node:worker_threads';
 import {paperHash,paperDay} from './paper-execution.mjs';
@@ -32,16 +33,39 @@ export function lcrInputs(projectRoot,now){
   const day=dates.filter(d=>Date.parse(d+'T18:30:00+08:00')<=+now).at(-1),next=dates.find(d=>d>day);
   if(!day||!next||next<paperDay(now)||+now>=Date.parse(next+'T15:00:00+08:00')||day!==p.target)
     throw Error('等待收盘后完整日K发布与下一交易日');
-  const pool=read(csv).trim().split(/\r?\n/).slice(1).map(line=>line.split(',')[0]);
-  if(pool.length!==500||new Set(pool).size!==500||pool.some(c=>!/^\d{6}$/.test(c)))throw Error('中证500本地样本名单不完整');
+  // Never substitute today's membership for the actual signal date.
+  let pool=[],poolSource='unavailable',poolSnapshotId=null,poolIssue=null,excluded=[];
+  try{
+    const sync=readSupplement(projectRoot,'csi500');
+    if(sync){
+      const members=sync.snapshot.memberships[day]?.members;
+      if(!members)throw Error(day+' 缺少已同步中证500成分，请等待采集中心同步');
+      pool=members.map(row=>row.code.slice(3));
+      excluded=pool.filter(code=>{
+        const state=sync.snapshot.stocks[code].bars.find(bar=>bar.date===day);
+        return state?.tradestatus!=='1'||state.isST!=='0';
+      });
+      poolSource='csi500-sync';
+      poolSnapshotId=sync.manifest.snapshotId;
+    }else{
+      // Compatibility for installations with no sync yet. Never hide a broken or stale snapshot.
+      if(existsSync(join(screenDirectory(projectRoot,'csi500'),'snapshots')))
+        throw Error('中证500同步清单缺失，请在采集中心重新核验');
+      pool=read(csv).trim().split(/\r?\n/).slice(1).map(line=>line.split(',')[0]);
+      if(pool.length!==500||new Set(pool).size!==500||pool.some(c=>!/^\d{6}$/.test(c)))throw Error('中证500本地样本名单不完整');
+      poolSource='csi500-static';
+    }
+  }catch(error){
+    pool=[];poolIssue=error.code?'中证500成分文件不可用，请检查采集中心同步':error.message;
+  }
   let basket=[];
   try{
     const w=json(read(fixed)).latest_selection;
     if(w.date==='2026-06-16'&&w.date<=day&&w.codes.length===15&&new Set(w.codes).size===15&&w.codes.every(c=>/^\d{6}$/.test(c)))basket=w.codes;
   }catch{/* No fallback to the dynamic pool. */}
   const provenance={runId:p.last_run,publicationHash:paperHash(publication),calendarHash:paperHash(dates),
-    poolHash:paperHash(pool),basketHash:paperHash(basket),formulaHash,priceSource:'paper-daily'};
-  return {pool,basket,day,next,sessions:dates.filter(d=>d<=day).slice(-21),provenance};
+    poolSource,poolSnapshotId,poolHash:paperHash(pool),basketHash:paperHash(basket),formulaHash,priceSource:'paper-daily'};
+  return {pool,basket,excluded,poolIssue,day,next,sessions:dates.filter(d=>d<=day).slice(-21),provenance};
 }
 
 export function rankLcr(input,symbols){
@@ -62,7 +86,7 @@ export function rankLcr(input,symbols){
   const result={};
   for(const spec of specs){
     const fixedMode=spec.key==='v2',codes=fixedMode?basket:pool;
-    const sample=rows.filter(r=>codes.includes(r.code)),eligible=sample.length;
+    const sample=rows.filter(r=>codes.includes(r.code)&&(fixedMode||!input.excluded?.includes(r.code))),eligible=sample.length;
     const ranks=(r,k)=>sample.filter(x=>x[k]<r[k]).length/eligible;
     const scored=sample.map(r=>{
       const reversal=.35*ranks(r,'reverse')+.25*ranks(r,'quiet')+.25*r.repair+.15*ranks(r,'liquidity');
@@ -97,17 +121,20 @@ function compute(projectRoot,input){
     worker.once('exit',()=>{clearTimeout(timer);reject(Error('本地量价计算中断'));});
   });
 }
-export function createLcr({projectRoot,now,calculate=compute,inputs=lcrInputs}){
+export function createLcr({projectRoot,now,supplied,calculate=compute,inputs=lcrInputs}){
   let batch,error,pending;
   const handles=id=>specs.some(s=>s.id===id);
   let cached;
   function current(){
     const at=now();
     if(inputs!==lcrInputs)return inputs(projectRoot,at);
-    const stamp=[daily,calendar,csv,fixed].map(file=>{
-      const stat=statSync(join(projectRoot,file),{throwIfNoEntry:false,bigint:true});
+    const fingerprint=file=>{
+      const stat=statSync(file,{throwIfNoEntry:false,bigint:true});
       return stat?[stat.ino,stat.size,stat.mtimeNs,stat.ctimeNs].join('/'):'missing';
-    }).join('|');
+    };
+    const stamp=[...[daily,calendar,csv,fixed].map(file=>fingerprint(join(projectRoot,file))),
+      fingerprint(join(screenDirectory(projectRoot,'csi500'),'snapshots')),
+      ...syncFingerprint(projectRoot,fingerprint,'csi500')].join('|');
     const key=stamp+'|'+Math.floor(+at/60000);
     if(cached?.key!==key)cached={key,value:inputs(projectRoot,at)};
     return cached.value;
@@ -123,10 +150,14 @@ export function createLcr({projectRoot,now,calculate=compute,inputs=lcrInputs}){
     pending=Promise.resolve().then(()=>calculate(projectRoot,input)).then(result=>{
       if(key!==identity(current()))throw Error('数据已经变化，等待重算');
       batch={result,key,generated:now().toISOString()};error=null;
+      if(input.pool.length||input.basket.length)supplied?.('本地量价计算','不复权日K',input.provenance.runId);
+      if(input.pool.length)supplied?.('中证500成分',input.provenance.poolSnapshotId?'同步快照':'本地静态名单',
+        input.provenance.poolSnapshotId||input.provenance.poolHash);
     }).catch(e=>{error=e.message;}).finally(()=>{pending=null;});
     return pending;
   }
   function signalFor(spec,input){
+    if(spec.key!=='v2'&&input.poolIssue)throw Error(input.poolIssue);
     if(!batch||batch.key!==identity(input))throw Error(pending?'量价计算中':error||'等待日K检查');
     const {selected,inputsHash,eligible,total}=batch.result[spec.id];
     if(!selected.length)throw Error('可用样本不足 · '+eligible+' / '+total);
@@ -151,7 +182,9 @@ export function createLcr({projectRoot,now,calculate=compute,inputs=lcrInputs}){
       const item={...spec,canCreate:true,level:'模拟级',status:info?'ready':'waiting',
         action:info?'TARGET_PORTFOLIO':'RECORD_ONLY',signalDate:info?.signal.signal_date||null,
         reason:info?input.day+' · '+info.eligible+'/'+info.total+' 可用 · '+info.selection.length+' 只目标':reason,
-        dataNote:spec.key==='v2'?'固定样本 2026-06-16 · 每日重排':'本地中证500样本 · 每日重排',
+        dataNote:spec.key==='v2'?'固定样本 2026-06-16 · 每日重排':
+          input?.provenance.poolSnapshotId?'采集中心 · 中证500成分 '+input.day+' · '+input.provenance.poolSnapshotId.slice(0,12):
+          input?.provenance.poolSource==='csi500-static'?'尚无同步快照 · 本地静态中证500样本':'等待中证500成分核验',
         synced:!!info,localLcr:true};
       strategies.push(item);
       const original=strategies.find(s=>s.id===spec.origin&&s.watch);

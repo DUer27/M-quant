@@ -104,7 +104,7 @@ test('preferences are independent across model pages and legacy explicitly runs 
   assert.equal(rm.getState().source, 'sina');
   await rm.select('legacy');
   await rm.calculate();
-  assert.deepEqual(calls, [['run', 'return-mapping', { revision: 4 }]]);
+  assert.deepEqual(calls, [['run', 'return-mapping', { revision: 4, legacy: true }]]);
   assert.equal(make('return-mapping').getState().source, 'legacy');
 });
 

@@ -1,3 +1,4 @@
+import {sharedRequests} from './collection-demand.mjs';
 import {DatabaseSync} from 'node:sqlite';
 import {mkdirSync,existsSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
@@ -181,7 +182,7 @@ export function createMarketCenter({projectRoot,library=()=>({stocks:[]}),fetchQ
     async function readSlice(codes,priorityOnly=false){
       let batch;
       try{
-        batch=await fetchQuotes(codes,{signal:controller.signal,batchSize});
+        batch=await requestQuotes(codes,{signal:controller.signal,batchSize});
         for(const p of batch.providers||[])if(Number.isInteger(p.effectiveBatchSize)&&p.effectiveBatchSize>0)
           batchSize=Math.min(batchSize,p.effectiveBatchSize);
       }catch(error){
@@ -304,6 +305,20 @@ export function createMarketCenter({projectRoot,library=()=>({stocks:[]}),fetchQ
     if(state.progress?.phase==='running')state.progress.phase='paused';
     state.notice='中心采集已暂停，缓存与账户数据保留';bump();return status();
   }
+  // The strategy clock remains independent of a full-market sweep. Its consumer checks
+  // the subscription token and trading phase again before committing through ingest().
+  const shared=sharedRequests();
+  async function requestQuotes(codes,{onlyProvider,signal,batchSize}={}){
+    validateTargets(codes);
+    if(disposed||typeof fetchQuotes!=='function')throw Error('行情中心报价服务不可用');
+    if(onlyProvider!==undefined&&!['sina','tencent'].includes(onlyProvider))throw Error('未知报价来源');
+    const selection=[...codes];
+    const key=JSON.stringify([selection,onlyProvider,Math.min(selection.length,batchSize??100)]);
+    const batch=await shared(key,signal,active=>fetchQuotes(selection,{signal:active,batchSize,onlyProvider}));
+    if(disposed||signal?.aborted)throw Error('行情采集已取消');
+    if(batch?.schema!=='paper.quote-batch.v1'||!Array.isArray(batch.providers))throw Error('报价适配器没有返回有效批次');
+    return {...batch,codes:selection};
+  }
   async function once({codes=state.codes,background=false,isolated=false}={}){
     if(state.running||state.active)throw Error('中心已有采集任务，无需重复请求');
     if(isolated)validateTargets(codes);else targets(codes);
@@ -319,5 +334,5 @@ export function createMarketCenter({projectRoot,library=()=>({stocks:[]}),fetchQ
   function history(){return db.prepare('SELECT summary FROM batches ORDER BY id DESC LIMIT 20').all().map(r=>JSON.parse(r.summary));}
   const findQuote=db.prepare('SELECT payload FROM quotes WHERE security_id=? AND provider=?');
   function cachedBatch(codes=state.codes){const providers=['sina','tencent'].map(provider=>{const rows=codes.map(code=>{const id=security(code)?.id;if(!id)return null;const row=findQuote.get(id,provider);return row?JSON.parse(row.payload):null;}).filter(Boolean);return {provider,data:rows,receivedAt:rows.map(q=>q.receivedAt).sort().at(-1)||stamp(),fromCache:true};});return {schema:'paper.quote-batch.v1',codes:[...codes],receivedAt:providers.map(p=>p.receivedAt).sort().at(-1),providers,brokerExecutionAllowed:false};}
-  return {status,master,universe,security,upsertMaster,syncLibrary,validateRegistryCandidate,importRegistry,rollbackRegistry,registryStatus,latest,history,ingest,cachedBatch,start,pause,once,cycle,subscribe,dispose(){if(disposed)return;pause();disposed=true;consumers.clear();db.close();}};
+  return {status,master,universe,requestQuotes,security,upsertMaster,syncLibrary,validateRegistryCandidate,importRegistry,rollbackRegistry,registryStatus,latest,history,ingest,cachedBatch,start,pause,once,cycle,subscribe,dispose(){if(disposed)return;pause();disposed=true;consumers.clear();db.close();}};
 }

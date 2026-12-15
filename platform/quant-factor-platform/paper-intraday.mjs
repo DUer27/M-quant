@@ -1,7 +1,5 @@
 import {readFileSync,writeFileSync,mkdirSync,renameSync,unlinkSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
-import {fileURLToPath} from 'node:url';
-import {spawn} from 'node:child_process';
 import {randomUUID} from 'node:crypto';
 
 const chinaDay=now=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(now);
@@ -26,26 +24,9 @@ export function validateIntradayObservation(value,{code,provider,now=new Date()}
   return {...value,closureVerified:false,rows:value.rows.map(row=>({...row,closure_verified:false}))};
 }
 
-function runWorker({python,worker,code,provider,projectRoot,signal}) {
-  return new Promise((resolve,reject)=>{
-    let done=false,output='',timer,child;
-    const abort=()=>{child?.kill();finish(Error('分钟采集已取消'));};
-    const finish=(error,value)=>{if(done)return;done=true;clearTimeout(timer);signal?.removeEventListener('abort',abort);error?reject(error):resolve(value);};
-    if(signal?.aborted){finish(Error('分钟采集已取消'));return;}
-    try{child=spawn(python,[worker,'--code',code,'--provider',provider],{cwd:projectRoot,windowsHide:true,stdio:['ignore','pipe','ignore']});}
-    catch{finish(Error('无法启动分钟获取，请检查后端Python环境'));return;}
-    signal?.addEventListener('abort',abort,{once:true});
-    child.stdout.on('data',chunk=>{output+=chunk;if(output.length>1024*1024){child.kill();finish(Error('分钟响应超出限制'));}});
-    child.once('error',()=>finish(Error('无法启动分钟获取，请检查后端Python环境')));
-    child.once('close',code=>{try{const value=JSON.parse(output);if(code!==0||value.error)throw Error('所选来源未返回可验证的今日分钟数据，请稍后或换来源重试');finish(null,value);}catch(error){finish(error);}});
-    timer=setTimeout(()=>{child.kill();finish(Error('分钟请求超过18秒，已停止等待'));},18000);timer.unref?.();
-  });
-}
-
 // This observation lane owns only its provider cache. Never joins today's data to a replay.
-export function createPaperIntraday({projectRoot,python,now=()=>new Date(),fetchMinute=runWorker,accountScoped=false}={}) {
+export function createPaperIntraday({projectRoot,python,now=()=>new Date(),fetchMinute,accountScoped=false}={}) {
   const runtime=join(projectRoot,'outputs/live-market-data/providers',accountScoped?'paper-linked-minutes':'paper-intraday'),tasks=new Map(),states=new Map();
-  const worker=fileURLToPath(new URL('../../tools/paper_intraday_fetch.py',import.meta.url));
   const identity=(code,provider)=>{
     const library=read(join(projectRoot,'platform/quant-factor-platform/config/stock-library.json'));
     demand(typeof code==='string'&&/^(00|30|60)\d{4}$/.test(code)&&(accountScoped||library?.stocks?.some(s=>s.code===code)),'请选择股票管理库中有效的沪深股票');
@@ -54,7 +35,7 @@ export function createPaperIntraday({projectRoot,python,now=()=>new Date(),fetch
   const cachePath=(code,provider)=>join(runtime,provider,code+'.json');
   function cached(code,provider){
     let best=null;const own=read(cachePath(code,provider)),shared=read(join(projectRoot,'outputs/live-market-data/intraday-trial/minute-cache',code+'.json'));
-    const candidates=[own];
+    const candidates=[own,fetchMinute?.latest?.(code,provider)];
     if(shared?.data?.source===provider+'.minute')candidates.push({schema:'paper.intraday-observation.v1',code,provider,source:shared.data.source,adjust:shared.data.adjust,receivedAt:shared.received_at,sourceTime:shared.data.source_time,rows:shared.data.rows});
     for(const value of candidates)try{const valid=validateIntradayObservation(value,{code,provider,now:now()});if(!best||valid.sourceTime>best.sourceTime||valid.sourceTime===best.sourceTime&&valid.receivedAt>best.receivedAt)best=valid;}catch{}
     return best;
@@ -72,7 +53,8 @@ export function createPaperIntraday({projectRoot,python,now=()=>new Date(),fetch
     if(tasks.size>=(accountScoped?4:2))return {...status(code,provider),state:'busy',error:'分钟采集并发已满，请稍后重试'};
     const task=Promise.resolve().then(async()=>{
       try{
-        const value=validateIntradayObservation(await fetchMinute({python,worker,projectRoot,code,provider,signal}),{code,provider,now:now()}),current=cached(code,provider);
+        demand(typeof fetchMinute==='function','采集中心分钟服务不可用');
+        const value=validateIntradayObservation(await fetchMinute({code,provider,signal}),{code,provider,now:now()}),current=cached(code,provider);
         demand(!signal?.aborted,'分钟采集已取消');
         demand(!current||value.sourceTime>=current.sourceTime,'来源时间倒退，保留最近成功的今日数据');
         const path=cachePath(code,provider);mkdirSync(join(path,'..'),{recursive:true});const temp=path+'.'+randomUUID()+'.tmp';try{writeFileSync(temp,JSON.stringify(value));renameSync(temp,path);}finally{if(existsSync(temp))unlinkSync(temp);}

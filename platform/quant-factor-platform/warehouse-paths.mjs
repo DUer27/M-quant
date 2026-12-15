@@ -12,6 +12,7 @@ const roots={
   research:'outputs/research-market-data',
   paperInputs:'outputs/paper-backtest-inputs',
   core:'outputs/core-backtest',
+  financial:'outputs/live-market-data/financial-reports',
   warehouse:'outputs/live-market-data/warehouse-index'
 };
 export function warehousePath(root,key,...parts){
@@ -21,5 +22,8 @@ export function warehousePath(root,key,...parts){
 export const warehouseReaders=Object.freeze({
   market:'/paper/api/market',universe:'/paper/api/daily-universe',quotes:'/market-center/api/quotes',
   research:'/research-data-api/status',backtest:'/strategy-backtest-api/paper-inputs/status',
+  finance:'/financial-api/published',
+  fundamentals:'/financial-api/fundamentals',
+  kline:'/position-stress-api/kline-search',
   factors:'/factor-api/factors',publication:'/market-data-api/status',strategy:'/paper/api/strategy-collection/status'
 });

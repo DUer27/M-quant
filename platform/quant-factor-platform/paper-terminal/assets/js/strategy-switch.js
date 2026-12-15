@@ -6,17 +6,30 @@
   const toggle=document.getElementById('strategySwitch');
   const pages=new Set(['screen','setup','execution','plan','monitor','activity']);
   let main=false;
+  try{main=sessionStorage.getItem('mquant.paper.workspace')==='main';}catch{}
+  function chooseMain(value){
+    main=value;
+    try{sessionStorage.setItem('mquant.paper.workspace',value?'main':'auto');}catch{}
+  }
+  for(const id of ['workspaceNew','deskReset','deskOpenList']){
+    document.getElementById(id)?.addEventListener('click',()=>chooseMain(true),true);
+  }
   function display(){
     const page=layout.dataset.page, enabled=pages.has(page);
+    if(['accounts','tools','review'].includes(page))chooseMain(true);
     bar.hidden=!enabled;
     const show=enabled&&!main;
     layout.dataset.dynamic=String(show);
     root.hidden=!show;
     if(show&&root.dataset.page!==page)root.dataset.page=page;
     toggle.textContent=main?'返回自动模拟交易':'主账户工作台';
+    toggle.setAttribute('aria-pressed',String(main));
     bar.querySelector('h1').textContent=main?'主账户工作台':'自动模拟交易';
   }
-  toggle.addEventListener('click',()=>{main=!main;display();});
+  toggle.addEventListener('click',()=>{
+    chooseMain(!main);display();
+    if(main)document.getElementById('workspaceReload')?.click();
+  });
   root.addEventListener('workflow-route',event=>{
     if(pages.has(event.detail))document.querySelector('#workspaceFlow [data-page-link="'+event.detail+'"]')?.click();
   });

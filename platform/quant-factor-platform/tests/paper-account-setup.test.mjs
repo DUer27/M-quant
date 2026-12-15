@@ -201,3 +201,45 @@ test('a delayed collection association cannot label a different active account a
   assert.equal(count,2);assert.equal(t.ui.getState().id,active.id);assert.equal(t.get('liveCodes').value,'000001');assert.match(t.get('liveCollectionContext').textContent,/尚未开启数据跟随/);assert.doesNotMatch(t.get('liveCollectionContext').textContent,/已跟随当前账户/);
   assert.equal(t.calls.some(call=>call.options.method==='POST'),false);assert.equal(desk.status().tradingEnabled,false);
 }));
+
+test('new setup stays empty on polling and reload, preserves draft through disconnect and checks active identity',()=>fixture(async({desk,setup,now})=>{
+  const draft=setup.preview({strategy_id:'example',mode:'external',account_name:'旧配置',initial_cash:200000});
+  const a=setup.create({preview_id:draft.previewId,request_id:'original'});
+  assert.throws(()=>desk.action({action:'signal',account_id:a.id,expected_revision:a.revision,request_id:'other',strategy_id:'foreign'}),/其他策略/);
+  const t=await deskUI(desk,{accountSetup:setup,now});
+  await t.click('workspaceNew');await t.ui.refresh();
+  const next=await deskUI(desk,{accountSetup:setup,now,stored:t.stored});
+  for(const page of [t,next]){
+    for(const id of ['setupStrategy','setupName','setupTargets','setupAllocation'])assert.equal(page.get(id).value,'',id);
+    assert.equal(page.get('initialCash').value,'1000000');assert.equal(page.get('setupMode').value,'virtual');
+    assert.equal(page.get('setupCreate').disabled,true);
+    assert.equal(page.calls.some(call=>call.options.method==='POST'),false);
+  }
+  next.get('setupName').value='新草稿';next.get('setupName').oninput();
+  const status=desk.status;desk.status=()=>{throw Error('断开连接');};
+  await next.ui.refresh();assert.match(next.get('workspaceAccountCompact').textContent,/旧配置/);
+  assert.equal(next.get('begin').disabled,true);assert.equal(next.get('deskOffline').hidden,false);
+  desk.status=status;await next.ui.refresh();assert.equal(next.get('setupName').value,'新草稿');
+  const other=desk.begin({expected_id:a.id,expected_revision:a.revision,request_id:'parallel'});
+  await next.click('begin');assert.equal(desk.status().id,other.id);
+  assert.equal(desk.accounts().accounts.length,2);
+}));
+test('desk UI confirms delete and recovery before switching same-name accounts, with a persistent receipt',()=>fixture(async({desk,setup,now})=>{
+  const t=await deskUI(desk,{accountSetup:setup,now});
+  const select=id=>t.get('workspaceAccountList').onclick({target:{closest:()=>({dataset:{workspaceAccount:id}})}});
+  for(const amount of ['45000','56000']){
+    await t.click('workspaceNew');
+    t.get('setupStrategy').value='example';await t.get('setupStrategy').onchange();
+    t.get('initialCash').value=amount;t.get('initialCash').oninput();
+    await t.click('setupAnalyze');await t.click('setupCreate');
+  }
+  const b=desk.status(),a=desk.accounts().accounts.find(x=>x.id!==b.id);
+  assert.ok(a);assert.match(t.get('deskFeedback').textContent,/已保存/);
+  await t.click('workspaceAccountToggle');await select(a.id);await t.click('deskDelete');
+  assert.equal(desk.accounts().deleted.length,0);await t.click('deskDelete');
+  assert.equal(desk.accounts().deleted.length,1);await t.click('deskBin');await select(a.id);
+  await t.click('workspaceRestore');assert.equal(desk.status().id,b.id);
+  await select(a.id);await t.click('workspaceRestore');await t.ui.refresh();
+  assert.equal(desk.status().initialCash,45000);assert.equal(t.get('initialCash').value,'45000');
+  assert.ok(t.get('deskFeedback').textContent.includes(b.id.slice(0,8)));assert.equal(desk.status().accountSetup.strategyId,'example');
+}));

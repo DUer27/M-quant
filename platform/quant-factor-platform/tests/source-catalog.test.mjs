@@ -70,3 +70,9 @@ test('expanded library labels Beijing correctly and cannot route unsupported boa
   const before=readFileSync(sp,'utf8');assert.throws(()=>controller.save({codes:['920001'],expected_revision:1,expected_library_version:3}),/仅支持沪深普通股票/);
   assert.equal(readFileSync(sp,'utf8'),before);
 }));
+
+test('both finance providers appear as manual sources without joining quote subscriptions',()=>fixture(({controller})=>{
+  const finance=controller.status().categories.filter(c=>c.state==='manual_finance');
+  assert.deepEqual(finance.flatMap(c=>c.providers),['stock_financial_report_sina','stock_financial_analysis_indicator_em']);
+  assert.ok(finance.every(c=>c.codes.length===0));
+}));

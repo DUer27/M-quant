@@ -59,7 +59,7 @@ export function createResearchMarketDataController({
   async function request(path, selected, body) {
     const options = body === undefined ? { cache: 'no-store' }
       : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) };
-    const response = await fetchImpl(API + path, options);
+    const response = await fetchImpl(path, options);
     let payload;
     try { payload = await response.json(); }
     catch { throw new Error(`本地行情服务返回了无法读取的结果（${response.status}）。`); }
@@ -68,7 +68,7 @@ export function createResearchMarketDataController({
     return payload;
   }
 
-  const readStatus = selected => request(`/status?${new URLSearchParams({ scope, source: selected })}`, selected);
+  const readStatus = selected => request(`/api/warehouse/read/research?${new URLSearchParams({ scope, source: selected })}`, selected);
   function applyStatus(payload, extra = {}) {
     const { source: selected, job, ready } = payload;
     update({
@@ -104,7 +104,7 @@ export function createResearchMarketDataController({
 
   async function fetchSnapshot(selected, saved) {
     update({ phase: 'fetching', job: null });
-    let payload = await request('/refresh', selected, { scope, source: selected, revision: saved.revision, configHash: saved.configHash });
+    let payload = await request(API + '/refresh', selected, { scope, source: selected, revision: saved.revision, configHash: saved.configHash });
     const jobId = payload.job?.jobId;
     if (!jobId) throw new Error('行情服务未返回取数任务标识。');
     const deadline = Date.now() + 31 * 60 * 1000;
@@ -152,6 +152,7 @@ export function createResearchMarketDataController({
       update({ phase: 'calculating' });
       const input = { revision: saved.revision };
       if (snapshot) input.marketData = { snapshotId: snapshot.snapshotId, source: selected };
+      if (scope === 'return-mapping' && selected === 'legacy') input.legacy = true;
       const result = await run(input);
       update({ phase: 'done' });
       return result;

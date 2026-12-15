@@ -122,5 +122,5 @@ export function createStockLibrary({projectRoot,platformRoot,now=()=>new Date()}
         minute_time:minute?.data?.source_time||null,minute_source:minute?.data?.source||null}};
     }),last_intraday_version:full?.pool_version||null,note:'保存后下一轮使用新配置；移出仅停止请求，历史缓存和运行记录保留。'};
   }
-  return {initialize,status,preview,save,restore};
+  return {initialize,status,preview,save,restore,lookup:code=>read().stocks.find(stock=>stock.code===code)};
 }

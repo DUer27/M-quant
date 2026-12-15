@@ -1,0 +1,35 @@
+.fr [data-results]{display:grid;gap:14px;min-width:0}
+.fr [role=status]{font-weight:600;color:#2157a7}
+.fr .fr-warn{color:#944711}
+.fr .share-actions input{width:88px;border:none;background:white;padding:6px 8px;color:#193664;border-radius:5px;font-size:15px}
+.fr .share-actions [data-collect]{background:#b5f6e2;color:#114a44}
+.fr .share-actions button:disabled{opacity:.6;cursor:wait}
+.fr .fr-filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.fr select{padding:7px 10px;color:inherit;background:#f5f9ff;border:1px solid var(--wh-border);border-radius:7px;max-width:100%}
+.fr .wh-panel p{overflow-wrap:anywhere;line-height:1.7;margin:10px 0}
+.fr .fr-scroll{max-height:420px;overflow:auto;margin:10px 0;border:1px solid var(--wh-border);border-radius:10px}
+.fr table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;color:inherit}
+.fr table :is(th,td){padding:10px 14px;text-align:left;border-bottom:1px solid #edf1f8}
+.fr table th{position:sticky;top:0;background:#f1f6fe;color:#405f8c}
+.fr tr:hover{background:#f8faff}
+.fr details{padding:10px 0;border-bottom:1px solid var(--wh-border)}
+.fr summary{cursor:pointer;font-weight:600}
+
+.source-category-card.finance-source strong{color:#13705f}
+.finance-source code{display:block;margin:10px 0;overflow-wrap:anywhere;font-size:13px;color:#375273}
+.finance-source div{display:flex;flex-wrap:wrap;gap:8px 18px}
+.finance-source a,.finance-consumer a{font-size:14px;color:#245ac7}
+.finance-consumer{min-width:0;margin-bottom:14px}
+.finance-consumer p,.finance-consumer [role=status]{font-size:14px;line-height:1.6;margin:8px 0;color:#486080;overflow-wrap:anywhere}
+.finance-consumer form label{display:flex;align-items:center;gap:8px;font-size:14px}
+.finance-consumer form button:hover{background:#1447ac}
+.finance-consumer form [data-latest]{background:#edf3ff;color:#205dcc}
+.finance-consumer form [data-latest]:hover{background:#dce9ff}
+.finance-consumer form input{width:135px;max-width:100%;padding:7px;border:1px solid #ccd9ef;border-radius:6px}
+.finance-consumer form input[type=date]{width:158px}
+.finance-consumer form button{padding:8px 14px;background:#205dcc;color:white;border-radius:7px}
+.finance-consumer dl:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:5px 12px}
+.finance-consumer dt,.finance-consumer dd{grid-column:auto;min-width:0}
+.finance-consumer dl div{background:#f5f8fe;padding:10px;border-radius:8px}
+.finance-consumer dt{font-size:13px;color:#52688a}
+.finance-consumer dd{margin:4px 0 0;font-variant-numeric:tabular-nums;font-weight:600;overflow-wrap:anywhere}

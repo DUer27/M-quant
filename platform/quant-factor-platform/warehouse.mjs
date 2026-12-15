@@ -54,10 +54,16 @@ if(workerData?.role==='catalog-query'){
 }
 export function createWarehouse({projectRoot,pythonExecutable,sendJson,readJsonBody}){
   let active=null,timer,lastError='',progress=0,nextAt=null,reading;
-  const usage=new Map();
+  const usage=new Map(),supply=new Map();
+  // Provider receipts are independent from HTTP hits (status, rejected requests, etc.).
+  // Group by server-defined operation and source, never by account, symbol, or version.
+  function supplied(name,source,version=null){
+    const key=name+'|'+source;
+    supply.set(key,{name,source,version,count:(supply.get(key)?.count||0)+1,last:Date.now()});
+  }
   function access(pathname){
-    const key=pathname.startsWith('/paper/api/')?'模拟盘':pathname.startsWith('/market-center/api/')?'行情中心':
-      pathname.includes('backtest')?'回测':/research|factor|strategy|mapping/.test(pathname)?'研究与策略':
+    const key=pathname.startsWith('/financial-api/')?'财务数据':pathname.startsWith('/paper/api/')?'模拟盘':pathname.startsWith('/market-center/api/')?'行情中心':
+      pathname.startsWith('/position-stress-api/')?'仓位压力测试':pathname.includes('backtest')?'回测':/research|factor|strategy|mapping/.test(pathname)?'研究与策略':
       pathname.includes('market')?'数据采集':'其他接口';
     usage.set(key,{name:key,count:(usage.get(key)?.count||0)+1,last:Date.now()});
   }
@@ -97,7 +103,7 @@ export function createWarehouse({projectRoot,pythonExecutable,sendJson,readJsonB
     }
     return result;
   }
-  const state=()=>({running:Boolean(active),progress,lastError,nextAt,usage:[...usage.values()]});
+  const state=()=>({running:Boolean(active),progress,lastError,nextAt,usage:[...usage.values()],supply:[...supply.values()]});
   function start(){
     if(timer)return;
     const run=()=>{nextAt=Date.now()+interval;void scan();};
@@ -129,5 +135,5 @@ export function createWarehouse({projectRoot,pythonExecutable,sendJson,readJsonB
     access(path);
     return deliver(req,res,path);
   }
-  return {dispatchRead,read,scan,start,state,handle,stop(){clearInterval(timer);timer=null;nextAt=null;}};
+  return {dispatchRead,supplied,read,scan,start,state,handle,stop(){clearInterval(timer);timer=null;nextAt=null;}};
 }

@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawn } from 'node:child_process';
 
@@ -121,7 +121,7 @@ export function optimizePortfolio(report, options = {}) {
   };
 }
 
-export function createReturnMappingService({ root, projectRoot, pythonExecutable, sendJson, researchData }) {
+export function createReturnMappingService({ root, projectRoot, pythonExecutable, sendJson, researchData, supplied }) {
   const folder = join(root, 'data', 'return-mapping');
   const configPath = join(folder, 'config.json'); const latestPath = join(folder, 'latest.json'); const calibrationPath = join(folder, 'calibration.json');
   const engine = join(projectRoot, 'tools', 'factor_return_mapping.py');
@@ -134,10 +134,9 @@ export function createReturnMappingService({ root, projectRoot, pythonExecutable
   const current = () => read(configPath, { config: clone(DEFAULT_CONFIG), revision: 0, configHash: hash(DEFAULT_CONFIG) });
   async function body(req) { let bytes = 0; const chunks = []; for await (const chunk of req) { bytes += chunk.length; if (bytes > 4 * 1024 * 1024) throw fail('输入超过4MB，请减少样本。', 413); chunks.push(chunk); } try { return JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}'); } catch { throw fail('请求须为有效JSON。'); } }
   function summary() {
-    const directory = join(projectRoot, 'outputs', 'sources', 'akshare', 'raw', 'a_share_daily');
-    const paths = existsSync(directory) ? readdirSync(directory).filter((f) => /^\d{6}\.csv$/.test(f)) : [];
-    const text = paths.length ? readFileSync(join(directory, paths[0]), 'utf8').trim().split(/\r?\n/) : [];
-    return { cachedAssetFiles: paths.length, sampleStart: text[1]?.split(',')[0] || null, sampleEnd: text.at(-1)?.split(',')[0] || null, source: 'AkShare与后续腾讯补采的本地qfq日线缓存', policy: '静态中证500成分的代码序等间隔研究子样本；不是历史时点成分池。缺字段不补零、不跨日期填充。预测时点以数据日期为准。', riskFactorReturnsAvailable: existsSync(calibrationPath) };
+    return {source:'采集中心前复权研究快照',
+      policy:'静态中证500成分的代码序等间隔研究子样本。按已核验的前复权快照计算，旧缓存仅在明确选择时使用。缺字段不补零，不跨日期填充。',
+      riskFactorReturnsAvailable:existsSync(calibrationPath)};
   }
   async function calculate(config, calibration, marketData) {
     if (!existsSync(engine)) throw fail('计算引擎尚未安装。', 503);
@@ -221,8 +220,12 @@ export function createReturnMappingService({ root, projectRoot, pythonExecutable
         if (input.revision !== undefined && input.revision !== state.revision) throw fail('参数版本已变化，请刷新后重新估计。', 409);
         if (input.configHash !== undefined && input.configHash !== state.configHash) throw fail('参数指纹已变化，请重新保存后估计。', 409);
         const explicitData = Object.hasOwn(input, 'marketData');
-        if (explicitData && !researchData) throw fail('真实行情快照服务不可用，请重启平台。', 503);
-        const marketData = explicitData ? researchData.resolveInput('return-mapping', input.marketData, state.config) : undefined;
+        const legacy = input.legacy === true;
+        if (legacy && explicitData) throw fail('不能同时指定研究快照和旧缓存。', 400);
+        if (!legacy && !researchData) throw fail('真实行情快照服务不可用，请重启平台。', 503);
+        const marketData = legacy ? undefined : explicitData
+          ? researchData.resolveInput('return-mapping', input.marketData, state.config)
+          : researchData.currentPublishedInput('return-mapping', state.config);
         fitting = true;
         try {
           const engineHash = implementationHash();
@@ -242,6 +245,7 @@ export function createReturnMappingService({ root, projectRoot, pythonExecutable
           const asOf = report.data?.asOf || report.data?.latestPredictionDate;
           if (asOf) report.warnings = [...(report.warnings || []), `预测依据截至${String(asOf).slice(0, 10)}的历史缓存；运行日期不代表实时行情日期。`];
           write(join(folder, `${report.modelId}.json`), report); write(latestPath, { modelId: report.modelId });
+          if (report.status === 'ok') supplied?.('收益映射',marketData?.sourceLabel || '旧缓存',marketData?.snapshotId || report.sourceSignature);
           sendJson(res, report);
         } finally { fitting = false; }
         return true;

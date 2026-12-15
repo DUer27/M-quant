@@ -3,7 +3,7 @@ import {prepareBacktestConfig} from './contracts.mjs';
 import {CORE_DEFAULT_CONFIG} from './core-data.mjs';
 
 export const PYTHON_CONTRACT='mquant.python-strategy.v1';
-export const PYTHON_CAPABILITIES=['initialize','handle_data','get_history','get_current_data','get_universe','order','order_target','order_value','order_target_value','cancel_order','get_orders','get_trades','log'];
+export const PYTHON_CAPABILITIES=['initialize','handle_data','get_history','get_current_data','get_universe','get_fundamentals','order','order_target','order_value','order_target_value','cancel_order','get_orders','get_trades','log'];
 export const pythonError=(message,code='PYTHON_RUNTIME_ERROR',status=409)=>Object.assign(Error(message),{code,status});
 export const isPythonStrategy=definition=>definition?.kind==='python_strategy';
 export function pythonBundle(input){

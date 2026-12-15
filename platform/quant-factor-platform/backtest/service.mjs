@@ -18,9 +18,12 @@ import {createPythonBacktestService} from './python-service.mjs';
 import {createPaperInputService} from './paper-input-service.mjs';
 import {createGapAuditService} from './gap-audit-service.mjs';
 
-export function createStrategyBacktestService({ sendJson, readJsonBody, projectRoot, getLiveStrategies, getDefinitions, workerFactories={},pythonSessionFactory,python:pythonExecutable=process.env.PYTHON||'python',paperAutoSync=null }) {
+export function createStrategyBacktestService({ supplied, sendJson, readJsonBody, projectRoot, getLiveStrategies, getDefinitions, workerFactories={},pythonSessionFactory,python:pythonExecutable=process.env.PYTHON||'python',paperAutoSync=null }) {
   const database=projectRoot?createResultsDatabase({projectRoot}):null;
   const completed=engine=>(job,report)=>{
+    for(const {version} of report.provenance?.financialVersions||[]){
+      supplied?.('Python 策略回测','新浪三大财报与东财财务指标',version);
+    }
     let archived;
     try{archived={status:'saved',...database.archive(engine,job,report)};}
     catch(error){console.error('回测结果待同步：',error.message);archived={status:'pending',error:error.message};}
@@ -49,7 +52,9 @@ export function createStrategyBacktestService({ sendJson, readJsonBody, projectR
     if(requests.size>=256)requests.delete(requests.keys().next().value);
     const promise=launch();requests.set(requestId,{service,signature,promise,createdAt:Date.now()});promise.catch(()=>requests.delete(requestId));return promise;
   };
-  function inputOptions(req){const source=req.headers['x-backtest-data-source'],snapshotId=req.headers['x-backtest-paper-snapshot'];if(!source&&!snapshotId)return {};if(source!=='paper-daily'||!snapshotId)throw Object.assign(Error('模拟盘回测必须同时指定来源和冻结快照ID'),{status:400});return {inputSnapshot:paperInputs.resolve(snapshotId)};}
+  function inputOptions(req){const source=req.headers['x-backtest-data-source'],snapshotId=req.headers['x-backtest-paper-snapshot'];if(!source&&!snapshotId)return {};if(source!=='paper-daily'||!snapshotId)throw Object.assign(Error('模拟盘回测必须同时指定来源和冻结快照ID'),{status:400});const inputSnapshot=paperInputs.resolve(snapshotId);
+    supplied?.('回测输入读取','冻结档案',snapshotId);
+    return {inputSnapshot};}
   const cancel=(service,id)=>coordinator.cancel(id,id=>service.cancel(id));
   const handleLiveComparison=createLiveComparisonApi({service:liveComparison,sendJson,readJsonBody,
     startRun:input=>start(liveComparison,input),cancelRun:id=>cancel(liveComparison,id)});
@@ -93,7 +98,9 @@ export function createStrategyBacktestService({ sendJson, readJsonBody, projectR
         if(req.method==='GET'&&pathname==='/strategy-backtest-api/paper-inputs/readiness'){
           const params=new URL(req.url,'http://localhost').searchParams;
           if(new Set(params.keys()).size!==[...params.keys()].length)throw Object.assign(Error('数据检查参数不能重复'),{status:400});
-          sendJson(res,await paperInputs.readiness(Object.fromEntries(params)));return true;
+          const audit=await paperInputs.readiness(Object.fromEntries(params));
+          if(audit.canFreeze)supplied?.('回测准入','已核验日K',audit.publication.runId);
+          sendJson(res,audit);return true;
         }
         if(req.method==='POST'&&pathname==='/strategy-backtest-api/paper-inputs/prepare'){sendJson(res,paperInputs.prepare(await readJsonBody(req)),202);return true;}
         sendJson(res,{error:'模拟盘回测输入接口不存在'},404);return true;

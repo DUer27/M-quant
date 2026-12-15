@@ -162,7 +162,7 @@ export function accountSummary(a) {
 
 // A separate quote cadence keeps successive volume samples within the L1 model window.
 // Existing global collection targets and other account subscriptions are never reconfigured.
-export function createQuotePump({marketCenter,fetchQuotes,calendar,now}) {
+export function createQuotePump({marketCenter,fetchQuotes,calendar,now,supplied}) {
   let pending=false,lastRequest=-Infinity,closed=false;
   const recovery=createQuoteRecovery();
   async function pulse(lanes){
@@ -193,6 +193,8 @@ export function createQuotePump({marketCenter,fetchQuotes,calendar,now}) {
         return {provider:provider.provider,data,rejected,receivedAt:received?.receivedAt,
           issue:received?.error||null,retryAt:received?.retryAt||null};
       });
+      for(const p of providers)if(p.data.length)
+        supplied?.('模拟盘自动报价',p.provider==='sina'?'行情中心 · 新浪':'行情中心 · 腾讯',p.receivedAt||batch.receivedAt);
       for(const [lane,s] of live)lane.receive(s.token,{...cache,receivedAt:batch.receivedAt,providers});
     }catch(e){
       for(const [lane,s] of requested)lane.receive(s.token,null,e);

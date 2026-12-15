@@ -55,8 +55,10 @@ test('published input imports checked local bytes and archived evidence survives
   assert.equal((await refresh()).status,202);const {ready,job}=await done();assert.equal(job.state,'succeeded',job.error);assert.equal(ready.lastDate,'2025-01-03');
   assert.equal(ready.origin.sourcePath,'outputs/live-market-data/snapshots/test-release/daily-qfq.csv');
   assert.deepEqual(api.resolveInput('factor-activity',{source:'published',snapshotId:ready.snapshotId},cfg),ready);
+  assert.equal(api.currentPublishedInput('factor-activity',cfg).snapshotId,ready.snapshotId);
   const archived=api.signature(ready);
   write(join(projectRoot,'outputs/live-market-data/status.json'),{last_success:{bad:'new-release'}});
+  assert.throws(()=>api.currentPublishedInput('factor-activity',cfg));
   assert.equal(api.signature(ready),archived);assert.equal(api.status('factor-activity','published').ready.snapshotId,ready.snapshotId);
   assert.deepEqual(api.resolveInput('factor-activity',ready,cfg),ready);
 });
@@ -65,6 +67,7 @@ test('published mapping mismatch reports missing stocks and never reduces the re
   const {api,refresh,projectRoot,platformRoot}=setup(t);
   write(join(projectRoot,'outputs/sources/akshare/index_enhancement/processed/csi500_pool.csv'),'code,name\n'+Array.from({length:20},(_,i)=>String(i+1).padStart(6,'0')+','+(i===0?'甲':'股'+i)).join('\n'));
   const config={...DEFAULT_CONFIG,maxAssets:20},configHash=digest(JSON.stringify(config));write(join(platformRoot,'data/return-mapping/config.json'),{config,revision:3,configHash});
+  assert.throws(()=>api.currentPublishedInput('return-mapping',config),/缺\s*19/);
   const status=api.status('return-mapping','published');const provider=status.providers.find(p=>p.id==='published');assert.equal(provider.available,false);assert.match(provider.reason,/发布\s*2.*请求\s*20.*缺\s*19/);assert.equal(status.ready,null);
   assert.equal(provider.reason.includes('000020'),false);assert.equal(status.publication.missingCodes.length,19);assert.ok(status.publication.missingCodes.includes('000020'));
   const result=await refresh({scope:'return-mapping',revision:3,configHash});assert.equal(result.status,422);assert.match(result.payload.error,/缺\s*19/);assert.equal(api.status('return-mapping','published').job,null);
@@ -169,4 +172,22 @@ test('changing only collection priority preserves the same named research pool a
   write(libraryPath, library);
   assert.equal(api.status('factor-activity', 'published').ready, null);
   assert.throws(() => api.resolveInput('factor-activity', { source: 'published', snapshotId: ready.snapshotId }, cfg), /股票池不一致/);
+});
+
+import {createReturnMappingService} from '../return-mapping-service.mjs';
+
+test('unbound return mapping cannot silently load raw CSV and explicit legacy cannot override a snapshot',async t=>{
+  const {projectRoot,platformRoot}=setup(t);
+  const calls=[];
+  const service=createReturnMappingService({projectRoot,root:platformRoot,sendJson:(res,data,status)=>Object.assign(res,{data,status}),
+    researchData:{currentPublishedInput(scope){calls.push(scope);throw Object.assign(Error('缺少匹配的快照'),{status:422});}}});
+  async function fit(body){
+    const req=Readable.from([Buffer.from(JSON.stringify(body))]);req.method='POST';req.url='/return-mapping-api/fit';
+    const res={};await service(req,res,req.url);return res;
+  }
+  assert.equal((await fit({})).status,422);
+  assert.deepEqual(calls,['return-mapping']);
+  assert.equal((await fit({legacy:true,marketData:{}})).status,400);
+  assert.equal((await fit({legacy:true})).status,503); // The isolated legacy engine is intentionally absent.
+  assert.equal(calls.length,1);
 });

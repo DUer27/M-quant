@@ -19,3 +19,41 @@ test('corrupt account remains untouched and a healthy archived account can be re
 test('corrupt active index can be repaired by selecting an intact saved account',()=>fixture((desk,root)=>{const v=begin(desk),path=join(root,'outputs/live-market-data/paper-desk/active.json');writeFileSync(path,'{broken-index');assert.equal(desk.accounts().activeId,null);assert.ok(desk.accounts().indexProblem);assert.equal(desk.restore({account_id:v.id,expected_id:null,expected_revision:null,request_id:'recover-index'}).integrity.ok,true);}));
 test('exports include source identity, realized and unrealized reconciliation and all receipts',()=>fixture(desk=>{begin(desk);buy(desk);action(desk,{action:'step'});action(desk,{action:'next-day'});action(desk,{action:'order',code:'SIM001',side:'sell',price:9.5,qty:100});action(desk,{action:'step'});const r=desk.exportAccount();assert.equal(r.account.source,'virtual');assert.equal(r.account.integrity.ok,true);assert.equal(r.account.flows.length,r.account.trades.length);assert.ok(Math.abs(r.account.realized+r.account.unrealized-r.account.pnl)<1e-8);assert.equal(r.requests.length,5);assert.ok(r.maxDrawdown>=0);assert.equal(r.account.brokerExecutionAllowed,false);}));
 test('external account stays quote-empty until explicit binding, source tick validation and trading activation',()=>fixture(desk=>{const v=begin(desk,{source:'external',codes:['000001','600036']});assert.equal(v.quotes.every(q=>!q.last),true);assert.throws(()=>action(desk,{action:'step'}),/不能生成/);assert.throws(()=>action(desk,{action:'resume-trading'}),/有效行情/);action(desk,{action:'bind-source',binding:'external.test.v1',metadata_verified:true});assert.equal(desk.contract().priceUnit,'cent');assert.equal(desk.status().tradingEnabled,false);assert.equal(desk.contract().brokerExecutionAllowed,false);}));
+
+test('recycle survives restart, preserves identical names and rejects stale or repeated mutations',()=>fixture((desk,root,now)=>{
+  const a=begin(desk,{accountName:'同名',initialCash:120000}),b=begin(desk,{accountName:'同名',initialCash:230000});
+  const file=join(root,'outputs/live-market-data/paper-desk',a.id+'.json'),bytes=readFileSync(file);
+  const del={action:'recycle',account_id:a.id,expected_id:b.id,target_revision:a.revision,bin_revision:0,request_id:'remove'};
+  assert.throws(()=>desk.manage({...del,account_id:b.id}),/当前账户/);
+  assert.throws(()=>desk.manage({...del,target_revision:999}),/变化/);
+  assert.throws(()=>desk.manage({...del,expected_id:a.id}),/更新/);
+  assert.equal(desk.manage(del).deleted[0].id,a.id);
+  assert.equal(desk.manage(del).duplicate,true);
+  assert.equal(desk.receipt(del).processed,true);
+  assert.throws(()=>desk.manage({...del,action:'recover'}),/冲突/);
+  const next=createPaperDesk({projectRoot:root,now,timers:false});
+  try{
+    assert.equal(next.accounts().accounts.length,1);
+    const restore={account_id:a.id,request_id:'restore',expected_id:b.id,expected_revision:next.status().revision,target_revision:a.revision};
+    assert.throws(()=>next.restore(restore),/回收站/);
+    const recover={...del,action:'recover',request_id:'recover'};
+    assert.throws(()=>next.manage(recover),/更新/);
+    assert.equal(next.manage({...recover,bin_revision:1}).deleted.length,0);
+    assert.deepEqual(bytes,readFileSync(file));
+    assert.equal(next.status().id,b.id);
+    assert.throws(()=>next.restore({...restore,target_revision:0}),/版本/);
+    const restored=next.restore(restore);
+    assert.equal(restored.initialCash,120000);
+    assert.equal(restored.tradingEnabled,false);
+    assert.equal(next.accounts().accounts.find(p=>p.id===b.id).initialCash,230000);
+  }finally{next.dispose();}
+}));
+test('open orders and invalid ledgers cannot be recycled',()=>fixture((desk,root)=>{
+  begin(desk);const a=buy(desk),b=begin(desk);
+  const body={action:'recycle',account_id:a.id,expected_id:b.id,target_revision:a.revision,bin_revision:0,request_id:'reject'};
+  assert.throws(()=>desk.manage(body),/未完成/);
+  const file=join(root,'outputs/live-market-data/paper-desk',a.id+'.json');
+  const ledger=JSON.parse(readFileSync(file));ledger.cash=0;writeFileSync(file,JSON.stringify(ledger));
+  assert.throws(()=>desk.manage(body),/异常/);
+  assert.equal(desk.accounts().deleted.length,0);
+}));

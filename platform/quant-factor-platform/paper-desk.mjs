@@ -21,10 +21,64 @@ export function createPaperDesk({projectRoot,now=()=>new Date(),timers=true,stor
   const load=()=>{const active=read(index);if(!active)return null;const s=read(path(active.id));if(!s||s.id!==active.id)throw Error('当前账户文件缺失，请从历史账户恢复');return s;};
   const stamp=()=>now().toISOString();
   const status=()=>paperExecutionView(load(),{now:stamp()});
+  // The recycle bin stores references, never edits or relocates a ledger.
+  const binFile=join(dir,'recycle.json');
+  const bin=()=>read(binFile)||{revision:0,deleted:{},receipts:[]};
+  function manage(body){
+    const {request_id,action,account_id:id,target_revision,bin_revision}=body;
+    if(!uuid(id)||!['recycle','recover'].includes(action)||!/^[-A-Za-z0-9._:]{1,120}$/.test(request_id||''))throw Error('账户操作或请求编号无效');
+    const registry=bin(),hash=paperHash(body),prior=registry.receipts.find(r=>r.id===request_id);
+    if(prior){
+      if(prior.hash!==hash)throw Error('账户操作请求编号冲突');
+      return {...accounts(),duplicate:true};
+    }
+    const list=accounts();
+    if(list.indexProblem||list.activeId===id)throw Error('请先切换到其他账户，当前账户无法删除');
+    if(list.activeId!==(body.expected_id??null)||bin_revision!==registry.revision)throw Error('账户列表已更新，请刷新后重试');
+    const target=read(path(id));
+    if(!target||target.id!==id||target.revision!==target_revision||!auditPaperExecution(target).ok)
+      throw Error('所选账户版本已变化或账本异常，请重新核对');
+    if(action==='recycle'){
+      if(registry.deleted[id])throw Error('账户已在回收站');
+      if(openPaperOrders(target).length)throw Error('该账户有未完成委托，请先切换后处理');
+      registry.deleted[id]=stamp();
+    }else{
+      if(!registry.deleted[id])throw Error('账户已在保存列表');
+      if(list.accounts.length>=100)throw Error('账户已满，请先移出闲置账户');
+      delete registry.deleted[id];
+    }
+    registry.revision++;
+    registry.receipts=[{id:request_id,action,accountId:id,at:stamp(),hash},...registry.receipts].slice(0,300);
+    atomic(binFile,registry);
+    return accounts();
+  }
   function accounts() {
     const files=existsSync(dir)?readdirSync(dir).filter(name=>/^[0-9a-f-]{36}\.json$/.test(name)):[];
     let activeId=null,indexProblem=null;try{activeId=read(index)?.id||null;if(activeId&&!uuid(activeId))throw Error('invalid');}catch{activeId=null;indexProblem='当前账户索引异常，可恢复已保存的健康账户';}let activeRevision=null;try{if(uuid(activeId))activeRevision=read(path(activeId))?.revision??null;}catch{}
-    return {activeId,activeRevision,indexProblem,accounts:files.map(file=>{try{const s=read(join(dir,file));return {id:s.id,accountName:s.accountName||null,strategyId:s.accountSetup?.strategyId||null,source:s.source,codes:s.instruments.map(i=>i.code),revision:s.revision,updatedAt:s.updatedAt,integrity:auditPaperExecution(s)};}catch{return{id:file.slice(0,-5),integrity:{ok:false,errors:['文件不可读']}};}}).sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')))};
+    const registry=bin(),saved=[],deleted=[];
+    for(const file of files){
+      const id=file.slice(0,-5),deletedAt=registry.deleted[id]||null;
+      let row;
+      try{
+        const s=read(join(dir,file));
+        if(s.id!==id)throw Error('账户编号不一致');
+        row={id,accountName:s.accountName||null,strategyId:s.accountSetup?.strategyId||s.signals?.[0]?.strategyId||s.strategyReceipts?.[0]?.strategyId||
+            (namespace&&s.source==='virtual'?'offline_equal_weight':null),
+          strategyVersion:s.accountSetup?.strategyVersion||null,source:s.source,codes:s.instruments.map(i=>i.code),
+          initialCash:s.initialCash/100,holdings:Object.values(s.positions).filter(p=>p.qty>0).length,
+          trades:s.trades.length,openOrders:openPaperOrders(s).length,createdAt:s.createdAt,
+          revision:s.revision,updatedAt:s.updatedAt,integrity:auditPaperExecution(s)};
+      }catch{row={id,integrity:{ok:false,errors:['文件不可读或编号不一致']}};}
+      if(deletedAt)deleted.push({...row,deletedAt});else saved.push(row);
+    }
+    return {activeId,activeRevision,indexProblem,binRevision:registry.revision,
+      accounts:saved.sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||''))),
+      deleted:deleted.sort((a,b)=>b.deletedAt.localeCompare(a.deletedAt))};
+  }
+  function checkStrategy(s,id){
+    const bound=s.accountSetup?.strategyId||(namespace&&s.source==='virtual'?'offline_equal_weight':null)||
+      s.signals?.[0]?.strategyId||s.strategyReceipts?.[0]?.strategyId;
+    if(bound&&bound!==id)throw Error('账户已绑定其他策略，请为新策略创建独立账户');
   }
   function begin(body) {
     return beginAccount(body);
@@ -146,8 +200,9 @@ export function createPaperDesk({projectRoot,now=()=>new Date(),timers=true,stor
   function beginAccount(body,setup) {
     if(!/^[A-Za-z0-9._:-]{1,120}$/.test(body.request_id||''))throw Error('请提供新建请求编号');
     const list=accounts();
-    for(const summary of list.accounts){let stored;try{stored=read(path(summary.id));}catch{continue;}if(stored?.createRequest===body.request_id){if(stored.createHash!==paperHash(body))throw Error('新建请求编号内容冲突');if(list.activeId!==stored.id)throw Error('该新建请求已成功，但当前账户已切换；请从账户列表查看');return {...paperExecutionView(stored,{now:stamp()}),duplicate:true};}}
-    if(list.activeId&&((body.expected_id||null)!==list.activeId||(body.expected_revision??null)!==list.activeRevision))throw Error('账户已变化，请刷新后新建');
+    for(const summary of [...list.accounts,...list.deleted]){let stored;try{stored=read(path(summary.id));}catch{continue;}if(stored?.createRequest===body.request_id){if(stored.createHash!==paperHash(body))throw Error('新建请求编号内容冲突');if(list.activeId!==stored.id)throw Error('该新建请求已成功，但当前账户已切换；请从账户列表查看');return {...paperExecutionView(stored,{now:stamp()}),duplicate:true};}}
+    if(list.indexProblem)throw Error('请先恢复健康账户再新建');
+    if((body.expected_id||null)!==list.activeId||(body.expected_revision??null)!==list.activeRevision)throw Error('账户已变化，请刷新后新建');
     if(list.accounts.length>=100)throw Error('本模块已达100个账户，请先导出归档');
     const count=body.count??3;if(!Number.isInteger(count)||count<1||count>50)throw Error('虚拟股票数需为1—50');
     const s=setup?.configuration?.dynamic&&namespace
@@ -160,6 +215,11 @@ export function createPaperDesk({projectRoot,now=()=>new Date(),timers=true,stor
       s.running=false;s.tradingEnabled=false;s.signalsEnabled=false;s.lastAction='自定义账户已创建并暂停；配置草案已保存，持仓从零开始';
       s.policyHash=paperPolicyHash(s);
     }
+    if(!setup&&body.accountName!=null){
+      if(typeof body.accountName!=='string'||!body.accountName.trim()||body.accountName.length>40||/[\x00-\x1f]/.test(body.accountName))
+        throw Error('账户名称需为1—40个可显示字符');
+      s.accountName=body.accountName.trim();
+    }
     s.createRequest=body.request_id;s.createHash=paperHash(body);atomic(path(s.id),s);atomic(index,{id:s.id});return paperExecutionView(s,{now:stamp()});
   }
   function apply(body,managed=false) {
@@ -169,6 +229,7 @@ export function createPaperDesk({projectRoot,now=()=>new Date(),timers=true,stor
       throw Error('真实报价模型只接收托管采集器的数据，不能手动注入报价');
     if(s.accountSetup?.dynamic&&['order','signal','amend'].includes(body.action))throw Error('动态账户只允许服务端核验的策略批次');
     if(namespace&&body.action==='signal'&&s.accountSetup?.action==='RECORD_ONLY')throw Error('来源策略仅记录信号');
+    if(body.action==='signal')checkStrategy(s,body.strategy_id);
     const result=executePaperAction(s,body,{now:stamp()});
     if(!result.duplicate){
       if(namespace&&managed){
@@ -207,6 +268,7 @@ export function createPaperDesk({projectRoot,now=()=>new Date(),timers=true,stor
     if(!/^[A-Za-z0-9._:-]{1,96}$/.test(strategy_id||'')||!/^[A-Za-z0-9._:-]{1,96}$/.test(signal_id||''))throw Error('策略或信号编号无效');
     if(!Array.isArray(intents)||intents.length>100)throw Error('策略委托计划无效');
     const s=load();if(!s||s.id!==account_id)throw Error('当前账户已切换');
+    checkStrategy(s,strategy_id);
     if(namespace&&s.accountSetup?.action==='RECORD_ONLY')throw Error('来源策略仅记录信号');
     if(signal_identity_hash!==undefined&&(!/^[a-f0-9]{64}$/.test(signal_identity_hash)||!/^[a-f0-9]{64}$/.test(signal_hash||'')))throw Error('策略信号SHA无效');
     const receipt=s.strategyReceipts?.find(r=>r.strategyId===strategy_id&&r.signalId===signal_id);
@@ -251,10 +313,12 @@ export function createPaperDesk({projectRoot,now=()=>new Date(),timers=true,stor
   }
   function restore(body) {
     if(!/^[A-Za-z0-9._:-]{1,120}$/.test(body.request_id||''))throw Error('请提供恢复请求编号');
+    if(bin().deleted[body.account_id])throw Error('请先从回收站还原此账户');
     const target=read(path(body.account_id)),prior=target?.requests?.find(r=>r.id===body.request_id);
     if(prior){if(prior.hash!==paperHash(body))throw Error('恢复请求编号内容冲突');return {...status(),duplicate:true};}
     const current=accounts();if(current.activeId!==(body.expected_id||null)||current.activeRevision!==(body.expected_revision??null))throw Error('当前账户版本已变化，请刷新');
-    const s=target;if(!s||!auditPaperExecution(s).ok)throw Error('所选账户缺失或核对异常');s.running=false;s.tradingEnabled=false;s.signalsEnabled=false;s.revision++;s.updatedAt=stamp();s.requests.push({id:body.request_id,hash:paperHash(body),action:'restore',revision:s.revision});s.lastAction='已恢复账户，行情自动推进与委托接收均暂停；已有挂单和预留保留，请核对后恢复';atomic(path(s.id),s);atomic(index,{id:s.id});return paperExecutionView(s,{now:stamp()});
+    if(body.target_revision!==undefined&&target?.revision!==body.target_revision)throw Error('所选账户版本已更新，请刷新');
+    const s=target;if(!s||s.id!==body.account_id||!auditPaperExecution(s).ok)throw Error('所选账户缺失或核对异常');s.running=false;s.tradingEnabled=false;s.signalsEnabled=false;s.revision++;s.updatedAt=stamp();s.requests.push({id:body.request_id,hash:paperHash(body),action:'restore',revision:s.revision});s.lastAction='已恢复账户，行情自动推进与委托接收均暂停；已有挂单和预留保留，请核对后恢复';atomic(path(s.id),s);atomic(index,{id:s.id});return paperExecutionView(s,{now:stamp()});
   }
   function exportAccount() {const s=load();if(!s)throw Error('没有可导出账户');const view=paperExecutionView(s,{now:stamp()});let peak=s.initialCash/100,maxDrawdown=0;for(const p of view.equityHistory){peak=Math.max(peak,p.total);maxDrawdown=Math.max(maxDrawdown,(peak-p.total)/peak);}return {schema:'paper.execution-report.v1',exportedAt:stamp(),account:view,maxDrawdown,drawdownWindow:'最近5000个行情事件；长于保留窗口时不是全历史回撤',createRequest:s.createRequest,requests:s.requests,signals:s.signals,note:s.executionPolicy?view.model:'纸面模拟报表；虚拟行情不是真实行情，真实数据接入后仍需独立实测。'};}
   function autoTick(){const s=load();if(s?.running&&auditPaperExecution(s).ok){try{action({account_id:s.id,expected_revision:s.revision,request_id:'auto-'+s.id+'-'+s.revision,action:'step'});}catch(error){s.running=false;s.tradingEnabled=false;s.signalsEnabled=false;s.revision++;s.lastAction='自动推进暂停：'+error.message;atomic(path(s.id),s);}}}
@@ -263,6 +327,8 @@ export function createPaperDesk({projectRoot,now=()=>new Date(),timers=true,stor
   const timer=timers?setInterval(()=>{try{autoTick();}catch{/* Read-only health remains available; no guessed account repair. */}},1000):null;timer?.unref();
   const reportPath=join(root,'paper-simulation/selfcheck.json');
   function preview(body){const s=load();if(!s||s.id!==body.account_id||s.revision!==body.expected_revision)throw Error('账户版本变化，请刷新');const copy=structuredClone(s),order=executePaperAction(copy,{...body,action:'order'},{now:stamp()}).state;const proposed=paperExecutionView(order,{now:stamp()});return {account:paperExecutionView(s,{now:stamp()}),preview:{order:proposed.orders[0],availableCashAfter:proposed.availableCash,reservedCashAfter:proposed.reservedCash,note:'只读预检；提交及下一新行情仍会重新检查，不保证成交'}};}
-  function receipt({request_id,account_id}) {if(!/^[A-Za-z0-9._:-]{1,120}$/.test(request_id||''))throw Error('请求编号无效');const ids=account_id?[account_id]:accounts().accounts.map(a=>a.id);for(const id of ids){const file=path(id);let s;try{s=read(file);}catch{continue;}const r=s?.requests?.find(r=>r.id===request_id);if(s?.createRequest===request_id||r)return {processed:true,accountId:id,revision:r?.revision||1,action:r?.action||'begin'};}return {processed:false};}
-  return {status,accounts,begin,beginFromSetup,beginConfigured,beginDynamic,syncUniverse,action,acceptSnapshots,applyStrategySignals,strategyReceipt,restore,preview,receipt,exportAccount,autoTick,dispose:()=>{if(timer)clearInterval(timer);},selfcheck:()=>read(reportPath)||{ok:false,message:'尚未完成本版本虚拟验收'},contract:()=>({schema:'paper.tick.v1',priceUnit:'cent',volumeUnit:'share',sourceBindingRequired:true,clockPolicy:'global nondecreasing; per-symbol sequence and source time strictly increasing',required:['source','code','sequence','sourceTime','last','bid','ask','bidSize','askSize','availableVolume','lowerLimit','upperLimit','status','phase','volumeUnit'],note:'availableVolume须为本事件可消费的股数，不得将累计成交量或重复快照量当作新增流量。实际源时钟/证券状态/单位仍需接入实测。',brokerExecutionAllowed:false})};
+  function receipt({request_id,account_id}) {if(!/^[A-Za-z0-9._:-]{1,120}$/.test(request_id||''))throw Error('请求编号无效');const recent=bin().receipts.find(r=>r.id===request_id&&(!account_id||r.accountId===account_id));
+    if(recent)return {processed:true,accountId:recent.accountId,action:recent.action};
+    const ids=account_id?[account_id]:accounts().accounts.map(a=>a.id);for(const id of ids){const file=path(id);let s;try{s=read(file);}catch{continue;}const r=s?.requests?.find(r=>r.id===request_id);if(s?.createRequest===request_id||r)return {processed:true,accountId:id,revision:r?.revision||1,action:r?.action||'begin'};}return {processed:false};}
+  return {status,accounts,manage,begin,beginFromSetup,beginConfigured,beginDynamic,syncUniverse,action,acceptSnapshots,applyStrategySignals,strategyReceipt,restore,preview,receipt,exportAccount,autoTick,dispose:()=>{if(timer)clearInterval(timer);},selfcheck:()=>read(reportPath)||{ok:false,message:'尚未完成本版本虚拟验收'},contract:()=>({schema:'paper.tick.v1',priceUnit:'cent',volumeUnit:'share',sourceBindingRequired:true,clockPolicy:'global nondecreasing; per-symbol sequence and source time strictly increasing',required:['source','code','sequence','sourceTime','last','bid','ask','bidSize','askSize','availableVolume','lowerLimit','upperLimit','status','phase','volumeUnit'],note:'availableVolume须为本事件可消费的股数，不得将累计成交量或重复快照量当作新增流量。实际源时钟/证券状态/单位仍需接入实测。',brokerExecutionAllowed:false})};
 }
