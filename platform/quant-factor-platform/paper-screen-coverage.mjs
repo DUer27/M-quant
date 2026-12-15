@@ -3,12 +3,14 @@ import {createHash} from 'node:crypto';
 import {join} from 'node:path';
 import {readCoreSnapshot} from './backtest/core-data.mjs';
 import {readSupplement,syncFingerprint} from './paper-screen-reference.mjs';
+import {warehousePath} from './warehouse-paths.mjs';
 
 const read=path=>JSON.parse(readFileSync(path,'utf8').replace(/^\uFEFF/,''));
 const validDate=value=>typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value))&&new Date(value).toISOString().slice(0,10)===value;
-export function screenMembership(reference,day){
+export function screenMembership(reference,day,universe='csi300'){
+  if(!['csi300','csi500'].includes(universe))return null;
   const record=reference?.memberships?.[day];
-  return (!reference?.universe||reference.universe.id==='csi300')&&record&&Array.isArray(record.members)&&record.members.length===(reference?.universe?.expectedMemberCount??300)&&Array.isArray(record.versionDates)&&record.versionDates.length&&record.versionDates.every(value=>validDate(value)&&value<=day)&&record.members.every(row=>typeof row.code==='string'&&/^(sh|sz)\.\d{6}$/.test(row.code)&&validDate(row.updateDate)&&row.updateDate<=day)&&new Set(record.members.map(row=>row.code)).size===record.members.length?record:null;
+  return (reference?.universe?.id===universe||!reference?.universe&&universe==='csi300')&&record&&Array.isArray(record.members)&&record.members.length===(reference?.universe?.expectedMemberCount??300)&&Array.isArray(record.versionDates)&&record.versionDates.length&&record.versionDates.every(value=>validDate(value)&&value<=day)&&record.members.every(row=>typeof row.code==='string'&&/^(sh|sz)\.\d{6}$/.test(row.code)&&validDate(row.updateDate)&&row.updateDate<=day)&&new Set(record.members.map(row=>row.code)).size===record.members.length?record:null;
 }
 
 // This is a date preflight. The worker still verifies every published file and input window.
@@ -16,7 +18,8 @@ export function createScreenCoverage({projectRoot,now=()=>new Date()}){
   let cache=null,key=null;
   const fingerprint=path=>{try{const s=statSync(path);return [s.size,s.mtimeMs,s.ctimeMs];}catch{return null;}};
   return ()=>{
-    const pubFile=join(projectRoot,'outputs/live-market-data/paper-market/daily-records.json'),calendarFile=join(projectRoot,'outputs/live-market-data/calendar.json'),manifestFile=join(projectRoot,'outputs/core-backtest/latest-snapshot.json');
+    const pubFile=warehousePath(projectRoot,'daily'),calendarFile=warehousePath(projectRoot,'calendar');
+    const manifestFile=warehousePath(projectRoot,'core','latest-snapshot.json');
     let manifest=null;try{manifest=read(manifestFile);}catch{}
     const snapshotFile=typeof manifest?.snapshotId==='string'&&/^[a-f0-9]{64}$/.test(manifest.snapshotId)?join(projectRoot,'outputs/core-backtest/snapshots',manifest.snapshotId,'data.json'):null;
     // The daily availability boundary is 18:30 in Shanghai. File changes invalidate immediately.

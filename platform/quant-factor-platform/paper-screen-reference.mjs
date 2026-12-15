@@ -1,3 +1,4 @@
+import {warehousePath} from './warehouse-paths.mjs';
 import {existsSync,readFileSync,statSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {join} from 'node:path';
@@ -5,7 +6,7 @@ import {readCoreSnapshot} from './backtest/core-data.mjs';
 
 const schema='paper.screen-reference.v1';
 export function screenDirectory(root,universe='csi300'){
-  const dir=join(root,'outputs/live-market-data/paper-screen-sync');
+  const dir=warehousePath(root,'screenSync');
   if(universe==='csi300')return dir;
   if(universe==='csi500')return join(dir,'csi500');
   throw Error('未支持的指数成分同步范围');
@@ -37,6 +38,16 @@ export function readSupplement(root,universe='csi300'){
     throw Error('策略同步数据来源或区间不符');
   if(universe==='csi500')validateCsi500(snapshot);
   return {manifest,snapshot};
+}
+
+// Recheck the pinned content without allocating a second in-memory copy of every stock and bar.
+export function verifySupplement(root,universe,snapshotId,end){
+  const manifest=read(manifestPath(root,universe));
+  if(!idValid(snapshotId)||manifest.schema!==schema||manifest.snapshotId!==snapshotId||manifest.period?.end!==end)
+    throw Error('原策略复权证据在筛选期间变化');
+  const path=snapshotPath(root,snapshotId,universe);
+  if(statSync(path).size>64*1024*1024||createHash('sha256').update(readFileSync(path)).digest('hex')!==snapshotId)
+    throw Error('策略同步数据 SHA-256 校验失败');
 }
 
 function validateCsi500(snapshot){

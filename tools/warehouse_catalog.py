@@ -14,7 +14,7 @@ SKIP = re.compile(r'^(?:\.|~|__|node_modules$|venv$|tests?$|coverage$|dist$|buil
                   r'config$|credentials?|auth(?:[._-]|$)|secrets?|sessions?(?:[._-]|$)|access[_-]?tokens?|passwords?|cookies?|'
                   r'paper-(?:ai|desk|strategy|portfolio|simulation|intraday|bridge|integration|real-feed|replay|collection-link)$|'
                   r'order-|portfolio-instructions$|accounts?$|ledgers?$|service$|requests$|scheduler-runs$|jobs$|working$|building$|'
-                  r'backups?$|savepoints$|candidate$|staging$|warehouse-index$|_docs$|docs$|skills$)',re.I)
+                  r'backups?$|savepoints$|candidate$|staging$|warehouse-index$|daily-warehouse$|_docs$|docs$|skills$)',re.I)
 FORMATS = {'csv','tsv','json','jsonl','ndjson','sqlite','sqlite3','db','parquet','feather','arrow',
            'xlsx','xls','xlsm','orc','h5','hdf5','pkl','pickle','npy','npz','zip','gz','zst','day','lc1','lc5','xbrl','xml','pdf','dat'}
 PRIVATE = re.compile(r'(?:^|[._-])(?:private|tokens?|secrets?|key|credentials?|passwd|password|auth|account|ledger|orders?|automation|session|cookies?|config|settings|lock|tmp|temp|part|partial)(?:[._-]|$)',re.I)

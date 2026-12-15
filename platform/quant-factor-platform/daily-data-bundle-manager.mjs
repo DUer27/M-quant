@@ -24,5 +24,5 @@ export function createDailyBundleManager({projectRoot,bundleDirectory=join(proje
     }catch(error){if(!worker)worker=active;failure(error.message);return false;}
   }
   function schedule(){const safe=()=>{try{sync();}catch(error){console.error('[daily-bundle]',error.message);}};const first=setTimeout(safe,5000),timer=setInterval(safe,30000);first.unref();timer.unref();return()=>{clearTimeout(first);clearInterval(timer);};}
-  return {sync,schedule,status:()=>read(statusFile)};
+  return {sync,schedule,isBuilding:()=>active!==null,status:()=>read(statusFile)};
 }

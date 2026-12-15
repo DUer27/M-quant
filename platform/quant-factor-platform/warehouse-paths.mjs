@@ -7,6 +7,8 @@ const roots={
   market:'outputs/live-market-data',
   daily:'outputs/live-market-data/paper-market/daily-records.json',
   calendar:'outputs/live-market-data/calendar.json',
+  screenSync:'outputs/live-market-data/paper-screen-sync',
+  library:'platform/quant-factor-platform/config/stock-library.json',
   csi500:'outputs/sources/akshare/index_enhancement/processed/csi500_pool.csv',
   liquid50:'outputs/sources/akshare/symbols/core_liquid_50.csv',
   research:'outputs/research-market-data',
@@ -20,6 +22,7 @@ export function warehousePath(root,key,...parts){
   return join(root,roots[key],...parts);
 }
 export const warehouseReaders=Object.freeze({
+  dailyIndex:'/market-data-api/daily-warehouse',
   market:'/paper/api/market',universe:'/paper/api/daily-universe',quotes:'/market-center/api/quotes',
   research:'/research-data-api/status',backtest:'/strategy-backtest-api/paper-inputs/status',
   finance:'/financial-api/published',
