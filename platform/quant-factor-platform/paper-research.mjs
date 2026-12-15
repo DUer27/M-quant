@@ -2,11 +2,12 @@ import {existsSync,mkdirSync,readFileSync,readdirSync,renameSync,writeFileSync} 
 import {join} from 'node:path';
 import {createHash,randomUUID} from 'node:crypto';
 import {Worker} from 'node:worker_threads';
+import {createLcr} from './paper-lcr.mjs';
 import {paperDay,paperHash} from './paper-execution.mjs';
 import {analyzePaperAccountSetup} from './paper-account-setup.mjs';
 import {createScreenCoverage} from './paper-screen-coverage.mjs';
 import {KLINE_FORMULA_SHA256} from './backtest/kline-factors.mjs';
-import {platformAdmission} from './paper-strategy-flow.mjs';
+import {platformAdmission,independentWatch} from './paper-strategy-flow.mjs';
 
 // Independent local versions. Never relabel a published RECORD_ONLY signal.
 const macdHash='55b460b410ba55396e61d42aec22dbbf7c3c56c0e460d266da78e8b034987a33';
@@ -112,6 +113,15 @@ function localReport(spec,context,result,error,now){
 
 function sourceReport(row,at,study){
   const a=platformAdmission(row,paperDay(at));
+  if(a.watch){
+    const {selected,mode,date,reason}=a.watch;
+    const report={checkedAt:at.toISOString(),day:paperDay(at),next:null,status:'waiting',reason,
+      selected:[],matched:0,signalId:null,checks:[check('独立观察',null,reason),
+        check('模拟账户',false,a.checks[1])]};
+    if(date)report.study={day:date,next:null,selected,matched:selected.length,action:'RECORD_ONLY',
+      signalId:paperHash([row.strategy_id,row.strategy_version,mode,date,selected])};
+    return report;
+  }
   const note=row.strategy_id==='daban_pytdx_v2_imported'?'缺少盘中封板盘口和退出规则适配。':
     adapters.some(s=>s.origin===row.strategy_id)?'原策略保留平台准入结论，可另选沪深300本地模拟版。':'观察仅记录平台发布的信号与准入状态。';
   const report={checkedAt:at.toISOString(),day:paperDay(at),next:a.signalDate,status:a.status,reason:a.reason,
@@ -131,10 +141,10 @@ function sourceReport(row,at,study){
   return report;
 }
 
-export function createPaperResearch({projectRoot,catalogProvider,now=()=>new Date(),compute=calculate,
+export function createPaperResearch({projectRoot,catalogProvider,now=()=>new Date(),compute=calculate,lcr=createLcr({projectRoot,now}),
   storage=join(projectRoot,'outputs/live-market-data/paper-research'),coverage=createScreenCoverage({projectRoot,now})}){
   const root=join(projectRoot,'platform/quant-factor-platform');
-  const handles=id=>adapters.some(s=>s.id===id);
+  const handles=id=>lcr.handles(id)||adapters.some(s=>s.id===id);
   const path=spec=>join(storage,keyOf(spec)+'.json');
   let pending=null,timer=null;
   const errors=new Map();
@@ -183,7 +193,7 @@ export function createPaperResearch({projectRoot,catalogProvider,now=()=>new Dat
   }
   const fingerprint=(spec,ctx)=>paperHash({...ctx,importHash:spec.kind==='macd'?ctx.importHash:KLINE_FORMULA_SHA256});
   const evidence=(spec,ctx)=>spec.kind?fingerprint(spec,ctx):
-    paperHash([paperDay(now()),spec.row,spec.adapter?fingerprint(spec.adapter,ctx):null]);
+    paperHash([paperDay(now()),spec.row,...(independentWatch(spec.row,paperDay(now()))?['watch.v1']:[]),spec.adapter?fingerprint(spec.adapter,ctx):null]);
   function list(rows){
     return [...adapters,...rows.filter(r=>r.strategy_id&&!handles(r.strategy_id)).map(row=>({
       id:row.strategy_id,version:row.strategy_version,row,adapter:adapters.find(x=>x.origin===row.strategy_id&&row.action==='RECORD_ONLY')}))];
@@ -216,6 +226,7 @@ export function createPaperResearch({projectRoot,catalogProvider,now=()=>new Dat
       if(!spec.kind&&!item.canCreate&&item.reason==='未配置模拟观察通道。')
         item.reason='原平台缺少模拟观察配置，可独立记录来源状态。';
     }
+    lcr.decorate(strategies);
   }
   function record(spec,data,report){
     const recorded=report.study||report,day=recorded.day||paperDay(now());
@@ -224,7 +235,7 @@ export function createPaperResearch({projectRoot,catalogProvider,now=()=>new Dat
       const positions=recorded.selected.map(x=>({code:x.code,rank:x.rank,weight:x.target_weight,score:x.score}));
       const entry={day,at:report.checkedAt,next:recorded.next,signalId:recorded.signalId,matched:recorded.matched,
         evidence:report.evidence,action:spec.row?.action||'RECORD_ONLY',
-        reason:report.study?'本地研究选出 '+positions.length+' 只，仅记录':report.reason,status:report.status,positions};
+        reason:report.study&&spec.row?.watch_selection?report.reason:report.study?'本地研究选出 '+positions.length+' 只，仅记录':report.reason,status:report.status,positions};
       data.history=[entry,...data.history.filter(x=>x.day!==day)].slice(0,250);
     }
     data.report=report;
@@ -277,11 +288,13 @@ export function createPaperResearch({projectRoot,catalogProvider,now=()=>new Dat
       ((body.action!=='check'||'strategy_id' in body||'strategy_version' in body)&&
       (![body.strategy_id,body.strategy_version].every(v=>typeof v==='string'&&v.trim()))))
       fail('请指定有效的策略、版本和观察操作');
-    await run(body);
+    if(body.action==='check'&&!body.strategy_id)await Promise.all([run(body),lcr.refresh()]);
+    else await run(body);
   }
-  const tick=()=>run({action:'check'},true);
+  const tick=()=>Promise.all([run({action:'check'},true),lcr.refresh()]);
   const background=()=>tick().catch(e=>console.error('Paper research:',e.message));
   function resolve(profile,{launch=false}={}){
+    if(lcr.handles(profile.strategyId))return lcr.resolve(profile,{launch});
     const spec=adapters.find(x=>x.id===profile.strategyId);
     if(!spec||spec.version!==profile.strategyVersion||profile.sourceKind!=='market-screen'||profile.action==='RECORD_ONLY')
       return {reason:'本地策略版本、来源或权限不匹配'};

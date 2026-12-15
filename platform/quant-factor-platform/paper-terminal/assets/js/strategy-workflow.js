@@ -124,13 +124,14 @@
     const watch=s.research.watching,disabled=busy||searching||!!failure;
     return `<div class="sw-actions sw-review-actions">
       ${s.canCreate?button('select','配置模拟账户','sw-pick',unavailable(s)||locked(l)||disabled,s.id):''}
+      ${s.localId?button('select','配置本地量价模拟','sw-pick',locked(l)||disabled,s.localId):''}
       ${button(watch?'unwatch':'watch',watch?'暂停观察':'开启观察','',disabled,s.id)}
       ${report?button('check','准入检测','sw-primary',disabled,s.id):button('report','复核报告','sw-text',false,s.id)}
     </div>`;
   }
   function reportView(s,l) {
     const {report:r,history,local,audits,watching}=s.research;
-    const badge=status(s.status==='ready'?'ok':s.status==='waiting'?'wait':'bad',s.level);
+    const badge=status(s.watch?'watch':s.status==='ready'?'ok':s.status==='waiting'?'wait':'bad',s.level);
     const checks=r.checks.map(c=>`<li>${status(c.ok===null?'idle':c.ok?'ok':'bad',c.name)}<span>${esc(c.detail)}</span></li>`).join('');
     const overview=panel('复核报告 · '+s.name,`
       <div class="sw-row"><div>${badge} ${esc(s.reason)}${small(s.version+' · 检测时间 '+time(r.checkedAt,true))}</div>${studyButtons(s,l,true)}</div>
@@ -154,10 +155,10 @@
     return overview+selections+observations+audit;
   }
   function strategyRow(s,l,labels) {
-    const tone=({ready:'ok',waiting:'wait',blocked:'bad'})[s.status]||'idle';
+    const tone=s.watch?'watch':({ready:'ok',waiting:'wait',blocked:'bad'})[s.status]||'idle';
     const grade=s.level||(s.source==='demo'?'演练':labels[s.status]);
     const watch=s.research?.watching?status('watch','观察中'):'';
-    const action=s.research?studyButtons(s,l):s.canCreate?button('select','配置账户 →','sw-pick',unavailable(s)||locked(l)||!!failure||searching,s.id):
+    const action=s.research?studyButtons(s,l):s.canCreate?button('select',s.localLcr?'配置模拟账户':'配置账户 →','sw-pick',unavailable(s)||locked(l)||!!failure||searching,s.id):
       `<button type="button" data-cmd="reason" data-key="${esc(s.id)}" aria-expanded="${detailId===s.id}">${detailId===s.id?'收起原因':'查看原因'}</button>`;
     return [`<b>${esc(s.name)}</b>${small(sources[s.source]+' · '+s.version)}`,
       `<div class="sw-reason sw-factors">${esc((s.factors||[]).join(' · ')||'由策略提供目标组合')}
@@ -574,7 +575,7 @@
     event.preventDefault();
     if(!draft||!state||$('Create').disabled||!$('Form').reportValidity()||page()!=='setup')return;
     return submit('create',{source:draft.source==='demo'?'demo':'dynamic',strategy_id:draft.id,
-      ...(draft.research?{strategy_version:draft.version}:{}),
+      ...(draft.research||draft.localLcr?{strategy_version:draft.version}:{}),
       ...Object.fromEntries(fields.map(([key])=>[key,$(key).valueAsNumber]))});
   });
   root.addEventListener('click',event=>{

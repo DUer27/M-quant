@@ -71,3 +71,4 @@ outputs/live-market-data/backtest-auto-sync/
 /outputs/audits/backtest-admission-gap-20261211-163114/
 /outputs/audits/gap-audit-module-20261211-165609/
 /outputs/core-backtest/runs/7d6f43c7-d1ec-4b58-8882-15c4279a4162/summary.json
+platform/quant-factor-platform/data/warehouse-index/

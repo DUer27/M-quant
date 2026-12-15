@@ -30,13 +30,22 @@ async function fixture(run,{dailyFocus=false,intradaySealed}={}){
 }
 
 test('daily focus edits priority only and leaves sealed quote/minute/audit and legacy daily flags intact',async()=>fixture(async({fields,calls})=>{
-  const before=fields.get('rows').children[1],checkbox=before.children[2].children[0];checkbox.checked=true;checkbox.handlers.change();
+  assert.equal(fields.get('count-daily').textContent,'0 只');
+  assert.equal(fields.get('count-legacy-daily').textContent,'1 只');
+  const before=fields.get('rows').children[1],priority=before.children[2].children[0];priority.value='0';priority.handlers.change();
   for(const i of [3,4,5])assert.equal(fields.get('rows').children[1].children[i].children[0].disabled,true);
   fields.get('preview').handlers.click();await new Promise(resolve=>setImmediate(resolve));
   const stock=calls.filter(call=>call.body?.action==='preview').at(-1).body.stocks[1];
   assert.equal(stock.priority,0);for(const key of ['daily','quote','minute','audit'])assert.equal(stock[key],false);
-  fields.get('rows').children[1].children[8].children[1].handlers.click();
-  assert.equal(fields.get('rows').children[1].children[2].children[0].checked,false);
+  const row=fields.get('rows').children[1];
+  assert.equal(fields.get('count-daily').textContent,'1 只');
+  assert.equal(row.children.length,8);
+  assert.equal(row.children[7].children.length,1);
+  const select=row.children[2].children[0];
+  select.value='2';select.handlers.change();
+  assert.equal(fields.get('apply').disabled,true);
+  fields.get('preview').handlers.click();await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(calls.filter(c=>c.body?.action==='preview').at(-1).body.stocks[1].priority,2);
 },{dailyFocus:true}));
 
 test('reopened minute controls preserve the independent daily priority and legacy history flags',async()=>fixture(async({fields,calls})=>{
@@ -44,7 +53,7 @@ test('reopened minute controls preserve the independent daily priority and legac
   for(const i of [3,4,5])assert.equal(row.children[i].children[0].disabled,false);
   const minute=row.children[4].children[0];minute.checked=true;minute.handlers.change();
   row=fields.get('rows').children[1];assert.equal(row.children[3].children[0].checked,true);
-  const priority=row.children[2].children[0];priority.checked=true;priority.handlers.change();
+  const priority=row.children[2].children[0];priority.value='0';priority.handlers.change();
   fields.get('preview').handlers.click();await new Promise(resolve=>setImmediate(resolve));
   const stock=calls.filter(call=>call.body?.action==='preview').at(-1).body.stocks[1];
   assert.equal(stock.priority,0);assert.equal(stock.daily,false);assert.equal(stock.quote,true);assert.equal(stock.minute,true);assert.equal(stock.audit,false);

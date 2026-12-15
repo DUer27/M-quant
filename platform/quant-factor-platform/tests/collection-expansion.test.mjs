@@ -15,14 +15,14 @@ function fixture(){
 test('expansion counters show current pool, explicitly based growth, and actual simulation publication',async()=>{
   const f=fixture();await f.flush();
   assert.equal(f.field('pool').textContent,'500 只');assert.equal(f.field('added').textContent,'+450 只');
-  assert.equal(f.field('baseline').textContent,'初始 50 只 → 当前 500 只');assert.equal(f.field('published').textContent,'500 只');
-  assert.equal(f.field('verified').textContent,'已保存核验通过 500 / 500 只 · 2026-12-04');assert.match(f.field('target').textContent,/2026-12-04/);
-  assert.match(f.field('note').textContent,/100 只/);assert.ok(f.calls.every(c=>c.url==='/market-data-api/all-market'&&!c.options.method));
+  assert.equal(f.field('published').textContent,'500 只');
+  assert.match(f.field('target').textContent,/2026-12-04/);
+  assert.equal(f.field('note').textContent,'');assert.ok(f.calls.every(c=>c.url==='/market-data-api/all-market'&&!c.options.method));
 });
 test('future expansion updates targets without presenting uncompleted targets as published records',async()=>{
   const f=fixture();await f.flush();f.setStatus({state:'running',expected_date:'2026-12-07',run_id:'pending-run',stage_size:1000,coverage:{fresh:600,total:1000},expansion:{initial_size:50,pool_size:1000,added_size:950,published_size:500,published_target:'2026-12-04'}});await f.polls[0]();
   assert.equal(f.field('pool').textContent,'1,000 只');assert.equal(f.field('published').textContent,'500 只');
-  assert.equal(f.field('state').textContent,'日K核验中');assert.equal(f.field('verified').textContent,'已保存核验通过 600 / 1,000 只 · 2026-12-07');
+  assert.equal(f.field('state').textContent,'日K核验中');assert.match(f.field('target').textContent,/2026-12-04/);
 });
 test('hidden collection pages stop reading, and the detail button only opens the existing daily tab',async()=>{
   const f=fixture();await f.flush();const count=f.calls.length;f.setVisible(false);await f.polls[0]();assert.equal(f.calls.length,count);

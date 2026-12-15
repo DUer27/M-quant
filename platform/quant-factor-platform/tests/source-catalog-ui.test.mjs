@@ -13,15 +13,11 @@ async function fixture(run, visible = true) {
   const data = { revision: 1, library_version: 3, original_codes: ['000001', '600519', '600036'], tdx_codes: ['000001', '600519', '600036'], unresolved_codes: [],
     stocks: [['000001','平安银行'],['600519','贵州茅台'],['600036','招商银行'],['600000','浦发银行']].map(([code,name]) => ({ code, name, market: code.startsWith('6') ? 'sh' : 'sz', source_categories: code === '600000' ? [] : ['original','tdx'] })),
     categories: [{id:'web',name:'现有网络行情',codes:['000001'],providers:['sina.quote'],note:'原通道'}, {id:'tdx',name:'通达信 · pytdx直连',codes:['000001','600519','600036'],providers:['tdx.quote','tdx.minute'],note:'尚未接入'}], note:'来源名单独立管理' };
-  globalThis.document = { hidden: false, createElement: element, querySelector: selector => selector === '#source-catalog-panel' ? panel : { click() { libraryClicks++; } } };
+  globalThis.document = { hidden: false, createElement: element, querySelector: selector => selector === '#source-catalog-panel' ? panel : { click() { if(selector==='[data-collection-section="config/stocks"]')libraryClicks++; } } };
   globalThis.setInterval = callback => { poll = callback; return 0; };
   globalThis.fetch = async (url, options) => {
     const body = options ? JSON.parse(options.body) : null; calls.push({ url, body });
     if (body && failSave) return { ok: false, json: async () => ({ error: '名单已更新，请重新加载' }) };
-    if (url === '/market-data-api/tdx/probe') {
-      data.tdx_collection={state:'running',active:true,can_start:false};
-      return {ok:true,json:async()=>({accepted:true,reason:'已开始取数'})};
-    }
     if (body) { data.revision++; data.tdx_codes = body.codes; data.categories[1].codes = body.codes; }
     return { ok: true, json: async () => body ? { changed: true, catalog: structuredClone(data) } : structuredClone(data) };
   };
@@ -57,16 +53,11 @@ test('hidden sources page does not fetch or trigger collector calls', async () =
   poll(); await turn(); assert.equal(calls.length, 0);
 }, false));
 
-test('manual probe uses only the saved versions and does not change source selection', async () => fixture(async ({ fields, calls }) => {
-  await fields.get('probe').handlers.click();
-  const probe = calls.find(call=>call.url==='/market-data-api/tdx/probe');
-  assert.deepEqual(probe.body,{expected_revision:1,expected_library_version:3});
-  assert.equal(fields.get('probe').disabled,true);assert.match(fields.get('tdx-state').textContent,/取数中/);
-  assert.equal(calls.some(call=>call.body?.codes),false);
-}));
-
-test('dirty selection cannot trigger collection before it is saved', async () => fixture(async ({ fields, calls }) => {
+test('manual TDX command requires the saved selection and honors source availability', async () => fixture(async ({ fields, calls, controller }) => {
+  assert.equal(controller.probeBlocker(),'');
   const box=fields.get('rows').children[2].children[0].children[0];box.checked=false;box.handlers.change();
-  assert.equal(fields.get('probe').disabled,true);await fields.get('probe').handlers.click();
-  assert.equal(calls.some(call=>call.url==='/market-data-api/tdx/probe'),false);
+  assert.match(controller.probeBlocker(),/未保存/);
+  assert.equal(calls.some(call=>call.body),false);
+  await fields.get('save').handlers.click();
+  assert.equal(controller.probeBlocker(),'');
 }));

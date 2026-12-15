@@ -1,3 +1,4 @@
+import {warehousePath} from './warehouse-paths.mjs';
 import { spawn } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
 import { existsSync, linkSync, lstatSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs';
@@ -112,7 +113,7 @@ function runPython(root, python, request) {
 
 export function createResearchMarketData({projectRoot,platformRoot,pythonExecutable,sendJson,runWorker}) {
   const project=realpathSync(projectRoot);
-  const root=join(project,'outputs/research-market-data');
+  const root=warehousePath(project,'research');
   const running=new Map();
   const validateCache=new Map();
   // Fixed paths only. Check every existing ancestor before accessing or creating it.
@@ -146,11 +147,11 @@ export function createResearchMarketData({projectRoot,platformRoot,pythonExecuta
     let stocks;
     if (scope==='factor-activity') {
       const managed=effectiveConfig(settings(),readLibrary(project),'daily').managed_symbols;
-      stocks=managed || table(join(project,'outputs/sources/akshare/symbols/core_liquid_50.csv'));
+      stocks=managed || table(warehousePath(project,'liquid50'));
     } else {
       check(config.universe==='csi500' && Number.isInteger(config.maxAssets) &&
         config.maxAssets>=20 && config.maxAssets<=200,'收益映射股票池参数无效。');
-      const pool=table(join(project,'outputs/sources/akshare/index_enhancement/processed/csi500_pool.csv'));
+      const pool=table(warehousePath(project,'csi500'));
       const sorted=[...new Map(pool.map(s=>[s.code,s])).values()].sort((a,b)=>a.code.localeCompare(b.code));
       const count=Math.min(config.maxAssets,sorted.length);
       const step=count>1 ? (sorted.length-1)/(count-1) : 0;
@@ -214,7 +215,7 @@ export function createResearchMarketData({projectRoot,platformRoot,pythonExecuta
       publishedMeta=JSON.parse(publication);
       check(canonical(publishedMeta)===publication.toString('utf8') && publishedMeta.adjust==='qfq' && publishedMeta.volume_unit==='hands' &&
         typeof publishedMeta.run_id==='string' && o.sourcePath===`outputs/live-market-data/snapshots/${publishedMeta.run_id}/daily-qfq.csv` &&
-        typeof publishedMeta.snapshot==='string' && (publishedMeta.snapshot===o.sourcePath || publishedMeta.snapshot.endsWith('/'+o.sourcePath)) &&
+        typeof publishedMeta.snapshot==='string' && (publishedMeta.snapshot===o.sourcePath || publishedMeta.snapshot.split(sep).join('/').endsWith('/'+o.sourcePath)) &&
         day(publishedMeta.data_date) && m.lastDate<=publishedMeta.data_date && Number.isSafeInteger(publishedMeta.rows) && m.rows<=publishedMeta.rows &&
         publishedMeta.stocks===m.assets && publishedMeta.pool_hash===m.poolHash &&
         Number.isSafeInteger(publishedMeta.pool_version) && publishedMeta.pool_version>0 && typeof publishedMeta.pool_id==='string' && publishedMeta.pool_id.length>0 &&
@@ -248,7 +249,7 @@ export function createResearchMarketData({projectRoot,platformRoot,pythonExecuta
   }
   function readPublication() {
     try {
-      const runtime=join(project,'outputs/live-market-data');
+      const runtime=warehousePath(project,'market');
       const status=JSON.parse(boundedFile(join(runtime,'status.json'),2*1024*1024));
       const meta=status.last_success;
       check(plain(meta) && typeof meta.snapshot==='string' && typeof meta.run_id==='string' &&
@@ -263,7 +264,7 @@ export function createResearchMarketData({projectRoot,platformRoot,pythonExecuta
       let path=resolve(project,meta.snapshot);
       const requestedRoot=resolve(projectRoot);
       if(requestedRoot!==project && path.startsWith(requestedRoot+sep))path=join(project,relative(requestedRoot,path));
-      const sourcePath=relative(project,path);
+      const sourcePath=relative(project,path).split(sep).join('/');
       check(!isAbsolute(sourcePath) && sourcePath===`outputs/live-market-data/snapshots/${meta.run_id}/daily-qfq.csv` && basename(path)==='daily-qfq.csv',
         '已发布日线必须指向本项目采集中心的固定快照。');
       const csv=boundedFile(path,512*1024*1024),cal=boundedFile(join(runtime,'calendar.json'),2*1024*1024);

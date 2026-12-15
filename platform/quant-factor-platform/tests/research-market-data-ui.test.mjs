@@ -220,7 +220,7 @@ test('the published data panel describes local verification and disables an inco
     '[data-research-reuse]', '[data-research-cutoff-label]', '.research-market-data-report',
     '.research-market-data-status', '.research-market-data-failures'].map(selector => [selector, node()]));
   controls.get('.research-market-data-failures').querySelector = () => node();
-  const panel = { querySelector: selector => controls.get(selector), querySelectorAll: () => [node(), node(), node()] };
+  const panel = { addEventListener() {}, querySelector: selector => controls.get(selector), querySelectorAll: () => [node(), node(), node()] };
   const root = { firstElementChild: panel, ownerDocument: { createElement: node } };
   const state = { source: 'published', phase: 'fetching', busy: true, providers: [], job: null, ready: null };
   const render = mountResearchMarketDataPanel(root, { controller: { getState: () => state }, isModelBusy: () => false,

@@ -25,9 +25,9 @@ test('every canonical subpage has a stable allowlisted route and old routes rema
   assert.equal(parseDeepLinkHash('#data-collection/tasks/not-real'),null);assert.equal(parseDeepLinkHash('#data-collection/config/stocks/extra'),null);
 });
 
-test('six-module markup keeps the native operations once and gives the table a bounded scroll area',()=>{
+test('collection markup keeps the native operations once and gives the table a bounded scroll area',()=>{
   const html=readFileSync(new URL('../index.html',import.meta.url),'utf8'),css=readFileSync(new URL('../assets/collection-workspace.css',import.meta.url),'utf8');
-  assert.equal((html.match(/data-collection-target=/g)||[]).length,6);
+  assert.equal((html.match(/data-collection-target=/g)||[]).length,Object.keys(collectionSections).length);
   for(const name of ['prepare','review-gaps','preview','apply','detail','detail-close'])assert.equal((html.match(new RegExp('data-stock-library="'+name+'"','g'))||[]).length,1,name);
   assert.match(html,/stock-config-editor/);assert.match(html,/数据总览/);assert.match(html,/data-center-host="consumers"/);
   assert.match(css,/max-height:360px/);assert.doesNotMatch(css,/\bzoom\s*:|transform:\s*scale/);
@@ -40,7 +40,7 @@ test('workspace refresh is read-only, escapes evidence, and preserves counts whe
   const ui=mountCollectionWorkspace({root,isVisible:()=>visible,setPoll:()=>0,fetcher:async(url,options)=>{calls.push({url,options});return{ok:!fail,status:fail?503:200,json:async()=>url.includes('all-market')?status:{ok:true}};}});
   await ui.refresh();assert.equal(nodes.get('asset-published').textContent,'1 只');assert.match(nodes.get('quality-rows').innerHTML,/来源差异/);assert.match(nodes.get('quality-rows').innerHTML,/&lt;img/);assert.doesNotMatch(nodes.get('quality-rows').innerHTML,/<img/);
   ui.acceptDaily({...status,state:'running',running:true,expected_date:'2026-12-07',coverage:{total:2,processed:1,fresh:1,stale:0,failed:0},recent_failures:[]});
-  assert.match(nodes.get('daily-summary').textContent,/已检查 1 \/ 2.*已发现异常 0/);assert.match(nodes.get('daily-dates').textContent,/本轮核验目标：2026-12-07/);
+  assert.match(nodes.get('daily-progress').textContent,/已检查 1 \/ 2/);assert.match(nodes.get('daily-held').textContent,/已发现异常 0/);assert.match(nodes.get('daily-dates').textContent,/本轮核验目标：2026-12-07/);
   assert.match(nodes.get('quality-rows').innerHTML,/未检查股票不能当作通过/);
   fail=true;await ui.refresh();assert.equal(nodes.get('asset-published').textContent,'1 只');assert.match(nodes.get('quality-note').textContent,/保留此前显示/);
   const before=calls.length;visible=false;await ui.refresh();assert.equal(calls.length,before);assert.ok(calls.every(call=>!call.options.method));

@@ -22,7 +22,7 @@ function fixture(hash='#data-collection'){
   return {control,buttons,panes,subs,leaves,frame,events,messages,counts,history,intradayOptions,hide:()=>{active=false;},restore:()=>Object.assign(globalThis,old)};
 }
 
-test('six modules isolate configuration, tasks, quality and chart polling',()=>{
+test('collection modules isolate configuration, tasks, quality and chart polling',()=>{
   const f=fixture();try{
     assert.deepEqual(f.control.getRoute(),{view:'overview',section:'overview'});
     f.control.select('stocks');assert.deepEqual(f.control.getRoute(),{view:'config',section:'stocks'});assert.equal(f.intradayOptions.isVisible(),false);

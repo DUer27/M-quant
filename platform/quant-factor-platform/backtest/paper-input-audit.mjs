@@ -1,3 +1,4 @@
+import {warehousePath} from '../warehouse-paths.mjs';
 import {existsSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
@@ -51,7 +52,7 @@ export function auditPaperInput({projectRoot,period={},strategyId=PAPER_INPUT_ST
     check('metadata','历史成分、状态、公司行动、基准与预热','passed',`${data.dates.length}个交易日，${result.coverage.stocks}只；审计SHA ${metadata.snapshotId.slice(0,12)}`);
   }catch(error){add('AUDITED_RANGE_OR_METADATA',error.message);check('metadata','审计区间与配套数据','blocked',error.message);return finish();}
   let script,publication,publicationBytes;
-  const runtime=join(projectRoot,'outputs/live-market-data'),publicationFile=join(runtime,'paper-market/daily-records.json');
+  const runtime=warehousePath(projectRoot,'market'),publicationFile=join(runtime,'paper-market/daily-records.json');
   try{
     script=readFileSync(join(projectRoot,'outputs/core-backtest/preparation/formula/original-script.py'),'utf8').replace(/^\uFEFF/,'').replace(/\r\n/g,'\n');
     if(sha(script)!==reference.formula.sourceScriptSha256)throw blocked('本机原公式脚本与审计版本不一致，不能重算模拟盘因子');

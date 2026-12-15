@@ -177,3 +177,60 @@ test('new publication cancels outstanding local orders before a subsequent quote
   assert.equal(s.account.trades.length,0);
   assert.equal(s.account.integrity.ok,true);
 });
+
+test('independent observation preserves the original date and never reuses a fixed basket for a dynamic strategy',async t=>{
+  const f=fixture(t);
+  for(const version of ['v0','v1','v2','v2_1']){
+    const id='csi500_low_crowding_reversal_index_enhancement_'+version;
+    Object.assign(f.row,{strategy_id:id,strategy_version:'m-quant-route-v1',
+      watch_selection:{date:'2026-07-01',codes:['600000.XSHG','000001.XSHE']}});
+    await f.service.action(request(f.item(id)));
+    const item=f.item(id);
+    assert.equal(item.canCreate,false);
+    assert.equal(item.research.watching,true);
+    const entry=item.research.history[0];
+    assert.equal(entry.action,'RECORD_ONLY');
+    assert.equal(entry.positions.length,['v1','v2'].includes(version)?2:0);
+    if(entry.positions.length)assert.equal(entry.day,'2026-07-01');
+    await f.service.action(request(item,'pause'));
+    assert.equal(f.item(id).research.watching,false);
+  }
+});
+
+import {createLcr,rankLcr} from '../paper-lcr.mjs';
+test('local LCR binds without a backtest and invalidates expired or superseded signals',async t=>{
+  const f=fixture(t);
+  const sessions=Array.from({length:21},(_,i)=>new Date(Date.UTC(2026,10,11+i)).toISOString().slice(0,10));
+  const input={day:days[0],next:days[1],sessions,pool:['000001'],basket:['000001'],provenance:{runId:'one'}};
+  const bars=sessions.map(d=>({d,c:10,h:11,l:9,v:500,amount:500000}));
+  const symbols=[{name:'测试',code:'000001',day:bars,provenance:{adjust:'none',dailyCollection:{runId:'one',checkedThrough:days[0]}}}];
+  const lcr=createLcr({...f.config,inputs:()=>input,calculate:async()=>rankLcr(input,symbols)});
+  const research=createPaperResearch({...f.config,lcr});
+  const api=createPaperAutomation({...f.config,research,marketCenter:{cachedBatch:()=>({providers:[]})},timers:false});
+  t.after(()=>api.dispose());
+  const catalog=()=>createStrategyFlow({...f.config,research}).catalog().strategies;
+  const item=catalog().find(x=>x.id==='paper_lcr_v2');
+  assert.equal(item.canCreate,true);
+  const act=(action,params={})=>{
+    const l=api.status().lanes.strategy;
+    return api.action({mode:'strategy',action,revision:l.revision,account_id:l.account.id??null,request_id:randomUUID(),...params}).lanes.strategy;
+  };
+  const a=act('create',{...request(item,'create'),source:'dynamic',initialCash:100000});
+  assert.equal(a.running||a.autoBuy||a.autoSell,false);
+  assert.equal(a.account.orders.length,0);
+  const profile={strategyId:item.id,strategyVersion:item.version,sourceKind:'market-screen'};
+  await lcr.refresh();
+  assert.ok(!research.resolve(profile).signal);
+  f.time(days[1]+'T10:00:00+08:00');
+  assert.equal(research.resolve(profile).signal.portfolio[0].symbol,'000001');
+  assert.ok(!research.resolve({...profile,action:'RECORD_ONLY'}).signal);
+  assert.ok(!research.resolve({...profile,strategyVersion:'other'}).signal);
+  assert.ok(!research.resolve({...profile,strategyId:'paper_lcr_v1',strategyVersion:'lcr-ohlcv.v1.1'}).signal);
+  f.time(days[1]+'T15:00:00+08:00');
+  assert.ok(!research.resolve(profile).signal);
+  f.time(days[1]+'T10:01:00+08:00');
+  input.provenance.runId='two';
+  assert.ok(!research.resolve(profile).signal);
+  await lcr.refresh();
+  assert.ok(!research.resolve(profile).signal);
+});

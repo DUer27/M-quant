@@ -50,6 +50,8 @@ import {initializeUnifiedHistoryBundle} from './paper-unified-bootstrap.mjs';
 import {createPaperIntraday} from './paper-intraday.mjs';
 import {createPaperIntradayTrader} from './paper-intraday-trader.mjs';
 import {createPaperAutomation} from './paper-automation.mjs';
+import {createWarehouse} from './warehouse.mjs';
+import {warehousePath} from './warehouse-paths.mjs';
 import {createPaperResearch} from './paper-research.mjs';
 import {createPaperCollectionLink} from './paper-collection-link.mjs';
 import {createStrategyCollection} from './strategy-collection.mjs';
@@ -99,9 +101,10 @@ const projectRootCandidates = [
 const projectRoot = projectRootCandidates.find((path) => existsSync(join(path, 'outputs'))) || projectRootCandidates[0];
 const quantEngineerSkillPath = join(projectRoot, 'skills', 'mquant-quant-engineer-v0', 'SKILL.md');
 const quantEngineerSkillText = existsSync(quantEngineerSkillPath) ? readFileSync(quantEngineerSkillPath, 'utf8') : '';
-const outputPath = (...parts) => join(projectRoot, 'outputs', ...parts);
+const outputPath = (...parts) => warehousePath(projectRoot,'outputs',...parts);
 const bundledPythonPath = '/Users/Admin/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3';
 const pythonExecutable = existsSync(bundledPythonPath) ? bundledPythonPath : (process.env.PYTHON || 'python3');
+const warehouse=createWarehouse({projectRoot,pythonExecutable,sendJson,readJsonBody});
 const paperAutoSync=createPaperAutoSync({projectRoot});
 const handleStrategyBacktestApi = createStrategyBacktestService({ sendJson, readJsonBody,projectRoot,python:pythonExecutable,paperAutoSync,
   getLiveStrategies:()=>{const pack=buildLiveStrategySignals();return [...(pack.formalStrategies||[]),...(pack.strategies||[])];},
@@ -8388,6 +8391,7 @@ function buildExecutionCatalog({refresh=false}={}) {
   const sleeves = operations.paperWatchConsole?.sleeves || [];
   const rawSleeves = operations.operationsPack?.capital_sleeves || [];
   const stressItems = stressCatalog.strategies || [];
+  const watchSelection=readLatestCsi500LcrV1Candidate()?.latest_selection;
   const strategies = [...all.values()].map((item) => {
     const context = {
       signalPack: livePack,
@@ -8410,6 +8414,8 @@ function buildExecutionCatalog({refresh=false}={}) {
       strategy_id: item.id,
       strategy_name: item.name || item.id,
       strategy_version: 'm-quant-route-v1',
+      ...(!sleeve && watchSelection && /^csi500_low_crowding_reversal_index_enhancement_v[12]$/.test(item.id)
+        ? {watch_selection:{date:watchSelection.date,codes:watchSelection.selected_codes ?? watchSelection.codes}} : {}),
       source_signal_date: sourceDate || null,
       source_signal_id: sourceDate ? signal?.signal_id || null : null,
       source_targets: sourceDate ? (signal?.portfolio || []).slice(0,50).map(p=>({
@@ -10309,6 +10315,45 @@ function handlePaperRequest(req, res, pathname) {
 }
 
 
+async function deliverPlatformRequest(req,res,pathname){
+  if (handlePaperRequest(req, res, pathname)) return true;
+  const isApiRequest = pathname.startsWith('/api/')
+    || pathname === '/paper/api/intraday'
+    || pathname.startsWith('/factor-activity-api/')
+    || pathname.startsWith('/research-data-api/')
+    || pathname.startsWith('/investor-research-api/')
+    || pathname.startsWith('/strategy-backtest-api/')
+    || pathname.startsWith('/live-strategy-api/')
+    || pathname.startsWith('/return-mapping-api/')
+    || pathname.startsWith('/factor-api/')
+    || pathname.startsWith('/backtest-api/')
+    || pathname.startsWith('/market-api/')
+    || pathname.startsWith('/market-data-api/')
+    || pathname.startsWith('/research-api/')
+    || pathname.startsWith('/strategy-api/')
+    || pathname.startsWith('/paper-watch-api/')
+    || pathname.startsWith('/position-stress-api/')
+    || pathname.startsWith('/quant-engineer-api/');
+
+  if (isApiRequest) {
+    try {
+      const handled = await handleApi(req, res, pathname);
+      if (!handled) {
+        sendError(res, '接口不存在', 404);
+      }
+    } catch (error) {
+      const message = error instanceof Error ? error.message : '服务异常';
+      const status = message.includes('选股口径已锁定') ? 400 : 500;
+      sendError(res, message, status);
+    }
+
+    return true;
+  }
+
+
+  return false;
+}
+
 createServer(async (req, res) => {
   const { pathname } = new URL(req.url || '/', `http://localhost:${port}`);
   if (req.method === 'GET' && (pathname === '/login' || pathname === '/login.html')) {
@@ -10365,40 +10410,14 @@ createServer(async (req, res) => {
     sendError(res, '未登录', 401);
     return;
   }
-  if (handlePaperRequest(req, res, pathname)) return;
-  const isApiRequest = pathname.startsWith('/api/')
-    || pathname === '/paper/api/intraday'
-    || pathname.startsWith('/factor-activity-api/')
-    || pathname.startsWith('/research-data-api/')
-    || pathname.startsWith('/investor-research-api/')
-    || pathname.startsWith('/strategy-backtest-api/')
-    || pathname.startsWith('/live-strategy-api/')
-    || pathname.startsWith('/return-mapping-api/')
-    || pathname.startsWith('/factor-api/')
-    || pathname.startsWith('/backtest-api/')
-    || pathname.startsWith('/market-api/')
-    || pathname.startsWith('/market-data-api/')
-    || pathname.startsWith('/research-api/')
-    || pathname.startsWith('/strategy-api/')
-    || pathname.startsWith('/paper-watch-api/')
-    || pathname.startsWith('/position-stress-api/')
-    || pathname.startsWith('/quant-engineer-api/');
-
-  if (isApiRequest) {
-    try {
-      const handled = await handleApi(req, res, pathname);
-      if (!handled) {
-        sendError(res, '接口不存在', 404);
-      }
-    } catch (error) {
-      const message = error instanceof Error ? error.message : '服务异常';
-      const status = message.includes('选股口径已锁定') ? 400 : 500;
-      sendError(res, message, status);
-    }
-
-    return;
+  if(pathname.startsWith('/api/warehouse/')&&!pathname.startsWith('/api/warehouse/read/'))
+    return warehouse.handle(req,res,pathname);
+  if(req.method==='GET'&&(/^\/(?:api|[^/]+-api|paper\/api|market-center\/api)\//.test(pathname))){
+    return warehouse.dispatchRead(req,res,pathname,async(request,response,path)=>{
+      if(!await deliverPlatformRequest(request,response,path))sendError(response,'接口不存在',404);
+    });
   }
-
+  if(await deliverPlatformRequest(req,res,pathname))return;
 
   const fullPath = resolvePath(req.url || '/');
 
@@ -10422,6 +10441,7 @@ createServer(async (req, res) => {
     allMarketData.schedule();
     dailyBundleManager.schedule();
     createScreenSync({projectRoot,python:pythonExecutable}).schedule();
+    warehouse.start();
     paperResearch.schedule();
     intradayTrial.schedule();
     historyPreparation.schedule();

@@ -188,6 +188,14 @@ export function mountResearchMarketDataPanel(root, {
 
   const panel = root.firstElementChild;
   const picker = panel.querySelector('[data-research-source]');
+  panel.addEventListener('collection:source',async event=>{
+    const selected=event.detail;
+    if(!['published','sina'].includes(selected))return;
+    const state=controller.getState();
+    if(state.busy||isModelBusy())return;
+    if(state.source===selected)await controller.refreshStatus();
+    else await controller.select(selected);
+  });
   const controls = panel.querySelector('.research-market-data-controls');
   const primary = panel.querySelector('[data-research-fetch]');
   const reuse = panel.querySelector('[data-research-reuse]');

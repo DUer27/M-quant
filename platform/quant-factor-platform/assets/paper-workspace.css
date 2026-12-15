@@ -1,4 +1,4 @@
-/* Keep the shared workspace and embedded desks unchanged outside the flow overview. */
+/* Shared shell for the paper overview and collection workspace. */
 .nav .paper-nav-link.active { background: #194766; color: white; box-shadow: inset 3px 0 #75c4ff; }
 #paper-view { min-width: 0; }
 #paper-view [hidden] { display: none !important; }
@@ -16,7 +16,7 @@
 }
 #paper-menu, .sidebar .paper-icon, .topbar .paper-icon { display: none; }
 
-.app-shell:has(#paper-view.active #paper-flow:not([hidden])) {
+.app-shell:has(#paper-view.active #paper-flow:not([hidden]), #data-collection-view.active) {
   --gutter: clamp(20px, 2.1vw, 40px);
   --paper-blue: #225ce0;
   --paper-ink: #162440;
@@ -61,12 +61,12 @@
   & .nav .paper-icon { width: 18px; height: 18px; color: #9fb5d6; }
   & .nav .group-nav::after { margin-left: auto; }
   & .nav :is(button, a):hover { background: #ffffff10; color: white; }
-  & .nav .paper-nav-link.active {
+  & .nav :is(.paper-nav-link, [data-view-target="data-collection"]).active {
     background: #2a61e6;
     color: white;
     font-weight: 600;
   }
-  & .nav :is(a.active, button:hover) .paper-icon { color: currentColor; }
+  & .nav :is(.active, button:hover) .paper-icon { color: currentColor; }
   & .workspace { padding: 0; gap: 0; grid-template-columns: minmax(0, 1fr); }
   & .topbar {
     flex-flow: row wrap;

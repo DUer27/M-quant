@@ -1,3 +1,4 @@
+import {warehousePath} from './warehouse-paths.mjs';
 // Read saved collection results only. This adapter never fetches data or submits orders.
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -70,11 +71,11 @@ export function combineSinaFeeds({network,history,rawHistory,stocks,poolVersion,
     isolation:'同一入口 · 分周期口径 · 仅供观察'},defaultSymbol:symbols[0].code,watchlist:symbols.map(s=>s.code),ticker:[],symbols};
 }
 
-export function createPaperMarket({ projectRoot, parseCsv, now = () => new Date(), runtimeRoot=process.env.M_QUANT_MARKET_DATA_DIR||join(projectRoot, 'outputs/live-market-data') }) {
+export function createPaperMarket({ projectRoot, parseCsv, now = () => new Date(), runtimeRoot=process.env.M_QUANT_MARKET_DATA_DIR||warehousePath(projectRoot,'market') }) {
   const savedRoot = runtimeRoot;
   const overlayAfterHours=createAfterHoursOverlay({runtimeRoot:savedRoot});
   const unifiedHistory=createUnifiedHistory({projectRoot,runtimeRoot:savedRoot,now});
-  const dailyRuntimeRoots=[...new Set([savedRoot,join(projectRoot,'outputs/live-market-data'),join(projectRoot,'outputs')])];
+  const dailyRuntimeRoots=[...new Set([savedRoot,warehousePath(projectRoot,'market'),join(projectRoot,'outputs')])];
   let yearIndexStamp=-1,yearIndexCache=null;
   const read = path => {
     if (statSync(path).size > 12 * 1024 * 1024) throw new Error('数据文件过大');

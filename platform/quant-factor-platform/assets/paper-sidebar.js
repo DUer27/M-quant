@@ -44,4 +44,3 @@ export function mountPaperSidebar({fetcher=fetch, setTimer=setTimeout, isVisible
   field('reload')?.addEventListener('click',refresh);document.addEventListener('visibilitychange',()=>{if(isVisible())refresh();});
   refresh();return{refresh,render};
 }
-if(typeof document!=='undefined')mountPaperSidebar();

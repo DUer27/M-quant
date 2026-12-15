@@ -12,7 +12,6 @@ export function mountSourceCatalog({ isVisible = () => true } = {}) {
   function counts() {
     field('selected').textContent = `通达信试验名单 ${selected.size}/3只${dirty ? ' · 有未保存修改' : ''}`;
     field('save').disabled = busy || !dirty || selected.size < 1 || selected.size > 3;
-    field('probe').disabled = busy || dirty || !saved || saved.tdx_collection?.active || saved.tdx_collection?.can_start === false;
   }
   function render() {
     field('summary').textContent = `来源配置 v${saved.revision} · 股票库 v${saved.library_version} · 库存${saved.stocks.length}只 · 原库登记${saved.original_codes.length}只`;
@@ -20,7 +19,7 @@ export function mountSourceCatalog({ isVisible = () => true } = {}) {
     for (const category of saved.categories) {
       const card = document.createElement('article'); card.className = 'source-category-card';
       const heading = document.createElement('h3'); heading.textContent = category.name;
-      const state = document.createElement('strong'); state.textContent = category.id === 'tdx' ? `${category.capabilities?.minute === 'permission_denied' ? '报价/日线接入结果见下方 · 分钟权限不足' : tdxStateLabels[category.state] || '尚未接入'} · 手动试验` : '现有采集通道';
+      const state = document.createElement('strong'); state.textContent = category.id === 'tdx' ? `${category.capabilities?.minute === 'permission_denied' ? '分钟权限不足' : tdxStateLabels[category.state] || '尚未接入'} · 手动试验` : '现有采集通道';
       const scope = document.createElement('p'); scope.textContent = `已配置${category.codes.length}只 · ${category.providers.join(' / ')}`;
       const detail = document.createElement('p'); detail.textContent = category.note;
       const names = document.createElement('p'); names.className = 'library-source';
@@ -57,7 +56,7 @@ export function mountSourceCatalog({ isVisible = () => true } = {}) {
   async function refresh(force = false) {
     if (busy || dirty && !force) return;
     busy = true;
-    try { saved = await request(); selected = new Set(saved.tdx_codes); dirty = false; render(); message(saved.tdx_collection?.active ? '通达信正在独立取数，结果自动刷新。' : '名单已加载；可手动开始一次通达信取数，查看下方样本或失败记录。'); }
+    try { saved = await request(); selected = new Set(saved.tdx_codes); dirty = false; render(); message(saved.tdx_collection?.active ? '通达信正在独立取数，结果自动刷新。' : '已加载保存的名单。'); }
     catch (error) { message(error.message); }
     finally { busy = false; if (saved) render(); }
   }
@@ -65,29 +64,25 @@ export function mountSourceCatalog({ isVisible = () => true } = {}) {
   field('search').addEventListener('input', () => {page=0;if(saved)render();});
   field('previous').addEventListener('click',()=>{page--;if(saved)render();});
   field('next').addEventListener('click',()=>{page++;if(saved)render();});
-  field('library').addEventListener('click', () => document.querySelector('[data-collection-target="stocks"]')?.click());
-  field('probe').addEventListener('click', async () => {
-    if (!saved || busy || dirty || saved.tdx_collection?.active) return;
-    busy = true; counts();
-    try {
-      const response = await fetch('/market-data-api/tdx/probe', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ expected_revision: saved.revision, expected_library_version: saved.library_version }) });
-      const result = await response.json(); if (!response.ok) throw new Error(result.error || result.reason || '通达信取数未启动');
-      message(result.reason); busy = false; await refresh(true);
-    } catch (error) { message(error.message); }
-    finally { busy = false; counts(); }
-  });
+  field('library').addEventListener('click', () => document.querySelector('[data-collection-section="config/stocks"]')?.click());
   field('save').addEventListener('click', async () => {
     if (!saved || busy || !dirty || selected.size < 1 || selected.size > 3) return;
     busy = true; render();
     try {
       const result = await request({ codes: [...selected], expected_revision: saved.revision, expected_library_version: saved.library_version });
       saved = result.catalog; selected = new Set(saved.tdx_codes); dirty = false;
-      message('通达信名单已保存；本次保存尚未开始通达信取数。请再点击取数按钮，旧名单结果仅供回看。');
+      message('通达信名单已保存；本次保存尚未开始通达信取数。请到「采集任务 → 按来源取数」执行。');
     } catch (error) { message(error.message); }
     finally { busy = false; render(); }
   });
   setInterval(() => { if (!document.hidden && isVisible()) refresh(); }, 15000);
   if (isVisible()) refresh();
-  return { refresh };
+  function probeBlocker() {
+    if(dirty)return '通达信名单有未保存的修改，请先在数据来源中保存或撤销。';
+    if(!saved||busy)return '正在核对通达信名单，请稍后重试。';
+    if(saved.tdx_collection?.active)return '通达信正在取数，请等待本轮结束。';
+    if(saved.tdx_collection?.can_start===false)return saved.tdx_collection.reason||'当前无法开始通达信取数，请核对名单和采集间隔。';
+    return '';
+  }
+  return { refresh, probeBlocker };
 }

@@ -12,7 +12,24 @@ const blocked = reason => ({status:'blocked',canCreate:false,reason});
 const waiting = reason => ({status:'waiting',canCreate:true,reason});
 const sessionData=(coverage,day)=>coverage.availableDates?.find(entry=>entry.date===day)||
   (!coverage.availableDates&&coverage.latestAvailableDate===day&&day?{date:day}:null);
+export function independentWatch(row,today){
+  if(row.observation!==null||row.strategy_version!=='m-quant-route-v1'||row.action!=='RECORD_ONLY'||!row.runnable)return null;
+  const version=/^csi500_low_crowding_reversal_index_enhancement_(v0|v1|v2|v2_1)$/.exec(row.strategy_id)?.[1];
+  if(!version)return null;
+  const mode={v0:'原策略信号',v1:'候选名单',v2:'固定名单预览',v2_1:'动态选股信号'}[version];
+  const {date,codes}=row.watch_selection||{};
+  const valid=['v1','v2'].includes(version)&&typeof date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(date)&&date<=today&&
+    Number.isFinite(Date.parse(date))&&new Date(date).toISOString().slice(0,10)===date&&
+    Array.isArray(codes)&&codes.length>0&&codes.length<=500&&codes.every(c=>typeof c==='string'&&/^\d{6}(?:\.(?:XSHG|XSHE|SH|SZ))?$/.test(c));
+  const list=valid?codes.map(c=>c.slice(0,6)):[];
+  if(!list.length||new Set(list).size!==list.length)return {mode,reason:'可独立观察 · 等待带日期的'+mode,selected:[]};
+  return {mode,date,reason:mode+' · '+date+' · '+list.length+' 只，仅观察',
+    selected:list.map((code,i)=>({code,rank:i+1,reason:mode}))};
+}
 export function platformAdmission(row,today) {
+  const watch=independentWatch(row,today);
+  if(watch)return {...blocked(watch.reason),watch,signalDate:null,targets:0,gateStatus:row.gate_status,
+    action:'RECORD_ONLY',checks:[watch.reason,'模拟账户需要当日目标组合与可执行权重。']};
   const date=Object.hasOwn(row,'source_signal_date')?row.source_signal_date:row.signal_date;
   const observation=row.observation, issues=[];
   if(!row.runnable)issues.push('平台未能生成标准策略信号。');

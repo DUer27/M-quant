@@ -1,4 +1,4 @@
-export const collectionSections={overview:['overview'],config:['stocks','sources','plans','directory'],tasks:['daily','intraday','history','manual','records'],assets:['inventory','publication'],quality:['daily','minute','gaps','validation'],charts:['charts','quotes']};
+export const collectionSections={overview:['overview'],config:['stocks','sources','plans','directory'],tasks:['daily','intraday','history','manual','records'],assets:['warehouse','inventory','publication'],quality:['daily','minute','gaps','validation'],charts:['charts','quotes'],sharing:['status']};
 export const legacyCollectionRoutes={stocks:{view:'config',section:'stocks'},sources:{view:'config',section:'sources'},history:{view:'assets',section:'inventory'},monitor:{view:'tasks',section:'intraday'},daily:{view:'tasks',section:'daily'},'market-center':{view:'config',section:'directory'}};
 export const collectionCount=value=>Number.isSafeInteger(value)&&value>=0?value.toLocaleString('zh-CN'):'—';
 export function collectionIssueKind(row,target){

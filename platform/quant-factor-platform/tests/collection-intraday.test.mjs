@@ -14,7 +14,7 @@ test('backend focus restores controls and copy without inferring a seal from dai
  const nodes=new Map(),classes=new Set(['daily-first']);
  const root={classList:{toggle(name,on){if(on)classes.add(name);else classes.delete(name);}},querySelector(selector){if(!nodes.has(selector))nodes.set(selector,{textContent:''});return nodes.get(selector);}};
  renderCollectionIntraday(root,sample());assert.ok(classes.has('daily-first'));assert.ok(classes.has('intraday-open'));
- assert.doesNotMatch(nodes.get('[data-collection-copy="intro"]').textContent,/封存/);
+ assert.doesNotMatch(nodes.get('[data-collection-copy="stock-note"]').textContent,/封存/);
  assert.match(nodes.get('[data-workspace="intraday-dates"]').textContent,/2026-12-11/);
  renderCollectionIntraday(root,{...sample(),automation_sealed:true});assert.equal(classes.has('intraday-open'),false);
  assert.match(nodes.get('[data-collection-copy="stock-help"]').textContent,/只读/);

@@ -1,5 +1,5 @@
 // Both screens use these exact source actions. Cache reads never trigger collection.
-export function mountSourceRefresh({root,select:externalSelect,onData,onCache,onBusy=()=>{},onAuthRequired=()=>{},isVisible=()=>true,fetcher=fetch,setTimer=setTimeout,now=()=>Date.now(),requestTimeoutMs=15000,dataTimeoutMs=60000}={}) {
+export function mountSourceRefresh({root,select:externalSelect,onData,onCache,onBusy=()=>{},onAuthRequired=()=>{},probeBlocker=()=>'',isVisible=()=>true,fetcher=fetch,setTimer=setTimeout,now=()=>Date.now(),requestTimeoutMs=15000,dataTimeoutMs=60000}={}) {
   if(!root)return;
   const field=name=>root.querySelector(`[data-source-control="${name}"]`),select=externalSelect||field('select');
   const status=field('status'),fetchButton=field('fetch'),cacheButton=field('cache');
@@ -112,8 +112,12 @@ export function mountSourceRefresh({root,select:externalSelect,onData,onCache,on
     }catch(e){if(current(job)){status.textContent='同步状态读取失败：'+e.message+'；未确认本轮完成。';release();}}
   }
   async function acquire() {
-    if(acquisition||!config)return;
+    if(acquisition||!config||(!externalSelect&&loading))return;
     const source=select.value,job={source};
+    if(source==='tdx'){
+      const reason=probeBlocker();
+      if(reason){status.textContent=reason;return;}
+    }
     acquisition=job;select.disabled=true;fetchButton.disabled=true;cacheButton.disabled=true;
     onBusy(true);
     let submitting=false;
@@ -129,13 +133,19 @@ export function mountSourceRefresh({root,select:externalSelect,onData,onCache,on
       status.textContent=result.reason;setTimer(()=>poll(job,before.run,now()+1900000),2000);
     }catch(e){if(current(job)){status.textContent=(submitting&&!e.status?'未确认新任务是否启动，请先核对采集监控：':'未开始新取数：')+e.message;release();}}
   }
+  let loading=false;
   async function initialize() {
+    if(!externalSelect&&(loading||acquisition))return;
+    loading=true;
+    const previous=select.value;
+    if(!externalSelect)fetchButton.disabled=true;
     try{
       config=await request('/market-data-api/source-options',{cache:'no-store'});
-      if(!externalSelect){select.replaceChildren();const groups=new Map();for(const source of config.sources){const group=source.id.startsWith('tdx')?'通达信 · 需后端本机客户端':'公网来源 · 无需通达信';if(!groups.has(group)){const node=document.createElement('optgroup');node.label=group;groups.set(group,node);select.append(node);}const o=document.createElement('option');o.value=source.id;o.textContent=source.name;groups.get(group).append(o);}select.value=config.sources.some(s=>s.id==='a-share-unified')?'a-share-unified':config.sources.some(s=>s.id==='sina')?'sina':config.sources[0]?.id;}
+      if(!externalSelect){select.replaceChildren();const groups=new Map();for(const source of config.sources){const group=source.id.startsWith('tdx')?'通达信 · 需后端本机客户端':'公网来源 · 无需通达信';if(!groups.has(group)){const node=document.createElement('optgroup');node.label=group;groups.set(group,node);select.append(node);}const o=document.createElement('option');o.value=source.id;o.textContent=source.name;groups.get(group).append(o);}select.value=config.sources.some(s=>s.id===previous)?previous:config.sources.some(s=>s.id==='a-share-unified')?'a-share-unified':config.sources.some(s=>s.id==='sina')?'sina':config.sources[0]?.id;}
       else for(const source of config.sources){const option=[...select.options].find(o=>o.value===source.id);if(option)option.textContent=source.name;}
       describe();if(!externalSelect&&isVisible())await cache();
     }catch(e){status.textContent='来源列表读取失败：'+e.message;fetchButton.disabled=true;}
+    finally{loading=false;}
   }
   select.addEventListener('change',()=>{generation++;status.textContent='';if(acquisition)release();else describe();if(!externalSelect)cache();});
   fetchButton.addEventListener('click',acquire);cacheButton.addEventListener('click',()=>onCache?onCache():cache());

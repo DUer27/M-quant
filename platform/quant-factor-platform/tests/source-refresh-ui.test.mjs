@@ -166,3 +166,18 @@ test('standalone collection timeout covers reading the response body and retains
     assert.equal(fields.get('preview').children[0],previous);
   },{dataTimeoutMs:10,intercept:(url,{signal})=>wait&&url.includes('source-data')?{ok:true,json:()=>stalled(signal)}:null});
 });
+
+test('manual TDX acquisition respects an unsaved draft and uses fresh versions after returning',async()=>{
+  let reason='请先保存通达信名单';
+  const config={pool_version:3,source_revision:2,sources:[{id:'tdx',name:'通达信',count:2}]};
+  await fixture(async({ui,calls,fields})=>{
+    await ui.acquire();
+    assert.equal(calls.some(c=>c.options?.method==='POST'),false);
+    assert.match(fields.get('status').textContent,/请先保存/);
+    reason='';config.source_revision=4;
+    await ui.initialize();await ui.acquire();
+    const post=calls.filter(c=>c.options?.method==='POST');
+    assert.equal(post.length,1);
+    assert.deepEqual(JSON.parse(post[0].options.body),{source:'tdx',expected_source_revision:4,expected_pool_version:3});
+  },{config,probeBlocker:()=>reason});
+});

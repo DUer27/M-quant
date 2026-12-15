@@ -4,7 +4,6 @@ export function applyCollectionFocus(root,sealed){
   if(typeof sealed!=='boolean')return;
   root?.classList?.toggle?.('intraday-open',!sealed);
   const copy={
-    intro:sealed?'日K获取与核验；分钟自动采集已封存，已保存行情可查看。':'日K与分钟采集分别运行。先配置股票和计划，再查看采集结果与分钟图。',
     'stock-title':'股票范围 · 日K优先与分钟采集',
     'stock-note':sealed?'日K优先自选控制核验顺序；分钟配置封存保留。':'日K优先自选控制核验顺序；报价、分钟和核查勾选决定盘中采集范围。',
     'stock-help':sealed?'分钟配置当前只读。':'分钟需先启用报价；核查需先启用分钟。保存后下一轮生效。',
@@ -31,13 +30,13 @@ export function renderCollectionIntraday(root,status){
   const view=collectionIntradayView(status);
   const link=status.strategy_collection;
   if(link?.enabled){
-    view.summary+=' · '+(link.accountName||link.strategyId||'策略账户')+' · 股票池随账户更新';
+    view.link='跟随策略 · '+(link.accountName||link.strategyId||'策略账户');
     if(!link.ready){view.state='策略采集等待有效账户';view.schedule=link.reason;}
     const note=root?.querySelector?.('[data-collection-copy="stock-note"]');
     if(note)note.textContent='报价和分钟正在跟随策略股票池（'+link.targetCount+'只），下一轮使用最新账户名单。手选配置保留，关闭策略跟随后恢复；全市场日K范围继续独立运行。';
   }
-  for(const name of ['state','summary','dates','schedule']){
-    const node=root?.querySelector?.(`[data-workspace="intraday-${name}"]`);if(node)node.textContent=view[name];
+  for(const name of ['state','summary','dates','schedule','link']){
+    const node=root?.querySelector?.(`[data-workspace="intraday-${name}"]`);if(node)node.textContent=view[name]||'';
   }
   return view;
 }

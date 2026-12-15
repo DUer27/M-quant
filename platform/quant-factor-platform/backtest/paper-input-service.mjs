@@ -1,3 +1,4 @@
+import {warehousePath} from '../warehouse-paths.mjs';
 import {existsSync,mkdirSync,readFileSync,writeFileSync,renameSync,readdirSync,statSync} from 'node:fs';
 import {join,dirname} from 'node:path';
 import {createHash,randomUUID} from 'node:crypto';
@@ -13,7 +14,7 @@ const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const read=file=>JSON.parse(readFileSync(file,'utf8').replace(/^\uFEFF/,''));
 const fail=(message,status=409)=>{throw Object.assign(Error(message),{status,code:'PAPER_INPUT_BLOCKED'});};
 const atomic=(file,value)=>{mkdirSync(dirname(file),{recursive:true});const temp=file+'.'+randomUUID()+'.tmp';writeFileSync(temp,JSON.stringify(value));renameSync(temp,file);};
-export function loadPaperInput(projectRoot,id,{storageRoot=join(projectRoot,'outputs/paper-backtest-inputs')}={}){
+export function loadPaperInput(projectRoot,id,{storageRoot=warehousePath(projectRoot,'paperInputs')}={}){
   if(!HEX.test(id||''))fail('模拟盘回测快照ID无效',400);
   const directory=join(storageRoot,'snapshots',id),file=join(directory,'data.json');if(!existsSync(file))fail('模拟盘回测快照不存在，请先准备冻结输入',404);
   if(!existsSync(join(directory,'manifest.json')))fail('模拟盘回测快照清单缺失，请重新准备冻结输入',404);
@@ -22,7 +23,7 @@ export function loadPaperInput(projectRoot,id,{storageRoot=join(projectRoot,'out
   if(['start','end','warmupStart'].some(key=>manifest.period?.[key]!==snapshot.period?.[key])||manifest.stocks!==Object.keys(snapshot.stocks).length||manifest.sessions!==snapshot.calendar.filter(day=>day>=snapshot.period.start&&day<=snapshot.period.end).length)fail('模拟盘冻结输入清单的区间、股票数或交易日数不一致');
   return {snapshot,manifest,file};
 }
-export function createPaperInputService({projectRoot,python='python',storageRoot=join(projectRoot,'outputs/paper-backtest-inputs'),workerFactory,auditWorkerFactory,now=()=>new Date()}={}){
+export function createPaperInputService({projectRoot,python='python',storageRoot=warehousePath(projectRoot,'paperInputs'),workerFactory,auditWorkerFactory,now=()=>new Date()}={}){
   let active=null,cache=null;
   let auditTail=Promise.resolve();const audits=new Map();
   const latest=()=>{try{return read(join(storageRoot,'latest-snapshot.json'));}catch(e){if(e.code==='ENOENT')return null;throw e;}};
@@ -31,7 +32,7 @@ export function createPaperInputService({projectRoot,python='python',storageRoot
   function resolve(id){if(!HEX.test(id||''))fail('模拟盘回测快照ID无效',400);const file=join(storageRoot,'snapshots',id,'data.json'),manifestFile=join(storageRoot,'snapshots',id,'manifest.json');if(!existsSync(file)||!existsSync(manifestFile))fail('指定模拟盘回测输入或清单缺失',404);const s=statSync(file),m=statSync(manifestFile),key=id+':'+s.size+':'+s.mtimeMs+':'+m.size+':'+m.mtimeMs;if(cache?.key!==key)cache={key,value:loadPaperInput(projectRoot,id,{storageRoot})};return cache.value;}
   const archive=createPaperInputArchive({projectRoot,storageRoot,resolveInput:resolve});
   function status(){
-    let publication=null,metadata=null,reason=null,prerequisitesReady=false;try{const saved=read(join(projectRoot,'outputs/live-market-data/paper-market/daily-records.json'));if(saved.schema!=='mquant.paper-daily-records.v1'||!Object.keys(saved.codes||{}).length)fail('尚无有效的模拟盘日K发布回执');publication={target:saved.target,runId:saved.last_run,published:Object.keys(saved.codes).length,latestVerified:saved.last_codes?.length||0};metadata=readCoreManifest(projectRoot);if(!existsSync(join(projectRoot,'outputs/core-backtest/snapshots',metadata.snapshotId,'data.json')))fail('审计快照数据文件缺失，不能仅凭清单准备回测');if(!existsSync(join(projectRoot,'outputs/core-backtest/preparation/formula/original-script.py')))fail('原公式离线脚本缺失，不能准备模拟盘回测');prerequisitesReady=true;}catch(e){reason=e.message;}
+    let publication=null,metadata=null,reason=null,prerequisitesReady=false;try{const saved=read(warehousePath(projectRoot,'daily'));if(saved.schema!=='mquant.paper-daily-records.v1'||!Object.keys(saved.codes||{}).length)fail('尚无有效的模拟盘日K发布回执');publication={target:saved.target,runId:saved.last_run,published:Object.keys(saved.codes).length,latestVerified:saved.last_codes?.length||0};metadata=readCoreManifest(projectRoot);if(!existsSync(join(projectRoot,'outputs/core-backtest/snapshots',metadata.snapshotId,'data.json')))fail('审计快照数据文件缺失，不能仅凭清单准备回测');if(!existsSync(join(projectRoot,'outputs/core-backtest/preparation/formula/original-script.py')))fail('原公式离线脚本缺失，不能准备模拟盘回测');prerequisitesReady=true;}catch(e){reason=e.message;}
     const saved=readStatus();let snapshots=[];const directory=join(storageRoot,'snapshots');
     if(existsSync(directory))snapshots=readdirSync(directory).filter(id=>HEX.test(id)&&existsSync(join(directory,id,'manifest.json'))&&existsSync(join(directory,id,'data.json'))).flatMap(id=>{try{return [compact(read(join(directory,id,'manifest.json')))];}catch{return [];}}).sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).slice(0,20);
     const available=latest(),usableLatest=available&&snapshots.find(row=>row.snapshotId===available.snapshotId);
