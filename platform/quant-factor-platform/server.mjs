@@ -10372,11 +10372,11 @@ createServer(async (req, res) => {
     return;
   }
   if (handlePaperRequest(req, res, pathname)) return;
-  if (req.method === 'GET' && pathname === '/assets/changelog.json') {
+  if (req.method === 'GET' && (pathname === '/assets/changelog-versions.json' || pathname === '/assets/changelog.json')) {
     try {
-      const { days, source } = await loadChangelog();
+      const { versions, source } = await loadChangelog();
       res.setHeader('X-Changelog-Source', source);
-      sendJson(res, days);
+      sendJson(res, versions);
     } catch {
       sendError(res, '暂时无法读取更新日志。', 503);
     }
