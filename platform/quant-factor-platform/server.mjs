@@ -127,6 +127,7 @@ const tdxCollection = createTdxCollection({projectRoot,platformRoot:root,python:
 const tdxHistory = createTdxHistory({projectRoot,python:pythonExecutable,busy:()=>tdxCollection.status().active});
 const marketData = createMarketDataController({ projectRoot, platformRoot: root, python: pythonExecutable });
 const allMarketData = createAllMarketData({ projectRoot, platformRoot: root, python: pythonExecutable,onCompleted:()=>dailyBundleManager.sync() });
+const screenSync = createScreenSync({projectRoot,python:pythonExecutable});
 let strategyCollection;
 const intradayTrial = createIntradayTrial({ projectRoot, platformRoot: root, python: pythonExecutable,strategyDemand:()=>strategyCollection?.status() });
 const minuteReadiness = createMinuteReadiness({projectRoot});
@@ -9253,7 +9254,11 @@ async function handleApi(req, res, pathname) {
   }
   if (pathname === '/market-data-api/all-market') {
     try {
-      if (req.method === 'GET') { sendJson(res, allMarketData.status()); return true; }
+      if (req.method === 'GET') {
+        const status=allMarketData.status();
+        sendJson(res,{...status,csi500:screenSync.status(status.expansion.published_target)});
+        return true;
+      }
       if (req.method === 'POST') {
         if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) { sendError(res, '只允许从本平台操作全A更新', 403); return true; }
         const body = await readJsonBody(req);
@@ -10432,7 +10437,7 @@ createServer(async (req, res) => {
     marketData.schedule();
     allMarketData.schedule();
     dailyBundleManager.schedule();
-    createScreenSync({projectRoot,python:pythonExecutable}).schedule();
+    screenSync.schedule();
     paperResearch.schedule();
     intradayTrial.schedule();
     historyPreparation.schedule();
