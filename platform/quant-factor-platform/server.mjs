@@ -65,6 +65,7 @@ import {createPaperAccountSetup} from './paper-account-setup.mjs';
 import {createPaperMarketScreen} from './paper-market-screen.mjs';
 import {createScreenSync} from './paper-screen-sync.mjs';
 import { createPaperDesk } from './paper-desk.mjs';
+import { buildPaperReview } from './paper-review.mjs';
 import { createPaperLiveFeed,quoteWorker } from './paper-live-feed.mjs';
 import { createMarketCenter } from './market-center.mjs';
 import { createMarketRegistry } from './market-registry.mjs';
@@ -10083,6 +10084,12 @@ function handlePaperRequest(req, res, pathname) {
     '/paper/api/desk/state':()=>paperDesk.status(),
     '/paper/api/desk/auto-catalog':()=>paperAutomation.catalog({refresh:new URL(req.url,'http://localhost').searchParams.get('refresh')==='1'}),
     '/paper/api/desk/auto-state':()=>paperAutomation.status(),
+    '/paper/api/desk/auto-review':()=>{
+      const query=receivedDataQuery();
+      const lane=paperAutomation.status().lanes?.[query.mode];
+      return buildPaperReview({projectRoot,mode:query.mode,account:lane?.account,query,
+        dailyProvider:code=>paperMarket.get('a-share-unified',{code}).symbols?.find(symbol=>symbol.code===code)||null});
+    },
     '/paper/api/desk/accounts':()=>paperDesk.accounts(),
     '/paper/api/desk/export':()=>paperDesk.exportAccount(),
     '/paper/api/desk/contract':()=>paperDesk.contract(),

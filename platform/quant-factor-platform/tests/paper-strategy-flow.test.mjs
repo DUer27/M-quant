@@ -5,11 +5,26 @@ import {randomUUID} from 'node:crypto';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {createPaperAutomation} from '../paper-automation.mjs';
-import {createStrategyFlow} from '../paper-strategy-flow.mjs';
+import {createStrategyFlow,strategyPool} from '../paper-strategy-flow.mjs';
 import {centerBatch} from './paper-quote-fixtures.mjs';
 import {paperDay} from '../paper-execution.mjs';
 
 const days=['2026-12-01','2026-12-02','2026-12-03'];
+
+test('strategy pool preserves verified K-line and MACD selection conditions',()=>{
+  const kline=strategyPool({strategy_id:'paper_kline_adjusted_screen_v1',strategy_version:'kline-market-adjusted.v1',
+    portfolio:[{symbol:'000001',target_weight:.1}]},[{code:'000001',score:.8,values:{weighted_kline_score:.8,trend_context:.5,distribution_risk:.2}}])[0];
+  assert.deepEqual(kline.checks.map(row=>row.status),['passed','passed','passed']);
+  assert.equal(kline.values.weighted_kline_score,.8);
+  const macd=strategyPool({strategy_id:'paper_macd_csi300_v1',strategy_version:'macd-local-paper.v1',
+    portfolio:[{symbol:'600036',target_weight:.1}]},[{code:'600036',macd:{previous:-.1,dif:.5,dea:.4,change:1.2}}])[0];
+  assert.deepEqual(macd.checks.map(row=>row.status),['passed','passed','passed','passed']);
+  assert.equal(macd.macd.dif,.5);
+  const other=strategyPool({strategy_id:'unrelated',strategy_version:'v1',portfolio:[{symbol:'600036',target_weight:.1}]},
+    [{code:'600036',values:{weighted_kline_score:.8}}])[0];
+  assert.equal('checks' in other,false);
+});
+
 function fixture(t) {
   const projectRoot=mkdtempSync(join(tmpdir(),'mquant-pool-flow-'));
   const dir=join(projectRoot,'outputs/live-market-data');
@@ -276,5 +291,67 @@ test('source mismatch or stale prices cannot place orders; total outage disarms 
   const stopped=await f.tick();
   assert.match(stopped.detail,/双源均不可用/);
   assert.equal(stopped.running||stopped.autoBuy||stopped.autoSell,false);
+  assert.equal(stopped.account.orders.length,0);
+});
+
+test('Tencent-only mode keeps a legacy dynamic account and trades only after a new volume interval',async t=>{
+  const f=fixture(t);
+  const {account}=f.create();
+  assert.match(account.sourceBinding,/sina/);
+  const fetch=f.options.fetchQuotes;
+  const calls=[];
+  f.options.quoteMode='tencent-only';
+  f.options.fetchQuotes=async(codes,options)=>{
+    calls.push(options.onlyProvider);
+    const b=await fetch(codes);
+    b.providers=b.providers.filter(p=>p.provider==='tencent');
+    return b;
+  };
+  f.boot();
+  f.start();
+  let s=await f.tick();
+  assert.equal(s.quoteMode,'tencent-only');
+  assert.equal(s.account.id,account.id);
+  assert.equal(s.account.sourceBinding,account.sourceBinding);
+  assert.equal(s.sync.health.verified,1,s.detail);
+  assert.equal(s.sync.health.providers.length,1);
+  assert.match(s.sync.health.detail,/腾讯单源通过 1\/1/);
+  assert.equal(s.account.quotes[0].quoteSource,'tencent');
+  assert.equal(s.account.quotes[0].crossCheckProvider,null);
+  assert.equal(s.account.quotes[0].availableVolume,0);
+  assert.equal(s.account.orders.length,1,s.detail);
+  assert.equal(s.account.trades.length,0);
+  s=await f.tick();
+  assert.equal(s.account.trades.length,1);
+  assert.equal(s.account.trades[0].quoteSource,'tencent');
+  assert.equal(s.account.trades[0].quoteMode,'tencent-only');
+  assert.equal(s.account.integrity.ok,true);
+  assert.deepEqual(calls,['tencent','tencent']);
+  assert.equal(s.brokerExecutionAllowed,false);
+});
+
+test('Tencent-only ignores Sina, rejects invalid data and stops if Tencent fails',async t=>{
+  const f=fixture(t),fetch=f.options.fetchQuotes;
+  let round=0;
+  f.options.quoteMode='tencent-only';
+  f.options.fetchQuotes=async(codes,options)=>{
+    assert.equal(options.onlyProvider,'tencent');
+    const b=await fetch(codes);
+    if(!round++)delete b.providers[1].data[0].reported_limit_candidates;
+    else b.providers[1]={provider:'tencent',data:[],error:'ReadTimeout'};
+    return b;
+  };
+  f.boot();
+  assert.match(f.create().account.sourceBinding,/tencent/);
+  f.start();
+  const waiting=await f.tick();
+  assert.equal(waiting.sync.health.verified,0);
+  assert.equal(waiting.account.orders.length,0);
+  assert.match(waiting.detail,/价格边界/);
+  const stopped=await f.tick();
+  assert.equal(stopped.running,false);
+  assert.equal(stopped.autoBuy,false);
+  assert.equal(stopped.autoSell,false);
+  assert.match(stopped.detail,/腾讯单源不可用/);
   assert.equal(stopped.account.orders.length,0);
 });

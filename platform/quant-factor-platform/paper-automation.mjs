@@ -9,6 +9,7 @@ import {snapshotPhase} from './paper-snapshot.mjs';
 import {freshReferences,inspectPaperQuotes} from './paper-quote-health.mjs';
 import {readStrategyMinutes} from './paper-strategy-market.mjs';
 import {scanPaperCandidates, demoMinuteHistory} from './paper-auto-scan.mjs';
+import {recordPaperSignalDay} from './paper-signal-days.mjs';
 
 const read = file => JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
 function atomic(file, data) {
@@ -37,12 +38,14 @@ function defaults(mode) {
   return {schema, mode, revision:0, accountId:null, source:'demo', running:false, autoBuy:false, autoSell:false,
     pool:[],sync:{codes:[],status:'未同步',at:null},strategyName:null,
     intervalSec:30, maxPositions:5, budgetPct:10, scanCount:0, lastScanAt:null, nextScanAt:null,
-    model:null, strategyId:null, signalId:null, permission:'离线演练', candidates:[], skipped:[],
+    model:null, strategyId:null, signalId:null, signalDate:null, selectionDate:null, permission:'离线演练', candidates:[], skipped:[],
     logs:[], status:'未创建', detail:'创建独立模拟账户后，可先扫描再确认买入。', brokerExecutionAllowed:false};
 }
 
 export function createPaperAutomation({projectRoot, sourceDesk, marketCenter, signalProvider, historyProvider, catalogProvider, screen, research, supplied, fetchQuotes,
-    now=()=>new Date(), timers=true}={}) {
+    quoteMode=process.env.MQUANT_PAPER_QUOTE_MODE||'dual',now=()=>new Date(), timers=true}={}) {
+  if(!['dual','tencent-only'].includes(quoteMode))throw Error('模拟盘报价模式无效');
+  const single=quoteMode==='tencent-only';
   const dataDir = join(projectRoot,'outputs/live-market-data');
   const stamp = () => now().toISOString();
   const calendar = () => {
@@ -52,7 +55,7 @@ export function createPaperAutomation({projectRoot, sourceDesk, marketCenter, si
     return dates;
   };
   const flow=createStrategyFlow({now,catalogProvider,screen,calendar,signalProvider,research});
-  const pump=createQuotePump({marketCenter,fetchQuotes,calendar,now,supplied});
+  const pump=createQuotePump({marketCenter,fetchQuotes,calendar,now,supplied,quoteMode});
   function binding() {
     try {
       const a = sourceDesk?.status();
@@ -112,15 +115,35 @@ export function createPaperAutomation({projectRoot, sourceDesk, marketCenter, si
         const a=desk.status();
         // Keep the UI payload independent of the potentially large event and price history.
         const {events,equityHistory,flows,...account}=a;
+        if(single&&s.source==='dynamic')account.model='腾讯单源，未做跨源核验。模拟成交按同日连续成交量增量的 1% 估算，受盘口数量限制。';
         const {accounts,deleted,binRevision}=desk.accounts();
         const observations=s.running&&!fault?freshReferences(references,+now()):{};
-        return structuredClone({...s,observations,account,accounts,deleted,binRevision,summary:accountSummary(a),...(fault?{status:'已阻止',detail:fault,running:false,autoBuy:false,autoSell:false}:{})});
+        return structuredClone({...s,quoteMode:s.source==='dynamic'?quoteMode:'dual',observations,account,accounts,deleted,binRevision,summary:accountSummary(a),...(fault?{status:'已阻止',detail:fault,running:false,autoBuy:false,autoSell:false}:{})});
       } catch {
         return {...defaults(mode),status:'账本异常',detail:'账户读取失败，已阻止交易',account:{available:false},accounts:[]};
       }
     };
     const command = (a,action,extra={}) => desk.action({account_id:a.id, expected_revision:a.revision,
       request_id:'auto-'+randomUUID(),action,...extra});
+    function capture(a,{signal,pool=[],candidates=[],skipped=[],selectionOnly=false,
+      signalId:signalIdOverride,sourceDay:sourceDayOverride,signalDay:signalDayOverride,selectionDate:selectionDateOverride}={}){
+      try{
+        const selectionDate=signal?.metadata?.selection_date||selectionDateOverride||null;
+        const sourceDay=selectionDate||signal?.provenance?.source_date||signal?.provenance?.as_of||sourceDayOverride||null;
+        const signalDay=signal?.signal_date||signalDayOverride||a.day;
+        const signalId=signal?.signal_id||signalIdOverride||null;
+        const common={at:a.source==='virtual'?a.clock:stamp(),signalId,sourceDay,signalDay,
+          metadata:{...(signal?.metadata||{}),...(selectionDate?{selection_date:selectionDate}:{})}};
+        const quotes=a.quotes.map(row=>({code:row.code,name:row.name,last:row.last,sourceTime:row.sourceTime,
+          quoteSource:row.quoteSource,quoteMode:row.quoteMode,crossCheckProvider:row.crossCheckProvider}));
+        if(sourceDay&&sourceDay!==a.day)recordPaperSignalDay(projectRoot,mode,a.id,{...common,day:sourceDay,pool});
+        if(!selectionOnly||!sourceDay||sourceDay===a.day)recordPaperSignalDay(projectRoot,mode,a.id,
+          {...common,day:a.day,pool:!sourceDay||sourceDay===a.day?pool:[],candidates,skipped,quotes});
+        if(s.signalHistoryWarning)delete s.signalHistoryWarning;
+      }catch{
+        s.signalHistoryWarning='逐日信号暂时无法写入，请检查模拟盘数据目录。成交账本独立保存。';
+      }
+    }
     function check(a) {
       if(!a.available || a.id!==s.accountId || !a.integrity.ok || a.brokerExecutionAllowed!==false)
         throw Error('请核对独立模拟账户、账本及版本');
@@ -151,21 +174,24 @@ export function createPaperAutomation({projectRoot, sourceDesk, marketCenter, si
       // A scheduled scan must not reconstruct a tradable batch from independent
       // cache entries. Only the next live pump can complete this decision.
       if(!delivered && s.running && s.source==='dynamic' && fetchQuotes){
-        const reason=s.sync.health?.verified<codes.length?s.sync.health.detail:'等待本轮双源报价。';
+        const reason=s.sync.health?.verified<codes.length?s.sync.health.detail:single?'等待本轮腾讯单源报价。':'等待本轮双源报价。';
         if(!s.sync.health)s.sync.status='等待首批报价';
         if(s.status!=='等待行情'||s.detail!==reason)set('等待行情',reason);
         return null;
       }
+      const tencentOnly=single && s.source==='dynamic' && a.accountSetup?.dynamic;
+      const mode=tencentOnly?'tencent-only':'dual';
       const batch = delivered||marketCenter.cachedBatch(codes);
       const provider = a.sourceBinding.split('.')[2];
-      const primary = batch.providers.find(p=>p.provider===provider);
+      const primary = batch.providers.find(p=>p.provider===(tencentOnly?'tencent':provider));
       const previousTimes=new Map(a.quotes.map(q=>[q.code,q.sourceTime]));
       const advancing=primary?.data?.some(q=>codes.includes(q.code)&&
         (!previousTimes.get(q.code) || Date.parse(q.source_time)>Date.parse(previousTimes.get(q.code))));
       const peer=batch.providers.find(p=>p.provider===(provider==='sina'?'tencent':'sina'));
       const paired=peer?.data?.some(q=>codes.includes(q.code));
-      const next=advancing&&paired?desk.acceptSnapshots({account_id:a.id,batch,provider,calendar:dates}):null;
-      const report=inspectPaperQuotes(batch,codes,provider,stamp(),next?.lastSnapshot);
+      const next=advancing&&(tencentOnly||paired)
+        ?desk.acceptSnapshots({account_id:a.id,batch,provider,calendar:dates,quoteMode:mode}):null;
+      const report=inspectPaperQuotes(batch,codes,provider,stamp(),next?.lastSnapshot,mode);
       references=report.references;
       s.sync={codes,at:s.sync.at,status:report.status,health:report.health};
       if(!next || report.health.verified!==codes.length || next.lastSnapshot.rejected.length) {
@@ -223,7 +249,7 @@ export function createPaperAutomation({projectRoot, sourceDesk, marketCenter, si
       }));
       // Write the input before committing. Only the corresponding ledger receipt proves submission.
       const evidence={schema:'paper.automation-decision.v1',mode,at:stamp(),accountId:a.id,revision:a.revision,
-        source:signal,sourceHash:result.sourceHash,identity,model:result.model,rows,intents,
+        source:signal,sourceHash:result.sourceHash,identity,model:result.model,rows,intents,selection:s.pool,
         settings:{autoBuy:s.autoBuy,autoSell:s.autoSell,maxPositions:s.maxPositions,budgetPct:s.budgetPct},
         brokerExecutionAllowed:false};
       const path=join(root,'decisions',batchId+'.json');
@@ -286,10 +312,12 @@ export function createPaperAutomation({projectRoot, sourceDesk, marketCenter, si
         }
         a=synced;
         s.pool=strategyPool(signal,resolved.selection,a.quotes);
+        capture(a,{signal,pool:s.pool,selectionOnly:true});
         s.sync.codes=a.quotes.map(q=>q.code);
         s.permission='模拟交易';
         s.signalId=signal.signal_id;
         s.signalDate=signal.signal_date;
+        s.selectionDate=signal.metadata?.selection_date||signal.provenance?.source_date||null;
         s.expiresAt=signal.expires_at;
       }
       if(a.source==='external' || a.orders.some(open) || s.scanCount>1) {
@@ -313,8 +341,9 @@ export function createPaperAutomation({projectRoot, sourceDesk, marketCenter, si
       s.permission=a.source==='virtual'?'离线演练':
         signal.action==='RECORD_ONLY'||a.accountSetup.action==='RECORD_ONLY'?'仅记录':'模拟交易';
       Object.assign(s,{candidates,skipped:result.skipped,model:result.model,strategyId:result.strategyId,
-        signalId:result.signalId,signalDate:signal.signal_date,expiresAt:signal.expires_at,
+        signalId:result.signalId,signalDate:signal.signal_date,selectionDate:signal.metadata?.selection_date||signal.provenance?.source_date||null,expiresAt:signal.expires_at,
         sourceHash:result.sourceHash,strategyVersion:result.strategyVersion});
+      capture(a,{signal,pool:s.pool,candidates,skipped:result.skipped});
       if(result.blocked) {
         set(s.permission==='仅记录'?'仅记录':'未通过检查',result.blocked);
         return;
@@ -332,6 +361,8 @@ export function createPaperAutomation({projectRoot, sourceDesk, marketCenter, si
       if(!item)throw Error('候选已变化，请刷新后核对');
       if(body.action==='skip') {
         item.status='skipped';
+        if(s.signalId)capture(a,{signal:{signal_id:s.signalId,signal_date:s.signalDate,
+          metadata:{selection_date:s.selectionDate}},skipped:[{...item,reason:'本次来源信号已手动跳过'}]});
         ignored=[item.id,...ignored].slice(0,2500);
         set('已跳过',item.code+' 本信号不再提交委托。');
         return;
@@ -376,7 +407,7 @@ export function createPaperAutomation({projectRoot, sourceDesk, marketCenter, si
           throw Error('策略版本已变化，请重新选择');
         if(!selected?.canCreate)throw Error(selected?.reason||'请选择可配置的已准入策略');
         next=desk.beginDynamic({...params,initial_cash:body.initialCash,account_name:body.account_name??((mode==='ai'?'AI':'策略')+' · '+selected.name).slice(0,40),
-          strategy_id:selected.id,strategy_version:selected.version,provider:'sina',source_kind:selected.source});
+          strategy_id:selected.id,strategy_version:selected.version,provider:single?'tencent':'sina',source_kind:selected.source});
       } else if(body.source==='bound') {
         const main=binding();
         if(!main.available || main.id!==body.source_id)throw Error(main.reason||'主账户已切换，请刷新');
@@ -501,7 +532,7 @@ export function createPaperAutomation({projectRoot, sourceDesk, marketCenter, si
         check(next);
         if(next.trades.length>a.trades.length)set('撮合完成','新增 '+(next.trades.length-a.trades.length)+' 笔模拟成交。');
         if(pendingDecision)guardedScan(next,true);
-        else if(wasWaiting&&s.status==='等待行情')set('行情已恢复','已接收双源报价，等待下次策略扫描。');
+        else if(wasWaiting&&s.status==='等待行情')set('行情已恢复',single?'已接收腾讯单源报价，等待下次策略扫描。':'已接收双源报价，等待下次策略扫描。');
         if(wasWaiting||pendingDecision||next.trades.length!==a.trades.length)save();
       }catch(e){
         try{stop(desk.status(),e.message);save();}catch(f){fault=f.message;}

@@ -236,7 +236,7 @@ export function createPaperDesk({projectRoot,now=()=>new Date(),timers=true,stor
         // Save per-fill evidence first. A failed evidence write cannot commit an unaudited fill.
         for(const trade of result.state.trades.slice(s.trades.length)){
           const evidence={schema:'paper.snapshot-fill.v1',namespace,accountId:s.id,revision:result.state.revision,
-            trade,batch:body.batch,provider:body.provider,brokerExecutionAllowed:false};
+            trade,batch:body.batch,provider:trade.quoteSource||body.provider,quoteMode:body.quoteMode,brokerExecutionAllowed:false};
           atomic(join(root,'trade-evidence',trade.id+'.json'),evidence);
         }
       }
@@ -245,15 +245,17 @@ export function createPaperDesk({projectRoot,now=()=>new Date(),timers=true,stor
     return {...paperExecutionView(result.state,{now:stamp()}),duplicate:result.duplicate};
   }
   const action=body=>apply(body);
-  function acceptSnapshots({account_id,batch,provider,calendar}){
+  function acceptSnapshots({account_id,batch,provider,calendar,quoteMode='dual'}){
     const s=load();
     if(!s||s.id!==account_id)throw Error('采集绑定账户已切换，停止向旧账户投递');
+    if(quoteMode==='tencent-only'&&(!namespace||!s.accountSetup?.dynamic||s.accountSetup.namespace!==namespace))
+      throw Error('腾讯单源仅用于动态模拟账户');
     if(namespace){
       const codes=s.instruments.map(row=>row.code);
-      batch={...batch,codes,providers:batch.providers.map(feed=>({...feed,
+      batch={...batch,codes,providers:batch.providers.filter(p=>quoteMode!=='tencent-only'||p.provider==='tencent').map(feed=>({...feed,
         data:(feed.data||[]).filter(quote=>codes.includes(quote.code))}))};
     }
-    return apply({action:'snapshot-batch',account_id:s.id,expected_revision:s.revision,request_id:'feed-'+randomUUID(),batch,provider,calendar},true);
+    return apply({action:'snapshot-batch',account_id:s.id,expected_revision:s.revision,request_id:'feed-'+randomUUID(),batch,provider,calendar,quoteMode},true);
   }
   function strategyReceipt({account_id,strategy_id,signal_id}) {
     const s=load();if(!s||s.id!==account_id)throw Error('当前账户已切换');
@@ -284,7 +286,7 @@ export function createPaperDesk({projectRoot,now=()=>new Date(),timers=true,stor
         Date.parse(p.expiresAt)<=Date.parse(stamp()))throw Error('策略信号与当前动态股票池不匹配或已过期');
       const snapshot=s.lastSnapshot;
       if(snapshot?.phase!=='continuous'||snapshot.rejected?.length||!s.instruments.every(i=>snapshot.acceptedCodes.includes(i.code)))
-        throw Error('动态组合尚未收到同一批次完整的有效双源报价');
+        throw Error('动态组合尚未收到同一批次完整的有效报价');
       for(const intent of intents){
         if(intent?.expires_at!==p.expiresAt)throw Error('委托有效期与策略不符');
         if(intent.side==='buy'&&!p.targets.some(row=>row.symbol===intent.code&&(row.target_quantity??row.target_weight)>0))

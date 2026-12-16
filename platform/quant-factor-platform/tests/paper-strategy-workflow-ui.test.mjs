@@ -283,6 +283,23 @@ test('real PAPER controller accepts UI workflow from selection through buy, T+1 
   assert.equal(api.status().lanes.ai.account.available,false);
 });
 
+test('Tencent-only automation discloses the active source before starting and distinguishes it from the original binding',async()=>{
+  const h=await harness(),l=h.state.lanes.strategy;
+  l.account={...account('single'),source:'external',sourceBinding:'external.public-snapshot.sina.v1'};
+  Object.assign(l,{source:'dynamic',quoteMode:'tencent-only',sync:{codes:['000001'],status:'等待首批报价'}});
+  await h.poll();
+  await h.click('route','monitor');
+  assert.match(h.get('Controls'),/腾讯单源报价.*未做跨来源核对/);
+  assert.doesNotMatch(h.get('Evidence'),/sina/);
+  l.running=true;
+  l.sync={...l.sync,status:'已同步',health:{total:1,verified:1,providers:[{name:'腾讯',count:1}]}};
+  await h.poll();
+  await h.click('route','plan');
+  assert.match(h.get(),/腾讯单源报价.*腾讯 1\/1.*单源校验通过 1\/1/s);
+  assert.doesNotMatch(h.get(),/双源|新浪/);
+  assert.equal(h.calls.length,0);
+});
+
 test('a failed feed is explicit on monitoring and trading; observations never look like verified prices',async()=>{
   const h=await harness(),l=h.state.lanes.strategy;
   l.account=account('watch');

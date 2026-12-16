@@ -130,10 +130,26 @@ export function createStrategyFlow({catalogProvider,screen,now,signalProvider,ca
 export function strategyPool(signal,selection=[],quotes=[]) {
   return signal.portfolio.map((p,i)=>{
     const row=selection.find(r=>r.code===p.symbol),v=row?.values;
-    const details=v?['加权K线 '+v.weighted_kline_score.toFixed(3),'趋势 '+v.trend_context.toFixed(3),
+    const strategyId=signal.strategy_id,strategyVersion=signal.strategy_version;
+    let checks;
+    if(strategyId==='paper_kline_adjusted_screen_v1'&&strategyVersion==='kline-market-adjusted.v1'&&v){
+      checks=[['加权 K 线分数','weighted_kline_score','≥',.62],['趋势分数','trend_context','≥',.45],
+        ['派发风险','distribution_risk','≤',.62]].map(([label,key,operator,threshold])=>({label:label+' '+operator+' '+threshold,
+          value:Number.isFinite(v[key])?v[key]:null,status:!Number.isFinite(v[key])?'missing':
+            (operator==='≥'?v[key]>=threshold:v[key]<=threshold)?'passed':'failed'}));
+    }else if(strategyId==='paper_macd_csi300_v1'&&strategyVersion==='macd-local-paper.v1'&&row?.macd){
+      const m=row.macd;
+      checks=[['前一日 DIF−DEA ≤ 0','previous',v=>v<=0],['当日 DIF > DEA','dif',v=>v>m.dea],
+        ['DIF 位于零轴上方','dif',v=>v>0],['当日涨幅 ≥ 1%','change',v=>v>=1]].map(([label,key,predicate])=>({label,value:Number.isFinite(m[key])?m[key]:null,
+          status:!Number.isFinite(m[key])?'missing':predicate(m[key])?'passed':'failed'}));
+    }
+    const hasKline=[v?.weighted_kline_score,v?.trend_context,v?.distribution_risk].every(Number.isFinite);
+    const details=hasKline?['加权K线 '+v.weighted_kline_score.toFixed(3),'趋势 '+v.trend_context.toFixed(3),
       '派发风险 '+v.distribution_risk.toFixed(3)].join(' · '):null;
     return {code:p.symbol,name:row?.name||quotes.find(q=>q.code===p.symbol)?.name||p.symbol,
-      rank:p.rank??i+1,weight:Number(p.target_weight),reason:details||row?.reason||'策略目标排名 '+(p.rank??i+1)};
+      rank:p.rank??i+1,weight:Number(p.target_weight),reason:details||row?.reason||'策略目标排名 '+(p.rank??i+1),
+      ...(row?.score!=null?{score:row.score}:{}),...(v?{values:v}:{}),...(row?.macd?{macd:row.macd}:{}),
+      ...(checks?{checks}:{})};
   });
 }
 
@@ -162,9 +178,10 @@ export function accountSummary(a) {
 
 // A separate quote cadence keeps successive volume samples within the L1 model window.
 // Existing global collection targets and other account subscriptions are never reconfigured.
-export function createQuotePump({marketCenter,fetchQuotes,calendar,now,supplied}) {
+export function createQuotePump({marketCenter,fetchQuotes,calendar,now,supplied,quoteMode='dual'}) {
   let pending=false,lastRequest=-Infinity,closed=false;
-  const recovery=createQuoteRecovery();
+  const single=quoteMode==='tencent-only';
+  const recovery=createQuoteRecovery(single?['tencent']:undefined);
   async function pulse(lanes){
     if(!fetchQuotes||pending||closed||+now()-lastRequest<3000)return;
     const requested=lanes.map(l=>[l,l.subscription()]).filter(([,s])=>s?.codes.length);
@@ -182,10 +199,10 @@ export function createQuotePump({marketCenter,fetchQuotes,calendar,now,supplied}
       const live=requested.filter(([lane,s])=>lane.subscription()?.token===s.token);
       if(!live.length)return;
       if(!batch.providers.some(p=>p.data?.length))
-        throw Error(batch.providers.map(p=>(p.provider==='sina'?'新浪':'腾讯')+'：'+p.error).join('；')+'。双源均不可用，已停机并撤销余单');
+        throw Error(batch.providers.map(p=>(p.provider==='sina'?'新浪':'腾讯')+'：'+p.error).join('；')+(single?'。腾讯单源不可用，已停机并撤销余单':'。双源均不可用，已停机并撤销余单'));
       const summary=marketCenter.ingest(batch);
       const cache=marketCenter.cachedBatch(codes);
-      const providers=cache.providers.map(provider=>{
+      const providers=cache.providers.filter(p=>!single||p.provider==='tencent').map(provider=>{
         const received=batch.providers.find(p=>p.provider===provider.provider);
         const rejected=(summary.rejected||[]).filter(r=>r.provider===provider.provider);
         const data=provider.data.filter(q=>received?.data?.some(t=>t.code===q.code && t.source_time===q.source_time)

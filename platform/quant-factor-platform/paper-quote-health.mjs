@@ -15,14 +15,14 @@ function issueOf(feed){
 
 // Each unavailable provider cools independently. A healthy feed remains observable
 // but cannot supply the missing half of a snapshot, even from an earlier cache.
-export function createQuoteRecovery(){
+export function createQuoteRecovery(providers=sources){
   const failures=new Map();
   function active(now){
-    return sources.filter(name=>!(failures.get(name)?.until>now));
+    return providers.filter(name=>!(failures.get(name)?.until>now));
   }
   function record(batch,requested,now){
     const feeds=[];
-    for(const provider of sources){
+    for(const provider of providers){
       const last=failures.get(provider);
       if(!requested.includes(provider)){
         feeds.push({provider,data:[],error:last.reason,retryAt:new Date(last.until).toISOString()});
@@ -46,9 +46,10 @@ export function createQuoteRecovery(){
   return {active,record};
 }
 
-export function inspectPaperQuotes(batch,codes,main,at,snapshot){
+export function inspectPaperQuotes(batch,codes,main,at,snapshot,quoteMode='dual'){
+  const single=quoteMode==='tencent-only';
   const now=Date.parse(at),references={},problems={},accepted=new Set(snapshot?.acceptedCodes);
-  const providers=[main,...sources.filter(name=>name!==main)].map(provider=>{
+  const providers=(single?['tencent']:[main,...sources.filter(name=>name!==main)]).map(provider=>{
     const feed=batch.providers.find(p=>p.provider===provider);
     const rows=new Map((feed?.data||[]).map(row=>[row.code,row]));
     let count=0;
@@ -70,9 +71,9 @@ export function inspectPaperQuotes(batch,codes,main,at,snapshot){
   const total=codes.length,verified=accepted.size;
   const failed=providers.some(p=>p.issue||!p.count);
   const first=Object.entries(problems)[0];
-  const status=verified===total?'已同步':failed?'行情源异常':first?'等待双源核验':'等待新报价';
+  const status=verified===total?'已同步':failed?'行情源异常':first?(single?'等待腾讯报价核验':'等待双源核验'):'等待新报价';
   const detail=providers.map(p=>p.name+' '+p.count+'/'+total+(p.issue?'（'+p.issue+'）':'')).join('，')+
-    '；双源通过 '+verified+'/'+total+'。'+(verified===total?'':first?first[0]+' '+first[1]+'。':'等待源时间递增。');
+    (single?'；腾讯单源通过 ':'；双源通过 ')+verified+'/'+total+'。'+(verified===total?'':first?first[0]+' '+first[1]+'。':'等待源时间递增。');
   return {status,references,health:{at,providers,total,verified,problems,detail}};
 }
 

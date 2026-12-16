@@ -152,7 +152,7 @@ function quoteIssue(account, quote, clock) {
   if (!Number.isFinite(age) || age < -account.risk.futureToleranceMs || age > account.risk.maxQuoteAgeMs ||
       paperDay(quote.sourceTime) !== account.day) return '行情过期或时钟异常';
   if (account.source === 'external' && (!account.lastSnapshot?.acceptedCodes?.includes(quote.code) ||
-      /ST|退|^[NC*]/i.test(quote.name))) return '本轮行情未通过双源校验或股票未适配';
+      /ST|退|^[NC*]/i.test(quote.name))) return '本轮行情未通过校验或股票未适配';
   if (quote.phase !== 'continuous' || quote.status !== 'trading' || !Number.isSafeInteger(quote.sequence) ||
       ![quote.last,quote.bid,quote.ask,quote.lowerLimit,quote.upperLimit].every(positive) || quote.sequence < 0 ||
       quote.bid > quote.ask || quote.ask > quote.upperLimit || quote.bid < quote.lowerLimit ||
@@ -298,10 +298,16 @@ export function scanPaperCandidates({account, signal, mode='strategy', history={
     while (qty > 0 && reserve(qty) > budget) qty -= 100;
     if (!(qty >= 100)) {skip('可用资金、仓位或含费预算不足一手'); continue;}
     const cost = reserve(qty);
+    const sizing = {equity:equity/100, availableCash:cash/100, budget:budget/100, budgetPct,
+      deskBudget:Math.floor(equity*risk.orderBudget)/100, grossRoom:grossRoom/100,
+      symbolLimit:Math.floor(equity*risk.symbolExposure)/100, targetQuantity:row.targetQuantity,
+      referenceLast:quote.last, referenceAsk:quote.ask, upperLimit:quote.upperLimit,
+      cap:cap/100, lotSize:100, quantity:qty, reserve:cost/100, fees:replayFee('buy',cap*qty).total/100,
+      nextLotReserve:reserve(qty+100)/100, maxQty};
     cash -= cost;
     exposure += qty * cap;
     occupied.add(code);
-    result.candidates.push({...row,qty,cap:cap/100,reserve:cost/100});
+    result.candidates.push({...row,qty,cap:cap/100,reserve:cost/100,sizing});
   }
   return result;
 }

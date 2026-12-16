@@ -35,6 +35,7 @@
   const open = order => ['待成交','部分成交'].includes(order.status);
   const broken = l => !l.account.integrity?.ok && l.account.available || ['已阻止','账本异常'].includes(l.status);
   const fixed = l => l.source==='bound';
+  const tencentOnly = l => l.source==='dynamic' && l.quoteMode==='tencent-only';
   const locked = l => l.running || l.account.orders?.some(open) || broken(l);
   const side = item => item.side==='sell' ? '<b class="sw-down">卖出</b>' : '<b class="sw-up">买入</b>';
   const stock = item => `<b>${esc(item.name||item.code)}</b>${small(item.name && item.name!==item.code ? item.code : null)}`;
@@ -74,6 +75,8 @@
     <div id="swNotice" aria-live="polite" role="status">正在核对策略和账户…</div>
     <div id="swControls"></div>
     <div id="swContent"></div>
+    <div id="swReviewWarning" class="sw-note sw-warn" role="status" hidden></div>
+    <div id="swTradeReview" hidden></div>
     <form id="swForm" class="sw-card" hidden>
       <div id="swDraft"></div>
       <label class="sw-name">新账户名称<input id="swAccountName" maxlength="40" autocomplete="off" placeholder="选填，可用来区分同一策略的不同账户"></label>
@@ -248,7 +251,7 @@
       ${metric('扫描间隔',esc(l.intervalSec)+' 秒','独立调度')}
       ${metric('持仓上限',esc(l.maxPositions)+' 只','含待买委托')}
       ${metric('单股预算',pct(l.budgetPct),'包含费用')}</div>
-      <p>${a.source==='virtual'?'使用合成行情。':'等待策略提供合规目标与双源行情。'}按可卖数量执行减仓，未成交部分可能失效。</p>
+      <p>${a.source==='virtual'?'使用合成行情。':tencentOnly(l)?'使用腾讯单源报价，未做跨来源核对。':'等待策略提供合规目标与双源行情。'}按可卖数量执行减仓，未成交部分可能失效。</p>
       <div class="sw-actions">${link('execution','查看市场与因子 →','sw-pick')}${link('screen','另选策略并新建账户')}</div>`,status(a.integrity?.ok?'ok':'bad',a.integrity?.ok?'账本已核对':'请检查账本'));
   }
   function controls(l) {
@@ -274,7 +277,7 @@
       l.autoBuy||l.autoSell?'关闭页面后后台仍会运行。暂停将撤销余单并保留已成交部分。':'仅扫描模式，需在「自动交易」逐笔确认。';
     return `<div class="sw-run"><div class="sw-row"><div>${status(...accountStatus(l))}<b>${esc(reason)}</b></div>
       <div class="sw-actions">${controls.join('')}</div></div>
-      ${small([hint,demo?'模拟时间 '+time(a.clock,true):'',demo&&pending?'完成撮合或撤销余单后可切换交易日。':''].filter(Boolean).join(' '))}</div>`;
+      ${small([tencentOnly(l)?'腾讯单源报价，未做跨来源核对。':'',hint,demo?'模拟时间 '+time(a.clock,true):'',demo&&pending?'完成撮合或撤销余单后可切换交易日。':''].filter(Boolean).join(' '))}</div>`;
   }
   function records(l,key,showTabs=true) {
     const a=l.account, rows={pool:l.pool||[],skipped:l.skipped,candidates:l.candidates,orders:a.orders,
@@ -320,7 +323,8 @@
     if(!h||!l.running||l.sync.status==='等待开盘')return '';
     const info=h.providers.map(p=>p.name+' '+p.count+'/'+h.total+(p.issue?' · '+p.issue:'')+
       (p.retryAt?'（'+time(p.retryAt,true)+' 后重试）':''));
-    return '<p>'+esc(info.join(' ｜ '))+' ｜ 双源通过 '+esc(h.verified)+'/'+esc(h.total)+' · '+time(h.at,true)+'</p>'+
+    const result=tencentOnly(l)?'单源校验通过':'双源通过';
+    return '<p>'+esc(info.join(' ｜ '))+' ｜ '+result+' '+esc(h.verified)+'/'+esc(h.total)+' · '+time(h.at,true)+'</p>'+
       (h.verified<h.total?note('本轮未通过全池核验，不能提交新模拟委托。参考价仅供观察，不参与估值或撮合。',true):'');
   }
   function quotes(l) {
@@ -331,15 +335,17 @@
     a.orders.filter(open).forEach(c=>add(c.code,'待成交'));
     (sync.codes||[]).forEach(c=>{if(!sources.has(c))add(c,'订阅');});
     const quotes=new Map(a.quotes.map(q=>[q.code,q]));
-    return panel('行情与监控',`<p>${l.source==='demo'?'合成行情 · 离线演练':'双源报价 · 低频模拟撮合'} · ${esc(sync.status||'等待同步')} · 最近同步 ${time(sync.at,true)}</p>
+    const model=l.source==='demo'?'合成行情 · 离线演练':tencentOnly(l)?'腾讯单源报价 · 低频模拟撮合':'双源报价 · 低频模拟撮合';
+    return panel('行情与监控',`<p>${model} · ${esc(sync.status||'等待同步')} · 最近同步 ${time(sync.at,true)}</p>
       ${quoteHealth(l)}
-      ${table(['股票','监控原因','已核验价','买一 / 卖一','核验报价时间','参考价（仅观察）','校验'],[...sources].map(([code,labels])=>{
+      ${table(['股票','监控原因','已核验价','买一 / 卖一','核验报价时间','参考价（仅观察）','校验','逐日记录'],[...sources].map(([code,labels])=>{
         const q=quotes.get(code),ref=l.observations?.[code];
         const issue=(l.running&&sync.status!=='等待开盘'&&sync.health?.problems?.[code])||q?.problem;
         const label=ref?.name?{code,name:ref.name}:q||{code};
         return [stock(label),esc([...labels].join(' · ')),number(q?.last),number(q?.bid)+' / '+number(q?.ask),time(q?.sourceTime,true),
           ref?number(ref.last)+small(ref.provider+' · '+time(ref.sourceTime)):'—',
-          issue?status('wait',issue):q?.sourceTime?status('ok','已收到'):status('idle','等待报价')];
+          issue?status('wait',issue):q?.sourceTime?status('ok','已收到'):status('idle','等待报价'),
+          button('daily','查看信号','sw-text',false,code)];
       }),'暂无监控标的。入选股票、已有持仓和未完成委托将持续跟踪。')}`,link('monitor','查看自动交易 →','sw-text'));
   }
   function trading(l) {
@@ -477,8 +483,8 @@
       return [button('mode',title,'sw-text',false,key),esc(row.account.available?(row.strategyName||row.strategyId||'—'):'未创建'),
         signed(s.returnPct,pct),pct(s.cashPct),pct(s.drawdownPct),pct(s.winRate),esc(row.account.trades?.length??'—')];
     }));
-    return cards+panel('独立账户对比',comparison+small('账户创建时间和数据来源可能不同。没有足够的成交记录时，胜率显示为横线。'))+
-      panel('模拟成交记录',records(l,'trades',false));
+    return cards+'<details class="sw-card"><summary>独立账户对比与模拟成交记录</summary>'+comparison+
+      small('账户创建时间和数据来源可能不同。胜率按完整平仓周期计算。')+records(l,'trades',false)+'</details>';
   }
   function draw() {
     root.setAttribute('aria-busy',String(busy));
@@ -498,13 +504,22 @@
       else content=({setup:config,execution:factors,plan:quotes,monitor:trading,activity:review})[key](l);
     }
     show('Content',content);
+    // Keep stock selection and keyboard focus outside the live quote/equity redraw.
+    const showReview=a.available&&(key==='plan'||key==='activity');
+    $('TradeReview').hidden=!showReview;
+    $('ReviewWarning').hidden=!showReview||!l.signalHistoryWarning;
+    $('ReviewWarning').textContent=l.signalHistoryWarning||'';
+    if(showReview)globalThis.PaperTradeReview?.mount($('TradeReview'),{
+      mode,accountId:a.id,revision:[a.revision,l.lastScanAt,l.scanCount].join('|'),monitor:key==='plan',
+      openCase:()=>route('activity')
+    });
     if(key==='activity'&&a.available)bindEquityChart(l);
     else hover=chartData=null;
     const evidence=[
       '账户 '+a.id,'策略 '+l.strategyId+' · '+(l.strategyVersion||a.accountSetup?.strategyVersion||'—'),
       l.model?.name&&[l.model.name,l.model.version].join(' · '),
       l.signalId&&'信号 '+l.signalId,l.sourceHash&&'来源摘要 '+l.sourceHash,l.expiresAt&&'到期 '+time(l.expiresAt,true),
-      a.sourceBinding&&'报价来源 '+a.sourceBinding,a.model
+      tencentOnly(l)?'当前报价来源为腾讯单源':a.sourceBinding&&'报价来源 '+a.sourceBinding,a.model
     ];
     show('Evidence',a.available&&!setup&&['execution','plan','monitor','activity'].includes(key)?
       `<details><summary>策略与信号来源</summary>${evidence.filter(Boolean).map(s=>`<p>${esc(s)}</p>`).join('')}</details>`:'');
@@ -657,6 +672,11 @@
       reset();resetFields();creating=true;typed=query=reportId='';filter='all';resetList();
       if(page()==='screen')draw();else route('screen');
       $('Content').scrollIntoView?.({block:'start'});return;
+    }
+    if(cmd==='daily'&&page()==='plan'){
+      globalThis.PaperTradeReview?.selectStock($('TradeReview'),key);
+      $('TradeReview').scrollIntoView?.({block:'start'});
+      return;
     }
     if(cmd==='route'||cmd==='cancel'){
       creating=false;reportId='';

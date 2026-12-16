@@ -1,0 +1,96 @@
+#strategyWorkflow .ptr-panel {gap:16px}
+#strategyWorkflow .ptr-panel :is(input,button,select) {box-sizing:border-box;min-width:0}
+#strategyWorkflow .ptr-controls {display:grid;grid-template-columns:minmax(145px,1fr) minmax(150px,1fr) minmax(260px,2.1fr);gap:14px}
+#strategyWorkflow .ptr-controls label {display:grid;gap:4px;min-width:0;color:var(--sw-muted);font-size:12px;font-weight:600}
+#strategyWorkflow .ptr-controls :is(input,select) {width:100%;min-height:42px;font-size:14px;font-weight:500}
+#strategyWorkflow .ptr-filters {display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+#strategyWorkflow .ptr-filters button {display:flex;gap:7px;align-items:center}
+#strategyWorkflow .ptr-filters button[aria-pressed=true] {color:#0d5796;background:#edf6ff;border-color:#9ac8f3;font-weight:650}
+#strategyWorkflow .ptr-filters button span {font-size:11px;color:#526b85}
+#strategyWorkflow .ptr-filters button:disabled {opacity:.6}
+#strategyWorkflow .ptr-date-controls {display:flex;align-items:end;gap:10px;flex-wrap:wrap}
+#strategyWorkflow .ptr-date-controls label {width:165px;max-width:100%;display:grid;gap:4px;color:var(--sw-muted);font-size:12px;font-weight:600}
+#strategyWorkflow .ptr-date-controls input {min-height:36px;padding:5px 8px;font-size:14px;font-weight:500}
+#strategyWorkflow .ptr-date-controls button {min-height:36px}
+#strategyWorkflow .ptr-status {min-height:0;font-size:12px;color:var(--sw-muted)}
+#strategyWorkflow .ptr-status:empty {display:none}
+#strategyWorkflow .ptr-content {display:grid;gap:15px}
+#strategyWorkflow .ptr-banner {display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 16px;border:1px solid #cbdff2;background:#f2f8ff;border-radius:9px}
+#strategyWorkflow .ptr-banner strong {font-size:18px}
+#strategyWorkflow .ptr-tag {display:inline-flex;align-items:center;font-size:12px;font-weight:650;line-height:1.5;padding:2px 8px;border-radius:5px;background:#eef3f8;color:#425b75;white-space:nowrap}
+#strategyWorkflow .ptr-tag:is([data-tone=gain],[data-tone=buy]) {background:#ffedef;color:#a62942}
+#strategyWorkflow .ptr-tag:is([data-tone=loss],[data-tone=sell],[data-tone=pass]) {background:#e4f6ef;color:#087258}
+#strategyWorkflow .ptr-tag:is([data-tone=warning],[data-tone=fail]) {background:#fff0d7;color:#785110}
+#strategyWorkflow .ptr-section {min-width:0;border:1px solid var(--sw-line);border-radius:9px;overflow:hidden;background:#fff}
+#strategyWorkflow .ptr-section > h4, #strategyWorkflow .ptr-section > summary {margin:0;padding:11px 13px;background:#f6f9fd;font-size:14px;font-weight:650;color:var(--sw-ink)}
+#strategyWorkflow .ptr-section > summary {cursor:pointer}
+#strategyWorkflow .ptr-section > div {display:grid;gap:11px;padding:12px 13px;min-width:0}
+#strategyWorkflow .ptr-sections {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#strategyWorkflow .ptr-wide {grid-column:1/-1}
+#strategyWorkflow .ptr-rows {list-style:none;display:grid;gap:0;margin:0;padding:0}
+#strategyWorkflow .ptr-rows li {display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,1.5fr);align-items:center;gap:5px 10px;border-bottom:1px solid #eaf0f6;padding:7px 0}
+#strategyWorkflow .ptr-rows li > .ptr-tag {grid-column:2;justify-self:end}
+#strategyWorkflow .ptr-rows li > b.ptr-muted {font-weight:400;color:var(--sw-muted)}
+#strategyWorkflow .ptr-rows li:last-child {border-bottom:0}
+#strategyWorkflow .ptr-rows li[data-emphasis] {background:#f1f7fc;padding-inline:8px;color:var(--sw-ink)}
+#strategyWorkflow .ptr-rows li[data-emphasis] b {color:#105c9b}
+#strategyWorkflow .ptr-rows li[data-emphasis=gain] b {color:#b82c41}
+#strategyWorkflow .ptr-rows li[data-emphasis=loss] b {color:#087b5e}
+#strategyWorkflow .ptr-receipt {max-height:310px}
+#strategyWorkflow .ptr-receipt :is(th,td) {padding:8px 10px}
+#strategyWorkflow .ptr-receipt td:first-child {min-width:0;white-space:nowrap}
+#strategyWorkflow .ptr-chart {min-width:0;display:grid;gap:6px}
+#strategyWorkflow .ptr-chart svg {display:block;width:100%;height:175px;background:#f8fbff;border:1px solid #e1ebf5;border-radius:7px}
+#strategyWorkflow .ptr-chart input[type=range] {padding:0;min-height:25px;accent-color:var(--sw-blue);border:0;background:none}
+#strategyWorkflow .ptr-chart-labels,#strategyWorkflow .ptr-legend {display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--sw-muted)}
+#strategyWorkflow .ptr-legend {justify-content:flex-start;gap:12px}
+#strategyWorkflow .ptr-legend span {display:inline-flex;align-items:center;gap:6px}
+#strategyWorkflow .ptr-legend i {display:inline-block;width:15px;border-top:2px solid #176db9}
+#strategyWorkflow .ptr-legend :is([data-series=buy],[data-series=sell]) i {width:8px;height:8px;border:0;border-radius:50%;background:#c13446}
+#strategyWorkflow .ptr-panel .ptr-error {color:#a52439}
+#strategyWorkflow .ptr-panel > p {margin:0;color:var(--sw-muted);font-size:13px}
+#strategyWorkflow .ptr-filters button {min-height:34px}
+#strategyWorkflow .ptr-banner > div:first-child {min-width:0}
+#strategyWorkflow .ptr-banner p {margin:4px 0 0;color:var(--sw-muted);font-size:13px}
+#strategyWorkflow .ptr-rows li > b {text-align:right;overflow-wrap:anywhere;font-weight:600;color:var(--sw-ink)}
+#strategyWorkflow .ptr-daily {max-height:560px}
+#strategyWorkflow .ptr-daily table {min-width:980px}
+#strategyWorkflow .ptr-daily th:first-child {min-width:95px;white-space:nowrap}
+#strategyWorkflow .ptr-daily td:nth-child(2) {white-space:normal;width:38%}
+#strategyWorkflow .ptr-daily td:nth-child(3) {white-space:nowrap}
+#strategyWorkflow .ptr-daily td:last-child {min-width:160px;max-width:210px;white-space:normal}
+#strategyWorkflow .ptr-daily tr[data-tone=selected] > * {background:#fff8e8}
+#strategyWorkflow .ptr-daily tr[data-tone=buy] > * {background:#fff7f5}
+#strategyWorkflow .ptr-daily tr[data-tone=sell] > * {background:#f0faf6}
+#strategyWorkflow .ptr-day-signals {display:grid;gap:6px;min-width:290px;max-width:520px;white-space:normal}
+#strategyWorkflow .ptr-signal {border-left:3px solid #9aafc4;border-radius:4px;padding:6px 8px;background:#f6f9fc}
+#strategyWorkflow .ptr-signal[data-side=buy]:not([data-kind=skipped]) {border-color:#c13446;background:#fff4f2}
+#strategyWorkflow .ptr-signal[data-side=sell]:not([data-kind=skipped]) {border-color:#087b5e;background:#f0faf6}
+#strategyWorkflow .ptr-signal > div {display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#strategyWorkflow .ptr-signal time {margin-left:auto;color:var(--sw-muted);font-size:11px}
+#strategyWorkflow .ptr-signal p {margin:4px 0;font-size:12px;white-space:normal;max-width:430px}
+#strategyWorkflow .ptr-signal small,#strategyWorkflow .ptr-muted {color:var(--sw-muted);font-size:12px}
+#strategyWorkflow .ptr-chart-range {display:grid;grid-template-columns:auto minmax(120px,1fr);gap:12px;align-items:center;color:var(--sw-muted);font-size:12px}
+#strategyWorkflow .ptr-chart-range input {width:100%;accent-color:var(--sw-blue)}
+#strategyWorkflow .ptr-price-readout {display:block;min-height:32px;padding:7px 10px;background:#edf6ff;border-radius:6px;color:#254765;font-size:12px;font-variant-numeric:tabular-nums}
+#strategyWorkflow .ptr-receipt table {min-width:680px}
+#strategyWorkflow .ptr-receipt td {white-space:normal;vertical-align:top}
+#strategyWorkflow .ptr-controls.ptr-monitor {grid-template-columns:repeat(2,minmax(0,1fr))}
+#strategyWorkflow .ptr-tag[data-tone=selected] {background:#ffe9ad;color:#79500a}
+#strategyWorkflow .ptr-signal[data-kind=selected] {border-color:#cc9012;background:#fff8e3}
+#strategyWorkflow .ptr-signal summary {cursor:pointer;color:#175d96;font-size:12px;margin-top:5px}
+#strategyWorkflow .ptr-daily :is(td,th) {padding:10px 12px}
+#strategyWorkflow .ptr-daily tbody th {position:static;vertical-align:top}
+#strategyWorkflow .ptr-daily tbody td {vertical-align:top}
+#strategyWorkflow .ptr-legend [data-series=sell] i {background:#087b5e}
+#strategyWorkflow .ptr-banner > strong {margin-left:auto}
+#strategyWorkflow #swReviewWarning {margin-bottom:12px}
+#strategyWorkflow #swContent > details > summary {cursor:pointer;font-weight:600;color:#175d96}
+#strategyWorkflow .ptr-section > div,#strategyWorkflow .ptr-content {grid-template-columns:minmax(0,1fr)}
+@container (max-width:780px) {
+  #strategyWorkflow :is(.ptr-controls,.ptr-controls.ptr-monitor,.ptr-sections) {grid-template-columns:minmax(0,1fr)}
+  #strategyWorkflow .ptr-section > div {padding:10px}
+}
+@container (max-width:420px) {
+  #strategyWorkflow .ptr-panel {padding:13px}
+}
