@@ -35,8 +35,8 @@ export function createSourceCatalog({ projectRoot, now = () => new Date() }) {
       unresolved_codes: saved.tdx_codes.filter(code => !all.has(code)), stocks: current.stocks.map(describe),
       categories: [
         { id: 'web', name: '现有网络行情', state: 'existing_pipeline', codes: current.stocks.filter(stock => stock.quote).map(stock => stock.code),
-          providers: ['sina.quote', 'tencent.quote', 'sina.minute', 'eastmoney.minute'],
-          note: '现有报价和分钟通道；实时成功与否请看采集监控。本分类不代表来源均成功。' },
+          providers: ['eastmoney.daily.qfq', 'tencent.daily.qfq', 'sina.daily.qfq', 'sina.quote', 'tencent.quote', 'eastmoney.quote', 'sina.minute', 'eastmoney.minute'],
+          note: '模拟盘优先核对新浪与腾讯的报价，缺报时尝试东方财富。前复权日线和分钟各按已保存的股票范围采集。' },
         { id: 'tdx', name: '通达信 · pytdx直连', state: 'not_connected', configured: selected.length === saved.tdx_codes.length,
           enabled: false, quote_target_seconds: 3, minute_target_seconds: 60, codes: selected,
           providers: ['tdx.quote', 'tdx.minute'],

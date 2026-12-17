@@ -257,8 +257,13 @@ export function createPaperIntradayTrader({
       if(state.lastDecisionAt&&Date.parse(stamp())-Date.parse(state.lastDecisionAt)<state.minSignalIntervalMs)return status();
       const plan=makePlan(current,signal);
       const required=new Set([...signal.portfolio.map(row=>row.symbol),...(current.positions||[]).filter(row=>row.qty>0).map(row=>row.code)]);
-      const source=batch.providers?.find(row=>row.provider===state.provider);
-      for(const code of required){const quote=current.quotes.find(row=>row.code===code),incoming=source?.data?.find(row=>row.code===code);if(!current.lastSnapshot?.acceptedCodes?.includes(code)||!incoming||Date.parse(incoming.source_time)!==Date.parse(quote?.sourceTime))plan.skipped.push({code,reason:'本轮行情未通过账户校验，等待完整新样本'});}
+      for(const code of required){
+        const quote=current.quotes.find(row=>row.code===code);
+        const incoming=provider=>batch.providers?.find(row=>row.provider===provider)?.data?.find(q=>q.code===code);
+        if(!current.lastSnapshot?.acceptedCodes?.includes(code)||!incoming(quote?.crossCheckProvider)||
+           Date.parse(incoming(quote?.quoteSource)?.source_time)!==Date.parse(quote?.sourceTime))
+          plan.skipped.push({code,reason:'本轮行情未通过账户校验，等待完整新样本'});
+      }
       if(plan.skipped.length){state.lastPlan={signalId:signal.signal_id,...plan,result:'waiting'};state.lastError=null;state.lastEvent={at:stamp(),result:'waiting',signalId:signal.signal_id,detail:plan.skipped.map(row=>row.code+' '+row.reason).join('；')};state.revision++;save();return status();}
       if(!current.tradingEnabled)current=desk.action({account_id:current.id,expected_revision:current.revision,request_id:`intraday-enable-${current.id}-${current.revision}`,action:'resume-trading'});
       if(!current.signalsEnabled)current=desk.action({account_id:current.id,expected_revision:current.revision,request_id:`intraday-signals-${current.id}-${current.revision}`,action:'signals',enabled:true});
@@ -333,7 +338,7 @@ export function createPaperIntradayTrader({
     if (state.running) throw Error('盘中策略执行已经开启');
     generation++;
     state = { ...state, enabled: true, running: true, accountId: current.id, strategyId: body.strategy_id, provider, codes: current.quotes.map(quote => quote.code),lastDecisionAt:null,consumedSignals:state.accountId===current.id&&state.strategyId===body.strategy_id?state.consumedSignals:[],revision: state.revision + 1 };
-    const batch = marketCenter.cachedBatch(state.codes);
+    const batch = marketCenter.cachedBatch(state.codes,{currentOnly:true});
     try{await consume(batch,{manual:true});}finally{pause('单次策略检查结束');}
     return status();
   }

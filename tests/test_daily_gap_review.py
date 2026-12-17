@@ -100,6 +100,25 @@ class GapReviewTests(unittest.TestCase):
         self.assertEqual(read_json(self.root/'daily-gap-review/budget.json')['attempts'],12)
         self.assertTrue(state['stocks'][0]['retryable'])
 
+    def test_every_extra_page_uses_the_daily_budget_and_stops_before_limit(self):
+        budget = self.root/'daily-gap-review/budget.json'
+        atomic_json(budget, {'day':'2026-11-24', 'attempts':9, 'limit':12})
+        provider = self.provider
+        pages = []
+        def paged(source, code, name, start, end, timeout, session):
+            if source == 'tencent':
+                for _ in range(2):
+                    session.wait_for_daily_page(source)
+                    pages.append(read_json(budget)['attempts'])
+            return provider(source, code, name, start, end, timeout, session)
+        self.provider = paged
+        result = self.run_review()
+        self.assertEqual(pages, [12])
+        self.assertEqual(result['network_attempts'], 3)
+        self.assertEqual(result['stocks'][0]['observations'][-1]['state'], 'deferred')
+        self.assertEqual(result['sources']['tencent']['extra_requests'], 1)
+        self.assertEqual(result['sources']['tencent']['failures'], 0)
+
     def test_at_most_three_symbols_per_batch_and_queued_fourth_resumes(self):
         self.config['managed_symbols']=[{'code':f'00200{i}','name':'fixture'} for i in range(4)]
         for s in self.config['managed_symbols']:self.seed(s['code'])

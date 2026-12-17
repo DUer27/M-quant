@@ -9,15 +9,32 @@ from pathlib import Path
 import requests
 
 
+class DailySourceLag(ValueError):
+    """The provider answered with data, but the requested close is missing."""
+
+    def __init__(self, latest_date, target_date):
+        self.latest_date, self.target_date = latest_date, target_date
+        super().__init__(f"日线截至 {latest_date}，未覆盖目标交易日 {target_date}")
+
+
+class _CoolingDown(Exception):
+    """Another worker received a refusal while we were paging."""
+
+
+class RequestDeferred(Exception):
+    """A collector's local budget or trading-hours policy postponed a page."""
+
+
 class SourceManager:
     sources = ("eastmoney", "tencent", "sina")
 
     def __init__(self, config, fetch_source, runtime=None, run_id=None, validator=None,
                  clock=time.time, monotonic=time.monotonic, sleep=time.sleep,
-                 session_factory=requests.Session):
+                 session_factory=requests.Session, before_request=None):
         self.config, self.fetch_source, self.validator = config, fetch_source, validator
         self.clock, self.monotonic, self.sleep = clock, monotonic, sleep
         self.session_factory = session_factory
+        self.before_request = before_request
         self.runtime = Path(runtime) if runtime else None
         self.event_path = self.runtime / "requests" / (run_id + ".jsonl") if self.runtime and run_id else None
         self.lock = threading.RLock()
@@ -27,7 +44,8 @@ class SourceManager:
         self.sessions = []
         self.probing = set()
         self.health = {}
-        self.stats = {source: {"requests": 0, "successes": 0, "failures": 0,
+        self.stats = {source: {"requests": 0, "successes": 0, "failures": 0, "lagged": 0,
+                              "extra_requests": 0,
                               "request_seconds": 0.0, "wait_seconds": 0.0,
                               "validation_seconds": 0.0,
                               "skipped": 0} for source in self.sources}
@@ -59,17 +77,26 @@ class SourceManager:
         # requests.Session is intentionally not shared between worker threads.
         if not hasattr(self.local, "session"):
             self.local.session = self.session_factory()
+            self.local.session.wait_for_daily_page = self.wait_for_page
             with self.lock:
                 self.sessions.append(self.local.session)
         return self.local.session
 
     def order(self):
+        now = self.clock()
         def score(source):
             h = self.health[source]
-            if h.get("blocked_until", 0) and h["blocked_until"] <= self.clock():
+            if h.get("blocked_until", 0) and h["blocked_until"] <= now:
                 return -1  # a single recovery probe is allowed, rather than permanent exclusion
             attempts = h.get("successes", 0) + h.get("failures", 0)
             penalty = 30 * h.get("failures", 0) / max(attempts, 1)
+            # A lone old failure otherwise permanently excludes a repaired source.
+            age = max(0, now - h.get("last_failure_at", now))
+            penalty *= max(0, 1 - age / 86400)
+            lag = h.get("last_lag", {}).get("at")
+            if (lag is not None and lag > h.get("last_success_at", 0)
+                    and now - lag < self.config.get("source_cooldown_seconds", 300)):
+                penalty += 30  # prefer another provider, but this one remains eligible
             return h.get("latency_ewma", 5.0) + penalty
         with self.lock:
             return sorted(self.sources, key=score)
@@ -95,10 +122,25 @@ class SourceManager:
             self.last_request[source] = self.monotonic()
         return self.monotonic() - started
 
+    def wait_for_page(self, source):
+        # Continue using the same per-provider gate across all download threads.
+        self.local.page_wait = getattr(self.local, "page_wait", 0) + self.wait(source)
+        with self.lock:
+            if self.health[source].get("blocked_until", 0) > self.clock():
+                raise _CoolingDown()
+            if self.before_request:
+                self.before_request()
+            self.stats[source]["extra_requests"] += 1
+
     def record(self, source, code, attempt, started, waited, error=None, request_seconds=None):
         total = self.monotonic() - started
         elapsed = total if request_seconds is None else request_seconds
         validation = max(0, total - elapsed)
+        # Additional pages wait inside fetch_source. Count the delay as queue time.
+        page_wait = getattr(self.local, "page_wait", 0)
+        self.local.page_wait = 0
+        waited += page_wait
+        elapsed = max(0, elapsed - page_wait)
         event = {"at": self.clock(), "code": code, "source": source, "attempt": attempt,
                  "ok": error is None, "request_seconds": round(elapsed, 4),
                  "wait_seconds": round(waited, 4), "validation_seconds": round(validation, 4)}
@@ -110,12 +152,25 @@ class SourceManager:
             stats["validation_seconds"] += validation
             h["latency_ewma"] = elapsed * 0.3 + h.get("latency_ewma", elapsed) * 0.7
             self.probing.discard(source)
+            if error is None or isinstance(error, DailySourceLag):
+                # A valid response breaks the failure streak. Do not cancel an
+                # active 403/429 cooldown imposed by another in-flight request.
+                if h.get("blocked_until", 0) <= event["at"]:
+                    h["consecutive_failures"] = 0
+                    h["blocked_until"] = 0
             if error is None:
                 stats["successes"] += 1
                 h["successes"] = h.get("successes", 0) + 1
-                h["consecutive_failures"] = 0
-                h["blocked_until"] = 0
                 h["last_success_at"] = self.clock()
+            elif isinstance(error, DailySourceLag):
+                stats["lagged"] += 1
+                h["lagged"] = h.get("lagged", 0) + 1
+                event.update(state="lagging", reason=str(error), latest_date=error.latest_date,
+                             target_date=error.target_date)
+                h["last_lag"] = {key: event[key] for key in ("at", "code", "latest_date", "target_date")}
+            elif isinstance(error, (_CoolingDown, RequestDeferred)):
+                stats["skipped"] += 1
+                event["state"] = "deferred" if isinstance(error, RequestDeferred) else "cooling_down"
             else:
                 stats["failures"] += 1
                 h["failures"] = h.get("failures", 0) + 1
@@ -159,12 +214,22 @@ class SourceManager:
                 started = self.monotonic()
                 fetched = None
                 try:
+                    if self.before_request:
+                        self.before_request()
                     frame = self.fetch_source(source, code, name, start, end, timeout, self.session())
                     fetched = self.monotonic() - started
                     if self.validator:
                         frame = self.validator(frame, code)
                 except Exception as error:
                     self.record(source, code, attempt + 1, started, waited, error, fetched)
+                    if isinstance(error, RequestDeferred):
+                        raise
+                    if isinstance(error, DailySourceLag):
+                        errors.append(source + ": " + str(error))
+                        break
+                    if isinstance(error, _CoolingDown):
+                        errors.append(source + ": cooling down")
+                        break
                     errors.append(source + ": " + type(error).__name__)
                     if attempt < retries:
                         self.sleep(min(attempt + 1, 2))
@@ -180,5 +245,6 @@ class SourceManager:
                              "validation_seconds": round(stats["validation_seconds"], 3),
                              "cooldown_remaining_seconds": max(0, round(self.health[source].get("blocked_until", 0) - self.clock())),
                              "blocked_until": self.health[source].get("blocked_until", 0),
-                             "last_error": self.health[source].get("last_error")}
+                             "last_lag": self.health[source].get("last_lag"),
+                             "last_error": self.health[source].get("last_error") if stats["failures"] else None}
                     for source, stats in self.stats.items()}

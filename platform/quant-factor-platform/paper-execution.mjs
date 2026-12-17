@@ -45,6 +45,8 @@ function initializePaperExecution({source='virtual',codes=['SIM001','SIM002','SI
 }
 function quoteProblem(s,code,now=s.clock) {
   const q=s.quotes[code];if(!q)return '尚未收到该股行情';
+  if(s.executionPolicy&&s.lastSnapshot?.rejected?.some(r=>r.code===code))
+    return '本轮行情未通过核验，等待新报价';
   const age=Date.parse(now)-Date.parse(q.sourceTime);if(age>s.risk.maxQuoteAgeMs||age< -s.risk.futureToleranceMs)return '行情已过期或源时钟超前';
   if(q.status!=='trading'||q.phase!=='continuous')return '证券状态或交易阶段不允许连续撮合';
   if(paperDay(q.sourceTime)!==s.day)return '行情日期与当前模拟日不一致';

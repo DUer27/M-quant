@@ -4,6 +4,8 @@ import {mkdtempSync,writeFileSync,rmSync,mkdirSync} from 'node:fs';
 import {randomUUID} from 'node:crypto';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
+import {createQuoteRouter} from '../paper-quote-router.mjs';
+import {createMarketCenter} from '../market-center.mjs';
 import {createPaperAutomation} from '../paper-automation.mjs';
 import {createStrategyFlow,strategyPool} from '../paper-strategy-flow.mjs';
 import {centerBatch} from './paper-quote-fixtures.mjs';
@@ -136,7 +138,7 @@ test('independent quote cadence fills between decisions and holds old positions 
   assert.equal(f.lane().summary.closed,1);
 });
 
-test('loss of quote service disarms both sides and cancels open reservations',async t=>{
+test('a local quote store failure still disarms both sides and cancels reservations',async t=>{
   const f=fixture(t);
   f.create();f.start();
   assert.ok((await f.tick()).account.reservedCash>0);
@@ -270,14 +272,14 @@ test('403 and 429 respect provider cooldown; no opposite-side fallback, even dur
   }
 });
 
-test('source mismatch or stale prices cannot place orders; total outage disarms both switches',async t=>{
+test('mismatch, stale prices and total outage block new orders while monitoring continues',async t=>{
   const f=fixture(t),fetch=f.options.fetchQuotes;
   let i=0;
   f.options.fetchQuotes=async codes=>{
     const b=await fetch(codes);
     if(++i===1)b.providers[1].data[0].last+=1;
     else if(i===2)for(const p of b.providers)p.data[0].source_time='2026-12-02T01:29:00Z';
-    else for(const p of b.providers)Object.assign(p,{data:[],error:'Timeout'});
+    else if(i===3)for(const p of b.providers)Object.assign(p,{data:[],error:'Timeout'});
     return b;
   };
   f.boot();f.create();f.start();
@@ -288,10 +290,12 @@ test('source mismatch or stale prices cannot place orders; total outage disarms 
   assert.equal(stale.sync.health.verified,0);
   assert.deepEqual(stale.observations,{});
   assert.match(stale.detail,/过期/);
-  const stopped=await f.tick();
-  assert.match(stopped.detail,/双源均不可用/);
-  assert.equal(stopped.running||stopped.autoBuy||stopped.autoSell,false);
-  assert.equal(stopped.account.orders.length,0);
+  const waiting=await f.tick();
+  assert.match(waiting.detail,/暂停交易并自动重试/);
+  assert.ok(waiting.running&&waiting.autoBuy&&waiting.autoSell);
+  assert.equal(waiting.account.orders.length,0);
+  assert.equal((await f.tick()).account.orders.length,1);
+  assert.equal((await f.tick()).account.trades.length,1);
 });
 
 test('Tencent-only mode keeps a legacy dynamic account and trades only after a new volume interval',async t=>{
@@ -354,4 +358,83 @@ test('Tencent-only ignores Sina, rejects invalid data and stops if Tencent fails
   assert.equal(stopped.autoSell,false);
   assert.match(stopped.detail,/腾讯单源不可用/);
   assert.equal(stopped.account.orders.length,0);
+});
+
+// Exercise the production router, store, quote pump and paper desk together.
+function routedFixture(t){
+  const f=fixture(t),{now,projectRoot}=f.options,offline=new Set(),calls=[];
+  const fetchQuotes=createQuoteRouter({now,fetchProvider:async(codes,{onlyProvider:provider})=>{
+    calls.push(provider);
+    if(offline.has(provider))throw Error('ReadTimeout');
+    const b=centerBatch(now().toISOString(),100000+10000*now().getUTCSeconds());
+    const feed=b.providers[provider==='sina'?0:1];
+    feed.provider=provider;
+    feed.data=codes.map(code=>({...feed.data[0],code,source:provider+'.quote'}));
+    return {...b,codes,providers:[feed]};
+  }});
+  const hub=createMarketCenter({projectRoot,now,fetchQuotes,timers:false});
+  t.after(()=>hub.dispose());
+  f.options.marketCenter=hub;
+  f.options.fetchQuotes=hub.requestQuotes;
+  f.boot();f.create();f.start();
+  return {...f,offline,hub,calls};
+}
+for(const down of ['sina','tencent'])test('dynamic account uses Eastmoney after losing '+down+' and returns to normal without replay',async t=>{
+  const f=routedFixture(t);
+  f.offline.add(down);
+  const first=await f.tick(),q=first.account.quotes[0];
+  assert.equal(first.sync.health.verified,1,first.detail);
+  assert.deepEqual(first.sync.health.problems,{});
+  assert.equal(q.quoteSource,down==='sina'?'tencent':'sina');
+  assert.equal(q.crossCheckProvider,'eastmoney');
+  assert.deepEqual(first.observations,{});
+  assert.ok(first.running&&first.autoBuy&&first.autoSell);
+  assert.equal(first.account.orders.length,1);
+  assert.equal(first.account.trades.length,0);
+  const filled=await f.tick();
+  assert.equal(filled.account.trades[0].crossCheckProvider,'eastmoney');
+  assert.equal(f.hub.latest({provider:'eastmoney'}).records.length,1);
+  f.offline.clear();
+  const normal=await f.tick();
+  assert.equal(normal.account.quotes[0].crossCheckProvider,'tencent');
+  assert.equal(normal.account.quotes[0].baselineReset,true);
+  assert.deepEqual(f.calls,['sina','tencent','eastmoney','sina','tencent','eastmoney','sina','tencent']);
+  assert.equal(normal.account.orders.length,1);
+  assert.equal(normal.account.trades.length,1);
+  assert.ok(normal.account.integrity.ok);
+});
+
+test('single and total loss preserve the pending order, invalidate the last pair and wait for a new interval',async t=>{
+  const f=routedFixture(t),first=await f.tick();
+  f.offline.add('sina');f.offline.add('eastmoney');
+  const single=await f.tick();
+  assert.equal(single.observations['000001'].provider,'腾讯');
+  assert.equal(single.sync.health.verified,0);
+  assert.equal(single.account.trades.length,0);
+  assert.ok(single.account.quotes[0].problem);
+  assert.equal(f.hub.latest({provider:'sina'}).records.length,1);
+  assert.deepEqual(f.hub.cachedBatch(['000001'],{currentOnly:true}).providers.map(p=>p.data.length),[0,1,0]);
+  f.offline.add('tencent');
+  const outage=await f.tick();
+  assert.ok(outage.running&&outage.autoBuy&&outage.autoSell&&outage.sync.health.outage);
+  assert.deepEqual(outage.observations,{});
+  assert.equal(outage.account.reservedCash,first.account.reservedCash);
+  assert.equal(outage.account.orders[0].status,'待成交');
+  f.offline.clear();
+  const base=await f.tick();
+  assert.equal(base.account.quotes[0].baselineReset,true);
+  assert.equal(base.account.trades.length,0);
+  const filled=await f.tick();
+  assert.equal(filled.account.trades.length,1);
+  assert.equal(filled.account.trades[0].orderId,first.account.orders[0].id);
+  const before=filled.account.positions[0].qty;
+  for(const p of ['sina','tencent','eastmoney'])f.offline.add(p);
+  const lost=await f.tick();
+  assert.equal(lost.account.positions[0].qty,before);
+  assert.equal(lost.account.trades.length,1);
+  f.act('pause');f.offline.clear();
+  const paused=await f.tick(60);
+  assert.ok(!paused.running&&!paused.autoBuy&&!paused.autoSell);
+  assert.equal(paused.account.trades.length,1);
+  assert.ok(paused.account.integrity.ok);
 });

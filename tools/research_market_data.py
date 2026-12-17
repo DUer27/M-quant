@@ -23,8 +23,8 @@ import numpy as np
 import pandas as pd
 import requests
 
-from market_data_refresh import (CHINA, atomic_json, expected_trade_date, normalize_sina,
-                                 read_json, validate_history)
+from market_data_refresh import (CHINA, atomic_json, eastmoney_daily_frame, expected_trade_date,
+                                 normalize_sina, read_json, validate_history)
 from research_data_snapshot import (_check_manifest, _read_bars, canonical_json,
                                     validate_published_origin)
 
@@ -102,18 +102,7 @@ def eastmoney_bars(code, name, start, end, timeout, session, call):
                 "fields2": "f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61",
                 "klt": "101", "fqt": "1", "beg": start.replace("-", ""), "end": end.replace("-", "")},
         headers={"User-Agent": "Mozilla/5.0 M-quant daily research"}, timeout=(5, timeout))
-    payload = response.json()
-    stock = payload.get("data") if isinstance(payload, dict) else None
-    if not isinstance(stock, dict) or str(payload.get("rc", 0)) != "0":
-        raise ResearchError("东方财富未返回有效的个股日线响应。")
-    if stock.get("code") != code or str(stock.get("market")) != market:
-        raise ResearchError("东方财富返回的股票代码或证券市场与请求不一致。")
-    keys = ["date", "open", "close", "high", "low", "volume", "amount",
-            "amplitude", "change_pct", "change_amount", "turnover"]
-    rows = stock.get("klines")
-    if not isinstance(rows, list) or not rows:
-        raise ResearchError("东方财富未返回请求区间的日线。")
-    frame = pd.DataFrame([row.split(",") for row in rows], columns=keys)
+    frame = eastmoney_daily_frame(response.json(), code, market, error_type=ResearchError)
     frame["code"], frame["name"] = code, name
     frame["source"], frame["adjust"] = "eastmoney.daily.qfq", "qfq"
     return frame

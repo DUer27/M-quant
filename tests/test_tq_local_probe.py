@@ -4,6 +4,7 @@ import json
 import sys
 import tempfile
 import unittest
+import requests
 from datetime import datetime
 from pathlib import Path
 
@@ -105,7 +106,40 @@ class TqLocalTests(unittest.TestCase):
             cached=(Path(tmp)/'last-sample.json').read_bytes()
             result=collect(snapshot(),Path(tmp),session_factory=Closed,clock=lambda:NOW)
             self.assertEqual(result['state'],'failed');self.assertEqual(result['coverage']['quotes'],0)
+            self.assertEqual(result['failure_kind'],'connection')
+            self.assertIn('127.0.0.1:17709',result['error'])
+            self.assertIn('启动并登录',result['error'])
+            self.assertEqual(set(result['capabilities'].values()),{'unavailable'})
             self.assertEqual(cached,(Path(tmp)/'last-sample.json').read_bytes())
+
+    def test_request_connection_failures_remain_distinct_from_timeouts_and_permissions(self):
+        for error,kind in [(requests.ConnectionError('closed'),'connection'),(requests.ConnectTimeout('late'),'timeout')]:
+            class Offline(Session):
+                def post(self,*args,**kwargs):raise error
+            with tempfile.TemporaryDirectory() as tmp:
+                result=collect(snapshot(),Path(tmp),session_factory=Offline,clock=lambda:NOW)
+                self.assertEqual(result['failure_kind'],kind)
+                self.assertEqual(result['state'],'failed')
+                self.assertIn('127.0.0.1:17709',result['error'])
+                self.assertFalse((Path(tmp)/'last-sample.json').exists())
+
+    def test_healthy_price_and_minute_samples_cannot_mask_a_missing_daily_series(self):
+        class WithMinutes(Session):
+            def post(self,url,json,timeout):
+                response=super().post(url,json,timeout)
+                if json['params'].get('period')=='1m':
+                    series={**daily(),'Time':['100000']}
+                    response.data['result']={'ErrorId':'0','Value':{'000001.SZ':series}}
+                if json['params'].get('period')=='1d' and self.missing_daily:
+                    response.data['result']={'ErrorId':'0','Value':{}}
+                return response
+        for missing,state in [(True,'partial'),(False,'sample_available')]:
+            with tempfile.TemporaryDirectory() as tmp:
+                session=WithMinutes();session.missing_daily=missing
+                result=collect(snapshot(),Path(tmp),session_factory=lambda:session,clock=lambda:NOW)
+                self.assertEqual(result['state'],state)
+                self.assertEqual(result['coverage'],{'quotes':1,'minutes':1,'daily':int(not missing),'total':1})
+                self.assertNotIn('error',result)
 
     def test_source_fields_cannot_redirect_local_requests_or_select_trading_methods(self):
         cfg=snapshot();cfg.update(endpoint='http://example.invalid/',method='order_stock')

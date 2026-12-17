@@ -9,7 +9,7 @@ from pathlib import Path
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from market_data_sources import SourceManager
+from market_data_sources import DailySourceLag, SourceManager
 
 
 class FakeSession:
@@ -79,6 +79,63 @@ class ProviderTests(unittest.TestCase):
         with self.manager(fetch, validator=validate) as manager:
             self.assertEqual(self.get(manager)["source"], "tencent")
             self.assertEqual(manager.summary()["eastmoney"]["failures"], 1)
+
+    def test_yesterdays_failure_does_not_permanently_demote_a_fast_source(self):
+        with self.manager(self.fetch) as manager:
+            manager.health["eastmoney"].update(failures=1, last_failure_at=self.time,
+                                               last_error="ConnectionError", latency_ewma=.2)
+            self.assertNotEqual(manager.order()[0], "eastmoney")
+            self.time += 86400
+            self.assertEqual(manager.order()[0], "eastmoney")
+            self.assertIsNone(manager.summary()["eastmoney"]["last_error"])
+            self.assertEqual(manager.health["eastmoney"]["failures"], 1)
+
+    def test_lag_is_recorded_without_retry_or_breaker_and_falls_back(self):
+        def fetch(source, *args):
+            self.calls.append(source)
+            if source == "eastmoney":
+                raise DailySourceLag("2026-11-23", "2026-11-24")
+            return source
+        with self.manager(fetch) as manager:
+            self.assertEqual(self.get(manager, retries=2), "tencent")
+            self.assertEqual(self.calls, ["eastmoney", "tencent"])
+            self.assertEqual(manager.order()[0], "tencent")
+            self.assertTrue(manager.claim("eastmoney"))
+            source = manager.summary()["eastmoney"]
+            self.assertEqual((source["lagged"], source["successes"], source["failures"]), (1, 0, 0))
+            self.assertEqual(source["last_lag"], {"code": "000001", "at": 1000.0,
+                                                  "latest_date": "2026-11-23", "target_date": "2026-11-24"})
+            self.assertNotIn("last_success_at", manager.health["eastmoney"])
+            self.assertNotIn("last_failure_at", manager.health["eastmoney"])
+        event = json.loads((self.runtime / "requests/fixture.jsonl").read_text(encoding="utf-8").splitlines()[0])
+        self.assertFalse(event["ok"])
+        self.assertEqual(event["state"], "lagging")
+        self.assertEqual(event["latest_date"], "2026-11-23")
+        self.assertEqual(event["target_date"], "2026-11-24")
+        with self.manager(fetch) as reopened:
+            self.assertEqual(reopened.health["eastmoney"]["last_lag"], source["last_lag"])
+
+    def test_all_sources_behind_target_never_deliver_an_old_bar_or_trip_the_breaker(self):
+        def fetch(*args):
+            raise DailySourceLag("2026-11-23", "2026-11-24")
+        with self.manager(fetch) as manager:
+            for _ in range(3):
+                with self.assertRaisesRegex(RuntimeError, "2026-11-23.*2026-11-24"):
+                    self.get(manager, retries=2)
+            for stats in manager.summary().values():
+                self.assertEqual((stats["requests"], stats["lagged"], stats["blocked_until"]), (3, 3, 0))
+
+    def test_page_calls_obey_common_gate_and_late_responses_do_not_clear_other_workers_denial(self):
+        with self.manager(self.fetch) as manager:
+            session = manager.session()
+            manager.wait("tencent")
+            session.wait_for_daily_page("tencent")
+            self.assertAlmostEqual(self.time, 1000.6)
+            manager.health["tencent"]["blocked_until"] = self.time + 30
+            manager.record("tencent", "000001", 1, self.time, 0, DailySourceLag("2026-11-23", "2026-11-24"))
+            self.assertFalse(manager.claim("tencent"))
+            self.assertEqual(manager.summary()["tencent"]["extra_requests"], 1)
+            self.assertAlmostEqual(manager.summary()["tencent"]["wait_seconds"], .6)
 
     def test_all_failures_are_bounded_and_circuit_is_persisted(self):
         def fail(*args):

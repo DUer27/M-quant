@@ -64,7 +64,11 @@ export function mountMarketDataPanel({ isVisible = () => true,onAllMarketStatus=
       paragraph(list, `阶段耗时：交易日历 ${duration(t.calendar_seconds)}；采集与缓存校验 ${duration(t.acquisition_seconds)}；保存快照 ${duration(t.snapshot_seconds)}；观察计算 ${duration(t.signals_seconds)}。校验累计工作量 ${duration(t.validation_worker_seconds)}（并发任务之和，不能与总耗时相加）。`);
       for (const [source, m] of Object.entries(metrics.sources || {})) {
         const cooldown = m.blocked_until ? Math.max(0, Math.ceil(m.blocked_until - Date.now() / 1000)) : 0;
-        paragraph(list, `${sourceNames[source] || source}：请求 ${m.requests}次，成功 ${m.successes}次，失败 ${m.failures}次；请求累计 ${duration(m.request_seconds)}，排队累计 ${duration(m.wait_seconds)}；冷却跳过 ${m.skipped}次${cooldown ? `，约${cooldown}秒后可探测恢复` : ''}${m.last_error ? `；最近异常 ${m.last_error}` : ''}。`);
+        const pages = m.extra_requests ? `，另有分页请求 ${m.extra_requests}次` : '';
+        const lag = m.lagged ? `，日线滞后 ${m.lagged}次` : '';
+        const latest = m.lagged && m.last_lag
+          ? ` 最近滞后的 ${m.last_lag.code} 日线截至 ${m.last_lag.latest_date}，目标为 ${m.last_lag.target_date}。` : '';
+        paragraph(list, `${sourceNames[source] || source} 采集 ${m.requests}次${pages}，成功 ${m.successes}次${lag}，失败 ${m.failures}次。请求累计 ${duration(m.request_seconds)}，排队累计 ${duration(m.wait_seconds)}。冷却跳过 ${m.skipped}次${cooldown ? `，约${cooldown}秒后可探测恢复` : ''}${m.last_error ? `，最近异常 ${m.last_error}` : ''}。${latest}`);
       }
     } else paragraph(list, '此轮早于耗时记录升级，没有可用于速度比较的详细指标。');
     if (status.active_queue) paragraph(list, `正在处理：${status.active_queue === 'backfill' ? '新增股票历史补齐队列' : '已有股票更新队列'}`);

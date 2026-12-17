@@ -24,7 +24,9 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 import numpy as np
-from market_data_sources import SourceManager
+import requests
+from market_data_sources import DailySourceLag, SourceManager
+from tencent_daily_history import tencent_daily_rows
 
 ROOT = Path(__file__).resolve().parents[1]
 CHINA = ZoneInfo("Asia/Shanghai")
@@ -107,31 +109,70 @@ def expected_trade_date(dates, now, completed_bar_after):
     return max(eligible)
 
 
+def eastmoney_daily_frame(payload, code, market, *, error_type=ValueError):
+    """Check the provider's security identity before attaching local stock labels."""
+    stock = payload.get("data") if isinstance(payload, dict) else None
+    if not isinstance(stock, dict) or str(payload.get("rc")) != "0":
+        raise error_type("东方财富未返回有效的个股日线响应。")
+    if stock.get("code") != code or str(stock.get("market")) != market:
+        raise error_type("东方财富返回的股票代码或证券市场与请求不一致。")
+    rows = stock.get("klines")
+    if not isinstance(rows, list) or not rows:
+        raise error_type("东方财富未返回请求区间的日线。")
+    keys = ["date", "open", "close", "high", "low", "volume", "amount",
+            "amplitude", "change_pct", "change_amount", "turnover"]
+    if any(not isinstance(row, str) or row.count(",") != len(keys) - 1 for row in rows):
+        raise error_type("东方财富日线字段数量与请求不符。")
+    return pd.DataFrame([row.split(",") for row in rows], columns=keys)
+
+
 def fetch_source(source, code, name, start, end, timeout, session):
     headers = {"User-Agent": "Mozilla/5.0 M-quant daily research"}
     if source == "eastmoney":
-        secid = ("1" if code.startswith("6") else "0") + "." + code
+        market = "1" if code.startswith("6") else "0"
+        secid = market + "." + code
         response = session.get("https://push2his.eastmoney.com/api/qt/stock/kline/get", params={"secid": secid, "fields1": "f1,f2,f3,f4,f5,f6", "fields2": "f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61", "klt": "101", "fqt": "1", "beg": start.replace("-", ""), "end": end.replace("-", "")}, headers=headers, timeout=(5, timeout))
         response.raise_for_status()
-        rows = (response.json().get("data") or {}).get("klines") or []
-        frame = pd.DataFrame([row.split(",") for row in rows], columns=["date", "open", "close", "high", "low", "volume", "amount", "amplitude", "change_pct", "change_amount", "turnover"])
+        frame = eastmoney_daily_frame(response.json(), code, market)
     elif source == "tencent":
         symbol = ("sh" if code.startswith("6") else "sz") + code
-        response = session.get("https://web.ifzq.gtimg.cn/appstock/app/fqkline/get", params={"param": f"{symbol},day,{start},{end},2000,qfq"}, headers=headers, timeout=(5, timeout))
-        response.raise_for_status()
-        stock = (response.json().get("data") or {}).get(symbol, {})
-        rows = stock.get("qfqday") or stock.get("day") or []
+        rows = tencent_daily_rows(session, symbol, start, end, timeout, headers)
         frame = pd.DataFrame([row[:6] for row in rows], columns=["date", "open", "close", "high", "low", "volume"])
     elif source == "sina":
         completed = subprocess.run([sys.executable, str(Path(__file__).resolve()), '--sina-code', code, '--start', start, '--end', end], capture_output=True, text=True, encoding='utf-8', timeout=max(20, timeout * 3), env=dict(os.environ, PYTHONIOENCODING='utf-8', PYTHONDONTWRITEBYTECODE='1'))
         if completed.returncode:
-            raise ValueError(completed.stderr[-800:])
+            # The SDK runs out of process. Never cache its raw traceback or proxy URL.
+            if completed.returncode == 2:
+                raise requests.Timeout("新浪日线请求超时")
+            if completed.returncode == 3:
+                raise requests.ConnectionError("新浪日线无法连接")
+            if completed.returncode == 4:
+                response = requests.Response()
+                status, _, retry = completed.stdout.strip().partition(" ")
+                if status not in ("403", "429"):
+                    raise requests.ConnectionError("新浪日线请求失败")
+                response.status_code = int(status)
+                if retry.isdigit():
+                    response.headers["Retry-After"] = retry
+                raise requests.HTTPError("新浪日线请求受限", response=response)
+            if "ModuleNotFoundError" in completed.stderr:
+                raise ModuleNotFoundError("新浪日线依赖未安装")
+            raise ValueError("新浪日线数据无法解析")
         frame = normalize_sina(pd.read_json(io.StringIO(completed.stdout)))
         frame['date'] = pd.to_datetime(frame['date']).dt.strftime('%Y-%m-%d')
     else:
         raise ValueError("Unsupported source: " + source)
-    if frame.empty or str(frame["date"].max())[:10] != end:
-        raise ValueError("数据源未返回目标交易日，不能把旧数据标记为更新成功")
+    if frame.empty or frame["date"].isna().any():
+        raise ValueError("数据源未返回有效的日线日期")
+    latest = frame["date"].max()
+    if latest != end:
+        # Only classify a parseable, in-range series as lagging. Bad dates,
+        # bad prices and data after the requested date remain quality errors.
+        days = pd.to_datetime(frame["date"], format="%Y-%m-%d", errors="raise").dt.strftime("%Y-%m-%d")
+        if not days.eq(frame["date"]).all() or days.duplicated().any() or days.min() < start or latest > end:
+            raise ValueError("日线日期格式错误、重复或超出请求范围")
+        validate_prices_and_volume(frame)
+        raise DailySourceLag(latest, end)
     frame["code"], frame["name"] = code, name
     frame["security"] = code + (".XSHG" if code.startswith("6") else ".XSHE")
     frame["source"], frame["adjust"] = source + ".daily.qfq", "qfq"
@@ -157,6 +198,16 @@ def normalize_sina(frame):
     return frame
 
 
+def validate_prices_and_volume(frame):
+    for field in ("open", "close", "high", "low", "volume"):
+        frame[field] = pd.to_numeric(frame[field], errors="raise")
+    prices = frame[["open", "close", "high", "low"]]
+    if not np.isfinite(prices.to_numpy()).all() or (prices <= 0).any().any() or not np.isfinite(frame["volume"].to_numpy()).all() or (frame["volume"] < 0).any():
+        raise ValueError("价格或成交量无效")
+    if (frame["high"] + 1e-8 < prices.max(axis=1)).any() or (frame["low"] - 1e-8 > prices.min(axis=1)).any():
+        raise ValueError("OHLC 高低价关系无效")
+
+
 def validate_history(frame, code, start, end, calendar, minimum):
     frame = frame.copy()
     required = {"date", "code", "open", "close", "high", "low", "volume", "adjust"}
@@ -172,13 +223,7 @@ def validate_history(frame, code, start, end, calendar, minimum):
         raise ValueError("交易日期重复或不在交易日历中")
     if set(frame["code"].astype(str).str.zfill(6)) != {code} or set(frame["adjust"]) != {"qfq"}:
         raise ValueError("股票代码或复权口径不一致")
-    for field in ("open", "close", "high", "low", "volume"):
-        frame[field] = pd.to_numeric(frame[field], errors="raise")
-    prices = frame[["open", "close", "high", "low"]]
-    if not np.isfinite(prices.to_numpy()).all() or (prices <= 0).any().any() or not np.isfinite(frame["volume"].to_numpy()).all() or (frame["volume"] < 0).any():
-        raise ValueError("价格或成交量无效")
-    if (frame["high"] + 1e-8 < prices.max(axis=1)).any() or (frame["low"] - 1e-8 > prices.min(axis=1)).any():
-        raise ValueError("OHLC 高低价关系无效")
+    validate_prices_and_volume(frame)
     if len(frame) < minimum:
         raise ValueError(f"有效历史不足 {minimum} 日")
     for field in ("amount", "amplitude", "change_pct", "change_amount", "turnover"):
@@ -376,7 +421,18 @@ def main():
         code = str(args.sina_code)
         if len(code) != 6 or not code.isdigit():
             raise ValueError('Invalid stock code')
-        frame = ak.stock_zh_a_daily(symbol=('sh' if code.startswith('6') else 'sz') + code, start_date=args.start.replace('-', ''), end_date=args.end.replace('-', ''), adjust='qfq')
+        try:
+            frame = ak.stock_zh_a_daily(symbol=('sh' if code.startswith('6') else 'sz') + code, start_date=args.start.replace('-', ''), end_date=args.end.replace('-', ''), adjust='qfq')
+        except (requests.Timeout, TimeoutError):
+            return 2
+        except requests.HTTPError as error:
+            if error.response is not None and error.response.status_code in (403, 429):
+                retry = error.response.headers.get("Retry-After", "")
+                print(error.response.status_code, retry if retry.isdigit() else "")
+                return 4
+            return 3
+        except (requests.ConnectionError, ConnectionError):
+            return 3
         print(frame.to_json(orient='records', date_format='iso'))
         return 0
     from stock_library import apply_stock_library

@@ -32,10 +32,12 @@ export function observeSlice(progress,codes,batch,summary,begin) {
       const reason=rejected.get(provider+':'+code);
       if(reason||!supplied.get(provider)?.has(code))missing.push(provider+' '+(reason||batch.providers.find(p=>p.provider===provider)?.error||'未返回'));
     }
-    if(!missing.length)progress.dual++;
-    if(missing.length<2)progress.covered++;
+    const backup=supplied.get('eastmoney')?.has(code)&&!rejected.has('eastmoney:'+code);
+    const count=2-missing.length+(backup?1:0);
+    if(count>=2)progress.dual++;
+    if(count)progress.covered++;
     else progress.failed++;
-    if(missing.length&&progress.errors.length<20)progress.errors.push({code,reason:missing.join(' / ').slice(0,240)});
+    if(count<2&&progress.errors.length<20)progress.errors.push({code,reason:missing.join(' / ').slice(0,240)});
   }
   progress.processed+=codes.length;
   progress.completed++;

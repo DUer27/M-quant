@@ -6,11 +6,14 @@ import subprocess
 import unittest
 from datetime import datetime
 from pathlib import Path
+from unittest.mock import Mock, patch
 
 import pandas as pd
+import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from market_data_refresh import CHINA, FIELDS, DailyUpdater, atomic_json, expected_trade_date, normalize_sina, refresh_lock, validate_history
+from market_data_refresh import CHINA, FIELDS, DailyUpdater, atomic_json, expected_trade_date, fetch_source, normalize_sina, refresh_lock, validate_history
+from market_data_sources import DailySourceLag
 
 
 class DailyRefreshTests(unittest.TestCase):
@@ -174,6 +177,77 @@ class DailyRefreshTests(unittest.TestCase):
         self.assertEqual(frame['volume'].iloc[0], 10)
         self.assertEqual(frame['turnover'].iloc[0], 5)
         self.assertNotIn('amount', frame)
+
+    def test_each_provider_reports_actual_latest_day_without_reusing_it_as_target(self):
+        session = Mock()
+        end = "2026-11-24"
+        bar = ["2026-11-23", "10", "11", "12", "9", "100"]
+        eastmoney = {"rc": 0, "data": {"code": "000001", "market": 0, "klines": [",".join(bar + ["1"] * 5)]}}
+        tencent = {"code": 0, "data": {"sz000001": {"qfqday": [bar]}}}
+        sina = self.frame("000001", bar[0]).to_json(orient="records")
+        with patch("market_data_refresh.subprocess.run", return_value=Mock(returncode=0, stdout=sina)):
+            for source, payload in (("sina", None), ("eastmoney", eastmoney), ("tencent", tencent)):
+                session.get.return_value.json.return_value = payload
+                with self.subTest(source=source), self.assertRaises(DailySourceLag) as err:
+                    fetch_source(source, "000001", "fixture", "2026-11-18", end, 3, session)
+                self.assertEqual((err.exception.latest_date, err.exception.target_date), (bar[0], end))
+
+    def test_sina_worker_failure_is_typed_and_does_not_store_raw_tracebacks(self):
+        for code, kind in [(1, ValueError), (2, requests.Timeout), (3, requests.ConnectionError), (4, requests.HTTPError)]:
+            worker = Mock(returncode=code, stdout="429 600", stderr="private connection details")
+            with self.subTest(code=code), patch("market_data_refresh.subprocess.run", return_value=worker):
+                with self.assertRaises(kind) as error:
+                    fetch_source("sina", "000001", "fixture", "2026-11-18", "2026-11-24", 3, Mock())
+                self.assertNotIn("private", str(error.exception))
+                if code == 4:
+                    self.assertEqual(error.exception.response.status_code, 429)
+                    self.assertEqual(error.exception.response.headers["Retry-After"], "600")
+
+    def test_missing_future_and_invalid_rows_are_not_lag(self):
+        session = Mock()
+        for rows in ([], ["2026-11-25,10,11,12,9,100,1,1,1,1,1"], ["2026-11-23,10,11,9,9,100,1,1,1,1,1"],
+                     ["2026-11-99,10,11,12,9,100,1,1,1,1,1"]):
+            session.get.return_value.json.return_value = {"rc": 0, "data": {"code": "000001", "market": 0, "klines": rows}}
+            with self.subTest(rows=rows), self.assertRaises(ValueError) as err:
+                fetch_source("eastmoney", "000001", "fixture", "2026-11-18", "2026-11-24", 3, session)
+            self.assertNotIsInstance(err.exception, DailySourceLag)
+
+    def test_lagging_sources_keep_previous_snapshot_and_cache(self):
+        previous = self.updater().run(self.now)
+        cache = self.root / "runtime/cache/000001.csv"
+        before = cache.read_bytes()
+        updater = self.updater()
+        updater.fetcher = None
+        updater.config.update(managed_symbols=[dict(code="000001", name="fixture")], retries=2)
+        with patch("market_data_refresh.fetch_source", side_effect=DailySourceLag("2026-11-23", "2026-11-24")) as fetch:
+            result = updater.run(datetime(2026, 11, 24, 19, tzinfo=CHINA))
+        self.assertEqual(fetch.call_count, 3)
+        self.assertEqual(result["state"], "failed")
+        self.assertEqual(result["last_success"], previous["last_success"])
+        self.assertEqual(cache.read_bytes(), before)
+        self.assertEqual(self.signal_calls, 1)
+
+    def test_eastmoney_validates_status_security_and_fields_before_labelling(self):
+        session = Mock()
+        args = ("eastmoney", "000001", "fixture", "2026-11-18", "2026-11-23", 3, session)
+        row = "2026-11-23,10,11,12,9,100,23456,1,1,1,1"
+        stock = {"code": "000001", "market": 0, "klines": [row]}
+        for payload in (
+            None, {"data": stock}, {"rc": 1, "data": stock},
+            {"rc": 0, "data": {**stock, "code": "000002"}},
+            {"rc": 0, "data": {**stock, "market": 1}},
+            {"rc": 0, "data": {**stock, "klines": [row[:-2]]}},
+            {"rc": 0, "data": {**stock, "klines": [None]}},
+        ):
+            with self.subTest(payload=payload), self.assertRaisesRegex(ValueError, "东方财富"):
+                session.get.return_value.json.return_value = payload
+                fetch_source(*args)
+        session.get.return_value.json.return_value = {"rc": 0, "data": stock}
+        frame = fetch_source(*args)
+        self.assertEqual(list(frame.columns), FIELDS)
+        self.assertEqual(frame["security"].iloc[0], "000001.XSHE")
+        self.assertEqual(frame["source"].iloc[0], "eastmoney.daily.qfq")
+        self.assertEqual(frame["amount"].iloc[0], "23456")
 
 
 if __name__ == "__main__":

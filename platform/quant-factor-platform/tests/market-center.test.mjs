@@ -65,6 +65,24 @@ test('missing or expired calendars cannot authorize old snapshots and intraday s
   setTime('2026-12-05T17:44:40+08:00');for(const dates of [[],['2026-12-04']]){setCalendar(dates);assert.equal(hub.ingest(receivedBatch('2026-12-04T16:15:00+08:00',now().toISOString())).accepted,0);}
   setCalendar(['2026-12-02']);setTime('2026-12-02T13:40:02+08:00');assert.equal(hub.ingest(receivedBatch('2026-12-02T13:39:00+08:00',now().toISOString())).accepted,0);
 }));
+test('recent timestamps outside trading sessions never inflate fresh coverage',()=>fixture(({hub,setTime,setCalendar,now})=>{
+  for(const [dates,time,source,kind]of [
+    [[], '2026-12-02T13:40:02+08:00','2026-12-02T13:40:00+08:00',null],
+    [['2026-12-02','2026-12-04'], '2026-12-02T15:00:02+08:00','2026-12-02T15:00:00+08:00','close'],
+    [['2026-12-02','2026-12-04'], '2026-12-03T10:00:02+08:00','2026-12-03T10:00:00+08:00',null],
+    [['2026-12-02','2026-12-04'], '2026-12-04T09:10:02+08:00','2026-12-04T09:10:00+08:00',null],
+    [['2026-12-02','2026-12-04'], '2026-12-04T12:00:02+08:00','2026-12-04T12:00:00+08:00','break']
+  ]){
+    setCalendar(dates);setTime(time);
+    assert.equal(hub.ingest(receivedBatch(source,now().toISOString())).accepted,2,time);
+    const quote=hub.latest().records[0];assert.equal(quote.fresh,false,time);assert.equal(quote.snapshotKind,kind,time);
+    for(const provider of hub.status().providers){assert.equal(provider.fresh,0,time);assert.equal(provider.targetFresh,0,time);assert.equal(provider.snapshots,kind?1:0,time);assert.equal(provider.stale,kind?0:1,time);}
+  }
+  setTime('2026-12-04T13:00:02+08:00');assert.equal(hub.ingest(receivedBatch('2026-12-04T12:59:59+08:00',now().toISOString())).accepted,2);
+  assert.equal(hub.latest().records[0].fresh,false);assert.equal(hub.status().providers[0].targetFresh,0);
+  setTime('2026-12-04T13:00:10+08:00');assert.equal(hub.ingest(receivedBatch('2026-12-04T13:00:00+08:00',now().toISOString())).accepted,2);
+  assert.equal(hub.latest().records[0].fresh,true);assert.equal(hub.status().providers[0].targetFresh,1);
+}));
 test('off-session manual acquisition saves snapshots without forwarding them to paper consumers',()=>fixture(async({root,setTime,setCalendar,now})=>{
   setCalendar(['2026-12-04','2026-12-07']);setTime('2026-12-05T17:44:40+08:00');let delivered=0;
   const hub=createMarketCenter({projectRoot:root,now,timers:false,fetchQuotes:async()=>receivedBatch('2026-12-04T16:15:00+08:00',now().toISOString())});

@@ -10,6 +10,7 @@ from datetime import datetime
 from email.utils import parsedate_to_datetime
 
 import requests
+import paper_eastmoney_quote as eastmoney
 from quote_schema import CHINA, parse_quote_batch, parse_sina, parse_tencent, quote_records, quote_symbol
 
 
@@ -18,8 +19,13 @@ DEFAULT_BATCH_SIZE = 100
 MAX_BATCH_SIZE = 200
 MIN_REQUEST_INTERVAL = 0.2
 QUOTE_CODE = re.compile(r'(?:(?:00|30|60)[0-9]{4}|(?:688|689|920)[0-9]{3})')
-URLS = {'sina': 'https://hq.sinajs.cn/list=', 'tencent': 'https://qt.gtimg.cn/q='}
+URLS = {'sina': 'https://hq.sinajs.cn/list=', 'tencent': 'https://qt.gtimg.cn/q=',
+        'eastmoney': eastmoney.URL}
 HEADERS = {'Referer': 'https://finance.sina.com.cn/', 'User-Agent': 'Mozilla/5.0'}
+EASTMONEY_HEADERS = {'Referer': 'https://quote.eastmoney.com/', 'User-Agent': 'Mozilla/5.0'}
+# Leave time for Python startup and serialization inside the router's 2-second
+# deadline. An incomplete single-stock sweep still returns its verified rows.
+EASTMONEY_SECONDS = 1.5
 
 
 def optional_turnover(fields):
@@ -77,13 +83,18 @@ def fetch_provider(source, codes, batch_size=DEFAULT_BATCH_SIZE):
     data, failures, attempts = [], [], []
     result = {'provider': source, 'data': data, 'validation_failures': failures,
               'attempts': attempts, 'batchSize': batch_size}
+    backup = source == 'eastmoney'
+    if backup:
+        batch_size = 1
     offset, next_request = 0, start
     with requests.Session() as session:
         session.trust_env = False
         while offset < len(codes):
             part = codes[offset:offset + batch_size]
-            symbols = [quote_symbol(code) for code in part]
             wait = next_request - time.monotonic()
+            if backup and max(time.monotonic(), next_request) - start >= EASTMONEY_SECONDS - 0.15:
+                failures.extend({'code': c, 'reason': '东方财富单股补位超出本轮时间预算'} for c in codes[offset:])
+                break
             if wait > 0:
                 time.sleep(wait)
             sent = time.monotonic()
@@ -91,8 +102,14 @@ def fetch_provider(source, codes, batch_size=DEFAULT_BATCH_SIZE):
             attempt = {'offset': offset, 'count': len(part)}
             attempts.append(attempt)
             try:
-                response = session.get(base_url + ','.join(symbols), headers=HEADERS, timeout=(2, 4),
-                                       allow_redirects=False)
+                if backup:
+                    timeout = max(0.05, (EASTMONEY_SECONDS - (sent - start)) / 2)
+                    response = session.get(base_url, params=eastmoney.params(part[0]), headers=EASTMONEY_HEADERS,
+                                           timeout=(timeout, timeout), allow_redirects=False)
+                else:
+                    symbols = [quote_symbol(code) for code in part]
+                    response = session.get(base_url + ','.join(symbols), headers=HEADERS, timeout=(2, 4),
+                                           allow_redirects=False)
                 received = datetime.now(CHINA)
                 status = getattr(response, 'status_code', 200)
                 attempt.update(httpStatus=status, receivedAt=received.isoformat())
@@ -107,6 +124,18 @@ def fetch_provider(source, codes, batch_size=DEFAULT_BATCH_SIZE):
                         result['retryAfterSec'] = retry_after_seconds(getattr(response, 'headers', {}).get('Retry-After'), received)
                     raise requests.HTTPError(f'HTTP {status}')
                 response.raise_for_status()
+                if backup:
+                    # A broken HTTP payload stops the source. A malformed row
+                    # in a valid payload is isolated to its own stock code.
+                    body = response.json()
+                    try:
+                        data.append(eastmoney.parse_eastmoney(body, part[0], received))
+                        attempt.update(accepted=1, rejected=0)
+                    except (ValueError, OverflowError) as error:
+                        failures.append({'code': part[0], 'reason': str(error)[:160]})
+                        attempt.update(accepted=0, rejected=1)
+                    offset += 1
+                    continue
                 response.encoding = 'gb18030'
                 records = quote_records(source, response.text)
                 # Some endpoints return only a prefix of a long request with HTTP 200.
@@ -123,6 +152,10 @@ def fetch_provider(source, codes, batch_size=DEFAULT_BATCH_SIZE):
                 attempt.update(accepted=len(parsed['data']), rejected=len(parsed['validation_failures']))
                 offset += len(part)
             except (requests.RequestException, OSError) as error:
+                # A push2 connection closed without any HTTP response may mean
+                # throttling. Cool just this provider, without inventing a status.
+                if backup and isinstance(error, requests.ConnectionError) and 'RemoteDisconnected' in str(error):
+                    result['retryAfterSec'] = 300
                 reason = type(error).__name__ + ': ' + str(error)[:160]
                 attempt['error'] = result['error'] = reason
                 failures.extend({'code': c, 'reason': reason} for c in part)
@@ -140,9 +173,9 @@ def fetch_quotes(codes, *, batch_size=DEFAULT_BATCH_SIZE, sina_batch_size=None, 
     validate_size(batch_size)
     sizes = {'sina': sina_batch_size, 'tencent': tencent_batch_size}
     if only_provider is not None:
-        if only_provider not in sizes:
+        if only_provider not in URLS:
             raise ValueError('未知报价来源')
-        sizes = {only_provider: sizes[only_provider]}
+        sizes = {only_provider: sizes.get(only_provider)}
     for size in sizes.values():
         if size is not None:
             validate_size(size)

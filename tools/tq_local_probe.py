@@ -162,6 +162,10 @@ def collect(snapshot, runtime, session_factory=requests.Session, clock=lambda: d
                 return result,item
             except Exception as error:
                 item.update(ok=False,reason=str(error)[:240],error_type=type(error).__name__,error_code=getattr(error,'code',None),permission_denied=getattr(error,'permission_denied',False))
+                if isinstance(error, (requests.Timeout, TimeoutError)):
+                    item['failure_kind'] = 'timeout'
+                elif isinstance(error, (requests.ConnectionError, ConnectionError)):
+                    item['failure_kind'] = 'connection'
                 return None,item
             finally:
                 item['elapsed_seconds']=round(timer()-tick,3);persist()
@@ -179,7 +183,7 @@ def collect(snapshot, runtime, session_factory=requests.Session, clock=lambda: d
                     except Exception as error:item['symbol_errors'].append({'code':stock['code'],'reason':str(error)[:180]})
                 item['ok']=not item['symbol_errors']
             except Exception as error:item.update(ok=False,reason=str(error))
-        report['capabilities']['quote']='available' if len(report['quotes'])==len(stocks) else 'partial' if report['quotes'] else 'unavailable';persist()
+        report['capabilities']['quote']='permission_denied' if item.get('permission_denied') else 'available' if len(report['quotes'])==len(stocks) else 'partial' if report['quotes'] else 'unavailable';persist()
         for period,key,requested in [('1d','daily',daily_count),('1m','minute',count)]:
             result,item=rpc('get_market_data',{'stock_list':codes,'field_list':['Open','High','Low','Close','Volume','Amount'],
                           'period':period,'count':requested,'dividend_type':'none','fill_data':False},key)
@@ -193,7 +197,15 @@ def collect(snapshot, runtime, session_factory=requests.Session, clock=lambda: d
                     item['ok']=not item['symbol_errors']
                 except Exception as error:item.update(ok=False,reason=str(error))
             report['capabilities'][key]='permission_denied' if item.get('permission_denied') else 'available' if len(report[target])==len(stocks) else 'partial' if report[target] else 'unavailable';persist()
-        report['state']='sample_available' if len(report['quotes'])==len(report['minutes'])==len(stocks) else 'partial' if report['quotes'] or report['daily'] or report['minutes'] else 'failed'
+        complete = all(value == 'available' for value in report['capabilities'].values())
+        report['state']='sample_available' if complete else 'partial' if report['quotes'] or report['daily'] or report['minutes'] else 'failed'
+        if report['state'] == 'failed':
+            if all(check.get('failure_kind') == 'connection' for check in checks):
+                report['failure_kind'] = 'connection'
+                report['error'] = '无法连接通达信 TQ 接口 127.0.0.1:17709。请在运行采集服务的电脑上启动并登录通达信官方客户端，确认已开启本机 TQ 接口后重试。'
+            elif all(check.get('failure_kind') == 'timeout' for check in checks):
+                report['failure_kind'] = 'timeout'
+                report['error'] = '通达信 TQ 接口 127.0.0.1:17709 响应超时。请检查运行采集服务的电脑上的客户端和登录状态。'
         report['finished_at']=clock().isoformat();report['elapsed_seconds']=round(timer()-started,3)
         report['note']='官方客户端只读样本。分钟需按实际权限判断；报价缺少刷新时刻时不计算实时延迟，日线实际条数不等于请求条数。'
         persist()

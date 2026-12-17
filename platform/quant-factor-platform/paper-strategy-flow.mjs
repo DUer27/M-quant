@@ -1,6 +1,6 @@
 import {paperDay, paperHash} from './paper-execution.mjs';
 import {snapshotPhase} from './paper-snapshot.mjs';
-import {createQuoteRecovery} from './paper-quote-health.mjs';
+import {createQuoteRecovery,quoteNames} from './paper-quote-health.mjs';
 
 const kline = 'paper_kline_adjusted_screen_v1';
 const spec = {id:kline,name:'K线辅助确认 · 动态筛选',version:'kline-market-adjusted.v1',source:'market-screen',
@@ -193,16 +193,30 @@ export function createQuotePump({marketCenter,fetchQuotes,calendar,now,supplied,
       const active=recovery.active(+now());
       if(!active.length)return;
       lastRequest=+now();
-      const response=await fetchQuotes(codes,active.length===1?{onlyProvider:active[0]}:{});
-      const batch=recovery.record(response,active,+now());
+      let response;
+      try{
+        response=await fetchQuotes(codes,active.length===1?{onlyProvider:active[0]}:{});
+      }catch(error){
+        // Per-provider failures normally arrive as data. A transport timeout of
+        // the whole request also means no fresh batch, not a lost account.
+        if(single||!/(timeout|timed out|超时|超过.*秒|ECONN|ETIMEDOUT|ENETUNREACH|EAI_AGAIN)/i.test(error.message))throw error;
+        response={schema:'paper.quote-batch.v1',codes,receivedAt:now().toISOString(),
+          providers:active.map(provider=>({provider,data:[],error:'Timeout'}))};
+      }
+      const batch=response.managedRecovery?response:recovery.record(response,active,+now());
+      if(!response.managedRecovery&&!single){
+        const backup=response.providers.find(p=>p.provider==='eastmoney');
+        if(backup)batch.providers.push(backup);
+      }
       if(closed||snapshotPhase(now(),calendar())!=='continuous')return;
       const live=requested.filter(([lane,s])=>lane.subscription()?.token===s.token);
       if(!live.length)return;
-      if(!batch.providers.some(p=>p.data?.length))
-        throw Error(batch.providers.map(p=>(p.provider==='sina'?'新浪':'腾讯')+'：'+p.error).join('；')+(single?'。腾讯单源不可用，已停机并撤销余单':'。双源均不可用，已停机并撤销余单'));
+      if(single&&!batch.providers.some(p=>p.provider==='tencent'&&p.data?.length))
+        throw Error('腾讯单源不可用，已停机并撤销余单');
       const summary=marketCenter.ingest(batch);
-      const cache=marketCenter.cachedBatch(codes);
-      const providers=cache.providers.filter(p=>!single||p.provider==='tencent').map(provider=>{
+      const cache=marketCenter.cachedBatch(codes,{currentOnly:true});
+      const providers=cache.providers.filter(p=>(!single||p.provider==='tencent')&&
+        batch.providers.some(feed=>feed.provider===p.provider)).map(provider=>{
         const received=batch.providers.find(p=>p.provider===provider.provider);
         const rejected=(summary.rejected||[]).filter(r=>r.provider===provider.provider);
         const data=provider.data.filter(q=>received?.data?.some(t=>t.code===q.code && t.source_time===q.source_time)
@@ -211,7 +225,7 @@ export function createQuotePump({marketCenter,fetchQuotes,calendar,now,supplied,
           issue:received?.error||null,retryAt:received?.retryAt||null};
       });
       for(const p of providers)if(p.data.length)
-        supplied?.('模拟盘自动报价',p.provider==='sina'?'行情中心 · 新浪':'行情中心 · 腾讯',p.receivedAt||batch.receivedAt);
+        supplied?.('模拟盘自动报价','行情中心 · '+quoteNames[p.provider],p.receivedAt||batch.receivedAt);
       for(const [lane,s] of live)lane.receive(s.token,{...cache,receivedAt:batch.receivedAt,providers});
     }catch(e){
       for(const [lane,s] of requested)lane.receive(s.token,null,e);

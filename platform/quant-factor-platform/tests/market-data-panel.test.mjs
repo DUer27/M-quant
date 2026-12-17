@@ -19,7 +19,11 @@ test('panel distinguishes cached work, network work, failures and scheduler outc
     globalThis.fetch = async () => ({ ok: true, json: async () => ({
       state: 'failed', label: 'fixture', last_success: { data_date: '2026-11-23' },
       coverage: { total: 2, fresh: 1, failed: 1 },
-      metrics: { elapsed_seconds: 3, workers: 2, cache_hits: 1, downloaded_stocks: 0, timings: {}, sources: {} },
+      metrics: { elapsed_seconds: 3, workers: 2, cache_hits: 1, downloaded_stocks: 0, timings: {}, sources: {
+        tencent: { requests: 1, successes: 0, failures: 0, skipped: 0, lagged: 1, extra_requests: 1,
+          last_lag: { code: '000651', latest_date: '2026-11-23', target_date: '2026-11-24' } },
+        sina: { requests: 1, successes: 1, failures: 0, skipped: 0, last_lag: { code: '600000' } }
+      } },
       failures: [{ code: '600000', reason: 'fixture missing target date' }],
       scheduler: { state: 'ready', finished_at: '2026-11-24T10:38:18Z', message: 'fixture' }
     }) });
@@ -30,6 +34,9 @@ test('panel distinguishes cached work, network work, failures and scheduler outc
     assert.match(elements.get('timing').textContent, /缓存复用 1只，联网获取 0只/);
     assert.match(elements.get('scheduler').textContent, /更新完成/);
     assert.ok(elements.get('diagnostic-list').children.some((row) => row.textContent.includes('600000')));
+    const details = elements.get('diagnostic-list').children.map((row) => row.textContent);
+    assert.match(details.find(x => x.startsWith('腾讯')), /分页请求 1次.*日线滞后 1次.*失败 0次.*000651.*2026-11-23.*2026-11-24/);
+    assert.doesNotMatch(details.find(x => x.startsWith('新浪')), /分页|滞后|undefined/);
     assert.equal(elements.get('state').textContent, '更新未完成');
   } finally {
     Object.assign(globalThis, original);

@@ -318,3 +318,20 @@ test('a failed feed is explicit on monitoring and trading; observations never lo
   assert.match(h.get(),/不能提交新模拟委托/);
   assert.equal(h.calls.length,0);
 });
+
+test('monitoring labels the pair that actually passed, then shows a recoverable total outage',async()=>{
+  const h=await harness(),l=h.state.lanes.strategy;
+  l.account=account('backup');
+  l.account.quotes=[{code:'000001',last:12,sourceTime:'2026-12-15T06:30:00Z',quoteSource:'tencent',crossCheckProvider:'eastmoney'}];
+  Object.assign(l,{source:'dynamic',running:true,sync:{codes:['000001'],status:'已同步',health:{total:1,verified:1,providers:[
+    {name:'新浪',count:0,issue:'请求超时'},{name:'腾讯',count:1},{name:'东方财富',count:1}],problems:{}}}});
+  await h.poll();await h.click('route','plan');
+  assert.match(h.get(),/腾讯＋东方财富/);
+  assert.match(h.get(),/东财补位通过/);
+  assert.doesNotMatch(h.get(),/不能提交新模拟委托/);
+  Object.assign(l.sync.health,{verified:0,outage:true,problems:{'000001':'缺少报价'}});
+  await h.poll();
+  assert.match(h.get(),/没有新鲜报价，自动重试中/);
+  assert.doesNotMatch(h.get(),/东财补位通过/);
+  assert.equal(h.calls.length,0);
+});

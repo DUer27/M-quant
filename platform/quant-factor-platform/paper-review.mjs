@@ -30,6 +30,15 @@ const sourceName=source=>{
   return source==='virtual.generator.v1'?'虚拟演练':source;
 };
 
+// A fallback keeps the original account binding. Prefer the actual sources
+// recorded on this quote or fill and never infer a second source from the mode.
+function quoteSources(row,binding){
+  const primary=sourceName(row?.quoteSource||row?.source||binding);
+  const peer=sourceName(row?.crossCheckProvider);
+  if(row?.quoteMode==='tencent-only')return '腾讯单源';
+  return primary&&peer&&primary!==peer?primary+'＋'+peer:primary;
+}
+
 const compareTrades=(a,b)=>a.date.localeCompare(b.date)||Date.parse(a.sourceTime)-Date.parse(b.sourceTime)||
   (a.sequence||0)-(b.sequence||0);
 
@@ -83,10 +92,10 @@ function caseView(position,account,orders,findDecision){
   return {id,code,name,status,openedOn,closedOn,buyQty,sellQty,remainingQty,
     netPnl:status==='closed'?net/100:null,returnPct:status==='closed'&&cost?net/cost*100:null,
     remainingCost:remainingBasis/100,marketValue:markCents==null?null:markCents/100,markPrice:mark?.last??null,markTime:mark?.sourceTime??null,
-    markSource:sourceName(mark?.quoteSource||mark?.source||account.sourceBinding),unrealizedPnl:unrealizedCents==null?null:unrealizedCents/100,
+    markSource:quoteSources(mark,account.sourceBinding),unrealizedPnl:unrealizedCents==null?null:unrealizedCents/100,
     realizedPnl:status==='closed'?net/100:realizedCents/100,totalPnl:totalCents==null?null:totalCents/100,
     markReturnPct:totalCents!=null&&cost?totalCents/cost*100:null,riskExceeded,riskCheckAvailable,
-    source:[...new Set(fills.map(row=>sourceName(row.quoteSource||row.source)).filter(Boolean))].join(' / ')};
+    source:[...new Set(fills.map(row=>quoteSources(row)).filter(Boolean))].join(' / ')};
 }
 
 // The same symbol can appear in a previous close's pool and a new intraday signal.
@@ -244,7 +253,7 @@ function dailyView({code,name,account,scanDays,market,positions,findDecision,ord
     const row=scans.find(r=>r.code===code);
     if(!row||!inRange(date))continue;
     const time=row.decision?.sourceTime||row.at;
-    if(row.quote)rememberQuote(date,row.quote.last,row.quote.sourceTime||row.at,sourceName(row.quote.quoteSource||row.quote.source||account.sourceBinding));
+    if(row.quote)rememberQuote(date,row.quote.last,row.quote.sourceTime||row.at,quoteSources(row.quote,account.sourceBinding));
     else if(row.decision)rememberQuote(date,row.decision.price,time,'扫描时行情');
     if(row.selection)selected(date,row.selection,row.signalId,row.at);
     if(row.decision)candidate(date,row.decision,row.signalId,time);
@@ -273,10 +282,10 @@ function dailyView({code,name,account,scanDays,market,positions,findDecision,ord
   const relevant=account.trades.filter(t=>t.code===code&&(!selectedCase||caseIdsByFill.get(t.id)===selectedCase.id)).sort(compareTrades);
   for(const t of relevant){
     push(t.date,{kind:t.side,side:t.side,label:actionLabels[t.side]+'成交',status:'filled',
-      reason:sourceName(t.quoteSource||t.source),qty:t.qty,price:t.price,time:t.sourceTime,caseId:caseIdsByFill.get(t.id)});
+      reason:quoteSources(t),qty:t.qty,price:t.price,time:t.sourceTime,caseId:caseIdsByFill.get(t.id)});
   }
   const current=account.quotes.find(q=>q.code===code&&validNumber(q.last));
-  if(current)rememberQuote(dateOf(current.sourceTime),current.last,current.sourceTime,sourceName(current.quoteSource||account.sourceBinding));
+  if(current)rememberQuote(dateOf(current.sourceTime),current.last,current.sourceTime,quoteSources(current,account.sourceBinding));
   const sorted=[...rows.values()].sort((a,b)=>a.date.localeCompare(b.date));
   let held=0,index=0;
   for(const row of sorted){
@@ -369,7 +378,7 @@ function caseDetails(projectRoot,position,account,market,daily,orders,findDecisi
   ],position.fills.map(trade=>{
     const decision=findDecision(orders.get(trade.orderId));
     return {...item(actionLabels[trade.side]+'成交',qty(trade.qty)+' × '+price(trade.price),'passed'),
-      date:trade.date,time:trade.sourceTime,side:trade.side,price:trade.price,reason:decision?.row.reason,source:sourceName(trade.quoteSource||trade.source)};
+      date:trade.date,time:trade.sourceTime,side:trade.side,price:trade.price,reason:decision?.row.reason,source:quoteSources(trade)};
   }));
   const fees=Object.fromEntries(['commission','transfer','stamp'].map(key=>[key,position.fills.reduce((sum,t)=>sum+cents(t.fees[key]||0),0)]));
   const gross=(position.sellCents-position.buyCents)/100,net=(position.sellCents-position.buyCents-position.sellFeesCents-position.buyFeesCents)/100;
@@ -385,7 +394,7 @@ function caseDetails(projectRoot,position,account,market,daily,orders,findDecisi
       item('按当前报价合计盈亏',money(result.totalPnl)),item('按当前报价收益率',result.markReturnPct==null?null:result.markReturnPct.toFixed(2)+'%')
     ]:[item('平仓收益率',result.returnPct==null?null:result.returnPct.toFixed(2)+'%')])]);
   const days=market.bars;
-  const audited=position.fills.filter(trade=>trade.quoteMode==='dual'||trade.crossCheckProvider).length;
+  const audited=position.fills.filter(trade=>trade.crossCheckProvider&&trade.quoteMode!=='tencent-only').length;
   const coverage=days.filter(row=>row.d>=(dataDate||position.openedOn)&&row.d<=(position.closedOn||account.day));
   const snapshot=account.executionPolicy===SNAPSHOT_POLICY||position.fills.some(fill=>fill.quoteMode);
   const assumptions=section('此处列出本案例的本地行情覆盖和账本撮合依据。',[

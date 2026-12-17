@@ -15,7 +15,7 @@ import pandas as pd
 from market_data_refresh import (CHINA, ROOT, DailyUpdater, atomic_json,
                                  expected_trade_date, fetch_source, load_calendar,
                                  read_json, refresh_lock)
-from market_data_sources import SourceManager
+from market_data_sources import RequestDeferred, SourceManager
 
 
 def cache_stamp(runtime, code):
@@ -115,7 +115,12 @@ def prepare(config, runtime, now=None, fetcher=None, calendar_loader=load_calend
                     queue.append(row)
                 save()
             if not fetcher:
+                def ensure_quiet():
+                    if not guard():
+                        raise RequestDeferred('等待休市或最新行情任务结束后继续准备')
+
                 updater.manager = SourceManager(updater.config, fetch_source, runtime, 'prepare-' + run_id,
+                                               before_request=ensure_quiet,
                                                validator=lambda frame, code: updater.validate(frame, code, target, calendar))
             for row in queue[:state['batch_limit']]:
                 if not guard():
@@ -129,6 +134,9 @@ def prepare(config, runtime, now=None, fetcher=None, calendar_loader=load_calend
                 try:
                     frame = updater.symbol(SimpleNamespace(**row), target, calendar)
                     records[code] = checked(row, frame, calendar, 'download')
+                except RequestDeferred as error:
+                    records[code]['reason'] = str(error)
+                    break
                 except Exception as error:
                     records[code] = {**records[code], "state": "failed", "reason": str(error)[:500]}
                 save()

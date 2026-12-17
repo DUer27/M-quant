@@ -15,10 +15,22 @@ export function renderTdxResults(root, collection) {
   const data = collection?.report, state = collection?.state || 'not_started';
   const local = data?.transport === 'tq_local_http', denied = data?.capabilities?.minute === 'permission_denied';
   field('tdx-state').textContent = state === 'partial' && denied ? '部分接通 · 分钟需要L2权限' : tdxStateLabels[state] || state;
-  field('tdx-summary').textContent = collection?.error || (data ? `本轮报价${data.coverage.quotes}/${data.coverage.total}只${data.coverage.daily !== undefined ? ' · 日线'+data.coverage.daily+'/'+data.coverage.total+'只' : ''} · 分钟${data.coverage.minutes}/${data.coverage.total}只 · 耗时${data.elapsed_seconds ?? '进行中'}秒 · 接收/结束于${time(data.finished_at || data.started_at)}。${data.note || ''}${collection.current_config === false ? ' 当前名单与本轮不一致，不视为新名单结果。' : ''}` : '点击开始取数后，会在这里展示真实返回或失败原因；不会以连接成功代替行情成功。');
+  const summary = [], coverage = data?.coverage;
+  if (collection?.error) summary.push(collection.error);
+  if (coverage) {
+    const scope = collection.current_config === false ? '历史记录' : '本轮';
+    const daily = coverage.daily === undefined ? '' : ' · 日线' + coverage.daily + '/' + coverage.total + '只';
+    summary.push(`${scope}报价${coverage.quotes}/${coverage.total}只${daily} · 分钟${coverage.minutes}/${coverage.total}只`);
+    if (data.elapsed_seconds !== undefined) summary.push(`耗时${data.elapsed_seconds}秒`);
+    if (data.finished_at || data.started_at) summary.push((data.finished_at ? '结束于' : '开始于') + time(data.finished_at || data.started_at));
+    if (!collection.error && data.note) summary.push(data.note);
+    if (collection.current_config === false) summary.push('当前名单与本轮不一致，不视为新名单结果。');
+  }
+  field('tdx-summary').textContent = summary.join(' · ') || collection?.note || '在按来源取数中选择通达信并开始取数，随后可在此查看返回数据和失败原因。';
   const results = field('tdx-results'); results.replaceChildren();
   if (denied) results.append(create('p', '客户端明确返回：没有L2权限，无法获取小于日线的数据。本页保留报价/日线结果，分钟仍为空；未开通收费服务，未将其他来源分钟冒充通达信。'));
-  if (!data?.quotes?.length && !data?.minutes?.length) results.append(create('p', '本轮尚无有效报价或分钟K线，图表和数值保持空缺。'));
+  if (data && !data.quotes?.length && !data.minutes?.length && !data.daily?.length) results.append(create('p', '本轮尚无有效报价或K线。'));
+  if (collection?.cached_sample?.finished_at) results.append(create('p', '上次留存样本结束于' + time(collection.cached_sample.finished_at) + '，不计入本轮结果。'));
   if (data?.quotes?.length) {
     results.append(create('h4', '报价与盘口观察样本'));
     results.append(create('p', local ? '官方客户端快照：量为手、额为万元；盘口量仍为原始值。缺少刷新时刻时仅展示行情日期，不计算实时延迟。零价档位不视为有效盘口。' : '报价源时钟仅作原始字段展示，源日期和延迟尚未确认；数量保留原始单位，不冒充股数。'));

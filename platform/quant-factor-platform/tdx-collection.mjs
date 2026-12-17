@@ -3,6 +3,18 @@ import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { spawn } from 'node:child_process';
 
+const localHelp = '请在运行采集服务的电脑上启动并登录通达信官方客户端，确认本机 TQ 接口 127.0.0.1:17709 已开启。';
+
+function localFailure(report) {
+  if (report?.error) return report.error;
+  const checks = (report?.attempts || []).flatMap(attempt => attempt.checks || []);
+  // Older reports only recorded Python exception types for each RPC call.
+  if (checks.length && checks.every(check => !check.ok && check.error_type === 'ConnectionError')) {
+    return '无法连接通达信。' + localHelp;
+  }
+  return null;
+}
+
 export function createTdxCollection({ projectRoot, platformRoot, python, sourceCatalog, transport = 'pytdx', configFile = 'tdx-trial.json', now = () => new Date(), spawnProcess = spawn, setTimer = setTimeout, clearTimer = clearTimeout }) {
   if (!['pytdx','tq_local_http'].includes(transport)) throw new Error('通达信接入类型无效');
   const runtime = join(projectRoot, 'outputs/live-market-data', transport === 'tq_local_http' ? 'tdx-local' : 'tdx-trial');
@@ -13,7 +25,7 @@ export function createTdxCollection({ projectRoot, platformRoot, python, sourceC
     writeFileSync(temp, JSON.stringify(data, null, 2), 'utf8'); renameSync(temp, path);
   };
   let active = null;
-  const aligned = (result, catalog) => result && (transport === 'pytdx' ? !result.transport || result.transport === 'pytdx' : result.transport === transport) && result.source_revision === catalog.revision && result.pool_version === catalog.library_version &&
+  const aligned = (result, catalog) => result && Array.isArray(result.stocks) && (transport === 'pytdx' ? !result.transport || result.transport === 'pytdx' : result.transport === transport) && result.source_revision === catalog.revision && result.pool_version === catalog.library_version &&
     JSON.stringify(result.stocks.map(stock => stock.code)) === JSON.stringify(catalog.tdx_codes);
   function status() {
     const catalog = sourceCatalog.status();
@@ -25,14 +37,17 @@ export function createTdxCollection({ projectRoot, platformRoot, python, sourceC
     const matchingRun = !control || result?.request_id === control.request_id;
     const report = matchingRun ? result : null;
     const current = !!aligned(report, catalog);
+    const local = transport === 'tq_local_http';
+    const missingDaily = local && report?.state === 'sample_available' && report.capabilities?.daily !== 'available';
     const state = waiting ? 'running' : control?.state === 'failed' ? 'failed' : control?.state === 'running' || report?.state === 'running' ? 'interrupted'
-      : report && !current ? 'configuration_changed' : report?.state || 'not_started';
+      : report && !current ? 'configuration_changed' : missingDaily ? 'partial' : report?.state || 'not_started';
+    const error = active?.error || control?.error || (local && current && state === 'failed' ? localFailure(report) : null);
     const compact = value => value ? { ...value, attempts: (value.attempts || []).map(attempt => ({ ...attempt,
       checks: (attempt.checks || []).map(({ raw, ...check }) => check) })) } : null;
-    return { state, transport, active: waiting, automatic_enabled: false, current_config: current, error: active?.error || control?.error || null,
-      report: compact(report), cached_sample: !waiting && state !== 'sample_available' && aligned(cached, catalog) ? compact(cached) : null,
+    return { state, transport, active: waiting, automatic_enabled: false, current_config: current, error,
+      report: compact(report), cached_sample: !waiting && state !== 'sample_available' && (!cached?.run_id || cached.run_id !== report?.run_id) && aligned(cached, catalog) ? compact(cached) : null,
       can_start: !waiting && (!control || age >= 60), next_start_at: control ? new Date(Date.parse(control.started_at) + 60000).toISOString() : null,
-      note: transport === 'tq_local_http' ? '经本机通达信官方HTTP接口只读取数；报价、日线、分钟按实际权限分别展示。原公共直连失败记录独立保留。' : '手动独立取数，每次最多3站/3股，整轮最多45秒；失败保留证据，不替换原行情，不开启自动采集。' };
+      note: local ? (state === 'not_started' ? localHelp : '本机 TQ 接口 127.0.0.1:17709。') + ' 仅手动读取报价、日线和分钟样本，各项权限独立检查。' : '手动独立取数，每次最多3站/3股，整轮最多45秒；失败保留证据，不替换原行情，不开启自动采集。' };
   }
   function start({ expected_revision, expected_library_version } = {}) {
     const catalog = sourceCatalog.status();
@@ -77,7 +92,9 @@ export function createTdxCollection({ projectRoot, platformRoot, python, sourceC
     return { ...catalog, tdx_collection: collection, categories: catalog.categories.map(category => category.id === 'tdx'
       ? { ...category, name: transport === 'tq_local_http' ? '通达信 · 官方客户端TQ' : category.name,
           providers: transport === 'tq_local_http' ? ['tdx.local.quote','tdx.local.daily','tdx.local.minute'] : category.providers,
-          capabilities: collection.report?.capabilities || {}, state: collection.state, note: collection.note, enabled: false } : category) };
+          capabilities: collection.current_config && ['partial', 'sample_available', 'failed'].includes(collection.state)
+            && (collection.state !== 'failed' || collection.report?.state === 'failed') ? collection.report?.capabilities || {} : {},
+          state: collection.state, note: collection.error || collection.note, enabled: false } : category) };
   }
   return { start, status, enrich };
 }

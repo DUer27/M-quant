@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 
 from market_data_refresh import CHINA, atomic_json, fetch_source, read_json, refresh_lock, validate_history
-from market_data_sources import SourceManager
+from market_data_sources import RequestDeferred, SourceManager
 from stock_history_prepare import cache_stamp, quiet_time, requirements, HistoryUpdater
 
 
@@ -55,7 +55,16 @@ def review(config, runtime, now=None, provider=fetch_source, allowed=None):
                  'pool_id':config.get('pool_id'),'pool_version':config.get('pool_version'),
                  'started_at':now.isoformat(),'stocks':[],'network_attempts':0,'batch_limit':3,
                  'message':'正在列出缺口与基线','budget':budget}
-        manager = SourceManager({**config, 'retries':0}, provider, runtime, 'gap-'+run_id)
+        def reserve_request():
+            if not guard() or budget['attempts'] >= 12:
+                raise RequestDeferred('等待休市或请求额度恢复')
+            budget['attempts'] += 1
+            atomic_json(budget_path, budget)  # reserve before each request, even on interrupted pages
+            state['network_attempts'] += 1
+            save()
+
+        manager = SourceManager({**config, 'retries':0}, provider, runtime, 'gap-'+run_id,
+                                before_request=reserve_request)
         updater = HistoryUpdater(config, runtime)
         updater.metrics = {'timings':{}}
 
@@ -113,15 +122,9 @@ def review(config, runtime, now=None, provider=fetch_source, allowed=None):
                         record['observations'].append({'source':source,'state':'unavailable','reason':'来源冷却中'})
                         continue
                     waited = manager.wait(source)
-                    if not guard():
-                        record['observations'].append({'source':source,'state':'deferred','reason':'已进入交易保护时段'})
-                        continue
-                    budget['attempts']+=1
-                    atomic_json(budget_path,budget)  # reserve before request, including interrupted attempts
-                    state['network_attempts']+=1
-                    save()
                     tick=time.monotonic()
                     try:
+                        reserve_request()
                         other=manager.fetch_source(source,code,stock['name'],window_start,window_end,config['request_timeout'],manager.session())
                         other=validate_history(other,code,window_start,window_end,calendar,1)
                         if other.date.min()!=window_start or other['source'].nunique()!=1 or other['source'].iloc[-1]!=source+'.daily.qfq':
@@ -133,6 +136,9 @@ def review(config, runtime, now=None, provider=fetch_source, allowed=None):
                         evidence.update(candidate=str(candidate.relative_to(runtime)),sha256=hashlib.sha256(candidate.read_bytes()).hexdigest())
                         record['observations'].append(evidence)
                         manager.record(source,code,1,tick,waited)
+                    except RequestDeferred as error:
+                        manager.record(source,code,1,tick,waited,error)
+                        record['observations'].append({'source':source,'state':'deferred','reason':str(error)})
                     except Exception as error:
                         manager.record(source,code,1,tick,waited,error)
                         record['observations'].append({'source':source,'state':'unavailable','reason':type(error).__name__+': '+str(error)[:180] if isinstance(error,ValueError) else type(error).__name__})

@@ -1,3 +1,4 @@
+import { mountSourceCheck } from './source-check.js';
 import { renderTdxResults, tdxStateLabels } from './tdx-results.js';
 import { stockLibraryPage } from './stock-library-rules.js';
 
@@ -7,6 +8,7 @@ export function mountSourceCatalog({ isVisible = () => true } = {}) {
   const workspace=document.querySelector('#data-collection-view');
   const scope=workspace?.querySelector?workspace:root;
   const field = name => scope.querySelector(`[data-sources="${name}"]`);
+  const showCheck = mountSourceCheck(field);
   let saved = null, selected = new Set(), dirty = false, busy = false, page = 0;
   const message = value => { field('message').textContent = value; };
   function counts() {
@@ -32,7 +34,7 @@ export function mountSourceCatalog({ isVisible = () => true } = {}) {
         card.append(heading,state,api,note,links);cards.append(card);
         continue;
       }
-      const scope = document.createElement('p'); scope.textContent = `已配置${category.codes.length}只 · ${category.providers.join(' / ')}`;
+      const scope = document.createElement('p'); scope.textContent = category.id === 'web' ? `报价名单 ${category.codes.length} 只 · 东方财富、腾讯、新浪分通道提供行情` : `已配置${category.codes.length}只 · ${category.providers.join(' / ')}`;
       const detail = document.createElement('p'); detail.textContent = category.note;
       const names = document.createElement('p'); names.className = 'library-source';
       names.textContent = category.codes.map(code => { const stock = saved.stocks.find(row => row.code === code); return `${code} ${stock?.name || ''}`; }).join('、');
@@ -68,7 +70,7 @@ export function mountSourceCatalog({ isVisible = () => true } = {}) {
   async function refresh(force = false) {
     if (busy || dirty && !force) return;
     busy = true;
-    try { saved = await request(); selected = new Set(saved.tdx_codes); dirty = false; render(); message(saved.tdx_collection?.active ? '通达信正在独立取数，结果自动刷新。' : '已加载保存的名单。'); }
+    try { saved = await request(); showCheck(saved.source_check); selected = new Set(saved.tdx_codes); dirty = false; render(); message(saved.tdx_collection?.active ? '通达信正在独立取数，结果自动刷新。' : '已加载保存的名单。'); }
     catch (error) { message(error.message); }
     finally { busy = false; if (saved) render(); }
   }
@@ -82,7 +84,7 @@ export function mountSourceCatalog({ isVisible = () => true } = {}) {
     busy = true; render();
     try {
       const result = await request({ codes: [...selected], expected_revision: saved.revision, expected_library_version: saved.library_version });
-      saved = result.catalog; selected = new Set(saved.tdx_codes); dirty = false;
+      saved = result.catalog; showCheck(saved.source_check); selected = new Set(saved.tdx_codes); dirty = false;
       message('通达信名单已保存；本次保存尚未开始通达信取数。请到「采集任务 → 按来源取数」执行。');
     } catch (error) { message(error.message); }
     finally { busy = false; render(); }

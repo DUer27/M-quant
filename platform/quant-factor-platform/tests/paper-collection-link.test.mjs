@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,existsSync,rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
+import {createQuoteRouter} from '../paper-quote-router.mjs';
 import {createMarketCenter} from '../market-center.mjs';
 import {createPaperDesk} from '../paper-desk.mjs';
 import {createPaperLiveFeed} from '../paper-live-feed.mjs';
@@ -12,14 +13,14 @@ import {createPaperCollectionLink} from '../paper-collection-link.mjs';
 import {centerBatch} from './paper-quote-fixtures.mjs';
 import {deskUI} from './paper-desk-ui-harness.mjs';
 
-async function fixture(fn,{codes=['000001'],time='2026-12-02T13:40:00+08:00',fetchMinute}={}){
+async function fixture(fn,{codes=['000001'],time='2026-12-02T13:40:00+08:00',fetchMinute,provider}={}){
   const root=mkdtempSync(join(tmpdir(),'mquant-linked-'));let ms=Date.parse(time),volume=100000,signal;
   const write=(path,value)=>{mkdirSync(join(root,path,'..'),{recursive:true});writeFileSync(join(root,path),JSON.stringify(value));};
   const now=()=>new Date(ms),advance=value=>ms+=value;
   write('outputs/live-market-data/calendar.json',{dates:['2026-12-02','2026-12-03','2026-12-04','2026-12-07']});
   const focus={automation_sealed:true,automatic_enabled:false};write('platform/quant-factor-platform/config/intraday-trial.json',focus);
   signal={schema_version:'signal.v1',strategy_id:'linked',strategy_version:'v1',signal_id:'linked:1',signal_date:'2026-12-02',effective_at:'2026-12-02T13:00:00+08:00',expires_at:'2026-12-02T15:00:00+08:00',action:'TARGET_PORTFOLIO',gate_status:'ready_controlled_paper_watch',portfolio:codes.map(symbol=>({symbol,asset_type:'stock',target_weight:.2/codes.length,target_quantity:null}))};
-  const desk=createPaperDesk({projectRoot:root,now,timers:false}),hub=createMarketCenter({projectRoot:root,now,timers:false,fetchQuotes:async()=>{const b=centerBatch(now().toISOString(),volume);volume+=30000;return b;}}),feed=createPaperLiveFeed({projectRoot:root,desk,marketCenter:hub,now,timers:false}),trader=createPaperIntradayTrader({projectRoot:root,desk,marketCenter:hub,now,signalProvider:()=>signal}),setup=createPaperAccountSetup({desk,now,signalProvider:()=>signal});
+  const desk=createPaperDesk({projectRoot:root,now,timers:false}),hub=createMarketCenter({projectRoot:root,now,timers:false,fetchQuotes:provider?createQuoteRouter({now,fetchProvider:(codes,opts)=>provider(codes,opts,now)}):async()=>{const b=centerBatch(now().toISOString(),volume);volume+=30000;return b;}}),feed=createPaperLiveFeed({projectRoot:root,desk,marketCenter:hub,now,timers:false}),trader=createPaperIntradayTrader({projectRoot:root,desk,marketCenter:hub,now,signalProvider:()=>signal}),setup=createPaperAccountSetup({desk,now,signalProvider:()=>signal});
   const create=()=>{const current=desk.status(),draft=setup.preview({strategy_id:'linked',mode:'external',initial_cash:100000,allocation_scale:.5});return setup.create({preview_id:draft.previewId,request_id:'create-'+Math.random(),expected_id:current.id,expected_revision:current.revision});};
   create();const calls=[];
   const sample=(code,provider)=>{const d=new Date(ms+8*3600000).toISOString().replace('Z','+08:00'),time=d.slice(0,16)+':00+08:00';return {schema:'paper.intraday-observation.v1',code,provider,source:provider+'.minute',adjust:'none',sourceTime:time,receivedAt:d,closureVerified:false,rows:[{time,open:10,high:11,low:9,close:10,volume_shares:1000,amount_yuan:10000}]};};
@@ -114,3 +115,39 @@ test('failed activation rolls back account consumers without starting minute req
   const result=f.link.start(f.body());assert.equal(result.enabled,false);assert.match(result.lastError,/消费者依赖/);assert.equal(f.calls.length,0);assert.equal(f.trader.status().running,false);assert.equal(f.feed.status().running,false);assert.equal(f.hub.status().collection.running,false);
   unsubscribe();
 }));
+
+test('a denied primary is isolated and a linked account keeps its signal, orders and position through an outage',async()=>{
+  let outage=false,volume=100000;
+  const seen=[];
+  const provider=async(codes,{onlyProvider:name},now)=>{
+    seen.push(name);
+    const b=centerBatch(now().toISOString(),volume);
+    const p=b.providers[name==='sina'?0:1];
+    p.provider=name;p.data[0].source=name+'.quote';
+    if(name==='sina')Object.assign(p,{httpStatus:429,error:'HTTP 429',data:[]});
+    if(outage)Object.assign(p,{data:[],error:'ReadTimeout'});
+    return {...b,providers:[p]};
+  };
+  await fixture(async f=>{
+    f.link.start(f.body());await f.link.drain();await f.cycle();
+    const first=f.desk.status();
+    assert.equal(first.orders.length,1,JSON.stringify(f.trader.status().lastEvent));
+    assert.ok(f.link.tick().enabled&&f.hub.status().collection.running);
+    assert.equal(f.hub.status().collection.progress.dual,1);
+    assert.deepEqual(f.feed.status().lastRound.pairs,['腾讯＋东方财富']);
+    assert.ok(f.feed.status().lastRound.providers[0].retryAt);
+    outage=true;f.advance(3000);await f.cycle();
+    assert.ok(f.link.tick().enabled);
+    assert.equal(f.desk.status().orders[0].status,'待成交');
+    assert.equal(f.desk.status().trades.length,0);
+    outage=false;volume+=30000;f.advance(3000);await f.cycle();
+    assert.equal(f.desk.status().trades.length,0);
+    assert.equal(f.desk.status().quotes[0].baselineReset,true);
+    volume+=30000;f.advance(3000);await f.cycle();
+    const last=f.desk.status();
+    assert.equal(last.orders.length,1);assert.equal(last.trades.length,1);
+    assert.equal(last.trades[0].crossCheckProvider,'eastmoney');
+    assert.equal(seen.filter(p=>p==='sina').length,1);
+    assert.ok(last.integrity.ok);
+  },{provider});
+});

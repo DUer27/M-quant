@@ -89,6 +89,23 @@ class HistoryPreparationTests(unittest.TestCase):
         self.assertEqual(self.calls, [])
         self.assertEqual(result['coverage']['queued'], 1)
 
+    def test_trading_guard_rechecked_before_extra_page_leaves_work_queued(self):
+        idle = True
+        def paged(source, code, name, start, end, timeout, session):
+            nonlocal idle
+            self.calls.append(source)
+            idle = False
+            session.wait_for_daily_page(source)
+            return self.frame(code, end)
+        with patch('stock_history_prepare.fetch_source', side_effect=paged), \
+                patch.object(SourceManager, 'wait', return_value=0), \
+                patch.object(SourceManager, 'order', return_value=['tencent', 'sina']):
+            result = self.run_prepare(fetcher=None, allowed=lambda: idle)
+        self.assertEqual(self.calls, ['tencent'])
+        self.assertEqual(result['coverage']['queued'], 1)
+        self.assertEqual(result['sources']['tencent']['failures'], 0)
+        self.assertFalse((self.runtime/'cache/600519.csv').exists())
+
     def test_changed_requirements_force_revalidation_without_old_success(self):
         self.cache()
         self.run_prepare()

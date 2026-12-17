@@ -8,6 +8,7 @@ import {MAX_TARGETS,SLICE_SIZE,HTTP_BATCH,validateTargets,sweepPlan,observeSlice
 import {snapshotPhase} from './paper-snapshot.mjs';
 import {collectionFocus,assertIntradayAutomationOpen} from './collection-focus.mjs';
 
+const quoteProviders=['sina','tencent','eastmoney'];
 const chinaClock=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
 function observationSession(time,dates){
   const parts=Object.fromEntries(chinaClock.formatToParts(new Date(time)).map(p=>[p.type,p.value])),day=parts.year+'-'+parts.month+'-'+parts.day,clock=parts.hour+':'+parts.minute+':'+parts.second;
@@ -15,13 +16,19 @@ function observationSession(time,dates){
   if(calendarKnown){if(dates.includes(day)&&clock>='11:30:00'&&clock<'13:00:00'){snapshotKind='break';tradeDate=day;}
     else if(dates.includes(day)&&clock>='15:00:00'){snapshotKind='close';tradeDate=day;}
     else if(!dates.includes(day)||clock<'09:30:00'){tradeDate=dates.filter(d=>d<day).at(-1)||null;if(tradeDate)snapshotKind='close';}}
-  return {phase,calendarKnown,snapshotKind,tradeDate};
+  const liveSince=calendarKnown&&['continuous','auction'].includes(phase)
+    ?Date.parse(day+'T'+(clock<'11:30:00'?'09:30:00':'13:00:00')+'+08:00'):null;
+  return {phase,calendarKnown,snapshotKind,tradeDate,liveSince};
 }
 function matchesSessionSnapshot(source,session){
   if(!session.snapshotKind||!Number.isFinite(source))return false;
   // Providers may update their closing snapshots after 15:00 (e.g. 16:15).
   const start=Date.parse(session.tradeDate+'T'+(session.snapshotKind==='break'?'11:29:00':'14:57:00')+'+08:00'),end=Date.parse(session.tradeDate+'T'+(session.snapshotKind==='break'?'13:00:00':'23:59:59')+'+08:00');
   return source>=start&&source<end;
+}
+function isFreshMarketObservation(source,current,session){
+  // A pre-open or lunch timestamp can still be under 15 seconds old when trading resumes.
+  return session.liveSince!==null&&source>=session.liveSince&&source<=current&&current-source<=15000;
 }
 
 export function createMarketCenter({projectRoot,library=()=>({stocks:[]}),fetchQuotes,now=()=>new Date(),timers=true}={}) {
@@ -101,9 +108,12 @@ export function createMarketCenter({projectRoot,library=()=>({stocks:[]}),fetchQ
   const existing=db.prepare('SELECT source_ms,signature FROM quotes WHERE security_id=? AND provider=?');
   const known=db.prepare('SELECT 1 FROM securities WHERE id=?');
   const addObserved=db.prepare('INSERT INTO securities VALUES(?,?,?,?,?,?,?)');
+  // The SQLite latest view is for browsing. A paper order may only use rows
+  // seen together in the most recent successful delivery for the requested codes.
+  const lastReceipts=new Map();
   function ingest(batch){if(!batch||batch.schema!=='paper.quote-batch.v1'||!Array.isArray(batch.providers)||!Array.isArray(batch.codes)||batch.codes.length>20000)throw Error('行情批次格式无效');const requested=new Set(batch.codes),current=now().getTime(),session=observationSession(current,calendar()),summary={at:stamp(),accepted:0,duplicates:0,rejected:[],providers:[],providerResults:[],durationMs:0},start=performance.now();
     transaction(()=>{const put=db.prepare('INSERT INTO quotes VALUES(?,?,?,?,?,?) ON CONFLICT(security_id,provider) DO UPDATE SET source_ms=excluded.source_ms,received_ms=excluded.received_ms,signature=excluded.signature,payload=excluded.payload'),event=db.prepare('INSERT INTO quote_events(security_id,provider,source_ms,received_ms,payload) VALUES(?,?,?,?,?)');
-      for(const provider of batch.providers){if(!['sina','tencent'].includes(provider.provider))throw Error('行情来源未注册');const name=provider.provider,received=Date.parse(provider.receivedAt||batch.receivedAt),result={provider:name,requested:batch.codes.filter(quoteCodeSupported).length,rows:provider.data?.length||0,accepted:0,duplicates:0,rejected:0,error:provider.error||null,requestMs:provider.requestMs??null,attempts:provider.attempts||[]};summary.providers.push({provider:name,rows:provider.data?.length||0,error:provider.error||null,requestMs:provider.requestMs??null,attempts:provider.attempts||[]});
+      for(const provider of batch.providers){if(!quoteProviders.includes(provider.provider))throw Error('行情来源未注册');const name=provider.provider,received=Date.parse(provider.receivedAt||batch.receivedAt),result={provider:name,requested:batch.codes.filter(quoteCodeSupported).length,rows:provider.data?.length||0,accepted:0,duplicates:0,rejected:0,error:provider.error||null,requestMs:provider.requestMs??null,attempts:provider.attempts||[]};summary.providers.push({provider:name,rows:provider.data?.length||0,error:provider.error||null,requestMs:provider.requestMs??null,attempts:provider.attempts||[]});
         for(const raw of provider.data||[])try{if(!requested.has(raw.code)||raw.source!==name+'.quote')throw Error('证券或来源不在本轮名单');const item=normalizeSecurity({code:raw.code,name:raw.name},{source:'quote-observed',asOf:stamp()}),source=Date.parse(raw.source_time),age=current-source;
           if(!Number.isFinite(received)||current-received>15000||received>current+2000)throw Error('接收时间异常/过期');
           if(!Number.isFinite(source)||age< -2000||source>received+2000)throw Error('源时间缺失或异常');
@@ -118,26 +128,35 @@ export function createMarketCenter({projectRoot,library=()=>({stocks:[]}),fetchQ
       }
       summary.durationMs=Math.round((performance.now()-start)*100)/100;db.prepare('INSERT INTO batches(at,summary) VALUES(?,?)').run(summary.at,encode(summary));db.exec('DELETE FROM batches WHERE id <= (SELECT COALESCE(MAX(id),0)-120 FROM batches)');
       db.exec('DELETE FROM quote_events WHERE id <= (SELECT COALESCE(MAX(id),0)-200000 FROM quote_events)');dataRevision++;setSetting('dataRevision',dataRevision);
-    });return summary;
+    });
+    const receipt=Symbol(), rejected=new Set(summary.rejected.map(r=>r.provider+':'+r.code));
+    for(const code of requested)lastReceipts.set(code,{receipt,times:new Map()});
+    for(const p of batch.providers)for(const q of p.data||[]){
+      if(requested.has(q?.code)&&!rejected.has(p.provider+':'+q.code))
+        lastReceipts.get(q.code).times.set(p.provider,q.source_time);
+    }
+    return summary;
   }
-  function latest({provider='sina',offset=0,limit=50,query=''}={}){if(!['sina','tencent'].includes(provider))throw Error('来源无效');offset=Number(offset);limit=Number(limit);if(!Number.isInteger(offset)||offset<0||!Number.isInteger(limit)||limit<1||limit>200)throw Error('分页参数无效');const current=now().getTime(),session=observationSession(current,calendar()),args=[provider,'%'+String(query).slice(0,80)+'%','%'+String(query).slice(0,80)+'%'];const filter=' FROM quotes q JOIN securities s ON s.id=q.security_id WHERE q.provider=? AND (s.code LIKE ? OR s.name LIKE ?)';return {provider,total:db.prepare('SELECT COUNT(*) n'+filter).get(...args).n,records:db.prepare('SELECT q.payload'+filter+' ORDER BY q.security_id LIMIT ? OFFSET ?').all(...args,limit,offset).map(r=>{const q=JSON.parse(r.payload),source=Date.parse(q.source_time),age=(current-source)/1000,snapshotKind=matchesSessionSnapshot(source,session)?session.snapshotKind:null;return {...q,ageSeconds:Math.round(age*100)/100,fresh:!snapshotKind&&age>=0&&age<=15,snapshotKind};}),offset,limit};}
+  function latest({provider='sina',offset=0,limit=50,query=''}={}){if(!quoteProviders.includes(provider))throw Error('来源无效');offset=Number(offset);limit=Number(limit);if(!Number.isInteger(offset)||offset<0||!Number.isInteger(limit)||limit<1||limit>200)throw Error('分页参数无效');const current=now().getTime(),session=observationSession(current,calendar()),args=[provider,'%'+String(query).slice(0,80)+'%','%'+String(query).slice(0,80)+'%'];const filter=' FROM quotes q JOIN securities s ON s.id=q.security_id WHERE q.provider=? AND (s.code LIKE ? OR s.name LIKE ?)';return {provider,total:db.prepare('SELECT COUNT(*) n'+filter).get(...args).n,records:db.prepare('SELECT q.payload'+filter+' ORDER BY q.security_id LIMIT ? OFFSET ?').all(...args,limit,offset).map(r=>{const q=JSON.parse(r.payload),source=Date.parse(q.source_time),age=(current-source)/1000,snapshotKind=matchesSessionSnapshot(source,session)?session.snapshotKind:null;return {...q,ageSeconds:Math.round(age*100)/100,fresh:isFreshMarketObservation(source,current,session),snapshotKind};}),offset,limit};}
   function calendar(){try{return JSON.parse(readFileSync(join(projectRoot,'outputs/live-market-data/calendar.json'),'utf8').replace(/^\uFEFF/,'')).dates||[];}catch{return[];}}
   function status(){
     const current=now().getTime(),session=observationSession(current,calendar());
     const total=db.prepare('SELECT COUNT(*) n FROM securities').get().n;
     const targets=new Set(state.codes);
-    const providers=['sina','tencent'].map(provider=>{
+    const providers=quoteProviders.map(provider=>{
       const rows=db.prepare('SELECT security_id,source_ms FROM quotes WHERE provider=?').all(provider);
       const result={provider,saved:rows.length,fresh:0,snapshots:0,stale:0,targetCovered:0,targetFresh:0,targetSnapshots:0};
       for(const row of rows){
         const selected=targets.has(row.security_id.slice(0,6));
         if(selected)result.targetCovered++;
         if(matchesSessionSnapshot(row.source_ms,session)){result.snapshots++;if(selected)result.targetSnapshots++;}
-        else if(current-row.source_ms>=0&&current-row.source_ms<=15000){result.fresh++;if(selected)result.targetFresh++;}
+        else if(isFreshMarketObservation(row.source_ms,current,session)){result.fresh++;if(selected)result.targetFresh++;}
         else result.stale++;
       }
       return result;
     });
+    // Keep a standby source out of active coverage totals until it has been used.
+    if(!providers.at(-1).saved&&!state.lastRound?.providers?.some(p=>p.provider==='eastmoney'))providers.pop();
     return {schema:'market.center.v1',focus:collectionFocus(projectRoot),at:stamp(),revision,dataRevision,session,masterCount:total,masterScope:registryStatus().lastImport?.state==='imported'?'全量当前沪深北名录已按交易所列表核验；退市历史覆盖范围单独标注':'已导入名单；尚未确认全A股完整覆盖',registry:registryStatus(),exchanges:db.prepare('SELECT exchange,COUNT(*) count FROM securities GROUP BY exchange').all(),boards:db.prepare('SELECT board,COUNT(*) count FROM securities GROUP BY board').all(),collection:{...state,codes:[...state.codes],progress:structuredClone(state.progress),targetCount:state.codes.length},providers,consumers:[...consumers.entries()].map(([id,c])=>({id,lastAt:c.lastAt||null,lastError:c.lastError||null,delivered:c.delivered||0,busy:!!c.busy,coalesced:c.coalesced||0,codes:c.codes||[]})),storage:{engine:'SQLite WAL',latestRows:db.prepare('SELECT COUNT(*) n FROM quotes').get().n,retainedEvents:db.prepare('SELECT COUNT(*) n FROM quote_events').get().n,hotEventLimit:200000,coldArchiveImplemented:false},capabilities:{masterExchanges:['SH','SZ','BJ'],currentNetworkMaxSymbols:MAX_TARGETS,httpBatchSize:HTTP_BATCH,sliceSize:SLICE_SIZE,currentQuoteCodePrefixes:['00','30','60','688','689','920'],rollingCoverage:true,perProviderOutcomes:true,wholeMarketFeedConnected:false},brokerExecutionAllowed:false};}
   function targets(codes,{persist=true}={}){
     validateTargets(codes);
@@ -157,7 +176,7 @@ export function createMarketCenter({projectRoot,library=()=>({stocks:[]}),fetchQ
     for(const [id,consumer] of consumers)deliver(id,consumer,null,{sessionEnded:true,calendarKnown:dates.at(-1)>=stamp().slice(0,10)});
   }
 
-  async function cycle({selection=state.codes}={}){
+  async function cycle({selection=state.codes,isolated=false}={}){
     if(state.running&&collectionFocus(projectRoot).intraday_sealed&&state.scope!=='paper-account'){pause();return status();}
     if(state.active)throw Error('行情中心正在采集，请等待');
     if(disposed)throw Error('行情中心已关闭');
@@ -167,6 +186,8 @@ export function createMarketCenter({projectRoot,library=()=>({stocks:[]}),fetchQ
     const interrupted=()=>token!==epoch||disposed||controller.signal.aborted;
     const dates=calendar();
     const summaries=[];
+    const subscribed=new Set([...consumers.values()].flatMap(c=>c.codes));
+    const paperScope=isolated||state.running&&state.scope==='paper-account';
     let responseBatch,progress,batchSize=HTTP_BATCH;
     function sessionChanged(){
       if(!state.running)return false;
@@ -182,8 +203,11 @@ export function createMarketCenter({projectRoot,library=()=>({stocks:[]}),fetchQ
     async function readSlice(codes,priorityOnly=false){
       let batch;
       try{
-        batch=await requestQuotes(codes,{signal:controller.signal,batchSize});
-        for(const p of batch.providers||[])if(Number.isInteger(p.effectiveBatchSize)&&p.effectiveBatchSize>0)
+        // Never expand a full-market sweep into per-symbol standby requests.
+        const fallbackCodes=snapshotPhase(stamp(),dates)==='continuous'
+          ?codes.filter(code=>(paperScope||subscribed.has(code))&&simulationCodeSupported(code)):[];
+        batch=await requestQuotes(codes,{signal:controller.signal,batchSize,fallbackCodes});
+        for(const p of batch.providers||[])if(p.provider!=='eastmoney'&&Number.isInteger(p.effectiveBatchSize)&&p.effectiveBatchSize>0)
           batchSize=Math.min(batchSize,p.effectiveBatchSize);
       }catch(error){
         if(interrupted())return;
@@ -201,7 +225,8 @@ export function createMarketCenter({projectRoot,library=()=>({stocks:[]}),fetchQ
       }
       const session=observationSession(+now(),dates);
       if(progress.chunks===1||consumers.size){
-        const safe=cachedBatch(codes);
+        const safe=cachedBatch(codes,{currentOnly:true});
+        safe.providers=safe.providers.filter(p=>batch.providers.some(v=>v.provider===p.provider));
         for(const p of safe.providers){
           const source=batch.providers.find(v=>v.provider===p.provider);
           const incoming=new Map((source?.data||[]).map(q=>[q.code,q.source_time]));
@@ -210,6 +235,8 @@ export function createMarketCenter({projectRoot,library=()=>({stocks:[]}),fetchQ
             +now()-Date.parse(q.source_time)<=15000&&+now()-Date.parse(q.source_time)>=-2000);
           p.error=source?.error||null;
           p.requestMs=source?.requestMs??null;
+          p.retryAt=source?.retryAt||null;
+          p.httpStatus=source?.httpStatus||null;
         }
         if(progress.chunks===1)responseBatch=safe;
         if(!session.snapshotKind){
@@ -221,7 +248,9 @@ export function createMarketCenter({projectRoot,library=()=>({stocks:[]}),fetchQ
         }
       }
       const denied=batch.providers.find(p=>[403,429].includes(p.httpStatus));
-      if(denied){
+      // A routed paper batch already quarantined the denied provider. Preserve
+      // the independent stop-on-denial policy for an unattended market sweep.
+      if(denied&&!(batch.managedRecovery&&(paperScope||subscribed.size))){
         state.running=false;
         throw Error(denied.provider+' HTTP '+denied.httpStatus+'，来源拒绝或限流，已停止本轮及自动重试');
       }
@@ -308,13 +337,13 @@ export function createMarketCenter({projectRoot,library=()=>({stocks:[]}),fetchQ
   // The strategy clock remains independent of a full-market sweep. Its consumer checks
   // the subscription token and trading phase again before committing through ingest().
   const shared=sharedRequests();
-  async function requestQuotes(codes,{onlyProvider,signal,batchSize}={}){
+  async function requestQuotes(codes,{onlyProvider,signal,batchSize,fallbackCodes=codes}={}){
     validateTargets(codes);
     if(disposed||typeof fetchQuotes!=='function')throw Error('行情中心报价服务不可用');
-    if(onlyProvider!==undefined&&!['sina','tencent'].includes(onlyProvider))throw Error('未知报价来源');
+    if(onlyProvider!==undefined&&!quoteProviders.includes(onlyProvider))throw Error('未知报价来源');
     const selection=[...codes];
-    const key=JSON.stringify([selection,onlyProvider,Math.min(selection.length,batchSize??100)]);
-    const batch=await shared(key,signal,active=>fetchQuotes(selection,{signal:active,batchSize,onlyProvider}));
+    const key=JSON.stringify([selection,onlyProvider,Math.min(selection.length,batchSize??100),fallbackCodes]);
+    const batch=await shared(key,signal,active=>fetchQuotes(selection,{signal:active,batchSize,onlyProvider,fallbackCodes}));
     if(disposed||signal?.aborted)throw Error('行情采集已取消');
     if(batch?.schema!=='paper.quote-batch.v1'||!Array.isArray(batch.providers))throw Error('报价适配器没有返回有效批次');
     return {...batch,codes:selection};
@@ -322,7 +351,7 @@ export function createMarketCenter({projectRoot,library=()=>({stocks:[]}),fetchQ
   async function once({codes=state.codes,background=false,isolated=false}={}){
     if(state.running||state.active)throw Error('中心已有采集任务，无需重复请求');
     if(isolated)validateTargets(codes);else targets(codes);
-    const task=cycle({selection:codes});
+    const task=cycle({selection:codes,isolated});
     if(background&&codes.length>SLICE_SIZE){
       task.catch(()=>{});
       return {queued:true,center:status()};
@@ -333,6 +362,22 @@ export function createMarketCenter({projectRoot,library=()=>({stocks:[]}),fetchQ
   function subscribe(id,fn,{codes=[]}={}){if(typeof id!=='string'||typeof fn!=='function')throw Error('行情消费者无效');consumers.set(id,{fn,delivered:0,codes:[...codes]});return()=>consumers.delete(id);}
   function history(){return db.prepare('SELECT summary FROM batches ORDER BY id DESC LIMIT 20').all().map(r=>JSON.parse(r.summary));}
   const findQuote=db.prepare('SELECT payload FROM quotes WHERE security_id=? AND provider=?');
-  function cachedBatch(codes=state.codes){const providers=['sina','tencent'].map(provider=>{const rows=codes.map(code=>{const id=security(code)?.id;if(!id)return null;const row=findQuote.get(id,provider);return row?JSON.parse(row.payload):null;}).filter(Boolean);return {provider,data:rows,receivedAt:rows.map(q=>q.receivedAt).sort().at(-1)||stamp(),fromCache:true};});return {schema:'paper.quote-batch.v1',codes:[...codes],receivedAt:providers.map(p=>p.receivedAt).sort().at(-1),providers,brokerExecutionAllowed:false};}
+  function cachedBatch(codes=state.codes,{currentOnly=false}={}){
+    const receipt=lastReceipts.get(codes[0])?.receipt;
+    const coherent=!!receipt&&codes.every(code=>lastReceipts.get(code)?.receipt===receipt);
+    const providers=quoteProviders.map(provider=>{
+      const rows=codes.map(code=>{
+        if(currentOnly&&!coherent)return null;
+        const id=security(code)?.id;
+        const row=id&&findQuote.get(id,provider);
+        if(!row)return null;
+        const q=JSON.parse(row.payload);
+        if(currentOnly&&lastReceipts.get(code).times.get(provider)!==q.source_time)return null;
+        return q;
+      }).filter(Boolean);
+      return {provider,data:rows,receivedAt:rows.map(q=>q.receivedAt).sort().at(-1)||stamp(),fromCache:true};
+    });
+    return {schema:'paper.quote-batch.v1',codes:[...codes],receivedAt:providers.map(p=>p.receivedAt).sort().at(-1),providers,brokerExecutionAllowed:false};
+  }
   return {status,master,universe,requestQuotes,security,upsertMaster,syncLibrary,validateRegistryCandidate,importRegistry,rollbackRegistry,registryStatus,latest,history,ingest,cachedBatch,start,pause,once,cycle,subscribe,dispose(){if(disposed)return;pause();disposed=true;consumers.clear();db.close();}};
 }

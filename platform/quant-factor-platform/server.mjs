@@ -34,6 +34,7 @@ import { loadChangelog } from './changelog-history.mjs';
 import {isLocalServiceProbe} from './local-service-probe.mjs';
 import { createCandleHistory } from './candle-history.mjs';
 import { createSourceCatalog } from './source-catalog.mjs';
+import { createSourceCheck } from './source-check.mjs';
 import { createTdxCollection } from './tdx-collection.mjs';
 import { createPaperMarket } from './paper-market.mjs';
 import { sendMarketJson } from './market-json.mjs';
@@ -66,7 +67,7 @@ import {createPaperMarketScreen} from './paper-market-screen.mjs';
 import {createScreenSync} from './paper-screen-sync.mjs';
 import { createPaperDesk } from './paper-desk.mjs';
 import { buildPaperReview } from './paper-review.mjs';
-import { createPaperLiveFeed,quoteWorker } from './paper-live-feed.mjs';
+import { createPaperLiveFeed,createPaperQuoteFetcher } from './paper-live-feed.mjs';
 import { createMarketCenter } from './market-center.mjs';
 import { createMarketRegistry } from './market-registry.mjs';
 import { createHistoryCatalog } from './history-catalog.mjs';
@@ -134,6 +135,7 @@ const bundledDaily=initializeDailyDataBundle({projectRoot});
 console.log('[paper-daily-bundle] '+bundledDaily.message);
 const dailyBundleManager=createDailyBundleManager({projectRoot});
 const sourceCatalog = createSourceCatalog({projectRoot});
+const sourceCheck = createSourceCheck({projectRoot, python: pythonExecutable});
 const tdxCollection = createTdxCollection({projectRoot,platformRoot:root,python:pythonExecutable,sourceCatalog,transport:'tq_local_http',configFile:'tdx-local.json'});
 const tdxHistory = createTdxHistory({projectRoot,python:pythonExecutable,busy:()=>tdxCollection.status().active});
 const marketData = createMarketDataController({ projectRoot, platformRoot: root, python: pythonExecutable });
@@ -158,7 +160,7 @@ const paperStep = createPaperStep({projectRoot,referenceCatalog:()=>paperBacktes
 const paperDesk = createPaperDesk({projectRoot});
 strategyCollection=createStrategyCollection({projectRoot,desk:paperDesk});
 const paperStrategyMarket=createPaperStrategyMarket({projectRoot,market:paperMarket,demand:strategyCollection});
-const marketCenter = (()=>{try{return createMarketCenter({projectRoot,library:()=>JSON.parse(readFileSync(join(root,'config/stock-library.json'),'utf8').replace(/^\uFEFF/,'')),fetchQuotes:(codes,options)=>quoteWorker({projectRoot,python:pythonExecutable,codes,...options})});}catch(error){console.error('Market center unavailable:',error.message);const fail=()=>{throw Error('统一行情中心不可用，原账户与文件保留：'+error.message);};return Object.fromEntries(['status','master','universe','security','upsertMaster','syncLibrary','latest','history','ingest','cachedBatch','requestQuotes','start','pause','once','cycle','subscribe'].map(k=>[k,fail]));}})();
+const marketCenter = (()=>{try{return createMarketCenter({projectRoot,library:()=>JSON.parse(readFileSync(join(root,'config/stock-library.json'),'utf8').replace(/^\uFEFF/,'')),fetchQuotes:createPaperQuoteFetcher({projectRoot,python:pythonExecutable})});}catch(error){console.error('Market center unavailable:',error.message);const fail=()=>{throw Error('统一行情中心不可用，原账户与文件保留：'+error.message);};return Object.fromEntries(['status','master','universe','security','upsertMaster','syncLibrary','latest','history','ingest','cachedBatch','requestQuotes','start','pause','once','cycle','subscribe'].map(k=>[k,fail]));}})();
 const marketRegistry = createMarketRegistry({projectRoot,python:pythonExecutable,marketCenter});
 const paperMarketScreen=createPaperMarketScreen({projectRoot,admissionProvider:()=>buildPaperSignal('kline_assisted_confirmation')?.action==='TARGET_PORTFOLIO'});
 const paperIntradayTrader = createPaperIntradayTrader({projectRoot,desk:paperDesk,marketCenter,signalProvider:strategyId=>{if(strategyId!=='paper_kline_adjusted_screen_v1')return buildPaperSignal(strategyId);const profile=paperDesk.status().accountSetup;if(!profile?.screenId)throw Error('请先从市场筛选结果创建绑定账户，避免误用其他筛选快照');return paperMarketScreen.signal(strategyId,profile.screenId);}});
@@ -8900,13 +8902,23 @@ async function handleApi(req, res, pathname) {
       sendError(res,'日线操作或请求方式无效',405);return true;
     } catch(e) {sendError(res,e.message,400);return true;}
   }
-  if (pathname === '/market-data-api/source-catalog') {
+  if (pathname === '/market-data-api/source-check') {
+    if (req.method !== 'POST') { sendError(res, '请手动发起行情源检查', 405); return true; }
     try {
-      if (req.method === 'GET') { sendJson(res, tdxCollection.enrich(sourceCatalog.status())); return true; }
+      if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) { sendError(res, '只允许本平台检查行情源', 403); return true; }
+      await sourceCheck.run(sourceCatalog.status().library_version);
+      sendJson(res, sourceCheck.status(sourceCatalog.status().library_version));
+    } catch { sendError(res, '检查未完成，请核对股票库和来源配置。', 400); }
+    return true;
+  }
+  if (pathname === '/market-data-api/source-catalog') {
+    const withStatus = catalog => ({ ...tdxCollection.enrich(catalog), source_check: sourceCheck.status(catalog.library_version) });
+    try {
+      if (req.method === 'GET') { sendJson(res, withStatus(sourceCatalog.status())); return true; }
       if (req.method === 'POST') {
         if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) { sendError(res, '只允许从本平台修改来源名单', 403); return true; }
         const result = sourceCatalog.save(await readJsonBody(req));
-        sendJson(res, {...result,catalog:tdxCollection.enrich(result.catalog)}); return true;
+        sendJson(res, {...result,catalog:withStatus(result.catalog)}); return true;
       }
       sendError(res, '仅支持读取或保存来源名单', 405); return true;
     } catch (error) { sendError(res, error.message, 400); return true; }

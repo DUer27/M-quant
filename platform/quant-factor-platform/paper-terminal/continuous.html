@@ -143,14 +143,14 @@
         <div class="row"><button id="liveBegin">新建实际报价账户</button><button id="liveOnce">单次更新</button></div>
         <details><summary>单独控制行情接收</summary><div class="row controls"><button id="liveStart">开始接收</button><button id="livePause">暂停接收</button></div><p class="hint">只接收行情不会生成策略委托。</p></details>
         <p id="liveDetails" class="hint">自动执行会接收所需行情。</p>
-        <details><summary>来源证据与报价模型</summary><p id="liveModelNote" class="hint">双源核对时间、价格和量单位；成交量增量的1%作为模拟容量并受盘口量限制。停复牌状态为推断，仅产生纸面估算成交。</p><pre id="liveEvidence">等待实际样本</pre><p id="liveReport" class="hint"></p></details>
+        <details><summary>来源证据与报价模型</summary><p id="liveModelNote" class="hint">新浪和腾讯优先，缺报时尝试东方财富。两路报价核对通过后，按成交量增量的 1% 估算模拟容量，并受盘口量限制。停复牌状态为推断，仅产生纸面估算成交。</p><pre id="liveEvidence">等待实际样本</pre><p id="liveReport" class="hint"></p></details>
         <div class="workspace-stage-next"><span>核对数据后，在下一步确认策略、运行间隔与风控。</span><a href="#plan" data-page-link="plan">查看运行计划 →</a></div>
       </section>
       <section id="intradayPanel" class="execution-step strategy-step">
         <div class="row section-heading"><span class="step-number">3B</span><h2>开启盘中策略执行</h2><details class="step-help"><summary aria-label="开启联动指引" title="开启联动指引">?</summary><div class="step-help-body"><p><b>这一步</b>确认当前账户、股票池、策略编号，再点击“开启采集与交易联动”；盘前可安排等待开盘。</p><p><b>接下来</b>每60秒调度分钟K线，约3秒采样报价；查看联动状态和最近策略计划，再到第5步监控。等待开盘或有效信号时无需重复开启。</p></div></details><strong id="intradayStatus" class="status-text">正在读取</strong></div>
         <div class="form-grid"><label>策略编号<input id="intradayStrategyId" placeholder="从策略工作台复制编号"></label><label>最小决策间隔（秒）<input id="intradayInterval" type="number" min="5" max="3600" step="1" value="30"></label></div>
         <div class="row"><button id="intradayStart" class="primary">开启采集与交易联动</button><button id="intradayPause">暂停联动 / 策略</button></div>
-        <p id="collectionDetails" class="hint">跟随已创建策略账户的股票池：每60秒调度分钟K线，约3秒采样双源报价。非交易时段可开启等待下次开盘。</p>
+        <p id="collectionDetails" class="hint">跟随策略账户的股票池，每 60 秒调度分钟 K 线，约 3 秒采样报价。新浪或腾讯缺报时尝试东方财富，少于两路有效报价时等待恢复。非交易时段可开启等待下次开盘。</p>
         <details><summary>联动采集状态 <small id="collectionStatus">未开启</small></summary><p class="hint">分钟K线仅供观察，未验证闭合；原K线策略仍使用严格复权日线生成选股信号，不从分钟K线虚构秒级报价。</p><div id="collectionRows" class="table"></div></details>
         <p id="intradayDetails" class="hint">只处理当前有效策略信号，相同信号不重复下单。服务重启后暂停。</p>
         <details><summary>最近策略计划</summary><pre id="intradayEvidence">等待盘中信号</pre></details>

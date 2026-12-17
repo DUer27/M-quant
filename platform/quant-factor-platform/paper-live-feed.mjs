@@ -3,6 +3,7 @@ import {existsSync,mkdirSync,readFileSync,writeFileSync,renameSync} from 'node:f
 import {join} from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {SNAPSHOT_POLICY,snapshotPhase} from './paper-snapshot.mjs';
+import {createQuoteRouter} from './paper-quote-router.mjs';
 import {createCenterPaperFeed} from './paper-center-consumer.mjs';
 // Large universes exceed Windows' command line limit. Use stdin for a single
 // request, without replaying a failed or cancelled fetch through another path.
@@ -16,7 +17,7 @@ export function quoteWorker({projectRoot,python,codes,signal,batchSize=100,onlyP
     const useInput=codes.length>200;
     const args=useInput?['--stdin']:['--codes',codes.join(',')];
     if(onlyProvider!==undefined){
-      if(!['sina','tencent'].includes(onlyProvider))throw Error('未知报价来源');
+      if(!['sina','tencent','eastmoney'].includes(onlyProvider))throw Error('未知报价来源');
       args.push('--only-provider',onlyProvider);
     }
     if(!Number.isInteger(batchSize)||batchSize<1||batchSize>200)throw Error('HTTP 每批数量需为 1—200');
@@ -74,8 +75,13 @@ export function quoteWorker({projectRoot,python,codes,signal,batchSize=100,onlyP
     }
   });
 }
+// One router per service, so account polls share provider cooldowns with the center.
+export function createPaperQuoteFetcher({projectRoot,python,now}) {
+  return createQuoteRouter({now,fetchProvider:(codes,options)=>quoteWorker({projectRoot,python,codes,...options})});
+}
 export function createPaperLiveFeed({projectRoot,python,desk,now=()=>new Date(),fetchQuotes, timers=true,marketCenter}={}) {
   if(marketCenter)return createCenterPaperFeed({projectRoot,desk,marketCenter,now});
+  const requestQuotes=fetchQuotes||createPaperQuoteFetcher({projectRoot,python,now});
   const dir=join(projectRoot,'outputs/live-market-data/paper-real-feed');mkdirSync(dir,{recursive:true});const sampleDir=join(dir,'samples'),evidenceDir=join(dir,'trade-evidence');mkdirSync(sampleDir,{recursive:true});mkdirSync(evidenceDir,{recursive:true});const file=join(dir,'feed-state.json');
   const atomic=(path,data)=>{const tmp=path+'.'+randomUUID()+'.tmp';writeFileSync(tmp,JSON.stringify(data,null,2));renameSync(tmp,path);};
   const read=path=>JSON.parse(readFileSync(path,'utf8').replace(/^\uFEFF/,''));let saved=null;try{if(existsSync(file))saved=read(file);}catch{}
@@ -89,13 +95,13 @@ export function createPaperLiveFeed({projectRoot,python,desk,now=()=>new Date(),
       const phase=snapshotPhase(stamp(),calendar());
       if(state.running&&phase==='break'){state.deferMs=Math.min(60000,Math.max(1000,Date.parse(stamp().slice(0,10)+'T05:00:00Z')-now().getTime()));state.notice='午间休市，暂停发出报价请求；DAY挂单保留，13:00后恢复获取并重建量基线';state.lastRound={at:stamp(),phase,waiting:true,accepted:0};return {account:v,feed:status()};}state.deferMs=null;
       if(state.running&&phase==='closed'){state.running=false;desk.action({action:'market-close',account_id:v.id,expected_revision:v.revision,request_id:'session-end-'+randomUUID()});state.notice='当前不在已知交易日或连续报价会话中，自动采集暂停';return status();}
-      const batch=await (fetchQuotes||((codes)=>quoteWorker({projectRoot,python,codes})))(state.codes);if(token!==epoch)return {account:desk.status(),feed:status(),cancelled:true};if(id!==desk.status().id){state.running=false;throw Error('采集期间账户已切换，本轮数据未投递');}
+      const batch=await requestQuotes(state.codes);if(token!==epoch)return {account:desk.status(),feed:status(),cancelled:true};if(id!==desk.status().id){state.running=false;throw Error('采集期间账户已切换，本轮数据未投递');}
       atomic(join(dir,'latest-batch.json'),batch);atomic(join(sampleDir,String(state.rounds%120).padStart(3,'0')+'.json'),{accountId:id,batch});const next=desk.acceptSnapshots({account_id:id,provider:state.provider,batch,calendar:calendar()}),snapshot=next.lastSnapshot;
       const oldTrades=new Set(v.trades.map(t=>t.id));for(const trade of next.trades.filter(t=>!oldTrades.has(t.id)))atomic(join(evidenceDir,trade.id+'.json'),{accountId:id,trade,batch,note:'真实报价的纸面模型估算，不是实际交易所成交证明'});
-      const main=batch.providers.find(p=>p.provider===state.provider);state.rounds++;state.accepted+=snapshot.accepted;state.rejected+=snapshot.rejected.length;
+      state.rounds++;state.accepted+=snapshot.accepted;state.rejected+=snapshot.rejected.length;
       state.lastRound={at:stamp(),durationMs:Date.now()-start,accepted:snapshot.accepted,rejected:snapshot.rejected,sourceTimes:next.quotes.map(q=>({code:q.code,sourceTime:q.sourceTime,ageSeconds:q.sourceTime?Math.round((now()-Date.parse(q.sourceTime))/10)/100:null,deltaVolume:q.deltaVolume,availableVolume:q.availableVolume})),providers:batch.providers.map(p=>({provider:p.provider,requestMs:p.requestMs,error:p.error||null,rows:p.data?.length||0})),phase:snapshot.phase};
       if(!snapshot.accepted&&snapshot.rejected.some(r=>!r.reason.startsWith('重复'))){state.failures++;state.lastError=snapshot.rejected.map(r=>r.code+' '+r.reason).join('；');}else{state.failures=0;state.lastError=null;}
-      state.lastAt=stamp();state.notice='报价来自'+state.provider+'，另一来源交叉核对；成交仅为累计量增量1%的保守纸面估计';result={account:next,feed:status()};
+      state.lastAt=stamp();state.notice='新浪和腾讯优先，缺源时由东方财富补位。两路报价通过核验后才可模拟成交。';result={account:next,feed:status()};
     }catch(error){state.failures++;state.lastError=error.message;state.lastAt=stamp();state.lastRound={at:state.lastAt,durationMs:Date.now()-start,accepted:0,error:error.message};}
     finally{active=false;state.effectiveIntervalMs=Math.min(60000,state.intervalMs*2**Math.min(state.failures,5));state.history.push(state.lastRound||{at:stamp(),accepted:0});state.history=state.history.slice(-120);state.revision++;save();later();}
     return {account:desk.status(),feed:status(),...(result?{}:{error:state.lastError})};

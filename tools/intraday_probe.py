@@ -80,6 +80,20 @@ def parse_sina_minutes(text, code, now):
     return result
 
 
+def minute_endpoint(source, code):
+    """Use the same request and parsing rules for manual checks and collection."""
+    if source == 'eastmoney':
+        return ('https://push2his.eastmoney.com/api/qt/stock/trends2/get',
+                {'secid': ('1.' if code.startswith('6') else '0.') + code, 'ndays': '1', 'iscr': '0',
+                 'fields1': 'f1,f2,f3', 'fields2': 'f51,f52,f53,f54,f55,f56,f57,f58'},
+                lambda r, t: parse_minutes(r.json().get('data'), code, t))
+    if source == 'sina':
+        return ('https://quotes.sina.cn/cn/api/jsonp_v2.php/=/CN_MarketDataService.getKLineData',
+                {'symbol': symbol(code), 'scale': '1', 'ma': 'no', 'datalen': '300'},
+                lambda r, t: parse_sina_minutes(r.text, code, t))
+    raise ValueError('未知分钟来源')
+
+
 def market_context(now, calendar):
     today = now.date().isoformat()
     if not calendar or today > max(calendar):
@@ -328,14 +342,8 @@ def collect(config, runtime, rounds=1, session_factory=requests.Session, automat
                     'error':'; '.join(r.get('error','请求失败') for r in failures) or None,
                     'failure_kind':failures[-1].get('failure_kind') if failures else None}
             def minute_request(source, code, stage='initial'):
-                if source == 'eastmoney':
-                    return request('eastmoney', 'minute', 'https://push2his.eastmoney.com/api/qt/stock/trends2/get',
-                        params={'secid': ('1.' if code.startswith('6') else '0.') + code, 'ndays': '1', 'iscr': '0',
-                                'fields1': 'f1,f2,f3', 'fields2': 'f51,f52,f53,f54,f55,f56,f57,f58'},
-                        parser=lambda r, t: parse_minutes(r.json().get('data'), code, t), code=code, stage=stage)
-                return request('sina', 'minute', 'https://quotes.sina.cn/cn/api/jsonp_v2.php/=/CN_MarketDataService.getKLineData',
-                    params={'symbol': symbol(code), 'scale': '1', 'ma': 'no', 'datalen': '300'},
-                    parser=lambda r, t: parse_sina_minutes(r.text, code, t), code=code, stage=stage)
+                url, params, parser = minute_endpoint(source, code)
+                return request(source, 'minute', url, params=params, parser=parser, code=code, stage=stage)
             for _ in range(min(max(rounds, 1), 3)):
                 checks = []
                 report["rounds"].append({"checks": checks})

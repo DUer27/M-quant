@@ -33,13 +33,13 @@ test('selected case shows close-date evidence, next-open budget estimate, and le
   const projectRoot=temp(t),accountId=randomUUID(),buyOrderId=randomUUID(),sellOrderId=randomUUID(),buyTradeId=randomUUID();
   recordPaperSignalDay(projectRoot,'strategy',accountId,{day:'2026-12-09',at:'2026-12-09T15:00:00+08:00',signalId:'sig-1',
     pool:[{code:'600000',name:'浦发银行',rank:1,weight:.2,reason:'项目策略排名',values:{trend:1.2}}],
-    quotes:[{code:'600000',name:'浦发银行',last:10.1,sourceTime:'2026-12-09T14:59:59+08:00',quoteSource:'sina.quote'}],
+    quotes:[{code:'600000',name:'浦发银行',last:10.1,sourceTime:'2026-12-09T14:59:59+08:00',quoteSource:'sina.quote',crossCheckProvider:'tencent'}],
     candidates:[{id:'candidate-1',code:'600000',name:'浦发银行',side:'buy',price:10.1,qty:100,targetQuantity:200,reserve:1015,
       reason:'当时策略买入候选',sizing:{equity:10000,availableCash:5000,budget:1200,budgetPct:12,targetQuantity:200}}]});
   const account={available:true,id:accountId,source:'external',sourceBinding:'sina',day:'2026-12-11',integrity:{ok:true},
     orders:[{id:buyOrderId,intentId:'candidate-1',code:'600000',name:'浦发银行',side:'buy',qty:100,filled:100,cap:10.2,status:'已成交',day:'2026-12-10',submittedAt:'2026-12-10T09:31:00+08:00'},
       {id:sellOrderId,intentId:'sell-1',code:'600000',name:'浦发银行',side:'sell',qty:100,filled:100,cap:10.9,status:'已成交',day:'2026-12-11',submittedAt:'2026-12-11T09:31:00+08:00'}],
-    trades:[{id:buyTradeId,orderId:buyOrderId,code:'600000',side:'buy',qty:100,price:10.2,amount:1020,fees:fee(5,.01,0),date:'2026-12-10',sourceTime:'2026-12-10T09:32:00+08:00',source:'sina',quoteMode:'dual',crossCheckProvider:'tencent'},
+    trades:[{id:buyTradeId,orderId:buyOrderId,code:'600000',side:'buy',qty:100,price:10.2,amount:1020,fees:fee(5,.01,0),date:'2026-12-10',sourceTime:'2026-12-10T09:32:00+08:00',source:'sina',quoteSource:'tencent',quoteMode:'dual',crossCheckProvider:'eastmoney'},
       {id:randomUUID(),orderId:sellOrderId,code:'600000',side:'sell',qty:100,price:11,amount:1100,fees:fee(5,.01,.55),date:'2026-12-11',sourceTime:'2026-12-11T10:02:00+08:00',source:'sina',quoteMode:'dual',crossCheckProvider:'tencent'}],
     quotes:[{code:'600000',name:'浦发银行',last:11.1,sourceTime:'2026-12-11T15:00:00+08:00',quoteSource:'sina.quote'}]};
   const dailyProvider=code=>({code,name:'浦发银行',provenance:{daily:'local.raw.daily',historySources:['sina.history.raw']},day:[
@@ -53,6 +53,11 @@ test('selected case shows close-date evidence, next-open budget estimate, and le
   assert.equal(result.detail.riskCheckAvailable,true);
   assert.equal(result.detail.netPnl,69.43);
   assert.equal(result.detail.daily.rows.length,3);
+  assert.equal(result.detail.daily.rows.at(-1).quote.source,'新浪＋腾讯');
+  assert.equal(result.detail.daily.rows[1].signals.find(s=>s.status==='filled').reason,'腾讯＋东方财富');
+  assert.equal(result.detail.daily.rows[0].quote.source,'新浪');
+  assert.equal(result.detail.holding.records[0].source,'腾讯＋东方财富');
+  assert.equal(result.detail.assumptions.items.find(row=>row.label==='账本成交报价来源').value,'腾讯＋东方财富 / 新浪＋腾讯');
   assert.equal(result.detail.daily.rows.at(-1).signals[0].kind,'selected');
   assert.equal(result.detail.daily.rows[0].signals.some(signal=>signal.kind==='sell'),true);
   assert.equal(result.detail.sizing.items.find(row=>row.label==='次日开盘测算数量').value,'100 股');

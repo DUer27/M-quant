@@ -92,4 +92,42 @@ test('official category exposes partial data and permission limits separately',(
   const value=local.enrich(catalog);assert.equal(value.tdx_collection.state,'partial');assert.equal(value.tdx_collection.current_config,true);
   assert.equal(value.categories[0].capabilities.minute,'permission_denied');assert.match(value.categories[0].name,/官方客户端/);
   assert.deepEqual(value.categories[0].providers,['tdx.local.quote','tdx.local.daily','tdx.local.minute']);
+  catalog.library_version++;
+  const obsolete=local.enrich(catalog);
+  assert.equal(obsolete.tdx_collection.state,'configuration_changed');
+  assert.deepEqual(obsolete.categories[0].capabilities,{});
+}));
+
+test('TQ connection diagnosis reaches the catalog without substituting an earlier cached sample',()=>fixture(({root,options,catalog,calls})=>{
+  writeFileSync(join(root,'platform/quant-factor-platform/config/tdx-local.json'),'{}');
+  const local=createTdxCollection({...options,transport:'tq_local_http',configFile:'tdx-local.json'});
+  assert.match(local.status().note,/启动并登录.*127\.0\.0\.1:17709/);
+  const run=local.start({expected_revision:1,expected_library_version:3});
+  const folder=join(root,'outputs/live-market-data/tdx-local');
+  const base={transport:'tq_local_http',source_revision:1,pool_version:3,stocks:[{code:'000001'}]};
+  writeFileSync(join(folder,'last-sample.json'),JSON.stringify({...base,run_id:'previous',state:'partial'}));
+  const report={...base,run_id:'new',request_id:run.request_id,state:'failed',attempts:[{checks:[{kind:'quote',ok:false,error_type:'ConnectionError'}]}]};
+  writeFileSync(join(folder,'latest.json'),JSON.stringify(report));
+  calls[0].child.emit('close',0);
+  const value=local.enrich(catalog);
+  assert.equal(value.tdx_collection.state,'failed');
+  assert.equal(value.tdx_collection.cached_sample.run_id,'previous');
+  assert.match(value.tdx_collection.error,/无法连接.*启动并登录.*127\.0\.0\.1:17709/);
+  assert.equal(value.categories[0].note,value.tdx_collection.error);
+  writeFileSync(join(folder,'latest.json'),JSON.stringify({...report,error:'TQ 接口响应超时'}));
+  assert.equal(local.status().error,'TQ 接口响应超时');
+  catalog.library_version++;
+  assert.equal(local.status().error,null);
+  assert.equal(local.status().cached_sample,null);
+}));
+
+test('older TQ reports missing daily data are partial even when marked available',()=>fixture(({root,options})=>{
+  const folder=join(root,'outputs/live-market-data/tdx-local');
+  mkdirSync(folder);
+  const value={transport:'tq_local_http',source_revision:1,pool_version:3,stocks:[{code:'000001'}],run_id:'same',
+    state:'sample_available',capabilities:{quote:'available',daily:'unavailable',minute:'available'}};
+  for(const path of ['latest.json','last-sample.json'])writeFileSync(join(folder,path),JSON.stringify(value));
+  const local=createTdxCollection({...options,transport:'tq_local_http',configFile:'tdx-local.json'});
+  assert.equal(local.status().state,'partial');
+  assert.equal(local.status().cached_sample,null);
 }));

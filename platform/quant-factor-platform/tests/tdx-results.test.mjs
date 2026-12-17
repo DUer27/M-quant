@@ -38,3 +38,12 @@ test('official client permission denial preserves available quotes and actual da
   const value=text(fields.get('tdx-results'));assert.match(value,/实际返回1条/);assert.match(value,/有效1\/5档/);assert.match(value,/缺少刷新时刻/);
   assert.match(value,/未开通收费服务/);assert.doesNotMatch(value,/源时钟（未核实日期）/);
 }));
+
+test('TQ failures retain this run’s coverage and identify older samples as historical',()=>fixture(({root,fields,text})=>{
+  renderTdxResults(root,{state:'failed',current_config:true,error:'无法连接通达信 TQ 接口 127.0.0.1:17709。',
+    cached_sample:{finished_at:'2026-12-01T15:30:00+08:00'},
+    report:{transport:'tq_local_http',coverage:{quotes:0,daily:0,minutes:0,total:3},elapsed_seconds:.1,attempts:[]}});
+  assert.match(fields.get('tdx-summary').textContent,/无法连接.*127\.0\.0\.1:17709.*报价0\/3只.*日线0\/3只.*分钟0\/3只/);
+  assert.match(text(fields.get('tdx-results')),/上次留存样本.*不计入本轮/);
+  assert.doesNotMatch(text(fields.get('tdx-results')),/最新价/);
+}));

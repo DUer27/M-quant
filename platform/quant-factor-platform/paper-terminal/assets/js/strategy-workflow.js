@@ -35,6 +35,8 @@
   const open = order => ['待成交','部分成交'].includes(order.status);
   const broken = l => !l.account.integrity?.ok && l.account.available || ['已阻止','账本异常'].includes(l.status);
   const fixed = l => l.source==='bound';
+  const quotePair = q => [q?.quoteSource,q?.crossCheckProvider].filter(Boolean)
+    .map(name=>({sina:'新浪',tencent:'腾讯',eastmoney:'东方财富',tdx:'通达信'})[name]||name).join('＋');
   const tencentOnly = l => l.source==='dynamic' && l.quoteMode==='tencent-only';
   const locked = l => l.running || l.account.orders?.some(open) || broken(l);
   const side = item => item.side==='sell' ? '<b class="sw-down">卖出</b>' : '<b class="sw-up">买入</b>';
@@ -301,7 +303,7 @@
         case 'orders':return table(['提交时间','股票','方向','保护价','已成 / 委托（股）','状态'],[...items].reverse().map(o=>[
           time(o.submittedAt,true),stock(o),side(o),number(o.cap),esc(o.filled)+' / '+esc(o.qty),`<div class="sw-reason">${esc(o.status)}${small(o.note)}${small(o.signalId)}</div>`]),'暂无模拟委托。');
         case 'trades':return table(['成交时间','股票','方向','成交价','股数','费用','信号编号'],[...items].reverse().map(t=>[
-          time(t.sourceTime,true),stock(t),side(t),number(t.price),esc(t.qty),number(t.fees?.total),`<div class="sw-reason">${esc(t.signalId||'—')}</div>`]),'暂无模拟成交。委托需要后续行情撮合。');
+          time(t.sourceTime,true),stock(t),side(t),number(t.price)+small(quotePair(t)),esc(t.qty),number(t.fees?.total),`<div class="sw-reason">${esc(t.signalId||'—')}</div>`]),'暂无模拟成交。委托需要后续行情撮合。');
         case 'logs':return table(['时间','执行记录'],items.map(v=>[time(v.at,true),esc(v.message)]),'暂无执行记录。');
       }
     }
@@ -325,7 +327,8 @@
       (p.retryAt?'（'+time(p.retryAt,true)+' 后重试）':''));
     const result=tencentOnly(l)?'单源校验通过':'双源通过';
     return '<p>'+esc(info.join(' ｜ '))+' ｜ '+result+' '+esc(h.verified)+'/'+esc(h.total)+' · '+time(h.at,true)+'</p>'+
-      (h.verified<h.total?note('本轮未通过全池核验，不能提交新模拟委托。参考价仅供观察，不参与估值或撮合。',true):'');
+      (h.outage?note('当前没有新鲜报价，自动重试中。暂停新委托和撮合，持仓保留。',true):
+       h.verified<h.total?note('本轮未通过全池核验，不能提交新模拟委托。参考价仅供观察，不参与估值或撮合。',true):'');
   }
   function quotes(l) {
     const a=l.account, sync=l.sync||{}, sources=new Map();
@@ -335,16 +338,16 @@
     a.orders.filter(open).forEach(c=>add(c.code,'待成交'));
     (sync.codes||[]).forEach(c=>{if(!sources.has(c))add(c,'订阅');});
     const quotes=new Map(a.quotes.map(q=>[q.code,q]));
-    const model=l.source==='demo'?'合成行情 · 离线演练':tencentOnly(l)?'腾讯单源报价 · 低频模拟撮合':'双源报价 · 低频模拟撮合';
+    const model=l.source==='demo'?'合成行情 · 离线演练':tencentOnly(l)?'腾讯单源报价 · 低频模拟撮合':'新浪＋腾讯优先，缺报时尝试东方财富 · 两路核验后模拟撮合';
     return panel('行情与监控',`<p>${model} · ${esc(sync.status||'等待同步')} · 最近同步 ${time(sync.at,true)}</p>
       ${quoteHealth(l)}
       ${table(['股票','监控原因','已核验价','买一 / 卖一','核验报价时间','参考价（仅观察）','校验','逐日记录'],[...sources].map(([code,labels])=>{
         const q=quotes.get(code),ref=l.observations?.[code];
         const issue=(l.running&&sync.status!=='等待开盘'&&sync.health?.problems?.[code])||q?.problem;
         const label=ref?.name?{code,name:ref.name}:q||{code};
-        return [stock(label),esc([...labels].join(' · ')),number(q?.last),number(q?.bid)+' / '+number(q?.ask),time(q?.sourceTime,true),
+        return [stock(label),esc([...labels].join(' · ')),number(q?.last),number(q?.bid)+' / '+number(q?.ask),time(q?.sourceTime,true)+small(quotePair(q)),
           ref?number(ref.last)+small(ref.provider+' · '+time(ref.sourceTime)):'—',
-          issue?status('wait',issue):q?.sourceTime?status('ok','已收到'):status('idle','等待报价'),
+          issue?status('wait',issue):q?.sourceTime?status('ok',q.crossCheckProvider==='eastmoney'?'东财补位通过':'已收到'):status('idle','等待报价'),
           button('daily','查看信号','sw-text',false,code)];
       }),'暂无监控标的。入选股票、已有持仓和未完成委托将持续跟踪。')}`,link('monitor','查看自动交易 →','sw-text'));
   }
@@ -519,7 +522,7 @@
       '账户 '+a.id,'策略 '+l.strategyId+' · '+(l.strategyVersion||a.accountSetup?.strategyVersion||'—'),
       l.model?.name&&[l.model.name,l.model.version].join(' · '),
       l.signalId&&'信号 '+l.signalId,l.sourceHash&&'来源摘要 '+l.sourceHash,l.expiresAt&&'到期 '+time(l.expiresAt,true),
-      tencentOnly(l)?'当前报价来源为腾讯单源':a.sourceBinding&&'报价来源 '+a.sourceBinding,a.model
+      tencentOnly(l)?'当前报价来源为腾讯单源':a.sourceBinding&&'账户绑定 '+a.sourceBinding,a.model
     ];
     show('Evidence',a.available&&!setup&&['execution','plan','monitor','activity'].includes(key)?
       `<details><summary>策略与信号来源</summary>${evidence.filter(Boolean).map(s=>`<p>${esc(s)}</p>`).join('')}</details>`:'');

@@ -181,15 +181,14 @@ export function createPaperAutomation({projectRoot, sourceDesk, marketCenter, si
       }
       const tencentOnly=single && s.source==='dynamic' && a.accountSetup?.dynamic;
       const mode=tencentOnly?'tencent-only':'dual';
-      const batch = delivered||marketCenter.cachedBatch(codes);
+      const batch = delivered||marketCenter.cachedBatch(codes,{currentOnly:true});
       const provider = a.sourceBinding.split('.')[2];
-      const primary = batch.providers.find(p=>p.provider===(tencentOnly?'tencent':provider));
-      const previousTimes=new Map(a.quotes.map(q=>[q.code,q.sourceTime]));
-      const advancing=primary?.data?.some(q=>codes.includes(q.code)&&
-        (!previousTimes.get(q.code) || Date.parse(q.source_time)>Date.parse(previousTimes.get(q.code))));
-      const peer=batch.providers.find(p=>p.provider===(provider==='sina'?'tencent':'sina'));
-      const paired=peer?.data?.some(q=>codes.includes(q.code));
-      const next=advancing&&(tencentOnly||paired)
+      // Let the snapshot validator select the pair per symbol. A single fresh
+      // feed stays in the observation panel. Invalidate any previously tradable
+      // quote on a failed round so its volume cannot bridge the outage.
+      const feeds=batch.providers.filter(p=>p.data?.length&&(!tencentOnly||p.provider==='tencent'));
+      const hasPair=tencentOnly?feeds.length>0:feeds.length>=2;
+      const next=hasPair||a.lastSnapshot?.accepted>0
         ?desk.acceptSnapshots({account_id:a.id,batch,provider,calendar:dates,quoteMode:mode}):null;
       const report=inspectPaperQuotes(batch,codes,provider,stamp(),next?.lastSnapshot,mode);
       references=report.references;
