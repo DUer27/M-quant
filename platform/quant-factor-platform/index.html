@@ -26,7 +26,6 @@
     <link rel="stylesheet" href="/assets/collection-workspace.css?v=20261215-sharing" />
     <link rel="stylesheet" href="/assets/changelog.css?v=20261215-sidebar-2" />
     <link rel="stylesheet" href="/assets/paper-workspace.css?v=20261215-sidebar" />
-    <link rel="stylesheet" href="/assets/gap-audit.css?v=20261211" />
   </head>
   <body>
     <div class="app-shell">
@@ -1148,7 +1147,6 @@
             </div>
             <span class="db-status"><span></span>项目策略回测 · 按区间准入</span>
           </section>
-          <section class="panel finance-consumer" data-finance-consumer="backtest" aria-label="财务数据"></section>
 
           <section id="db-input-archive-panel" class="panel db-archive-panel" aria-labelledby="db-input-archive-title">
             <div class="panel-head"><div><h3 id="db-input-archive-title">回测数据档案</h3><a class="share-back" href="#data-collection/sharing/status">查看采集中心数据共享 →</a><p class="db-help">保存每次回测使用的数据版本与来源，并查看关联的回测记录。策略配置、收益和成交结果仍保存在原运行记录中。</p></div><span id="db-archive-count" class="tag neutral">读取档案中</span></div>
@@ -1203,38 +1201,6 @@
             <p class="db-help br-location">已有历史归档位置：<code>outputs/backtest-database/results.sqlite</code>。本次实时对比不写入此库；清空或刷新页面后不保留对比结果。</p>
             <dialog data-br="detail" class="db-log-dialog br-dialog" aria-labelledby="br-detail-title"><div class="db-log-heading"><h3 id="br-detail-title">回测归档详情</h3><button data-br="close-detail" class="db-button" type="button">关闭</button></div><div data-br="detail-body"></div></dialog>
           </section>
-
-          <details class="db-validation-example"><summary>查看三银行引擎验证示例（非项目原策略）</summary>
-          <section id="short-backtest-panel" class="panel sb-panel" aria-labelledby="sb-title">
-            <div class="panel-head"><div><h3 id="sb-title">短区间完整回测 · 独立引擎验证</h3><p class="db-help">固定名单：浦发银行、招商银行、平安银行。10日原价动量择一、每5交易日调仓、目标90%仓位；收盘后产生信号，次交易日开盘撮合。</p></div><span class="tag neutral">真实行情 · 日线</span></div>
-            <p class="db-notice">本流程验证策略执行、成交和账户账本。固定名单具有事后选样偏差，结果不代表项目原策略或全A选股业绩；含公司行动、ST或数据缺失的区间会阻断。</p>
-            <form data-sb="form" class="sb-form"><label>开始日期<input data-sb="start" type="date" min="2026-11-02" max="2026-11-27" value="2026-11-02" required></label><label>结束日期<input data-sb="end" type="date" min="2026-11-02" max="2026-11-27" value="2026-11-27" required></label><label>初始资金（元）<input data-sb="capital" type="number" min="10000" max="100000000" step="0.01" value="1000000" required></label><button data-sb="run" class="db-button db-button-primary" type="submit" disabled>运行短区间回测</button><button data-sb="cancel" class="db-button" type="button" disabled>取消任务</button></form>
-            <p data-sb="message" class="db-message" role="status" aria-live="polite">正在读取短区间执行器…</p>
-            <p class="db-help">佣金万分之2.5、最低5元、滑点5bp为模拟假设；卖出印花税万分之5、过户费双向十万分之1。流动性限额使用信号日已知成交量的1%，期末持仓按市值保留。</p>
-            <label class="sb-history">保存的运行<select data-sb="history"><option value="">尚无记录</option></select></label>
-            <div data-sb="results" hidden>
-              <div class="db-result-save"><button data-sb="save-result" type="button" class="db-button db-button-primary" disabled>保存回测结果</button><button data-sb="compare-result" type="button" class="db-button" disabled>按此区间对比</button><p data-sb="save-status" class="db-help" role="status" aria-live="polite">实际回测成功完成后可保存。</p></div>
-              <p data-sb="meta" class="db-help"></p>
-              <div class="db-primary-metrics"><article class="db-primary-card"><span>扣费后策略收益</span><strong data-sb="strategy_return">--</strong></article><article class="db-primary-card"><span>沪深300收益</span><strong data-sb="benchmark_return">--</strong></article><article class="db-primary-card"><span>相对净值超额收益</span><strong data-sb="excess_return">--</strong></article><article class="db-primary-card"><span>日终最大回撤</span><strong data-sb="max_drawdown">--</strong></article></div>
-              <p data-sb="account" class="db-help"></p><p data-sb="checks" class="db-help"></p>
-              <div class="market-data-actions"><button type="button" class="db-button" data-sb="return">收益曲线</button><button type="button" class="db-button" data-sb="drawdown">回撤曲线</button><button type="button" class="db-button" data-sb="json" disabled>导出完整JSON</button><button type="button" class="db-button" data-sb="csv" disabled>导出成交CSV</button><button type="button" class="db-button" data-sb="svg" disabled>导出图表SVG</button></div>
-              <div data-sb="playback" class="sb-playback" role="group" aria-label="历史曲线日期回放" hidden>
-                <div class="sb-playback-toolbar"><button type="button" class="db-button" data-sb="playback-toggle" disabled>播放</button><button type="button" class="db-button" data-sb="playback-replay" disabled>从头重播</button><label>速度<select data-sb="playback-speed" disabled><option value="0.5">0.5× · 慢速</option><option value="1" selected>1× · 标准</option><option value="2">2×</option><option value="4">4×</option></select></label><strong class="sb-playback-date">回放至 <time data-sb="playback-date">--</time></strong><span data-sb="playback-status" class="db-help" role="status" aria-live="polite">等待回测结果</span></div>
-                <label class="sb-playback-timeline">交易日期<input type="range" data-sb="playback-seek" min="0" max="0" value="0" step="1" aria-label="拖动选择曲线回放日期" disabled></label>
-                <p data-sb="playback-values" class="sb-playback-values"></p>
-                <p class="db-help">回测已完成，曲线按历史交易日期回放；上方指标为整段结果。1×约每0.5秒前进一个交易日，导出保留完整曲线。</p>
-              </div>
-              <div data-sb="chart" class="sb-chart"></div>
-              <details open><summary>本次成交及逐项费用</summary><div data-sb="trades" class="sb-table"></div></details>
-              <details><summary>委托、剩余数量和未成交原因</summary><div data-sb="orders" class="sb-table"></div></details>
-              <details><summary>逐日净值与账户对账</summary><div data-sb="daily" class="sb-table"></div></details>
-              <details><summary>期末未平仓持仓</summary><div data-sb="positions" class="sb-table"></div></details>
-              <details><summary>全部21项指标及不可用原因</summary><div data-sb="metrics" class="sb-table"></div></details>
-              <details><summary>本次交易日志</summary><div data-sb="logs" class="sb-logs"></div></details>
-              <p data-sb="evidence" class="db-help"></p>
-            </div>
-          </section>
-          </details>
           <h3>项目原策略回测</h3>
           <div class="db-notice" role="status">
             <span class="db-notice-icon" aria-hidden="true">i</span>
@@ -1943,7 +1909,6 @@
         location.href = '/login';
       });
     </script>
-  <script src="/assets/gap-audit.js?v=20261211" defer></script>
 <script src="/assets/paper-auto-sync.js?v=20261211" defer></script>
 </body>
 </html>

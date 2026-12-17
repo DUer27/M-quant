@@ -1,10 +1,8 @@
-import {mountShortBacktest} from './short-backtest.js?v=20261212-daily-state';
 import {mountCoreBacktest} from './core-backtest.js?v=20261212-daily-state-validation';
 import {mountPaperInputs} from './paper-inputs-ui.js?v=20261208-archive';
 import {strategySelectionName} from './strategy-labels.js';
 import {STRATEGY_POOL_UPDATED} from './strategy-pool-events.js';
 const root = document.querySelector('#data-backtest-view');
-mountShortBacktest();
 const field = (id) => root.querySelector(`#db-${id}`);
 const state = { spec: null, catalog: [], loading: false, approved: null, revision: 0, preflightRevision: 0, pendingStrategyId: null, catalogRefreshRequested: false, catalogRevision: 0 };
 let coreExecution=null;

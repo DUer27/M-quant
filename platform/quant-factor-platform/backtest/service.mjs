@@ -16,7 +16,6 @@ import {runtimeError} from './runtime-error.mjs';
 import {createBacktestRunCoordinator} from './run-coordinator.mjs';
 import {createPythonBacktestService} from './python-service.mjs';
 import {createPaperInputService} from './paper-input-service.mjs';
-import {createGapAuditService} from './gap-audit-service.mjs';
 
 export function createStrategyBacktestService({ supplied, sendJson, readJsonBody, projectRoot, getLiveStrategies, getDefinitions, workerFactories={},pythonSessionFactory,python:pythonExecutable=process.env.PYTHON||'python',paperAutoSync=null }) {
   const database=projectRoot?createResultsDatabase({projectRoot}):null;
@@ -39,7 +38,6 @@ export function createStrategyBacktestService({ supplied, sendJson, readJsonBody
   const execution=core&&annual?createProjectExecution({core,annual,python}):null;
   const liveComparison=projectRoot?createLiveComparisonService({projectRoot,getStrategies:()=>catalog?.list().strategies||[],getDefinitions,workerFactory:workerFactories.comparison,pythonSessionFactory}):null;
   const paperInputs=projectRoot?createPaperInputService({projectRoot,python:pythonExecutable,workerFactory:workerFactories.paperInput}):null;
-  const gapAudit=projectRoot?createGapAuditService({projectRoot,workerFactory:workerFactories.gapAudit}):null;
   const coordinator=createBacktestRunCoordinator();
   const requests=new Map();
   const start=(service,input,afterRunId,requestId,options={})=>{
@@ -71,19 +69,6 @@ export function createStrategyBacktestService({ supplied, sendJson, readJsonBody
           const input=await readJsonBody(req);sendJson(res,pathname.endsWith('/retry')?paperAutoSync.retry(input):paperAutoSync.setEnabled(input));return true;
         }
         sendJson(res,{error:'自动同步接口不存在'},404);return true;
-      }
-      if(pathname==='/strategy-backtest-api/gap-audit'||pathname.startsWith('/strategy-backtest-api/gap-audit/')){
-        if(!gapAudit){sendJson(res,{error:'缺口审计尚未连接项目目录'},503);return true;}
-        const params=new URL(req.url,'http://localhost').searchParams;
-        if(new Set(params.keys()).size!==[...params.keys()].length)throw Object.assign(Error('审计参数不能重复'),{status:400});
-        if(req.method==='GET'&&pathname==='/strategy-backtest-api/gap-audit'){if(params.size)throw Object.assign(Error('状态接口不接受参数'),{status:400});sendJson(res,gapAudit.summary());return true;}
-        if(req.method==='GET'&&pathname==='/strategy-backtest-api/gap-audit/stocks'){sendJson(res,gapAudit.detail(Object.fromEntries(params)));return true;}
-        if(req.method==='POST'&&pathname==='/strategy-backtest-api/gap-audit/run'){
-          if(req.headers['sec-fetch-site']==='cross-site'||req.headers.origin&&new URL(req.headers.origin).host!==req.headers.host){sendJson(res,{error:'只允许从本平台运行缺口审计'},403);return true;}
-          if(params.size)throw Object.assign(Error('运行接口不接受查询参数'),{status:400});
-          sendJson(res,gapAudit.start(await readJsonBody(req)),202);return true;
-        }
-        sendJson(res,{error:'缺口审计接口不存在'},404);return true;
       }
       if(pathname.startsWith('/strategy-backtest-api/paper-inputs/')){
         if(req.method==='POST'&&req.headers.origin&&new URL(req.headers.origin).host!==req.headers.host){sendJson(res,{error:'只允许从本平台准备模拟盘回测输入'},403);return true;}
