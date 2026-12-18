@@ -669,4 +669,8 @@ async function initialize() {
   }
 }
 
+window.addEventListener('platform:viewchange', ({ detail }) => {
+  if (detail.view === 'model-explanation' && !state.openingExplanation) renderExplanationView();
+});
+
 initialize();

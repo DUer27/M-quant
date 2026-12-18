@@ -1377,6 +1377,7 @@ function plainFactorJudgement(result) {
 }
 
 function renderFactorActivity(report) {
+  globalThis.window?.dispatchEvent?.(new CustomEvent('desk:activity', { detail: report?.entries }));
   if (!elements.activityTable) return;
   const metrics = report?.metrics || {};
   const entries = Array.isArray(report?.entries) ? report.entries : [];
@@ -2734,6 +2735,7 @@ function renderOperationsStrategies(signalPack) {
 
 
 function renderBacktestCenter(status) {
+  globalThis.window?.dispatchEvent?.(new CustomEvent('desk:evidence', { detail: { strategies: status.importedStrategyResults, factors: status.importedFactorResults } }));
   const metrics = status.metrics || {};
   const source = status.source || {};
   const [localLabel, localTone] = labelForStatus(metrics.localStatus);
@@ -3464,6 +3466,7 @@ function renderPositionStressRunRecords(runs = currentPositionStressRuns, report
 function renderPositionStress(report) {
   if (!elements.positionStressComplete) return;
   currentPositionStressReport = report || {};
+  globalThis.window?.dispatchEvent?.(new CustomEvent('desk:stress', { detail: report?.strategy }));
   renderPositionStressRunRecords(currentPositionStressRuns, currentPositionStressReport);
   renderPositionStressUniverseContext(currentPositionStressReport);
   const metrics = report?.strategy?.metrics || {};
