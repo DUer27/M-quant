@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="164" height="42" viewBox="0 0 164 42" role="img" aria-label="M-quant">
+<title>M-quant</title>
+<g transform="translate(-2.333 -2.333) scale(.46667)">
+<defs>
+<linearGradient id="mquant-header-dark-green" x1=".12" y1="0" x2=".83" y2="1">
+<stop offset="0.0" stop-color="#AEFFDC" stop-opacity="1"/>
+<stop offset="0.5" stop-color="#48F3AE" stop-opacity="1"/>
+<stop offset="1.0" stop-color="#0BB981" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="mquant-header-dark-emerald" x1="0" y1="0" x2=".52" y2="1">
+<stop offset="0.0" stop-color="#60efba" stop-opacity="1"/>
+<stop offset="0.5" stop-color="#0caf81" stop-opacity="1"/>
+<stop offset="1.0" stop-color="#009370" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="mquant-header-dark-red" x1="1" y1="0" x2=".39" y2="1">
+<stop offset="0.0" stop-color="#FF9886" stop-opacity="1"/>
+<stop offset="0.5" stop-color="#FF4946" stop-opacity="1"/>
+<stop offset="1.0" stop-color="#F31F36" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="mquant-header-dark-ruby" x1="1" y1="0" x2=".34" y2="1">
+<stop offset="0.0" stop-color="#ff5948" stop-opacity="1"/>
+<stop offset="0.5" stop-color="#df2133" stop-opacity="1"/>
+<stop offset="1.0" stop-color="#af0b2a" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="mquant-header-dark-deepgreen" x1="0" y1=".13" x2=".5" y2="1">
+<stop offset="0.0" stop-color="#168569" stop-opacity="1"/>
+<stop offset="0.5" stop-color="#086051" stop-opacity="1"/>
+<stop offset="1.0" stop-color="#083D39" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="mquant-header-dark-deepred" x1="1" y1=".12" x2=".5" y2="1">
+<stop offset="0.0" stop-color="#C4283B" stop-opacity="1"/>
+<stop offset="0.5" stop-color="#842638" stop-opacity="1"/>
+<stop offset="1.0" stop-color="#501B2D" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="mquant-header-dark-glass" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0.0" stop-color="#94ffdf" stop-opacity="1"/>
+<stop offset="1.0" stop-color="#12bc85" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="mquant-header-dark-fire" x1="1" y1="0" x2="0" y2=".97">
+<stop offset="0.0" stop-color="#ffc0a2" stop-opacity="1"/>
+<stop offset="1.0" stop-color="#f23142" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="mquant-header-dark-brass" x1="0" y1="0" x2=".75" y2="1">
+<stop offset="0.0" stop-color="#fff3b6" stop-opacity="1"/>
+<stop offset="0.5" stop-color="#f7cf82" stop-opacity="1"/>
+<stop offset="1.0" stop-color="#d99f4d" stop-opacity="1"/>
+</linearGradient>
+</defs>
+<g transform="translate(0 5)">
+<path d="M12 21 49 55 41 64 47 64 41 69 23.2 49.6 23.2 49.6 10 57.5Z" fill="url(#mquant-header-dark-green)"/>
+<path d="M12 21 23.2 49.6 41 69Z" fill="url(#mquant-header-dark-emerald)" opacity="0.93"/>
+<path d="M12 21 23.2 49.6 23.2 49.6 10 57.5Z" fill="url(#mquant-header-dark-deepgreen)"/>
+<path d="M12 21 15 28 49 55Z" fill="url(#mquant-header-dark-glass)" opacity="0.89"/>
+<path d="M88 11 55 49 50 59 58 59 44 73 50 79 76.8 47.4 76.8 47.4 90 56.5Z" fill="url(#mquant-header-dark-red)"/>
+<path d="M88 11 76.8 47.4 50 79Z" fill="url(#mquant-header-dark-ruby)" opacity="0.93"/>
+<path d="M88 11 76.8 47.4 76.8 47.4 90 56.5Z" fill="url(#mquant-header-dark-deepred)"/>
+<path d="M88 11 84 21 55 49Z" fill="url(#mquant-header-dark-fire)" opacity="0.84"/>
+</g>
+<g transform="translate(48.9285 29.6428) scale(2.1428)">
+<path d="M-5.62 0a5.62 5.62 0 1 0 11.24 0a5.62 5.62 0 1 0 -11.24 0ZM-4.1869 0a4.1869 4.1869 0 1 0 8.3738 0a4.1869 4.1869 0 1 0 -8.3738 0Z" fill="#ffda82" fill-rule="evenodd"/>
+<rect x="-2.5" y="-1" width="1" height="2" rx="0.08" fill="#ffda82"/>
+<rect x="-2.218" y="-1.6" width="0.436" height="3.15" rx="0.11" fill="#ffda82"/>
+<rect x="-0.5" y="-0.34" width="1" height="2.09" rx="0.08" fill="#ffda82"/>
+<rect x="-0.218" y="-0.94" width="0.436" height="3.2399" rx="0.11" fill="#ffda82"/>
+<rect x="1.5" y="-1.98" width="1" height="2.64" rx="0.08" fill="#ffda82"/>
+<rect x="1.782" y="-2.58" width="0.436" height="3.79" rx="0.11" fill="#ffda82"/>
+<g transform="scale(0.4532)">
+<path d="M1.8 5.22 6.60 5.22 14.49 13.5 9.1 13.5Z" fill="#ffda82"/>
+</g>
+</g>
+</g>
+<g transform="translate(52 10.47) scale(.20943)">
+<path d="M0 90V0H19L49 41 79 0H98V90H79V30L49 70 19 30V90Z" fill="#F0F9F6"/>
+<path d="M117 46H151L143 62H109Z" fill="#F0F9F6"/>
+<g transform="translate(159 0)">
+<path d="M53 22H71V108L52.5 116V82.5C47.7 88.6 40.3 91.8 31.7 91.8C13.7 91.8 0 76.7 0 56S13.7 20.2 31.7 20.2C40.9 20.2 48 23.7 53 30.3ZM18.6 56C18.6 67.5 25.8 75.1 36 75.1C46.5 75.1 53.4 66.8 53.4 56S46.5 36.9 36 36.9C25.8 36.9 18.6 44.5 18.6 56Z" fill="#F0F9F6" fill-rule="evenodd"/>
+</g>
+<g transform="translate(243 0)">
+<path d="M0 22H18.5V59C18.5 69.8 23.6 75.2 32.5 75.2C41.7 75.2 48 68.1 48 57.5V22H66.5V90H48.5V81.9C43.5 88.4 35.9 91.8 26.1 91.8C10.5 91.8 0 81.1 0 62.8Z" fill="#F0F9F6" fill-rule="evenodd"/>
+</g>
+<g transform="translate(320 0)">
+<path d="M53 22H71V90H53V82.5C47.7 88.6 40.3 91.8 31.7 91.8C13.7 91.8 0 76.7 0 56S13.7 20.2 31.7 20.2C40.9 20.2 48 23.7 53 30.3ZM18.6 56C18.6 67.5 25.8 75.1 36 75.1C46.5 75.1 53.4 66.8 53.4 56S46.5 36.9 36 36.9C25.8 36.9 18.6 44.5 18.6 56Z" fill="#F0F9F6" fill-rule="evenodd"/>
+</g>
+<g transform="translate(405 0)">
+<path d="M0 90V22H18V30.2C23.4 23.3 31.2 20.2 40.3 20.2C56.6 20.2 67 31.4 67 49V90H48.5V52.5C48.5 42.2 43.3 36.8 34.3 36.8C24.9 36.8 18.5 43.8 18.5 54.3V90Z" fill="#F0F9F6" fill-rule="evenodd"/>
+</g>
+<g transform="translate(480 0)">
+<path d="M0 22H12V6.8L30.5 0V22H49V38H30.5V64.3C30.5 71.5 33.8 74.7 40.7 74.7C43.5 74.7 46.4 74.3 49 73.6V89.7C44.8 90.8 40.9 91.3 36.5 91.3C20.2 91.3 12 83.5 12 67V38H0Z" fill="#F0F9F6" fill-rule="evenodd"/>
+</g>
+</g>
+</svg>

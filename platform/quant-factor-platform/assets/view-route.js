@@ -36,12 +36,15 @@ export function parseDeepLinkHash(hash) {
   } catch {
     return null;
   }
-  return view === 'investor-research' ? 'backtest-center' : deepLinkViews.has(view) ? view : parsePaperHash(hash)?'paper':parseCollectionHash(hash) ? 'data-collection' : null;
+  if (view === 'research-strategy') return 'research-agent';
+  if (view === 'evidence-retest' || view === 'investor-research') return 'backtest-center';
+  if (deepLinkViews.has(view)) return view;
+  if (parsePaperHash(hash)) return 'paper';
+  return parseCollectionHash(hash) ? 'data-collection' : null;
 }
 
 // A parent view must not replace a more specific collection or paper bookmark.
 export function workspaceUrl(view, location) {
   if (parseDeepLinkHash(location.hash) === view) return null;
-  if (view === 'research-agent') return location.hash ? location.pathname + location.search : null;
   return view === 'backtest-center' ? '#investor-research' : '#' + view;
 }

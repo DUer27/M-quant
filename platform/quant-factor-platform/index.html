@@ -27,25 +27,31 @@
     <link rel="stylesheet" href="/assets/changelog.css?v=20261215-sidebar-2" />
     <link rel="stylesheet" href="/assets/paper-workspace.css?v=20261215-sidebar" />
     <link rel="stylesheet" href="/assets/backtest-workspace.css?v=20261218" />
+    <link rel="stylesheet" href="/assets/workspace-ui.css" />
+    <link rel="stylesheet" href="/assets/workspace-panels.css" />
+    <link rel="stylesheet" href="/assets/operations-desk.css" />
   </head>
   <body>
     <div class="app-shell">
       <aside class="sidebar">
         <div class="brand">
-          <div class="brand-mark">Q</div>
-          <div>
-            <strong>量化策略</strong>
-            <span>Factor Lab</span>
-          </div>
+          <a class="mq-logo" href="#dashboard" aria-label="M-quant 操作台">
+            <img src="/assets/mquant-header-dark.svg" width="131" height="34" alt="M-quant" />
+          </a>
+          <button id="mq-collapse" class="mq-tool" type="button" aria-label="收起侧栏" aria-expanded="true" aria-controls="platform-nav" title="收起侧栏">
+            <svg class="paper-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m7-11-3 3 3 3"/></svg>
+          </button>
         </div>
         <button type="button" id="paper-menu" aria-controls="platform-nav" aria-expanded="false" aria-label="展开主导航"><svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#menu"/></svg></button>
         <nav class="nav" id="platform-nav" aria-label="主导航">
-          <button data-view-target="dashboard"><svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#dashboard"/></svg>操作台</button>
+          <span class="mq-section">工作空间</span>
+          <button data-view-target="dashboard" class="active" aria-current="page"><svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#dashboard"/></svg>操作台</button>
+          <span class="mq-section">研究开发</span>
           <button data-view-target="quant-engineer" aria-controls="quant-engineer-view"><svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#code"/></svg>量化工程开发师</button>
           <button data-view-target="data-collection" aria-controls="data-collection-view"><svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#data"/></svg>数据采集中心</button>
-          <button class="group-nav active" data-view-target="research-strategy" aria-controls="research-strategy-subnav" aria-expanded="true"><svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#research"/></svg>研究与策略</button>
-          <div id="research-strategy-subnav" class="view-subnav" data-view-subnav="research-strategy" role="group" aria-label="研究与策略子页面">
-            <button type="button" class="active" aria-current="page" data-subview-target="research-agent" aria-controls="research-agent-view">研究智能体</button>
+          <button class="group-nav" data-view-target="research-strategy" aria-controls="research-strategy-subnav" aria-expanded="false"><svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#research"/></svg>研究与策略</button>
+          <div id="research-strategy-subnav" class="view-subnav" data-view-subnav="research-strategy" role="group" aria-label="研究与策略子页面" hidden>
+            <button type="button" data-subview-target="research-agent" aria-controls="research-agent-view">研究智能体</button>
             <button type="button" data-subview-target="factor-library" aria-controls="factor-library-view">因子库</button>
             <button type="button" data-subview-target="strategy-library" aria-controls="strategy-library-view">策略池</button>
             <button type="button" data-subview-target="research-pipeline" aria-controls="research-pipeline-view">研究流水线</button>
@@ -55,6 +61,7 @@
             <button type="button" data-subview-target="backtest-center" aria-controls="backtest-center-view">复测中心</button>
             <button type="button" data-subview-target="factor-activity" aria-controls="factor-activity-view">因子活性</button>
           </div>
+          <span class="mq-section">组合与验证</span>
           <a class="paper-nav-link" href="#paper" aria-controls="paper-view"><svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#candles"/></svg>模拟盘 · 逻辑链与交易</a>
           <button data-view-target="position-stress"><svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#stress"/></svg>建仓压力测试</button>
           <button data-view-target="data-backtest" aria-controls="data-backtest-view"><svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#chart"/></svg>数据回测</button>
@@ -68,14 +75,21 @@
 
       <main class="workspace" tabindex="0" aria-label="板块信息">
         <header class="topbar">
-          <div>
-            <p class="eyebrow">Quant Factor Platform</p>
-            <h1>量化因子策略平台</h1>
-          </div>
+          <h1 class="mq-sr">量化因子策略平台</h1>
+          <button id="mq-browse" type="button" class="mq-tool" aria-haspopup="dialog" aria-controls="mq-picker" aria-keyshortcuts="Meta+k Control+k">
+            <svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#dashboard"/></svg>全部板块
+          </button>
+          <nav id="mq-tabs" aria-label="工作区标签"></nav>
+          <button id="mq-add" class="mq-tool" type="button" aria-label="打开其他板块" title="打开其他板块" aria-haspopup="dialog" aria-controls="mq-picker">
+            <svg class="paper-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
           <div class="topbar-actions">
-            <nav class="platform-switch" aria-label="平台切换">
-              <a class="active" href="/">M-quant 研究平台</a>
-            </nav>
+            <button id="mq-search" type="button" class="mq-tool" aria-label="搜索板块" title="搜索板块 · ⌘ / Ctrl + K" aria-haspopup="dialog" aria-controls="mq-picker">
+              <svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#search"/></svg>
+            </button>
+            <button id="mq-config" type="button" class="mq-tool" aria-label="工作台偏好" title="工作台偏好" aria-haspopup="dialog" aria-controls="mq-prefs">
+              <svg class="paper-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h11m4 0h3M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg>
+            </button>
             <div class="status-strip">
               <span class="status-dot"></span>
               <span>开发环境</span>
@@ -576,7 +590,7 @@
           </section>
         </div>
 
-        <div id="dashboard-view" class="view">
+        <div id="dashboard-view" class="view active">
           <section class="panel operations-console" aria-labelledby="operations-title">
             <div class="panel-head">
               <div>
@@ -818,7 +832,7 @@
           </div>
         </div>
 
-        <div id="research-agent-view" class="view active research-agent-page">
+        <div id="research-agent-view" class="view research-agent-page">
           <section class="panel share-context" aria-label="采集中心行情">
             <div class="share-meta"><strong>采集中心行情</strong><a href="#data-collection/sharing/status">数据共享与快照 →</a></div>
             <p data-share-feed>正在核对行情版本…</p>
@@ -1893,7 +1907,27 @@
       <div class="changelog-list"></div>
     </dialog>
 
-    <script type="module" src="/assets/app.js?v=20261215-sidebar"></script>
+    <dialog id="mq-picker" class="mq-dialog" aria-label="搜索全部板块">
+      <div class="mq-query">
+        <svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#search"/></svg>
+        <input id="mq-query" type="search" placeholder="搜索板块、功能或策略工具" aria-label="搜索板块和功能" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="mq-options" autocomplete="off" autofocus />
+        <button class="mq-tool" type="button" aria-label="关闭搜索" data-mq-close>Esc</button>
+      </div>
+      <div id="mq-options" role="listbox" aria-label="可用板块"></div>
+      <p id="mq-empty" hidden>没有匹配结果，请换个关键词。</p>
+      <footer>↑ ↓ 选择　回车打开<span id="mq-count" role="status"></span></footer>
+    </dialog>
+    <dialog id="mq-prefs" class="mq-dialog" aria-labelledby="mq-settings-title">
+      <header><h2 id="mq-settings-title">工作台偏好</h2><button type="button" class="mq-tool" aria-label="关闭偏好" data-mq-close>关闭</button></header>
+      <label class="mq-desktop">收起侧栏文字<input id="mq-compact" type="checkbox" /></label>
+      <label>减少工作台动效<input id="mq-quiet" type="checkbox" /></label>
+      <p>搜索板块<kbd>⌘ / Ctrl + K</kbd></p>
+      <p>返回操作台<kbd>Alt + Home</kbd></p>
+      <p>切换标签焦点<kbd>← / →</kbd></p>
+    </dialog>
+    <script type="module" src="/assets/operations-desk.js"></script>
+    <script type="module" src="/assets/app.js?v=20261218-desk"></script>
+    <script type="module" src="/assets/workspace-ui.js"></script>
     <script type="module" src="/assets/paper-flow.js?v=20261215-sidebar"></script>
     <script type="module">
       import('/assets/investor-research.js?v=20261207')

@@ -25,6 +25,8 @@ test('known deep links accept canonical hashes and trailing copied punctuation',
 });
 
 test('the investor research entry opens the existing research center and tolerates copied punctuation', () => {
+  assert.equal(parse('#research-strategy'), 'research-agent');
+  assert.equal(parse('#evidence-retest'), 'backtest-center');
   assert.equal(parse('#investor-research'), 'backtest-center');
   assert.equal(parse('#backtest-center'), 'backtest-center');
   assert.equal(parse('#investor-research%60%E3%80%82'), 'backtest-center');
@@ -39,7 +41,7 @@ test('page navigation preserves collection subroutes while switching mathematica
   assert.equal(url('paper','#paper/monitor'),null);
   assert.equal(url('backtest-center','#data-collection/config/stocks'),'#investor-research');
   assert.equal(url('backtest-center','#investor-research'),null);
-  assert.equal(url('research-agent','#investor-research'),'/?preview=1');
+  assert.equal(url('research-agent','#investor-research'),'#research-agent');
   assert.equal(url('dashboard','#data-backtest'),'#dashboard');
   assert.equal(parse('#dashboard'), 'dashboard');
 });
@@ -100,4 +102,22 @@ test('paper modules stay inside the platform using allowlisted routes',()=>{
   assert.equal(parse('#paper'),'paper');assert.equal(routeModule.parsePaperHash('#paper'),'flow');
   for(const page of ['screen','setup','execution','plan','monitor','review','accounts','tools','manual','orders','virtual','observe','replay','data','autosync','backtest','step']){assert.equal(parse('#paper/'+page),'paper');assert.equal(routeModule.parsePaperHash('#paper/'+page),page);}
   for(const hash of ['#paper/unknown','#paper/constructor','#paper/monitor/extra','#paper/monitor?run=1','#paper/%zz','#paper-other']){assert.equal(parse(hash),null);assert.equal(routeModule.parsePaperHash(hash),null);}
+});
+
+
+test('the dashboard is the initial view and old home links resolve without a second history entry', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(html, /id="dashboard-view" class="view active"/);
+  assert.doesNotMatch(html, /id="research-agent-view" class="view active/);
+  for (const hash of ['', '#home', '#dashboard', '#research-agent']) {
+    const views = [], replacements = [];
+    const window = {
+      location: { hash },
+      history: { replaceState: (_, __, url) => replacements.push(url) },
+      addEventListener() {},
+    };
+    runRouting(window, view => views.push(view));
+    assert.deepEqual(views, [hash === '#research-agent' ? 'research-agent' : 'dashboard']);
+    assert.deepEqual(replacements, ['', '#home'].includes(hash) ? ['#dashboard'] : []);
+  }
 });
