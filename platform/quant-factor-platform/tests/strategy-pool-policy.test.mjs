@@ -10,6 +10,13 @@ import {buildResultsStrategyPool} from '../backtest/results-selection.mjs';
 const modules=RESEARCH_ONLY_STRATEGY_IDS.map(id=>({id,name:id}));
 const complete={id:'kline_assisted_confirmation',name:'完整K线辅助确认策略'};
 
+test('明确移出的四条未就绪策略不再出现在活动池，原定义和归档仍可保留',()=>{
+  const ids=['daban_pytdx_v2_imported','macd_momentum_imported','qe_product_26941228-2636-459d-8194-ea87b505a3f8','qe_product_796ceb78-a319-4d91-bd33-178d8de96c10'];
+  for(const id of ids)assert.ok(RESEARCH_ONLY_STRATEGY_IDS.includes(id));
+  for(const row of [...ids.map(id=>({id,name:id})),complete])
+    assert.equal(isStrategyPoolEntry(row),!ids.includes(row.id));
+});
+
 test('三个研究模块从所有目录来源移除，完整K线策略及其他数据待补策略保留',()=>{
   const catalog=createProjectStrategyCatalog({projectRoot:process.cwd(),getLiveStrategies:()=>[...modules,complete,{id:'capital_follow_v0',name:'资金跟随'}],getDefinitions:()=>[...modules,complete]});
   const rows=catalog.list().strategies;

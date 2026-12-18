@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="/assets/factor-activity-lab.css?v=20261130-summary-v1" />
     <link rel="stylesheet" href="/assets/research-market-data.css?v=20261202" />
     <link rel="stylesheet" href="/assets/investor-research.css?v=20261207" />
-    <link rel="stylesheet" href="/assets/data-backtest.css?v=20261207-paper-input" />
+    <link rel="stylesheet" href="/assets/data-backtest.css?v=20261218-paper-workspace" />
     <link rel="stylesheet" href="/assets/paper-input-readiness.css?v=20261208-archive" />
     <link rel="stylesheet" href="/assets/backtest-database.css?v=20261207-runtime-exceptions" />
     <link rel="stylesheet" href="/assets/comparison-charts.css?v=20261201" />
@@ -26,6 +26,7 @@
     <link rel="stylesheet" href="/assets/collection-workspace.css?v=20261215-sharing" />
     <link rel="stylesheet" href="/assets/changelog.css?v=20261215-sidebar-2" />
     <link rel="stylesheet" href="/assets/paper-workspace.css?v=20261215-sidebar" />
+    <link rel="stylesheet" href="/assets/backtest-workspace.css?v=20261218" />
   </head>
   <body>
     <div class="app-shell">
@@ -1148,17 +1149,23 @@
         </div>
 
         <div id="data-backtest-view" class="view db-page" aria-labelledby="db-title">
-          <section class="db-heading">
-            <div>
-              <p class="eyebrow">Data Backtest</p>
-              <h2 id="db-title">数据回测</h2>
-              <p>用历史数据检验策略，比较收益、风险与基准表现。</p>
+          <header class="db-hub paper-live-steps">
+            <div class="db-hub-heading">
+              <h2 id="db-title"><svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#activity"/></svg>数据回测</h2>
+              <a href="#paper"><svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#candles"/></svg>模拟盘 <span aria-hidden="true">→</span></a>
             </div>
-            <span class="db-status"><span></span>项目策略回测 · 按区间准入</span>
-          </section>
+            <nav class="db-switch" aria-label="回测功能">
+              <button type="button" data-db-page="run" aria-controls="db-workbench" aria-pressed="true"><svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#play"/></svg><strong>策略回测</strong><small>配置与运行</small></button>
+              <button type="button" data-db-page="compare" aria-controls="db-comparison" aria-pressed="false"><svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#compare"/></svg><strong>策略对比</strong><small>同区间重算</small></button>
+              <button type="button" data-db-page="history" aria-controls="db-records" aria-pressed="false"><svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#restore"/></svg><strong>历史记录</strong><small>查询与导出</small></button>
+              <button type="button" data-db-page="archive" aria-controls="db-input-archive-panel" aria-pressed="false"><svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#data"/></svg><strong>数据档案</strong><small>管理输入版本</small></button>
+              <button type="button" data-db-page="sync" aria-controls="db-sync" aria-pressed="false"><svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#sync"/></svg><strong><span>模拟盘</span>同步</strong><small>查看同步进度</small></button>
+            </nav>
+          </header>
 
-          <section id="db-input-archive-panel" class="panel db-archive-panel" aria-labelledby="db-input-archive-title">
-            <div class="panel-head"><div><h3 id="db-input-archive-title">回测数据档案</h3><a class="share-back" href="#data-collection/sharing/status">查看采集中心数据共享 →</a><p class="db-help">保存每次回测使用的数据版本与来源，并查看关联的回测记录。策略配置、收益和成交结果仍保存在原运行记录中。</p></div><span id="db-archive-count" class="tag neutral">读取档案中</span></div>
+          <div id="db-sync" data-db-pane="sync" hidden></div>
+          <section id="db-input-archive-panel" data-db-pane="archive" hidden class="panel db-archive-panel" aria-labelledby="db-input-archive-title">
+            <div class="panel-head"><div><h3 id="db-input-archive-title"><svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#data"/></svg>回测数据档案</h3><a class="share-back" href="#data-collection/sharing/status">查看采集中心数据共享 →</a><p class="db-help">保存每次回测使用的数据版本与来源，并查看关联的回测记录。策略配置、收益和成交结果仍保存在原运行记录中。</p></div><span id="db-archive-count" class="tag neutral">读取档案中</span></div>
             <div class="db-archive-actions"><button id="db-archive-refresh" class="db-button" type="button">刷新档案</button><button id="db-archive-new" class="db-button" type="button">新建数据档案</button></div>
             <details id="db-archive-body"><summary>查看已保存的数据版本</summary>
               <p id="db-archive-message" class="db-help" role="status" aria-live="polite">档案按数据版本独立保存；打开时复核完整SHA。</p>
@@ -1180,139 +1187,144 @@
             <p class="db-help db-archive-isolation">数据隔离：行情源只读 · 数据档案按版本保存 · 回测结果独立归档 · 模拟账户独立记账。新建或切换档案不改写旧记录。</p>
           </section>
 
-          <section id="backtest-database-panel" class="panel br-panel" aria-labelledby="br-title">
-            <div class="panel-head"><div><p class="eyebrow">Strategy Comparison</p><h3 id="br-title">策略实时回测对比</h3></div><span class="tag neutral">本次重新计算 · 对比不保存</span></div>
-            <p class="db-help">池内策略均可直接选择并运行，使用共同区间重新计算。每条策略在本次执行时读取数据和规则，异常显示错误码与调用堆栈，其他策略继续；本次结果和异常不保存。</p>
-            <div class="br-stats" aria-label="数据库概况"><div><span>已归档回测</span><strong data-br="count">--</strong></div><div><span>项目策略回测</span><strong data-br="project-count">--</strong></div><div><span>独立验证回测</span><strong data-br="validation-count">--</strong></div><div><span>实际覆盖年份</span><strong data-br="years">--</strong></div></div>
-            <form data-br="filters" class="br-filters">
-              <label>回测类别<select data-br="engine"><option value="project">项目策略</option><option value="core">项目策略 · 区间</option><option value="annual">项目策略 · 连续年度</option><option value="short">独立验证策略</option><option value="all">全部类别</option></select></label>
-              <label>策略<select data-br="strategy"><option value="">全部策略</option></select></label>
-              <label>开始年份<input data-br="start-year" type="number" min="1900" max="9999" step="1" placeholder="不限" aria-label="筛选开始年份"></label>
-              <label>结束年份<input data-br="end-year" type="number" min="1900" max="9999" step="1" placeholder="不限" aria-label="筛选结束年份"></label>
-              <button class="db-button" type="submit">筛选记录</button>
-              <button data-br="sync" class="db-button" type="button">同步已有报告</button>
-            </form>
-            <p data-br="message" class="db-message" role="status" aria-live="polite">正在读取回测结果数据库。</p>
-            <p data-br="sync-notice" class="db-help"></p>
-            <div class="br-pool-heading"><h4>选择对比策略 <span data-br="pool-count" class="tag neutral">读取中</span></h4><p class="db-help">全部策略可勾选，点击后逐条实际运行。失败项当场显示错误代码、报错信息和Traceback，其他策略继续计算；不预存失败原因，也不保存本次对比结果。</p></div>
-            <div class="br-compare-controls" data-br="live-controls"><label>共同开始日期<input data-br="live-start" type="date" required></label><label>共同结束日期<input data-br="live-end" type="date" required></label><label>共同初始资金（元）<input data-br="live-capital" type="number" min="10000" max="100000000" step="0.01" value="1000000" required></label><label>零碎送转股<select data-br="live-fractional"><option value="block">缺明细时停止</option><option value="floor_with_audit">向下取整并披露（模拟近似）</option></select></label><label>显示分组<select data-br="group"><option value="full">共同完整区间</option><option value="year">按自然年切片</option><option value="month">按月切片</option><option value="decade">按年代切片</option></select></label></div>
-            <div class="db-config-actions"><button data-br="select-all" class="db-button" type="button">全选策略</button><button data-br="compare" class="db-button db-button-primary" type="button" disabled>实时回测对比</button><button data-br="cancel-live" class="db-button" type="button" disabled>取消本次计算</button><button data-br="clear" class="db-button" type="button" disabled>清空选择</button><span data-br="selected" class="db-help">已选0条策略</span></div>
-            <div data-br="strategy-pool" class="br-strategy-pool" aria-label="对比策略池"></div>
-            <details data-br="run-history" class="br-run-history"><summary>查看以前已保存的历史记录</summary><p class="db-help">此处仅查询历史归档，不作为本次实时对比的数据来源。</p>
+          <section id="backtest-database-panel" class="panel br-panel" data-db-pane="compare history" hidden>
+            <div id="db-records" data-db-pane="history" hidden>
+              <h3><svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#restore"/></svg>历史记录</h3>
+              <div class="br-stats" aria-label="数据库概况"><div><span>已归档回测</span><strong data-br="count">--</strong></div><div><span>项目策略回测</span><strong data-br="project-count">--</strong></div><div><span>独立验证回测</span><strong data-br="validation-count">--</strong></div><div><span>实际覆盖年份</span><strong data-br="years">--</strong></div></div>
+              <form data-br="filters" class="br-filters">
+                <label>回测类别<select data-br="engine"><option value="project">项目策略</option><option value="core">项目策略 · 区间</option><option value="annual">项目策略 · 连续年度</option><option value="short">独立验证策略</option><option value="all">全部类别</option></select></label>
+                <label>策略<select data-br="strategy"><option value="">全部策略</option></select></label>
+                <label>开始年份<input data-br="start-year" type="number" min="1900" max="9999" step="1" placeholder="不限" aria-label="筛选开始年份"></label>
+                <label>结束年份<input data-br="end-year" type="number" min="1900" max="9999" step="1" placeholder="不限" aria-label="筛选结束年份"></label>
+                <button class="db-button" type="submit">筛选记录</button>
+                <button data-br="sync" class="db-button" type="button">同步已有报告</button>
+              </form>
+              <p data-br="sync-notice" class="db-help" role="status"></p>
               <div class="br-scroll br-run-scroll" tabindex="0" role="region" aria-label="已归档回测记录"><table class="br-table"><thead><tr><th>策略／运行</th><th>类别</th><th>实际交易区间</th><th>交易日</th><th>记录</th></tr></thead><tbody data-br="runs"></tbody></table></div>
               <div class="br-pagination"><span data-br="pagination">暂无记录</span><div><button data-br="previous" class="db-button" type="button" disabled>上一页</button><button data-br="next" class="db-button" type="button" disabled>下一页</button></div></div>
-            </details>
-            <div class="br-comparison">
-              <h4>本次实时回测对比</h4>
-              <p class="db-help">统一起止日期和资金，逐日重新执行各策略的原有规则，核对实际交易日期及净值基点。实时指现在重算历史回测；输入仍为注明来源和日期的历史数据。结果仅存在当前页面，不写入数据库、报告文件或浏览器本地存储。</p>
-              <div data-br="comparison" hidden><ul data-br="warnings" class="br-warnings"></ul><ul data-br="unavailable" class="br-unavailable"></ul><div class="br-scroll" tabindex="0" role="region" aria-label="分期回报对比"><table class="br-table"><thead><tr><th>分期／范围</th><th>策略／运行</th><th>股票池</th><th>对照基准</th><th>实际交易区间</th><th>交易日</th><th>策略收益</th><th>基准收益</th><th>相对超额</th><th>年化收益</th><th>最大回撤</th><th>夏普比率</th><th>索提诺比率</th><th>年化波动率</th><th>平仓胜率</th></tr></thead><tbody data-br="comparison-rows"></tbody></table></div><p data-br="comparison-note" class="db-help"></p></div>
             </div>
-            <p class="db-help br-location">已有历史归档位置：<code>outputs/backtest-database/results.sqlite</code>。本次实时对比不写入此库；清空或刷新页面后不保留对比结果。</p>
-            <dialog data-br="detail" class="db-log-dialog br-dialog" aria-labelledby="br-detail-title"><div class="db-log-heading"><h3 id="br-detail-title">回测归档详情</h3><button data-br="close-detail" class="db-button" type="button">关闭</button></div><div data-br="detail-body"></div></dialog>
+            <div id="db-comparison" data-db-pane="compare" hidden>
+              <div class="panel-head"><h3 id="br-title"><svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#compare"/></svg>策略对比</h3><span class="tag neutral">重新计算 · 不保存</span></div>
+              <p data-br="message" class="db-message" role="status" aria-live="polite"></p>
+              <span data-br="pool-count" class="db-help"></span>
+              <div class="br-compare-controls" data-br="live-controls"><label>共同开始日期<input data-br="live-start" type="date" required></label><label>共同结束日期<input data-br="live-end" type="date" required></label><label>共同初始资金（元）<input data-br="live-capital" type="number" min="10000" max="100000000" step="0.01" value="1000000" required></label><label>零碎送转股<select data-br="live-fractional"><option value="block">缺明细时停止</option><option value="floor_with_audit">向下取整并披露（模拟近似）</option></select></label><label>显示分组<select data-br="group"><option value="full">共同完整区间</option><option value="year">按自然年切片</option><option value="month">按月切片</option><option value="decade">按年代切片</option></select></label></div>
+              <div class="db-config-actions"><button data-br="select-all" class="db-button" type="button">全选策略</button><button data-br="compare" class="db-button db-button-primary" type="button" disabled>实时回测对比</button><button data-br="cancel-live" class="db-button" type="button" disabled>取消本次计算</button><button data-br="clear" class="db-button" type="button" disabled>清空选择</button><span data-br="selected" class="db-help">已选0条策略</span></div>
+              <div data-br="strategy-pool" class="br-strategy-pool" aria-label="对比策略池"></div>
+              <div class="br-comparison">
+                <h4>本次实时回测对比</h4>
+                <div data-br="comparison" hidden><ul data-br="warnings" class="br-warnings"></ul><ul data-br="unavailable" class="br-unavailable"></ul><div class="br-scroll" tabindex="0" role="region" aria-label="分期回报对比"><table class="br-table"><thead><tr><th>分期／范围</th><th>策略／运行</th><th>股票池</th><th>对照基准</th><th>实际交易区间</th><th>交易日</th><th>策略收益</th><th>基准收益</th><th>相对超额</th><th>年化收益</th><th>最大回撤</th><th>夏普比率</th><th>索提诺比率</th><th>年化波动率</th><th>平仓胜率</th></tr></thead><tbody data-br="comparison-rows"></tbody></table></div><p data-br="comparison-note" class="db-help"></p></div>
+              </div>
+            </div>
+            <dialog data-br="detail" class="db-log-dialog br-dialog" aria-labelledby="br-detail-title"><div class="db-log-heading"><h3 id="br-detail-title">本次对比详情</h3><button data-br="close-detail" class="db-button" type="button">关闭</button></div><div data-br="detail-body"></div></dialog>
           </section>
+
           <h3>项目原策略回测</h3>
-          <div class="db-notice" role="status">
-            <span class="db-notice-icon" aria-hidden="true">i</span>
-            <span>选择项目已有策略，设置开始日期、结束日期后运行；收益、成交和日志显示在本区域，数据与交易规则按所选区间核验。</span>
-          </div>
-
-          <section id="db-primary-metrics" class="db-primary-metrics" aria-label="核心回测指标">
-            <article class="db-primary-card"><span>策略收益</span><strong>--</strong><small>扣除交易费用后</small></article>
-            <article class="db-primary-card"><span>策略年化收益</span><strong>--</strong><small>按实际交易日年化</small></article>
-            <article class="db-primary-card"><span>超额收益</span><strong>--</strong><small>相对基准净值</small></article>
-            <article class="db-primary-card"><span>基准收益</span><strong>--</strong><small id="db-benchmark-caption">沪深300</small></article>
-          </section>
-
-          <div class="db-layout">
-            <section class="panel db-config-panel" aria-labelledby="db-config-title">
-              <div class="panel-head"><h3 id="db-config-title">回测配置</h3><span class="tag neutral">日线</span></div>
-              <p class="db-help" id="db-config-help">正在读取项目真实策略池。</p>
-              <section class="db-input-panel" aria-label="回测行情输入">
-                <label>行情输入来源<select id="db-data-source"><option value="audited">原策略审计快照</option><option value="paper-daily">模拟盘已发布日K · 冻结输入</option></select></label>
-                <div id="db-paper-input-box" hidden>
-                  <label>固定输入版本<select id="db-paper-snapshot"><option value="">尚未准备冻结输入</option></select></label>
-                  <button id="db-paper-open-archive" class="db-button" type="button">管理回测数据档案</button>
-                </div>
-                <p class="db-help" id="db-input-notice" role="status">当前使用原策略审计快照。</p>
-              </section>
-              <form id="db-form">
-                <fieldset id="db-fields" disabled>
-                  <label>项目已有策略<select id="db-strategy" name="strategy"><option value="core_volume_price_trend_v1">核心量价趋势策略 v1</option></select><small id="db-strategy-source">读取策略来源后显示</small><small id="db-strategy-adaptation" aria-live="polite">正在读取策略适配状态</small></label>
-                  <div class="db-config-actions"><button type="button" id="db-open-pool" class="db-button">打开研究与策略中的策略池</button><button type="button" id="db-check-data" class="db-button">检查历史档案是否可回测</button></div>
-                  <div id="db-preflight" class="db-help" role="status" aria-live="polite" hidden></div>
-                  <div class="db-field-pair">
-                    <label>股票池<select id="db-universe" name="universe"><option value="csi300">沪深300</option><option value="csi500">中证500</option><option value="all_a">全A</option></select></label>
-                    <label>对照基准<select id="db-benchmark" name="benchmark"><option value="000300.XSHG">沪深300</option><option value="000905.XSHG">中证500</option><option value="000852.XSHG">中证1000</option><option value="000001.XSHG">上证指数</option></select></label>
+          <div id="db-workbench" data-db-pane="run">
+            <div class="db-layout">
+              <section class="panel db-config-panel" aria-labelledby="db-config-title">
+                <div class="panel-head"><h3 id="db-config-title"><svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#tools"/></svg>回测配置</h3><button id="db-run" type="button" class="db-button db-button-primary" disabled>运行所选策略</button></div>
+                <p id="db-message" class="db-message" role="status" aria-live="polite">首次进入时加载参数配置。</p>
+                <button id="db-cancel" type="button" class="db-button" disabled>取消任务</button>
+                <section class="db-input-panel" aria-label="回测行情输入">
+                  <label>日线数据来源<select id="db-data-source"><option value="audited">原策略审计快照</option><option value="paper-daily">模拟盘已发布日K · 冻结输入</option></select></label>
+                  <div id="db-paper-input-box" hidden>
+                    <label>固定输入版本<select id="db-paper-snapshot"><option value="">尚未准备冻结输入</option></select></label>
+                    <button id="db-paper-open-archive" class="db-button" type="button">管理回测数据档案</button>
                   </div>
-                  <p class="db-universe-hint">按历史成分与当时交易状态筛选</p>
-                  <label>开始日期<input id="db-start" name="start" type="date" min="2009-01-01" required value="2009-01-01" /></label>
-                  <label>结束日期<select id="db-end-policy" name="endPolicy"><option value="previous_trading_day">上一交易日 · 自动确定</option><option value="explicit">指定日期</option></select></label>
-                  <label id="db-end-row" hidden>指定结束日期<input id="db-end" name="end" type="date" min="2009-01-01" disabled /></label>
-                  <label>初始资金（元）<input id="db-capital" name="capital" type="number" min="1" max="1000000000000" step="any" value="1000000" required /></label>
-                  <div class="db-field-pair">
-                    <label>调仓间隔（交易日）<input id="db-rebalance" name="rebalance" type="number" min="1" max="252" value="5" required /></label>
-                    <label>选股数量<input id="db-selection" name="selection" type="number" min="1" max="6000" value="30" required /></label>
-                  </div>
-                  <details class="db-advanced">
-                    <summary>仓位与费用设置</summary>
-                    <div class="db-advanced-fields">
-                      <div class="db-field-pair">
-                        <label>最大持仓数量<input id="db-holdings" name="holdings" type="number" min="1" max="6000" value="30" required /></label>
-                        <label>单股上限（%）<input id="db-max-weight" name="maxWeight" type="number" min="0.01" max="100" step="any" value="10" required /></label>
-                      </div>
-                      <div class="db-field-pair">
-                        <label>佣金（万分之）<input id="db-commission" name="commission" type="number" min="0" max="500" step="any" value="2.5" required /></label>
-                        <label>最低佣金（元）<input id="db-min-commission" name="minCommission" type="number" min="0" max="10000" step="any" value="5" required /></label>
-                      </div>
-                      <div class="db-field-pair">
-                        <label>滑点（bp）<input id="db-slippage" name="slippage" type="number" min="0" max="1000" step="any" value="5" required /></label>
-                        <label>无风险年利率（%）<input id="db-risk-free" name="riskFree" type="number" min="-99" max="100" step="any" value="0" required /></label>
-                      </div>
-                      <label>模拟红利税率（%）<input id="db-dividend-tax" name="dividendTax" type="number" min="0" max="100" step="any" value="0" required /></label>
-                      <label>零碎送转股处理<select id="db-fractional" name="fractional"><option value="block">缺少明细时停止</option><option value="floor_with_audit">向下取整并披露（模拟近似）</option></select></label>
-                      <p class="db-help">无风险利率默认0为计算假设。红利税采用固定税率模拟；默认0%为税前红利，未实现自然人按持有期补税。印花税与过户费按成交日期匹配规则。</p>
+                  <p class="db-help" id="db-input-notice" role="status"></p>
+                </section>
+                <form id="db-form">
+                  <fieldset id="db-fields" disabled>
+                    <label>回测策略<select id="db-strategy" name="strategy"><option value="core_volume_price_trend_v1">核心量价趋势策略 v1</option></select></label>
+                    <details class="db-source"><summary>策略来源与执行规则</summary>
+                      <p class="db-help" id="db-config-help"></p>
+                      <small id="db-strategy-source">读取策略来源后显示</small><small id="db-strategy-adaptation" aria-live="polite">正在读取策略适配状态</small>
+                    </details>
+                    <div class="db-config-actions"><button type="button" id="db-open-pool" class="db-button">查看策略池</button><button type="button" id="db-check-data" class="db-button">检查数据</button></div>
+                    <div id="db-preflight" class="db-help" role="status" aria-live="polite" hidden></div>
+                    <div class="db-field-pair">
+                      <label>股票池<select id="db-universe" name="universe"><option value="csi300">沪深300</option><option value="csi500">中证500</option><option value="all_a">全A</option></select></label>
+                      <label>对照基准<select id="db-benchmark" name="benchmark"><option value="000300.XSHG">沪深300</option><option value="000905.XSHG">中证500</option><option value="000852.XSHG">中证1000</option><option value="000001.XSHG">上证指数</option></select></label>
                     </div>
+                    <div class="db-field-pair">
+                      <label>开始日期<input id="db-start" name="start" type="date" min="2009-01-01" required value="2009-01-01" /></label>
+                      <label>结束日期<select id="db-end-policy" name="endPolicy"><option value="previous_trading_day">上一交易日</option><option value="explicit">指定日期</option></select></label>
+                    </div>
+                    <div class="db-field-pair db-funding">
+                      <label>初始资金（元）<input id="db-capital" name="capital" type="number" min="1" max="1000000000000" step="any" value="1000000" required /></label>
+                      <label id="db-end-row" hidden>指定结束日期<input id="db-end" name="end" type="date" min="2009-01-01" disabled /></label>
+                    </div>
+                    <div class="db-field-pair">
+                      <label>调仓间隔（交易日）<input id="db-rebalance" name="rebalance" type="number" min="1" max="252" value="5" required /></label>
+                      <label>选股数量<input id="db-selection" name="selection" type="number" min="1" max="6000" value="30" required /></label>
+                    </div>
+                    <details class="db-advanced">
+                      <summary>仓位与费用设置</summary>
+                      <div class="db-advanced-fields">
+                        <div class="db-field-pair">
+                          <label>最大持仓数量<input id="db-holdings" name="holdings" type="number" min="1" max="6000" value="30" required /></label>
+                          <label>单股上限（%）<input id="db-max-weight" name="maxWeight" type="number" min="0.01" max="100" step="any" value="10" required /></label>
+                        </div>
+                        <div class="db-field-pair">
+                          <label>佣金（万分之）<input id="db-commission" name="commission" type="number" min="0" max="500" step="any" value="2.5" required /></label>
+                          <label>最低佣金（元）<input id="db-min-commission" name="minCommission" type="number" min="0" max="10000" step="any" value="5" required /></label>
+                        </div>
+                        <div class="db-field-pair">
+                          <label>滑点（bp）<input id="db-slippage" name="slippage" type="number" min="0" max="1000" step="any" value="5" required /></label>
+                          <label>无风险年利率（%）<input id="db-risk-free" name="riskFree" type="number" min="-99" max="100" step="any" value="0" required /></label>
+                        </div>
+                        <label>模拟红利税率（%）<input id="db-dividend-tax" name="dividendTax" type="number" min="0" max="100" step="any" value="0" required /></label>
+                        <label>零碎送转股处理<select id="db-fractional" name="fractional"><option value="block">缺少明细时停止</option><option value="floor_with_audit">向下取整并披露（模拟近似）</option></select></label>
+                        <p class="db-help">无风险利率默认0为计算假设。红利税采用固定税率模拟；默认0%为税前红利，未实现自然人按持有期补税。印花税与过户费按成交日期匹配规则。</p>
+                      </div>
+                    </details>
+                    <div class="db-rule-tags" aria-label="交易规则"><span>T+1</span><span>停牌过滤</span><span>涨跌停约束</span><span>次日开盘成交</span></div>
+                    <div class="db-config-actions db-utilities"><button id="db-validate" type="submit" class="db-button">校验参数</button><button id="db-reset" type="button" class="db-button">恢复默认</button><button id="db-export" type="button" class="db-button" disabled>导出参数</button></div>
+                  </fieldset>
+                </form>
+                <button id="db-retry" type="button" class="db-button" hidden>重新加载</button>
+                <button id="db-retry-result" type="button" class="db-button" hidden>重新读取结果</button>
+                <button id="db-retry-status" type="button" class="db-button" hidden>重新读取任务状态</button>
+                <div class="db-footer-actions"><button id="db-run-all" type="button" class="db-button" disabled>逐条回测全部策略</button></div>
+                <p id="db-batch-status" class="db-help" role="status" aria-live="polite" hidden></p>
+              </section>
+
+              <div class="db-results">
+                <section id="db-primary-metrics" class="db-primary-metrics" aria-label="核心回测指标">
+                  <article class="db-primary-card"><span>策略收益</span><strong>--</strong><small>扣除交易费用后</small></article>
+                  <article class="db-primary-card"><span>策略年化收益</span><strong>--</strong><small>按实际交易日年化</small></article>
+                  <article class="db-primary-card"><span>超额收益</span><strong>--</strong><small>相对基准净值</small></article>
+                  <article class="db-primary-card"><span>基准收益</span><strong>--</strong><small id="db-benchmark-caption">沪深300</small></article>
+                </section>
+                <label class="db-history-picker"><svg class="paper-icon" aria-hidden="true"><use href="/assets/paper-icons.svg#restore"/></svg>运行记录<select id="db-history"><option value="">尚无记录</option></select></label>
+                <section id="db-result-area" class="panel db-chart-panel" aria-labelledby="db-chart-title">
+                  <div class="panel-head"><h3 id="db-chart-title">收益表现</h3><div class="db-chart-exports"><button type="button" id="db-export-svg" class="db-button" disabled>SVG</button><button type="button" id="db-export-png" class="db-button" disabled>PNG</button></div></div>
+                  <div class="db-chart-toolbar"><div class="db-chart-tabs" role="tablist" aria-label="图表类型"><button type="button" class="active" data-db-chart="return" role="tab" aria-selected="true">累计收益</button><button type="button" data-db-chart="drawdown" role="tab" aria-selected="false">回撤</button></div><div class="db-chart-legend"><span class="db-legend-strategy">策略</span><span class="db-legend-benchmark">基准</span><span class="db-legend-excess">超额</span></div></div>
+                  <div class="db-chart-empty">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="6" stroke="currentColor" stroke-width="1.5"/><path d="M15 31V25M24 31V17M33 31V21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    <strong id="db-chart-empty-title">等待首次回测</strong><p id="db-chart-empty-text">运行后将在这里对比策略、基准和超额收益。</p>
+                  </div>
+                  <div id="db-chart" class="db-chart" hidden></div>
+                  <div class="db-result-meta"><span>实际回测区间 <strong id="db-actual-range">待运行</strong></span><span>运行状态 <strong id="db-run-status">尚未运行</strong></span></div>
+                  <details class="db-report-info"><summary>数据来源与执行详情</summary><p id="db-execution-summary" class="db-help" hidden></p></details>
+                </section>
+
+                <section class="panel db-risk-panel" aria-label="风险与交易指标">
+                  <details class="db-risk-details">
+                    <summary id="db-risk-title">风险与交易指标</summary>
+                    <div id="db-secondary-metrics" class="db-secondary-metrics" aria-label="风险与交易指标明细"><p class="db-help">进入页面后加载指标配置。</p></div>
                   </details>
-                  <div class="db-rule-tags" aria-label="交易规则"><span>T+1</span><span>停牌过滤</span><span>涨跌停约束</span><span>次日开盘成交</span></div>
-                  <div class="db-config-actions"><button id="db-validate" type="submit" class="db-button db-button-primary">校验参数</button><button id="db-reset" type="button" class="db-button">恢复默认</button></div>
-                </fieldset>
-              </form>
-              <p id="db-message" class="db-message" role="status" aria-live="polite">首次进入时加载参数配置。</p>
-              <button id="db-retry" type="button" class="db-button" hidden>重新加载</button>
-              <button id="db-retry-result" type="button" class="db-button" hidden>重新读取结果</button>
-              <button id="db-retry-status" type="button" class="db-button" hidden>重新读取任务状态</button>
-              <div class="db-footer-actions"><button id="db-export" type="button" class="db-button" disabled>导出参数</button><button id="db-run" type="button" class="db-button db-button-primary" disabled>运行所选策略</button><button id="db-run-all" type="button" class="db-button" disabled>逐条回测全部策略</button><button id="db-cancel" type="button" class="db-button" disabled>取消任务</button></div>
-              <p id="db-batch-status" class="db-help" role="status" aria-live="polite" hidden></p>
-              <p class="db-help"><a href="/paper/strategies/">进入实时策略模拟</a>：盘中持续接收行情并由盘中版本生成模拟信号，使用独立账户。</p>
-              <label class="db-help">原策略运行记录<select id="db-history"><option value="">尚无记录</option></select></label>
-            </section>
+                  <div class="db-report-exports"><button type="button" id="db-export-metrics" class="db-button" disabled>导出指标 CSV</button><button type="button" id="db-export-report" class="db-button" disabled>导出回测 JSON</button></div>
+                  <div class="db-result-save"><button type="button" id="db-save-result" class="db-button db-button-primary" disabled>保存回测结果</button><button type="button" id="db-compare-result" class="db-button" disabled>按此区间对比</button><p id="db-save-status" class="db-help" role="status" aria-live="polite">实际回测成功完成后可保存。</p></div>
+                  <details class="db-formulas"><summary>查看指标计算口径</summary><dl id="db-formulas"></dl></details>
+                </section>
 
-            <div class="db-results">
-              <section class="panel db-chart-panel" aria-labelledby="db-chart-title">
-                <div class="panel-head"><h3 id="db-chart-title">收益表现</h3><div class="db-chart-exports"><button type="button" id="db-export-svg" class="db-button" disabled>SVG</button><button type="button" id="db-export-png" class="db-button" disabled>PNG</button></div></div>
-                <div class="db-chart-toolbar"><div class="db-chart-tabs" role="tablist" aria-label="图表类型"><button type="button" class="active" data-db-chart="return" role="tab" aria-selected="true">累计收益</button><button type="button" data-db-chart="drawdown" role="tab" aria-selected="false">回撤</button></div><div class="db-chart-legend"><span class="db-legend-strategy">策略</span><span class="db-legend-benchmark">基准</span><span class="db-legend-excess">超额</span></div></div>
-                <div class="db-chart-empty">
-                  <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="6" stroke="currentColor" stroke-width="1.5"/><path d="M15 31V25M24 31V17M33 31V21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-                  <strong id="db-chart-empty-title">等待首次回测</strong><p id="db-chart-empty-text">运行后将在这里对比策略、基准和超额收益。</p>
-                </div>
-                <div id="db-chart" class="db-chart" hidden></div>
-                <div class="db-result-meta"><span>实际回测区间 <strong id="db-actual-range">待运行</strong></span><span>运行状态 <strong id="db-run-status">尚未运行</strong></span></div>
-                <p id="db-execution-summary" class="db-help" hidden></p>
-              </section>
-
-              <section class="panel db-risk-panel" aria-labelledby="db-risk-title">
-                <div class="panel-head"><h3 id="db-risk-title">风险与交易指标</h3><span class="db-help">全部21项指标</span></div>
-                <div id="db-secondary-metrics" class="db-secondary-metrics" aria-label="风险与交易指标明细"><p class="db-help">进入页面后加载指标配置。</p></div>
-                <div class="db-report-exports"><button type="button" id="db-export-metrics" class="db-button" disabled>导出指标 CSV</button><button type="button" id="db-export-report" class="db-button" disabled>导出回测 JSON</button></div>
-                <div class="db-result-save"><button type="button" id="db-save-result" class="db-button db-button-primary" disabled>保存回测结果</button><button type="button" id="db-compare-result" class="db-button" disabled>按此区间对比</button><p id="db-save-status" class="db-help" role="status" aria-live="polite">实际回测成功完成后可保存。</p></div>
-                <details class="db-formulas"><summary>查看指标计算口径</summary><dl id="db-formulas"></dl></details>
-              </section>
-
-              <section class="panel db-detail-panel" aria-label="回测结果明细">
-                <div class="db-detail-head"><div class="db-detail-tabs" role="tablist" aria-label="结果明细类型"><button type="button" class="active" role="tab" aria-selected="true" data-db-detail="year">年度表现</button><button type="button" role="tab" aria-selected="false" data-db-detail="month">月度表现</button><button type="button" role="tab" aria-selected="false" data-db-detail="trades">交易记录</button></div><button id="db-open-log" type="button" class="db-button">交易日志</button></div>
-                <p id="db-detail-empty" class="db-detail-empty">完成回测后展示各年度的策略收益与基准收益。</p>
-                <div id="db-detail-table" class="table-scroll" hidden></div><button id="db-export-trades" type="button" class="db-button" disabled>导出成交 CSV</button>
-              </section>
+                <section class="panel db-detail-panel" aria-label="回测结果明细">
+                  <div class="db-detail-head"><div class="db-detail-tabs" role="tablist" aria-label="结果明细类型"><button type="button" class="active" role="tab" aria-selected="true" data-db-detail="year">年度表现</button><button type="button" role="tab" aria-selected="false" data-db-detail="month">月度表现</button><button type="button" role="tab" aria-selected="false" data-db-detail="trades">交易记录</button></div><button id="db-open-log" type="button" class="db-button">交易日志</button></div>
+                  <p id="db-detail-empty" class="db-detail-empty">完成回测后展示各年度的策略收益与基准收益。</p>
+                  <div id="db-detail-table" class="table-scroll" hidden></div><button id="db-export-trades" type="button" class="db-button" disabled>导出成交 CSV</button>
+                </section>
+              </div>
             </div>
           </div>
           <dialog id="db-log-dialog" class="db-log-dialog" aria-labelledby="db-log-title" aria-describedby="db-log-description">
@@ -1909,8 +1921,8 @@
         console.error('Return mapping interface failed to load', error);
       });
     </script>
-    <script type="module" src="/assets/data-backtest.js?v=20261215-sidebar"></script>
-    <script type="module" src="/assets/live-comparison.js?v=20261212-shared-validation"></script>
+    <script type="module" src="/assets/data-backtest.js?v=20261218-paper-workspace"></script>
+    <script type="module" src="/assets/live-comparison.js?v=20261218-workspace"></script>
     <script type="module" src="/assets/quant-engineer.js?v=20261204-incomplete-records"></script>
     <script>
       document.querySelector('#mquant-logout')?.addEventListener('click', async () => {
@@ -1918,6 +1930,6 @@
         location.href = '/login';
       });
     </script>
-<script src="/assets/paper-auto-sync.js?v=20261211" defer></script>
+<script src="/assets/paper-auto-sync.js?v=20261218-workspace" defer></script>
 </body>
 </html>

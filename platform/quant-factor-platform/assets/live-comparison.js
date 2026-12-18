@@ -20,6 +20,7 @@ async function request(route='',body,prefix='/strategy-backtest-api/database'){
 }
 const live=(route='',body)=>request(route,body,'/strategy-backtest-api/live-comparisons');
 const period=()=>({start:f('live-start').value,end:f('live-end').value});
+function historyError(error){f('sync-notice').textContent='历史记录操作失败，'+error.message;}
 function message(text){f('message').textContent=text;}
 function updateSelection(){
   const count=selectedStrategies.size;f('selected').textContent=`已选${count}条策略`;
@@ -44,8 +45,7 @@ function renderPool(){
   const enabled=strategyPool.filter(row=>comparisonEligibility(row,period()).enabled).length;
   f('pool-count').textContent=`${strategyPool.length}条策略 · ${enabled}条可选，运行时检查`;
   f('strategy-pool').innerHTML=strategyPool.map(strategy=>{
-    const status=comparisonEligibility(strategy,period());
-    return `<label class="br-strategy-choice" title="${esc(status.reason)}"><input type="checkbox" data-br-strategy-select="${esc(strategy.id)}" aria-label="选择 ${esc(strategy.displayName)}" ${selectedStrategies.has(strategy.id)?'checked':''} ${busy?'disabled':''}><span><strong>${esc(strategy.displayName)}</strong><small>${esc(status.reason)}</small></span></label>`;
+    return `<label class="br-strategy-choice"><input type="checkbox" data-br-strategy-select="${esc(strategy.id)}" aria-label="选择 ${esc(strategy.displayName)}" ${selectedStrategies.has(strategy.id)?'checked':''} ${busy?'disabled':''}><span><strong>${esc(strategy.displayName)}</strong></span></label>`;
   }).join('')||'<p class="db-help">尚未读取到项目策略池。</p>';
   updateSelection();
 }
@@ -55,7 +55,7 @@ function renderOverview(data){
   const previous=f('strategy').value,strategies=new Map((data.strategyPool||[]).map(s=>[s.id,s.displayName]));
   f('strategy').innerHTML='<option value="">全部策略</option>'+[...strategies].map(([id,name])=>`<option value="${esc(id)}">${esc(name)}</option>`).join('');
   if(strategies.has(previous))f('strategy').value=previous;
-  f('sync-notice').textContent='这里保留已有归档供查询；实时对比不会读取归档收益或新增归档。';
+  f('sync-notice').textContent='';
 }
 function renderRuns(data){
   total=data.total;
@@ -75,7 +75,7 @@ async function refresh(){
     const spec=await live('/spec');if(token!==revision)return;strategyPool=spec.strategies||[];
     if(!f('live-start').value||!f('live-end').value){const range=spec.defaultRange||strategyPool.find(row=>row.canRunBacktest)?.availableRange;if(range){f('live-start').value=range.start;f('live-end').value=range.end;}}
     if(!initialized){selectedStrategies=new Set(strategyPool.filter(row=>comparisonEligibility(row,period()).enabled).map(row=>row.id));initialized=true;}
-    renderPool();message(`已连接完整策略池；${strategyPool.length}条均可直接运行。失败项当场显示错误代码和Traceback，其余继续计算；结果和错误不保存。`);
+    renderPool();message('在相同区间和资金下重新计算，单条失败不会中断其他策略。');
   }catch(error){if(token===revision)message('实时策略池读取失败：'+error.message);}
   finally{if(token===revision)loading=false;}
   try{await refreshHistory();}catch(error){f('sync-notice').textContent='历史记录读取失败：'+error.message+'；实时对比仍可使用。';}
@@ -120,10 +120,10 @@ async function runComparison(){
 }
 if(root){
   const host=document.createElement('section');host.dataset.br='comparison-charts';f('unavailable').after(host);comparisonCharts=mountComparisonCharts({container:host});
-  f('filters').addEventListener('submit',async event=>{event.preventDefault();if(!f('filters').reportValidity())return;offset=0;try{await refreshHistory();}catch(error){message(error.message);}});
-  for(const id of ['engine','strategy'])f(id).addEventListener('change',async()=>{offset=0;try{await refreshHistory();}catch(error){message(error.message);}});
-  f('previous').addEventListener('click',()=>{offset=Math.max(0,offset-20);refreshHistory().catch(error=>message(error.message));});f('next').addEventListener('click',()=>{if(offset+20<total){offset+=20;refreshHistory().catch(error=>message(error.message));}});
-  f('sync').addEventListener('click',async()=>{f('sync').disabled=true;try{await request('/sync',{});await refreshHistory();}catch(error){message(error.message);}finally{f('sync').disabled=false;}});
+  f('filters').addEventListener('submit',async event=>{event.preventDefault();if(!f('filters').reportValidity())return;offset=0;try{await refreshHistory();}catch(error){historyError(error);}});
+  for(const id of ['engine','strategy'])f(id).addEventListener('change',async()=>{offset=0;try{await refreshHistory();}catch(error){historyError(error);}});
+  f('previous').addEventListener('click',()=>{offset=Math.max(0,offset-20);refreshHistory().catch(historyError);});f('next').addEventListener('click',()=>{if(offset+20<total){offset+=20;refreshHistory().catch(historyError);}});
+  f('sync').addEventListener('click',async()=>{f('sync').disabled=true;try{await request('/sync',{});await refreshHistory();}catch(error){historyError(error);}finally{f('sync').disabled=false;}});
   f('strategy-pool').addEventListener('change',event=>{const box=event.target.closest('[data-br-strategy-select]');if(!box)return;const strategy=strategyPool.find(row=>row.id===box.dataset.brStrategySelect);if(busy||!strategy||!comparisonEligibility(strategy,period()).enabled){box.checked=false;return;}if(box.checked)selectedStrategies.add(strategy.id);else selectedStrategies.delete(strategy.id);invalidateComparison();updateSelection();});
   f('select-all').addEventListener('click',()=>{selectedStrategies=new Set(strategyPool.filter(row=>comparisonEligibility(row,period()).enabled).map(row=>row.id));invalidateComparison();renderPool();});
   f('clear').addEventListener('click',()=>{selectedStrategies.clear();invalidateComparison();renderPool();});
@@ -132,7 +132,7 @@ if(root){
   f('cancel-live').addEventListener('click',()=>{invalidateComparison();message('已取消本次对比，临时计算和结果已释放。');});
   root.addEventListener('click',async event=>{
     const detail=event.target.closest('[data-br-live-detail]'),report=event.target.closest('[data-br-report]');if(detail)showLiveDetail(detail.dataset.brLiveDetail);
-    if(report)try{const data=await request('/runs/'+encodeURIComponent(report.dataset.brReport)+'/report'),url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=`m-quant-history-${data.runId}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch(error){message(error.message);}
+    if(report)try{const data=await request('/runs/'+encodeURIComponent(report.dataset.brReport)+'/report'),url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=`m-quant-history-${data.runId}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch(error){historyError(error);}
   });
   f('close-detail').addEventListener('click',()=>f('detail').close());
   document.addEventListener('backtest-results-updated',()=>refreshHistory().catch(()=>{}));

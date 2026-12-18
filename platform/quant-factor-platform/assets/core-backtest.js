@@ -38,7 +38,7 @@ export function mountCoreBacktest({root,field,request,message,readForm,setForm,g
     report=result;getState().paperInput?.observeReport(result);updatePaperLink();saving.setReport(result);const definitions=getState().spec.metrics;
     const values=['strategy_return','strategy_annual_return','excess_return','benchmark_return'];
     root.querySelectorAll('#db-primary-metrics article>strong').forEach((node,i)=>node.textContent=pct(result.metrics[values[i]]));
-    root.querySelectorAll('#db-primary-metrics article>small')[1].textContent=`${result.observations}日公式外推，非长期收益预测`;
+    root.querySelectorAll('#db-primary-metrics article>small')[1].textContent=`${result.observations}日年化，非收益预测`;
     for(const definition of definitions){const item=root.querySelector(`[data-db-metric="${definition.id}"] strong`);if(!item)continue;const value=result.metrics[definition.id];item.textContent=value===null?'--':definition.unit==='percent'?pct(value):typeof value==='object'?`${value.start}—${value.end}`:num(value);item.title=result.metricAvailability[definition.id].reason||'本次执行结果';}
     field('actual-range').textContent=`${result.actualRange.start}—${result.actualRange.end}（${result.observations}交易日）`;
     field('run-status').textContent=`已完成 · ${result.counts?.fills??result.fills.length}笔成交`;
@@ -48,14 +48,18 @@ export function mountCoreBacktest({root,field,request,message,readForm,setForm,g
     logBody.innerHTML=`<p class="db-help">日志共${result.counts?.events??result.events.length}条，显示最近${result.events.length}条；完整日志保留在完整报告中。</p>`+result.events.map(e=>`<p><time>${esc(e.date)}</time> <strong>${esc(({signal:'信号',order:'委托',fill:'成交',cancel:'撤单',unfilled:'未成交',valuation:'估值',expired:'到期',corporate_action:'公司行动',quantity_constraint:'交易单位约束'})[e.type]||e.type)}</strong> ${esc(e.message)}</p>`).join('');
     root.querySelector('.db-log-empty').hidden=true;draw({restart:true});details();exports.forEach(id=>{field(id).disabled=false;});
   }
-  async function history(){const data=await request('runs');field('history').innerHTML='<option value="">选择已归档的原策略运行</option>'+data.runs.filter(r=>!selected||r.strategyId===selected.id).map(r=>`<option value="${esc(r.runId)}">${esc(clock(r.createdAt))} · ${esc(states[r.status]||r.status)}${r.dataSource==='paper-daily'?' · 模拟盘日K':''} · ${esc(r.config.period.start)}—${esc(r.config.period.end)} · ¥${num(r.config.account.initialCash)}</option>`).join('');}
+  async function history(){
+    const data=await request('runs'),picker=field('history');
+    picker.innerHTML='<option value="">选择历史回测记录</option>'+data.runs.filter(r=>!selected||r.strategyId===selected.id).map(r=>`<option value="${esc(r.runId)}">${esc(clock(r.createdAt))} · ${esc(states[r.status]||r.status)}${r.dataSource==='paper-daily'?' · 模拟盘日K':''} · ${esc(r.config.period.start)}—${esc(r.config.period.end)} · ¥${num(r.config.account.initialCash)}</option>`).join('');
+    if(report && [...picker.options].some(option=>option.value===report.runId))picker.value=report.runId;
+  }
   async function loadResult(id,token){
     if(loadingResult)return false;loadingResult=true;busy(true);
     lastResultId=id;if(retryResult)retryResult.hidden=true;field('run-status').textContent='计算已完成 · 读取报告';
     message('计算已完成，正在读取已保存的结果…');
     try{const result=await request('runs/'+id+'/summary');if(token!==revision)return false;
       render(result);field('history').value=id;document.dispatchEvent(new Event('backtest-results-updated'));
-      message(result.strategy.name+'本次执行完成；完整信号、成交、账户与费用已归档。','success');return true;
+      message('回测已完成，交易和账户明细已归档。','success');return true;
     }catch(error){if(token===revision){report=null;updatePaperLink();saving.reset();playback.clear();field('chart').hidden=true;field('detail-table').hidden=true;exports.forEach(id=>{field(id).disabled=true;});field('execution-summary').hidden=true;field('run-status').textContent='计算完成 · 报告读取失败';if(retryResult)retryResult.hidden=false;message('计算已完成，但报告读取或展示失败：'+error.message+'。已停止自动重试，可重新读取结果，无需重跑。','error');}return false;}
     finally{loadingResult=false;busy(!!activeId);}
   }
