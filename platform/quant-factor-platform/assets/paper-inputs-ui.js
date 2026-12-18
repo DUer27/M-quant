@@ -2,7 +2,7 @@ import {renderPaperReadiness} from './paper-readiness-view.js?v=20261208-range';
 import {mountPaperInputArchive} from './paper-input-archive.js?v=20261208-archive';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const supported=['core_volume_price_trend_v1','kline_assisted_confirmation'];
-export function mountPaperInputs({field,request,onChange=()=>{},onOpenRun=async()=>{},getStrategyId=()=>null}={}){
+export function mountPaperInputs({field,request,onChange=()=>{},onOpenRun=async()=>{},onUseArchive=()=>{},getStrategyId=()=>null}={}){
   const source=field('data-source'),snapshots=field('paper-snapshot');let data=null,chosen='',locked=false,loading=false,timer=null,errors=0,lastError='';
   let audit=null,auditKey='',checking=false,checkRevision=0,pendingJob=null,datesInitialized=false;
   let archive=null,selectionInitialized=false;
@@ -71,7 +71,7 @@ export function mountPaperInputs({field,request,onChange=()=>{},onOpenRun=async(
     if(locked)throw Error('当前回测运行中，请完成后再切换输入');
     chosen=value.snapshotId;knownRanges.set(chosen,value.period);source.value='paper-daily';
     if(![...snapshots.options].some(option=>option.value===chosen)){const option=document.createElement('option');option.value=chosen;option.textContent=value.period.start+'—'+value.period.end+' · '+chosen.slice(0,12);snapshots.append(option);}
-    snapshots.value=chosen;render();onChange({sourceChanged:true});field('config-title').scrollIntoView({block:'start',behavior:'smooth'});
+    snapshots.value=chosen;render();onChange({sourceChanged:true});onUseArchive();field('config-title').scrollIntoView({block:'start',behavior:'smooth'});
   }});
   field('paper-open-archive').addEventListener('click',archive.open);archive.refresh();
   renderPaperReadiness(field('paper-readiness'),null);

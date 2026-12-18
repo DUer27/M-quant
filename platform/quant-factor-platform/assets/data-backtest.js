@@ -1,9 +1,11 @@
-import {mountCoreBacktest} from './core-backtest.js?v=20261212-daily-state-validation';
-import {mountPaperInputs} from './paper-inputs-ui.js?v=20261208-archive';
+import {showPage} from './backtest-workspace.js?v=20261218';
+import {mountCoreBacktest} from './core-backtest.js?v=20261218-workspace';
+import {mountPaperInputs} from './paper-inputs-ui.js?v=20261218-workspace';
 import {strategySelectionName} from './strategy-labels.js';
 import {STRATEGY_POOL_UPDATED} from './strategy-pool-events.js';
 const root = document.querySelector('#data-backtest-view');
 const field = (id) => root.querySelector(`#db-${id}`);
+
 const state = { spec: null, catalog: [], loading: false, approved: null, revision: 0, preflightRevision: 0, pendingStrategyId: null, catalogRefreshRequested: false, catalogRevision: 0 };
 let coreExecution=null;
 state.paperInput=null;
@@ -150,7 +152,10 @@ async function refreshStrategyCatalog(strategyId = null) {
 }
 
 window.addEventListener(STRATEGY_POOL_UPDATED, () => refreshStrategyCatalog());
-window.addEventListener('platform:select-backtest-strategy', event => refreshStrategyCatalog(event.detail?.strategyId));
+window.addEventListener('platform:select-backtest-strategy', event => {
+  showPage('run');
+  refreshStrategyCatalog(event.detail?.strategyId);
+});
 
 async function load() {
   if (state.loading || state.spec) return;
@@ -168,7 +173,7 @@ async function load() {
     field('secondary-metrics').innerHTML = spec.metrics.filter((m) => !primaryIds.includes(m.id)).map((m) => `<article class="db-secondary-metric" data-db-metric="${esc(m.id)}" title="${esc(m.formula)}"><span>${esc(m.label)}</span><strong>--</strong></article>`).join('');
     field('formulas').innerHTML = spec.metrics.map((m) => `<div><dt>${esc(m.label)}</dt><dd>${esc(m.formula)}</dd></div>`).join('');
     field('fields').disabled = false;
-    message(`已读取项目内 ${state.catalog.length} 条策略，均可直接提交；本次执行异常会直接显示，不提前禁用策略。`);
+    message(`已加载 ${state.catalog.length} 条策略，运行时核验数据与规则。`);
     coreExecution?.refresh();
   } catch (error) {
     state.pendingStrategyId = null;
@@ -276,7 +281,7 @@ root.querySelectorAll('[data-db-detail]').forEach((button) => button.addEventLis
 field('open-log').addEventListener('click', () => field('log-dialog').showModal());
 field('close-log').addEventListener('click', () => field('log-dialog').close());
 
-state.paperInput=mountPaperInputs({field,request,getStrategyId:()=>field('strategy').value,onOpenRun:async id=>{await coreExecution.openRun(id);field('chart-title').scrollIntoView({block:'start',behavior:'smooth'});},onChange:({sourceChanged=false,reportObserved=false}={})=>{
+state.paperInput=mountPaperInputs({field,request,onUseArchive:()=>showPage('run'),getStrategyId:()=>field('strategy').value,onOpenRun:async id=>{await coreExecution.openRun(id);showPage('run');field('chart-title').scrollIntoView({block:'start',behavior:'smooth'});},onChange:({sourceChanged=false,reportObserved=false}={})=>{
   if(sourceChanged){invalidate();if(state.spec&&state.paperInput.isPaper()&&['core_volume_price_trend_v1','kline_assisted_confirmation'].includes(field('strategy').value)){const config=readForm(),{start,end}=state.paperInput.range();config.period={start,end,endPolicy:'explicit'};config.universe.id='csi300';config.universe.minListedTradingDays=60;setForm(config);}}
   if(state.spec&&(sourceChanged||reportObserved))updateStrategyState();
   coreExecution?.updateAvailability(state.catalog.find(row=>row.id===field('strategy').value));
