@@ -107,11 +107,11 @@ body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft
   border-left: 1px solid var(--mq-line);
 }
 .mq-tab { display: inline-flex; flex: none; align-items: center; gap: 2px; height: 55px; padding-right: 6px; }
-.mq-tab button:first-child { height: 100%; padding: 0 6px 0 13px; }
-.mq-tab button:last-child { border-radius: 5px; width: 24px; height: 26px; color: #6b809c; }
-.mq-tab button:last-child .paper-icon { width: 14px; height: 14px; }
+.mq-tab button[data-mq-view] { height: 100%; padding: 0 6px 0 13px; }
+.mq-tab button:not([data-mq-view]) { border-radius: 5px; width: 24px; height: 26px; color: #6b809c; }
+.mq-tab button:not([data-mq-view]) .paper-icon { width: 14px; height: 14px; }
 .mq-tab.is-current { color: #194ec2; background: #f4f7fe; box-shadow: inset 0 -2px var(--mq-blue); }
-.mq-tab button:last-child:hover { color: #173f93; background: #dfebff; }
+.mq-tab button:not([data-mq-view]):hover { color: #173f93; background: #dfebff; }
 .mq-tab :focus-visible { outline-offset: -3px; }
 @media (max-width: 980px) {
   #mq-collapse, #mq-tabs, #mq-add, .mq-section, #mq-prefs .mq-desktop { display: none; }
