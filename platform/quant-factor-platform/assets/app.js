@@ -1165,6 +1165,7 @@ function labelForStatus(status) {
   if (status === 'experimental_candidate') return ['试验版', 'pending'];
   if (status === 'exportable') return ['可导出', 'good'];
   if (status === 'partial_real_data') return ['部分可用', 'pending'];
+  if (status === 'candidate_pending_joinquant_gate') return ['待聚宽验证', 'pending'];
   if (status === 'joinquant_ready') return ['聚宽可测', 'good'];
   if (status === 'ready') return ['已就绪', 'good'];
   if (status === 'paper_trade_candidate') return ['准模拟盘', 'good'];
@@ -1376,6 +1377,7 @@ function plainFactorJudgement(result) {
 }
 
 function renderFactorActivity(report) {
+  globalThis.window?.dispatchEvent?.(new CustomEvent('desk:activity', { detail: report?.entries }));
   if (!elements.activityTable) return;
   const metrics = report?.metrics || {};
   const entries = Array.isArray(report?.entries) ? report.entries : [];
@@ -2299,12 +2301,15 @@ function renderStrategyCard(strategy, options = {}) {
 
 function strategySearchText(strategy) {
   return [
+    strategy.id,
     strategy.name,
+    strategy.displayGrade,
+    labelForStatus(strategy.status)[0],
     strategy.objective,
     strategy.validationState,
     strategy.role,
     strategy.status,
-    ...(strategy.factorState || []).map((factor) => [
+    ...(strategy.factorState || []).filter(Boolean).map((factor) => [
       factorItemId(factor),
       factorItemName(factor),
       typeof factor === 'string' ? '' : factor.role,
@@ -2725,10 +2730,12 @@ function renderOperationsStrategies(signalPack) {
     const summary = strategy.objective || strategy.dataBasis || strategy.role || '暂无策略目标说明';
     return `<article class="operations-strategy-item ${selected ? 'is-paper-selected' : ''}" role="listitem"><div class="operations-strategy-item-main"><strong>${escapeHtml(strategy.name || strategy.id || '未命名策略')}</strong><small>${escapeHtml(strategy.id || '-')}</small></div><span class="tag ${selected ? 'good' : statusTone}">${selected ? '已同步到模拟盘' : escapeHtml(statusLabel)}</span><p>${escapeHtml(summary)}</p><div class="operations-strategy-action"><button type="button" class="button-lite" data-strategy-detail="${escapeHtml(strategy.id)}">查看详情</button><button type="button" data-paper-select="${escapeHtml(strategy.id)}"${syncReady ? '' : ' disabled'}>${syncReady ? (selected ? '移除模拟盘' : '同步到模拟盘') : (elements.operationsPaperSyncState === 'loading' ? '正在确认同步状态' : '外部同步未连接')}</button></div></article>`;
   }).join('') : '<div class="operations-strategy-empty">没有匹配的策略</div>';
+  elements.operationsStrategyList.dispatchEvent(new CustomEvent('operations-render', { detail: { strategies, filtered } }));
 }
 
 
 function renderBacktestCenter(status) {
+  globalThis.window?.dispatchEvent?.(new CustomEvent('desk:evidence', { detail: { strategies: status.importedStrategyResults, factors: status.importedFactorResults } }));
   const metrics = status.metrics || {};
   const source = status.source || {};
   const [localLabel, localTone] = labelForStatus(metrics.localStatus);
@@ -3459,6 +3466,7 @@ function renderPositionStressRunRecords(runs = currentPositionStressRuns, report
 function renderPositionStress(report) {
   if (!elements.positionStressComplete) return;
   currentPositionStressReport = report || {};
+  globalThis.window?.dispatchEvent?.(new CustomEvent('desk:stress', { detail: report?.strategy }));
   renderPositionStressRunRecords(currentPositionStressRuns, currentPositionStressReport);
   renderPositionStressUniverseContext(currentPositionStressReport);
   const metrics = report?.strategy?.metrics || {};
@@ -3822,6 +3830,8 @@ function expandNavGroup(groupName) {
   });
 }
 
+const viewScroll = new Map();
+
 function showView(viewName) {
   const groupName = viewGroups[viewName] ? viewName : groupForView(viewName);
   const resolvedView = viewGroups[viewName] ? activeGroupViews[viewName] : viewName;
@@ -3829,7 +3839,8 @@ function showView(viewName) {
   if (!target?.classList.contains('view')) return;
   if (groupName) activeGroupViews[groupName] = resolvedView;
 
-  if (!target.classList.contains('active')) elements.workspace.scrollTo(0, 0);
+  const previous = document.querySelector('.workspace > .view.active');
+  if (previous && previous !== target) viewScroll.set(previous.id, elements.workspace.scrollTop);
   elements.views.forEach((view) => view.classList.toggle('active', view === target));
   expandNavGroup(groupName);
   elements.navButtons.forEach((button) => {
@@ -3847,7 +3858,8 @@ function showView(viewName) {
   });
 
   const url = workspaceUrl(resolvedView, window.location);
-  if (url !== null) window.history.replaceState(null, '', url);
+  if (url !== null) window.history.pushState(null, '', url);
+  if (previous !== target) elements.workspace.scrollTo(0, viewScroll.get(target.id) ?? 0);
   requestAnimationFrame(syncCollapsibleData);
   window.dispatchEvent(new CustomEvent('platform:viewchange', { detail: { view: resolvedView } }));
 }
@@ -4723,7 +4735,10 @@ const openDeepLinkView = (event) => {
     return;
   }
   if (view) showView(view);
-  else if (event && !window.location.hash) showView('research-agent');
+  else if (!window.location.hash || window.location.hash === '#home') {
+    window.history.replaceState(window.history.state, '', '#dashboard');
+    showView('dashboard');
+  }
 };
 window.addEventListener('hashchange', openDeepLinkView);
 openDeepLinkView();

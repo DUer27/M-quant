@@ -1,0 +1,288 @@
+/* Business views keep their original pane visibility, chart sizing and actions. */
+@media (min-width: 981px) {
+  :is(#paper-view, #data-collection-view, #data-backtest-view) {
+    --paper-blue: var(--mq-blue);
+    --paper-ink: var(--mq-ink);
+    --primary: var(--mq-blue);
+    --text: var(--mq-ink);
+    --border: var(--mq-line);
+    --muted: var(--mq-sub);
+  }
+
+  /* Paper trading and collection share the same workflow component. */
+  :is(#paper-view, #data-collection-view) .paper-flow {
+    --pad: 16px;
+    --caption: var(--mq-sub);
+    --line: var(--mq-line);
+    gap: 14px;
+    padding-block: 0;
+  }
+
+  #paper-view .paper-flow h2,
+  #data-collection-view #data-collection-title,
+  #data-backtest-view .db-hub h2 {
+    font-size: 24px;
+    line-height: 1.4;
+    letter-spacing: 0;
+    color: var(--mq-ink);
+  }
+
+  .paper-flow .paper-flow-lane,
+  #data-collection-view :is(.collection-card, .panel, .share-banner),
+  #data-backtest-view :is(.panel, .db-primary-metrics) {
+    border-radius: 9px;
+    box-shadow: 0 2px 3px #1c3c6505;
+  }
+
+  .paper-flow .paper-live {
+    border: 1px solid var(--mq-line);
+  }
+
+  .paper-live .paper-live-steps {
+    border-radius: 9px 9px 0 0;
+    background: #fff;
+    border-bottom: 1px solid var(--mq-line);
+  }
+
+  .paper-live h3,
+  #data-collection-view .paper-live h3 {
+    color: var(--mq-ink);
+    min-height: 50px;
+    font-size: 16px;
+  }
+
+  .paper-live h3 .paper-icon,
+  #data-backtest-view .db-hub h2 .paper-icon {
+    color: var(--mq-blue);
+  }
+
+  .paper-flow-chain .paper-flow-node {
+    border-radius: 7px;
+    background: #f6f8fc;
+    padding: 12px;
+    box-shadow: inset 0 0 0 1px #e8eef6;
+  }
+
+  .paper-flow-chain .paper-icon {
+    width: 32px;
+    border-radius: 6px;
+  }
+
+  .paper-flow-chain strong { font-size: 15px; }
+  .paper-flow-chain li:not(:last-child)::after { border-color: #8da2c3; }
+
+  .paper-flow-chain .paper-flow-node:is(:hover, :focus-visible) {
+    transform: none;
+    background: #eff5ff;
+    box-shadow: inset 0 0 0 1px #b7cdf4;
+  }
+
+  #data-collection-view {
+    --card-pad: 16px;
+    padding: 0;
+    max-width: none;
+  }
+
+  #data-collection-view .collection-center-intro { margin-bottom: 14px; }
+  #data-collection-view .paper-live h3 span {
+    color: var(--mq-sub);
+    background: #f1f4f9;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  #data-collection-view .collection-center-tabs,
+  #quant-engineer-view .quant-engineer-page-tabs,
+  #data-backtest-view .db-switch {
+    background: #fff;
+    border: 1px solid var(--mq-line);
+    border-radius: 9px;
+    gap: 4px;
+    padding: 0 8px;
+  }
+
+  #data-collection-view .collection-center-tabs { margin-bottom: 14px; }
+
+  #data-collection-view .collection-center-tabs button,
+  #quant-engineer-view .quant-engineer-page-tabs button,
+  #data-backtest-view .db-switch button {
+    color: var(--mq-sub);
+    background: transparent;
+    font-size: 13px;
+    border: 0;
+    border-radius: 0;
+    min-height: 44px;
+    gap: 3px 6px;
+  }
+
+  #data-collection-view .collection-center-tabs button:enabled:hover,
+  #quant-engineer-view .quant-engineer-page-tabs button:enabled:hover,
+  #data-backtest-view .db-switch button:enabled:hover {
+    color: var(--mq-blue);
+    background: #f6f9ff;
+  }
+
+  #data-collection-view .collection-center-tabs button.active,
+  #quant-engineer-view .quant-engineer-page-tabs button.active,
+  #data-backtest-view .db-switch button[aria-pressed="true"] {
+    color: var(--mq-blue);
+    background: #f3f7ff;
+    box-shadow: inset 0 -2px var(--mq-blue);
+  }
+
+  /* Keep both the task names and descriptions in the backtest switcher. */
+  #data-backtest-view { --pad: 16px; }
+  #data-backtest-view .db-hub { padding: 0; background: none; box-shadow: none; }
+  .db-hub .db-hub-heading { padding: 0 0 14px; }
+  #data-backtest-view .db-hub a {
+    color: var(--mq-blue);
+    background: #fff;
+    border: 1px solid var(--mq-line);
+    border-radius: 6px;
+  }
+
+  #data-backtest-view .db-hub a:hover { border-color: #a8bfe9; }
+  #data-backtest-view .db-hub :is(a, button):focus-visible { outline-color: var(--mq-blue); }
+  #data-backtest-view .db-switch button { padding: 9px 8px; }
+  #data-backtest-view .db-switch .paper-icon { width: 28px; height: 28px; padding: 5px; }
+  .db-hub .db-switch strong { font-size: 14px; }
+  .db-hub .db-switch small { color: var(--mq-sub); }
+  .db-page .db-primary-card strong { font-size: clamp(19px, 1.8cqw, 24px); }
+  .db-page .db-primary-card small { font-size: 12px; }
+
+  #position-stress-view :is(.positive-number, .negative-number) {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* Keep the engineering inputs, progress and service status together. */
+  #quant-engineer-view .quant-engineer-hero {
+    gap: 16px;
+    padding: 14px 18px;
+    background: white;
+  }
+
+  .quant-engineer-page .quant-engineer-hero-tags { margin-top: 8px; }
+  .quant-engineer-page .quant-engineer-mode-card { background: #f6f8fc; border: 0; }
+  .quant-engineer-hero-copy > p:not(.eyebrow),
+  .quant-engineer-page :is(.button-lite, .quant-engineer-input-tabs button) { font-size: 13px; }
+  .quant-engineer-page .quant-engineer-metrics {
+    gap: 0;
+    padding-block: 12px;
+    border: 1px solid var(--mq-line);
+    border-radius: 9px;
+    background: #fff;
+  }
+
+  .quant-engineer-metrics .metric {
+    font-size: 13px;
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0 16px;
+  }
+
+  .quant-engineer-metrics .metric + .metric { border-left: 1px solid var(--mq-line); }
+  .quant-engineer-metrics .metric strong { font-size: 22px; margin: 4px 0; }
+  .quant-engineer-metrics .metric small { font-size: 12px; }
+  .quant-engineer-page .quant-engineer-dropzone:focus-within {
+    border-color: var(--mq-blue);
+    outline: 2px solid #538aff;
+    outline-offset: 2px;
+  }
+
+  .quant-engineer-page .quant-engineer-progress-bar:not(.is-error) { background: var(--mq-blue); }
+  .quant-engineer-page .quant-engineer-step { padding: 9px 12px; }
+  .quant-engineer-page .quant-engineer-step small { font-size: 12px; }
+
+  /* Research context and evidence often contain long strategy identifiers. */
+  .panel.share-context {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 16px;
+    padding: 12px 16px;
+    overflow-wrap: anywhere;
+  }
+
+  .share-context .share-meta { justify-content: flex-start; gap: 14px; }
+  .share-context p { margin: 0; }
+  .share-context .share-symbol { grid-area: 1 / 2 / 3 / 3; }
+  .share-symbol label { display: flex; align-items: center; gap: 8px; }
+  .share-context [data-share-result] { grid-column: 1 / -1; }
+  .share-context [data-share-result]:empty { display: none; }
+
+  .research-agent-context-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    background: white;
+    border: 1px solid var(--mq-line);
+    border-radius: 9px;
+    padding: 14px 0;
+  }
+
+  .agent-context-card {
+    display: grid;
+    gap: 5px;
+    align-content: start;
+    padding: 0 16px;
+    color: var(--mq-sub);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  .agent-context-card + .agent-context-card { border-left: 1px solid var(--mq-line); }
+  .agent-context-card strong { color: var(--mq-ink); font-size: 16px; }
+  .agent-context-card small { font-size: 12px; line-height: 1.5; }
+
+  #research-agent-view .research-agent-layout {
+    grid-template-columns: minmax(315px, 34%) minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .research-agent-hero .panel-head { margin: 0; flex-wrap: wrap; }
+  .research-agent-hero .agent-intro { font-size: 13px; margin: 6px 0 0; color: var(--mq-sub); }
+  .agent-quick-tasks { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 16px; }
+  .agent-quick-tasks button {
+    background: #f6f8fc;
+    border: 1px solid var(--mq-line);
+    border-radius: 6px;
+    color: #375478;
+    font-size: 12px;
+    padding: 7px 10px;
+    cursor: pointer;
+  }
+
+  .agent-quick-tasks button:is(:hover, :focus-visible) {
+    background: #edf3ff;
+    color: var(--mq-blue);
+    border-color: #bfd1f2;
+  }
+
+  .research-agent-layout .agent-submit-row {
+    margin-top: 14px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    color: var(--mq-sub);
+    font-size: 12px;
+  }
+
+  .research-agent-answer-panel { font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
+  .research-agent-answer ul, .agent-constraint-list { margin: 0; padding-left: 18px; }
+  .agent-evidence-block { margin-top: 16px; border-top: 1px solid var(--mq-line); }
+  .agent-evidence-block h3 { font-size: 15px; margin: 12px 0 8px; }
+  .agent-list-item { display: grid; gap: 2px; padding-block: 5px; }
+  .agent-list-item span, .research-agent-page .agent-empty-state, .agent-constraint-list {
+    color: var(--mq-sub);
+    line-height: 1.7;
+    font-size: 13px;
+  }
+
+  .irl-lab {
+    --irl-ink: var(--mq-ink);
+    --irl-muted: var(--mq-sub);
+    --irl-blue: var(--mq-blue);
+    --irl-line: var(--mq-line);
+    --irl-bg: var(--mq-bg);
+  }
+}

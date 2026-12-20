@@ -1,0 +1,177 @@
+:root {
+  --mq-blue: #235bd8;
+  --mq-ink: #15243c;
+  --mq-sub: #62728a;
+  --mq-line: #dfe5ed;
+  --mq-bg: #eff3f8;
+  --mq-up: #c73645;
+  --mq-down: #008161;
+  --mq-out: cubic-bezier(.23, 1, .32, 1);
+  --bg: var(--mq-bg);
+  --text: var(--mq-ink);
+  --border: var(--mq-line);
+  --muted: var(--mq-sub);
+  --primary: var(--mq-blue);
+  --primary-soft: #edf3ff;
+  --gap: 14px;
+  --panel-pad: 16px;
+  accent-color: var(--mq-blue);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+.mq-sr { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+.mq-tool, .mq-tab button, .mq-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.mq-tool { min-width: 34px; min-height: 34px; padding: 4px; border-radius: 6px; }
+.mq-tool:hover, .mq-tab button:hover { color: var(--mq-blue); background: var(--primary-soft); }
+.topbar .paper-icon, .mq-tool .paper-icon { display: block; width: 17px; height: 17px; }
+.sidebar { background: #111f36; }
+.mq-logo { display: inline-flex; align-items: center; }
+.mq-logo img { max-width: 100%; object-fit: contain; }
+#mq-collapse { color: #acc1dc; }
+#mq-collapse:hover { background: #203758; color: white; }
+.mq-section { color: #9fb4ce; font-size: 12px; padding: 14px 12px 5px; letter-spacing: .06em; }
+.nav > :is(a,button) { font-size: 14px; font-weight: 480; padding: 0 11px; gap: 9px; }
+.nav .paper-icon { color: #a7bdd9; }
+.nav .active .paper-icon { color: white; }
+.nav :is(button, a):hover { background: #203757; }
+.nav > .active:not(.group-nav), .nav .view-subnav button.active { color: white; background: var(--mq-blue); box-shadow: none; }
+.sidebar .brand { justify-content: space-between; }
+.sidebar .view-subnav button { font-size: 13px; }
+@media (min-width: 981px) {
+  .app-shell { grid-template-columns: 216px minmax(0, 1fr); }
+  .workspace { padding: 0 20px 24px; gap: 18px; align-content: start; scroll-padding-block-start: 74px; }
+  .workspace > .view { min-width: 0; }
+  .sidebar { padding: 0 10px 14px; min-width: 0; min-height: 0; }
+  .sidebar .brand { display: flex; flex: none; height: 64px; margin: 0 -10px 4px; border-bottom: 1px solid #ffffff16; padding: 0 12px 0 18px; }
+  #platform-nav { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #355071 transparent; }
+  #platform-nav > :is(a,button) { flex: 0 0 42px; }
+  #changelog-trigger { width: 100%; border: 0; border-radius: 6px; padding: 11px; background: transparent; gap: 10px; }
+  #changelog-trigger:hover { background: #203757; }
+  .mq-compact .app-shell { grid-template-columns: 66px minmax(0, 1fr); }
+  .mq-compact .sidebar .brand { justify-content: center; padding: 0; }
+  .mq-compact #mq-collapse svg { transform: scaleX(-1); }
+  .mq-compact :is(.mq-logo,.mq-section,.view-subnav,#changelog-trigger span),
+  .mq-compact .nav .group-nav::after { display: none; }
+  .mq-compact #platform-nav > :is(button,a), .mq-compact #changelog-trigger {
+    font-size: 0; gap: 0; justify-content: center; padding: 0; min-height: 42px;
+  }
+  .mq-compact .nav { padding-block: 10px; }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 12;
+    min-width: 0;
+    min-height: 56px;
+    gap: 8px;
+    margin: 0 -20px;
+    padding: 0 18px;
+    color: #435671;
+    font-size: 13px;
+    background: white;
+    border-bottom: 1px solid var(--mq-line);
+    justify-content: flex-start;
+  }
+  .topbar-actions { margin-left: auto; gap: 3px; min-width: 0; }
+  .topbar .status-strip {
+    border: 0; border-left: 1px solid var(--mq-line); border-radius: 0; gap: 6px;
+    padding: 3px 10px; margin-left: 6px; font-size: 12px; color: #536681; white-space: nowrap;
+  }
+  .topbar .status-dot { width: 6px; height: 6px; }
+  .topbar #api-url { max-width: 10vw; text-overflow: ellipsis; overflow: hidden; }
+  .topbar .load-strip { flex: 1 0 100%; margin: 0 0 8px; border-radius: 6px; }
+  .topbar .mquant-logout { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; }
+}
+#mq-tabs {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: stretch;
+  min-width: 0;
+  max-width: calc(100% - 500px);
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-inline: contain;
+  border-left: 1px solid var(--mq-line);
+}
+.mq-tab { display: inline-flex; flex: none; align-items: center; gap: 2px; height: 55px; padding-right: 6px; }
+.mq-tab button[data-mq-view] { height: 100%; padding: 0 6px 0 13px; }
+.mq-tab button:not([data-mq-view]) { border-radius: 5px; width: 24px; height: 26px; color: #6b809c; }
+.mq-tab button:not([data-mq-view]) .paper-icon { width: 14px; height: 14px; }
+.mq-tab.is-current { color: #194ec2; background: #f4f7fe; box-shadow: inset 0 -2px var(--mq-blue); }
+.mq-tab button:not([data-mq-view]):hover { color: #173f93; background: #dfebff; }
+.mq-tab :focus-visible { outline-offset: -3px; }
+@media (max-width: 980px) {
+  #mq-collapse, #mq-tabs, #mq-add, .mq-section, #mq-prefs .mq-desktop { display: none; }
+  .topbar { font-size: 13px; }
+  .topbar .topbar-actions { flex: 1; width: auto; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
+  .topbar .status-strip { display: none; }
+  .sidebar .brand { justify-content: flex-start; }
+}
+.mq-dialog {
+  border: 1px solid var(--mq-line);
+  border-radius: 14px;
+  width: min(540px, 92vw);
+  max-height: 88dvh;
+  background: white;
+  color: var(--text);
+  font-size: 14px;
+  padding: 0;
+  box-shadow: 0 18px 64px #101e3836;
+}
+.mq-dialog::backdrop { background: #091c3861; }
+.mq-dialog :is(header, footer, label, p, .mq-query) {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding: 14px 20px; border-bottom: 1px solid var(--mq-line); margin: 0;
+}
+.mq-dialog [hidden] { display: none; }
+#mq-picker footer { border: none; border-top: 1px solid var(--mq-line); }
+.mq-dialog :is(footer, kbd, .mq-tool) { color: #526887; font-family: inherit; font-size: 12px; line-height: 1.5; }
+.mq-dialog label { cursor: pointer; }
+.mq-dialog input[type=checkbox] { width: 17px; height: 17px; }
+#mq-query { font-size: 16px; border: 0; background: none; min-width: 0; flex: 1; padding: 5px 0; outline: none; box-shadow: none; }
+.mq-query:focus-within { box-shadow: inset 0 -2px var(--mq-blue); }
+#mq-options { max-height: min(54dvh, 468px); overflow-y: auto; overscroll-behavior: contain; padding: 7px; }
+.mq-option { width: 100%; border-radius: 7px; gap: 10px; padding: 12px; justify-content: flex-start; }
+.mq-option small { color: var(--mq-sub); margin-left: auto; }
+.mq-option[aria-selected=true] { background: var(--primary-soft); color: #174bbd; }
+.mq-option .paper-icon { width: 17px; height: 17px; }
+
+:where(.workspace, .mq-dialog) :is(.metric, .panel) { border-radius: 9px; box-shadow: 0 2px 3px #1c3c6505; }
+.workspace :is(input,select,textarea,table,output) { font-variant-numeric: tabular-nums; }
+.workspace .positive-number { color: var(--mq-up); }
+.workspace .negative-number { color: var(--mq-down); }
+.workspace :where(th) { background: #f6f8fc; color: #536782; font-weight: 550; }
+.workspace :where(table) { font-size: 13px; }
+:where(button, .nav a, .button-lite) {
+  touch-action: manipulation;
+  transition: transform .14s var(--mq-out), background-color .12s ease, border-color .12s ease, color .12s ease;
+}
+:where(button:enabled, .nav a):active { transform: scale(.975); }
+:where(input, select, textarea, button, a, summary, [tabindex]):focus-visible { outline: 2px solid #558dff; outline-offset: 2px; }
+.nav :focus-visible { outline-offset: -2px; }
+@media (hover: hover) and (pointer: fine) {
+  .workspace :where(tbody tr:hover) { background-color: #f1f6ff; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #mq-prefs[open] { animation: mq-enter .18s var(--mq-out); }
+}
+@keyframes mq-enter { from { opacity: 0; transform: scale(.98); } }
+:is(.mq-quiet, .mq-keyboard) :is(button, .nav a, .mq-dialog) { animation: none !important; transition: none !important; }
+:is(.mq-quiet, .mq-keyboard) :is(button, .nav a):active { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  :is(button, .nav a, .mq-dialog) { transition: none !important; }
+  :is(button, .nav a):active { transform: none; }
+}
