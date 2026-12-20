@@ -2,7 +2,6 @@ import {randomUUID} from 'node:crypto';
 import {Worker} from 'node:worker_threads';
 import {DAILY_STRATEGY_SPECS} from './spec.mjs';
 import {POOL_STRATEGIES} from './pool-strategies.mjs';
-import {CORE_WINDOW} from './core-data.mjs';
 import {strategySelectionName} from '../assets/strategy-labels.js';
 import {buildLiveComparison} from './live-comparison-metrics.mjs';
 import {comparisonRuntimeError} from './live-comparison-error.mjs';
@@ -15,6 +14,7 @@ const fail=(message,status=400)=>Object.assign(Error(message),{status});
 const validDate=value=>typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value))&&new Date(value+'T00:00:00Z').toISOString().slice(0,10)===value;
 const TERMINAL=new Set(['succeeded','failed','cancelled']);
 const TTL=10*60*1000,MAX_DURATION=60*60*1000;
+const BACKTEST_RANGE=Object.freeze({start:'2023-01-01',end:'2025-12-31'});
 const MAX_STRATEGIES=2;
 
 /** 临时计算会话。全部状态在内存；读取结果、取消或过期时释放。 */
@@ -37,7 +37,7 @@ export function createLiveComparisonService({projectRoot,getStrategies=()=>[],ge
     return {mode:'fresh_strategy_execution',persisted:false,maxStrategies:MAX_STRATEGIES,
       // 列表只包含策略身份；不读取输入做预检，也不复制旧失败原因或ready标记。
       strategies:[...byId.values()].map(row=>({id:row.id,name:row.name,displayName:strategySelectionName(row.name),canSelect:true})),
-      defaultRange:CORE_WINDOW,note:'池内所有策略可直接提交；每条独立执行，缺数据、规则不支持或计算失败逐条报错，成功结果继续对比。'};
+      defaultRange:BACKTEST_RANGE,note:'池内所有策略可直接提交；每条独立执行，缺数据、规则不支持或计算失败逐条报错，成功结果继续对比。'};
   }
   function sweep(){
     for(const [id,session] of sessions){
