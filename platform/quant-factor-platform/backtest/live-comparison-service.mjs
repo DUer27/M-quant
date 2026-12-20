@@ -15,6 +15,7 @@ const fail=(message,status=400)=>Object.assign(Error(message),{status});
 const validDate=value=>typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value))&&new Date(value+'T00:00:00Z').toISOString().slice(0,10)===value;
 const TERMINAL=new Set(['succeeded','failed','cancelled']);
 const TTL=10*60*1000,MAX_DURATION=60*60*1000;
+const MAX_STRATEGIES=2;
 
 /** 临时计算会话。全部状态在内存；读取结果、取消或过期时释放。 */
 export function createLiveComparisonService({projectRoot,getStrategies=()=>[],getDefinitions=()=>[],workerFactory,now=()=>Date.now(),maxParallel=2,pythonSessionFactory}={}){
@@ -33,7 +34,7 @@ export function createLiveComparisonService({projectRoot,getStrategies=()=>[],ge
       if(!isStrategyPoolEntry(row)||typeof row.name!=='string')continue;
       byId.set(row.id,{id:row.id,name:row.name});
     }
-    return {mode:'fresh_strategy_execution',persisted:false,maxStrategies:100,
+    return {mode:'fresh_strategy_execution',persisted:false,maxStrategies:MAX_STRATEGIES,
       // 列表只包含策略身份；不读取输入做预检，也不复制旧失败原因或ready标记。
       strategies:[...byId.values()].map(row=>({id:row.id,name:row.name,displayName:strategySelectionName(row.name),canSelect:true})),
       defaultRange:CORE_WINDOW,note:'池内所有策略可直接提交；每条独立执行，缺数据、规则不支持或计算失败逐条报错，成功结果继续对比。'};
@@ -51,7 +52,7 @@ export function createLiveComparisonService({projectRoot,getStrategies=()=>[],ge
   function create(input){
     sweep();if(closed)throw fail('实时对比服务已关闭',503);if(active)throw fail('已有实时对比正在计算，请等待完成或取消',409);
     if(!input||typeof input!=='object'||Array.isArray(input)||Object.keys(input).some(key=>!['strategyIds','start','end','initialCash','groupBy','fractionalSharePolicy'].includes(key)))throw fail('实时对比只接受策略、日期、资金、分组和零碎股处理参数');
-    if(!Array.isArray(input.strategyIds)||!input.strategyIds.length||input.strategyIds.length>100||input.strategyIds.some(id=>typeof id!=='string')||new Set(input.strategyIds).size!==input.strategyIds.length)throw fail('请选择1—100条不重复的策略');
+    if(!Array.isArray(input.strategyIds)||!input.strategyIds.length||input.strategyIds.length>MAX_STRATEGIES||input.strategyIds.some(id=>typeof id!=='string')||new Set(input.strategyIds).size!==input.strategyIds.length)throw fail(`请选择1—${MAX_STRATEGIES}条不重复的策略`);
     if(!validDate(input.start)||!validDate(input.end)||input.start>input.end)throw fail('请填写有效的共同开始和结束日期');
     if(typeof input.initialCash!=='number'||!Number.isFinite(input.initialCash)||input.initialCash<10000||input.initialCash>100000000)throw fail('初始资金必须为1万至1亿元');
     if(!['full','year','month','decade'].includes(input.groupBy??'full'))throw fail('实时对比分组无效');

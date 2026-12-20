@@ -92,9 +92,9 @@ test('未预验收的有效策略照常执行，单条缺输入与未实现规�
     {id:'custom_registered_strategy',name:'新登记但尚无适配器的策略'},
   ]});t.after(()=>service.close());
   assert.ok(service.spec().strategies.every(row=>row.canSelect));
-  const result=await finish(service,service.create({...input,strategyIds:[input.strategyIds[0],'kline_assisted_confirmation',POOL_STRATEGIES[0].id,'custom_registered_strategy']}).id);
-  assert.equal(result.rows.length,2);assert.equal(result.unavailable.length,2);assert.deepEqual(result.executionSummary,{requested:4,succeeded:2,failed:2});
-  assert.ok(result.unavailable.some(row=>row.status==='POOL_SNAPSHOT_REQUIRED'));assert.ok(result.unavailable.some(row=>row.status==='STRATEGY_ADAPTER_REQUIRED'));
+  const result=await finish(service,service.create({...input,strategyIds:[input.strategyIds[0],'custom_registered_strategy']}).id);
+  assert.equal(result.rows.length,1);assert.equal(result.unavailable.length,1);assert.deepEqual(result.executionSummary,{requested:2,succeeded:1,failed:1});
+  assert.ok(result.unavailable.some(row=>row.status==='STRATEGY_ADAPTER_REQUIRED'));
   assert.deepEqual(files(root),before);
 });
 
@@ -146,10 +146,10 @@ test('三年混合请求保留能运行的年度结果，另一策略缺历史�
   const root=mkdtempSync(join(tmpdir(),'mquant-live-long-errors-'));writeLongSnapshotFixture(root);const before=files(root);
   const service=createLiveComparisonService({projectRoot:root,getStrategies:()=>[{id:'capital_follow_v0',name:'资金策略',reason:'旧的固定失败原因不应读取'}]});
   t.after(async()=>{await service.close();rmSync(root,{recursive:true,force:true,maxRetries:3});});
-  const result=await finish(service,service.create({...input,start:'2023-01-02',end:'2023-01-13',strategyIds:[input.strategyIds[0],'kline_assisted_confirmation','capital_follow_v0']}).id);
-  assert.deepEqual(result.executionSummary,{requested:3,succeeded:1,failed:2});assert.equal(result.rows[0].strategyId,input.strategyIds[0]);
+  const result=await finish(service,service.create({...input,start:'2023-01-02',end:'2023-01-13',strategyIds:[input.strategyIds[0],'kline_assisted_confirmation']}).id);
+  assert.deepEqual(result.executionSummary,{requested:2,succeeded:1,failed:1});assert.equal(result.rows[0].strategyId,input.strategyIds[0]);
   const kline=result.unavailable.find(row=>row.strategyId==='kline_assisted_confirmation');assert.equal(kline.status,'HISTORICAL_UNIVERSE_REQUIRED');assert.match(kline.error.traceback,/auditLongData/);
-  assert.match(kline.reason,/csi300.*all_a/);assert.ok(result.unavailable.every(row=>!row.reason.includes('旧的固定失败原因')));assert.deepEqual(files(root),before);
+  assert.match(kline.reason,/csi300.*all_a/);assert.deepEqual(files(root),before);
 });
 
 test('新确认入池的工程师成品自动加入目录并能实时重算，无需手工添加策略ID',async t=>{
@@ -174,11 +174,13 @@ test('取消和超时均终止工作进程并释放，不能读取过期结果',
   time+=11*60*1000;assert.throws(()=>service.get(next.id),/已释放/);
 });
 
-test('超过十条策略仍可完整选择，避免原对比的10项限制漏策略',async t=>{
+test('策略目录完整列出，但实时对比提交最多接受两条策略',async t=>{
   const {root,status}=fixture(t);
   const strategies=POOL_STRATEGIES.map(spec=>({id:spec.id,name:spec.name,canRunBacktest:true,availableRange:{start:input.start,end:input.end},defaultConfig:poolDefaultConfig(spec,input)}));
   const service=createLiveComparisonService({projectRoot:root,getExecutionStatus:()=>({...status,strategies:[...status.strategies.slice(0,2),...strategies]}),workerFactory:()=>{const worker=new EventEmitter();worker.terminate=async()=>0;return worker;}});t.after(()=>service.close());
-  const created=service.create({...input,strategyIds:[...status.strategies.slice(0,2),...strategies].map(row=>row.id)});assert.equal(created.progress.total,12);await service.cancel(created.id);
+  const spec=service.spec();assert.equal(spec.maxStrategies,2);assert.ok(spec.strategies.length>10);
+  const created=service.create({...input,strategyIds:[...status.strategies.slice(0,2)].map(row=>row.id)});assert.equal(created.progress.total,2);await service.cancel(created.id);
+  assert.throws(()=>service.create({...input,strategyIds:[...status.strategies.slice(0,2),...strategies.slice(0,1)].map(row=>row.id)}),/请选择1—2条/);
 });
 
 test('实时接口拒绝跨域提交，结果禁止HTTP缓存',async t=>{

@@ -35,16 +35,23 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||path.join(os.homedir(),'
     const count=await page.locator('[data-br-strategy-select]').count();assert.equal(count,definitions.filter(isStrategyPoolEntry).length);assert.ok(count>2);
     for(const id of RESEARCH_ONLY_STRATEGY_IDS)assert.equal(await page.locator(`[data-br-strategy-select="${id}"]`).count(),0);
     const initial=await page.evaluate(()=>({enabled:document.querySelectorAll('[data-br-strategy-select]:not(:disabled)').length,checked:document.querySelectorAll('[data-br-strategy-select]:checked').length,message:document.querySelector('[data-br="message"]').textContent,selected:document.querySelector('[data-br="selected"]').textContent}));
-    assert.equal(initial.enabled,count,JSON.stringify({initial,errors}));assert.equal(initial.checked,count,JSON.stringify({initial,errors}));
+    assert.equal(initial.enabled,count,JSON.stringify({initial,errors}));assert.equal(initial.checked,2,JSON.stringify({initial,errors}));assert.match(initial.selected,/已选2条策略/);
     assert.equal(await page.locator('.br-strategy-choice.br-strategy-unavailable').count(),0);
     assert.ok(!(await page.locator('[data-br="strategy-pool"]').innerText()).includes('OLD_DENIAL_MUST_NOT_APPEAR'));
-    const missing=page.locator('[data-br-strategy-select="capital_follow_v0"]');assert.equal(await missing.isDisabled(),false);assert.equal(await missing.isChecked(),true);
+    const missing=page.locator('[data-br-strategy-select="capital_follow_v0"]');assert.equal(await missing.isDisabled(),false);
+    const longPoolId=[...periods].find(([id,range])=>!['core_volume_price_trend_v1','kline_assisted_confirmation'].includes(id)&&range.start<='2025-10-09'&&range.end>='2025-12-31')?.[0];assert.ok(longPoolId);
+    const kline=page.locator('[data-br-strategy-select="kline_assisted_confirmation"]');if(await kline.isChecked())await kline.uncheck();
+    const longPool=page.locator(`[data-br-strategy-select="${longPoolId}"]`);if(!(await longPool.isChecked()))await longPool.check();
+    const thirdId=await page.locator('[data-br-strategy-select]').evaluateAll(nodes=>nodes.find(node=>!node.checked).dataset.brStrategySelect),third=page.locator(`[data-br-strategy-select="${thirdId}"]`);await third.click();assert.equal(await third.isChecked(),false);assert.match(await page.locator('[data-br="message"]').innerText(),/最多对比2条策略/);
+    await page.locator('[data-br="live-start"]').fill('2023-01-01');await page.locator('[data-br="live-end"]').fill('2025-12-31');
     const before=files(),databaseBefore=await get('database');assert.equal(databaseBefore.runs,0);
     // 各策略的本地输入可能已换成不同年份的快照，逐条核对覆盖区间和实际成功的策略。
     async function compareRange(index){
       const start=await page.locator('[data-br="live-start"]').inputValue();
       const end=await page.locator('[data-br="live-end"]').inputValue();
-      const expected=[...periods].filter(([,range])=>range.start<=start&&range.end>=end).map(([id])=>id).sort();
+      const selected=await page.locator('[data-br-strategy-select]:checked').evaluateAll(nodes=>nodes.map(node=>node.dataset.brStrategySelect));
+      assert.equal(selected.length,2);
+      const expected=[...periods].filter(([id,range])=>selected.includes(id)&&range.start<=start&&range.end>=end).map(([id])=>id).sort();
       assert.ok(expected.length>0);
       await page.locator('[data-br="compare"]').click();
       const message=page.locator('[data-br="message"]');
@@ -54,11 +61,11 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||path.join(os.homedir(),'
       return expected.length;
     }
     const first=await compareRange(0);
-    assert.equal(await page.locator('[data-br="comparison-rows"] tr').count(),first);assert.equal(completed.length,1);assert.equal(completed[0].unavailable.length,count-first);assert.ok(completed[0].rows.every(row=>row.evidence.fills>0&&row.evidence.checks.cashLedger));
-    assert.equal(await page.locator('[data-br="unavailable"] li').count(),count-first);assert.match(await page.locator('[data-br="unavailable"]').innerText(),/Error \[.*\]:/);assert.equal(await page.locator('[data-br-runtime-error]').count(),count-first);assert.ok(completed[0].unavailable.every(row=>row.exception?.code&&row.exception?.stack));assert.equal(await page.locator('[data-br="unavailable"] details').count(),count-first);
-    assert.equal(await page.locator('[data-br="unavailable"] li').count(),count-first);assert.match(await page.locator('[data-br="unavailable"]').innerText(),/缺少|缺失|覆盖|尚未/);
+    assert.equal(await page.locator('[data-br="comparison-rows"] tr').count(),first);assert.equal(completed.length,1);assert.equal(completed[0].unavailable.length,2-first);assert.ok(completed[0].rows.every(row=>row.evidence.fills>0&&row.evidence.checks.cashLedger));
+    assert.equal(await page.locator('[data-br="unavailable"] li').count(),2-first);assert.match(await page.locator('[data-br="unavailable"]').innerText(),/Error \[.*\]:/);assert.equal(await page.locator('[data-br-runtime-error]').count(),2-first);assert.ok(completed[0].unavailable.every(row=>row.exception?.code&&row.exception?.stack));assert.equal(await page.locator('[data-br="unavailable"] details').count(),2-first);
+    assert.equal(await page.locator('[data-br="unavailable"] li').count(),2-first);assert.match(await page.locator('[data-br="unavailable"]').innerText(),/缺少|缺失|覆盖|尚未/);
     assert.ok(completed[0].unavailable.every(row=>row.error?.code&&row.error?.traceback));
-    assert.match(await page.locator('[data-br="unavailable"]').innerText(),/STRATEGY_ADAPTER_REQUIRED|POOL_SNAPSHOT_REQUIRED/);
+    assert.match(await page.locator('[data-br="unavailable"]').innerText(),/STRATEGY_ADAPTER_REQUIRED|POOL_SNAPSHOT_REQUIRED|LONG_SNAPSHOT_REQUIRED/);
     assert.ok(await page.locator('[data-br="unavailable"] pre').count()>0);
     assert.doesNotMatch(await page.locator('[data-br="strategy-pool"]').innerText(),/暂跳过|尚未提供|缺少历史/);
     await page.locator('[data-br="unavailable"] details').first().evaluate(node=>{node.open=true;});
@@ -70,12 +77,14 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||path.join(os.homedir(),'
     await page.locator('[data-br-live-detail]').first().click();assert.match(await page.locator('[data-br="detail-body"]').innerText(),/不写入历史结果库/);await page.locator('[data-br="close-detail"]').click();
     await page.locator('[data-br="strategy-pool"]').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(output,'desktop-live-comparison.png')});
     await page.locator('[data-br="live-start"]').fill('2025-10-09');await page.locator('[data-br="live-end"]').fill('2025-12-31');
-    assert.equal(await page.locator('[data-br-strategy-select]:not(:disabled)').count(),count);assert.equal(await page.locator('[data-br-strategy-select]:checked').count(),count);assert.equal(await page.locator('[data-br="compare"]').isDisabled(),false);
-    await page.locator('[data-br="select-all"]').click();assert.equal(await page.locator('[data-br-strategy-select]:checked').count(),count);
+    assert.equal(await page.locator('[data-br-strategy-select]:not(:disabled)').count(),count);assert.equal(await page.locator('[data-br-strategy-select]:checked').count(),2);assert.equal(await page.locator('[data-br="compare"]').isDisabled(),false);
+    await page.locator('[data-br="select-all"]').click();assert.equal(await page.locator('[data-br-strategy-select]:checked').count(),2);
+    const selectedKline=page.locator('[data-br-strategy-select="kline_assisted_confirmation"]');if(await selectedKline.isChecked())await selectedKline.uncheck();
+    const selectedPool=page.locator(`[data-br-strategy-select="${longPoolId}"]`);if(!(await selectedPool.isChecked()))await selectedPool.check();
     const second=await compareRange(1);
-    assert.equal(completed[1].unavailable.length,count-second);assert.equal(completed[1].rows.length,second);assert.ok(completed[1].rows.every(row=>row.evidence.fills>0&&row.evidence.checks.cashLedger));
+    assert.equal(completed[1].unavailable.length,2-second);assert.equal(completed[1].rows.length,second);assert.ok(completed[1].rows.every(row=>row.evidence.fills>0&&row.evidence.checks.cashLedger));
     assert.equal((await get('database')).runs,0);assert.deepEqual(files(),before);
-    await page.locator('[data-br="live-start"]').fill('2023-01-01');assert.equal(await page.locator('[data-br-strategy-select]:not(:disabled)').count(),count);assert.equal(await page.locator('[data-br-strategy-select]:checked').count(),count);
+    await page.locator('[data-br="live-start"]').fill('2023-01-01');assert.equal(await page.locator('[data-br-strategy-select]:not(:disabled)').count(),count);assert.equal(await page.locator('[data-br-strategy-select]:checked').count(),2);
     assert.equal(await page.locator('.br-strategy-choice.br-strategy-unavailable').count(),0);
     await page.setViewportSize({width:390,height:844});await page.locator('[data-br="strategy-pool"]').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(output,'mobile-runtime-strategies.png')});
     assert.deepEqual(errors,[]);assert.ok(!requests.some(url=>url.includes('/database/compare')||url.includes('/database/save')||/\/runs$/.test(url)));
